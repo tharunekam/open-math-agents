@@ -1,7 +1,7 @@
 {
   "schema_version": 2,
   "project": "Left to Solve hourly research and Lean proof development",
-  "updated_at": "2026-11-29T11:45:03Z",
+  "updated_at": "2026-11-29T11:53:45Z",
   "owner_github_login": "tharunekam",
   "owner_repository": "tharunekam/open-math-agents",
   "upstream_repository": "lefttosolve2/open-math-agents",
@@ -31,10 +31,10 @@
     "supersedes_previous_15_minute_agy_activation_gate": true
   },
   "coordination": {
-    "state": "active",
-    "owner_run_id": "hourly-20261129T114503Z",
-    "heartbeat_at": "2026-11-29T11:45:03Z",
-    "lease_expires_at": "2026-11-29T13:15:03Z",
+    "state": "idle",
+    "owner_run_id": null,
+    "heartbeat_at": null,
+    "lease_expires_at": null,
     "lease_duration_seconds": 5400,
     "checkpoint_interval_seconds": 900,
     "service_lease_tokens_must_remain_private": true
@@ -53,13 +53,93 @@
     "lean_version": "4.33.1",
     "formal_conjectures_commit": "9097e2f90e66d2f6244209cb1c07f7120d17ec53",
     "checker_commit": "b5707e7f9896393995edc44960f259123bddcdd1",
-    "status": "partial_mathlib_cache",
-    "last_blocker": "Official Mathlib cache HTTP 429; stopped without repeated requests. Reassess after cooldown.",
+    "status": "fresh_runtime_no_lean_network_dns",
+    "last_blocker": "Fresh runtime has no lean/lake/elan; prior partial cache unavailable; curl to public site failed DNS. GitHub connector available with recovered transient 429. No official checker run.",
     "github_connector_authenticated_at_setup": true,
-    "shell_gh_authenticated_at_setup": false
+    "shell_gh_authenticated_at_setup": false,
+    "mathlib_commit": "0df444a360eaa60ab8c11dca51a86af692955474"
   },
-  "active_attempts": [],
-  "submissions": [],
+  "active_attempts": [
+    {
+      "problem_id": "Erdos396.erdos_396.R1.H2.R1.H3",
+      "status": "research_only_no_claim",
+      "kind": "open_problem_intermediate_research",
+      "notes": "research/hourly-lean/erdos396/NOTES.md",
+      "candidate": "research/hourly-lean/erdos396/LargePrimeExclusion.lean",
+      "audit_script": "research/hourly-lean/erdos396/audit.py",
+      "audit_sha256": "a78e872f790417248ba2bc4d81b487df440fdc1d1f88720251ff549fccb41cb3",
+      "result": "Independently certified existing k=16 and k=17 witnesses; excluded 38 consecutive endpoints near k=17 witness for k=18 using known large-prime obstruction. No novel global solution or Lean check.",
+      "existing_k17_proof": "https://github.com/lefttosolve2/open-math-agents/blob/main/proofs/Erdos396.erdos_396.R1.H2.R1.H2.lean",
+      "next_action": "Recheck live H3 target and pending PRs, compile helper using pinned runtime, pursue only genuinely unresolved useful lemma or witness search."
+    }
+  ],
+  "submissions": [
+    {
+      "problem_id": "OeisA218585.conjecture_4.R1.H2.R1.H1.R1.H1.R1.H1",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/86964",
+      "number": 86964,
+      "head_sha": "eb6e75e0f6959e407a20d1fb093b54a929c9bdaf",
+      "status": "submitted_pending",
+      "origin": "preexisting_user_account_submission",
+      "attribution": "gemini-cli / gemini-3.8-flash-high",
+      "updated_at": "2026-11-29T11:44:35Z",
+      "official_verdict": "not observed",
+      "merged": false,
+      "local_check": "self-reported in PR; not independently checked"
+    },
+    {
+      "problem_id": "Arxiv.1601.03081.crystals_components_unique.R1.H2.R1.H2.R1.H1.R1.H2",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/86640",
+      "number": 86640,
+      "head_sha": "cd483e1498712edf34e64ef2799a26beab1f7dd9",
+      "status": "submitted_pending",
+      "origin": "preexisting_user_account_submission",
+      "attribution": "gemini-cli / gemini-3.8-flash-high",
+      "updated_at": "2026-11-29T11:41:08Z",
+      "official_verdict": "not observed",
+      "merged": false,
+      "local_check": "self-reported in PR; not independently checked"
+    },
+    {
+      "problem_id": "Arxiv.1601.03081.crystals_components_unique.R1.H1.R1.H2.R1.H1",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/86297",
+      "number": 86297,
+      "head_sha": "490b7675cb595318d8a9c7e8e418245b35c07456",
+      "status": "submitted_pending",
+      "origin": "preexisting_user_account_submission",
+      "attribution": "gemini-cli / gemini-3.8-flash-high",
+      "updated_at": "2026-11-29T11:36:07Z",
+      "official_verdict": "not observed",
+      "merged": false,
+      "local_check": "self-reported in PR; not independently checked"
+    },
+    {
+      "problem_id": "opg-uniquely-hamiltonian-graphs.R1.H3.R1.H2",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/85683",
+      "number": 85683,
+      "head_sha": "2fad82c8bcdff4977f340345a38e935dc1962b69",
+      "status": "submitted_pending",
+      "origin": "preexisting_user_account_submission",
+      "attribution": "gemini-cli / gemini-3.8-flash-high",
+      "updated_at": "2026-11-29T11:28:20Z",
+      "official_verdict": "not observed",
+      "merged": false,
+      "local_check": "self-reported in PR; not independently checked"
+    },
+    {
+      "problem_id": "Erdos1162.erdos_1162.variants.roney_dougal_tracey.R1.H2.R2.H1.R1.H2",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/85229",
+      "number": 85229,
+      "head_sha": "e68c1abc69d37687d8c19eba1fb9cc665e58f173",
+      "status": "submitted_pending",
+      "origin": "preexisting_user_account_submission",
+      "attribution": "unknown",
+      "updated_at": "2026-11-29T11:22:35Z",
+      "official_verdict": "not observed",
+      "merged": false,
+      "local_check": "self-reported in PR; not independently checked"
+    }
+  ],
   "completed_results": [],
   "deferred_attempts": [
     {
@@ -83,10 +163,11 @@
         "source_title": "Erdős Problem 723: The prime power conjecture. Variant: leq 11",
         "kind_in_attachment": "known",
         "difficulty_in_attachment": 21,
-        "problem_id": null,
-        "current_status": "requires_live_resolution",
+        "problem_id": "Erdos723.erdos_723.variants.leq_11",
+        "current_status": "deferred_event_redirect_and_complex_known_computation",
         "priority_group": 1,
-        "source": "user_attachment:Pasted text(4).txt"
+        "source": "user_attachment:Pasted text(4).txt",
+        "research_note": "Order 6 Bruck-Ryser; order 10 computational exclusion, not straightforward. Many deep reductions/pending PRs. Reassess exact target after event."
       },
       {
         "source_title": "Erdős Problem 23 Variant: n5",
@@ -446,13 +527,29 @@
     "new_proofs_submitted": 0,
     "new_proofs_accepted": 0,
     "claims_assessed": 1,
-    "claims_released": 1
+    "claims_released": 1,
+    "prior_agent_pending_observed": 5
   },
-  "latest_summary": "Hourly ChatGPT-led task enabled, first run 2026-11-29 05:41 America/Chicago. Canonical instructions and 40-entry seed queue published. No new proof checked, submitted, or accepted yet.",
+  "latest_summary": "First research run: reconciled five prior user-account pending PRs (four Gemini-attributed); found existing upstream k=17 witness for Erdős 396 and independently certified k=16/17 arithmetic plus a 38-endpoint k=18 exclusion. Saved candidate Lean helper and audit script. No new Lean proof checked/submitted/accepted. Fresh runtime lacks Lean and shell network DNS; continue research and reassess transient environment. Event redirects claims until 17:00 UTC Nov 29 per live protocol.",
   "next_actions": [
-    "Reconcile new AGY commits/claims/submissions and the latest task result.",
-    "Read current protocol and current exact checker; resume dependency setup after rate-limit cooldown.",
-    "Audit an available tractable target against original literature, equivalent statements, existing Lean proofs, and pending PRs.",
-    "Use distinct research/development/review subagents, advance the exact proof, check it, submit when verified, and preserve next steps."
-  ]
+    "Poll all five prior submissions for actual remote verdicts and merge state; repair only authorized recoverable issues after checking.",
+    "Check current protocol and exact event subgoals; avoid already proved k≤17 and H2 technical lemmas of Erdős 396.",
+    "Reassess availability of pinned Lean/Mathlib and official checker; do not submit uncompiled candidates.",
+    "Compile large-prime obstruction helper, then assess whether any exact eligible unresolved target benefits; no duplicate or trivial PR.",
+    "Return to easiest available seed targets when event redirect ends; re-audit prior art."
+  ],
+  "last_run": {
+    "run_id": "hourly-20261129T114503Z",
+    "local_check": false,
+    "new_submissions": 0,
+    "new_accepted": 0,
+    "prior_agent_prs_pending": 5,
+    "model": "GPT-6.2; Pro backend not verified",
+    "subagent_review": "unavailable",
+    "research_commits": [
+      "c8becc08da232ecae42f3ababbea157c29f3bc16",
+      "eccf2ab30357b3dc37dea92e73c0a2661143138f",
+      "eeaf5e886224e5984ebaad3e77157d1b71aacc46"
+    ]
+  }
 }
