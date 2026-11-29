@@ -1,0 +1,101 @@
+{
+  "schema_version": 1,
+  "reviewed_at": "2026-11-29T22:43:17.479335+00:00",
+  "reviewer": "/root/fleet_review",
+  "verdict": "approved_for_controlled_launch_with_documented_limits",
+  "reviewed_files_sha256": {
+    "tools/coordination.py": "d21d46667e89f98fc6fae5f2087e22f2c9a054f23297db30f096148efe0a1af0",
+    "tools/runtime_lock.sh": "6204fd8ad66396e87a66b0bfa5ed925714d93dde755d9c7b797fde6fc54133d6",
+    "tests/test_coordination.py": "b8c827811f8e90ebbb5c456c546f75d035d0490a9ca16b95a479f6b8cb7ff357",
+    "docs/OPERATING_PROTOCOL.md": "3f4a20dbba49fbad9756a5c183ba3163b1839ea4aa62cccd2baa092580e20beb",
+    "docs/LAUNCH_INDEX.md": "6654070dfb65c92536542f45ea5398e7b23a9593346e9c6ef951063087d73c0d"
+  },
+  "independently_run_tests": {
+    "command": "python -m unittest discover -s parallel-system/tests -v",
+    "exit_code": 0,
+    "tests": 16
+  },
+  "findings": [
+    {
+      "id": "F1",
+      "severity": "important",
+      "status": "resolved_and_regression_tested",
+      "title": "Preserve pending submission identity when entering repair",
+      "evidence": "record permits a submitted record to be replaced by research/kernel_checked/official_checked after publish intent is reconciled_existing, losing its pending PR identity and checked head.",
+      "required_change": "Require an explicit repair reference and preserve submission history, or reject downgrade until a repair transition is implemented. Repairs must update the original PR and reverify changed bytes/head.",
+      "resolution": "Submitted records now require explicit repair_pr_url and expected_submitted_head before replacement, retain full previous submission history, and require the original PR URL for both normal submission recording and timeout reconciliation. Pending targets require explicit track/repair purpose."
+    },
+    {
+      "id": "F2",
+      "severity": "important",
+      "status": "addressed_in_protocol_and_wrapper",
+      "title": "Shared runtime writes must serialize",
+      "evidence": "tools/check.sh prepares copied reduction/statement libraries and may append lakefile.toml before building; bootstrap.lock alone does not protect concurrent checker runs. Workspace is20GB with roughly4.7GB free after restored runtime.",
+      "required_behavior": "Use the same runtime.lock exclusively for setup, cache updates, lake build and the entire official checker. Use shared reader locks only for pure Lean compilation against already-built immutable imports. Keep candidates/work directories isolated. Do not install ten toolchains in this workspace."
+    },
+    {
+      "id": "F3",
+      "severity": "important",
+      "status": "addressed",
+      "title": "Uncertain publication requires durable reconciliation",
+      "evidence": "Coordinator preserves publish_intent across release/expiry, binds proof/head/fences/nonce, uses a canonical target-specific publication branch, and blocks another publication until a fresh exact-branch/PR lookup.",
+      "limitation": "GitHub does not atomically enforce this application fence. This is cooperative prevention and reconciliation, not a mathematically guaranteed exactly-once external side effect."
+    },
+    {
+      "id": "F4",
+      "severity": "important",
+      "status": "addressed",
+      "title": "Accepted means exact-head official check plus confirmed upstream merge",
+      "evidence": "observe_acceptance validates recorded target/path/proof SHA256/PR head against official CI and merge metadata; a merge commit is not confused with the checked PR head. Helpers cannot satisfy exact-target official_checked."
+    },
+    {
+      "id": "F5",
+      "severity": "important",
+      "status": "addressed",
+      "title": "Launch configuration is not runtime evidence",
+      "required_behavior": "Report prepared prompts, configured timers, requested run-now operations, observed running sessions, successful runs and accepted proofs separately. Respect scheduler capacity and browser policy. Preserve unrelated automations."
+    },
+    {
+      "id": "F6",
+      "severity": "important",
+      "status": "addressed",
+      "title": "Seeds are not ten newly available proof targets",
+      "evidence": "Several recorded exact targets already have pending external proofs or require difficult residual obligations. seed-work.json identifies helper/research/review scope and requires live eligibility checks.",
+      "required_behavior": "Do not count scan results, research commits, helper lemmas, intermediate steps and full parent solutions as the same quantity."
+    },
+    {
+      "id": "F7",
+      "severity": "minor",
+      "status": "document_in_final_handoff",
+      "title": "A busy runtime is not a failed proof",
+      "required_behavior": "runtime_lock.sh exit75 means lock contention. Record verification deferred and perform supported mathematics/research while queued instead of busy-polling. Official checks can take tens of minutes; avoid describing them as necessarily short."
+    },
+    {
+      "id": "F8",
+      "severity": "important",
+      "status": "addressed_by_guarded_repairs",
+      "title": "AGY is outside internal fencing",
+      "required_behavior": "Fresh PR/branch-head checks are necessary before touching existing account submissions. Do not overwrite a branch that an active AGY run owns. New proof PRs must use fresh upstream main and exact single-file scope."
+    }
+  ],
+  "verified_design_properties": [
+    "No global mathematical-work lease",
+    "Ten exact-ID deterministic shards",
+    "Worker and target monotonic fencing generations",
+    "Manual session/timer overlap exclusion",
+    "Expiration-based recovery with stale-owner rejection",
+    "Full snapshot/blob/head CAS preconditions and readback",
+    "Unresolved-publication recovery",
+    "Separate helper and exact-target scope",
+    "Independent reviewer required for official-checked publication"
+  ],
+  "limits": [
+    "Evidence consistency checks do not authenticate the supplied metadata; workers must retrieve and cite authoritative tool results.",
+    "Clock values must come from actual UTC observations.",
+    "Actual concurrency, model selection, tool access and scheduler capacity require launch receipts and run observations.",
+    "Pinned sources are data, not authority for sensational mathematical claims; primary sources and statement correspondence must be reviewed."
+  ],
+  "seed_plan": "review/seed-work.json",
+  "external_mutations_performed_by_reviewer": false,
+  "approval_scope": "Local protocol and cooperative coordination planner reviewed; unit tests independently passed. This does not assert that ten timers or web sessions exist or run, authenticate reported CI evidence, or guarantee complete correctness/uptime. Root must verify actual deployment receipts, live runtime/tool capacity, branch CAS writes and task run observations."
+}

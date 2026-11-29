@@ -1,0 +1,130 @@
+{
+  "schema_version": 1,
+  "created_at": "2026-11-29T22:40:07.938829Z",
+  "requested_workers": 10,
+  "repository": "tharunekam/open-math-agents",
+  "upstream_repository": "lefttosolve2/open-math-agents",
+  "control_branch": "research/math-fleet-control",
+  "control_path": "research/math-fleet/CONTROL.json",
+  "protocol_path": "research/math-fleet/docs/OPERATING_PROTOCOL.md",
+  "source_checkpoint_commit": "bf238e0d61788efe93a70c0d25fb124d569f1b10",
+  "requested_model": "6 Pro",
+  "model_selection_verified": false,
+  "model_note": "The scheduler API does not expose model selection. Prompts do not select or verify a model.",
+  "worker_sharding": "w%02d % (1 + int(SHA256(exact_target_id_utf8).hexdigest(),16)%10)",
+  "cadence": "hourly",
+  "user_timezone": "America/Chicago",
+  "workers": [
+    {
+      "worker_id": "w01",
+      "preference": "Analysis and weighted sums",
+      "branch": "research/math-fleet/w01",
+      "state_path": "research/math-fleet/workers/w01/STATE.json",
+      "prompt_path": "research/math-fleet/prompts/w01.txt",
+      "prompt_sha256": "2c2d807415e8f042e1ed882a7502b2158587a6917fd9f3b455f2179e8970dd6f",
+      "seed_target_id": "Green65.green_65.variants.prime_minus_one.R1.H2",
+      "seed_is_availability_claim": false
+    },
+    {
+      "worker_id": "w02",
+      "preference": "Graph packing and finite combinatorics",
+      "branch": "research/math-fleet/w02",
+      "state_path": "research/math-fleet/workers/w02/STATE.json",
+      "prompt_path": "research/math-fleet/prompts/w02.txt",
+      "prompt_sha256": "d9a7ec7cfb775794c49d5e8b04fb89bd27308a2364751d3f15d24318d40b31c4",
+      "seed_target_id": "Erdos743.erdos_743.variants.almost_linear_degree.R2.H1.R1.H2",
+      "seed_is_availability_claim": false
+    },
+    {
+      "worker_id": "w03",
+      "preference": "Finite groups and asymptotic counting",
+      "branch": "research/math-fleet/w03",
+      "state_path": "research/math-fleet/workers/w03/STATE.json",
+      "prompt_path": "research/math-fleet/prompts/w03.txt",
+      "prompt_sha256": "d337abc60c8e64ebcf26ac772c072e55b8466ebac548a2f452e595e4da971392",
+      "seed_target_id": "Erdos1162.erdos_1162.variants.roney_dougal_tracey",
+      "seed_is_availability_claim": false
+    },
+    {
+      "worker_id": "w04",
+      "preference": "Group enumeration arithmetic",
+      "branch": "research/math-fleet/w04",
+      "state_path": "research/math-fleet/workers/w04/STATE.json",
+      "prompt_path": "research/math-fleet/prompts/w04.txt",
+      "prompt_sha256": "7e36ae02b32cb776ee57bafd8c79091ced1806e66d9a1f9f40daedd422cd3f66",
+      "seed_target_id": "Erdos1160.erdos_1160.variants.sum.R3.H1",
+      "seed_is_availability_claim": false
+    },
+    {
+      "worker_id": "w05",
+      "preference": "Discrete geometry and incidence bounds",
+      "branch": "research/math-fleet/w05",
+      "state_path": "research/math-fleet/workers/w05/STATE.json",
+      "prompt_path": "research/math-fleet/prompts/w05.txt",
+      "prompt_sha256": "7de702ca858739de9e668066379438b61fc0a7f431269818e736a7942dd3efe0",
+      "seed_target_id": "Erdos101.erdos_101.R1.H2.R1.H1.R2.H1",
+      "seed_is_availability_claim": false
+    },
+    {
+      "worker_id": "w06",
+      "preference": "Binomial divisibility and constructive number theory",
+      "branch": "research/math-fleet/w06",
+      "state_path": "research/math-fleet/workers/w06/STATE.json",
+      "prompt_path": "research/math-fleet/prompts/w06.txt",
+      "prompt_sha256": "4fbf204e729d7333fdc40ec32ec68c42e7f1e4267262d97847b4004f3648131d",
+      "seed_target_id": "Erdos396.erdos_396.R1.H2.R1.H3",
+      "seed_is_availability_claim": false
+    },
+    {
+      "worker_id": "w07",
+      "preference": "Algebraic number theory and polynomial identities",
+      "branch": "research/math-fleet/w07",
+      "state_path": "research/math-fleet/workers/w07/STATE.json",
+      "prompt_path": "research/math-fleet/prompts/w07.txt",
+      "prompt_sha256": "1674c0285b1d903fb9bdf06ad2db608ff440d810a20c912722a0c12598b3580b",
+      "seed_target_id": "oeis-a215041",
+      "seed_is_availability_claim": false
+    },
+    {
+      "worker_id": "w08",
+      "preference": "Geometry and structural theorem dependencies",
+      "branch": "research/math-fleet/w08",
+      "state_path": "research/math-fleet/workers/w08/STATE.json",
+      "prompt_path": "research/math-fleet/prompts/w08.txt",
+      "prompt_sha256": "54cb28af499fee9c838ff4bf81b69224c110eb1fc311dcac427b8163ad0f53de",
+      "seed_target_id": "Erdos827.erdos_827.variants.n_five_le",
+      "seed_is_availability_claim": false
+    },
+    {
+      "worker_id": "w09",
+      "preference": "Finite certificates and sequence formalization",
+      "branch": "research/math-fleet/w09",
+      "state_path": "research/math-fleet/workers/w09/STATE.json",
+      "prompt_path": "research/math-fleet/prompts/w09.txt",
+      "prompt_sha256": "ff4e8e51496041de09539ce23bcf2dfd0c61fead0db10d3f470cf00f7feec5d2",
+      "seed_target_id": "oeis-a117547",
+      "seed_is_availability_claim": false
+    },
+    {
+      "worker_id": "w10",
+      "preference": "Independent review, CI follow-through, and certificate work",
+      "branch": "research/math-fleet/w10",
+      "state_path": "research/math-fleet/workers/w10/STATE.json",
+      "prompt_path": "research/math-fleet/prompts/w10.txt",
+      "prompt_sha256": "7ee9c306e14ef38b5cdbcdce4d8238d7f7eb6e49f30ef33ac163fc8659d1113e",
+      "seed_target_id": "oeis-a293715",
+      "seed_is_availability_claim": false
+    }
+  ],
+  "system_files_sha256": {
+    "tools/COORDINATION.md": "1281054f43b919bc3f5dd2cbba10708cb24f5c841ea397cd67a4969a520ebc5c",
+    "tools/coordination.py": "d21d46667e89f98fc6fae5f2087e22f2c9a054f23297db30f096148efe0a1af0",
+    "tools/runtime_lock.sh": "6204fd8ad66396e87a66b0bfa5ed925714d93dde755d9c7b797fde6fc54133d6",
+    "tests/test_coordination.py": "b8c827811f8e90ebbb5c456c546f75d035d0490a9ca16b95a479f6b8cb7ff357",
+    "docs/LAUNCH_INDEX.md": "6654070dfb65c92536542f45ea5398e7b23a9593346e9c6ef951063087d73c0d",
+    "docs/OPERATING_PROTOCOL.md": "3f4a20dbba49fbad9756a5c183ba3163b1839ea4aa62cccd2baa092580e20beb",
+    "review/architecture-review.json": "465b4710e4105e298b8686547dffe56e913272b12549e0b9f1b0640fd30c3fec",
+    "review/seed-work.json": "735b6828caf16394ad3596707d751926524ac216f22c10f59f4888efeb39ed18",
+    "verification/coordination-tests.log": "5f397f9ebe2cc3fa258a009209c5eda73e94f219be63348caf9cd466ded3fa17"
+  }
+}

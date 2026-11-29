@@ -1,0 +1,40 @@
+{
+  "schema_version": 1,
+  "worker_id": "w06",
+  "updated_at": "2026-11-29T22:40:07.938829Z",
+  "status": "ready_unclaimed",
+  "active_run": null,
+  "active_target": null,
+  "control_branch": "research/math-fleet-control",
+  "research_branch": "research/math-fleet/w06",
+  "seed": {
+    "worker_id": "w06",
+    "preference": "Binomial divisibility and constructive number theory",
+    "seed_target_id": "Erdos396.erdos_396.R1.H2.R1.H3",
+    "default_owner_verified": "w06",
+    "seed_kind": "continue_verified_research",
+    "live_availability_verified": false,
+    "external_claim_held": false,
+    "first_action": "Start from the two already verified PrimePowerExclusion lemmas and inspect the exact remaining reduction target. Pursue a constructive route or a useful stronger necessary condition with a precise bridge to the target; prove the next finite/valuation obligation in Lean. Reuse the checked helper hashes instead of re-proving them or rerunning the exhausted 100001-endpoint search.",
+    "required_output": "A material proof/review/research artifact with exact scope, checked evidence where available, committed checkpoint, and concrete next action; status-only scans are insufficient when useful work remains.",
+    "caveats": [
+      "No full Erdős396 solution or witness was obtained.",
+      "The earlier R4.H2 assessment identified the residual existence core.",
+      "A necessary exclusion is not sufficient for witness existence."
+    ],
+    "first_finishable_obligation": {
+      "status": "paper-level derivation supplied; not yet Lean-verified",
+      "statement": "For p prime and p != 2, e>0, j<=k<n, 2*k<p, p^e divides n-j, and n.descFactorial(k+1) divides n.centralBinom, prove p^e*(p^e+1) <= 2*(n-j).",
+      "route": "Write n-j=p^e*q. Negation of the desired bound gives2*q < p^e+1. Since p^e is odd and2*q is even,2*q <= p^e-1. Together with2*j<p<=p^e and j<=n this implies2*n < p^(2*e), contradicting the already verified no_dvd_of_prime_power_offset lemma.",
+      "scope": "A stronger necessary obstruction; it does not produce a witness or solve the parent problem.",
+      "novelty_claim": false,
+      "prior_context": "The stronger inequality was noted on paper in the previous full-sieve checkpoint, but the recovered verified file only formalizes the weaker2*n bound."
+    }
+  },
+  "source_checkpoint": "research/hourly-lean/STATE.json at research/lean-hourly-20261129",
+  "evidence": {
+    "new_exact_proofs_accepted": 0,
+    "new_submissions": 0
+  },
+  "next_action": "Start from the two already verified PrimePowerExclusion lemmas and inspect the exact remaining reduction target. Pursue a constructive route or a useful stronger necessary condition with a precise bridge to the target; prove the next finite/valuation obligation in Lean. Reuse the checked helper hashes instead of re-proving them or rerunning the exhausted 100001-endpoint search."
+}
