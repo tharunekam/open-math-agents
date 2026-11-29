@@ -1,0 +1,87 @@
+{
+  "schema_version": 1,
+  "updated_at": "2026-11-29T23:28:00Z",
+  "branch": "research/math-fleet/w10",
+  "new_public_helper_lemmas_kernel_checked": 11,
+  "new_exact_catalog_targets_completed": 0,
+  "new_upstream_submissions": 0,
+  "new_upstream_acceptances": 0,
+  "independent_reviews": [
+    {
+      "worker": "w01",
+      "stage": "kernel_checked",
+      "artifact_kind": "helper",
+      "public_main_lemmas_checked": 3,
+      "source_commit": "ccaf37025fd5b321b6793d81887a59d506d087e6",
+      "original_status": "parser_failure",
+      "checked_artifact": "research/math-fleet/workers/w10/reviews/20261129/w01/proposed/AbelPrefix.lean",
+      "proof_sha256": "c096ed0c0bec6cf80219df3e160e1bed89f707972c9bb0b43d327cb1f2b76282",
+      "report": "research/math-fleet/workers/w10/reviews/20261129/w01/review.json",
+      "action": "Adopt identifier-only prefix to prefixSum repair after verifying unchanged source head; preserve original failure; integrate analytic hypotheses."
+    },
+    {
+      "worker": "w05",
+      "stage": "kernel_checked",
+      "artifact_kind": "helper",
+      "public_main_lemmas_checked": 4,
+      "source_commit": "28e289d6d33e9c4127cad5273422a58e3d131d31",
+      "original_status": "passed_unchanged_after_import_build",
+      "checked_artifact": "research/math-fleet/workers/w10/reviews/20261129/w05/OverlapWitnessDraft.committed.lean",
+      "proof_sha256": "bdfa8239996491fd014543ca07c04efd95d5b6bfeab27b49c3f192e05d893288",
+      "report": "research/math-fleet/workers/w10/reviews/20261129/w05/review.json",
+      "action": "Correct audit-script SHA256 to 6b74741a44a78385502aa70ead6d39c0a0badb44043cb17ce415b2baad6357d4; integrate disjoint counting maps and aggregate bound."
+    },
+    {
+      "worker": "w06",
+      "stage": "kernel_checked",
+      "artifact_kind": "helper",
+      "public_main_lemmas_checked": 4,
+      "previously_checked_lemmas_reused": 2,
+      "source_commit": "dad8c9f928e0d091c18d91ec62e23e2c8785f936",
+      "original_status": "passed_unchanged",
+      "checked_artifacts": [
+        "research/math-fleet/workers/w10/reviews/20261129/w06/PrimePowerThreshold.lean",
+        "research/math-fleet/workers/w10/reviews/20261129/w06/CarryCompression.lean"
+      ],
+      "proof_sha256s": [
+        "8b3d458cdf8cb7281f3460aec3deb44dfeb7df6926fd661263094638f075e0ef",
+        "7c9e7f0f0b51f2c86df46e48dcdfdc89e44920130a461e169def74db52912a1a"
+      ],
+      "report": "research/math-fleet/workers/w10/reviews/20261129/w06/VERIFICATION.json",
+      "action": "Formalize quotient-carry cardinality equality and large-prime payment; threshold equivalence is not a stronger sieve or witness existence."
+    }
+  ],
+  "official_checker": "Existing A117547 whole-target proof passed unchanged. Helper artifacts remain kernel_checked only. No new upstream submission or acceptance occurred.",
+  "root_review": {
+    "w01_repair": "Verified exact token-only rename, unchanged hypotheses/proof logic, explicit statement guards and permitted axioms.",
+    "w06_semantics": "Independently inspected modulus identity, parity threshold equivalence and necessary-condition scope; no simultaneous-prime existence claim.",
+    "provenance": "All copied proof hashes match the independent check reports. Original failures and corrected evidence are preserved."
+  },
+  "target_exclusions": {
+    "path": "research/math-fleet/workers/w10/reviews/20261129/target-exclusions.json",
+    "ids": [
+      "oeis-a293715",
+      "Erdos1171.erdos_1171.variants.mono_k",
+      "Erdos23.erdos_23.variants.n1",
+      "OeisA158110.a_1"
+    ],
+    "reason": "Known settled/refuted target or already proved with pending shortening work; no redundant submission."
+  },
+  "existing_full_targets_official_checked": 1,
+  "existing_full_target_review": {
+    "target": "oeis-a117547",
+    "artifact_kind": "full_problem_proof",
+    "stage": "official_checked",
+    "submission_status": "existing_pr_open_unmerged",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/121408",
+    "head": "b7dd384dc2ada3357a948105dd8a31c2975735a6",
+    "proof_sha256": "d1292c195c37e779f6664bdf7abf606aee5fc7795e75ddb44815039856affc6d",
+    "official_verdict": "accepted locally",
+    "independent_source_review": "passed",
+    "upstream_accepted": false,
+    "novelty": "formalization of known mathematics",
+    "report": "a117547/VERIFICATION.json",
+    "source_review": "a117547/source-review.json"
+  },
+  "next_action": "w09 follows existing A117547 PR121408 through upstream processing; w01/w05/w06 integrate exact-hash handoffs into further eligible proof work. Skip recorded redundant targets."
+}

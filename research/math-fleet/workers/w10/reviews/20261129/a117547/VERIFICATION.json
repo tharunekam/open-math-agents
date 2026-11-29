@@ -1,0 +1,277 @@
+{
+  "schema_version": 1,
+  "reviewer": "independent w10 review delegated to fleet_coordination",
+  "review_completed_at_utc": "2026-11-29T23:26:17.099513+00:00",
+  "classification": {
+    "artifact_kind": "full_problem_proof",
+    "mathematical_novelty": "formalization_of_known_mathematics",
+    "verification_status": "official_checked",
+    "submission_status": "open_unmerged",
+    "upstream_accepted_result": false,
+    "full_target_locally_verified": true
+  },
+  "source": {
+    "repository": "tharunekam/open-math-agents",
+    "branch": "oma/oeis-a117547",
+    "head_commit": "b7dd384dc2ada3357a948105dd8a31c2975735a6",
+    "path": "proofs/oeis-a117547.lean",
+    "git_blob_sha": "457ab28600f8b8555ff48af966885ffbe0261775",
+    "sha256": "d1292c195c37e779f6664bdf7abf606aee5fc7795e75ddb44815039856affc6d",
+    "bytes": 46075,
+    "lines": 1053,
+    "unchanged_from_committed_blob": true,
+    "post_check_head_readback_utc": "2026-11-29T23:24:50Z"
+  },
+  "pull_request": {
+    "repository": "lefttosolve2/open-math-agents",
+    "number": 121408,
+    "url": "https://github.com/lefttosolve2/open-math-agents/pull/121408",
+    "state": "open",
+    "merged": false
+  },
+  "checker": {
+    "policy_commit": "e355f631cb160e48c9a4ade0e6c6dee0123a8437",
+    "unmodified_official_check_script": true,
+    "unmodified_current_lint": true,
+    "current_policy_data_and_target_bytes_verified": true,
+    "invocation": "bash tools/check.sh proofs/oeis-a117547.lean /workspace/scratch/4b675341ef51/proof-work/review-a117547-20261129/official-verdict.json",
+    "isolated_staging_directory": "/workspace/scratch/4b675341ef51/proof-work/review-a117547-20261129",
+    "runtime_lock": "exclusive /workspace/scratch/4b675341ef51/lean-runtime",
+    "complete_output_capture": "Isolated PATH adapter delegates all lake arguments to the actual Lake binary, tees stdout/stderr, and preserves exit status. Official checker and proof were not edited.",
+    "exit_code": 0,
+    "verdict": {
+      "file": "proofs/oeis-a117547.lean",
+      "type": "proof",
+      "problem": "oeis-a117547",
+      "ok": true,
+      "kind": "open",
+      "polarity": "proof",
+      "theorem": "OMA.solution",
+      "imports": "OMAStatements.S_oeis_a117547",
+      "errors": [],
+      "target": "type_of% @OMA.S_oeis_a117547.main",
+      "decl": "OMA.S_oeis_a117547.main",
+      "prerequisite": "statements/oeis-a117547.lean",
+      "verdict": "accepted",
+      "reason": "kernel accepted; axioms within propext, Classical.choice, Quot.sound",
+      "log": "OMASubmission_15.lean:269:39: warning: This simp argument is unused:\n  Pell.xn_one\n\nHint: Omit it from the simp argument list.\n  [apply] simp only [Pell.yn_succ, xn_succ8, Pell.yn_one, Pell.xn_zero, Pell.yn_zero]\n\nNote: This linter can be disabled with `set_option linter.unusedSimpArgs false`\nOMASubmission_15.lean:269:52: warning: This simp argument is unused:\n  Pell.yn_one\n\nHint: Omit it from the simp argument list.\n  [apply] simp only [Pell.yn_succ, xn_succ8, Pell.xn_one, Pell.xn_zero, Pell.yn_zero]\n\nNote: This linter can be disabled with `set_option linter.unusedSimpArgs false`\n'OMA.solution' depends on axioms: [propext, Classical.choice, Quot.sound]"
+    },
+    "finished_at_utc": "2026-11-29T23:23:48Z"
+  },
+  "statement_guard": {
+    "exact_appended_text": "\nexample : type_of% @_root_.OMA.S_oeis_a117547.main := _root_.OMA.solution\n#print axioms OMA.solution\n",
+    "guarded_bytes_equal_original_plus_exact_guard": true,
+    "target": "_root_.OMA.S_oeis_a117547.main",
+    "proved_theorem": "_root_.OMA.solution",
+    "additional_assumptions": []
+  },
+  "axiom_audit": {
+    "theorem": "OMA.solution",
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "forbidden_axioms": [],
+    "sorryAx_present": false,
+    "imported_statement_contains_placeholder": true,
+    "placeholder_not_in_final_theorem_dependencies": true
+  },
+  "runtime": {
+    "lean_version": "4.33.1",
+    "lean_commit": "819816b2e0a3bf405af45ae5c7af2491d8f5bee6",
+    "formal_conjectures_commit": "9097e2f90e66d2f6244209cb1c07f7120d17ec53",
+    "mathlib_commit": "0df444a360eaa60ab8c11dca51a86af692955474",
+    "mutations": "The official checker added the OMAStatements library stanza and copied/built the exact current target statement. Existing OMAReductions configuration and pinned commits were retained. Before/after lakefile snapshots are preserved.",
+    "lock_released": true
+  },
+  "semantic_scope": {
+    "sequence": "Increasing enumeration with offset 1 of natural k such that 2*k^2+1 is a perfect power of exponent at least 2. The first term is k=0.",
+    "complete_conclusion": [
+      "For every natural n>5, a(n)=6*a(n-1)-a(n-2), interpreted over integers.",
+      "The formal generating function equals x^2*(2-x-52*x^2+9*x^3)/(1-6*x+x^2), expressed as a denominator-cleared power-series identity."
+    ],
+    "proof_shape": "The proof inlines reduction R1, proves both Diophantine hypotheses sol_h1 and sol_h2, and applies the reduction to produce OMA.solution with no unproved assumptions.",
+    "not_claimed": [
+      "a new mathematical discovery",
+      "an upstream merge",
+      "a CI success associated with the GitHub PR head"
+    ]
+  },
+  "source_fidelity": {
+    "primary_sequence_url": "https://oeis.org/A117547",
+    "secondary_related_sequence_url": "https://oeis.org/A075114",
+    "known_prior_result": {
+      "author": "Liqun Tao",
+      "title": "A Note on Two Diophantine Equations",
+      "journal": "Applied Mathematical Sciences 6 (2012), 6665-6671",
+      "theorem": "Theorem 4",
+      "url": "https://www.m-hikari.com/ams/ams-2012/ams-133-136-2012/taoAMS133-136-2012-2.pdf",
+      "reviewed_by": "fleet_review; see independent source audit"
+    }
+  },
+  "warnings": [
+    "Two unused simp arguments at source line 269 (Pell.xn_one and Pell.yn_one); harmless.",
+    "The imported target statement warns that its declaration uses sorry; the final theorem axiom audit excludes sorryAx."
+  ],
+  "ci": {
+    "observed_at_utc": "2026-11-29T23:24:50Z",
+    "pr": {
+      "number": 121408,
+      "url": "https://github.com/lefttosolve2/open-math-agents/pull/121408",
+      "head": "b7dd384dc2ada3357a948105dd8a31c2975735a6",
+      "head_repository": "tharunekam/open-math-agents",
+      "head_branch": "oma/oeis-a117547",
+      "state": "open",
+      "merged": false,
+      "draft": false,
+      "mergeable": null,
+      "mergeable_state": "unknown",
+      "comments": 0,
+      "review_comments": 0,
+      "labels": [],
+      "author_association": "NONE",
+      "updated_at": "2026-11-29T21:48:20Z"
+    },
+    "actions_exact_head_all_events": {
+      "total_count": 0,
+      "workflow_runs": []
+    },
+    "check_runs": {
+      "total_count": 0,
+      "check_runs": []
+    },
+    "commit_status": {
+      "state": "pending",
+      "total_count": 0,
+      "sha": "b7dd384dc2ada3357a948105dd8a31c2975735a6",
+      "statuses": []
+    },
+    "exact_current_main_proof_path_lookup": {
+      "commit": "e355f631cb160e48c9a4ade0e6c6dee0123a8437",
+      "path": "proofs/oeis-a117547.lean",
+      "http_status": 404
+    },
+    "interpretation": "No exact-head upstream CI result was available. Current upstream supports both PR-triggered check-proof and scheduled main-branch batch checking. An empty head-specific run list does not prove a broken proof or a disabled repository. The precise processing blocker for this PR is not established."
+  },
+  "repair_recommendations": [
+    "No Lean proof repair is needed for this exact source at the verified pins and current policy.",
+    "Preserve the exact proof/head binding when recording local evidence.",
+    "Follow the existing PR and upstream checker/merger queue; do not create a duplicate submission.",
+    "The precise reason no exact-head upstream CI result is visible is unknown. A maintainer or authorized workflow operator can reconcile scheduled batch artifacts and PR workflow processing."
+  ],
+  "remote_mutations_performed": false,
+  "files": {
+    "data/catalog.json": {
+      "git_blob_sha": "dfdf3b5d704e110e83e6559721093cfcd7b338d3",
+      "sha256": "ecb4877fc0a9c2e52f39d7cc76260a4a6370ce9fb2335839422d1422086a357f",
+      "bytes": 3584589
+    },
+    "data/extra.json": {
+      "git_blob_sha": "59b2553869490d189666e27e2829ef474745ade8",
+      "sha256": "e48871bb7f1b00596561f85b02328f17b5991562b57fbbd0fe9cc932d7a56a0a",
+      "bytes": 444626
+    },
+    "data/extra2.json": {
+      "git_blob_sha": "a33e4e9b343c96ce37932644722ab4da95956c77",
+      "sha256": "d85c52385b56273779f8a604937baa91146000713cdc61dbe7c27d3895c04a7b",
+      "bytes": 12249106
+    },
+    "data/extra3.json.gz": {
+      "git_blob_sha": "7668ef6da2e272c866a4a99fba4a81da7de9c635",
+      "sha256": "4e11e7ac496237d2d45725701ddd92ea9cf95a5b8938934182d0796018724a84",
+      "bytes": 14029524
+    },
+    "data/placeholders.json": {
+      "git_blob_sha": "c7e3a90b0b2fa2534c58799709dbd2416c98ab3a",
+      "sha256": "98184f51c141da93a807c219b9a73241229e1c4ef1ec610260dbd4278b18be50",
+      "bytes": 16891
+    },
+    "statements/oeis-a117547.lean": {
+      "git_blob_sha": "0cceed1128815d6c07c197dd8e87c888cdde35ef",
+      "sha256": "e3311ac9d882a70764175a1e5a80028e92451226aec03939fc667f7dffb43f67",
+      "bytes": 2161
+    },
+    "references/oeis-a117547.R1.lean": {
+      "git_blob_sha": "979e1eb7709f035b4b314adf57aed9afde6204be",
+      "sha256": "319c66fb55128d807858e74e1f6e1b426a268ebf86c8979586895ba5bf761e44",
+      "bytes": 13783
+    },
+    "tools/check.sh": {
+      "git_blob_sha": "0863c4994bab16c572c45e96c10ce850144e9a47",
+      "sha256": "566f63c7c34f4541181ffa8a3a7bd2705dd59641b08555f93875abc3300124a6",
+      "bytes": 7453
+    },
+    "tools/lint.py": {
+      "git_blob_sha": "914bb07844255fbc60d56444be5cb9542ddf0823",
+      "sha256": "6dcf3edf50353063d982d6f9b54bdfa86bb8ef4772e8df2d0a86ec09302348ee",
+      "bytes": 31238
+    },
+    "proofs/oeis-a117547.lean": {
+      "sha256": "d1292c195c37e779f6664bdf7abf606aee5fc7795e75ddb44815039856affc6d",
+      "bytes": 46075,
+      "git_blob_sha": "457ab28600f8b8555ff48af966885ffbe0261775",
+      "lines": 1053
+    },
+    "official-guarded-submission.lean": {
+      "sha256": "28a3beb3ca3248870221d9288c90b79ad991e5a88d2cf54cb53cfdfc23820832",
+      "bytes": 46177
+    },
+    "official-verdict.json": {
+      "sha256": "d1bf2b3c5b454508e649d1d38488633e550608838d767b1f2c68e6057f42e081",
+      "bytes": 1135
+    },
+    "official-build.full.log": {
+      "sha256": "7d242c4832dc553a3ea98779875339c741ba719675c0df134f3243c153b5c965",
+      "bytes": 173
+    },
+    "official-lean.full.log": {
+      "sha256": "870a2b03f9cd4d90aa0dae12e9977abfa0913e090a14010a6a738294479e8c8b",
+      "bytes": 662
+    },
+    "official-checker.stdout.log": {
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    "lint.json": {
+      "sha256": "334979254a37ffe03c7c2c2ffa6ea12cdac057c90dbb551be2ebac262c9a4f83",
+      "bytes": 344
+    },
+    "runtime-before.log": {
+      "sha256": "4f1473a3084cab79dadddb5bc54aa9338f93dacc8c63a0d7d4e11a4ad2d3c8ed",
+      "bytes": 209
+    },
+    "lake-invocations.log": {
+      "sha256": "61395224331d4a8ed5be8712b84927c16e432a3a71dea9f4f91683cf86754c50",
+      "bytes": 156
+    },
+    "runtime-lakefile.before.toml": {
+      "sha256": "ce57c8faadfb689a04b7122efbbd4f3878cf93d90e02f11a645ad8c42bfb7107",
+      "bytes": 2474
+    },
+    "runtime-lakefile.after.toml": {
+      "sha256": "ea5184da9e1c6c127a7fda214a211f4b68b43a0ecef5a31013d71089fade775f",
+      "bytes": 2539
+    },
+    "ci-final-snapshot.json": {
+      "sha256": "fd02e7ab4418929132368c2e31794acd37577fc736433f3b47b0f1836612ede5",
+      "bytes": 1356
+    },
+    "check-proof.yml": {
+      "sha256": "d54aad9353af153e01b1475f1ddc67f78912a7be6299bf2464f7ce9883fb511b",
+      "bytes": 9146
+    },
+    "batch-check.yml": {
+      "sha256": "18454f37e2a661d3624032a4f9b7948fb1e837b74b89975ffebac00ba8fcc433",
+      "bytes": 42829
+    },
+    "instrumentation/bin/lake": {
+      "sha256": "2265677fe6cf5d0eaef4fb763f7c5cd261dbb2a8101350d9787853b2b4a5474c",
+      "bytes": 947
+    },
+    "run-official.sh": {
+      "sha256": "bb63d40fc048cfe25d51e14ebe72935e1b236c6b8b266d10a356111ac4d9f89c",
+      "bytes": 1012
+    }
+  }
+}

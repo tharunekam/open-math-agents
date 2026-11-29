@@ -1,0 +1,200 @@
+{
+  "schema_version": 1,
+  "reviewed_at": "2026-11-29T23:11:31.186357+00:00",
+  "reviewer": "/root/fleet_w01_abel_proof",
+  "review_kind": "independent verification of scheduled w01 artifact with isolated parser repair",
+  "repository": "tharunekam/open-math-agents",
+  "source_branch": "research/math-fleet/w01",
+  "source_commit": "ccaf37025fd5b321b6793d81887a59d506d087e6",
+  "source_path": "research/math-fleet/workers/w01/green65/AbelPrefix.lean",
+  "source_blob_sha": "9710170d967416acf21d0c98fe6429c28d466901",
+  "original_status": "does_not_compile",
+  "original_check": {
+    "source_commit": "ccaf37025fd5b321b6793d81887a59d506d087e6",
+    "file": "/workspace/scratch/4b675341ef51/proof-work/review-w01-20261129/original/AbelPrefix.lean",
+    "sha256": "056f6fb4a3b7252063caf48e432a081e4d4078098a81a03e1809ef5f293d0c53",
+    "command": [
+      "bash",
+      "/workspace/scratch/4b675341ef51/parallel-system/tools/runtime_lock.sh",
+      "shared",
+      "/workspace/scratch/4b675341ef51/lean-runtime",
+      "--",
+      "/workspace/scratch/4b675341ef51/lean-runtime/lean-4.33.1-linux/bin/lake",
+      "env",
+      "lean",
+      "/workspace/scratch/4b675341ef51/proof-work/review-w01-20261129/original/AbelPrefix.lean"
+    ],
+    "cwd": "/workspace/scratch/4b675341ef51/lean-runtime/formal-conjectures",
+    "started_at": "2026-11-29T23:08:16.919256+00:00",
+    "finished_at": "2026-11-29T23:08:51.596391+00:00",
+    "exit_code": 1,
+    "log_sha256": "a69ece8587e881888174c9ed029955d4139883fbcf26b27c9e54cf2383a08a03"
+  },
+  "proposed_status": "helper_kernel_checked",
+  "proposed_check": {
+    "source_commit": "ccaf37025fd5b321b6793d81887a59d506d087e6",
+    "file": "/workspace/scratch/4b675341ef51/proof-work/review-w01-20261129/proposed/AbelPrefix.lean",
+    "sha256": "c096ed0c0bec6cf80219df3e160e1bed89f707972c9bb0b43d327cb1f2b76282",
+    "command": [
+      "bash",
+      "/workspace/scratch/4b675341ef51/parallel-system/tools/runtime_lock.sh",
+      "shared",
+      "/workspace/scratch/4b675341ef51/lean-runtime",
+      "--",
+      "/workspace/scratch/4b675341ef51/lean-runtime/lean-4.33.1-linux/bin/lake",
+      "env",
+      "lean",
+      "/workspace/scratch/4b675341ef51/proof-work/review-w01-20261129/proposed/AbelPrefix.lean"
+    ],
+    "cwd": "/workspace/scratch/4b675341ef51/lean-runtime/formal-conjectures",
+    "started_at": "2026-11-29T23:09:19.302518+00:00",
+    "finished_at": "2026-11-29T23:09:48.645530+00:00",
+    "exit_code": 0,
+    "log_sha256": "3af9c999001cc38ea7a0ed97a1321169d1588b48fb6d8c320f3e780bb1da6781"
+  },
+  "statement_guard_check": {
+    "source_commit": "ccaf37025fd5b321b6793d81887a59d506d087e6",
+    "file": "/workspace/scratch/4b675341ef51/proof-work/review-w01-20261129/AbelPrefixAudit.lean",
+    "sha256": "1d6e112be2ac9b25f76f1ae155957c568d1c906c1119eefcbaba01552ae9caa7",
+    "command": [
+      "bash",
+      "/workspace/scratch/4b675341ef51/parallel-system/tools/runtime_lock.sh",
+      "shared",
+      "/workspace/scratch/4b675341ef51/lean-runtime",
+      "--",
+      "/workspace/scratch/4b675341ef51/lean-runtime/lean-4.33.1-linux/bin/lake",
+      "env",
+      "lean",
+      "/workspace/scratch/4b675341ef51/proof-work/review-w01-20261129/AbelPrefixAudit.lean"
+    ],
+    "cwd": "/workspace/scratch/4b675341ef51/lean-runtime/formal-conjectures",
+    "started_at": "2026-11-29T23:10:18.394827+00:00",
+    "finished_at": "2026-11-29T23:10:28.708919+00:00",
+    "exit_code": 0,
+    "log_sha256": "991a11b553207c1d72eb7e67136d76acad5be1c08e232ebe8ffe980f3dece562"
+  },
+  "repair": {
+    "kind": "identifier rename only",
+    "from": "prefix",
+    "to": "prefixSum",
+    "cause": "prefix is a reserved Lean parser token",
+    "proof_logic_changed": false,
+    "hypotheses_changed": false
+  },
+  "artifact_kind": "conditional finite Abel helper",
+  "exact_target": "Green65.green_65.variants.prime_minus_one.R1.H2",
+  "exact_target_proved": false,
+  "official_checker_run": false,
+  "new_submission": false,
+  "remote_mutations": false,
+  "full_green65_solved": false,
+  "runtime": {
+    "lean": "Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)",
+    "formal_conjectures_commit": "9097e2f90e66d2f6244209cb1c07f7120d17ec53",
+    "mathlib_commit": "0df444a360eaa60ab8c11dca51a86af692955474",
+    "formal_conjectures_tracked_status": " M lakefile.toml\n",
+    "mathlib_tracked_status": "",
+    "lakefile_diff": "diff --git a/lakefile.toml b/lakefile.toml\nindex 6074744..386848f 100644\n--- a/lakefile.toml\n+++ b/lakefile.toml\n@@ -70,3 +70,7 @@ srcDir = \"scripts\"\n root = \"extract_names\"\n exeName = \"extract_names\"\n supportInterpreter = true\n+\n+[[lean_lib]]\n+name = \"OMAReductions\"\n+globs = [\"OMAReductions.+\"]\n"
+  },
+  "statement_guards": {
+    "all_main_theorems_checked": true,
+    "prefix_definition_unfolded": true,
+    "unconditional_identity": "Research.Green65.abel_identity",
+    "active_jump_bound": "Research.Green65.weighted_prefix_bound",
+    "capped_bound": "Research.Green65.capped_weight_bound"
+  },
+  "axioms": {
+    "Research.Green65.abel_identity": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Research.Green65.weighted_prefix_bound": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Research.Green65.capped_weight_bound": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
+  },
+  "sorry_ax_present": false,
+  "semantic_review": {
+    "passed": true,
+    "notes": [
+      "Prefix sums are exactly sums over Finset.range; guard statements write them explicitly.",
+      "The Abel identity is unconditional and includes n=0.",
+      "The active-jump theorem assumes global Antitone w, nonnegative sentinel w n, and bounds only at the endpoint and active jumps.",
+      "The capped theorem assumes m<=n, nonnegative antitone weights, nonnegative B and C, prefix bounds on every k in [m,n], and termwise bounds on i<m.",
+      "The capped proof uses v i=w(max i m); early jumps vanish and the correction is supported on i<m.",
+      "The statements allow n=0, m=0, and m=n without extra positivity assumptions.",
+      "No analytic exponential-sum estimate, zero-support theorem, source equivalence, or exact Green65 obligation is proved.",
+      "The identity and transfer are known mathematics; no novelty claim."
+    ]
+  },
+  "warnings": [
+    "One unused-tactic linter warning: the existing change tactic is redundant. It does not affect kernel acceptance.",
+    "The original failed source must not be labelled compiled. Promotion must refer to the proposed repaired bytes and matching hash.",
+    "The original failed compile printed an axiom line after parser errors; it is not successful verification evidence."
+  ],
+  "artifacts": [
+    {
+      "path": "/workspace/scratch/4b675341ef51/proof-work/review-w01-20261129/original/AbelPrefix.lean",
+      "relative_path": "original/AbelPrefix.lean",
+      "bytes": 4623,
+      "sha256": "056f6fb4a3b7252063caf48e432a081e4d4078098a81a03e1809ef5f293d0c53",
+      "git_blob_sha": "9710170d967416acf21d0c98fe6429c28d466901"
+    },
+    {
+      "path": "/workspace/scratch/4b675341ef51/proof-work/review-w01-20261129/proposed/AbelPrefix.lean",
+      "relative_path": "proposed/AbelPrefix.lean",
+      "bytes": 4671,
+      "sha256": "c096ed0c0bec6cf80219df3e160e1bed89f707972c9bb0b43d327cb1f2b76282",
+      "git_blob_sha": "59468fa5ed7a7abd078874656dcc62c3b1040637"
+    },
+    {
+      "path": "/workspace/scratch/4b675341ef51/proof-work/review-w01-20261129/AbelPrefixAudit.lean",
+      "relative_path": "AbelPrefixAudit.lean",
+      "bytes": 6027,
+      "sha256": "1d6e112be2ac9b25f76f1ae155957c568d1c906c1119eefcbaba01552ae9caa7",
+      "git_blob_sha": "8134962130b4e17cdb29e93333dd0312621e0887"
+    },
+    {
+      "path": "/workspace/scratch/4b675341ef51/proof-work/review-w01-20261129/original-lean.log",
+      "relative_path": "original-lean.log",
+      "bytes": 2994,
+      "sha256": "a69ece8587e881888174c9ed029955d4139883fbcf26b27c9e54cf2383a08a03",
+      "git_blob_sha": "7830a14d5bcfc9ef863ae0b743e306cd1766360c"
+    },
+    {
+      "path": "/workspace/scratch/4b675341ef51/proof-work/review-w01-20261129/proposed-lean.log",
+      "relative_path": "proposed-lean.log",
+      "bytes": 468,
+      "sha256": "3af9c999001cc38ea7a0ed97a1321169d1588b48fb6d8c320f3e780bb1da6781",
+      "git_blob_sha": "361f7c6be11269a76c2adeaf90dd336fed946067"
+    },
+    {
+      "path": "/workspace/scratch/4b675341ef51/proof-work/review-w01-20261129/guard-lean.log",
+      "relative_path": "guard-lean.log",
+      "bytes": 754,
+      "sha256": "991a11b553207c1d72eb7e67136d76acad5be1c08e232ebe8ffe980f3dece562",
+      "git_blob_sha": "13e96531abfeb64eb6103e1da89c5ec441e5bd1e"
+    },
+    {
+      "path": "/workspace/scratch/4b675341ef51/proof-work/review-w01-20261129/proposed-repair.diff",
+      "relative_path": "proposed-repair.diff",
+      "bytes": 3172,
+      "sha256": "ba251cebc7b700b2d581a2ecd61778885a0ada688bb3277b83133e280d3c84a6",
+      "git_blob_sha": "af2fd6d0414ee9f691c6b12617ea81ffe5ea3209"
+    },
+    {
+      "path": "/workspace/scratch/4b675341ef51/proof-work/review-w01-20261129/runtime-pins.json",
+      "relative_path": "runtime-pins.json",
+      "bytes": 696,
+      "sha256": "5a3713036186710b3352fb7f52871fc9e12c95629d7c41f218b85201970bdb3f",
+      "git_blob_sha": "9277271063296cff5c9376fed1c0f3e350adb6f3"
+    }
+  ]
+}

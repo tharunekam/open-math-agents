@@ -1,0 +1,197 @@
+{
+  "schema_version": 1,
+  "reviewed_at_utc": "2026-11-29T23:26:20.203892+00:00",
+  "review_type": "independent mathematical source fidelity and proof source audit; no duplicate compiler execution",
+  "verdict": "source_fidelity_and_full_statement_coverage_passed",
+  "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/121408",
+  "pr_head": "b7dd384dc2ada3357a948105dd8a31c2975735a6",
+  "upstream_main_reviewed": "e355f631cb160e48c9a4ade0e6c6dee0123a8437",
+  "proof": {
+    "path": "/workspace/scratch/4b675341ef51/proof-work/review-a117547-20261129/proofs/oeis-a117547.lean",
+    "bytes": 46075,
+    "lines": 1053,
+    "sha256": "d1292c195c37e779f6664bdf7abf606aee5fc7795e75ddb44815039856affc6d",
+    "git_blob": "457ab28600f8b8555ff48af966885ffbe0261775"
+  },
+  "target_statement": {
+    "path": "/workspace/scratch/4b675341ef51/proof-work/review-a117547-20261129/statements/oeis-a117547.lean",
+    "bytes": 2161,
+    "lines": 54,
+    "sha256": "e3311ac9d882a70764175a1e5a80028e92451226aec03939fc667f7dffb43f67",
+    "git_blob": "0cceed1128815d6c07c197dd8e87c888cdde35ef"
+  },
+  "embedded_reduction_reference": {
+    "path": "/workspace/scratch/4b675341ef51/lean-runtime/open-math-agents/reductions/oeis-a117547.R1.lean",
+    "bytes": 13783,
+    "lines": 312,
+    "sha256": "319c66fb55128d807858e74e1f6e1b426a268ebf86c8979586895ba5bf761e44",
+    "git_blob": "979e1eb7709f035b4b314adf57aed9afde6204be"
+  },
+  "embedded_reduction_namespace_byte_identical": true,
+  "proof_mutations": false,
+  "exact_target": "type_of% @_root_.OMA.S_oeis_a117547.main",
+  "exact_export": "_root_.OMA.solution",
+  "full_target_not_helper": true,
+  "source_fidelity": [
+    {
+      "aspect": "perfect-power predicate",
+      "result": "pass",
+      "detail": "Natural bases and exponents e >= 2; base 1 includes k = 0 exactly as A117547 data. Base 0 cannot satisfy 2*k^2+1 >= 1."
+    },
+    {
+      "aspect": "enumeration and offset",
+      "result": "pass",
+      "detail": "a(n) = Nat.nth isTerm (n-1), matching OEIS offset 1. Explicit g gives 0,2,11,12,70; strict monotonicity, range equality, and infinitude justify nth_eq, so no finite-predicate default-value issue."
+    },
+    {
+      "aspect": "recurrence",
+      "result": "pass",
+      "detail": "All natural n > 5, equality in integers; n=6 is the first covered index. No truncated integer subtraction or weakened range."
+    },
+    {
+      "aspect": "generating function",
+      "result": "pass",
+      "detail": "Formal power series over integers, zero constant term, exact numerator x^2*(2-x-52*x^2+9*x^3) and denominator 1-6*x+x^2. Denominator constant coefficient 1 makes the multiplied identity the appropriate formal-series statement."
+    },
+    {
+      "aspect": "conjunction and assumptions",
+      "result": "pass",
+      "detail": "Both requested conjectures are proved together. Embedded R1.main requires H1 and H2, which sol_h1 and sol_h2 prove unconditionally before the final assembly; OMA.solution has no remaining mathematical hypotheses."
+    }
+  ],
+  "proof_audit": [
+    {
+      "lines": [
+        114,
+        194
+      ],
+      "component": "Complete perfect-power classification",
+      "finding": "Even exponents reduce to the square/Pell case. Odd exponents reduce via a prime divisor to odd primes. Even k is H1; odd k with prime 3 mod 4 is excluded by closed; odd k with prime 1 mod 4 is H2. Degenerate k=0 is included."
+    },
+    {
+      "lines": [
+        199,
+        313
+      ],
+      "component": "Sequence and both conjectures",
+      "finding": "Strictly increasing g enumerates exactly all terms; the Pell recurrence yields the requested n>5 recurrence. Coefficient extensionality handles the first six coefficients and the recurrence handles every later coefficient, proving the complete generating-function identity."
+    },
+    {
+      "lines": [
+        327,
+        538
+      ],
+      "component": "Even-k H1",
+      "finding": "Constructs the domain/PID structure of Z[sqrt(-2)] from norm division, proves coprimality and extraction of an odd power, then uses a parity/2-adic contradiction to force zero imaginary coordinate and k=0. These are proved lemmas, not imported conjectural assumptions."
+    },
+    {
+      "lines": [
+        556,
+        654
+      ],
+      "component": "Jacobi-symbol step",
+      "finding": "The geometric sum Q has the required modular properties. A decreasing-sum induction proves J_core; its coprimality and odd-index hypotheses are supplied at the later call."
+    },
+    {
+      "lines": [
+        656,
+        854
+      ],
+      "component": "Pell descent and prime-divisibility bound",
+      "finding": "Descent proves all positive-z solutions lie in st; its W=0/1 cases and decreasing W step are explicit. Binomial expansion and r-adic divisibility for primes r>=5 combine with growth to exclude such prime divisors of the base."
+    },
+    {
+      "lines": [
+        856,
+        899
+      ],
+      "component": "Base-three termination",
+      "finding": "A kernel-checkable finite residue proof establishes period 18 modulo 459 and 27-divisibility implies 17-divisibility. This excludes exponent >=7; the exponent-5 case forces k=11."
+    },
+    {
+      "lines": [
+        908,
+        1048
+      ],
+      "component": "Odd-k H2 closure",
+      "finding": "Coprime square splitting reduces Q to a square or p times a square; no_p excludes the latter through a genuine finite-field nonsquare/Jacobi contradiction. Descent and the prime-divisor bound force the base to be a power of 3, then three_case gives k=11."
+    },
+    {
+      "lines": [
+        1052,
+        1053
+      ],
+      "component": "Exact assembly",
+      "finding": "Final OMA.solution applies the identical embedded reduction to sol_h1 and sol_h2. The observed root-qualified checker guard verifies the exact imported target type."
+    }
+  ],
+  "trust_audit": {
+    "source_forbidden_construct_scan": [],
+    "imports": [
+      "OMAStatements.S_oeis_a117547",
+      "Mathlib"
+    ],
+    "imported_target_stub_has_sorry": true,
+    "target_proof_term_used": false,
+    "target_type_references_only_at_lines": [
+      271,
+      1052
+    ],
+    "observed_root_qualified_guard": "example : type_of% @_root_.OMA.S_oeis_a117547.main := _root_.OMA.solution",
+    "observed_solution_axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "sorry_axiom_in_final_dependency_closure": false,
+    "compiler_evidence_reused_from": "fleet_coordination original-byte official checker run; source reviewer inspected verdict, guarded source, and full Lean log without rerunning compilation",
+    "official_verdict_file": "official-verdict.json",
+    "official_lean_log_file": "official-lean.full.log",
+    "local_official_checker_verdict": "accepted",
+    "warnings": "Two unused simp arguments at proof line 269; nonblocking and no proof edit necessary."
+  },
+  "literature_status": {
+    "classification": "formalization of known mathematics; no mathematical novelty or first-formalization claim established",
+    "direct_prior_result": {
+      "author": "Liqun Tao",
+      "title": "A Note on Two Diophantine Equations",
+      "publication": "Applied Mathematical Sciences 6 (2012), no.134, 6665–6671",
+      "url": "https://www.m-hikari.com/ams/ams-2012/ams-133-136-2012/taoAMS133-136-2012-2.pdf",
+      "location": "Theorem 4, printed page 6668 (PDF page 4)",
+      "result": "For n >= 3, 2*x^2+1 = y^n has the unique positive integer solution (x,y,n) = (11,3,5). The introduction identifies earlier Nagell work on D=2."
+    },
+    "oeis_target_source": {
+      "url": "https://oeis.org/A117547",
+      "retrieval": "Direct open returned 403; indexed OEIS primary content retrieved by search and crosschecked against the internal OEIS entry.",
+      "result": "Confirms exact predicate, initial terms, offset 1, recurrence for n>5 and stated generating function."
+    },
+    "related_primary_sources": [
+      {
+        "url": "https://personal.math.ubc.ca/~bennett/B-BLMS.pdf",
+        "title": "Michael A. Bennett, Products of Consecutive Integers (2004)",
+        "role": "Linked by A075114. Its x^2-D*y^n classification is related context; it is not used as a substitute for proving the distinct 2*k^2+1=y^p cases in this artifact."
+      },
+      {
+        "url": "https://math.colgate.edu/~integers/a15int2009/a15int2009.pdf",
+        "title": "Paul Pollack, Perfect Numbers with Identical Digits (2011)",
+        "role": "Lemma 3 states the classical Ljunggren square-repunit classification. Confirms prior mathematical context for the source comments."
+      }
+    ]
+  },
+  "blocking_findings": [],
+  "reporting_constraints": [
+    "This is independent verification of a pre-existing submitted PR, not a newly authored proof in this review.",
+    "Local official-checker accepted is separate from successful GitHub CI, upstream acceptance or merge.",
+    "The observed PR remains open and unmerged; exact-head CI evidence is absent in the shared snapshot.",
+    "No duplicate PR or external comment was created; no remote source, claim or control registry was changed.",
+    "This review is bound to exact source bytes and target pins; later source or target changes require appropriate rechecking."
+  ],
+  "observed_pr_state": {
+    "state": "open",
+    "merged": false,
+    "head": "b7dd384dc2ada3357a948105dd8a31c2975735a6",
+    "check_runs": 0,
+    "statuses": 0
+  },
+  "recommended_next_step": "Attach/commit this review to the internal review checkpoint with the existing exact-head official evidence, track the existing PR through its review/merger process, and do not count an upstream acceptance until matching official/merge evidence exists. Continue another eligible target without filing a duplicate."
+}

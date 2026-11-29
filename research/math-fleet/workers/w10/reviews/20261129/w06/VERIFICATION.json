@@ -1,0 +1,169 @@
+{
+  "schema_version": 1,
+  "reviewed_at": "2026-11-29T23:14:40.881509Z",
+  "reviewer": "/root/fleet_coordination under root-held w10 review lease",
+  "source_repository": "tharunekam/open-math-agents",
+  "source_branch": "research/math-fleet/w06",
+  "source_head": "dad8c9f928e0d091c18d91ec62e23e2c8785f936",
+  "source_head_is_immutable": true,
+  "source_checkpoint_path": "research/math-fleet/workers/w06/STATE.json",
+  "result": "four_new_helper_lemmas_kernel_verified_original_bytes_unchanged",
+  "new_helper_lemmas_verified": 4,
+  "previously_verified_lemmas_reused": 2,
+  "new_exact_problem_solutions": 0,
+  "new_submissions": 0,
+  "new_accepted_problem_proofs": 0,
+  "full_erdos396_solved": false,
+  "novel_mathematical_discovery_claimed": false,
+  "official_project_checker_run": false,
+  "official_project_checker_explanation": "These are standalone research helpers, not a completed exact catalog proof. No OMA target proof or external eligibility claim is established by this review.",
+  "pins": {
+    "formal_conjectures": "9097e2f90e66d2f6244209cb1c07f7120d17ec53",
+    "mathlib": "0df444a360eaa60ab8c11dca51a86af692955474",
+    "checker_catalog": "997e250e2ff63427d0b364ed986f2ab40a5562c9"
+  },
+  "compiler_environment": {
+    "env_script": "/workspace/scratch/4b675341ef51/lean-runtime/env.sh",
+    "env_script_sha256": "32e4f5add72ac49604a92083ed560d9ce52c20ddc0c140a2e72ff6a64b3fd85a",
+    "configured_compiler_bin": "/workspace/scratch/4b675341ef51/lean-runtime/lean-4.33.1-linux/bin",
+    "expected_version_from_previously_verified_runtime": "4.33.1",
+    "version_probe": {
+      "exit_code": 75,
+      "status": "deferred_shared_lock_busy",
+      "repeated_or_bypassed": false
+    },
+    "note": "Original and guarded Lean compilation commands succeeded under the shared lock. The additional version-only metadata probe was deferred by that lock; it is not a failed proof check."
+  },
+  "files": [
+    {
+      "name": "PrimePowerThreshold.lean",
+      "source_path": "research/math-fleet/workers/w06/PrimePowerThreshold.lean",
+      "source_url": "https://github.com/tharunekam/open-math-agents/blob/dad8c9f928e0d091c18d91ec62e23e2c8785f936/research/math-fleet/workers/w06/PrimePowerThreshold.lean",
+      "original_git_blob_sha": "57ed56de8d90ee43482a6d03cfb89df82b0d1252",
+      "original_sha256": "8b3d458cdf8cb7281f3460aec3deb44dfeb7df6926fd661263094638f075e0ef",
+      "exact_committed_bytes_verified": true,
+      "original_compile_exit_code": 0,
+      "guarded_compile_exit_code": 0,
+      "root_qualified_original_statement_guards_passed": true,
+      "number_of_new_statement_guards": 2,
+      "guarded_source_preserves_exact_original_prefix": true,
+      "axioms_by_new_theorem": {
+        "Research.Erdos396.odd_prime_power_threshold_iff": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "Research.Erdos396.odd_prime_power_offset_bound": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      },
+      "proposed_patch": null,
+      "local_evidence": {
+        "PrimePowerThreshold.lean": {
+          "path": "/workspace/scratch/4b675341ef51/proof-work/review-w06-20261129/PrimePowerThreshold.lean",
+          "sha256": "8b3d458cdf8cb7281f3460aec3deb44dfeb7df6926fd661263094638f075e0ef"
+        },
+        "PrimePowerThreshold.guarded.lean": {
+          "path": "/workspace/scratch/4b675341ef51/proof-work/review-w06-20261129/PrimePowerThreshold.guarded.lean",
+          "sha256": "929095d6f83bba6dd3c925968d95fae440b6b539089af5807833f42bb4c5da33"
+        },
+        "PrimePowerThreshold.original.log": {
+          "path": "/workspace/scratch/4b675341ef51/proof-work/review-w06-20261129/PrimePowerThreshold.original.log",
+          "sha256": "b886ad5377bdc95d1685d43caee8be3f2a331976aa7e03d30e644797409f160a"
+        },
+        "PrimePowerThreshold.guarded.log": {
+          "path": "/workspace/scratch/4b675341ef51/proof-work/review-w06-20261129/PrimePowerThreshold.guarded.log",
+          "sha256": "b886ad5377bdc95d1685d43caee8be3f2a331976aa7e03d30e644797409f160a"
+        }
+      },
+      "command": "source /workspace/scratch/4b675341ef51/lean-runtime/env.sh\ncd /workspace/scratch/4b675341ef51/lean-runtime/formal-conjectures\nbash /workspace/scratch/4b675341ef51/parallel-system/tools/runtime_lock.sh shared /workspace/scratch/4b675341ef51/lean-runtime -- lake env lean /workspace/scratch/4b675341ef51/proof-work/review-w06-20261129/PrimePowerThreshold.guarded.lean",
+      "warnings": []
+    },
+    {
+      "name": "CarryCompression.lean",
+      "source_path": "research/math-fleet/workers/w06/CarryCompression.lean",
+      "source_url": "https://github.com/tharunekam/open-math-agents/blob/dad8c9f928e0d091c18d91ec62e23e2c8785f936/research/math-fleet/workers/w06/CarryCompression.lean",
+      "original_git_blob_sha": "0018c682eb49291fbb7390fa613a8b641fead7df",
+      "original_sha256": "7c9e7f0f0b51f2c86df46e48dcdfdc89e44920130a461e169def74db52912a1a",
+      "exact_committed_bytes_verified": true,
+      "original_compile_exit_code": 0,
+      "guarded_compile_exit_code": 0,
+      "root_qualified_original_statement_guards_passed": true,
+      "number_of_new_statement_guards": 2,
+      "guarded_source_preserves_exact_original_prefix": true,
+      "axioms_by_new_theorem": {
+        "Research.Erdos396.high_block_mod": [
+          "propext",
+          "Quot.sound"
+        ],
+        "Research.Erdos396.high_block_carry_iff": [
+          "propext",
+          "Quot.sound"
+        ]
+      },
+      "proposed_patch": null,
+      "local_evidence": {
+        "CarryCompression.lean": {
+          "path": "/workspace/scratch/4b675341ef51/proof-work/review-w06-20261129/CarryCompression.lean",
+          "sha256": "7c9e7f0f0b51f2c86df46e48dcdfdc89e44920130a461e169def74db52912a1a"
+        },
+        "CarryCompression.guarded.lean": {
+          "path": "/workspace/scratch/4b675341ef51/proof-work/review-w06-20261129/CarryCompression.guarded.lean",
+          "sha256": "e02d1ab2b96a834754293ed1b1f62fa11603ae2efa02e8b85c7f62daa0bb175b"
+        },
+        "CarryCompression.original.log": {
+          "path": "/workspace/scratch/4b675341ef51/proof-work/review-w06-20261129/CarryCompression.original.log",
+          "sha256": "13d39eba47a88367524b14a429065fd6f752a2530de6cced5b211e5e2d192b9e"
+        },
+        "CarryCompression.guarded.log": {
+          "path": "/workspace/scratch/4b675341ef51/proof-work/review-w06-20261129/CarryCompression.guarded.log",
+          "sha256": "fcaebd072a0988fb7c5f79bcb52748af0a3b84454b6fc8e69c8ee7cf1963e260"
+        }
+      },
+      "command": "source /workspace/scratch/4b675341ef51/lean-runtime/env.sh\ncd /workspace/scratch/4b675341ef51/lean-runtime/formal-conjectures\nbash /workspace/scratch/4b675341ef51/parallel-system/tools/runtime_lock.sh shared /workspace/scratch/4b675341ef51/lean-runtime -- lake env lean /workspace/scratch/4b675341ef51/proof-work/review-w06-20261129/CarryCompression.guarded.lean",
+      "warnings": [
+        "Unused hP in high_block_mod; harmless and retained unchanged"
+      ]
+    }
+  ],
+  "semantic_review": {
+    "odd_prime_power_threshold_iff": {
+      "verdict": "pass",
+      "hypotheses": "p prime, p != 2, e > 0, n = p^e*q+j, 2*j < p; n and q may be zero when the hypotheses allow.",
+      "reasoning": "Let P=p^e. P is odd and p<=P. From P^2<=2n and n=Pq+j, assuming 2q<P+1 forces 2q<=P-1 by parity. Then P*(2q)+2j<P^2 because 2j<p<=P, a contradiction. The converse follows by multiplication from P<=2q and nonnegative j.",
+      "scope": "Arithmetic equivalence of the prior magnitude threshold with a quotient bound; no stronger exclusion under identical assumptions."
+    },
+    "odd_prime_power_offset_bound": {
+      "verdict": "pass",
+      "hypotheses": "Odd prime p, e>0, j<=k<n, 2*k<p, p^e divides n-j, and descending-factorial divisibility into the central binomial coefficient.",
+      "reasoning": "The prior verified exclusion lemma forces p^(2e)<=2n. Since j<=k<n, Nat subtraction is exact and n-j=p^e*q yields n=p^e*q+j. Apply the arithmetic equivalence and multiply by p^e to obtain p^e*(p^e+1)<=2*(n-j).",
+      "scope": "A necessary condition on any witness; no construction or existence conclusion."
+    },
+    "high_block_mod": {
+      "verdict": "pass",
+      "hypotheses": "P>0, B>0, j<P.",
+      "reasoning": "Write q=B*a+(q mod B). The remainder P*(q mod B)+j is below P*B because q mod B+1<=B and j<P. Thus it is the exact remainder of P*q+j modulo P*B.",
+      "note": "The compiler emits an unused hP warning; the original statement is retained unchanged."
+    },
+    "high_block_carry_iff": {
+      "verdict": "pass",
+      "hypotheses": "P>0, B>0, 2*j<P.",
+      "reasoning": "After the modulus identity, doubling gives P*(2*(q mod B))+2*j. If 2*(q mod B)<B, the integer gap is at least one full block P, which 2*j cannot fill. The converse is monotonic multiplication and addition.",
+      "scope": "Local carry equivalence only. A full valuation equality requires the remaining finite-sum/cardinality argument."
+    },
+    "integrity": "No admitted statements, added axioms, unsafe features, or circular use of the Erdős target found. Both original files passed Lean; all reported axioms are allowed.",
+    "paper_notes": "The qualitative quotient-carry/payment argument is coherent, including the e=1 upper-offset case and the p=5,n=30 insufficiency example. The universal valuation equality and simultaneous all-prime existence have not been formalized by these files."
+  },
+  "unresolved_integration": [
+    "Formalize the full Kummer quotient-carry count equality by splitting the low/high index ranges and reindexing the high finite set.",
+    "Formalize exact large-prime uniqueness/payment for the complete descending-factorial window, including prime powers.",
+    "Connect the checked helpers to current exact remaining reduction targets after duplicate and prerequisite checks.",
+    "No witness, simultaneous all-prime construction, full R4.H2 proof, or full Erdős396 solution has been obtained."
+  ],
+  "external_actions": [],
+  "runtime_mutations_or_builds": [],
+  "proposed_patches": [],
+  "prior_verified_prefix_match": true
+}

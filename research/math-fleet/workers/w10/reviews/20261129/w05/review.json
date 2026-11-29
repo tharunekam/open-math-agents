@@ -1,0 +1,244 @@
+{
+  "schema_version": 1,
+  "reviewed_at_utc": "2026-11-29T23:18:28.960907+00:00",
+  "reviewer": "independent fleet review worker (root holds w10 lease)",
+  "repository": "tharunekam/open-math-agents",
+  "branch": "research/math-fleet/w05",
+  "reviewed_commit": "28e289d6d33e9c4127cad5273422a58e3d131d31",
+  "verdict": "committed_helper_verified_unsubmitted",
+  "proof_changed": false,
+  "proposed_patch": null,
+  "artifacts": [
+    {
+      "local_file": "STATE.committed.json",
+      "repository_path": "research/math-fleet/workers/w05/STATE.json",
+      "bytes": 2942,
+      "git_blob": "f76efc870b64b88e6d6eae13c3bb08a1e2f52eae",
+      "sha256": "20db52386441d6f67c9a0a28c35c178095e4a0b7e2de81f29905af375b74d67b",
+      "source_url": "https://github.com/tharunekam/open-math-agents/blob/28e289d6d33e9c4127cad5273422a58e3d131d31/research/math-fleet/workers/w05/STATE.json"
+    },
+    {
+      "local_file": "ROW_OVERLAP.committed.md",
+      "repository_path": "research/math-fleet/workers/w05/erdos101/ROW_OVERLAP.md",
+      "bytes": 6239,
+      "git_blob": "d4c15dcd0cffa9138f28d1675ea195bb2dccfb54",
+      "sha256": "f2e1ba0d2cf2e4c7978a14c7415fd6fcbe96fcd0d5c008fa0929e6bb27bad36f",
+      "source_url": "https://github.com/tharunekam/open-math-agents/blob/28e289d6d33e9c4127cad5273422a58e3d131d31/research/math-fleet/workers/w05/erdos101/ROW_OVERLAP.md"
+    },
+    {
+      "local_file": "OverlapWitnessDraft.committed.lean",
+      "repository_path": "research/math-fleet/workers/w05/erdos101/OverlapWitnessDraft.lean",
+      "bytes": 4905,
+      "git_blob": "17372a9ee3a69faeffe6452b7674f9c96ff8591b",
+      "sha256": "bdfa8239996491fd014543ca07c04efd95d5b6bfeab27b49c3f192e05d893288",
+      "source_url": "https://github.com/tharunekam/open-math-agents/blob/28e289d6d33e9c4127cad5273422a58e3d131d31/research/math-fleet/workers/w05/erdos101/OverlapWitnessDraft.lean"
+    },
+    {
+      "local_file": "overlap_row_audit.committed.py",
+      "repository_path": "research/math-fleet/workers/w05/erdos101/overlap_row_audit.py",
+      "bytes": 2612,
+      "git_blob": "6be748593bcbcb1ef105f318986b6e4915ba272a",
+      "sha256": "6b74741a44a78385502aa70ead6d39c0a0badb44043cb17ce415b2baad6357d4",
+      "source_url": "https://github.com/tharunekam/open-math-agents/blob/28e289d6d33e9c4127cad5273422a58e3d131d31/research/math-fleet/workers/w05/erdos101/overlap_row_audit.py"
+    },
+    {
+      "local_file": "audit.committed.log",
+      "repository_path": "research/math-fleet/workers/w05/erdos101/audit.log",
+      "bytes": 159,
+      "git_blob": "c903f88f6c3121bda96d5de209e7f1d6fc2a00d7",
+      "sha256": "4aa4166e1774d9df24baff9178bcf5d7d21c1b7e266bd3e9bc6efa8b6add687f",
+      "source_url": "https://github.com/tharunekam/open-math-agents/blob/28e289d6d33e9c4127cad5273422a58e3d131d31/research/math-fleet/workers/w05/erdos101/audit.log"
+    },
+    {
+      "local_file": "ParentReduction.committed.lean",
+      "repository_path": "reductions/Erdos101.erdos_101.R1.H2.R1.H1.R2.lean",
+      "bytes": 26585,
+      "git_blob": "b2be563e833e0ab1756ce8efc9a33f92f3b3a287",
+      "sha256": "04419cf4e0939b768258969e6ea2296e7c99c3cdc57ff3a40d929cfc95c7e0ea",
+      "source_url": "https://github.com/tharunekam/open-math-agents/blob/28e289d6d33e9c4127cad5273422a58e3d131d31/reductions/Erdos101.erdos_101.R1.H2.R1.H1.R2.lean"
+    }
+  ],
+  "runtime": {
+    "formal_conjectures": "9097e2f90e66d2f6244209cb1c07f7120d17ec53",
+    "mathlib": "0df444a360eaa60ab8c11dca51a86af692955474",
+    "oma_checkout": "997e250e2ff63427d0b364ed986f2ab40a5562c9",
+    "lean_version": "Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)",
+    "env.sh_sha256": "32e4f5add72ac49604a92083ed560d9ce52c20ddc0c140a2e72ff6a64b3fd85a",
+    "formal-conjectures/lake-manifest.json_sha256": "c8ffc0d59f492007162fe54c68396e4b9f2f305fcf69210a7fbaf0b18fcd8cd9",
+    "formal-conjectures/lakefile.toml_sha256": "ce57c8faadfb689a04b7122efbbd4f3878cf93d90e02f11a645ad8c42bfb7107"
+  },
+  "dependency_preparation": {
+    "started_utc": "2026-11-29T23:12:18.262844+00:00",
+    "finished_utc": "2026-11-29T23:14:58.977973+00:00",
+    "command": [
+      "lake",
+      "--no-cache",
+      "build",
+      "OMAReductions.R_Erdos101_erdos_101_R1_H2_R1_H1_R2"
+    ],
+    "cwd": "/workspace/scratch/4b675341ef51/lean-runtime/formal-conjectures",
+    "exit_code": 0,
+    "prepared_sources": [
+      {
+        "source": "/workspace/scratch/4b675341ef51/lean-runtime/open-math-agents/reductions/Erdos101.erdos_101.R1.lean",
+        "prepared": "/workspace/scratch/4b675341ef51/lean-runtime/formal-conjectures/OMAReductions/R_Erdos101_erdos_101_R1.lean",
+        "git_blob": "2a248dc3a627d1cac790dd49d5fd759cc994ddcf",
+        "sha256": "3990e622e71240d954a7d0de3e9bc27b2d10dc04b4e4994188d6219268197998"
+      },
+      {
+        "source": "/workspace/scratch/4b675341ef51/lean-runtime/open-math-agents/reductions/Erdos101.erdos_101.R1.H2.R1.lean",
+        "prepared": "/workspace/scratch/4b675341ef51/lean-runtime/formal-conjectures/OMAReductions/R_Erdos101_erdos_101_R1_H2_R1.lean",
+        "git_blob": "a246fa5a4412001d854758a884eb6382e054d23d",
+        "sha256": "452a1d98b9306fbe957e86dc303dfe875eb57e8dfc061d83b540e13ae71e2d85"
+      },
+      {
+        "source": "/workspace/scratch/4b675341ef51/lean-runtime/open-math-agents/reductions/Erdos101.erdos_101.R1.H2.R1.H1.R2.lean",
+        "prepared": "/workspace/scratch/4b675341ef51/lean-runtime/formal-conjectures/OMAReductions/R_Erdos101_erdos_101_R1_H2_R1_H1_R2.lean",
+        "git_blob": "b2be563e833e0ab1756ce8efc9a33f92f3b3a287",
+        "sha256": "04419cf4e0939b768258969e6ea2296e7c99c3cdc57ff3a40d929cfc95c7e0ea"
+      }
+    ],
+    "disk_before": {
+      "free_bytes": 4642770944,
+      "runtime_bytes": 12439684976
+    },
+    "disk_after": {
+      "free_bytes": 4608626688,
+      "runtime_bytes": 12473628095
+    },
+    "lock": "exclusive lean-runtime/runtime.lock",
+    "downloads": "disabled via lake --no-cache",
+    "log_sha256": "3ab910b4d360f3c96e97f392206f59613f77037dab849d6e24181e0f206c2e44"
+  },
+  "initial_environment_failure": {
+    "started_utc": "2026-11-29T23:10:43.195328+00:00",
+    "finished_utc": "2026-11-29T23:10:44.726401+00:00",
+    "command": [
+      "bash",
+      "/workspace/scratch/4b675341ef51/parallel-system/tools/runtime_lock.sh",
+      "shared",
+      "/workspace/scratch/4b675341ef51/lean-runtime",
+      "--",
+      "lake",
+      "env",
+      "lean",
+      "/workspace/scratch/4b675341ef51/proof-work/review-w05-20261129/OverlapWitnessDraft.committed.lean"
+    ],
+    "cwd": "/workspace/scratch/4b675341ef51/lean-runtime/formal-conjectures",
+    "exit_code": 1,
+    "sha256": "bdfa8239996491fd014543ca07c04efd95d5b6bfeab27b49c3f192e05d893288"
+  },
+  "original_kernel_check": {
+    "started_utc": "2026-11-29T23:15:13.259439+00:00",
+    "finished_utc": "2026-11-29T23:16:06.614917+00:00",
+    "command": [
+      "bash",
+      "/workspace/scratch/4b675341ef51/parallel-system/tools/runtime_lock.sh",
+      "shared",
+      "/workspace/scratch/4b675341ef51/lean-runtime",
+      "--",
+      "lake",
+      "env",
+      "lean",
+      "/workspace/scratch/4b675341ef51/proof-work/review-w05-20261129/OverlapWitnessDraft.committed.lean"
+    ],
+    "cwd": "/workspace/scratch/4b675341ef51/lean-runtime/formal-conjectures",
+    "exit_code": 0,
+    "source_sha256": "bdfa8239996491fd014543ca07c04efd95d5b6bfeab27b49c3f192e05d893288",
+    "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "lock": "shared lean-runtime/runtime.lock"
+  },
+  "statement_guard_and_axiom_check": {
+    "started_utc": "2026-11-29T23:16:13.204998+00:00",
+    "finished_utc": "2026-11-29T23:17:05.820497+00:00",
+    "command": [
+      "bash",
+      "/workspace/scratch/4b675341ef51/parallel-system/tools/runtime_lock.sh",
+      "shared",
+      "/workspace/scratch/4b675341ef51/lean-runtime",
+      "--",
+      "lake",
+      "env",
+      "lean",
+      "/workspace/scratch/4b675341ef51/proof-work/review-w05-20261129/OverlapWitnessDraft.guarded.lean"
+    ],
+    "cwd": "/workspace/scratch/4b675341ef51/lean-runtime/formal-conjectures",
+    "exit_code": 0,
+    "source_sha256": "b6472b71648ef1bcfda6a9f0c648ea17c3658fdf6325ba596bbb8bb40398e6c6",
+    "log_sha256": "b04b4ca5a594d4c1dbc686ffdaf01ed23bb16305df7000ba7290949440b7d65d",
+    "lock": "shared lean-runtime/runtime.lock"
+  },
+  "axioms": {
+    "OMA.Research.W05.witness_unique": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OMA.Research.W05.equal_witness_four": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OMA.Research.W05.different_witness_four": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OMA.Research.W05.card_le_mul_of_fiber_bound": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
+  },
+  "predicate_bridge": "Definitional equality between exists z, W S u v z and the exact existential witness predicate in the pinned R2 parent.",
+  "finite_audit": {
+    "started_utc": "2026-11-29T23:11:29.304868+00:00",
+    "finished_utc": "2026-11-29T23:11:30.209733+00:00",
+    "exit_code": 0,
+    "sha256": "6b74741a44a78385502aa70ead6d39c0a0badb44043cb17ce415b2baad6357d4",
+    "original_claimed_sha256": "4df97dd6f92aca30fe34a0f3ec947d5fb0ad30b080ac2470b112554b419928c1",
+    "command": [
+      "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python",
+      "/workspace/scratch/4b675341ef51/proof-work/review-w05-20261129/overlap_row_audit.committed.py"
+    ],
+    "counts": {
+      "ordered_rows": 38279,
+      "equal_witness_overlaps": 117852,
+      "different_witness_overlaps": 70532,
+      "four_rich_lines": 619,
+      "configurations_including_repeats": 814
+    }
+  },
+  "findings": [
+    {
+      "severity": "metadata_correction_required",
+      "code": "FINITE_AUDIT_SCRIPT_HASH_MISMATCH",
+      "claimed_sha256": "4df97dd6f92aca30fe34a0f3ec947d5fb0ad30b080ac2470b112554b419928c1",
+      "actual_committed_sha256": "6b74741a44a78385502aa70ead6d39c0a0badb44043cb17ce415b2baad6357d4",
+      "locations": [
+        "STATE.json evidence.finite_tests.script_sha256",
+        "erdos101/ROW_OVERLAP.md Executed finite sanity checks"
+      ],
+      "resolution": "Fresh exact-byte rerun passed with all previously claimed counts. Owner should correct metadata using audit-rerun.json and audit-rerun.log; originals preserved."
+    }
+  ],
+  "checked_mathematical_scope": [
+    "Unique witness for two distinct intersecting secants.",
+    "Equal witnesses force exactly four S-points on line(b,c), with b,c,y in S and b != c.",
+    "Different witnesses force exactly four S-points on line(x,a), and y is outside that line, with a,x in S and z != w.",
+    "Finite map with fibers of size at most k has source cardinality at most target cardinality times k.",
+    "Independent ordinary-mathematics review validates the 12 P4(b) and 24 P4(a) case counts under the exact witness inequalities."
+  ],
+  "limitations": [
+    "The aggregate row inequality is not formalized in the checked Lean artifact; its case encodings, injectivity and multiplicity counts remain to be implemented.",
+    "No solution of Erdos101.erdos_101.R1.H2.R1.H1.R2.H1 or parent Erdos101 is established.",
+    "No new exact-target submission, upstream official-check verdict, merge, acceptance, novelty claim or target-availability verdict was produced.",
+    "The finite audit is debugging evidence and is not a proof over all real planar configurations.",
+    "This review is bound to the stated immutable commit and proof bytes; later edits require appropriate rechecking."
+  ],
+  "official_check": "not_applicable_to_research_helper_without_OMA.solution",
+  "new_exact_target_solutions": 0,
+  "new_submissions": 0,
+  "new_acceptances": 0,
+  "next_action": "Owner w05 should incorporate this exact-hash review and correct finite-script provenance, then formalize the disjoint equal/different-witness finite encodings and use the checked fiber bound to prove the aggregate row inequality. Refresh exact live target availability before any external claim or submission."
+}
