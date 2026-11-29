@@ -1,7 +1,18 @@
 import Mathlib
 
-/- Research helper, NOT compiled. Kummer carry positions below or at e vanish
-   when n = p^e*q+j and 2*j<p. Positions >=2*e vanish under the size bound. -/
+/-!
+Research helper for Erdős 396: a prime-power obstruction to divisibility of
+the central binomial coefficient by a descending factorial.
+
+The proof uses Mathlib's Kummer carry-count theorem `Nat.factorization_choose'`.
+Carry positions at or below `e` vanish when `n = p^e*q+j` and `2*j < p`.
+The bound `2*n < p^(2*e)` excludes positions at or above `2*e`, leaving at most
+`e-1` carries. A divisor `p^e` of one descending-factorial factor therefore
+obstructs divisibility into the central binomial coefficient.
+
+This file proves the two stated helper theorems, not the full Erdős 396 target.
+The mathematical statements are unchanged from the recovered research draft.
+-/
 open Finset
 namespace Research.Erdos396
 
@@ -52,3 +63,4 @@ theorem no_dvd_of_prime_power_offset {p n e k j : ℕ} (hp : p.Prime)
   have hlt := valuation_lt_of_offset hp (by omega) he hsplit (by omega) hbig
   omega
 end Research.Erdos396
+

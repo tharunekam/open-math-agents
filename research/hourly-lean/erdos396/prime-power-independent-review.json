@@ -1,0 +1,126 @@
+{
+  "schema_version": 1,
+  "reviewed_at": "2026-11-29T22:19:06Z",
+  "reviewer": "independent child agent /root/proof_progress_audit",
+  "result": "approved mathematical semantics and exact proof scope",
+  "artifact": {
+    "path": "proof-work/PrimePowerExclusion.lean",
+    "sha256": "8bb0aa7722e2546d59603209c8ff846363ed2d23f80d6ca705e7bd6c34ba6801",
+    "bytes": 2705
+  },
+  "scope": "Two standalone reusable research helpers for an obstruction to Erdős396 witnesses. No OMA catalogue theorem is claimed and no submission was made.",
+  "theorems": [
+    {
+      "name": "Research.Erdos396.valuation_lt_of_offset",
+      "exact_assumptions": [
+        "p n e q j : ℕ",
+        "p.Prime",
+        "0 < n",
+        "0 < e",
+        "n = p^e*q+j",
+        "2*j < p",
+        "2*n < p^(2*e)"
+      ],
+      "exact_conclusion": "n.centralBinom.factorization p < e",
+      "independent_argument": [
+        "Nat.factorization_choose' expresses v_p(binomial(2n,n)) as the cardinality of {i in Ico1b | p^i <= n mod p^i + n mod p^i}, provided log_p(2n)<b.",
+        "Choose b=2e. The strict power hypothesis implies log_p(2n)<2e, using positivity of 2e; primeness gives p>=2.",
+        "For every position1<=i<=e, p^i divides p^e*q and p<=p^i. Since2j<p, j<p^i, hence n mod p^i=j.",
+        "At those positions the carry inequality would give p^i<=2j<p<=p^i, a contradiction.",
+        "The surviving carry set lies in Ico(e+1)(2e), which has e-1 elements because e>0. Thus the valuation is at most e-1 and strictly less than e."
+      ],
+      "boundary_review": [
+        "e=1 leaves the empty interval Ico2 2 and gives valuation0.",
+        "p=2 is allowed; 2j<2 forces j=0, with no hidden odd-prime assumption.",
+        "q=0 is allowed and does not invalidate the residue argument.",
+        "The explicit 0<n assumption is redundant in this proof, but retaining it preserves the recovered statement and is harmless."
+      ],
+      "correctness_notes": "No off-by-one error: Kummer positions are indexed by modulus p^i starting at i=1, and the upper endpoint2e is excluded."
+    },
+    {
+      "name": "Research.Erdos396.no_dvd_of_prime_power_offset",
+      "exact_assumptions": [
+        "p n e k j : ℕ",
+        "p.Prime",
+        "k < n",
+        "0 < e",
+        "j <= k",
+        "2*k < p",
+        "p^e divides n-j",
+        "2*n < p^(2*e)"
+      ],
+      "exact_conclusion": "not (n.descFactorial(k+1) divides n.centralBinom)",
+      "independent_argument": [
+        "The product formula n.descFactorial(k+1)=product over i in range(k+1) of(n-i) contains n-j, since j<=k.",
+        "If the descending factorial divided the central binomial coefficient, transitivity with p^e|(n-j) would give p^e|centralBinom(n).",
+        "centralBinom(n) is nonzero, so Prime.pow_dvd_iff_le_factorization implies e<=v_p(centralBinom(n)).",
+        "Since j<=k<n, natural subtraction does not truncate. A witness for p^e|(n-j) gives n=p^e*q+j.",
+        "The inequalities j<=k and2k<p give2j<p, so the first helper gives valuation<e, contradiction."
+      ],
+      "boundary_review": [
+        "k<n ensures n-j>0 and an exact decomposition; no use of an artificial zero factor.",
+        "e>0 is necessary to force a positive exponent and a strict contradiction.",
+        "No coprimality of q or exact valuation of n-j is required; mere divisibility by p^e suffices."
+      ]
+    }
+  ],
+  "integrity_review": {
+    "imported_library": "Mathlib only",
+    "independent_check_of_upstream_theorem": "Read exact pinned Nat.factorization_choose' source and its carry-set/log-bound formulation.",
+    "proof_placeholders": false,
+    "introduced_axioms": false,
+    "native_decide": false,
+    "unsafe": false,
+    "circular_use_of_original_problem": false,
+    "target_shadowing": false,
+    "inherited_formal_conjectures_sorry_dependency": false,
+    "modifications_by_reviewer": false
+  },
+  "compilation": {
+    "reported_result": "Lean compile exit0 reported by root",
+    "rerun_by_independent_reviewer": false,
+    "exact_head_compile_hash_independently_confirmed": false,
+    "separation": "This record certifies a source-level independent mathematical review; compilation/axiom-audit evidence is maintained by the proof-owning/checker agents."
+  },
+  "original_problem": {
+    "id": "Erdos396.erdos_396",
+    "statement": "∀k:ℕ, ∃n:ℕ, n.descFactorial(k+1) divides n.centralBinom",
+    "relation": "The helper excludes certain candidate n using one prime-power factor in the descending product. It neither constructs witnesses for every k nor excludes all candidates for any unresolved k.",
+    "useful_contrapositive": "If the divisibility holds, k<n, p is prime, e>0, j<=k, p>2k, and p^e|(n-j), then p^(2e)<=2n.",
+    "novelty": "Not established. This is a Kummer-based reusable formal helper, with prior mathematical research checkpoint attribution; do not describe it as solving Erdős396."
+  },
+  "sources": [
+    {
+      "role": "Kummer theorem",
+      "local_path": "lean-runtime/formal-conjectures/.lake/packages/mathlib/Mathlib/Data/Nat/Choose/Factorization.lean",
+      "url": "https://github.com/leanprover-community/mathlib4/blob/0df444a360eaa60ab8c11dca51a86af692955474/Mathlib/Data/Nat/Choose/Factorization.lean",
+      "declaration": "Nat.factorization_choose'"
+    },
+    {
+      "role": "Valuation-divisibility bridge",
+      "local_path": "lean-runtime/formal-conjectures/.lake/packages/mathlib/Mathlib/Data/Nat/Factorization/Basic.lean",
+      "url": "https://github.com/leanprover-community/mathlib4/blob/0df444a360eaa60ab8c11dca51a86af692955474/Mathlib/Data/Nat/Factorization/Basic.lean",
+      "declaration": "Nat.Prime.pow_dvd_iff_le_factorization"
+    },
+    {
+      "role": "Central binomial coefficient",
+      "local_path": "lean-runtime/formal-conjectures/.lake/packages/mathlib/Mathlib/Data/Nat/Choose/Central.lean",
+      "url": "https://github.com/leanprover-community/mathlib4/blob/0df444a360eaa60ab8c11dca51a86af692955474/Mathlib/Data/Nat/Choose/Central.lean",
+      "declarations": [
+        "Nat.centralBinom_eq_two_mul_choose",
+        "Nat.centralBinom_ne_zero"
+      ]
+    },
+    {
+      "role": "Exact original target",
+      "local_path": "lean-runtime/formal-conjectures/FormalConjectures/ErdosProblems/396.lean",
+      "url": "https://github.com/google-deepmind/formal-conjectures/blob/9097e2f90e66d2f6244209cb1c07f7120d17ec53/FormalConjectures/ErdosProblems/396.lean",
+      "declaration": "Erdos396.erdos_396"
+    }
+  ],
+  "recommendations": [
+    "Retain the two exact theorem statements and concise helper-only scope.",
+    "Persist this review with the compiled proof and compiler/axiom-audit logs.",
+    "Use the helper to support justified candidate exclusion; do not submit it as an exact catalogue target without a matching eligible target and official checker."
+  ]
+}

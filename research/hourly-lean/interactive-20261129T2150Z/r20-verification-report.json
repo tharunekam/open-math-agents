@@ -1,0 +1,78 @@
+{
+  "updated_at": "2026-11-29T22:16:05.101134+00:00",
+  "runtime_status": "ready",
+  "target": "Erdos142.erdos_142.variants.lower.R20.H2",
+  "scope": "Counterexample to one false reduction hypothesis; does not solve Erdos 142.",
+  "pins": {
+    "lean_version": "4.33.1",
+    "lean_commit": "819816b2e0a3bf405af45ae5c7af2491d8f5bee6",
+    "lean_archive_sha256": "890afd185370f85666025b883914ab4f4b339136f8c96167b69cfb62aecaf235",
+    "formal_conjectures": "9097e2f90e66d2f6244209cb1c07f7120d17ec53",
+    "mathlib": "0df444a360eaa60ab8c11dca51a86af692955474",
+    "open_math_agents": "997e250e2ff63427d0b364ed986f2ab40a5562c9"
+  },
+  "candidate": {
+    "path": "/workspace/scratch/4b675341ef51/proof-work/Erdos142_lower_R20_H2.lean",
+    "sha256": "a40de7f7d8b69ab372043503ae39359bd7a665b23b58e68f34d8009026cbc455",
+    "direct_lean_exit_code": 0,
+    "direct_lean_log": "/workspace/scratch/4b675341ef51/lean-runtime/r20-exact-compile.log"
+  },
+  "audit": {
+    "path": "/workspace/scratch/4b675341ef51/lean-runtime/R20H2_Audit.lean",
+    "sha256": "26bf8c0242d6018d087af55742c7d1d2f6f12a0be989cc50f5a78d4712c56257",
+    "exit_code": 0,
+    "root_qualified_statement_guard": true,
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "sorryAx": false,
+    "log": "/workspace/scratch/4b675341ef51/lean-runtime/r20-axiom-audit.log"
+  },
+  "exact_import": {
+    "module": "OMAReductions.R_Erdos142_erdos_142_variants_lower_R20",
+    "build_exit_code": 0,
+    "jobs": 8988,
+    "source_sha256": "a5cad07e1a260ee2197a0f862dec01aa39db9cac72c240ead6534400469d71f2",
+    "source_identical_to_pinned_upstream": true,
+    "build_log": "/workspace/scratch/4b675341ef51/lean-runtime/build-r20.log"
+  },
+  "official_checker": {
+    "exit_code": 1,
+    "verdict": "rejected",
+    "reason": "lint: step disproof submissions are not enabled yet; file a false-step review report",
+    "verdict_file": "/workspace/scratch/4b675341ef51/lean-runtime/r20-official-verdict.json",
+    "modified": false,
+    "enablement_flag_present": false,
+    "check_sh_sha256": "566f63c7c34f4541181ffa8a3a7bd2705dd59641b08555f93875abc3300124a6",
+    "lint_py_sha256": "f662e67961ca158b16f54db770677883331650ee17f1b43dd5d6af1187cc5d34"
+  },
+  "ci": {
+    "source_commit": "997e250e2ff63427d0b364ed986f2ab40a5562c9",
+    "source_path": ".github/workflows/check-proof.yml",
+    "local_copy": "/workspace/scratch/4b675341ef51/lean-runtime/bootstrap/check-proof.yml",
+    "sha256": "d54aad9353af153e01b1475f1ddc67f78912a7be6299bf2464f7ce9883fb511b",
+    "lint_runs_before_compile": true,
+    "workflow_enables_step_disproofs": false,
+    "retrieval": "Read pinned Git object after raw and connector reads each returned HTTP 429; no further remote retry."
+  },
+  "bootstrap": {
+    "path": "/workspace/scratch/4b675341ef51/lean-runtime/bootstrap_lean.sh",
+    "sha256": "51be0c317a469d5d396876b0b51a54a132851137b861c1fedcd2e9db06bc81fa",
+    "bash_syntax_exit_code": 0,
+    "help_exit_code": 0,
+    "existing_runtime_check_exit_code": 0,
+    "fresh_cold_setup_rerun": false,
+    "notes": "Cold setup reproduces operations used for this restored runtime; no second full download was performed."
+  },
+  "commands": {
+    "ready_check": "bash /workspace/scratch/4b675341ef51/lean-runtime/bootstrap_lean.sh --check-ready /workspace/scratch/4b675341ef51/lean-runtime OMAReductions.R_Erdos142_erdos_142_variants_lower_R20",
+    "restore": "bash /workspace/scratch/4b675341ef51/lean-runtime/bootstrap_lean.sh /workspace/scratch/4b675341ef51/lean-runtime OMAReductions.R_Erdos142_erdos_142_variants_lower_R20",
+    "direct_compile": "source /workspace/scratch/4b675341ef51/lean-runtime/env.sh\ncd /workspace/scratch/4b675341ef51/lean-runtime/formal-conjectures\nlake env lean /workspace/scratch/4b675341ef51/proof-work/Erdos142_lower_R20_H2.lean",
+    "guarded_audit": "source /workspace/scratch/4b675341ef51/lean-runtime/env.sh\ncd /workspace/scratch/4b675341ef51/lean-runtime/formal-conjectures\nlake env lean /workspace/scratch/4b675341ef51/lean-runtime/R20H2_Audit.lean",
+    "official_check_expected_rejection": "source /workspace/scratch/4b675341ef51/lean-runtime/env.sh\ncd /workspace/scratch/4b675341ef51/lean-runtime/open-math-agents\ntools/check.sh proofs/Erdos142.erdos_142.variants.lower.R20.H2.lean /workspace/scratch/4b675341ef51/lean-runtime/r20-official-verdict.json"
+  },
+  "new_accepted_submissions": 0,
+  "external_actions_by_runtime_agent": []
+}

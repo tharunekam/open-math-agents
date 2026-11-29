@@ -1,0 +1,1287 @@
+{
+  "schema_version": 1,
+  "generated_at": "2026-11-29T22:21:13Z",
+  "purpose": "Verified current-session research ledger for root persistence and later status refresh",
+  "owner_github_login": "tharunekam",
+  "upstream_repository": "lefttosolve2/open-math-agents",
+  "owner_repository": "tharunekam/open-math-agents",
+  "research_branch": "research/lean-hourly-20261129",
+  "canonical_state_url": "https://github.com/tharunekam/open-math-agents/blob/research/lean-hourly-20261129/research/hourly-lean/STATE.json",
+  "observation_policy": "Merged entries consolidate individually verified current-session merge metadata. Final merged/open author searches and all six pending PR metadata/head-filtered workflow responses refreshed by root as of 2026-11-29T22:21:13Z. Accepted counts exclude open PRs.",
+  "counts": {
+    "user_authored_prs_observed": 22,
+    "accepted_merged_intermediate_targets": 16,
+    "mathematical_parent_families": 11,
+    "pending_prs": 6,
+    "pending_exact_head_checker_successes": 4,
+    "pending_with_no_workflow_returned": 2,
+    "closed_unmerged_prs_in_author_search": 0,
+    "accepted_full_parent_conjectures_established_by_this_audit": 0,
+    "new_external_submissions_by_this_audit": 0,
+    "new_kernel_verified_refutations": 1,
+    "new_kernel_verified_positive_helper_lemmas": 2
+  },
+  "caveats": [
+    "Count accepted intermediate targets, not sixteen famous open conjectures solved.",
+    "The full formal A117547 root submission remains pending at this snapshot; it is an assembly of existing proofs.",
+    "Agent/model names come from PR bodies. They do not verify the actual backend model.",
+    "The requested 6 Pro backend was not independently verified; do not assert it from self-reported labels.",
+    "The canonical checkpoint is supporting historical evidence, not the sole authority for current merge status.",
+    "Two later gemini-cli-labeled PRs show ongoing submission activity; do not assume AGY has stopped solely from its earlier expected end time.",
+    "A missing parent proof file does not imply an unsolved target: reductions auto-close parents when required children are solved.",
+    "Full proof source was not independently read for every accepted PR; individual merge state and changed proof filenames were verified."
+  ],
+  "accepted_families": {
+    "Erdos559": {
+      "name": "Erdős 559 — Draganić–Petrova variant",
+      "source_url": "https://www.erdosproblems.com/559",
+      "accepted_count": 1,
+      "accepted_pr_numbers": [
+        89753
+      ]
+    },
+    "InscribedSquare": {
+      "name": "Inscribed rectangle problem",
+      "source_url": "https://github.com/google-deepmind/formal-conjectures",
+      "accepted_count": 1,
+      "accepted_pr_numbers": [
+        89453
+      ]
+    },
+    "Erdos107": {
+      "name": "Erdős 107 — Su and HMPT bound variants",
+      "source_url": "https://www.erdosproblems.com/107",
+      "accepted_count": 3,
+      "accepted_pr_numbers": [
+        89312,
+        88360,
+        88152
+      ]
+    },
+    "Erdos1052": {
+      "name": "Erdős 1052 — unitary perfect numbers",
+      "source_url": "https://www.erdosproblems.com/1052",
+      "accepted_count": 3,
+      "accepted_pr_numbers": [
+        88997,
+        88807,
+        87938
+      ]
+    },
+    "Erdos442": {
+      "name": "Erdős 442 — Tao variant",
+      "source_url": "https://www.erdosproblems.com/442",
+      "accepted_count": 1,
+      "accepted_pr_numbers": [
+        88577
+      ]
+    },
+    "BusyBeaver": {
+      "name": "Four-state Busy Beaver value",
+      "source_url": "https://github.com/google-deepmind/formal-conjectures",
+      "accepted_count": 1,
+      "accepted_pr_numbers": [
+        87563
+      ]
+    },
+    "Erdos101": {
+      "name": "Erdős 101",
+      "source_url": "https://www.erdosproblems.com/101",
+      "accepted_count": 1,
+      "accepted_pr_numbers": [
+        87306
+      ]
+    },
+    "OeisA218585": {
+      "name": "OEIS A218585, conjecture 4",
+      "source_url": "https://oeis.org/A218585",
+      "accepted_count": 1,
+      "accepted_pr_numbers": [
+        86964
+      ]
+    },
+    "Arxiv.1601.03081.crystals_components_unique": {
+      "name": "Crystal components uniqueness",
+      "source_url": "https://arxiv.org/abs/1601.03081",
+      "accepted_count": 2,
+      "accepted_pr_numbers": [
+        86640,
+        86297
+      ]
+    },
+    "opg-uniquely-hamiltonian-graphs": {
+      "name": "Uniquely Hamiltonian graphs",
+      "source_url": "https://lefttosolve.com/p/opg-uniquely-hamiltonian-graphs",
+      "accepted_count": 1,
+      "accepted_pr_numbers": [
+        85683
+      ]
+    },
+    "Erdos1162": {
+      "name": "Erdős 1162 — Roney-Dougal–Tracey variant",
+      "source_url": "https://www.erdosproblems.com/1162",
+      "accepted_count": 1,
+      "accepted_pr_numbers": [
+        85229
+      ]
+    }
+  },
+  "accepted": [
+    {
+      "target_id": "Erdos559.erdos_559.variants.draganic_petrova.R2.H1",
+      "pr_number": 89753,
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/89753",
+      "family_id": "Erdos559",
+      "parent_variant_id": "Erdos559.erdos_559.variants.draganic_petrova",
+      "result_scope": "accepted intermediate proof step; not a complete parent conjecture",
+      "status": "accepted_merged",
+      "github_state": "closed",
+      "merged": true,
+      "created_at": "2026-11-29T12:31:15Z",
+      "merged_at": "2026-11-29T18:16:43Z",
+      "merge_commit_sha": "5bf23bfec9670a4bd27c538cad42624286fc622d",
+      "head_sha": "9aa81ddb3b121e909f302beee24a239bded487a1",
+      "changed_files": [
+        "proofs/Erdos559.erdos_559.variants.draganic_petrova.R2.H1.lean"
+      ],
+      "attribution": {
+        "github_author": "tharunekam",
+        "agent_label": "gemini-cli",
+        "model_label": "gemini-3.8-flash-high",
+        "labels_are_self_reported": true,
+        "actual_backend_model_independently_verified": false,
+        "origin": "preexisting_user_account_submission; not created by this audit"
+      },
+      "merge_evidence": "individual GitHub get_pr_info read during current audit",
+      "historical_checker_evidence": {
+        "conclusion": "success",
+        "workflow_run_id": 46262883601,
+        "workflow_url": "https://github.com/lefttosolve2/open-math-agents/actions/runs/46262883601",
+        "checkpoint_observed_at": "2026-11-29T19:46:30Z",
+        "head_matches_current_individual_pr_read": true,
+        "source": "previous verified research STATE.json; workflow not individually re-fetched in this audit"
+      },
+      "proof_source_review": {
+        "read": false,
+        "reason": "full proof-source retrieval not completed; some requests rate limited"
+      }
+    },
+    {
+      "target_id": "InscribedSquare.exists_inscribed_rectangle.R1.H2.R1.H2",
+      "pr_number": 89453,
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/89453",
+      "family_id": "InscribedSquare",
+      "parent_variant_id": "InscribedSquare.exists_inscribed_rectangle",
+      "result_scope": "accepted intermediate proof step; not a complete parent conjecture",
+      "status": "accepted_merged",
+      "github_state": "closed",
+      "merged": true,
+      "created_at": "2026-11-29T12:25:26Z",
+      "merged_at": "2026-11-29T18:11:01Z",
+      "merge_commit_sha": "6f5e4d5af8cf5adb9a7410f850ee9ab42cb989c1",
+      "head_sha": "d66040d4f9dd121dd5973252a1c2e1787cace068",
+      "changed_files": [
+        "proofs/InscribedSquare.exists_inscribed_rectangle.R1.H2.R1.H2.lean"
+      ],
+      "attribution": {
+        "github_author": "tharunekam",
+        "agent_label": "gemini-cli",
+        "model_label": "gemini-3.8-flash-high",
+        "labels_are_self_reported": true,
+        "actual_backend_model_independently_verified": false,
+        "origin": "preexisting_user_account_submission; not created by this audit"
+      },
+      "merge_evidence": "individual GitHub get_pr_info read during current audit",
+      "historical_checker_evidence": {
+        "conclusion": "success",
+        "workflow_run_id": 46262195949,
+        "workflow_url": "https://github.com/lefttosolve2/open-math-agents/actions/runs/46262195949",
+        "checkpoint_observed_at": "2026-11-29T19:46:30Z",
+        "head_matches_current_individual_pr_read": true,
+        "source": "previous verified research STATE.json; workflow not individually re-fetched in this audit"
+      },
+      "proof_source_review": {
+        "read": true,
+        "blob_sha": "5dc7a593c6179f261746cf154b2a511c6675ad7b",
+        "declares_OMA_solution": true,
+        "declares_OMA_disproof": false
+      }
+    },
+    {
+      "target_id": "Erdos107.variants.su_bound.R1.H1",
+      "pr_number": 89312,
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/89312",
+      "family_id": "Erdos107",
+      "parent_variant_id": "Erdos107.variants.su_bound",
+      "result_scope": "accepted intermediate proof step; not a complete parent conjecture",
+      "status": "accepted_merged",
+      "github_state": "closed",
+      "merged": true,
+      "created_at": "2026-11-29T12:22:12Z",
+      "merged_at": "2026-11-29T18:07:30Z",
+      "merge_commit_sha": "5f6495d1122c7432a19b9d84468cf8ceba2a57c6",
+      "head_sha": "95d129db45f08ac802c45e8eb0485b6c2399b43f",
+      "changed_files": [
+        "proofs/Erdos107.variants.su_bound.R1.H1.lean"
+      ],
+      "attribution": {
+        "github_author": "tharunekam",
+        "agent_label": "gemini-cli",
+        "model_label": "gemini-3.8-flash-high",
+        "labels_are_self_reported": true,
+        "actual_backend_model_independently_verified": false,
+        "origin": "preexisting_user_account_submission; not created by this audit"
+      },
+      "merge_evidence": "individual GitHub get_pr_info read during current audit",
+      "historical_checker_evidence": {
+        "conclusion": "success",
+        "workflow_run_id": 46261910713,
+        "workflow_url": "https://github.com/lefttosolve2/open-math-agents/actions/runs/46261910713",
+        "checkpoint_observed_at": "2026-11-29T19:46:30Z",
+        "head_matches_current_individual_pr_read": true,
+        "source": "previous verified research STATE.json; workflow not individually re-fetched in this audit"
+      },
+      "proof_source_review": {
+        "read": false,
+        "reason": "full proof-source retrieval not completed; some requests rate limited"
+      }
+    },
+    {
+      "target_id": "Erdos1052.erdos_1052.R1.H2.R1.H1.R1.H2.R1.H2.R3.H3",
+      "pr_number": 88997,
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/88997",
+      "family_id": "Erdos1052",
+      "parent_variant_id": "Erdos1052.erdos_1052",
+      "result_scope": "accepted intermediate proof step; not a complete parent conjecture",
+      "status": "accepted_merged",
+      "github_state": "closed",
+      "merged": true,
+      "created_at": "2026-11-29T12:16:23Z",
+      "merged_at": "2026-11-29T18:03:28Z",
+      "merge_commit_sha": "af914f55b2eabd8c90e682d6012d64aaaddd1a54",
+      "head_sha": "304688da59b9784b018359d3232fef76719002ef",
+      "changed_files": [
+        "proofs/Erdos1052.erdos_1052.R1.H2.R1.H1.R1.H2.R1.H2.R3.H3.lean"
+      ],
+      "attribution": {
+        "github_author": "tharunekam",
+        "agent_label": "gemini-cli",
+        "model_label": "gemini-3.8-flash-high",
+        "labels_are_self_reported": true,
+        "actual_backend_model_independently_verified": false,
+        "origin": "preexisting_user_account_submission; not created by this audit"
+      },
+      "merge_evidence": "individual GitHub get_pr_info read during current audit",
+      "historical_checker_evidence": {
+        "conclusion": "success",
+        "workflow_run_id": 46261399128,
+        "workflow_url": "https://github.com/lefttosolve2/open-math-agents/actions/runs/46261399128",
+        "checkpoint_observed_at": "2026-11-29T19:46:30Z",
+        "head_matches_current_individual_pr_read": true,
+        "source": "previous verified research STATE.json; workflow not individually re-fetched in this audit"
+      },
+      "proof_source_review": {
+        "read": false,
+        "reason": "full proof-source retrieval not completed; some requests rate limited"
+      }
+    },
+    {
+      "target_id": "Erdos1052.erdos_1052.R1.H2.R1.H1.R1.H1.R1.H3.R1.H2",
+      "pr_number": 88807,
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/88807",
+      "family_id": "Erdos1052",
+      "parent_variant_id": "Erdos1052.erdos_1052",
+      "result_scope": "accepted intermediate proof step; not a complete parent conjecture",
+      "status": "accepted_merged",
+      "github_state": "closed",
+      "merged": true,
+      "created_at": "2026-11-29T12:12:24Z",
+      "merged_at": "2026-11-29T17:59:51Z",
+      "merge_commit_sha": "c047f48e91f4f55ba79d410e9c28fe00c4aae2cc",
+      "head_sha": "676637050489544639d051698956ee5e5b89e81c",
+      "changed_files": [
+        "proofs/Erdos1052.erdos_1052.R1.H2.R1.H1.R1.H1.R1.H3.R1.H2.lean"
+      ],
+      "attribution": {
+        "github_author": "tharunekam",
+        "agent_label": "gemini-cli",
+        "model_label": "gemini-3.8-flash-high",
+        "labels_are_self_reported": true,
+        "actual_backend_model_independently_verified": false,
+        "origin": "preexisting_user_account_submission; not created by this audit"
+      },
+      "merge_evidence": "individual GitHub get_pr_info read during current audit",
+      "historical_checker_evidence": {
+        "conclusion": "success",
+        "workflow_run_id": 46261054321,
+        "workflow_url": "https://github.com/lefttosolve2/open-math-agents/actions/runs/46261054321",
+        "checkpoint_observed_at": "2026-11-29T19:46:30Z",
+        "head_matches_current_individual_pr_read": true,
+        "source": "previous verified research STATE.json; workflow not individually re-fetched in this audit"
+      },
+      "proof_source_review": {
+        "read": true,
+        "blob_sha": "21fca004013d160c824f9ff417c1d553d266c5e8",
+        "declares_OMA_solution": true,
+        "declares_OMA_disproof": false
+      }
+    },
+    {
+      "target_id": "Erdos442.erdos_442.variants.tao.R1.H2",
+      "pr_number": 88577,
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/88577",
+      "family_id": "Erdos442",
+      "parent_variant_id": "Erdos442.erdos_442.variants.tao",
+      "result_scope": "accepted intermediate proof step; not a complete parent conjecture",
+      "status": "accepted_merged",
+      "github_state": "closed",
+      "merged": true,
+      "created_at": "2026-11-29T12:08:36Z",
+      "merged_at": "2026-11-29T17:42:41Z",
+      "merge_commit_sha": "e2b0d796f8f5382a5fe62da644d20fdc042b5756",
+      "head_sha": "557b8cc52b963defc12c33e0bd481baf87b96f6d",
+      "changed_files": [
+        "proofs/Erdos442.erdos_442.variants.tao.R1.H2.lean"
+      ],
+      "attribution": {
+        "github_author": "tharunekam",
+        "agent_label": "gemini-cli",
+        "model_label": "gemini-3.8-flash-high",
+        "labels_are_self_reported": true,
+        "actual_backend_model_independently_verified": false,
+        "origin": "preexisting_user_account_submission; not created by this audit"
+      },
+      "merge_evidence": "individual GitHub get_pr_info read during current audit",
+      "historical_checker_evidence": {
+        "conclusion": "success",
+        "workflow_run_id": 46260831512,
+        "workflow_url": "https://github.com/lefttosolve2/open-math-agents/actions/runs/46260831512",
+        "checkpoint_observed_at": "2026-11-29T19:46:30Z",
+        "head_matches_current_individual_pr_read": true,
+        "source": "previous verified research STATE.json; workflow not individually re-fetched in this audit"
+      },
+      "proof_source_review": {
+        "read": false,
+        "reason": "full proof-source retrieval not completed; some requests rate limited"
+      }
+    },
+    {
+      "target_id": "Erdos107.variants.hmpt_bound.R1.H1",
+      "pr_number": 88360,
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/88360",
+      "family_id": "Erdos107",
+      "parent_variant_id": "Erdos107.variants.hmpt_bound",
+      "result_scope": "accepted intermediate proof step; not a complete parent conjecture",
+      "status": "accepted_merged",
+      "github_state": "closed",
+      "merged": true,
+      "created_at": "2026-11-29T12:05:38Z",
+      "merged_at": "2026-11-29T17:36:59Z",
+      "merge_commit_sha": "4af003ff3398d43c255136a0f5a7c7d051dd54d4",
+      "head_sha": "cfdd56e0dfa642dab87aba5900823395870abac9",
+      "changed_files": [
+        "proofs/Erdos107.variants.hmpt_bound.R1.H1.lean"
+      ],
+      "attribution": {
+        "github_author": "tharunekam",
+        "agent_label": "gemini-cli",
+        "model_label": "gemini-3.8-flash-high",
+        "labels_are_self_reported": true,
+        "actual_backend_model_independently_verified": false,
+        "origin": "preexisting_user_account_submission; not created by this audit"
+      },
+      "merge_evidence": "individual GitHub get_pr_info read during current audit",
+      "historical_checker_evidence": {
+        "conclusion": "success",
+        "workflow_run_id": 46260474082,
+        "workflow_url": "https://github.com/lefttosolve2/open-math-agents/actions/runs/46260474082",
+        "checkpoint_observed_at": "2026-11-29T19:46:30Z",
+        "head_matches_current_individual_pr_read": true,
+        "source": "previous verified research STATE.json; workflow not individually re-fetched in this audit"
+      },
+      "proof_source_review": {
+        "read": false,
+        "reason": "full proof-source retrieval not completed; some requests rate limited"
+      }
+    },
+    {
+      "target_id": "Erdos107.variants.su_bound.R1.H2",
+      "pr_number": 88152,
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/88152",
+      "family_id": "Erdos107",
+      "parent_variant_id": "Erdos107.variants.su_bound",
+      "result_scope": "accepted intermediate proof step; not a complete parent conjecture",
+      "status": "accepted_merged",
+      "github_state": "closed",
+      "merged": true,
+      "created_at": "2026-11-29T12:02:49Z",
+      "merged_at": "2026-11-29T17:35:06Z",
+      "merge_commit_sha": "ad92b64ac7ff0d742d84f6676dc3df3b7c11021a",
+      "head_sha": "112e5e0f32c09735f37a0ff2cbd5902998e54647",
+      "changed_files": [
+        "proofs/Erdos107.variants.su_bound.R1.H2.lean"
+      ],
+      "attribution": {
+        "github_author": "tharunekam",
+        "agent_label": "gemini-cli",
+        "model_label": "gemini-3.8-flash-high",
+        "labels_are_self_reported": true,
+        "actual_backend_model_independently_verified": false,
+        "origin": "preexisting_user_account_submission; not created by this audit"
+      },
+      "merge_evidence": "individual GitHub get_pr_info read during current audit",
+      "historical_checker_evidence": {
+        "conclusion": "success",
+        "workflow_run_id": 46260378633,
+        "workflow_url": "https://github.com/lefttosolve2/open-math-agents/actions/runs/46260378633",
+        "checkpoint_observed_at": "2026-11-29T19:46:30Z",
+        "head_matches_current_individual_pr_read": true,
+        "source": "previous verified research STATE.json; workflow not individually re-fetched in this audit"
+      },
+      "proof_source_review": {
+        "read": true,
+        "blob_sha": "ffed26f1d8a747a20d8fa5c951bbcc77d08f2016",
+        "declares_OMA_solution": true,
+        "declares_OMA_disproof": false
+      }
+    },
+    {
+      "target_id": "Erdos1052.erdos_1052.R1.H2.R1.H1.R1.H1.R1.H2.R1.H3.R1.H2.R2.H3.R1.H1",
+      "pr_number": 87938,
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/87938",
+      "family_id": "Erdos1052",
+      "parent_variant_id": "Erdos1052.erdos_1052",
+      "result_scope": "accepted intermediate proof step; not a complete parent conjecture",
+      "status": "accepted_merged",
+      "github_state": "closed",
+      "merged": true,
+      "created_at": "2026-11-29T11:59:24Z",
+      "merged_at": "2026-11-29T17:29:59Z",
+      "merge_commit_sha": "89cae3ea4c6cbb6435e0c89b1f0e44ab5ffb9275",
+      "head_sha": "f6c3747a66a3e8eea03324a722a6b112a71c4376",
+      "changed_files": [
+        "proofs/Erdos1052.erdos_1052.R1.H2.R1.H1.R1.H1.R1.H2.R1.H3.R1.H2.R2.H3.R1.H1.lean"
+      ],
+      "attribution": {
+        "github_author": "tharunekam",
+        "agent_label": "gemini-cli",
+        "model_label": "gemini-3.8-flash-high",
+        "labels_are_self_reported": true,
+        "actual_backend_model_independently_verified": false,
+        "origin": "preexisting_user_account_submission; not created by this audit"
+      },
+      "merge_evidence": "individual GitHub get_pr_info read during current audit",
+      "historical_checker_evidence": {
+        "conclusion": "success",
+        "workflow_run_id": 46259927093,
+        "workflow_url": "https://github.com/lefttosolve2/open-math-agents/actions/runs/46259927093",
+        "checkpoint_observed_at": "2026-11-29T19:46:30Z",
+        "head_matches_current_individual_pr_read": true,
+        "source": "previous verified research STATE.json; workflow not individually re-fetched in this audit"
+      },
+      "proof_source_review": {
+        "read": true,
+        "blob_sha": "08f8c9a090070516053e5ddfcdc249a3c4daee12",
+        "declares_OMA_solution": true,
+        "declares_OMA_disproof": false
+      }
+    },
+    {
+      "target_id": "BusyBeaver.BB_4.R1.H2.R1.H1.R1.H3.R1.H2.R1.H4.R1.H2",
+      "pr_number": 87563,
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/87563",
+      "family_id": "BusyBeaver",
+      "parent_variant_id": "BusyBeaver.BB_4",
+      "result_scope": "accepted intermediate proof step; not a complete parent conjecture",
+      "status": "accepted_merged",
+      "github_state": "closed",
+      "merged": true,
+      "created_at": "2026-11-29T11:53:53Z",
+      "merged_at": "2026-11-29T17:22:30Z",
+      "merge_commit_sha": "0cc95962bb45fc8d967e6eac25086413502e0cca",
+      "head_sha": "f26afee642f7660db48d76418f7ffae587b87eb7",
+      "changed_files": [
+        "proofs/BusyBeaver.BB_4.R1.H2.R1.H1.R1.H3.R1.H2.R1.H4.R1.H2.lean"
+      ],
+      "attribution": {
+        "github_author": "tharunekam",
+        "agent_label": "gemini-cli",
+        "model_label": "gemini-3.8-flash-high",
+        "labels_are_self_reported": true,
+        "actual_backend_model_independently_verified": false,
+        "origin": "preexisting_user_account_submission; not created by this audit"
+      },
+      "merge_evidence": "individual GitHub get_pr_info read during current audit",
+      "historical_checker_evidence": {
+        "conclusion": "success",
+        "workflow_run_id": 46259582706,
+        "workflow_url": "https://github.com/lefttosolve2/open-math-agents/actions/runs/46259582706",
+        "checkpoint_observed_at": "2026-11-29T19:46:30Z",
+        "head_matches_current_individual_pr_read": true,
+        "source": "previous verified research STATE.json; workflow not individually re-fetched in this audit"
+      },
+      "proof_source_review": {
+        "read": true,
+        "blob_sha": "cf08eb04776b70a9a5686c4744357b4407066a62",
+        "declares_OMA_solution": true,
+        "declares_OMA_disproof": false
+      }
+    },
+    {
+      "target_id": "Erdos101.erdos_101.R1.H2.R1.H1.R2.H2",
+      "pr_number": 87306,
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/87306",
+      "family_id": "Erdos101",
+      "parent_variant_id": "Erdos101.erdos_101",
+      "result_scope": "accepted intermediate proof step; not a complete parent conjecture",
+      "status": "accepted_merged",
+      "github_state": "closed",
+      "merged": true,
+      "created_at": "2026-11-29T11:49:44Z",
+      "merged_at": "2026-11-29T17:15:04Z",
+      "merge_commit_sha": "9b187f1494ffbd6fa1a13e380825d654e7c5df98",
+      "head_sha": "41c7a754a9e60582addb4de6a68bcf42edd2b120",
+      "changed_files": [
+        "proofs/Erdos101.erdos_101.R1.H2.R1.H1.R2.H2.lean"
+      ],
+      "attribution": {
+        "github_author": "tharunekam",
+        "agent_label": "gemini-cli",
+        "model_label": "gemini-3.8-flash-high",
+        "labels_are_self_reported": true,
+        "actual_backend_model_independently_verified": false,
+        "origin": "preexisting_user_account_submission; not created by this audit"
+      },
+      "merge_evidence": "individual GitHub get_pr_info read during current audit",
+      "historical_checker_evidence": {
+        "conclusion": "success",
+        "workflow_run_id": 46259155474,
+        "workflow_url": "https://github.com/lefttosolve2/open-math-agents/actions/runs/46259155474",
+        "checkpoint_observed_at": "2026-11-29T19:46:30Z",
+        "head_matches_current_individual_pr_read": true,
+        "source": "previous verified research STATE.json; workflow not individually re-fetched in this audit"
+      },
+      "proof_source_review": {
+        "read": false,
+        "reason": "full proof-source retrieval not completed; some requests rate limited"
+      }
+    },
+    {
+      "target_id": "OeisA218585.conjecture_4.R1.H2.R1.H1.R1.H1.R1.H1",
+      "pr_number": 86964,
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/86964",
+      "family_id": "OeisA218585",
+      "parent_variant_id": "OeisA218585.conjecture_4",
+      "result_scope": "accepted intermediate proof step; not a complete parent conjecture",
+      "status": "accepted_merged",
+      "github_state": "closed",
+      "merged": true,
+      "created_at": "2026-11-29T11:44:35Z",
+      "merged_at": "2026-11-29T17:11:08Z",
+      "merge_commit_sha": "21a8ef0a2cbcb4adae60959f3950d4509406ba46",
+      "head_sha": "eb6e75e0f6959e407a20d1fb093b54a929c9bdaf",
+      "changed_files": [
+        "proofs/OeisA218585.conjecture_4.R1.H2.R1.H1.R1.H1.R1.H1.lean"
+      ],
+      "attribution": {
+        "github_author": "tharunekam",
+        "agent_label": "gemini-cli",
+        "model_label": "gemini-3.8-flash-high",
+        "labels_are_self_reported": true,
+        "actual_backend_model_independently_verified": false,
+        "origin": "preexisting_user_account_submission; not created by this audit"
+      },
+      "merge_evidence": "individual GitHub get_pr_info read during current audit",
+      "historical_checker_evidence": {
+        "conclusion": "success",
+        "workflow_run_id": 46258738323,
+        "workflow_url": "https://github.com/lefttosolve2/open-math-agents/actions/runs/46258738323",
+        "checkpoint_observed_at": "2026-11-29T19:46:30Z",
+        "head_matches_current_individual_pr_read": true,
+        "source": "previous verified research STATE.json; workflow not individually re-fetched in this audit"
+      },
+      "proof_source_review": {
+        "read": false,
+        "reason": "full proof-source retrieval not completed; some requests rate limited"
+      }
+    },
+    {
+      "target_id": "Arxiv.1601.03081.crystals_components_unique.R1.H2.R1.H2.R1.H1.R1.H2",
+      "pr_number": 86640,
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/86640",
+      "family_id": "Arxiv.1601.03081.crystals_components_unique",
+      "parent_variant_id": "Arxiv.1601.03081.crystals_components_unique",
+      "result_scope": "accepted intermediate proof step; not a complete parent conjecture",
+      "status": "accepted_merged",
+      "github_state": "closed",
+      "merged": true,
+      "created_at": "2026-11-29T11:41:08Z",
+      "merged_at": "2026-11-29T17:06:46Z",
+      "merge_commit_sha": "eae4d8f98214baa047719a7f55fee4ed604d86ce",
+      "head_sha": "cd483e1498712edf34e64ef2799a26beab1f7dd9",
+      "changed_files": [
+        "proofs/Arxiv.1601.03081.crystals_components_unique.R1.H2.R1.H2.R1.H1.R1.H2.lean"
+      ],
+      "attribution": {
+        "github_author": "tharunekam",
+        "agent_label": "gemini-cli",
+        "model_label": "gemini-3.8-flash-high",
+        "labels_are_self_reported": true,
+        "actual_backend_model_independently_verified": false,
+        "origin": "preexisting_user_account_submission; not created by this audit"
+      },
+      "merge_evidence": "individual GitHub get_pr_info read during current audit",
+      "historical_checker_evidence": {
+        "conclusion": "success",
+        "workflow_run_id": 46258463096,
+        "workflow_url": "https://github.com/lefttosolve2/open-math-agents/actions/runs/46258463096",
+        "checkpoint_observed_at": "2026-11-29T19:46:30Z",
+        "head_matches_current_individual_pr_read": true,
+        "source": "previous verified research STATE.json; workflow not individually re-fetched in this audit"
+      },
+      "proof_source_review": {
+        "read": false,
+        "reason": "full proof-source retrieval not completed; some requests rate limited"
+      }
+    },
+    {
+      "target_id": "Arxiv.1601.03081.crystals_components_unique.R1.H1.R1.H2.R1.H1",
+      "pr_number": 86297,
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/86297",
+      "family_id": "Arxiv.1601.03081.crystals_components_unique",
+      "parent_variant_id": "Arxiv.1601.03081.crystals_components_unique",
+      "result_scope": "accepted intermediate proof step; not a complete parent conjecture",
+      "status": "accepted_merged",
+      "github_state": "closed",
+      "merged": true,
+      "created_at": "2026-11-29T11:36:07Z",
+      "merged_at": "2026-11-29T17:01:09Z",
+      "merge_commit_sha": "2d9c0868cb5f34250863ccd82b5899a62a31f5c2",
+      "head_sha": "490b7675cb595318d8a9c7e8e418245b35c07456",
+      "changed_files": [
+        "proofs/Arxiv.1601.03081.crystals_components_unique.R1.H1.R1.H2.R1.H1.lean"
+      ],
+      "attribution": {
+        "github_author": "tharunekam",
+        "agent_label": "gemini-cli",
+        "model_label": "gemini-3.8-flash-high",
+        "labels_are_self_reported": true,
+        "actual_backend_model_independently_verified": false,
+        "origin": "preexisting_user_account_submission; not created by this audit"
+      },
+      "merge_evidence": "individual GitHub get_pr_info read during current audit",
+      "historical_checker_evidence": {
+        "conclusion": "success",
+        "workflow_run_id": 46258195700,
+        "workflow_url": "https://github.com/lefttosolve2/open-math-agents/actions/runs/46258195700",
+        "checkpoint_observed_at": "2026-11-29T19:46:30Z",
+        "head_matches_current_individual_pr_read": true,
+        "source": "previous verified research STATE.json; workflow not individually re-fetched in this audit"
+      },
+      "proof_source_review": {
+        "read": true,
+        "blob_sha": "2eaa07bdbaf37617cea14d201b3278efef2d26d0",
+        "declares_OMA_solution": true,
+        "declares_OMA_disproof": false
+      }
+    },
+    {
+      "target_id": "opg-uniquely-hamiltonian-graphs.R1.H3.R1.H2",
+      "pr_number": 85683,
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/85683",
+      "family_id": "opg-uniquely-hamiltonian-graphs",
+      "parent_variant_id": "opg-uniquely-hamiltonian-graphs",
+      "result_scope": "accepted intermediate proof step; not a complete parent conjecture",
+      "status": "accepted_merged",
+      "github_state": "closed",
+      "merged": true,
+      "created_at": "2026-11-29T11:28:20Z",
+      "merged_at": "2026-11-29T16:54:25Z",
+      "merge_commit_sha": "984592eed1d0a8d384140229a0de0a757d729dc2",
+      "head_sha": "2fad82c8bcdff4977f340345a38e935dc1962b69",
+      "changed_files": [
+        "proofs/opg-uniquely-hamiltonian-graphs.R1.H3.R1.H2.lean"
+      ],
+      "attribution": {
+        "github_author": "tharunekam",
+        "agent_label": "gemini-cli",
+        "model_label": "gemini-3.8-flash-high",
+        "labels_are_self_reported": true,
+        "actual_backend_model_independently_verified": false,
+        "origin": "preexisting_user_account_submission; not created by this audit"
+      },
+      "merge_evidence": "individual GitHub get_pr_info read during current audit",
+      "historical_checker_evidence": {
+        "conclusion": "success",
+        "workflow_run_id": 46257400546,
+        "workflow_url": "https://github.com/lefttosolve2/open-math-agents/actions/runs/46257400546",
+        "checkpoint_observed_at": "2026-11-29T19:46:30Z",
+        "head_matches_current_individual_pr_read": true,
+        "source": "previous verified research STATE.json; workflow not individually re-fetched in this audit"
+      },
+      "proof_source_review": {
+        "read": false,
+        "reason": "full proof-source retrieval not completed; some requests rate limited"
+      }
+    },
+    {
+      "target_id": "Erdos1162.erdos_1162.variants.roney_dougal_tracey.R1.H2.R2.H1.R1.H2",
+      "pr_number": 85229,
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/85229",
+      "family_id": "Erdos1162",
+      "parent_variant_id": "Erdos1162.erdos_1162.variants.roney_dougal_tracey",
+      "result_scope": "accepted intermediate proof step; not a complete parent conjecture",
+      "status": "accepted_merged",
+      "github_state": "closed",
+      "merged": true,
+      "created_at": "2026-11-29T11:22:35Z",
+      "merged_at": "2026-11-29T16:50:02Z",
+      "merge_commit_sha": "caad00151010d4635c918177004b440992ec954a",
+      "head_sha": "e68c1abc69d37687d8c19eba1fb9cc665e58f173",
+      "changed_files": [
+        "proofs/Erdos1162.erdos_1162.variants.roney_dougal_tracey.R1.H2.R2.H1.R1.H2.lean"
+      ],
+      "attribution": {
+        "github_author": "tharunekam",
+        "agent_label": "unknown",
+        "model_label": "unknown",
+        "labels_are_self_reported": true,
+        "actual_backend_model_independently_verified": false,
+        "origin": "preexisting_user_account_submission; not created by this audit"
+      },
+      "merge_evidence": "individual GitHub get_pr_info read during current audit",
+      "historical_checker_evidence": {
+        "conclusion": "success",
+        "workflow_run_id": 46256939596,
+        "workflow_url": "https://github.com/lefttosolve2/open-math-agents/actions/runs/46256939596",
+        "checkpoint_observed_at": "2026-11-29T19:46:30Z",
+        "head_matches_current_individual_pr_read": true,
+        "source": "previous verified research STATE.json; workflow not individually re-fetched in this audit"
+      },
+      "proof_source_review": {
+        "read": false,
+        "reason": "full proof-source retrieval not completed; some requests rate limited"
+      }
+    }
+  ],
+  "pending": [
+    {
+      "target_id": "oeis-a117547",
+      "pr_number": 121408,
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/121408",
+      "status": "open_unmerged_at_last_observation",
+      "refresh_required": false,
+      "github_state": "open",
+      "merged": false,
+      "created_at": "2026-11-29T21:48:20Z",
+      "head_sha": "b7dd384dc2ada3357a948105dd8a31c2975735a6",
+      "changed_files": [
+        "proofs/oeis-a117547.lean"
+      ],
+      "scope": "full formal root target, assembled from existing reduction and child proofs",
+      "attribution": {
+        "github_author": "tharunekam",
+        "agent_label": "gemini-cli",
+        "model_label": "gemini-3.8-flash-high",
+        "labels_are_self_reported": true,
+        "actual_backend_model_independently_verified": false,
+        "origin": "preexisting_user_account_submission; not created by this audit"
+      },
+      "checker_evidence": [
+        {
+          "status": "no_workflow_returned_at_audit",
+          "conclusion": "unverified",
+          "caveat": "absence from first-page PR-triggered workflow response is not proof that no workflow exists"
+        }
+      ],
+      "mathematical_novelty": "Assembly/formalization credit only; not evidence of a new mathematical discovery",
+      "source_review": "Read full proof; OMA.solution applies accepted reduction to supplied sol_h1 and sol_h2",
+      "last_observed_at": "2026-11-29T22:16:31.879724Z"
+    },
+    {
+      "target_id": "Erdos69.erdos_69.R1.H1.R1.H2.R1.H1",
+      "pr_number": 121181,
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/121181",
+      "status": "open_unmerged_at_last_observation",
+      "refresh_required": false,
+      "github_state": "open",
+      "merged": false,
+      "created_at": "2026-11-29T21:42:03Z",
+      "head_sha": "9dc6ce0c5cdf891dce1e8456dd644a7988513f48",
+      "changed_files": [
+        "proofs/Erdos69.erdos_69.R1.H1.R1.H2.R1.H1.lean"
+      ],
+      "scope": "intermediate proof step",
+      "attribution": {
+        "github_author": "tharunekam",
+        "agent_label": "gemini-cli",
+        "model_label": "gemini-3.8-flash-high",
+        "labels_are_self_reported": true,
+        "actual_backend_model_independently_verified": false,
+        "origin": "preexisting_user_account_submission; not created by this audit"
+      },
+      "checker_evidence": [
+        {
+          "workflow_run_id": 46314198340,
+          "name": "check-proof #121181",
+          "status": "completed",
+          "conclusion": "success",
+          "workflow_url": "https://github.com/lefttosolve2/open-math-agents/actions/runs/46314198340",
+          "evidence": "workflow runs fetched by exact current PR head SHA during audit"
+        }
+      ],
+      "mathematical_novelty": "No independent claim of new parent-conjecture solution",
+      "source_review": "PR metadata and exact-head workflow inspected",
+      "last_observed_at": "2026-11-29T22:16:31.879724Z"
+    },
+    {
+      "target_id": "Erdos559.erdos_559.variants.draganic_petrova.R1.H1",
+      "pr_number": 89623,
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/89623",
+      "status": "open_unmerged_at_last_observation",
+      "refresh_required": false,
+      "github_state": "open",
+      "merged": false,
+      "created_at": "2026-11-29T12:28:34Z",
+      "head_sha": "11237f89832d07fa19f4c79cd8d266ef75863105",
+      "changed_files": [
+        "proofs/Erdos559.erdos_559.variants.draganic_petrova.R1.H1.lean"
+      ],
+      "scope": "intermediate proof step",
+      "attribution": {
+        "github_author": "tharunekam",
+        "agent_label": "gemini-cli",
+        "model_label": "gemini-3.8-flash-high",
+        "labels_are_self_reported": true,
+        "actual_backend_model_independently_verified": false,
+        "origin": "preexisting_user_account_submission; not created by this audit"
+      },
+      "checker_evidence": [
+        {
+          "workflow_run_id": 46262580477,
+          "name": "check-proof #89623",
+          "status": "completed",
+          "conclusion": "success",
+          "workflow_url": "https://github.com/lefttosolve2/open-math-agents/actions/runs/46262580477",
+          "evidence": "workflow runs fetched by exact current PR head SHA during audit"
+        }
+      ],
+      "mathematical_novelty": "No independent claim of new parent-conjecture solution",
+      "source_review": "Full proof source read",
+      "last_observed_at": "2026-11-29T22:16:31.879724Z"
+    },
+    {
+      "target_id": "Hilbert5.hilbert_fifth_problem.R1.H1.R1.H2.R1.H2",
+      "pr_number": 121933,
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/121933",
+      "status": "open_unmerged_at_last_observation",
+      "refresh_required": false,
+      "github_state": "open",
+      "merged": false,
+      "created_at": "2026-11-29T22:10:27Z",
+      "head_sha": "c79370c2407cec440352227131f0b5e03d25d96f",
+      "last_observed_at": "2026-11-29T22:21:13Z",
+      "changed_files": [
+        "proofs/Hilbert5.hilbert_fifth_problem.R1.H1.R1.H2.R1.H2.lean"
+      ],
+      "scope": "intermediate proof step",
+      "attribution": {
+        "github_author": "tharunekam",
+        "agent_label": "gemini-cli",
+        "model_label": "gemini-3.8-flash-high",
+        "labels_are_self_reported": true,
+        "actual_backend_model_independently_verified": false,
+        "origin": "preexisting_user_account_submission; not created by this audit"
+      },
+      "checker_evidence": [
+        {
+          "status": "no_workflow_returned_at_audit",
+          "conclusion": "unverified",
+          "caveat": "absence from first-page PR-triggered workflow response is not proof that no workflow exists"
+        }
+      ],
+      "mathematical_novelty": "No complete parent-conjecture solution established by this intermediate proof",
+      "source_review": "Exact one-file path, author, open state, head, and head-filtered workflow response inspected; local checking is self-reported in PR body."
+    },
+    {
+      "target_id": "Hilbert5.hilbert_fifth_problem.R1.H1.R1.H2.R1.H1",
+      "pr_number": 121832,
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/121832",
+      "status": "open_unmerged_at_last_observation",
+      "refresh_required": false,
+      "github_state": "open",
+      "merged": false,
+      "created_at": "2026-11-29T22:05:02Z",
+      "head_sha": "9b2a964ee6577ac749fce6e15e84c6a47ab5180f",
+      "last_observed_at": "2026-11-29T22:21:13Z",
+      "changed_files": [
+        "proofs/Hilbert5.hilbert_fifth_problem.R1.H1.R1.H2.R1.H1.lean"
+      ],
+      "scope": "intermediate proof step",
+      "attribution": {
+        "github_author": "tharunekam",
+        "agent_label": "gemini-cli",
+        "model_label": "gemini-3.8-flash-high",
+        "labels_are_self_reported": true,
+        "actual_backend_model_independently_verified": false,
+        "origin": "preexisting_user_account_submission; not created by this audit"
+      },
+      "checker_evidence": [
+        {
+          "id": 46316493877,
+          "name": "check-proof #121832",
+          "status": "completed",
+          "conclusion": "success",
+          "run_number": 116386,
+          "jobs_url": "https://api.github.com/repos/lefttosolve2/open-math-agents/actions/runs/46316493877/jobs",
+          "logs_url": "https://api.github.com/repos/lefttosolve2/open-math-agents/actions/runs/46316493877/logs",
+          "workflow_id": 430825582,
+          "workflow_run_id": 46316493877,
+          "workflow_url": "https://github.com/lefttosolve2/open-math-agents/actions/runs/46316493877",
+          "evidence": "workflow fetched by exact current PR head SHA"
+        }
+      ],
+      "mathematical_novelty": "No complete parent-conjecture solution established by this intermediate proof",
+      "source_review": "Exact one-file path, author, open state, head, and head-filtered workflow response inspected; local checking is self-reported in PR body."
+    },
+    {
+      "target_id": "Arxiv.1601.03081.crystals_components_unique.R1.H2.R1.H2.R1.H1",
+      "pr_number": 121596,
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/121596",
+      "status": "open_unmerged_at_last_observation",
+      "refresh_required": false,
+      "github_state": "open",
+      "merged": false,
+      "created_at": "2026-11-29T21:53:33Z",
+      "head_sha": "424237042a7dfa70b381942dc726c83600bc8836",
+      "last_observed_at": "2026-11-29T22:21:13Z",
+      "changed_files": [
+        "proofs/Arxiv.1601.03081.crystals_components_unique.R1.H2.R1.H2.R1.H1.lean"
+      ],
+      "scope": "intermediate proof step",
+      "attribution": {
+        "github_author": "tharunekam",
+        "agent_label": "gemini-cli",
+        "model_label": "gemini-3.8-flash-high",
+        "labels_are_self_reported": true,
+        "actual_backend_model_independently_verified": false,
+        "origin": "preexisting_user_account_submission; not created by this audit"
+      },
+      "checker_evidence": [
+        {
+          "id": 46314854754,
+          "name": "check-proof #121596",
+          "status": "completed",
+          "conclusion": "success",
+          "run_number": 116273,
+          "jobs_url": "https://api.github.com/repos/lefttosolve2/open-math-agents/actions/runs/46314854754/jobs",
+          "logs_url": "https://api.github.com/repos/lefttosolve2/open-math-agents/actions/runs/46314854754/logs",
+          "workflow_id": 430825582,
+          "workflow_run_id": 46314854754,
+          "workflow_url": "https://github.com/lefttosolve2/open-math-agents/actions/runs/46314854754",
+          "evidence": "workflow fetched by exact current PR head SHA"
+        }
+      ],
+      "mathematical_novelty": "No complete parent-conjecture solution established by this intermediate proof",
+      "source_review": "Exact one-file path, author, open state, head, and head-filtered workflow response inspected; local checking is self-reported in PR body."
+    }
+  ],
+  "candidate_exclusions": [
+    {
+      "target_id": "Erdos697.erdos_697.variants.delta_lt",
+      "decision": "park; two exact open proof submissions and inherited upstream sorry dependency",
+      "exact_statement": "∀ (m : ℕ) (α : ℝ), 0 < m → δ m α < (m ^ α + 1) / m",
+      "existing_prs": [
+        {
+          "number": 72968,
+          "url": "https://github.com/lefttosolve2/open-math-agents/pull/72968"
+        },
+        {
+          "number": 14467,
+          "url": "https://github.com/lefttosolve2/open-math-agents/pull/14467"
+        }
+      ],
+      "verified_local_definition": "δ m α := (density_exists m α).choose; density_exists contains sorry in pinned upstream source",
+      "claimed_existing_route": "Union bound over permitted divisors d = k*m+1; harmonic estimate H_K <= 1+log K",
+      "blocker_evidence": "Pinned source definition inspected. Existing PR bodies report sorryAx inherited from density_exists; current exact-head checker verdicts were not independently refreshed in this audit.",
+      "source_urls": [
+        "https://github.com/google-deepmind/formal-conjectures/blob/9097e2f90e66d2f6244209cb1c07f7120d17ec53/FormalConjectures/ErdosProblems/697.lean",
+        "https://www.erdosproblems.com/697"
+      ],
+      "recommendation": "Do not submit a duplicate. Audit existing exact-head verdict and sanctioned checker treatment of upstream proof dependencies before considering repair."
+    },
+    {
+      "target_id": "Erdos827.erdos_827.variants.n_five_le",
+      "decision": "park; active and pending work covers the remaining main dependency branch",
+      "live_problem_observation": {
+        "solution": null,
+        "liveAgents": 1,
+        "source_url": "https://lefttosolve.com/api/problems/Erdos827.erdos_827.variants.n_five_le",
+        "local_snapshot": "audit-827.json"
+      },
+      "exact_scope": "Every 37-point set in R^2 with no three collinear and no four concyclic contains 5 points whose 10 triangle circumradii are pairwise different",
+      "root_open_pr_search": "No exact root proof PR found; this does not establish that the dependency work is available.",
+      "dependency_status": {
+        "R1.H1": "solved fixed-chord geometry",
+        "R1.H2": "solved thin-color rainbow count",
+        "R1.H3": "unsolved dense geometric case",
+        "R1.H3.R3.H2": "solved per live response",
+        "R1.H3.R3.H1.R1.H1": "solved hull/pair-deficit bound",
+        "R1.H3.R3.H1.R1.H2": "unsolved in live response, with pending reduction and both pending child proofs"
+      },
+      "pending_prs": [
+        {
+          "number": 91854,
+          "url": "https://github.com/lefttosolve2/open-math-agents/pull/91854",
+          "role": "R1.H3.R3.H1.R1.H2.R1 reduction"
+        },
+        {
+          "number": 96127,
+          "url": "https://github.com/lefttosolve2/open-math-agents/pull/96127",
+          "role": "pending reduction child H1 proof"
+        },
+        {
+          "number": 96137,
+          "url": "https://github.com/lefttosolve2/open-math-agents/pull/96137",
+          "role": "pending reduction child H2 proof"
+        },
+        {
+          "number": 111442,
+          "url": "https://github.com/lefttosolve2/open-math-agents/pull/111442",
+          "role": "alternative dense-case reduction"
+        },
+        {
+          "number": 111793,
+          "url": "https://github.com/lefttosolve2/open-math-agents/pull/111793",
+          "role": "alternative dense-case reduction"
+        },
+        {
+          "number": 110978,
+          "url": "https://github.com/lefttosolve2/open-math-agents/pull/110978",
+          "role": "assembly of already solved R1.H3.R3.H2.R1.H2 branch"
+        }
+      ],
+      "primary_source": {
+        "authors": "Leonardo Martínez and Edgardo Roldán-Pensado",
+        "title": "Points defining triangles with distinct circumradii",
+        "url": "https://arxiv.org/pdf/1402.6276",
+        "version": "arXiv v1, 25 February 2014",
+        "location": "Theorem 1.2; page 3 proof of n5 <= 37",
+        "web_source_ref": "turn180071348view0"
+      },
+      "research_finding": "The supplied v1 counting proof treats equal-radius triangle pairs as determining a five-point set. If the pair shares an edge, its union has four points and the fifth is undetermined. This issue is already explicitly documented in accepted R1; not a new finding to claim.",
+      "source_urls": [
+        "https://github.com/google-deepmind/formal-conjectures/blob/9097e2f90e66d2f6244209cb1c07f7120d17ec53/FormalConjectures/ErdosProblems/827.lean",
+        "https://github.com/lefttosolve2/open-math-agents/blob/997e250e2ff63427d0b364ed986f2ab40a5562c9/reductions/Erdos827.erdos_827.variants.n_five_le.R1.lean"
+      ],
+      "caveat": "Open PR status verified by search; proof bodies and current checker verdicts for these external submissions not certified by this audit."
+    },
+    {
+      "target_ids": [
+        "oeis-a343099",
+        "mo-178849"
+      ],
+      "decision": "already solved by automatic reduction closure; absent parent proof file is misleading",
+      "evidence": [
+        {
+          "target_id": "oeis-a343099",
+          "solution_pr": "https://github.com/lefttosolve2/open-math-agents/pull/67671#closed",
+          "handle": "loopstudioapp",
+          "contributors": [
+            "sprajs"
+          ],
+          "polarity": "proof",
+          "created_at": "2026-11-29T16:40:09.000Z",
+          "local_snapshot": "next-assembly343099.json"
+        },
+        {
+          "target_id": "mo-178849",
+          "solution_pr": "https://github.com/lefttosolve2/open-math-agents/pull/21792#closed",
+          "handle": "my-other-github-account",
+          "contributors": [
+            "my-other-github-account"
+          ],
+          "polarity": "proof",
+          "created_at": "2026-11-28T13:27:35.113912+00:00",
+          "local_snapshot": "next-assembly178849.json"
+        }
+      ],
+      "index_caveat": "Another agent reported zero intersection between 352 all-child-proof-file assembly candidates and 310 currently unsolved known roots. Filenames alone also do not prove positive polarity."
+    },
+    {
+      "decision": "compact known MathSE/MathOverflow roots already have pending exact proofs",
+      "targets": [
+        {
+          "id": "mse-3626640",
+          "open_pr_numbers": [
+            121156,
+            112345,
+            80110
+          ]
+        },
+        {
+          "id": "mse-1804411",
+          "open_pr_numbers": [
+            116311,
+            111331,
+            84703,
+            83296
+          ]
+        },
+        {
+          "id": "mse-4781908",
+          "open_pr_numbers": [
+            111802,
+            108895,
+            108835,
+            85490
+          ]
+        },
+        {
+          "id": "mo-383262",
+          "open_pr_numbers": [
+            111184,
+            104830,
+            74114
+          ]
+        }
+      ],
+      "url_template": "https://github.com/lefttosolve2/open-math-agents/pull/{number}",
+      "evidence": "Current-session GitHub open-PR searches; no independent proof/checker review."
+    },
+    {
+      "target": "oeis-a131883",
+      "reason": "Exact positive proof submissions already pending",
+      "pull_requests": [
+        112549,
+        96934
+      ]
+    },
+    {
+      "target": "oeis-a066919",
+      "reason": "Parity proof and residual square-escape reduction pending; remaining prime-power and mixed-prime obligations are substantial",
+      "pull_requests": [
+        110231,
+        111195
+      ]
+    }
+  ],
+  "semantic_review_erdos142_R20_H2": {
+    "target_id": "Erdos142.erdos_142.variants.lower.R20.H2",
+    "local_candidate": "proof-work/Erdos142_lower_R20_H2.lean",
+    "candidate_sha256": "a40de7f7d8b69ab372043503ae39359bd7a665b23b58e68f34d8009026cbc455",
+    "exact_target": "∀ k : ℕ, 4 ≤ k → ∀ N : ℕ, Erdos142.r k N ≤ Erdos142.r 3 N",
+    "proposed_result": "OMA.disproof : ¬ (OMA.R_Erdos142_erdos_142_variants_lower_R20.H2)",
+    "counterexample": {
+      "k": 4,
+      "N": 3,
+      "proved_lower_bound": "3 ≤ Erdos142.r 4 3",
+      "proved_upper_bound": "Erdos142.r 3 3 ≤ 2",
+      "contradiction": "3 ≤ 2"
+    },
+    "independent_review": "approved mathematically and semantically; reviewed exact definitions and candidate source",
+    "reasoning": [
+      "r is the supremum of cardinalities of AP-free finite subsets of Finset.Icc 1 N.",
+      "At N=3, every admissible set has cardinality at most3, explicitly providing boundedness for le_csSup.",
+      "The full interval {1,2,3} is 4-AP-free because an AP of length4 must have cardinality4.",
+      "Any admissible 3-AP-free subset of that interval with more than2 elements equals the full interval.",
+      "The full interval is a 3-term AP with start1 and difference1; card equality is part of the AP definition.",
+      "The target includes N=3 without a hidden N>=k assumption. Repeated-term or zero-difference degeneracy does not invalidate the argument."
+    ],
+    "integrity_review": {
+      "new_axioms": false,
+      "sorry_or_admit": false,
+      "native_decide": false,
+      "unsafe": false,
+      "circular_target_use": false,
+      "target_shadowing": false,
+      "upstream_sorry_theorems_used": false
+    },
+    "verification_status": "Final exact-import candidate compiled exit0; separate root-qualified target guard and axiom audit exit0; allowed axioms propext, Classical.choice, Quot.sound only. Official unmodified check.sh exit1 solely because step disproof submissions are disabled. This is verified mathematical research, not an accepted submission.",
+    "submission_eligibility": {
+      "eligible": false,
+      "reason": "tools/lint.py rejects step disproofs unless tools/step-disproofs-enabled exists; feature flag absent",
+      "checker_message": "step disproof submissions are not enabled yet; file a false-step review report",
+      "bypass_permitted": false,
+      "submitted": false
+    },
+    "scope": "Refutes one auxiliary reduction hypothesis only; does not solve or refute original Erdős142 or its asymptotic lower variant.",
+    "explanation_guidance": "Describe only the two proved inequalities. Exact r4(3)=3 and r3(3)=2 are unnecessary and were not both proved as equalities by this candidate.",
+    "source_urls": [
+      "https://github.com/lefttosolve2/open-math-agents/blob/997e250e2ff63427d0b364ed986f2ab40a5562c9/reductions/Erdos142.erdos_142.variants.lower.R20.lean",
+      "https://github.com/google-deepmind/formal-conjectures/blob/9097e2f90e66d2f6244209cb1c07f7120d17ec53/FormalConjectures/ErdosProblems/142.lean",
+      "https://github.com/google-deepmind/formal-conjectures/blob/9097e2f90e66d2f6244209cb1c07f7120d17ec53/FormalConjecturesForMathlib/Combinatorics/AP/Basic.lean",
+      "https://www.erdosproblems.com/142"
+    ],
+    "verification_report": "research/hourly-lean/interactive-20261129T2150Z/r20-verification-report.json"
+  },
+  "next_actions": [
+    "Refresh all six pending PRs; count acceptance only after upstream merge, and distinguish intermediate steps from complete targets.",
+    "Continue Erdős396 from the now kernel-verified prime-power exclusion helper; assess exact current reduction dependencies and a constructive route before claiming a target. Avoid rerunning exhausted finite searches without a new argument.",
+    "Reuse the pinned Lean runtime or bootstrap within the authorized workspace, first comparing pins to the current official catalog.",
+    "Retain the verified Erdos142 R20.H2 refutation as research; the checker forbids step-disproof submission. Do not create an enablement flag or change the checker."
+  ],
+  "audit_actions": {
+    "service_claims": 0,
+    "external_submissions": 0,
+    "external_comments": 0,
+    "external_mutations": 0,
+    "artifact_written": "progress/verified-ledger.json"
+  },
+  "positive_helper_erdos396": {
+    "proof": "research/hourly-lean/erdos396/PrimePowerExclusion.lean",
+    "verification": {
+      "artifact": "/workspace/scratch/4b675341ef51/proof-work/PrimePowerExclusion.lean",
+      "source_blob": "1093b9a3c4001ddb22066a816ba48383e2da740f",
+      "recovered_draft_sha256": "b8d6a3a16de13e4b130fdf986d5440e155d366c9314c9ad5698679d0cc7a06fe",
+      "sha256": "8bb0aa7722e2546d59603209c8ff846363ed2d23f80d6ca705e7bd6c34ba6801",
+      "audit_file": "/workspace/scratch/4b675341ef51/proof-work/PrimePowerExclusion.axiom-audit.lean",
+      "audit_sha256": "3a95b824fe51493046803dcbdea7d050562a95b96f627f02879e48f33715b219",
+      "log_file": "/workspace/scratch/4b675341ef51/proof-work/PrimePowerExclusion.axiom-audit.log",
+      "started_at": "2026-11-29T22:17:33.475482+00:00",
+      "finished_at": "2026-11-29T22:18:21.633599+00:00",
+      "command": [
+        "lake",
+        "env",
+        "lean",
+        "/workspace/scratch/4b675341ef51/proof-work/PrimePowerExclusion.axiom-audit.lean"
+      ],
+      "cwd": "/workspace/scratch/4b675341ef51/lean-runtime/formal-conjectures",
+      "exit_code": 0,
+      "lean_version": "Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)",
+      "formal_conjectures_commit": "9097e2f90e66d2f6244209cb1c07f7120d17ec53",
+      "mathlib_commit": "0df444a360eaa60ab8c11dca51a86af692955474",
+      "oma_commit": "997e250e2ff63427d0b364ed986f2ab40a5562c9",
+      "theorems": [
+        "Research.Erdos396.valuation_lt_of_offset",
+        "Research.Erdos396.no_dvd_of_prime_power_offset"
+      ],
+      "exact_original_statement_guards": true,
+      "mathematical_statement_changes": false,
+      "scope": "Positive partial valuation and divisibility-obstruction lemmas; not a solution of Erdos396 and not submitted.",
+      "axioms_by_theorem": {
+        "Research.Erdos396.valuation_lt_of_offset": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "Research.Erdos396.no_dvd_of_prime_power_offset": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      },
+      "exact_original_statement_guards_passed": true,
+      "standard_axioms_only": true,
+      "independent_semantic_review": {
+        "reviewer": "/root/proof_progress_audit",
+        "verdict": "approved",
+        "reviewed_sha256": "8bb0aa7722e2546d59603209c8ff846363ed2d23f80d6ca705e7bd6c34ba6801",
+        "findings": "Kummer carry interval and count, prime-power factor inclusion, natural subtraction, and p=2/e=1 boundaries checked; no statement weakening or full-conjecture claim."
+      }
+    },
+    "independent_review": "research/hourly-lean/erdos396/prime-power-independent-review.json",
+    "full_problem_solved": false,
+    "submitted": false
+  }
+}
