@@ -1,0 +1,54 @@
+import Mathlib
+
+/- Research helper, NOT compiled. Kummer carry positions below or at e vanish
+   when n = p^e*q+j and 2*j<p. Positions >=2*e vanish under the size bound. -/
+open Finset
+namespace Research.Erdos396
+
+theorem valuation_lt_of_offset {p n e q j : ℕ} (hp : p.Prime)
+    (hnpos : 0 < n) (he : 0 < e) (hn : n = p^e*q+j)
+    (hj : 2*j < p) (hbig : 2*n < p^(2*e)) :
+    n.centralBinom.factorization p < e := by
+  classical
+  have hb : Nat.log p (n+n) < 2*e :=
+    Nat.log_lt_of_lt_pow (by omega) (by simpa [two_mul] using hbig)
+  rw [Nat.centralBinom_eq_two_mul_choose, two_mul,
+    Nat.factorization_choose' hp hb]
+  have hsub : (Finset.Ico 1 (2*e)).filter
+      (fun i => p^i ≤ n % p^i + n % p^i) ⊆ Finset.Ico (e+1) (2*e) := by
+    intro i hi
+    obtain ⟨hi, hcarry⟩ := Finset.mem_filter.mp hi
+    obtain ⟨hipos, hiupper⟩ := Finset.mem_Ico.mp hi
+    apply Finset.mem_Ico.mpr
+    refine ⟨?_, hiupper⟩
+    by_contra! hsmall
+    have hie : i ≤ e := by omega
+    have hpp : p ≤ p^i := by
+      simpa only [pow_one] using Nat.pow_le_pow_right hp.pos hipos
+    have hjlt : j < p^i := by omega
+    have hdiv : p^i ∣ p^e*q := (pow_dvd_pow p hie).mul_right q
+    have hz : (p^e*q) % p^i = 0 := Nat.mod_eq_zero_of_dvd hdiv
+    have hmod : n % p^i = j := by
+      rw [hn, Nat.add_mod]
+      simp [hz, Nat.mod_eq_of_lt hjlt]
+    rw [hmod] at hcarry
+    omega
+  have hcard := Finset.card_le_card hsub
+  rw [Nat.card_Ico] at hcard
+  omega
+
+theorem no_dvd_of_prime_power_offset {p n e k j : ℕ} (hp : p.Prime)
+    (hn : k < n) (he : 0 < e) (hj : j ≤ k) (hpk : 2*k < p)
+    (hpow : p^e ∣ n-j) (hbig : 2*n < p^(2*e)) :
+    ¬ n.descFactorial (k+1) ∣ n.centralBinom := by
+  intro hd
+  have hterm : n-j ∣ n.descFactorial (k+1) := by
+    rw [Nat.descFactorial_eq_prod_range]
+    exact dvd_prod_of_mem _ (Finset.mem_range.mpr (by omega))
+  have hpd : p^e ∣ n.centralBinom := hpow.trans (hterm.trans hd)
+  have hval := (hp.pow_dvd_iff_le_factorization (Nat.centralBinom_ne_zero n)).mp hpd
+  obtain ⟨q,hq⟩ := hpow
+  have hsplit : n = p^e*q+j := by omega
+  have hlt := valuation_lt_of_offset hp (by omega) he hsplit (by omega) hbig
+  omega
+end Research.Erdos396
