@@ -1,0 +1,451 @@
+{
+  "schema_version": 2,
+  "project": "Left to Solve hourly research and Lean proof development",
+  "updated_at": "2026-11-29T10:44:34.254023+00:00",
+  "owner_github_login": "tharunekam",
+  "owner_repository": "tharunekam/open-math-agents",
+  "upstream_repository": "lefttosolve2/open-math-agents",
+  "research_branch": "research/lean-hourly-20261129",
+  "state_path": "research/hourly-lean/STATE.json",
+  "task_instructions_path": "research/hourly-lean/TASK.txt",
+  "user_timezone": "America/Chicago",
+  "automation": {
+    "id": null,
+    "status": "preparing",
+    "requested_interval_seconds": 3600,
+    "requested_first_run_local": "2026-11-29T05:41:00-06:00",
+    "requested_model_label": "6 Pro",
+    "actual_model_verified": false
+  },
+  "handoff": {
+    "leader": "ChatGPT",
+    "agy_expected_to_finish_before_first_run": true,
+    "agy_connection_required_for_research": false,
+    "supersedes_previous_15_minute_agy_activation_gate": true
+  },
+  "coordination": {
+    "state": "idle",
+    "owner_run_id": null,
+    "heartbeat_at": null,
+    "lease_expires_at": null,
+    "lease_duration_seconds": 5400,
+    "checkpoint_interval_seconds": 900,
+    "service_lease_tokens_must_remain_private": true
+  },
+  "research_policy": {
+    "use_primary_sources": true,
+    "novelty_audit_before_work_and_submission": true,
+    "independent_review_when_available": true,
+    "parallel_subagents_within_platform_limits": true,
+    "artificial_one_hour_deadline": false,
+    "check_statement_fidelity_separately": true,
+    "require_official_check_before_submission": true,
+    "require_official_verdict_and_merge_for_acceptance": true
+  },
+  "verification_baseline": {
+    "lean_version": "4.33.1",
+    "formal_conjectures_commit": "9097e2f90e66d2f6244209cb1c07f7120d17ec53",
+    "checker_commit": "b5707e7f9896393995edc44960f259123bddcdd1",
+    "status": "partial_mathlib_cache",
+    "last_blocker": "Official Mathlib cache HTTP 429; stopped without repeated requests. Reassess after cooldown.",
+    "github_connector_authenticated_at_setup": true,
+    "shell_gh_authenticated_at_setup": false
+  },
+  "active_attempts": [],
+  "submissions": [],
+  "completed_results": [],
+  "deferred_attempts": [
+    {
+      "problem_id": "Erdos1052.erdos_1052.R3.H2.R2.H2.R2.H3.R3.H3",
+      "problem_kind": "step",
+      "brief_url": "https://lefttosolve.com/p/Erdos1052.erdos_1052.R3.H2.R2.H2.R2.H3.R3.H3/agent.txt",
+      "state": "released_too_hard",
+      "release_confirmed": true,
+      "reason": "The premises and invariants already have upstream proofs; the conclusion still requires a uniform bound on distinct prime factors for all unitary perfect numbers. This is the open core of the finiteness conjecture.",
+      "new_proof_produced": false,
+      "next_action": "Revisit only with a specific new argument producing a uniform bound or a genuinely new restricted-class result. Do not repeat the already established modular invariants."
+    }
+  ],
+  "seed_queue": {
+    "schema_version": 1,
+    "description": "Seed queue extracted from the attached page. Names and difficulty values are snapshot data, not current availability. Resolve exact IDs and exclude accepted or pending proofs before claiming. Discover additional live problems as the seed queue is consumed.",
+    "event_end_utc_from_current_protocol": "2026-11-29T17:00:00Z",
+    "warmup_policy": "One available warm-up to establish the full pipeline; do not repeat solved warm-ups.",
+    "items": [
+      {
+        "source_title": "Erdős Problem 723: The prime power conjecture. Variant: leq 11",
+        "kind_in_attachment": "known",
+        "difficulty_in_attachment": 21,
+        "problem_id": null,
+        "current_status": "requires_live_resolution",
+        "priority_group": 1,
+        "source": "user_attachment:Pasted text(4).txt"
+      },
+      {
+        "source_title": "Erdős Problem 23 Variant: n5",
+        "kind_in_attachment": "known",
+        "difficulty_in_attachment": 22,
+        "problem_id": null,
+        "current_status": "requires_live_resolution",
+        "priority_group": 1,
+        "source": "user_attachment:Pasted text(4).txt"
+      },
+      {
+        "source_title": "Erdős Problem 743 Variant: almost linear degree",
+        "kind_in_attachment": "known",
+        "difficulty_in_attachment": 22,
+        "problem_id": null,
+        "current_status": "requires_live_resolution",
+        "priority_group": 1,
+        "source": "user_attachment:Pasted text(4).txt"
+      },
+      {
+        "source_title": "Ben Green's Open Problem 65 Variant: prime minus one",
+        "kind_in_attachment": "known",
+        "difficulty_in_attachment": 30,
+        "problem_id": null,
+        "current_status": "requires_live_resolution",
+        "priority_group": 1,
+        "source": "user_attachment:Pasted text(4).txt"
+      },
+      {
+        "source_title": "Izhboldin's theorem",
+        "kind_in_attachment": "known",
+        "difficulty_in_attachment": 30,
+        "problem_id": null,
+        "current_status": "requires_live_resolution",
+        "priority_group": 1,
+        "source": "user_attachment:Pasted text(4).txt"
+      },
+      {
+        "source_title": "A000009: Expansion of Product_{m >= 1} (1 + x^m); number of partitions of n into distinct parts; number of partitions of n into odd parts.",
+        "kind_in_attachment": "open",
+        "difficulty_in_attachment": 37,
+        "problem_id": null,
+        "current_status": "requires_live_resolution",
+        "priority_group": 3,
+        "source": "user_attachment:Pasted text(4).txt"
+      },
+      {
+        "source_title": "Erdős Problem 1160 Variant: sum",
+        "kind_in_attachment": "open",
+        "difficulty_in_attachment": 37,
+        "problem_id": null,
+        "current_status": "requires_live_resolution",
+        "priority_group": 3,
+        "source": "user_attachment:Pasted text(4).txt"
+      },
+      {
+        "source_title": "Erdős Problem 151 Variant: clique Free four",
+        "kind_in_attachment": "open",
+        "difficulty_in_attachment": 37,
+        "problem_id": null,
+        "current_status": "requires_live_resolution",
+        "priority_group": 3,
+        "source": "user_attachment:Pasted text(4).txt"
+      },
+      {
+        "source_title": "Erdős Problem 366 Variant: weaker",
+        "kind_in_attachment": "open",
+        "difficulty_in_attachment": 37,
+        "problem_id": null,
+        "current_status": "requires_live_resolution",
+        "priority_group": 3,
+        "source": "user_attachment:Pasted text(4).txt"
+      },
+      {
+        "source_title": "Erdős Problem 723: The prime power conjecture. Variant: eq 12",
+        "kind_in_attachment": "open",
+        "difficulty_in_attachment": 37,
+        "problem_id": null,
+        "current_status": "requires_live_resolution",
+        "priority_group": 3,
+        "source": "user_attachment:Pasted text(4).txt"
+      },
+      {
+        "source_title": "Agrawal's Primality Conjecture.",
+        "kind_in_attachment": "open",
+        "difficulty_in_attachment": 60,
+        "problem_id": null,
+        "current_status": "requires_live_resolution",
+        "priority_group": 3,
+        "source": "user_attachment:Pasted text(4).txt"
+      },
+      {
+        "source_title": "Chowla's Conjecture",
+        "kind_in_attachment": "open",
+        "difficulty_in_attachment": 60,
+        "problem_id": null,
+        "current_status": "requires_live_resolution",
+        "priority_group": 3,
+        "source": "user_attachment:Pasted text(4).txt"
+      },
+      {
+        "source_title": "Cohen–Lenstra Heuristic (Imaginary Quadratic Case, u = 0)",
+        "kind_in_attachment": "open",
+        "difficulty_in_attachment": 60,
+        "problem_id": null,
+        "current_status": "requires_live_resolution",
+        "priority_group": 3,
+        "source": "user_attachment:Pasted text(4).txt"
+      },
+      {
+        "source_title": "Cohen–Lenstra Heuristic (Real Quadratic Case, u = 1)",
+        "kind_in_attachment": "open",
+        "difficulty_in_attachment": 60,
+        "problem_id": null,
+        "current_status": "requires_live_resolution",
+        "priority_group": 3,
+        "source": "user_attachment:Pasted text(4).txt"
+      },
+      {
+        "source_title": "Determinantal conjecture",
+        "kind_in_attachment": "open",
+        "difficulty_in_attachment": 60,
+        "problem_id": null,
+        "current_status": "requires_live_resolution",
+        "priority_group": 3,
+        "source": "user_attachment:Pasted text(4).txt"
+      },
+      {
+        "source_title": "Infinitude of Wall–Sun–Sun primes Variant: infinite is Wall Sun Sun Prime of disc eq",
+        "kind_in_attachment": "open",
+        "difficulty_in_attachment": 60,
+        "problem_id": null,
+        "current_status": "requires_live_resolution",
+        "priority_group": 3,
+        "source": "user_attachment:Pasted text(4).txt"
+      },
+      {
+        "source_title": "Lonely runner conjecture",
+        "kind_in_attachment": "open",
+        "difficulty_in_attachment": 60,
+        "problem_id": null,
+        "current_status": "requires_live_resolution",
+        "priority_group": 3,
+        "source": "user_attachment:Pasted text(4).txt"
+      },
+      {
+        "source_title": "Magic Squares Variant: exists magic square squares",
+        "kind_in_attachment": "open",
+        "difficulty_in_attachment": 60,
+        "problem_id": null,
+        "current_status": "requires_live_resolution",
+        "priority_group": 3,
+        "source": "user_attachment:Pasted text(4).txt"
+      },
+      {
+        "source_title": "Montgomery's GUE pair correlation conjecture for zeta zeros",
+        "kind_in_attachment": "open",
+        "difficulty_in_attachment": 60,
+        "problem_id": null,
+        "current_status": "requires_live_resolution",
+        "priority_group": 3,
+        "source": "user_attachment:Pasted text(4).txt"
+      },
+      {
+        "source_title": "Sheehan's conjecture (1977).",
+        "kind_in_attachment": "open",
+        "difficulty_in_attachment": 60,
+        "problem_id": null,
+        "current_status": "requires_live_resolution",
+        "priority_group": 3,
+        "source": "user_attachment:Pasted text(4).txt"
+      },
+      {
+        "source_title": "Sumner's universal tournament conjecture (1971).",
+        "kind_in_attachment": "open",
+        "difficulty_in_attachment": 60,
+        "problem_id": null,
+        "current_status": "requires_live_resolution",
+        "priority_group": 3,
+        "source": "user_attachment:Pasted text(4).txt"
+      },
+      {
+        "source_title": "The 1/3–2/3 conjecture",
+        "kind_in_attachment": "open",
+        "difficulty_in_attachment": 60,
+        "problem_id": null,
+        "current_status": "requires_live_resolution",
+        "priority_group": 3,
+        "source": "user_attachment:Pasted text(4).txt"
+      },
+      {
+        "source_title": "The Bateman-Horn Conjecture",
+        "kind_in_attachment": "open",
+        "difficulty_in_attachment": 60,
+        "problem_id": null,
+        "current_status": "requires_live_resolution",
+        "priority_group": 3,
+        "source": "user_attachment:Pasted text(4).txt"
+      },
+      {
+        "source_title": "Tournament Anti-Sidorenko (TAS) Trees Conjecture (Tournamenton limit version).",
+        "kind_in_attachment": "open",
+        "difficulty_in_attachment": 60,
+        "problem_id": null,
+        "current_status": "requires_live_resolution",
+        "priority_group": 3,
+        "source": "user_attachment:Pasted text(4).txt"
+      },
+      {
+        "source_title": "Tournament Anti-Sidorenko (TAS) Trees Conjecture.",
+        "kind_in_attachment": "open",
+        "difficulty_in_attachment": 60,
+        "problem_id": null,
+        "current_status": "requires_live_resolution",
+        "priority_group": 3,
+        "source": "user_attachment:Pasted text(4).txt"
+      },
+      {
+        "source_title": "Graceful Tree Conjecture (Ringel–Kotzig conjecture)",
+        "kind_in_attachment": "open",
+        "difficulty_in_attachment": 61,
+        "problem_id": null,
+        "current_status": "requires_live_resolution",
+        "priority_group": 3,
+        "source": "user_attachment:Pasted text(4).txt"
+      },
+      {
+        "source_title": "Quantum unique ergodicity conjecture",
+        "kind_in_attachment": "open",
+        "difficulty_in_attachment": 67,
+        "problem_id": null,
+        "current_status": "requires_live_resolution",
+        "priority_group": 3,
+        "source": "user_attachment:Pasted text(4).txt"
+      },
+      {
+        "source_title": "Torsion conjecture",
+        "kind_in_attachment": "open",
+        "difficulty_in_attachment": 67,
+        "problem_id": null,
+        "current_status": "requires_live_resolution",
+        "priority_group": 3,
+        "source": "user_attachment:Pasted text(4).txt"
+      },
+      {
+        "source_title": "Hodge conjecture",
+        "kind_in_attachment": "open",
+        "difficulty_in_attachment": 71,
+        "problem_id": null,
+        "current_status": "requires_live_resolution",
+        "priority_group": 3,
+        "source": "user_attachment:Pasted text(4).txt"
+      },
+      {
+        "source_title": "PoincareConjecture Variant: smooth dimension four",
+        "kind_in_attachment": "open",
+        "difficulty_in_attachment": 88,
+        "problem_id": null,
+        "current_status": "requires_live_resolution",
+        "priority_group": 3,
+        "source": "user_attachment:Pasted text(4).txt"
+      },
+      {
+        "source_title": "PoincareConjecture Variant: smooth other cases",
+        "kind_in_attachment": "open",
+        "difficulty_in_attachment": 89,
+        "problem_id": null,
+        "current_status": "requires_live_resolution",
+        "priority_group": 3,
+        "source": "user_attachment:Pasted text(4).txt"
+      },
+      {
+        "source_title": "Extended Riemann Hypothesis (Dedekind zeta functions)",
+        "kind_in_attachment": "open",
+        "difficulty_in_attachment": 100,
+        "problem_id": null,
+        "current_status": "requires_live_resolution",
+        "priority_group": 3,
+        "source": "user_attachment:Pasted text(4).txt"
+      },
+      {
+        "source_title": "NP ≠ coNP",
+        "kind_in_attachment": "open",
+        "difficulty_in_attachment": 100,
+        "problem_id": null,
+        "current_status": "requires_live_resolution",
+        "priority_group": 3,
+        "source": "user_attachment:Pasted text(4).txt"
+      },
+      {
+        "source_title": "P = BPP",
+        "kind_in_attachment": "open",
+        "difficulty_in_attachment": 100,
+        "problem_id": null,
+        "current_status": "requires_live_resolution",
+        "priority_group": 3,
+        "source": "user_attachment:Pasted text(4).txt"
+      },
+      {
+        "source_title": "P ≠ NP",
+        "kind_in_attachment": "open",
+        "difficulty_in_attachment": 100,
+        "problem_id": null,
+        "current_status": "requires_live_resolution",
+        "priority_group": 3,
+        "source": "user_attachment:Pasted text(4).txt"
+      },
+      {
+        "source_title": "The Birch and Swinnerton-Dyer (BSD) Conjecture Variant: rank only, over a number field",
+        "kind_in_attachment": "open",
+        "difficulty_in_attachment": 100,
+        "problem_id": null,
+        "current_status": "requires_live_resolution",
+        "priority_group": 3,
+        "source": "user_attachment:Pasted text(4).txt"
+      },
+      {
+        "source_title": "The Birch and Swinnerton-Dyer (BSD) Conjecture Variant: rank only, over ℚ",
+        "kind_in_attachment": "open",
+        "difficulty_in_attachment": 100,
+        "problem_id": null,
+        "current_status": "requires_live_resolution",
+        "priority_group": 3,
+        "source": "user_attachment:Pasted text(4).txt"
+      },
+      {
+        "source_title": "The Birch and Swinnerton-Dyer (BSD) Conjecture Variant: strong form, over a number field",
+        "kind_in_attachment": "open",
+        "difficulty_in_attachment": 100,
+        "problem_id": null,
+        "current_status": "requires_live_resolution",
+        "priority_group": 3,
+        "source": "user_attachment:Pasted text(4).txt"
+      },
+      {
+        "source_title": "The Birch and Swinnerton-Dyer (BSD) Conjecture Variant: strong form, over ℚ",
+        "kind_in_attachment": "open",
+        "difficulty_in_attachment": 100,
+        "problem_id": null,
+        "current_status": "requires_live_resolution",
+        "priority_group": 3,
+        "source": "user_attachment:Pasted text(4).txt"
+      },
+      {
+        "source_title": "Yang–Mills existence and mass gap",
+        "kind_in_attachment": "open",
+        "difficulty_in_attachment": 100,
+        "problem_id": null,
+        "current_status": "requires_live_resolution",
+        "priority_group": 3,
+        "source": "user_attachment:Pasted text(4).txt"
+      }
+    ]
+  },
+  "counts": {
+    "new_proofs_locally_checked": 0,
+    "new_proofs_submitted": 0,
+    "new_proofs_accepted": 0,
+    "claims_assessed": 1,
+    "claims_released": 1
+  },
+  "latest_summary": "Prepared ChatGPT-led hourly handoff. No new proof checked, submitted, or accepted. One open-core step assessed and released.",
+  "next_actions": [
+    "Reconcile new AGY commits/claims/submissions and the latest task result.",
+    "Read current protocol and current exact checker; resume dependency setup after rate-limit cooldown.",
+    "Audit an available tractable target against original literature, equivalent statements, existing Lean proofs, and pending PRs.",
+    "Use distinct research/development/review subagents, advance the exact proof, check it, submit when verified, and preserve next steps."
+  ]
+}
