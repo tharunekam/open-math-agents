@@ -1,8 +1,8 @@
 {
   "schema_version": 1,
   "worker_id": "w01",
-  "updated_at": "2026-11-29T22:58:48.992Z",
-  "status": "research_helper_unchecked",
+  "updated_at": "2026-11-29T23:57:00Z",
+  "status": "kernel_checked_helper_adopted_and_zero_support_draft",
   "active_run": null,
   "active_target": null,
   "control_branch": "research/math-fleet-control",
@@ -33,17 +33,26 @@
       "active_jump": 39929,
       "capped": 194104
     },
-    "lean_compiled": false,
+    "lean_compiled": true,
     "official_checker": false,
-    "axiom_audit": false,
-    "independent_review": false,
-    "external_claim": false
+    "axiom_audit": true,
+    "independent_review": true,
+    "external_claim": false,
+    "helper_scope": "three finite Abel helper theorems only; prior w10 verification of repaired exact bytes",
+    "helper_proof_sha256": "c096ed0c0bec6cf80219df3e160e1bed89f707972c9bb0b43d327cb1f2b76282",
+    "helper_blob_sha": "59468fa5ed7a7abd078874656dcc62c3b1040637",
+    "original_parser_failure_blob": "9710170d967416acf21d0c98fe6429c28d466901",
+    "review_commit": "48c9a872c6ae257ac221dc5ff87a87557dfbe67c",
+    "new_draft": "green65/ZeroSupportDraft.lean",
+    "new_draft_kernel_check": "not_run",
+    "new_draft_review": "pending",
+    "live_availability": "inconclusive"
   },
-  "next_action": "Compile capped_weight_bound and abel_identity in pinned runtime; audit axioms and independent review; formalize zero-support finiteness and shifted prefix transfer; refresh #110759/#18378; select eligible unoccupied shard target only after audit.",
+  "next_action": "Compile ZeroSupportDraft.lean in pinned shared runtime; establish analytic order/pole and character support, then exact uniform analytic prerequisites. Recheck pending PRs before any claim; choose other available owned obligation if seed still occupied. Reuse prior exact-hash Abel review.",
   "last_run": {
-    "run_id": "w01-20261129T2251Z-a1",
-    "worker_generation": 1,
-    "control_revision": 8,
+    "run_id": "w01-20261129T2353Z-31387a8c4a3f",
+    "worker_generation": 2,
+    "control_revision": 17,
     "source_prs": [
       {
         "number": 110759,
@@ -57,9 +66,14 @@
         "head": "5754e3f864117a029003f4bc72ef4f33f9ecf2b2",
         "state": "open",
         "merged": false,
-        "kind": "older proof"
+        "kind": "older proof of changed statement"
       }
     ],
-    "blocker": "No Lean runtime; raw GitHub DNS failed; exact-target availability not verified."
+    "blocker": "Lean runtime unavailable; current desk brief inaccessible; pending proofs/reduction; no exact target lease",
+    "artifacts": [
+      "green65/AbelPrefix.lean",
+      "green65/ZeroSupportDraft.lean",
+      "runs/20261129T2353Z/RESEARCH.md"
+    ]
   }
 }

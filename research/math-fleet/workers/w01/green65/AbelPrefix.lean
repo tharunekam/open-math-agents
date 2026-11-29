@@ -3,38 +3,38 @@ import Mathlib
 namespace Research.Green65
 open Finset
 
-def prefix (a : ℕ → ℝ) (n : ℕ) : ℝ := ∑ i ∈ range n, a i
+def prefixSum (a : ℕ → ℝ) (n : ℕ) : ℝ := ∑ i ∈ range n, a i
 
 lemma prefix_succ (a : ℕ → ℝ) (n : ℕ) :
-    prefix a (n + 1) = prefix a n + a n := by
-  simp [prefix, Finset.sum_range_succ]
+    prefixSum a (n + 1) = prefixSum a n + a n := by
+  simp [prefixSum, Finset.sum_range_succ]
 
-lemma prefix_one (n : ℕ) : prefix (fun _ => (1 : ℝ)) n = (n : ℝ) := by
-  simp [prefix]
+lemma prefix_one (n : ℕ) : prefixSum (fun _ => (1 : ℝ)) n = (n : ℝ) := by
+  simp [prefixSum]
 
 -- The last weight is a sentinel. No monotonicity is needed for this identity.
 lemma abel_identity (a w : ℕ → ℝ) (n : ℕ) :
-    (∑ i ∈ range n, w i * a i) = w n * prefix a n +
-      ∑ i ∈ range n, (w i - w (i + 1)) * prefix a (i + 1) := by
+    (∑ i ∈ range n, w i * a i) = w n * prefixSum a n +
+      ∑ i ∈ range n, (w i - w (i + 1)) * prefixSum a (i + 1) := by
   induction n with
-  | zero => simp [prefix]
+  | zero => simp [prefixSum]
   | succ n ih =>
-    change (∑ i ∈ range (n + 1), w i * a i) = w (n + 1) * prefix a (n + 1) +
-      ∑ i ∈ range (n + 1), (w i - w (i + 1)) * prefix a (i + 1)
+    change (∑ i ∈ range (n + 1), w i * a i) = w (n + 1) * prefixSum a (n + 1) +
+      ∑ i ∈ range (n + 1), (w i - w (i + 1)) * prefixSum a (i + 1)
     rw [Finset.sum_range_succ, ih, Finset.sum_range_succ, prefix_succ]
     ring
 
 -- Only prefixes at active weight jumps (plus the endpoint) need a bound.
 lemma weighted_prefix_bound (a w : ℕ → ℝ) (n : ℕ) (B : ℝ)
     (hw : Antitone w) (hw0 : 0 ≤ w n)
-    (hpN : |prefix a n| ≤ B * (n : ℝ))
-    (hp : ∀ i < n, w i ≠ w (i + 1) → |prefix a (i + 1)| ≤ B * ((i + 1 : ℕ) : ℝ)) :
+    (hpN : |prefixSum a n| ≤ B * (n : ℝ))
+    (hp : ∀ i < n, w i ≠ w (i + 1) → |prefixSum a (i + 1)| ≤ B * ((i + 1 : ℕ) : ℝ)) :
     |∑ i ∈ range n, w i * a i| ≤ B * ∑ i ∈ range n, w i := by
   have mass := abel_identity (fun _ => (1 : ℝ)) w n
   simp only [mul_one, prefix_one] at mass
   rw [abel_identity]
   calc
-    _ ≤ |w n * prefix a n| + |∑ i ∈ range n, (w i - w (i + 1)) * prefix a (i + 1)| := abs_add_le _ _
+    _ ≤ |w n * prefixSum a n| + |∑ i ∈ range n, (w i - w (i + 1)) * prefixSum a (i + 1)| := abs_add_le _ _
     _ ≤ w n * (B * (n : ℝ)) + ∑ i ∈ range n, (w i - w (i + 1)) * (B * ((i + 1 : ℕ) : ℝ)) := by
       apply add_le_add
       · rw [abs_mul, abs_of_nonneg hw0]
@@ -59,7 +59,7 @@ lemma weighted_prefix_bound (a w : ℕ → ℝ) (n : ℕ) (B : ℝ)
 lemma capped_weight_bound (a w : ℕ → ℝ) (m n : ℕ) (B C : ℝ)
     (hm : m ≤ n) (hw : Antitone w) (hw0 : ∀ i, 0 ≤ w i)
     (hB : 0 ≤ B) (hC : 0 ≤ C)
-    (hp : ∀ k, m ≤ k → k ≤ n → |prefix a k| ≤ B * (k : ℝ))
+    (hp : ∀ k, m ≤ k → k ≤ n → |prefixSum a k| ≤ B * (k : ℝ))
     (he : ∀ i < m, |a i| ≤ C) :
     |∑ i ∈ range n, w i * a i| ≤ B * (∑ i ∈ range n, w i) + C * ∑ i ∈ range m, w i := by
   let v : ℕ → ℝ := fun i => w (max i m)
