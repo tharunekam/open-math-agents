@@ -26,7 +26,7 @@ CarryCompression.lean drafts the exact modulus identity and high-block carry equ
 
 ## 3. Executed arithmetic validation
 
-Ran python threshold_audit.py successfully (exit 0, SHA256 4f060454c3e5a433b4b39edae239b17f65c4ad46f7f7d0aa6ee830b206491796):
+Ran python threshold_audit.py successfully (exit 0, SHA256 31677674842fa98fa9d7a73aa8c22a0d1cb3e1688438d55416df39c303a49608):
 - threshold equivalences: 70437
 - quotient identities: 119498
 - independent actual binomial valuations: 1914
@@ -47,3 +47,5 @@ These are finite comparisons (Legendre floor formula, independent digit carries,
 Environment: shell has 30 GB free but no lean, lake, elan, or gh and github.com DNS lookup failed. Authenticated GitHub connector functional. No compiler or official checker ran; no independent agent review was available. New code is a review-ready draft only. Request independent review of the two files via the fleet when available; compile with the pinned runtime, exact guard and allowed-axiom audit before relying on them. Full aligned existence in R4.H2 remains open; these are exact single-prime conditions and do not establish a witness.
 
 Artifact blobs: [{"name":"PrimePowerThreshold.lean","blob":"57ed56de8d90ee43482a6d03cfb89df82b0d1252"},{"name":"CarryCompression.lean","blob":"0018c682eb49291fbb7390fa613a8b641fead7df"},{"name":"threshold_audit.py","blob":"ea3f8c3ef9a37e0d998e11eea6ca509f5fad645e"}].
+
+Byte-for-byte readback confirmed by Git blob hashes; audit rerun against the exact committed bytes (same results). SHA256 of PrimePowerThreshold.lean: 8b3d458cdf8cb7281f3460aec3deb44dfeb7df6926fd661263094638f075e0ef; CarryCompression.lean: 7c9e7f0f0b51f2c86df46e48dcdfdc89e44920130a461e169def74db52912a1a. The prefix of PrimePowerThreshold.lean matches the prior verified SHA256 exactly. These are file hashes, not kernel attestations.
