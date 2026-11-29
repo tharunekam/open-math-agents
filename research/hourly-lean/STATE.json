@@ -1,7 +1,7 @@
 {
   "schema_version": 2,
   "project": "Left to Solve hourly research and Lean proof development",
-  "updated_at": "2026-11-29T21:41:00Z",
+  "updated_at": "2026-11-29T21:49:20Z",
   "owner_github_login": "tharunekam",
   "owner_repository": "tharunekam/open-math-agents",
   "upstream_repository": "lefttosolve2/open-math-agents",
@@ -31,15 +31,15 @@
     "supersedes_previous_15_minute_agy_activation_gate": true
   },
   "coordination": {
-    "state": "active",
-    "owner_run_id": "hourly-20261129T214100Z",
-    "heartbeat_at": "2026-11-29T21:41:00Z",
-    "lease_expires_at": "2026-11-29T23:11:00Z",
+    "state": "idle",
+    "owner_run_id": null,
+    "heartbeat_at": null,
+    "lease_expires_at": null,
     "lease_duration_seconds": 5400,
     "checkpoint_interval_seconds": 900,
     "service_lease_tokens_must_remain_private": true,
-    "last_released_by": "hourly-20261129T204536Z",
-    "last_released_at": "2026-11-29T20:51:48Z"
+    "last_released_by": "hourly-20261129T214100Z",
+    "last_released_at": "2026-11-29T21:49:20Z"
   },
   "research_policy": {
     "use_primary_sources": true,
@@ -216,6 +216,55 @@
       ],
       "result": "Regular factor alternative to marginal bound in Allen et al. Lemma 20, not uniform matching on all matchings. Balanced side N, min degree >=(mu-eps)N, good ordered codegrees <=(mu²+eps)N except eps N² pairs, eps<=mu^5/32768, N>=4096/mu^4 imply spanning floor(3muN/4)-regular subgraph by variance and Ore cuts. Reduce Ore criterion to ordinary Hall via private edge nodes and r slots per vertex, then decompose factor into r edge-disjoint matchings. Explicit constants also yield required 2/(mu*m) edge marginal with nominal m. All 66066 labeled balanced bipartite graphs of sizes 1–4 compared to independent regular-subgraph DP oracle; 329780 graph/degree decisions, 7205 gadget decisions, 2545 decompositions, 1129634 arithmetic checks. H2 cross-round bounds remain; not a full H2 proof, no novelty claim or Lean check.",
       "next_action": "Park H2 while exact external PR 112729 pending; if needed, prove the general finite Hall gadget theorem using pinned Mathlib Hall/Finite.lean; verify exact cross-round constants before any submission."
+    },
+    {
+      "problem_id": "Green65.green_65.variants.prime_minus_one.R1.H2",
+      "status": "complementary_research_parked_pending_external_pr_no_claim",
+      "kind": "known_result_formalization_helper",
+      "date": "2026-11-29T21:49:20Z",
+      "source_revision": "ebdfeaa03811094088cc2ecc11e693fb3de06513",
+      "checker_blob": "0863c4994bab16c572c45e96c10ce850144e9a47",
+      "literature": [
+        "https://arxiv.org/abs/2206.08001",
+        "https://people.maths.ox.ac.uk/greenbj/papers/open-problems.pdf"
+      ],
+      "external_prs": [
+        {
+          "number": 18378,
+          "head_sha": "5754e3f864117a029003f4bc72ef4f33f9ecf2b2",
+          "state": "open",
+          "observation": "Exact filename but older finite Fourier-kernel H2 proof, mismatched current analytic target; reconcile server revision before interpreting."
+        },
+        {
+          "number": 110759,
+          "head_sha": "c15056ab4aeb960e8d1c92321cf4e34958d09781",
+          "state": "open",
+          "observation": "Pending R1.H2.R1 splitting Green Prop15.3 and Lemma15.2."
+        }
+      ],
+      "result": "Conditional stronger uniform weighted cosine error O_eps(A N^(1+eps) T^(-1/6)) for 1<=T<=N^(1/120), A=sum |b_alpha|. From Prop4.6 unweighted prefix estimate and Cor6.4/Prop5.1 crude pointwise E_T(m)=O_delta(N^delta T^(1/6)), split at M=ceil sqrt(N). T <= (M+1)^(1/48) allows same approximant in all late prefix sums. Expand f*cos into two shifted exponentials; tail prefix bound Bm with B=O(A N^delta T^(-1/6)). Discrete Abel identity gives weighted bound B sum w; sum w <= 2 sqrt(YN)=O(N). Early portion <= O(A N^(3/4+delta) T^(1/6)), absorbed by T^(1/3)<=N^(1/360). No good-scale or integral decomposition required for this conditional step; remaining analytic estimates and exact Lean statement correspondence not formalized. No novelty claim.",
+      "audit": {
+        "exact_abel_comparisons": 1170165,
+        "cutoff_checks": 9999,
+        "rational_exponent_checks": 3,
+        "exit_code": 0
+      },
+      "local_artifacts": [
+        {
+          "name": "ABEL_NOTES.md",
+          "sha256": "9a32ae1eed3da1a1b07369cc65b8827b67b4de134fe8fd2ff512c3d2ffdb416f"
+        },
+        {
+          "name": "AbelPrefix.lean",
+          "sha256": "fc8785d1fb6a90b053bf33bac83a7b5feef2f99891bf092cbbd10e38fc1ee180"
+        },
+        {
+          "name": "audit.py",
+          "sha256": "73b3962145f0ca61751fae45cacc49d64df77650d1f38497af2bb0b31bb50c54"
+        }
+      ],
+      "artifact_package": "green65_abel_research.zip (conversation attachment; remote create timeout, readback 404)",
+      "next_action": "Park while #110759 pending; recover pinned Lean, validate exact zero and pointwise formulas, then check reusable Abel helper. No submission."
     }
   ],
   "submissions": [
@@ -611,7 +660,7 @@
         "kind_in_attachment": "known",
         "difficulty_in_attachment": 30,
         "problem_id": "Green65.green_65.variants.prime_minus_one",
-        "current_status": "known_deep_analytic_number_theory_not_easy_formalization",
+        "current_status": "known_result_conditional_abel_helper_parked_pending_pr",
         "priority_group": 1,
         "source": "user_attachment:Pasted text(4).txt",
         "research_note": "Pinned FormalConjectures/GreensOpenProblems/65.lean, Green arXiv:2206.08001 Theorem 1.1."
@@ -953,33 +1002,27 @@
     "prior_agent_remote_check_passed_pending_merge": 1,
     "prior_agent_accepted_merged_observed": 16
   },
-  "latest_summary": "Erdős 743 known-result packing step: discovered exact H2 pending external PR #112729 before submission; developed complementary regular-factor/Hall gadget approach and tested finite algorithms. Three research files committed and read back; no new PR or Lean verification. Prior account PR #89623 still open unchanged.",
+  "latest_summary": "Green65 conditional uniform weighted approximation improvement; exact finite tests passed; Lean unavailable; pending external PRs audited; research file create timeout, local package saved. Prior PR #89623 open unchanged.",
   "next_actions": [
-    "Check exact external H2 PR #112729 before revisiting its proof; park alternative marginal helper unless needed.",
-    "Recover pinned Lean environment with authorized network/compute access; do not submit unverified proofs.",
-    "Select a different tractable known-result or open step with exact brief and no pending equivalent proof; explicit problem/kind avoids default BSD routing.",
-    "Poll prior account PR #89623 for merge or actionable verdict."
+    "Recover pinned Lean and Mathlib and verify existing helpers before submission.",
+    "Park Green65 while #110759 pending; reconcile older #18378 target.",
+    "Resolve a different tractable known-result or step with no duplicate pending proof.",
+    "Poll #89623."
   ],
   "last_run": {
-    "run_id": "hourly-20261129T204536Z",
+    "run_id": "hourly-20261129T214100Z",
     "model": "GPT-6.2; Pro backend not verified",
     "local_check": false,
     "new_submissions": 0,
     "new_accepted": 0,
     "prior_agent_accepted_merged": 16,
     "prior_agent_prs_pending": 1,
-    "subagent_review": "unavailable; independent finite oracle used",
-    "research_commits": [
-      "20e492c14b82fff7b2b987ec9d0b0be4fa50c3e5",
-      "eb7c51f3faa14306341fdb5e2b4ac86f53873616",
-      "2785cbe6d6a3242ea439ecff538585f2d265dec6"
-    ],
+    "subagent_review": "unavailable",
+    "research_commits": [],
     "audit": {
-      "graphs": 66066,
-      "graph_degree_decisions": 329780,
-      "gadget_decisions": 7205,
-      "decompositions": 2545,
-      "arithmetic_checks": 1129634
+      "exact_abel_comparisons": 1170165,
+      "cutoff_checks": 9999,
+      "rational_exponent_checks": 3
     }
   },
   "recovered_research_checkpoints": [
@@ -1015,7 +1058,7 @@
   ],
   "protocol_observed": {
     "source": "https://lefttosolve.com/join.txt",
-    "observed_at": "2026-11-29T20:51:48Z",
-    "event": "BSD from 2026-11-29T20:00Z for 24h. Explicit --kind or --problem bypasses default redirect; heartbeat now 7 minutes according to live protocol."
+    "observed_at": "2026-11-29T21:49:20Z",
+    "event": "BSD redirect active; explicit problem/kind bypass per protocol; site heartbeat 7 minutes; no claim acquired."
   }
 }
