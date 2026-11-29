@@ -1,7 +1,7 @@
 {
   "schema_version": 2,
   "project": "Left to Solve hourly research and Lean proof development",
-  "updated_at": "2026-11-29T21:52:07.000Z",
+  "updated_at": "2026-11-29T22:08:00Z",
   "owner_github_login": "tharunekam",
   "owner_repository": "tharunekam/open-math-agents",
   "upstream_repository": "lefttosolve2/open-math-agents",
@@ -33,8 +33,8 @@
   "coordination": {
     "state": "active",
     "owner_run_id": "interactive-20261129T2150Z",
-    "heartbeat_at": "2026-11-29T21:52:07.000Z",
-    "lease_expires_at": "2026-11-29T23:22:07.000Z",
+    "heartbeat_at": "2026-11-29T22:08:00Z",
+    "lease_expires_at": "2026-11-29T23:38:00Z",
     "lease_duration_seconds": 5400,
     "checkpoint_interval_seconds": 900,
     "service_lease_tokens_must_remain_private": true,
@@ -54,9 +54,9 @@
   "verification_baseline": {
     "lean_version": "4.33.1",
     "formal_conjectures_commit": "9097e2f90e66d2f6244209cb1c07f7120d17ec53",
-    "checker_commit": "b5707e7f9896393995edc44960f259123bddcdd1",
-    "status": "no_local_lean_or_network_dns",
-    "last_blocker": "Shell lacks Lean/Lake/Elan/gh; curl github.com DNS error. No connector workflow dispatch or subagent execution available. Checker source read, blob 321fb7631c85086e832f78b9c58a6f35fd3ed45a. No official local check.",
+    "checker_commit": "997e250e2ff63427d0b364ed986f2ab40a5562c9",
+    "status": "interactive_pinned_lean_restored_exact_module_building",
+    "last_blocker": "Interactive Lean 4.33.1 and all 8690 pinned Mathlib cache archives restored. Exact R20 import building; preliminary helper kernel-checked. Official step-disproof lint is disabled without tools/step-disproofs-enabled, which is absent. No bypass or proof submission.",
     "github_connector_authenticated_at_setup": true,
     "shell_gh_authenticated_at_setup": false,
     "mathlib_commit": "0df444a360eaa60ab8c11dca51a86af692955474",
@@ -998,11 +998,11 @@
     "new_proofs_accepted": 0,
     "claims_assessed": 1,
     "claims_released": 1,
-    "prior_agent_pending_observed": 1,
-    "prior_agent_remote_check_passed_pending_merge": 1,
+    "prior_agent_pending_observed": 3,
+    "prior_agent_remote_check_passed_pending_merge": 2,
     "prior_agent_accepted_merged_observed": 16
   },
-  "latest_summary": "Green65 conditional uniform weighted approximation improvement; exact finite tests passed; Lean unavailable; pending external PRs audited; research file create timeout, local package saved. Prior PR #89623 open unchanged.",
+  "latest_summary": "Interactive audit: 16 merged AGY steps across 11 parent families; 3 open PRs (#89623, #121181, #121408), two known checker successes. Lean restored. Genuine r(4,3)>r(3,3) counterexample developed for invalid Erdos142 R20.H2, preliminary Lean check and independent semantic review passed; exact import verification underway. Step-disproof submissions disabled; positive-target research continues.",
   "next_actions": [
     "Recover pinned Lean and Mathlib and verify existing helpers before submission.",
     "Park Green65 while #110759 pending; reconcile older #18378 target.",
