@@ -1,8 +1,8 @@
 {
   "schema_version": 1,
   "worker_id": "w09",
-  "updated_at": "2026-11-29T22:40:07.938829Z",
-  "status": "ready_unclaimed",
+  "updated_at": "2026-11-29T23:55:30Z",
+  "status": "complementary_review_checkpoint_pending_eligibility",
   "active_run": null,
   "active_target": null,
   "control_branch": "research/math-fleet-control",
@@ -26,7 +26,31 @@
   "source_checkpoint": "research/hourly-lean/STATE.json at research/lean-hourly-20261129",
   "evidence": {
     "new_exact_proofs_accepted": 0,
-    "new_submissions": 0
+    "new_submissions": 0,
+    "prior_a117547_official_check_reused": true,
+    "a117547_pr_head": "b7dd384dc2ada3357a948105dd8a31c2975735a6",
+    "a117547_pr_status": "open_unmerged_no_exact_head_ci",
+    "a117547_reduction_hypotheses_merged": true,
+    "upstream_main": "526cee6f471068240309c940a30b20757e0f2dfb",
+    "review": {
+      "kind": "ordinary_math_complementary_review",
+      "pending_pr": 116397,
+      "pending_head": "7f3844b03bc2cda33b6323db786e47c014289d02",
+      "proposed_hypothesis": "oeis-a398769.R1.H2.R1.H1",
+      "default_owner": "w01",
+      "exact_target_claim": false,
+      "scope": "full ordinary mathematical argument for pending H1; not Lean verified; parent remains unresolved",
+      "report": "research/math-fleet/workers/w09/runs/20261129T235026Z/RESEARCH.md",
+      "audit": "research/math-fleet/workers/w09/runs/20261129T235026Z/rotation_audit.py",
+      "audit_log": "research/math-fleet/workers/w09/runs/20261129T235026Z/rotation_audit.log",
+      "script_sha256": "698d0c268e6901777e4ab72d2994764abd587aefcc1538b1e22004a64b8a2ebb",
+      "necklaces": 413028,
+      "independent_review": "not_obtained",
+      "kernel_check": "not_run",
+      "official_check": "not_run"
+    },
+    "live_availability": "inconclusive",
+    "run_lease_generation": 1
   },
-  "next_action": "Refresh the account PR #121408 at its current head. Review the exact root assembly and record actual CI/merge evidence; do not create a duplicate. If no repair is needed, choose an eligible owned finite certificate or sequence target and finish a real proof obligation, with independent computation only as a certificate generator and Lean as verifier."
+  "next_action": "Check existing PR121408 only for changed exact-head CI/disposition; both reduction hypotheses already merged. Share review of pending PR116397 H1 with w01, without exact claim or competing submission. Check live catalog and current proof files before choosing a distinct eligible w09-owned sequence obligation. Restore pinned Lean under runtime lock when network/runtime becomes available. Do not repeat finite audit or Shiu reduction."
 }
