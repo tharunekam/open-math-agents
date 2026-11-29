@@ -1,7 +1,7 @@
 {
   "schema_version": 2,
   "project": "Left to Solve hourly research and Lean proof development",
-  "updated_at": "2026-11-29T20:45:36Z",
+  "updated_at": "2026-11-29T20:51:48Z",
   "owner_github_login": "tharunekam",
   "owner_repository": "tharunekam/open-math-agents",
   "upstream_repository": "lefttosolve2/open-math-agents",
@@ -31,15 +31,15 @@
     "supersedes_previous_15_minute_agy_activation_gate": true
   },
   "coordination": {
-    "state": "active",
-    "owner_run_id": "hourly-20261129T204536Z",
-    "heartbeat_at": "2026-11-29T20:45:36Z",
-    "lease_expires_at": "2026-11-29T22:15:36Z",
+    "state": "idle",
+    "owner_run_id": null,
+    "heartbeat_at": null,
+    "lease_expires_at": null,
     "lease_duration_seconds": 5400,
     "checkpoint_interval_seconds": 900,
     "service_lease_tokens_must_remain_private": true,
-    "last_released_by": "hourly-20261129T193951Z",
-    "last_released_at": "2026-11-29T19:46:30Z"
+    "last_released_by": "hourly-20261129T204536Z",
+    "last_released_at": "2026-11-29T20:51:48Z"
   },
   "research_policy": {
     "use_primary_sources": true,
@@ -56,7 +56,7 @@
     "formal_conjectures_commit": "9097e2f90e66d2f6244209cb1c07f7120d17ec53",
     "checker_commit": "b5707e7f9896393995edc44960f259123bddcdd1",
     "status": "no_local_lean_or_network_dns",
-    "last_blocker": "No Lean/Lake/Elan/gh and shell DNS failed. GitHub connector recovered, official protocol and checker sources readable; live desk unavailable. No independent subagent execution or official local check.",
+    "last_blocker": "Shell lacks Lean/Lake/Elan/gh; curl github.com DNS error. No connector workflow dispatch or subagent execution available. Checker source read, blob 321fb7631c85086e832f78b9c58a6f35fd3ed45a. No official local check.",
     "github_connector_authenticated_at_setup": true,
     "shell_gh_authenticated_at_setup": false,
     "mathlib_commit": "0df444a360eaa60ab8c11dca51a86af692955474",
@@ -173,6 +173,49 @@
       ],
       "result": "Li–Qiao Corollary 1.5 and §16.7 explicitly claim eventual sum inequality, matching exact target (not all-m conjecture). Upstream R3 already recognizes Su–Xia result. Alternate conditional proof of R3.H1 from uniform upper count f(n)^27≤n^(2d²+C(d+1)) for prime-power exponents ≤d and Higman lower. R=C+20, k≥2R, 8≤9 bounds odd prime exponents. Exact arithmetic audited: 100701 budgets, 50100 gap identities, 41344 prime-power divisor checks. No formalization of enumeration bounds or Lean check; no novelty claim.",
       "next_action": "Park parent first-discovery search; read exact downstream brief and check existing claims before compiling any useful helper. Actual proof of enumeration inputs still needed. Do not report exact solved elsewhere without validating protocol and evidence."
+    },
+    {
+      "problem_id": "Erdos743.erdos_743.variants.almost_linear_degree.R2.H1.R1.H2",
+      "status": "complementary_research_parked_pending_external_pr_no_claim",
+      "kind": "known_result_formalization_helper",
+      "date": "2026-11-29T20:51:48Z",
+      "notes": "research/hourly-lean/erdos743/REGULAR_FACTOR_NOTES.md",
+      "candidate": "research/hourly-lean/erdos743/FactorCutArithmetic.lean",
+      "audit_script": "research/hourly-lean/erdos743/audit.py",
+      "audit_sha256": "0a0fc446a314924ba9702f4dbfb4df5719b1dcd2b099cac84f215c213f1c5825",
+      "source_reduction_blob": "66668b714da69477fcc672afcba8906d04f32be6",
+      "research_blobs": [
+        {
+          "name": "REGULAR_FACTOR_NOTES.md",
+          "sha": "d4618f9312b07ec09d7212ffae060ccaa4912269",
+          "bytes": 7660
+        },
+        {
+          "name": "FactorCutArithmetic.lean",
+          "sha": "8d1fd8aa44e173cd67bf18adeb277f98c94abdbe",
+          "bytes": 1669
+        },
+        {
+          "name": "audit.py",
+          "sha": "fe33ba36bb7468a2e371aa41e2cc3d42d22bc641",
+          "bytes": 4330
+        }
+      ],
+      "external_pr": {
+        "number": 112729,
+        "url": "https://github.com/lefttosolve2/open-math-agents/pull/112729",
+        "head_sha": "f61f3dec97c2307f0ec233eb6776d079c390b475",
+        "state": "open",
+        "merged": false,
+        "verdict": "not confirmed; commit check-runs returned none"
+      },
+      "literature": [
+        "https://arxiv.org/abs/2106.11720",
+        "https://arxiv.org/pdf/1906.11558",
+        "https://doi.org/10.1016/j.jctb.2026.04.004"
+      ],
+      "result": "Regular factor alternative to marginal bound in Allen et al. Lemma 20, not uniform matching on all matchings. Balanced side N, min degree >=(mu-eps)N, good ordered codegrees <=(mu²+eps)N except eps N² pairs, eps<=mu^5/32768, N>=4096/mu^4 imply spanning floor(3muN/4)-regular subgraph by variance and Ore cuts. Reduce Ore criterion to ordinary Hall via private edge nodes and r slots per vertex, then decompose factor into r edge-disjoint matchings. Explicit constants also yield required 2/(mu*m) edge marginal with nominal m. All 66066 labeled balanced bipartite graphs of sizes 1–4 compared to independent regular-subgraph DP oracle; 329780 graph/degree decisions, 7205 gadget decisions, 2545 decompositions, 1129634 arithmetic checks. H2 cross-round bounds remain; not a full H2 proof, no novelty claim or Lean check.",
+      "next_action": "Park H2 while exact external PR 112729 pending; if needed, prove the general finite Hall gadget theorem using pinned Mathlib Hall/Finite.lean; verify exact cross-round constants before any submission."
     }
   ],
   "submissions": [
@@ -205,14 +248,14 @@
       "origin": "preexisting_user_account_submission",
       "attribution": "gemini-cli / gemini-3.8-flash-high",
       "updated_at": "2026-11-29T12:28:34Z",
-      "last_observed_at": "2026-11-29T19:46:30Z",
+      "last_observed_at": "2026-11-29T20:51:48Z",
       "official_verdict": "Prior official checker success at unchanged head; still open, unmerged.",
       "remote_check": "success",
       "workflow_run_id": 46262580477,
       "workflow_url": "https://github.com/lefttosolve2/open-math-agents/actions/runs/46262580477",
       "merged": false,
       "local_check": "self-reported in PR; not independently checked",
-      "latest_observation": "Individual GitHub pull request metadata read this run. Head matches prior successful checker evidence. GitHub state=open."
+      "latest_observation": "Individual REST metadata read: open, merged=false, unchanged head 11237f89832d07fa19f4c79cd8d266ef75863105. Prior successful check retained."
     },
     {
       "problem_id": "InscribedSquare.exists_inscribed_rectangle.R1.H2.R1.H2",
@@ -910,32 +953,33 @@
     "prior_agent_remote_check_passed_pending_merge": 1,
     "prior_agent_accepted_merged_observed": 16
   },
-  "latest_summary": "Recovered canonical checkpoint and reconciled prior packages. Confirmed 16 existing account PRs merged with previous successful checker evidence at unchanged heads, 1 open. Li–Qiao exact prior claim on Erdős 1160 sum, alternate conditional large-deficit arithmetic research, 3 commits. No new official proof or PR.",
+  "latest_summary": "Erdős 743 known-result packing step: discovered exact H2 pending external PR #112729 before submission; developed complementary regular-factor/Hall gadget approach and tested finite algorithms. Three research files committed and read back; no new PR or Lean verification. Prior account PR #89623 still open unchanged.",
   "next_actions": [
-    "Poll remaining PR #89623; preserve accepted results and exact checker evidence.",
-    "Recover pinned Lean and Mathlib in an authorized environment capable of network access. GitHub connector recovered but cannot execute local Lean; no unverified submissions.",
-    "Pick tractable known-result formalization or small genuinely open reduction step after checking current briefs, pending PRs and literature; explicit problem/kind may avoid BSD redirect under current source protocol.",
-    "Park Erdős1160 sum as prior literature claim, avoid redundant first-discovery work; existing formalization reductions are substantial. Compile new conditional helper if useful.",
-    "Do not repeat parked numerical or already-proved targets. Reconcile recovered research packages if relevant."
+    "Check exact external H2 PR #112729 before revisiting its proof; park alternative marginal helper unless needed.",
+    "Recover pinned Lean environment with authorized network/compute access; do not submit unverified proofs.",
+    "Select a different tractable known-result or open step with exact brief and no pending equivalent proof; explicit problem/kind avoids default BSD routing.",
+    "Poll prior account PR #89623 for merge or actionable verdict."
   ],
   "last_run": {
-    "run_id": "hourly-20261129T193951Z",
+    "run_id": "hourly-20261129T204536Z",
     "model": "GPT-6.2; Pro backend not verified",
     "local_check": false,
     "new_submissions": 0,
     "new_accepted": 0,
     "prior_agent_accepted_merged": 16,
     "prior_agent_prs_pending": 1,
-    "subagent_review": "unavailable; arithmetic audited by exact Python",
+    "subagent_review": "unavailable; independent finite oracle used",
     "research_commits": [
-      "21bdfeb07ec6798ce01f9dddd3ea1ff750d04380",
-      "205ece09e144e58266ecc1e451517b015e4b2869",
-      "0bf8aa5c0fded2428a908af5d180e9258c5cd0cb"
+      "20e492c14b82fff7b2b987ec9d0b0be4fa50c3e5",
+      "eb7c51f3faa14306341fdb5e2b4ac86f53873616",
+      "2785cbe6d6a3242ea439ecff538585f2d265dec6"
     ],
-    "arithmetic_checks": {
-      "budget": 100701,
-      "gap_identity": 50100,
-      "prime_power_divisor": 41344
+    "audit": {
+      "graphs": 66066,
+      "graph_degree_decisions": 329780,
+      "gadget_decisions": 7205,
+      "decompositions": 2545,
+      "arithmetic_checks": 1129634
     }
   },
   "recovered_research_checkpoints": [
@@ -970,9 +1014,8 @@
     }
   ],
   "protocol_observed": {
-    "source": "lib/join.ts",
-    "blob": "8ab104b41d3ceeafa4a08de4f54e26590c4257fc",
-    "observed_at": "2026-11-29T19:46:30Z",
-    "upcoming_event": "BSD at 2026-11-29T20:00:00Z for 24h; explicit --kind or --problem exempt according to repo protocol source; refresh live rules before claiming."
+    "source": "https://lefttosolve.com/join.txt",
+    "observed_at": "2026-11-29T20:51:48Z",
+    "event": "BSD from 2026-11-29T20:00Z for 24h. Explicit --kind or --problem bypasses default redirect; heartbeat now 7 minutes according to live protocol."
   }
 }
