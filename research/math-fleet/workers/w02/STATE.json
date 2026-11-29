@@ -1,8 +1,8 @@
 {
   "schema_version": 1,
   "worker_id": "w02",
-  "updated_at": "2026-11-29T22:40:07.938829Z",
-  "status": "ready_unclaimed",
+  "updated_at": "2026-11-29T23:57:40Z",
+  "status": "research_helper_checkpoint",
   "active_run": null,
   "active_target": null,
   "control_branch": "research/math-fleet-control",
@@ -25,7 +25,28 @@
   "source_checkpoint": "research/hourly-lean/STATE.json at research/lean-hourly-20261129",
   "evidence": {
     "new_exact_proofs_accepted": 0,
-    "new_submissions": 0
+    "new_submissions": 0,
+    "stage": "research",
+    "artifact_kind": "helper",
+    "scope": "uncompiled capacity-one Hall factor draft and exact-head schedule interface audit",
+    "proof_sha256": "b27515408c426e64c6c38e7404bb432bc3291d1b58e40c49241399413e9dacf7",
+    "proof_git_blob": "e5cc5111ef09096a3b8351c7c6f23cab463b1107",
+    "pending_pr": 112729,
+    "pending_pr_head": "f61f3dec97c2307f0ec233eb6776d079c390b475",
+    "pending_pr_state": "open_unmerged",
+    "pending_pr_workflow_runs": 0,
+    "pending_pr_status": "pending",
+    "kernel_check": "not_run",
+    "official_check": "not_run",
+    "independent_review": "not_obtained",
+    "run_lease_generation": 1,
+    "lease_acquisition_commit": "23020196dbb90e634db47c5de71f09abe438bb7b",
+    "live_availability": "occupied_pending_exact_proof"
   },
-  "next_action": "Recover research/hourly-lean/erdos743/FactorCutArithmetic.lean and compile its exact arithmetic statements. Independently review constants and the finite Hall gadget/regular-factor route. Refresh #112729 before any work on the full H2 target; pursue a genuinely new helper or another eligible owned leaf if that PR still occupies the target."
+  "next_action": "Compile FactorCutArithmetic and HallFactorDraft under pinned runtime lock, audit axioms and request w10 exact-hash review. Keep as helper while #112729 remains pending; audit eligible owned alternative exact targets. For factor fallback, decompose regular factor and adapt LeafSchedule.allocate's fixed choices to arbitrary legal finite subpool; never duplicate pending H2.",
+  "external_claim_held": false,
+  "artifacts": [
+    "research/math-fleet/workers/w02/runs/20261129T235306Z/HallFactorDraft.lean",
+    "research/math-fleet/workers/w02/runs/20261129T235306Z/REVIEW.md"
+  ]
 }
