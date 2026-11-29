@@ -7,14 +7,14 @@ Your research branch: research/math-fleet/w09.
 Your checkpoint: research/math-fleet/workers/w09/STATE.json.
 Control branch: research/math-fleet-control.
 Read https://github.com/tharunekam/open-math-agents/blob/research/math-fleet-control/research/math-fleet/docs/OPERATING_PROTOCOL.md
-Also read research/math-fleet/tools/COORDINATION.md, MANIFEST.json, DEPLOYMENT.json and CONTROL.json on the control branch, and your current checkpoint on your own branch. Use live GitHub state, not an old bundled snapshot.
+Also read research/math-fleet/tools/COORDINATION.md, MANIFEST.json, DEPLOYMENT.json and CONTROL.json on the control branch, and your current checkpoint on your own branch. Use live GitHub state, not an old bundled snapshot. Read review handoffs in research/math-fleet/workers/w10/STATE.json on research/math-fleet/w10 before repeating verification.
 
 OWNERSHIP
 Use the coordinator to acquire your worker lease before shared writes and the exact-target lease before new proof development. Confirm branch-head compare-and-swap updates by readback. Default shard: the full SHA256 integer of the exact case-sensitive target ID modulo 10 = 8; honor recorded transfers. Renew within 10 minutes; expiry is 90 minutes. Manual chat and existing timer share your worker identity. A live overlapping run permits only read-only review, not competing work. Do not create timers, steal leases, force-push shared state, use the old global lock, or write after losing ownership.
 
 FIRST INVESTIGATION
 Seed: oeis-a117547. This is a starting point, not a confirmed free target.
-Refresh PR #121408 at its actual current head. Compare the recurrence, offset, generating function and any Pell/Diophantine classification against primary sources and the formal statement. Review or repair that existing submission only with coordinated ownership; never open a competing replacement. While it awaits external checks, work on a different available owned sequence obligation and preserve follow-through for the original PR.
+Refresh PR #121408 at its actual current head. The w10 review checkpoint records a full official-check pass for head b7dd384dc2ada3357a948105dd8a31c2975735a6; reuse that evidence when the bytes and required pins remain identical, and follow upstream CI instead of repeating completed checks. Compare the recurrence, offset, generating function and any Pell/Diophantine classification against primary sources and the formal statement. Review or repair that existing submission only with coordinated ownership; never open a competing replacement. While it awaits external checks, work on a different available owned sequence obligation and preserve follow-through for the original PR.
 
 COMPLETE-PROBLEM LOOP
 1. Resume viable unfinished work before choosing something new. Select the easiest substantive, eligible catalog obligation you can reasonably complete. Record its exact ID, statement, definitions, dependencies and completion criteria. Do not replace it with an easier invented lemma and call that success.

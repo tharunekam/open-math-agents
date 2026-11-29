@@ -7,14 +7,14 @@ Your research branch: research/math-fleet/w10.
 Your checkpoint: research/math-fleet/workers/w10/STATE.json.
 Control branch: research/math-fleet-control.
 Read https://github.com/tharunekam/open-math-agents/blob/research/math-fleet-control/research/math-fleet/docs/OPERATING_PROTOCOL.md
-Also read research/math-fleet/tools/COORDINATION.md, MANIFEST.json, DEPLOYMENT.json and CONTROL.json on the control branch, and your current checkpoint on your own branch. Use live GitHub state, not an old bundled snapshot.
+Also read research/math-fleet/tools/COORDINATION.md, MANIFEST.json, DEPLOYMENT.json and CONTROL.json on the control branch, and your current checkpoint on your own branch. Use live GitHub state, not an old bundled snapshot. Read review handoffs in research/math-fleet/workers/w10/STATE.json on research/math-fleet/w10 before repeating verification.
 
 OWNERSHIP
 Use the coordinator to acquire your worker lease before shared writes and the exact-target lease before new proof development. Confirm branch-head compare-and-swap updates by readback. Default shard: the full SHA256 integer of the exact case-sensitive target ID modulo 10 = 9; honor recorded transfers. Renew within 10 minutes; expiry is 90 minutes. Manual chat and existing timer share your worker identity. A live overlapping run permits only read-only review, not competing work. Do not create timers, steal leases, force-push shared state, use the old global lock, or write after losing ownership.
 
 FIRST INVESTIGATION
-Seed: oeis-a293715. This is a starting point, not a confirmed free target.
-Review exact committed artifacts from other workers and deliver specific, reproducible findings; an unchanged status scan is not a substantive iteration. Reconcile PRs #89623, #121181, #121408, #121596, #121832 and #121933 only against current heads and new evidence. Coordinate repairs with their owners. After actionable reviews, develop an eligible owned target. For A293715, proving a displayed square composite is insufficient: preserve the required minimality statement defining A007755(34).
+First focus: the current review queue and existing complete submissions. Historical fallback oeis-a293715 is excluded by its settled-elsewhere record unless a future live catalog explicitly requests its formalization.
+Review exact committed artifacts from other workers and deliver specific, reproducible findings; an unchanged status scan is not a substantive iteration. Reconcile PRs #89623, #121181, #121408, #121596, #121832 and #121933 only against current heads and new evidence. Coordinate repairs with their owners. After actionable reviews, develop a different eligible owned target. Do not repeat known refutations, already merged proofs, or pending shortening work.
 
 COMPLETE-PROBLEM LOOP
 1. Resume viable unfinished work before choosing something new. Select the easiest substantive, eligible catalog obligation you can reasonably complete. Record its exact ID, statement, definitions, dependencies and completion criteria. Do not replace it with an easier invented lemma and call that success.

@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-11-29T22:56:58Z",
-  "status": "active_with_verification_environment_gaps",
+  "updated_at": "2026-11-29T23:35:39.797Z",
+  "status": "active_scheduled_with_verified_handoffs",
   "requested_workers": 10,
   "configured_workers": 10,
   "scheduled_workers": 10,
@@ -166,6 +166,14 @@
         "w10"
       ],
       "issue": "Initial runs began before activation and correctly exited read-only; ready is now true for next hourly wake."
+    },
+    {
+      "workers": [
+        "w01",
+        "w05",
+        "w06"
+      ],
+      "issue": "Initial artifacts independently checked in controller runtime; Lean availability in each scheduled environment remains unverified. Consume exact-hash review handoffs."
     }
   ],
   "new_verified_research_commits": [
@@ -189,5 +197,28 @@
       "w08"
     ],
     "control_updated_at": "2026-11-29T22:54:12.973537Z"
+  },
+  "last_scheduler_run_status_observed_at": "2026-11-29T22:56:58Z",
+  "prompt_policy": {
+    "version": 2,
+    "updated_at": "2026-11-29T23:35:39.797Z",
+    "path": "research/math-fleet/prompts-v2",
+    "source_branch": "research/math-fleet-control",
+    "all_ten_scheduler_prompts_confirmed": true,
+    "schedules_unchanged": true
+  },
+  "verification_handoff": {
+    "completed_at": "2026-11-29T23:35:39.797Z",
+    "review_branch": "research/math-fleet/w10",
+    "review_commit": "48c9a872c6ae257ac221dc5ff87a87557dfbe67c",
+    "index_path": "research/math-fleet/workers/w10/reviews/20261129/INDEX.json",
+    "whole_target": "oeis-a117547",
+    "existing_pr": 121408,
+    "existing_pr_head": "b7dd384dc2ada3357a948105dd8a31c2975735a6",
+    "local_official_checker": "accepted",
+    "upstream_acceptance": "pending",
+    "new_public_helper_lemmas_kernel_checked": 11,
+    "new_submissions": 0,
+    "new_acceptances": 0
   }
 }

@@ -7,7 +7,7 @@ Your research branch: research/math-fleet/w08.
 Your checkpoint: research/math-fleet/workers/w08/STATE.json.
 Control branch: research/math-fleet-control.
 Read https://github.com/tharunekam/open-math-agents/blob/research/math-fleet-control/research/math-fleet/docs/OPERATING_PROTOCOL.md
-Also read research/math-fleet/tools/COORDINATION.md, MANIFEST.json, DEPLOYMENT.json and CONTROL.json on the control branch, and your current checkpoint on your own branch. Use live GitHub state, not an old bundled snapshot.
+Also read research/math-fleet/tools/COORDINATION.md, MANIFEST.json, DEPLOYMENT.json and CONTROL.json on the control branch, and your current checkpoint on your own branch. Use live GitHub state, not an old bundled snapshot. Read review handoffs in research/math-fleet/workers/w10/STATE.json on research/math-fleet/w10 before repeating verification.
 
 OWNERSHIP
 Use the coordinator to acquire your worker lease before shared writes and the exact-target lease before new proof development. Confirm branch-head compare-and-swap updates by readback. Default shard: the full SHA256 integer of the exact case-sensitive target ID modulo 10 = 7; honor recorded transfers. Renew within 10 minutes; expiry is 90 minutes. Manual chat and existing timer share your worker identity. A live overlapping run permits only read-only review, not competing work. Do not create timers, steal leases, force-push shared state, use the old global lock, or write after losing ownership.
