@@ -1,8 +1,8 @@
 {
   "schema_version": 1,
   "worker_id": "w01",
-  "updated_at": "2026-11-29T22:40:07.938829Z",
-  "status": "ready_unclaimed",
+  "updated_at": "2026-11-29T22:58:48.992Z",
+  "status": "research_helper_unchecked",
   "active_run": null,
   "active_target": null,
   "control_branch": "research/math-fleet-control",
@@ -26,7 +26,40 @@
   "source_checkpoint": "research/hourly-lean/STATE.json at research/lean-hourly-20261129",
   "evidence": {
     "new_exact_proofs_accepted": 0,
-    "new_submissions": 0
+    "new_submissions": 0,
+    "helper": "green65/AbelPrefix.lean",
+    "finite_cases": {
+      "identity": 39929,
+      "active_jump": 39929,
+      "capped": 194104
+    },
+    "lean_compiled": false,
+    "official_checker": false,
+    "axiom_audit": false,
+    "independent_review": false,
+    "external_claim": false
   },
-  "next_action": "Refresh #110759/#18378 and exact statement revision. Recover the existing AbelPrefix draft only from the authorized repository/workspace if present; otherwise reconstruct the finite discrete Abel helper from recorded notes. Prove and compile one finite weighted-prefix inequality with exact hypotheses, then assess integration with the current analytic obligation."
+  "next_action": "Compile capped_weight_bound and abel_identity in pinned runtime; audit axioms and independent review; formalize zero-support finiteness and shifted prefix transfer; refresh #110759/#18378; select eligible unoccupied shard target only after audit.",
+  "last_run": {
+    "run_id": "w01-20261129T2251Z-a1",
+    "worker_generation": 1,
+    "control_revision": 8,
+    "source_prs": [
+      {
+        "number": 110759,
+        "head": "c15056ab4aeb960e8d1c92321cf4e34958d09781",
+        "state": "open",
+        "merged": false,
+        "kind": "reduction"
+      },
+      {
+        "number": 18378,
+        "head": "5754e3f864117a029003f4bc72ef4f33f9ecf2b2",
+        "state": "open",
+        "merged": false,
+        "kind": "older proof"
+      }
+    ],
+    "blocker": "No Lean runtime; raw GitHub DNS failed; exact-target availability not verified."
+  }
 }
