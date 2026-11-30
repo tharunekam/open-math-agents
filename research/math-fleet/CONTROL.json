@@ -11,14 +11,6 @@
   },
   "events": [
     {
-      "at": "2026-11-30T05:03:17Z",
-      "op": "heartbeat",
-      "revision": 190,
-      "run_id": "w05-root-catalog-33b0382d-1c69-4d72-8db3-041ac0ef4e2d",
-      "target": null,
-      "worker": "w05"
-    },
-    {
       "at": "2026-11-30T05:04:00.504631Z",
       "op": "heartbeat",
       "revision": 191,
@@ -809,9 +801,17 @@
       "run_id": "w01-exact-finite-20261130T0520Z",
       "target": "oeis-a338686.R1.H1",
       "worker": "w01"
+    },
+    {
+      "at": "2026-11-30T06:02:02Z",
+      "op": "release_target",
+      "revision": 290,
+      "run_id": "w01-exact-finite-20261130T0520Z",
+      "target": "oeis-a338686.R1.H1",
+      "worker": "w01"
     }
   ],
-  "revision": 289,
+  "revision": 290,
   "schema_version": 1,
   "targets": {
     "Erdos1013.erdos_1013.parts.ii.R2.H1": {
@@ -1655,16 +1655,7 @@
     },
     "oeis-a338686.R1.H1": {
       "generation": 2,
-      "lease": {
-        "expires_at": "2026-11-30T07:30:26Z",
-        "heartbeat_at": "2026-11-30T06:00:26Z",
-        "run_id": "w01-exact-finite-20261130T0520Z",
-        "started_at": "2026-11-30T05:18:24Z",
-        "target": "oeis-a338686.R1.H1",
-        "target_generation": 2,
-        "worker": "w01",
-        "worker_generation": 7
-      },
+      "lease": null,
       "publish_intent": null,
       "record": {
         "evidence": {
@@ -2051,7 +2042,7 @@
       }
     }
   },
-  "updated_at": "2026-11-30T06:01:56Z",
+  "updated_at": "2026-11-30T06:02:02Z",
   "upstream_repository": "lefttosolve2/open-math-agents",
   "workers": {
     "w01": {
@@ -2061,7 +2052,7 @@
         "heartbeat_at": "2026-11-30T06:00:26Z",
         "run_id": "w01-exact-finite-20261130T0520Z",
         "started_at": "2026-11-30T05:18:24Z",
-        "target": "oeis-a338686.R1.H1",
+        "target": null,
         "worker_generation": 7
       }
     },
