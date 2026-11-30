@@ -1,0 +1,111 @@
+{
+  "schema": 1,
+  "repository": "tharunekam/open-math-agents",
+  "kind": "actual_omitted_leaf_token_fibers_and_reconstruction",
+  "status": "uncompiled_candidate_source_review_pending",
+  "compiled": false,
+  "kernel_verdict": null,
+  "exact_target_closed": false,
+  "remote_write_performed_by_author": false,
+  "new_verification_run_started_by_author": false,
+  "parent_coordinated_run": {
+    "worker": "w06",
+    "run_id": "w06-complementary-lean-7cf1dcf2-f795-4b3e-bd68-1c5966f2a8e2",
+    "generation": 4,
+    "target_claim": null
+  },
+  "source_file": "LeafTokenReconstruction.lean",
+  "guard_file": "LeafTokenReconstructionGuard.lean",
+  "guard_mode": "append_after_source",
+  "declaration_list": "declarations.json",
+  "named_statement_guards": [
+    {
+      "name": "FleetLeafTokens.host_fiber_equiv",
+      "guard_name": "FleetLeafTokensGuard.host_fiber_equiv_guard"
+    },
+    {
+      "name": "FleetLeafTokens.guest_fiber_equiv",
+      "guard_name": "FleetLeafTokensGuard.guest_fiber_equiv_guard"
+    },
+    {
+      "name": "FleetLeafTokens.token_fiber_card_data",
+      "guard_name": "FleetLeafTokensGuard.token_fiber_card_data_guard"
+    },
+    {
+      "name": "FleetLeafTokens.reconstruct_embeddings",
+      "guard_name": "FleetLeafTokensGuard.reconstruct_embeddings_guard"
+    },
+    {
+      "name": "FleetLeafTokens.h2_token_fibers",
+      "guard_name": "FleetLeafTokensGuard.h2_token_fibers_guard"
+    },
+    {
+      "name": "FleetLeafTokens.h2_output_of_legal_schedule",
+      "guard_name": "FleetLeafTokensGuard.h2_output_of_legal_schedule_guard"
+    }
+  ],
+  "public_equivalence_definitions": 2,
+  "public_theorems": 4,
+  "axiom_print_count": 12,
+  "actual_source_omitted_leaf_domain": "{v : Fin k // v notin C k}, for k : Set.Icc 2 n",
+  "weight_definition": "Nat.card {x : omittedLeaf k // host k x = u}",
+  "replacement_leaf_domain_used": false,
+  "schedule_outputs_assumed": [
+    "one destination value per actual Sigma guest-leaf token",
+    "destination map injective on every fixed-host token subtype",
+    "every destination lies in D(host token) intersect A(guest token)",
+    "same-guest destinations differ whenever the first host is earlier"
+  ],
+  "guest_embeddings_assumed": false,
+  "source_conditionals_preserved_by_token_positive_weight": true,
+  "provenance": [
+    {
+      "role": "exact_H2_dependent_domain_weights_and_conclusion",
+      "commit": "528f38f78a24a16b211dc1bb4b27fe3e1b376221",
+      "path": "reductions/Erdos743.erdos_743.variants.almost_linear_degree.R2.H1.R1.lean",
+      "git_blob": "66668b714da69477fcc672afcba8906d04f32be6",
+      "sha256": "c48dd0360c7c6aa379fc0ce1ba091437ce5b97e0afbf563721346a3229f00328"
+    },
+    {
+      "role": "ordinary_mathematical_argument_section_7",
+      "commit": "1b3d03c391b7b7231d7669f2396f86eb45263115",
+      "path": "research/math-fleet/workers/w05/reviews/20261130T0331Z/erdos743/H2_MATH_PROOF_AUDIT.md",
+      "git_blob": "91b166d50ae35565e3d1092d8209152d33d0e555",
+      "sha256": "49d3edfeadbe28f804ccd61bafd694c6335ed9d816bfc56ebdf0c5ad73c13a17"
+    }
+  ],
+  "compiler_checks_pending": [
+    "dependent Equiv maps and inverse reductions",
+    "Nat.card_congr and Nat.card_eq_fintype_card",
+    "Fintype.card_sigma and Fintype.card_subtype",
+    "Fintype.card_pos with explicit fiber witness",
+    "Sigma.mk.inj and eq_of_heq",
+    "source Set.Icc and omitted-leaf finite instances",
+    "all six expanded guards and twelve paired axiom outputs"
+  ],
+  "remaining_application_obligations": [
+    "instantiate incidence and codegree estimates on actual tokens",
+    "construct legal local matching pools from quantitative hypotheses",
+    "preserve stage-valid history and chronological used-set freshness",
+    "extract a total actual-token destination function from the finite schedule",
+    "prove the three explicit schedule-output properties"
+  ],
+  "files": {
+    "LeafTokenReconstruction.lean": {
+      "sha256": "4acf9350ca10d97fd0c558c6c4f2c075408a754cd93a6fb2efe392a18648691c",
+      "bytes": 8140
+    },
+    "LeafTokenReconstructionGuard.lean": {
+      "sha256": "a63b1b2ef683de8da6eab1de85eb9fc72048ff0df6bddb91ffe3bc6875f211af",
+      "bytes": 4786
+    },
+    "declarations.json": {
+      "sha256": "a21b79dd8972f4e2d46a9752fb2a3cefb54eb3ec388acf274ea1e22aa08dad30",
+      "bytes": 773
+    },
+    "HANDOFF.md": {
+      "sha256": "68c32e1fca79f7f9aeaa72c16d129180dfcc180a52761c685812eb6417886ae0",
+      "bytes": 8240
+    }
+  }
+}

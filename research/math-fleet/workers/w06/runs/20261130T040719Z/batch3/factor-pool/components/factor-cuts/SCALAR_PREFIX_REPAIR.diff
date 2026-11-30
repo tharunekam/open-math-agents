@@ -1,0 +1,18 @@
+--- FactorCutArithmetic.original.lean
++++ FactorCutArithmetic.repaired.lean
+@@ -20,13 +20,13 @@
+     have h₂ := mul_le_mul_of_nonneg_left h₁ hs
+     have h₃ : r * (s + t - n) ≤ r * s :=
+       mul_le_mul_of_nonneg_left (by linarith) hr
+-    exact h₃.trans (h₂.trans row)
++    exact h₃.trans (by simpa only [mul_comm s r] using h₂.trans row)
+   by_cases hsmall' : t ≤ h
+   · have h₁ : r ≤ r + h - (n - s) := by linarith
+     have h₂ := mul_le_mul_of_nonneg_left h₁ ht
+     have h₃ : r * (s + t - n) ≤ r * t :=
+       mul_le_mul_of_nonneg_left (by linarith) hr
+-    exact h₃.trans (h₂.trans col)
++    exact h₃.trans (by simpa only [mul_comm t r] using h₂.trans col)
+   · have hprod := mul_nonneg (sub_nonneg.mpr hsn) (sub_nonneg.mpr htn)
+     have hcross : n * (s + t - n) ≤ s * t := by nlinarith only [hprod]
+     have hbound' : n * (r * (s + t - n)) ≤ n * e := by

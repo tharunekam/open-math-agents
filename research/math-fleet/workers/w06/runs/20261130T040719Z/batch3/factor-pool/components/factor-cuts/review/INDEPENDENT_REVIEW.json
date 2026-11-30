@@ -1,0 +1,96 @@
+{
+  "reviewer": "/root/fleet_w01_w05",
+  "status": "source_review_pass",
+  "kernel_status": "kernel_verdict_pending_at_review",
+  "compiled_by_reviewer": false,
+  "author_files_modified": false,
+  "numerical_tests_run": false,
+  "remote_mutations": false,
+  "exact_h2_closed": false,
+  "revision_reviewed": 2,
+  "source_directory": "session-local/fleet_control/continuation/factor_cuts",
+  "files": {
+    "FiniteFactorCuts.lean": {
+      "sha256": "fc5800bde1049fe69c4706398cfdc824d85d9231acdd82160a44492631bfb7dc",
+      "bytes": 12905
+    },
+    "FiniteFactorCuts.guard.lean": {
+      "sha256": "cae45fc74268ce5b541c7f75627b2d9c9d7437d284b8d36d3e756b6f071438c4",
+      "bytes": 3492
+    },
+    "declarations.json": {
+      "sha256": "43b6498b60ac0564835a19e1b6a879a281f6e711e388d4df5c036ae4be7a458c",
+      "bytes": 486
+    },
+    "verifier-input/guard.lean": {
+      "sha256": "cab52349d4441f2f7252bc6acf51fb4dba9a3384ac4c80b3285bf0940b8745e6",
+      "bytes": 3014
+    },
+    "SOURCE_FREEZE.json": {
+      "sha256": "98d4d62eba04b7937d98fe2ae5494837f78a2293407261ea172dc3b51a27049d",
+      "bytes": 5975
+    },
+    "FactorCutArithmetic.original.lean": {
+      "sha256": "2ccbbaa8d9d5ec0ecff74262f02982f47bc01338d57ff40aa72bb6c0e88d1482",
+      "bytes": 1745
+    },
+    "FactorCutArithmetic.repaired.lean": {
+      "sha256": "d186ea20e11dbcd81d21de171a300882ca35bc7054c976b2bf4aa25baf4871ab",
+      "bytes": 1815
+    },
+    "SCALAR_PREFIX_REPAIR.diff": {
+      "sha256": "6caace1ee704a41aa0d9d72348a66876358eba91ce7d5d7f738d5c1442e4a264",
+      "bytes": 908
+    },
+    "API_SOURCES.json": {
+      "sha256": "df78f13b755ad50a1add4d3d635169474d18ce1102af5d40ac8569574483f5d7",
+      "bytes": 6446
+    }
+  },
+  "new_declaration_count": 3,
+  "guard_count": 3,
+  "expected_axiom_reports": 6,
+  "declarations": [
+    {
+      "name": "FleetFactorCuts.matrix_cut_bound",
+      "guard_name": "FleetFactorCutsGuard.matrix_cut_bound_guard"
+    },
+    {
+      "name": "FleetFactorCuts.relation_all_cut_of_min_degree_and_large_cut",
+      "guard_name": "FleetFactorCutsGuard.relation_all_cut_of_min_degree_and_large_cut_guard"
+    },
+    {
+      "name": "FleetFactorCuts.subtype_edge_all_cut_of_min_degree_and_large_cut",
+      "guard_name": "FleetFactorCutsGuard.subtype_edge_all_cut_of_min_degree_and_large_cut_guard"
+    }
+  ],
+  "mathematical_results": {
+    "matrix_cut_bound": "PASS: unit-capacity complement sums provide row/column premises; nonempty and balance provide positive common size; large rectangles finish scalar split",
+    "relation_all_cut_of_min_degree_and_large_cut": "PASS: zero-one sums identify literal counts; complement identity and real rearrangement avoid natural subtraction",
+    "subtype_edge_all_cut_of_min_degree_and_large_cut": "PASS: edge-to-pair finite bijection preserves multiplicity and gives exact checked-helper cut premise"
+  },
+  "guards": "PASS: all three statement heads literally equal after theorem names",
+  "normalization": "Six #print axioms lines and one trailing separator blank line removed; all theorem bytes preserved",
+  "scalar_prefix_repair": {
+    "found_by": "author /root/fleet_control",
+    "independently_reviewed": "PASS",
+    "exact_substitution_count": 2,
+    "description": "Explicit multiplication commutation aligns r*s with s*r and r*t with t*r in two transitivity compositions",
+    "original_owned_file_unchanged": true,
+    "statement_unchanged": true,
+    "counted_as_new_theorem": false
+  },
+  "definite_unresolved_source_defects": [],
+  "compiler_obligations": [
+    "elaboration of finite-set sum and cardinality APIs",
+    "three literal guards",
+    "six paired axiom reports without sorryAx"
+  ],
+  "remaining_h2_premises": [
+    "actual residual relation minimum degrees",
+    "actual residual relation large-cut inequality",
+    "balanced token and destination cardinalities",
+    "positive natural pool degree"
+  ],
+  "report_markdown_sha256": "5a3f73dc08ed588b650e76a3606b03b8779c8aeaf87c41eb43effa2e8f005d46"
+}

@@ -1,0 +1,74 @@
+{
+  "id": "factor-pool",
+  "status": "independent_source_reviews_pass_kernel_uncompiled",
+  "source_declarations": 4,
+  "expected_axiom_reports": 8,
+  "components": [
+    {
+      "id": "factor-pool",
+      "source": {
+        "bytes": 37057,
+        "sha256": "25d3d5694b1c022666dc8a9442cb4af1da0fbb3289acc7334f6d982ea619eded",
+        "git_blob": "bc6acbce60dff88c37d35efb6e7be863cbed9ddf"
+      },
+      "original_guard": {
+        "bytes": 4218,
+        "sha256": "9564b8494d72732e6d92cc91e0b1abdfdc03554829fb0aa3cf7707ce96dde970",
+        "git_blob": "f3ee8e4354567b2bc28c4d326b1a0c88f99e1777"
+      },
+      "declarations": [
+        {
+          "name": "FleetFactorCuts.matrix_cut_bound",
+          "guard_name": "FleetFactorCutsGuard.matrix_cut_bound_guard"
+        },
+        {
+          "name": "FleetFactorCuts.relation_all_cut_of_min_degree_and_large_cut",
+          "guard_name": "FleetFactorCutsGuard.relation_all_cut_of_min_degree_and_large_cut_guard"
+        },
+        {
+          "name": "FleetFactorCuts.subtype_edge_all_cut_of_min_degree_and_large_cut",
+          "guard_name": "FleetFactorCutsGuard.subtype_edge_all_cut_of_min_degree_and_large_cut_guard"
+        },
+        {
+          "name": "FleetFactorCuts.exists_matching_pool_of_min_degree_and_large_cut",
+          "guard_name": "FleetFactorCutsGuard.exists_matching_pool_of_min_degree_and_large_cut_guard"
+        }
+      ],
+      "source_review": {
+        "md": {
+          "bytes": 5032,
+          "sha256": "723263e00af0e52e05f8114bf5f3152f6794df9227e5ad6e8d467b7f009c0d8c",
+          "git_blob": "99ad0f8c09a59cd41562a4da5284cf41e61f3fd8"
+        },
+        "json": {
+          "bytes": 2702,
+          "sha256": "c5de2b12f50cc9e4c8e88074b2bd710690b881d3321559f3f93380b5293136f9",
+          "git_blob": "731f4caa65fbb7c9d8889f1576e1368048fa312d"
+        }
+      }
+    }
+  ],
+  "source": {
+    "bytes": 37057,
+    "sha256": "25d3d5694b1c022666dc8a9442cb4af1da0fbb3289acc7334f6d982ea619eded",
+    "git_blob": "bc6acbce60dff88c37d35efb6e7be863cbed9ddf"
+  },
+  "guard": {
+    "bytes": 4218,
+    "sha256": "9564b8494d72732e6d92cc91e0b1abdfdc03554829fb0aa3cf7707ce96dde970",
+    "git_blob": "f3ee8e4354567b2bc28c4d326b1a0c88f99e1777"
+  },
+  "assembled": {
+    "bytes": 41939,
+    "sha256": "5f474b0f24152f6a3b6d7cd6b7954460f95eeabf4c99a3ebc5cb8f3fd1995eb4",
+    "git_blob": "f08b21c1cfc0ea817e9da386eca02391ec0a437e"
+  },
+  "audit_suffix": {
+    "bytes": 660,
+    "sha256": "aa68760fb3ddbab644d0dafe4bc325ec5a7204368e5da045295edd8014c4cac1",
+    "git_blob": "959bf41e69092c2981c2777e4b4b6b81134837c1"
+  },
+  "transformation": "Preserve the single reviewed source byte for byte; remove only standalone guard axiom-print lines.",
+  "compiler_invocations_by_assembly": 0,
+  "adapter_policy": "pass"
+}

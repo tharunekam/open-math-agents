@@ -1,0 +1,86 @@
+{
+  "schema_version": 1,
+  "repository_scope": "tharunekam/open-math-agents",
+  "reviewer": "/root/fleet_w01_w05",
+  "author": "/root/fleet_w06_w10",
+  "independent_review": true,
+  "mathematical_review": "PASS",
+  "statement_guard_review": "PASS",
+  "source_review": "PASS_WITH_KNOWN_DECIDABLE_INSTANCE_ELABORATION_RISK",
+  "kernel_verification": "UNCOMPILED",
+  "new_kernel_checks": 0,
+  "numerical_tests_run": 0,
+  "repository_scoped_code_queries": 3,
+  "remote_exact_source_reads": 3,
+  "remote_mutations": 0,
+  "author_files_edited": false,
+  "catalog_completion": false,
+  "exact_h2_target_proved": false,
+  "input_directory": "session-local/fleet_w06_w10/continuation/matching_damage",
+  "input_files": {
+    "MatchingPoolDamage.lean": {
+      "sha256": "b00cf2bd8c42f87434e16759b56fe8ad6b54fd50cd2a96795adc2b4098803661"
+    },
+    "MatchingPoolDamage.guard.lean": {
+      "sha256": "d6ca8a274bd375f743890bfcc20d04839fa6d0492f1ba8dc472d27d482ca2ba4"
+    },
+    "MatchingPoolDamage.declarations.json": {
+      "sha256": "dec990cda157ee0d93b175ab8029a717150ebd7c5439a623ea7b66536bd8193c"
+    }
+  },
+  "public_theorems": 7,
+  "original_statement_guards": 7,
+  "requested_axiom_outputs": 14,
+  "reviewed_declarations": [
+    "FleetMatchingDamage.row_damage_sum_le",
+    "FleetMatchingDamage.row_damage_credit_bound",
+    "FleetMatchingDamage.weighted_column_damage_sum_le",
+    "FleetMatchingDamage.column_damage_eq_preimage_weight",
+    "FleetMatchingDamage.sum_label_weights_eq_sum_fibers",
+    "FleetMatchingDamage.eligible_weighted_column_damage_sum_le",
+    "FleetMatchingDamage.eligible_weighted_column_credit_bound"
+  ],
+  "findings": [
+    "Endpoint sparsity gives fixed-token image injectivity and the exact row aggregate.",
+    "Nonnegative weights justify the column multiplicity bound.",
+    "Unique preimage and finite label grouping identities are exact.",
+    "Legality permits eligibility masking before grouping, retaining H9's premise.",
+    "Nonempty pool justifies the reciprocal denominator and exact P.card*credit factor.",
+    "All seven guards preserve complete statements; no independence or target closure is assumed."
+  ],
+  "api_sources_independently_read": [
+    {
+      "commit": "3b6b263ff8e2e361638a5e5ba920cb7989d174dc",
+      "path": "proofs/mo-206554.lean",
+      "git_blob": "e650fd492cbd6eb5069b968578da9eadce33656b"
+    },
+    {
+      "commit": "3b6b263ff8e2e361638a5e5ba920cb7989d174dc",
+      "path": "proofs/mo-437709.lean",
+      "git_blob": "076068b563a3e925b1e227fab6d50345185494e6"
+    },
+    {
+      "commit": "3b6b263ff8e2e361638a5e5ba920cb7989d174dc",
+      "path": "proofs/mo-392522.lean",
+      "git_blob": "3bbe6ecc80f688ad564a05b5a9dc29ce9ca29fd0"
+    }
+  ],
+  "concrete_fixes_requested": [],
+  "compiler_api_risks": [
+    {
+      "risk": "Private indicator helpers fix an opaque predicate's classical decision instance; concrete membership or conjunction predicates may use a different instance.",
+      "evidence_run": 46356373035,
+      "evidence_family": "incidence-second-moment",
+      "evidence_line": 218,
+      "evidence_log_sha256": "b758fa12e94f8ad1a8aa8db3cae45b1be9add24a49e005391c68b19a4ea99fd7",
+      "matching_failure_observed": false,
+      "followup": "If actual matching diagnostics confirm the mismatch, add DecidablePred predicate parameters to the private indicator helpers without changing public guards."
+    }
+  ],
+  "remaining_validation": [
+    "Compile exact source and all seven guards in the pinned environment.",
+    "Inspect fourteen paired axiom outputs, diagnostics, and exit status.",
+    "Rebind after source or guard changes.",
+    "Instantiate token fibers, increment caps, frozen tests, and across-host AR/AC sums separately."
+  ]
+}

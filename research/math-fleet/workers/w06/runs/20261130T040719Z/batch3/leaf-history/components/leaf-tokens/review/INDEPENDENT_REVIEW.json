@@ -1,0 +1,71 @@
+{
+  "schema_version": 1,
+  "repository_scope": "tharunekam/open-math-agents",
+  "reviewer": "/root/fleet_w06_w10",
+  "author": "/root/fleet_w01_w05",
+  "independent_review": true,
+  "mathematical_review": "PASS",
+  "exact_type_and_statement_guard_review": "PASS",
+  "source_review": "PASS_NO_DEFINITE_ELABORATION_DEFECT_FOUND",
+  "kernel_verification": "UNCOMPILED",
+  "kernel_checks": 0,
+  "numerical_tests_run": 0,
+  "remote_reads_for_review": 0,
+  "remote_mutations": 0,
+  "author_files_edited": false,
+  "catalog_completion": false,
+  "exact_h2_target_proved": false,
+  "completed_schedule_existence_proved": false,
+  "input_directory": "session-local/fleet_w01_w05/h2-token-continuation",
+  "input_files": {
+    "LeafTokenReconstruction.lean": {
+      "bytes": 8140,
+      "sha256": "4acf9350ca10d97fd0c558c6c4f2c075408a754cd93a6fb2efe392a18648691c"
+    },
+    "LeafTokenReconstructionGuard.lean": {
+      "bytes": 4786,
+      "sha256": "a63b1b2ef683de8da6eab1de85eb9fc72048ff0df6bddb91ffe3bc6875f211af"
+    },
+    "declarations.json": {
+      "bytes": 773,
+      "sha256": "a21b79dd8972f4e2d46a9752fb2a3cefb54eb3ec388acf274ea1e22aa08dad30"
+    }
+  },
+  "original_target": {
+    "path": "session-local/fleet_w01_w05/TargetReduction.lean",
+    "bytes": 12022,
+    "sha256": "c48dd0360c7c6aa379fc0ce1ba091437ce5b97e0afbf563721346a3229f00328",
+    "repository_commit": "528f38f78a24a16b211dc1bb4b27fe3e1b376221",
+    "repository_path": "reductions/Erdos743.erdos_743.variants.almost_linear_degree.R2.H1.R1.lean"
+  },
+  "equivalence_definitions": 2,
+  "theorem_declarations": 4,
+  "auxiliary_abbreviations": 1,
+  "named_guards": 6,
+  "requested_axiom_outputs": 12,
+  "declarations": [
+    "FleetLeafTokens.host_fiber_equiv",
+    "FleetLeafTokens.guest_fiber_equiv",
+    "FleetLeafTokens.token_fiber_card_data",
+    "FleetLeafTokens.reconstruct_embeddings",
+    "FleetLeafTokens.h2_token_fibers",
+    "FleetLeafTokens.h2_output_of_legal_schedule"
+  ],
+  "findings": [
+    "Dependent equivalences preserve original guest indices and leaf values.",
+    "Total, guest-fiber, subset-fiber and positive-weight-from-token facts are valid under explicit finiteness.",
+    "Same-host destination equality implies equality of actual local tokens.",
+    "Same-guest injectivity combines local injectivity with strict chronological freshness in either orientation.",
+    "Final same-host/equal-destination implication follows by projecting token equality to the guest label.",
+    "H2 wrappers use literal original omitted-leaf domains and original Nat.card weights.",
+    "The final existential matches the original H2 output, conditional on completed-schedule data.",
+    "All six guards retain the exact types, including expanded host-token subtypes."
+  ],
+  "concrete_fixes_requested": [],
+  "remaining_validation": [
+    "Compile exact source and named guards under pinned Lean/Mathlib.",
+    "Confirm dependent Equiv reductions, Sigma.mk.inj/eq_of_heq, Fintype.card_subtype and cardinality API elaboration.",
+    "Retain six declaration checks, twelve actual axiom outputs and compiler diagnostics.",
+    "Do not infer completed schedule existence or full H2 closure from this reconstruction interface."
+  ]
+}

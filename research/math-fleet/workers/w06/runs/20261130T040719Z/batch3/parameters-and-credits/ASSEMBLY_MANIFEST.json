@@ -1,0 +1,113 @@
+{
+  "id": "parameters-and-credits",
+  "status": "independent_source_reviews_pass_kernel_uncompiled",
+  "source_declarations": 7,
+  "expected_axiom_reports": 14,
+  "components": [
+    {
+      "id": "parameters",
+      "source": {
+        "bytes": 6199,
+        "sha256": "d150b0bb32e0f57210b659bb76d3e91717a87a0467746c9152d2cfb61d30ee41",
+        "git_blob": "f22c6d72d14af2136aa92a65dd96f48bf56ffd12"
+      },
+      "original_guard": {
+        "bytes": 2966,
+        "sha256": "3dd6c65737227775c710ef09f60bae88e17d501b7ac417dd819891d42a23f169",
+        "git_blob": "baf926923b4169f48a4f753f8819c2b3be4a721d"
+      },
+      "declarations": [
+        {
+          "name": "FleetH2Parameters.parameter_choices",
+          "guard_name": "FleetH2ParametersGuard.parameter_choices_guard"
+        },
+        {
+          "name": "FleetH2Parameters.eventually_size_and_log_bounds",
+          "guard_name": "FleetH2ParametersGuard.eventually_size_and_log_bounds_guard"
+        },
+        {
+          "name": "FleetH2Parameters.increment_scale_bounds",
+          "guard_name": "FleetH2ParametersGuard.increment_scale_bounds_guard"
+        },
+        {
+          "name": "FleetH2Parameters.natural_ceil_pool_bounds",
+          "guard_name": "FleetH2ParametersGuard.natural_ceil_pool_bounds_guard"
+        },
+        {
+          "name": "FleetH2Parameters.explicit_h2_parameter_prefix",
+          "guard_name": "FleetH2ParametersGuard.explicit_h2_parameter_prefix_guard"
+        }
+      ],
+      "source_review": {
+        "md": {
+          "bytes": 6051,
+          "sha256": "3460430c47a3ee52b333d616fb61301cc2e375fb31808a4a0297cbb6ee8a1b8a",
+          "git_blob": "0f2682a87a39c2748b60f88faa01f9488b7d6ee1"
+        },
+        "json": {
+          "bytes": 3579,
+          "sha256": "7a7d59f54e1b64379f15df335d7ed8cd6f7a13142d12dc40f068772892707563",
+          "git_blob": "3d124dd775b28fd02998234484897d9c9cb6e8b6"
+        }
+      }
+    },
+    {
+      "id": "credits",
+      "source": {
+        "bytes": 7848,
+        "sha256": "3cc9fcf728a7b0ea38aba336a9cea9416eb632aa05e80d7cb0b53d84e79c0d3a",
+        "git_blob": "b8fa8703109493c84f5a1e1b3772cf2d69c201be"
+      },
+      "original_guard": {
+        "bytes": 1936,
+        "sha256": "feeddc9e421f4b3c92c83b8ee79d6742ee1639505946cb392b716839eb5b9b55",
+        "git_blob": "31194dc570efbf9af59b5c0ae7e66f22f1e4f2ec"
+      },
+      "declarations": [
+        {
+          "name": "FleetH2Credits.row_credit_total_le",
+          "guard_name": "FleetH2CreditsGuard.row_credit_total_le_guard"
+        },
+        {
+          "name": "FleetH2Credits.column_credit_total_le",
+          "guard_name": "FleetH2CreditsGuard.column_credit_total_le_guard"
+        }
+      ],
+      "source_review": {
+        "md": {
+          "bytes": 3740,
+          "sha256": "f3008cbcefee9c63558115f1ed10e5fdca9427fef2bc2929aa7928ad71ad3c72",
+          "git_blob": "643e2c34157526bf01b4d9fff3b73e2307f02209"
+        },
+        "json": {
+          "bytes": 2957,
+          "sha256": "3e138def2693f11488d0341b8f17b8751cc9c0aaae18ac568731a846448cd48e",
+          "git_blob": "b7db6a11170767d3cf502d520182a3fd1355e9d2"
+        }
+      }
+    }
+  ],
+  "source": {
+    "bytes": 14035,
+    "sha256": "be912898761cba2388289fd0023114a31a109709afddfd24ec9399e94916001c",
+    "git_blob": "8ff5032a93dec897f36286e79a5a96d771b261d5"
+  },
+  "guard": {
+    "bytes": 4053,
+    "sha256": "7664c62063cb6434f0bbd11709e4f6eef429b312d892ea091c5007e9630cc336",
+    "git_blob": "dddf408377698e40c3ae4c02403ad62b94a33a77"
+  },
+  "assembled": {
+    "bytes": 19041,
+    "sha256": "ae3d2b77f3d433fef213e15dd02a0c6e1b93be5ba48378243bb42f034b4bfb66",
+    "git_blob": "c9cb81a8faf8c0dd25e234e39ab6dac6d58935a0"
+  },
+  "audit_suffix": {
+    "bytes": 949,
+    "sha256": "0d571e18241092b9773c98d30024c2b12473dbe703f5e5d9b9e4bc96458eef9c",
+    "git_blob": "c799a67ab6f41c79d68e9bcd4239121244b8ddf8"
+  },
+  "transformation": "Retain a single import Mathlib header; concatenate component sources after removing only their import lines; concatenate literal guards after removing only standalone axiom-print lines.",
+  "compiler_invocations_by_assembly": 0,
+  "adapter_policy": "pass"
+}

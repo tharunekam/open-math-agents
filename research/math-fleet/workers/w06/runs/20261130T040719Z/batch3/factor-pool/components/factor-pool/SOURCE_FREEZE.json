@@ -1,0 +1,132 @@
+{
+  "assembled_sha256": "5f474b0f24152f6a3b6d7cd6b7954460f95eeabf4c99a3ebc5cb8f3fd1995eb4",
+  "audit_assembly": "four source/guard pairs, each printed once, after exact source and print-free guard with two separator newlines",
+  "checked_factor_dependency": {
+    "commit": "5819fbacc7926a631dbf771c80e0a55a69333c45",
+    "git_blob": "8e0bb295a8eaffa2b6330f5c8b555d0427422a0b",
+    "normalized_sha256": "2b187653cb88b3660453ab873247c626eef433e85c4e952d7edcf572029a86fc",
+    "path": "research/math-fleet/workers/w02/runs/20261130T002805Z/verification/FactorRelationBridgeCheck.lean",
+    "proof_and_statement_tokens_unchanged": true,
+    "removed_audit_lines": [
+      "#print axioms FleetFactor.exists_factor",
+      "#print axioms FleetRegular.regular_hall",
+      "#print axioms FleetRegular.exists_perfect_matching",
+      "#print axioms FleetRegular.exists_decomposition",
+      "#print axioms FleetRegular.decomposition_covers",
+      "#print axioms FleetMatchingPool.matching_pool",
+      "#print axioms FleetRegular.exists_matching_pool",
+      "#print axioms FleetFactorBridge.exists_matching_pool_of_cut"
+    ],
+    "removed_import_lines": [
+      "import Mathlib.Combinatorics.Hall.Finite",
+      "import Mathlib.Data.Fintype.Prod",
+      "import Mathlib.Data.Fintype.Sum",
+      "import Lean.Elab.Tactic.Omega",
+      "import Mathlib.Combinatorics.Enumerative.DoubleCounting",
+      "import Mathlib.Data.Fintype.EquivFin",
+      "import Mathlib.Data.Fin.Basic",
+      "import Mathlib.Data.Real.Basic"
+    ],
+    "sha256": "f5a5241901ed106146ae4593b237428bb80ed0c15ea683effc9e7a0b4172b7bf"
+  },
+  "composition_order": [
+    "exact frozen three-cut source, including its single import Mathlib",
+    "checked factor dependency with redundant imports and old audit prints removed",
+    "new matching-pool composition append"
+  ],
+  "files": {
+    "FactorRelationBridgeCheck.normalized.lean": {
+      "bytes": 21816,
+      "git_blob": "931203406e0e895f50967fa9d0b9651edd9aa997",
+      "sha256": "2b187653cb88b3660453ab873247c626eef433e85c4e952d7edcf572029a86fc"
+    },
+    "FactorRelationBridgeCheck.original.lean": {
+      "bytes": 22487,
+      "git_blob": "8e0bb295a8eaffa2b6330f5c8b555d0427422a0b",
+      "sha256": "f5a5241901ed106146ae4593b237428bb80ed0c15ea683effc9e7a0b4172b7bf"
+    },
+    "FiniteRelationMatchingPool.guard.lean": {
+      "bytes": 4879,
+      "git_blob": "2c23296cb99843644714c10a90e1799cc602597c",
+      "sha256": "cab423902fff8c5446e5ac2f4fb1fba4592fc4e18f26c4567bc4ff5e49487f8b"
+    },
+    "FiniteRelationMatchingPool.lean": {
+      "bytes": 37057,
+      "git_blob": "bc6acbce60dff88c37d35efb6e7be863cbed9ddf",
+      "sha256": "25d3d5694b1c022666dc8a9442cb4af1da0fbb3289acc7334f6d982ea619eded"
+    },
+    "FiniteRelationMatchingPoolAudit.lean": {
+      "bytes": 41939,
+      "git_blob": "f08b21c1cfc0ea817e9da386eca02391ec0a437e",
+      "sha256": "5f474b0f24152f6a3b6d7cd6b7954460f95eeabf4c99a3ebc5cb8f3fd1995eb4"
+    },
+    "README.md": {
+      "bytes": 3494,
+      "git_blob": "c915a648a10efda80c3aabafc3f6efac3f2752ae",
+      "sha256": "f6ce022a8ca0aa256ab412b9d2039bb8b64e5576282a7cc12b08608d10ea8ccf"
+    },
+    "RelationMatchingPool.append.lean": {
+      "bytes": 2332,
+      "git_blob": "254651f85fa292518203791eb50876e750a8d611",
+      "sha256": "1087310a56770633a3d9b7dafb18144fae8e19ff8d49a82b30e4011119abae9e"
+    },
+    "RelationMatchingPool.guard.lean": {
+      "bytes": 1386,
+      "git_blob": "cb72b8c4c68de1a514488520dd1138c9f88007d5",
+      "sha256": "4ac5ee4027b06940b1079ae6ab8436ca9a39f52b2ed6990d98624c457106158b"
+    },
+    "declarations.json": {
+      "bytes": 671,
+      "git_blob": "c4e791b565757c2c7834a41934483e046b519a8c",
+      "sha256": "a69f51dabd094eefecf0d721bf20df59e91d1eb67b7809749a3b19d7a84aff32"
+    },
+    "verifier-input/declarations.json": {
+      "bytes": 671,
+      "git_blob": "c4e791b565757c2c7834a41934483e046b519a8c",
+      "sha256": "a69f51dabd094eefecf0d721bf20df59e91d1eb67b7809749a3b19d7a84aff32"
+    },
+    "verifier-input/guard.lean": {
+      "bytes": 4218,
+      "git_blob": "f3ee8e4354567b2bc28c4d326b1a0c88f99e1777",
+      "sha256": "9564b8494d72732e6d92cc91e0b1abdfdc03554829fb0aa3cf7707ce96dde970"
+    },
+    "verifier-input/source.lean": {
+      "bytes": 37057,
+      "git_blob": "bc6acbce60dff88c37d35efb6e7be863cbed9ddf",
+      "sha256": "25d3d5694b1c022666dc8a9442cb4af1da0fbb3289acc7334f6d982ea619eded"
+    }
+  },
+  "frozen_cut_dependency": {
+    "guard_prefix_byte_exact": true,
+    "guard_sha256": "cab52349d4441f2f7252bc6acf51fb4dba9a3384ac4c80b3285bf0940b8745e6",
+    "source_freeze_sha256": "98d4d62eba04b7937d98fe2ae5494837f78a2293407261ea172dc3b51a27049d",
+    "source_prefix_byte_exact": true,
+    "source_sha256": "fc5800bde1049fe69c4706398cfdc824d85d9231acdd82160a44492631bfb7dc"
+  },
+  "guard_assembly": "exact frozen three-guard prefix plus two separator newlines and the literal expanded additional guard",
+  "import_normalization": "The existing import Mathlib supplies the full Mathlib environment, including the omega tactic. All eight old header imports are redundant here; seven name Mathlib submodules and one names Lean.Elab.Tactic.Omega. No new import or source lookup is introduced.",
+  "new_additional_declaration": {
+    "guard_name": "FleetFactorCutsGuard.exists_matching_pool_of_min_degree_and_large_cut_guard",
+    "name": "FleetFactorCuts.exists_matching_pool_of_min_degree_and_large_cut"
+  },
+  "repository": "tharunekam/open-math-agents",
+  "requested_declarations": [
+    {
+      "guard_name": "FleetFactorCutsGuard.matrix_cut_bound_guard",
+      "name": "FleetFactorCuts.matrix_cut_bound"
+    },
+    {
+      "guard_name": "FleetFactorCutsGuard.relation_all_cut_of_min_degree_and_large_cut_guard",
+      "name": "FleetFactorCuts.relation_all_cut_of_min_degree_and_large_cut"
+    },
+    {
+      "guard_name": "FleetFactorCutsGuard.subtype_edge_all_cut_of_min_degree_and_large_cut_guard",
+      "name": "FleetFactorCuts.subtype_edge_all_cut_of_min_degree_and_large_cut"
+    },
+    {
+      "guard_name": "FleetFactorCutsGuard.exists_matching_pool_of_min_degree_and_large_cut_guard",
+      "name": "FleetFactorCuts.exists_matching_pool_of_min_degree_and_large_cut"
+    }
+  ],
+  "status": "UNCOMPILED; only four requested complementary declarations, not an H2 proof"
+}

@@ -1,0 +1,98 @@
+{
+  "repository": "tharunekam/open-math-agents",
+  "status": "Owned-repository API usage evidence, not compilation evidence.",
+  "sources": [
+    {
+      "repository": "tharunekam/open-math-agents",
+      "commit": "db230c690cf156e619ea19c172a35d978480b80e",
+      "path": "proofs/mo-237342.lean",
+      "git_blob": "1c16c24ed978e2bf30ea3b4799c72dc21ae525a3",
+      "hits": [
+        {
+          "line": 235,
+          "excerpt": "    simpa [hs] using sum_le_sum hd\n  have hsq : ((k : ℝ) + 1) * a ^ 2 ≤ ∑ i ∈ s, d i ^ 2 := by\n    simpa [hs] using sum_le_sum (fun i hi ↦ pow_le_pow_left₀ ha (hd i hi) 2)\n  have hbal : (∑ i ∈ s, d i) = -(∑ i ∈ sᶜ, d i) := by\n    linarith only [(sum_add_sum_compl s d).trans hz]\n  have hc : (((k : ℝ) + 1) * a) ^ 2 ≤ k * ∑ i ∈ sᶜ, d i ^ 2 := by\n    calc\n      _ ≤ (∑ i ∈ s, d i) ^ 2 := pow_le_pow_left₀ (mul_nonneg (by positivity) ha) hsum _\n      _ = (∑ i ∈ sᶜ, d i) ^ 2 := by rw [hbal]; ring\n      _ ≤ _ := by simpa [ht] using sum_mul_sq_le_sq_mul_sq sᶜ (fun _ ↦ (1 : ℝ)) d"
+        },
+        {
+          "line": 241,
+          "excerpt": "    calc\n      _ ≤ (∑ i ∈ s, d i) ^ 2 := pow_le_pow_left₀ (mul_nonneg (by positivity) ha) hsum _\n      _ = (∑ i ∈ sᶜ, d i) ^ 2 := by rw [hbal]; ring\n      _ ≤ _ := by simpa [ht] using sum_mul_sq_le_sq_mul_sq sᶜ (fun _ ↦ (1 : ℝ)) d\n  rw [← sum_add_sum_compl s (fun i ↦ d i ^ 2)]\n  nlinarith only [hc, mul_le_mul_of_nonneg_left hsq (Nat.cast_nonneg (α := ℝ) k)]\n\nlemma sortedSquare (k : ℕ) (d : Fin (2 * k + 1) → ℝ) (hd : Monotone d) (hz : ∑ i, d i = 0) :\n    (2 * (k : ℝ) + 1) * (k + 1) * (d ⟨k, by omega⟩) ^ 2 ≤ k * ∑ i, d i ^ 2 := by\n  let j : Fin (2 * k + 1) := ⟨k, by omega⟩"
+        }
+      ]
+    },
+    {
+      "repository": "tharunekam/open-math-agents",
+      "commit": "db230c690cf156e619ea19c172a35d978480b80e",
+      "path": "proofs/mo-354011.lean",
+      "git_blob": "811aa6352b57fb07ed6f16967cba81fcb3e8a542",
+      "hits": [
+        {
+          "line": 38,
+          "excerpt": "    intro A hA B hB h\n    have ha := Finset.mem_filter.1 (show A ∈ representatives F X from hA)\n    have hb := Finset.mem_filter.1 (show B ∈ representatives F X from hB)\n    exact Finset.Subset.antisymm (hb.2 A ha.1 h) (ha.2 B hb.1 h.symm)\n  have hcount := Finset.card_sdiff_add_card_eq_card hsub\n  rw [← himage, Finset.card_image_of_injOn hinj]\n  omega\n\ntheorem OMA.solution : type_of% @OMA.S_mo_354011.main := by\n  intro α eq F X hc"
+        }
+      ]
+    },
+    {
+      "repository": "tharunekam/open-math-agents",
+      "commit": "db230c690cf156e619ea19c172a35d978480b80e",
+      "path": "proofs/oeis-a104385.lean",
+      "git_blob": "e2a33e5de48ff26fbac46968f7c138c71ac62a27",
+      "hits": [
+        {
+          "line": 18,
+          "excerpt": "  omega\n\nprivate theorem high_card (m : ℕ) : ((triples (m + 6)).filter (fun t => 3 ≤ t.1)).card = p3 m := by\n  change ((triples (m + 6)).filter (fun t => 3 ≤ t.1)).card = (triples m).card\n  apply card_bij (fun t _ => (t.1 - 2, t.2.1 - 2, t.2.2 - 2))\n  · rintro ⟨x, y, z⟩ ht\n    simp only [mem_filter, mem_triples] at ht ⊢\n    omega\n  · rintro ⟨x, y, z⟩ ht ⟨x', y', z'⟩ ht' he\n    simp only [mem_filter, mem_triples] at ht ht'"
+        },
+        {
+          "line": 36,
+          "excerpt": "\nprivate theorem fixed_first (m a : ℕ) (ha : 0 < a) :\n    ((triples m).filter (fun t => t.1 = a)).card = ((m - a - 1) / 2 + 1 - (a + 1)) := by\n  rw [← Nat.card_Icc]\n  apply card_bij (fun t _ => t.2.1)\n  · rintro ⟨x, y, z⟩ ht\n    simp only [mem_filter, mem_triples, mem_Icc] at ht ⊢\n    omega\n  · rintro ⟨x, y, z⟩ ht ⟨x', y', z'⟩ ht' he\n    simp only [mem_filter, mem_triples] at ht ht'"
+        }
+      ]
+    },
+    {
+      "repository": "tharunekam/open-math-agents",
+      "commit": "db230c690cf156e619ea19c172a35d978480b80e",
+      "path": "proofs/mo-215810.lean",
+      "git_blob": "dc2e47dc2a2afa9157bd7f4143f72c29c1c6d57e",
+      "hits": [
+        {
+          "line": 11,
+          "excerpt": "theorem OMA.solution : type_of% @OMA.S_mo_215810.main := by\n  intro V _ _ G _\n  unfold OMA.S_mo_215810.maxRoot\n  have hc : ((Fintype.card (G.edgeSet → Fin 2) : ℝ))⁻¹ ≠ 0 := by\n    have : 0 < Fintype.card (G.edgeSet → Fin 2) := Fintype.card_pos\n    positivity\n  rw [Polynomial.roots_smul_nonzero _ hc]\n"
+        }
+      ]
+    },
+    {
+      "repository": "tharunekam/open-math-agents",
+      "commit": "db230c690cf156e619ea19c172a35d978480b80e",
+      "path": "proofs/mo-275621.lean",
+      "git_blob": "02595dd24a10c02114525618f24c6dcbd775351a",
+      "hits": [
+        {
+          "line": 74,
+          "excerpt": "  unfold cdf G\n  rw [sum_filter, powerset_univ]\n  refine sum_congr rfl fun S _ => ?_\n  rw [compl_eq_univ_sdiff]\n\nlemma proof_aux : ∀ (N : ℕ) (p : Fin N → ℝ) (δ : ℝ), (∀ i, 0 ≤ p i) → 0 ≤ δ →\n    (∀ i, p i + δ ≤ 1) → ∀ k : ℕ, k ≤ N → cdf (fun i => p i + δ) k ≤ cdf p k := by\n  intro N p δ hp hδ h1 k _"
+        }
+      ]
+    },
+    {
+      "repository": "tharunekam/open-math-agents",
+      "commit": "db230c690cf156e619ea19c172a35d978480b80e",
+      "path": "proofs/mo-273966.lean",
+      "git_blob": "0f2fd0cb7d4f58f31c8edcf03f5c09e473802f4e",
+      "hits": [
+        {
+          "line": 36,
+          "excerpt": "\nprivate theorem value_eq {n : ℕ} (v w : Fin n → ℝ) (S : Finset (Fin n)) :\n    inheritanceValue v w S = (∑ i, w i) + ∑ i ∈ S, (v i - w i) := by\n  have h := sum_sdiff (subset_univ S) (f := w)\n  unfold inheritanceValue\n  rw [sum_sub_distrib]\n  linarith\n"
+        }
+      ]
+    },
+    {
+      "repository": "tharunekam/open-math-agents",
+      "commit": "db230c690cf156e619ea19c172a35d978480b80e",
+      "path": "proofs/mo-354796.lean",
+      "git_blob": "4db03fd8171351d3d6ce3ed96294db8137a37144",
+      "hits": [
+        {
+          "line": 41,
+          "excerpt": "      obtain ⟨e,he,he0⟩ := Finset.mem_image.mp hzero\n      have hmem := (Finset.mem_powerset.mp hfree) ((Finset.mem_Icc.mp hpg).1 he)\n      exact (Finset.mem_erase.mp (Finset.mem_product.mp hmem).1).1 he0\n    have bound := Finset.card_le_univ ((graphs (m+1) (m+1)) ∪ rowFree.powerset)\n    rw [Finset.card_union_of_disjoint hd] at bound\n    simp [rowFree, Finset.card_erase_of_mem] at bound\n    dsimp\n    omega"
+        }
+      ]
+    }
+  ]
+}

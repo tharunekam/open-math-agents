@@ -1,0 +1,129 @@
+{
+  "id": "leaf-history",
+  "status": "independent_source_reviews_pass_kernel_uncompiled",
+  "source_declarations": 11,
+  "expected_axiom_reports": 22,
+  "components": [
+    {
+      "id": "leaf-tokens",
+      "source": {
+        "bytes": 8140,
+        "sha256": "4acf9350ca10d97fd0c558c6c4f2c075408a754cd93a6fb2efe392a18648691c",
+        "git_blob": "666aac24b251b748aab4b447a3a19869762d65d5"
+      },
+      "original_guard": {
+        "bytes": 4786,
+        "sha256": "a63b1b2ef683de8da6eab1de85eb9fc72048ff0df6bddb91ffe3bc6875f211af",
+        "git_blob": "521440b386715d39b37cb4e619d2391db12a0af7"
+      },
+      "declarations": [
+        {
+          "name": "FleetLeafTokens.host_fiber_equiv",
+          "guard_name": "FleetLeafTokensGuard.host_fiber_equiv_guard"
+        },
+        {
+          "name": "FleetLeafTokens.guest_fiber_equiv",
+          "guard_name": "FleetLeafTokensGuard.guest_fiber_equiv_guard"
+        },
+        {
+          "name": "FleetLeafTokens.token_fiber_card_data",
+          "guard_name": "FleetLeafTokensGuard.token_fiber_card_data_guard"
+        },
+        {
+          "name": "FleetLeafTokens.reconstruct_embeddings",
+          "guard_name": "FleetLeafTokensGuard.reconstruct_embeddings_guard"
+        },
+        {
+          "name": "FleetLeafTokens.h2_token_fibers",
+          "guard_name": "FleetLeafTokensGuard.h2_token_fibers_guard"
+        },
+        {
+          "name": "FleetLeafTokens.h2_output_of_legal_schedule",
+          "guard_name": "FleetLeafTokensGuard.h2_output_of_legal_schedule_guard"
+        }
+      ],
+      "source_review": {
+        "md": {
+          "bytes": 7943,
+          "sha256": "ba7a2be8a0e0404200d863309d6448dbf664ce835b00b0a35b9c9eb9a12cad2a",
+          "git_blob": "f7571fe2028cbb895f5d39169b4d0dd7ddab066d"
+        },
+        "json": {
+          "bytes": 3241,
+          "sha256": "a828db3665b65a876de09b0f1a6db8c6ecdcccd1e47394db91e9a45818fd3939",
+          "git_blob": "53476c6f086a4537d3d948d302bbcf409bd117d8"
+        }
+      }
+    },
+    {
+      "id": "host-history",
+      "source": {
+        "bytes": 7676,
+        "sha256": "1d2d8b8bd4a46bba0700479a36005a1439f2e8a9f63b50debf3e1170ab588817",
+        "git_blob": "972300e3a59c653996bf3642e4f9477beaa931f2"
+      },
+      "original_guard": {
+        "bytes": 5157,
+        "sha256": "c140756ba9735aaccef9dc8b33f70b86395d2ff788046dcff769d7ba680fcd7a",
+        "git_blob": "6826e0b6fbe3b0c4fe881b5db8e1279e8077e177"
+      },
+      "declarations": [
+        {
+          "name": "FleetHostHistory.assigned_domain_after_step",
+          "guard_name": "FleetHostHistoryGuard.assigned_domain_after_step_guard"
+        },
+        {
+          "name": "FleetHostHistory.legality_and_injectivity_after_step",
+          "guard_name": "FleetHostHistoryGuard.legality_and_injectivity_after_step_guard"
+        },
+        {
+          "name": "FleetHostHistory.used_destinations_after_step",
+          "guard_name": "FleetHostHistoryGuard.used_destinations_after_step_guard"
+        },
+        {
+          "name": "FleetHostHistory.used_and_chosen_disjoint",
+          "guard_name": "FleetHostHistoryGuard.used_and_chosen_disjoint_guard"
+        },
+        {
+          "name": "FleetHostHistory.restricted_card_increment",
+          "guard_name": "FleetHostHistoryGuard.restricted_card_increment_guard"
+        }
+      ],
+      "source_review": {
+        "md": {
+          "bytes": 5620,
+          "sha256": "d2543c637dc65650faacfd1900aee3fcb58c5c35885573ac25e6d572ae3dd8e6",
+          "git_blob": "a6d055c5d63ee525e1420a5f5a6b8cd99ccb2cd2"
+        },
+        "json": {
+          "bytes": 4680,
+          "sha256": "1326257fd4eb4bd321015e40c5ff3b3904f03e30c891e3ac92ae1a7795cb9bd5",
+          "git_blob": "c7aa2489e49ee62e21c1a90a4c87495c709c76b5"
+        }
+      }
+    }
+  ],
+  "source": {
+    "bytes": 15804,
+    "sha256": "e2659d930d3f9ccee166b16fb8e4f37eeb4b1ff127f6bdd4b55a5405c82b9583",
+    "git_blob": "5fbfa81b5c34c48d28517061fd5b813b20b3ff84"
+  },
+  "guard": {
+    "bytes": 9271,
+    "sha256": "84770eb649835425d2545f247c2b5d6ffeb1f5a5bfb05037f4a53c5dba45181b",
+    "git_blob": "c630b148412551481893a784d1931a2cd4742f42"
+  },
+  "assembled": {
+    "bytes": 26558,
+    "sha256": "cb4db5a4d280974f5cd9e64ca3ee8818734331fd091895b7ac522dd69b48e7af",
+    "git_blob": "3446b4484e59e3afd3f5041e4f5bebfb77aff562"
+  },
+  "audit_suffix": {
+    "bytes": 1479,
+    "sha256": "3d6965c018628415cd7745e72bc0de124bfa94204a9e4ebe276d953fcaff1b03",
+    "git_blob": "91ef8fd6b241b5b606765d315983a44990cabd9c"
+  },
+  "transformation": "Retain a single import Mathlib header; concatenate component sources after removing only their import lines; concatenate literal guards after removing only standalone axiom-print lines.",
+  "compiler_invocations_by_assembly": 0,
+  "adapter_policy": "pass"
+}

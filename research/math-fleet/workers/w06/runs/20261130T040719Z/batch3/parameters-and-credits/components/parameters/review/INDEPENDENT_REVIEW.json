@@ -1,0 +1,82 @@
+{
+  "reviewer": "/root/fleet_w01_w05",
+  "status": "source_review_pass",
+  "kernel_status": "kernel_verdict_pending_at_review",
+  "author_files_modified": false,
+  "compiler_runs": 0,
+  "numerical_tests": 0,
+  "remote_mutations": 0,
+  "external_repository_reads": 0,
+  "selected_repository_examples_independently_fetched": 2,
+  "exact_h2_closed": false,
+  "source_directory": "session-local/fleet_w06_w10/continuation/h2_parameters",
+  "files": {
+    "H2ParameterChoices.lean": {
+      "sha256": "d150b0bb32e0f57210b659bb76d3e91717a87a0467746c9152d2cfb61d30ee41",
+      "bytes": 6199
+    },
+    "H2ParameterChoices.guard.lean": {
+      "sha256": "3dd6c65737227775c710ef09f60bae88e17d501b7ac417dd819891d42a23f169",
+      "bytes": 2966
+    },
+    "H2ParameterChoices.declarations.json": {
+      "sha256": "ee5ef32b99ed39d90a4f4f860fc64e82a09e3f2d5da27dbc338923cdd7d158cc",
+      "bytes": 710
+    },
+    "verifier-input/guard.lean": {
+      "sha256": "330fd175a990581ee41ff85b597a8421fc2a793f3851865be59e2fca4594d5b1",
+      "bytes": 2339
+    },
+    "SOURCE_FREEZE.json": {
+      "sha256": "63881be5d1e31fced08a5e5dd722a63613129e253e710dab472e5d82e1c2cb2f",
+      "bytes": 2933
+    }
+  },
+  "declarations": [
+    {
+      "name": "FleetH2Parameters.parameter_choices",
+      "guard_name": "FleetH2ParametersGuard.parameter_choices_guard"
+    },
+    {
+      "name": "FleetH2Parameters.eventually_size_and_log_bounds",
+      "guard_name": "FleetH2ParametersGuard.eventually_size_and_log_bounds_guard"
+    },
+    {
+      "name": "FleetH2Parameters.increment_scale_bounds",
+      "guard_name": "FleetH2ParametersGuard.increment_scale_bounds_guard"
+    },
+    {
+      "name": "FleetH2Parameters.natural_ceil_pool_bounds",
+      "guard_name": "FleetH2ParametersGuard.natural_ceil_pool_bounds_guard"
+    },
+    {
+      "name": "FleetH2Parameters.explicit_h2_parameter_prefix",
+      "guard_name": "FleetH2ParametersGuard.explicit_h2_parameter_prefix_guard"
+    }
+  ],
+  "public_theorem_count": 5,
+  "named_guard_count": 5,
+  "expected_axiom_reports": 10,
+  "guards": "PASS: all five statement heads literally equal after theorem names",
+  "source_intake_preserved": true,
+  "guard_intake_transformation": "Exactly ten standalone #print axioms lines removed; every other byte preserved",
+  "mathematical_review": {
+    "parameter_choices": "PASS: exact q,d retained; signs and small-p inequalities follow from mu^4<=mu<=1",
+    "eventually_size_and_log_bounds": "PASS: one natural threshold above explicit real maximum, independent of all graph/history data",
+    "increment_scale_bounds": "PASS: log positivity and 8<=mu*log(n) give exact coefficient16384",
+    "natural_ceil_pool_bounds": "PASS: product>=16 ensures positive natural ceiling and upper9*mu*m/16 including equality endpoint",
+    "explicit_h2_parameter_prefix": "PASS: q then p then d then eventual n; exact real casts and witness equalities retained"
+  },
+  "target_sha256": "c48dd0360c7c6aa379fc0ce1ba091437ce5b97e0afbf563721346a3229f00328",
+  "ordinary_argument_sha256": "49d3edfeadbe28f804ccd61bafd694c6335ed9d816bfc56ebdf0c5ad73c13a17",
+  "definite_unresolved_source_defects": [],
+  "compiler_obligations": [
+    "finite threshold filter proof",
+    "Nat ceiling and cast elaboration",
+    "real arithmetic tactic closure",
+    "five unchanged literal guards",
+    "ten paired axiom reports without sorryAx"
+  ],
+  "api_sources_sha256": "742378f27bc945f4ec5257e78345a981f7410e73c12129a6120442681b0f585d",
+  "report_markdown_sha256": "3460430c47a3ee52b333d616fb61301cc2e375fb31808a4a0297cbb6ee8a1b8a"
+}

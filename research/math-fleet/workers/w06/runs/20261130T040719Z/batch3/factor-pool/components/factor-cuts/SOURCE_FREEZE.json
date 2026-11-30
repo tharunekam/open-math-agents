@@ -1,0 +1,126 @@
+{
+  "assembly": "exact source + two newlines + exact print-free guard + two newlines + six generated paired #print axioms commands",
+  "checked_matching_bridge_interface": {
+    "commit": "5819fbacc7926a631dbf771c80e0a55a69333c45",
+    "declaration": "FleetFactorBridge.exists_matching_pool_of_cut",
+    "git_blob": "8e0bb295a8eaffa2b6330f5c8b555d0427422a0b",
+    "modification": "none; interface referenced, source not copied or changed",
+    "path": "research/math-fleet/workers/w02/runs/20261130T002805Z/verification/FactorRelationBridgeCheck.lean",
+    "sha256": "f5a5241901ed106146ae4593b237428bb80ed0c15ea683effc9e7a0b4172b7bf"
+  },
+  "declarations": [
+    {
+      "guard_name": "FleetFactorCutsGuard.matrix_cut_bound_guard",
+      "name": "FleetFactorCuts.matrix_cut_bound"
+    },
+    {
+      "guard_name": "FleetFactorCutsGuard.relation_all_cut_of_min_degree_and_large_cut_guard",
+      "name": "FleetFactorCuts.relation_all_cut_of_min_degree_and_large_cut"
+    },
+    {
+      "guard_name": "FleetFactorCutsGuard.subtype_edge_all_cut_of_min_degree_and_large_cut_guard",
+      "name": "FleetFactorCuts.subtype_edge_all_cut_of_min_degree_and_large_cut"
+    }
+  ],
+  "existing_scalar_prefix": {
+    "bytes": 1745,
+    "commit": "d4fd7122694a8b744bcf2c543981357bc8efb2c6",
+    "copied_byte_for_byte": false,
+    "derived_prefix": "FactorCutArithmetic.repaired.lean",
+    "derived_sha256": "d186ea20e11dbcd81d21de171a300882ca35bc7054c976b2bf4aa25baf4871ab",
+    "git_blob": "8d1fd8aa44e173cd67bf18adeb277f98c94abdbe",
+    "original_baseline_byte_identical": true,
+    "original_baseline_copy": "FactorCutArithmetic.original.lean",
+    "path": "research/hourly-lean/erdos743/FactorCutArithmetic.lean",
+    "prior_status": "Existing uncompiled helper; not counted as new work.",
+    "proof_only_repairs": [
+      {
+        "new": "exact h\u2083.trans (by simpa only [mul_comm s r] using h\u2082.trans row)",
+        "old": "exact h\u2083.trans (h\u2082.trans row)"
+      },
+      {
+        "new": "exact h\u2083.trans (by simpa only [mul_comm t r] using h\u2082.trans col)",
+        "old": "exact h\u2083.trans (h\u2082.trans col)"
+      }
+    ],
+    "sha256": "2ccbbaa8d9d5ec0ecff74262f02982f47bc01338d57ff40aa72bb6c0e88d1482"
+  },
+  "files": {
+    "API_SOURCES.json": {
+      "bytes": 6446,
+      "git_blob": "0653673b44851fbd528e7907a33fd2bc16fb2bee",
+      "sha256": "df78f13b755ad50a1add4d3d635169474d18ce1102af5d40ac8569574483f5d7"
+    },
+    "FactorCutArithmetic.original.lean": {
+      "bytes": 1745,
+      "git_blob": "8d1fd8aa44e173cd67bf18adeb277f98c94abdbe",
+      "sha256": "2ccbbaa8d9d5ec0ecff74262f02982f47bc01338d57ff40aa72bb6c0e88d1482"
+    },
+    "FactorCutArithmetic.repaired.lean": {
+      "bytes": 1815,
+      "git_blob": "b50c2d93b6d25314134b01f505368d8d75999720",
+      "sha256": "d186ea20e11dbcd81d21de171a300882ca35bc7054c976b2bf4aa25baf4871ab"
+    },
+    "FiniteFactorCuts.append.lean": {
+      "bytes": 11089,
+      "git_blob": "f83605a9ebad9b563c9c66ded6552c21fbbc9607",
+      "sha256": "f1a0821134b8e1ca8d14b48d2061270b026155b433fdf664fd2b1cc5bbe64392"
+    },
+    "FiniteFactorCuts.guard.lean": {
+      "bytes": 3492,
+      "git_blob": "7c6a6f56d77b760df3770784385acb3c07f31a60",
+      "sha256": "cae45fc74268ce5b541c7f75627b2d9c9d7437d284b8d36d3e756b6f071438c4"
+    },
+    "FiniteFactorCuts.lean": {
+      "bytes": 12905,
+      "git_blob": "8780dacce85e5dd9e2442fe2b5013c65e7f1799f",
+      "sha256": "fc5800bde1049fe69c4706398cfdc824d85d9231acdd82160a44492631bfb7dc"
+    },
+    "FiniteFactorCutsAudit.lean": {
+      "bytes": 16400,
+      "git_blob": "14bf69535a283c7037f3dae2ab20aa5ea08d0321",
+      "sha256": "13aa3379e766233d5e76be0ebc544ddde4658540b52d6dd03022b4da49845908"
+    },
+    "README.md": {
+      "bytes": 6305,
+      "git_blob": "911c35077a510ae6051bf643716735c480a9f529",
+      "sha256": "042d961cb1b5a3637dae424164b1125e6e44d38e651cf9c8ed2c2ae773f29987"
+    },
+    "SCALAR_PREFIX_REPAIR.diff": {
+      "bytes": 908,
+      "git_blob": "9f6cc2e83d79a4b35ce1a410ef3cfff62b00037e",
+      "sha256": "6caace1ee704a41aa0d9d72348a66876358eba91ce7d5d7f738d5c1442e4a264"
+    },
+    "declarations.json": {
+      "bytes": 486,
+      "git_blob": "3d22f69faae8619d3c9402f55df902f0d1da3ac1",
+      "sha256": "43b6498b60ac0564835a19e1b6a879a281f6e711e388d4df5c036ae4be7a458c"
+    },
+    "verifier-input/declarations.json": {
+      "bytes": 486,
+      "git_blob": "3d22f69faae8619d3c9402f55df902f0d1da3ac1",
+      "sha256": "43b6498b60ac0564835a19e1b6a879a281f6e711e388d4df5c036ae4be7a458c"
+    },
+    "verifier-input/guard.lean": {
+      "bytes": 3014,
+      "git_blob": "d693b468ce06740c68c484a02ed33acd0fe16bad",
+      "sha256": "cab52349d4441f2f7252bc6acf51fb4dba9a3384ac4c80b3285bf0940b8745e6"
+    },
+    "verifier-input/source.lean": {
+      "bytes": 12905,
+      "git_blob": "8780dacce85e5dd9e2442fe2b5013c65e7f1799f",
+      "sha256": "fc5800bde1049fe69c4706398cfdc824d85d9231acdd82160a44492631bfb7dc"
+    }
+  },
+  "new_declaration_count": 3,
+  "repository": "tharunekam/open-math-agents",
+  "revision": 2,
+  "status": "UNCOMPILED; author repaired two inherited scalar proof-composition errors; independent review pending",
+  "transformations": [
+    "Standalone source uses the existing scalar helper with exactly two explicit multiplication-commutation proof repairs, followed by one separator newline and the append file. The original owned helper is unchanged and archived exactly.",
+    "Append header now describes the scalar repairs; the three new public theorem statements and proofs are unchanged from revision 1.",
+    "Guard statement heads are literal copies of the three new public source statements; proofs use their root-qualified source declarations.",
+    "The print-free verifier guard removes six author audit-print lines and one trailing separator blank line; all guard statements and proof bodies are unchanged."
+  ],
+  "verifier_assembled_sha256": "13aa3379e766233d5e76be0ebc544ddde4658540b52d6dd03022b4da49845908"
+}

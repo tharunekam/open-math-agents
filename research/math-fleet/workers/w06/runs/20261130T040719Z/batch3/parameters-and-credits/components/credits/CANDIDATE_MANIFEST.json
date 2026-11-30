@@ -1,0 +1,73 @@
+{
+  "status": "uncompiled_candidate_source_review_pending",
+  "compiled": false,
+  "kernel_verdict": null,
+  "exact_target_closed": false,
+  "run_id": "w06-complementary-lean-7cf1dcf2-f795-4b3e-bd68-1c5966f2a8e2",
+  "scope": "complementary H2 across-host frozen credit totals; no exact target claim",
+  "source": "H2CreditTotals.lean",
+  "guard": "H2CreditTotalsGuard.lean",
+  "declarations": "declarations.json",
+  "public_declaration_count": 2,
+  "named_guard_count": 2,
+  "paired_axiom_report_count": 4,
+  "literal_formulas_in_guards": true,
+  "freeze_conditions": {
+    "row": "u < v",
+    "column": "u < v and y in D(v) and y in D(u)"
+  },
+  "preserved_conditional_hypotheses": [
+    "H7 only for distinct hosts",
+    "H9 only after y in A(k)",
+    "H5 upper bound only after y in D(v)"
+  ],
+  "bounds": {
+    "row": "8*p^2*n/mu^2",
+    "column": "25*p^2*n/mu^2"
+  },
+  "source_provenance": {
+    "repository": "tharunekam/open-math-agents",
+    "target_commit": "528f38f78a24a16b211dc1bb4b27fe3e1b376221",
+    "target_path": "reductions/Erdos743.erdos_743.variants.almost_linear_degree.R2.H1.R1.lean",
+    "target_git_blob": "66668b714da69477fcc672afcba8906d04f32be6",
+    "target_sha256": "c48dd0360c7c6aa379fc0ce1ba091437ce5b97e0afbf563721346a3229f00328",
+    "ordinary_argument_commit": "1b3d03c391b7b7231d7669f2396f86eb45263115",
+    "ordinary_argument_path": "research/math-fleet/workers/w05/reviews/20261130T0331Z/erdos743/H2_MATH_PROOF_AUDIT.md",
+    "ordinary_argument_git_blob": "91b166d50ae35565e3d1092d8209152d33d0e555",
+    "ordinary_argument_sha256": "49d3edfeadbe28f804ccd61bafd694c6335ed9d816bfc56ebdf0c5ad73c13a17",
+    "ordinary_argument_section": "5"
+  },
+  "pending_checks": [
+    "independent exact-source review",
+    "actual compilation against pinned runtime",
+    "literal guard elaboration",
+    "four paired axiom reports without sorryAx"
+  ],
+  "remaining_integration": [
+    "actual token and destination instantiation",
+    "per-stage matching damage identification",
+    "legal history invariant",
+    "admissible matching pools at every step",
+    "finite schedule induction"
+  ],
+  "author_remote_mutations": false,
+  "author_compiler_runs": false,
+  "files": {
+    "H2CreditTotals.lean": {
+      "sha256": "3cc9fcf728a7b0ea38aba336a9cea9416eb632aa05e80d7cb0b53d84e79c0d3a",
+      "bytes": 7848
+    },
+    "H2CreditTotalsGuard.lean": {
+      "sha256": "feeddc9e421f4b3c92c83b8ee79d6742ee1639505946cb392b716839eb5b9b55",
+      "bytes": 1936
+    },
+    "declarations.json": {
+      "sha256": "fae8afeac537e86c2dade3e3fefe1b1cb66100670e44e4a3a2ede54de411938f",
+      "bytes": 259
+    },
+    "HANDOFF.md": {
+      "sha256": "b04091576fd6ebbda42ff4ebfe5b5cde796412df2f905000c0b96d1026d89bd4",
+      "bytes": 6301
+    }
+  }
+}

@@ -1,0 +1,104 @@
+{
+  "schema_version": 1,
+  "repository_scope": "tharunekam/open-math-agents",
+  "reviewer": "/root/fleet_w06_w10",
+  "author": "/root",
+  "independent_review": true,
+  "mathematical_review": "PASS",
+  "literal_guard_review": "PASS_ALL_THREE_HELPER_DEFINITIONS_EXPANDED",
+  "source_review": "PASS_AFTER_REVIEWED_API_NAME_REPAIR",
+  "kernel_verification": "UNCOMPILED",
+  "compiler_invocations": 0,
+  "numerical_tests_run": 0,
+  "repository_scoped_code_queries": 1,
+  "same_repository_exact_source_reads": 1,
+  "external_repository_reads": 0,
+  "remote_mutations": 0,
+  "author_files_edited_by_reviewer": false,
+  "catalog_completion": false,
+  "exact_h2_proved": false,
+  "input_directory": "session-local/continuation/h2-history",
+  "input_files": {
+    "HostHistory.lean": {
+      "bytes": 7676,
+      "sha256": "1d2d8b8bd4a46bba0700479a36005a1439f2e8a9f63b50debf3e1170ab588817"
+    },
+    "HostHistory.guard.lean": {
+      "bytes": 5157,
+      "sha256": "c140756ba9735aaccef9dc8b33f70b86395d2ff788046dcff769d7ba680fcd7a"
+    },
+    "declarations.json": {
+      "bytes": 734,
+      "sha256": "b7f9aade977cd17bef509a6b18f3ee3311ba0b73b4b8d70252a735444f0bd8f8"
+    }
+  },
+  "public_theorems": 5,
+  "helper_definitions": 3,
+  "named_guards": 5,
+  "expected_axiom_reports": 10,
+  "declarations": [
+    {
+      "name": "FleetHostHistory.assigned_domain_after_step",
+      "guard_name": "FleetHostHistoryGuard.assigned_domain_after_step_guard"
+    },
+    {
+      "name": "FleetHostHistory.legality_and_injectivity_after_step",
+      "guard_name": "FleetHostHistoryGuard.legality_and_injectivity_after_step_guard"
+    },
+    {
+      "name": "FleetHostHistory.used_destinations_after_step",
+      "guard_name": "FleetHostHistoryGuard.used_destinations_after_step_guard"
+    },
+    {
+      "name": "FleetHostHistory.used_and_chosen_disjoint",
+      "guard_name": "FleetHostHistoryGuard.used_and_chosen_disjoint_guard"
+    },
+    {
+      "name": "FleetHostHistory.restricted_card_increment",
+      "guard_name": "FleetHostHistoryGuard.restricted_card_increment_guard"
+    }
+  ],
+  "reviewed_author_repair": {
+    "old_source_sha256": "820154304251f99f86a7af3eee8067393a0fbd059d798109dc88782984d196ce",
+    "new_source_sha256": "1d2d8b8bd4a46bba0700479a36005a1439f2e8a9f63b50debf3e1170ab588817",
+    "change": "Exactly one proof-body token: Finset.union_inter_distrib -> Finset.union_inter_distrib_right.",
+    "all_five_statement_headers_unchanged": true,
+    "guard_and_declaration_map_unchanged": true
+  },
+  "pure_adapter_policy": "PASS",
+  "guard_normalization": "None needed: author guard already has no print commands.",
+  "assembled_sha256": "31970138031e3afd243737879a095968ba8e5acea1cd6f7da42a762aad7ae573",
+  "adapter_axiom_commands_sha256": "567bbde72081b7091e145b39546a2f1c9b53c18395f87ab7de330e34dacdb83b",
+  "api_source": {
+    "repository": "tharunekam/open-math-agents",
+    "commit": "bd52a2fbaba43da1b990159816cfa1637ca36f15",
+    "path": "proofs/oeis-a124526.lean",
+    "git_blob": "9097a9256415a198756d5d629d9af2ccbad7e4fe",
+    "observed_apis": [
+      "Finset.union_inter_distrib_right",
+      "Finset.card_union_of_disjoint",
+      "Disjoint.mono with Finset.inter_subset_left"
+    ]
+  },
+  "findings": [
+    "Domain update is exactly the old completed-host predicate or equality to the current host.",
+    "Legality and injectivity preservation split correctly into old/old,new/new and both mixed cases.",
+    "Same-guest freshness is used in the correct orientation in both mixed cases.",
+    "The old-current-host-none premise prevents loss of an old destination in the union theorem.",
+    "Freshness yields disjoint old/new destination sets within each guest.",
+    "Disjointness survives restriction to R and gives the exact additive cardinal increment.",
+    "Literal guards expand the actual update function and both finite destination-set definitions.",
+    "No completed schedule or successful H2 conclusion is assumed."
+  ],
+  "application_limits": [
+    "Restricted-card increment counts distinct new destinations; equality with token-count row damage additionally uses local-choice injectivity.",
+    "Frozen test loads after their host must remain separate from the full used-destination history, which may keep growing.",
+    "Existence of each fresh legal local matching and the complete finite schedule still require the other bridges."
+  ],
+  "concrete_fixes_requested": [],
+  "remaining_validation": [
+    "Compile the exact repaired source with unchanged literal guards.",
+    "Inspect five declaration checks, ten axiom reports, compiler diagnostics and exit status.",
+    "Rebind review if any source or guard changes."
+  ]
+}

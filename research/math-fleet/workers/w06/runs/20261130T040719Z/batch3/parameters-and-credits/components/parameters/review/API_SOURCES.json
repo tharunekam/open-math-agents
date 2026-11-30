@@ -1,0 +1,41 @@
+{
+  "scope": "Independent exact selected-repository API observations; not compilation evidence.",
+  "sources": [
+    {
+      "repository": "tharunekam/open-math-agents",
+      "commit": "db230c690cf156e619ea19c172a35d978480b80e",
+      "git_blob": "25157c8d258a7ac0e11f14457117eb7b4cc0747a",
+      "url": "https://github.com/tharunekam/open-math-agents/blob/db230c690cf156e619ea19c172a35d978480b80e/proofs/oeis-a338020.lean",
+      "observed_lines": [
+        {
+          "line": 15,
+          "text": "  have := Nat.le_ceil ((n : ℝ) ^ 2 * π)"
+        },
+        {
+          "line": 16,
+          "text": "  have := Nat.ceil_lt_add_one (by positivity : (0 : ℝ) ≤ n ^ 2 * π)"
+        }
+      ]
+    },
+    {
+      "repository": "tharunekam/open-math-agents",
+      "commit": "db230c690cf156e619ea19c172a35d978480b80e",
+      "git_blob": "62d3845a1db7eda85bb6f02eea31a4d804b31d19",
+      "url": "https://github.com/tharunekam/open-math-agents/blob/db230c690cf156e619ea19c172a35d978480b80e/proofs/mo-106117.lean",
+      "observed_lines": [
+        {
+          "line": 110,
+          "text": "    eventually_atTop.mpr ⟨4, fun j hj => ⟨f_lower hj, f_le j⟩⟩"
+        },
+        {
+          "line": 112,
+          "text": "  obtain ⟨N, hN⟩ := eventually_atTop.mp he"
+        },
+        {
+          "line": 113,
+          "text": "  obtain ⟨M, hM⟩ := exists_nat_gt (16 * C₂)"
+        }
+      ]
+    }
+  ]
+}
