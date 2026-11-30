@@ -34,3 +34,7 @@ separate work toward the exact H2 application.
 Metadata path substitutions, if any, are recorded in PUBLICATION_TRANSFORMS.json.
 Only session-local absolute prefixes are removed from metadata. Lean inputs,
 original guards, actual artifact evidence, and their bound identities are kept.
+
+## Evidence byte-preservation correction
+
+Exact remote readback caught carriage-return normalization in the copied runtime setup log. The other81 checkpoint files matched their expected bytes and Git blobs. A follow-up commit restores the original setup.log bytes; source proofs, guards, compiler logs and verdicts did not change. The complete independent artifact audit is now preserved beside the original evidence directory.
