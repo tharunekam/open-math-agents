@@ -1,0 +1,16 @@
+#print axioms _root_.OMA.Research.A086811.Truncated.CoeffEqThrough.mul
+#print axioms _root_.OMA.Research.A086811.Truncated.Guards.coeffEqThrough_mul
+#print axioms _root_.OMA.Research.A086811.Truncated.CoeffEqThrough.inverse_unique
+#print axioms _root_.OMA.Research.A086811.Truncated.Guards.coeffEqThrough_inverse_unique
+#print axioms _root_.OMA.Research.A086811.Truncated.CoeffEqThrough.reciprocal_pair_sum
+#print axioms _root_.OMA.Research.A086811.Truncated.Guards.coeffEqThrough_reciprocal_pair_sum
+#print axioms _root_.OMA.Research.A086811.Truncated.expand_coeffEqThrough_one_of_gap
+#print axioms _root_.OMA.Research.A086811.Truncated.Guards.expand_gap
+#print axioms _root_.OMA.Research.A086811.Truncated.expand_coeffEqThrough_one_of_linear_zero
+#print axioms _root_.OMA.Research.A086811.Truncated.Guards.expand_linear_zero
+#print axioms _root_.OMA.Research.A086811.Truncated.cyclotomic_coeff_one_eq_zero_of_four_dvd
+#print axioms _root_.OMA.Research.A086811.Truncated.Guards.cyclotomic_linear_zero
+#print axioms _root_.OMA.Research.A086811.Truncated.cyclotomic_pair_coeffEqThrough
+#print axioms _root_.OMA.Research.A086811.Truncated.Guards.cyclotomic_pair_through
+#print axioms _root_.OMA.Research.A086811.Truncated.cyclotomic_pair_coeff_eq
+#print axioms _root_.OMA.Research.A086811.Truncated.Guards.cyclotomic_pair_coeff

@@ -1,0 +1,114 @@
+{
+  "schema_version": 1,
+  "request_id": "a086811-coefficient-fix-divisor-pairing-20261130",
+  "purpose": "kernel_helper",
+  "source_repository": "tharunekam/open-math-agents",
+  "helpers": [
+    {
+      "id": "a086811-truncated-cyclotomic-pair-v2",
+      "source": {
+        "commit": "b417bf6b3b0a0810ea4d1a9c2ea6c3b6687875dd",
+        "path": "research/math-fleet/workers/w10/runs/20261130T040152Z/helper-checks/a086811/batch2/coefficient/TruncatedCyclotomicPair.lean",
+        "git_blob": "76af280301ec21690784ea9d65f05ab3935a5345",
+        "sha256": "b29476ade4d3f05fb58bfce3676a2baf7c83e86b57f79d90efc262f26a5efd54"
+      },
+      "guard": {
+        "commit": "b417bf6b3b0a0810ea4d1a9c2ea6c3b6687875dd",
+        "path": "research/math-fleet/workers/w10/runs/20261130T040152Z/helper-checks/a086811/batch2/coefficient/TruncatedCyclotomicPair.guard.lean",
+        "git_blob": "1e70e691aacbcf9049a1fe64d08d1683ffb0af5a",
+        "sha256": "595895a7dec8b28f5384585bea4439393c06dab8801f9a58249e025603bd5f92"
+      },
+      "declarations": [
+        {
+          "name": "OMA.Research.A086811.Truncated.CoeffEqThrough.mul",
+          "guard_name": "OMA.Research.A086811.Truncated.Guards.coeffEqThrough_mul"
+        },
+        {
+          "name": "OMA.Research.A086811.Truncated.CoeffEqThrough.inverse_unique",
+          "guard_name": "OMA.Research.A086811.Truncated.Guards.coeffEqThrough_inverse_unique"
+        },
+        {
+          "name": "OMA.Research.A086811.Truncated.CoeffEqThrough.reciprocal_pair_sum",
+          "guard_name": "OMA.Research.A086811.Truncated.Guards.coeffEqThrough_reciprocal_pair_sum"
+        },
+        {
+          "name": "OMA.Research.A086811.Truncated.expand_coeffEqThrough_one_of_gap",
+          "guard_name": "OMA.Research.A086811.Truncated.Guards.expand_gap"
+        },
+        {
+          "name": "OMA.Research.A086811.Truncated.expand_coeffEqThrough_one_of_linear_zero",
+          "guard_name": "OMA.Research.A086811.Truncated.Guards.expand_linear_zero"
+        },
+        {
+          "name": "OMA.Research.A086811.Truncated.cyclotomic_coeff_one_eq_zero_of_four_dvd",
+          "guard_name": "OMA.Research.A086811.Truncated.Guards.cyclotomic_linear_zero"
+        },
+        {
+          "name": "OMA.Research.A086811.Truncated.cyclotomic_pair_coeffEqThrough",
+          "guard_name": "OMA.Research.A086811.Truncated.Guards.cyclotomic_pair_through"
+        },
+        {
+          "name": "OMA.Research.A086811.Truncated.cyclotomic_pair_coeff_eq",
+          "guard_name": "OMA.Research.A086811.Truncated.Guards.cyclotomic_pair_coeff"
+        }
+      ]
+    },
+    {
+      "id": "a086811-divisor-pairing",
+      "source": {
+        "commit": "b417bf6b3b0a0810ea4d1a9c2ea6c3b6687875dd",
+        "path": "research/math-fleet/workers/w10/runs/20261130T040152Z/helper-checks/a086811/batch2/divisor/DivisorPairing.lean",
+        "git_blob": "dac329ecb378dc65328bf2481ac551ab02bf79a7",
+        "sha256": "73033d7932b0e57a21f5c098668b5f42f412087b5a863428511b36f7883780a2"
+      },
+      "guard": {
+        "commit": "b417bf6b3b0a0810ea4d1a9c2ea6c3b6687875dd",
+        "path": "research/math-fleet/workers/w10/runs/20261130T040152Z/helper-checks/a086811/batch2/divisor/DivisorPairing.guard.lean",
+        "git_blob": "c618738ffad3a0a27309c89f2d286ef551a2760b",
+        "sha256": "4adcf7d31e1d0531d7dd33b491cdce7685bcd547ef53dd059c501d617ae35b04"
+      },
+      "declarations": [
+        {
+          "name": "OMA.Research.A086811.DivisorPairing.mul_prime_dvd_of_dvd_of_not_dvd",
+          "guard_name": "OMA.Research.A086811.DivisorPairing.Guards.mul_prime_dvd"
+        },
+        {
+          "name": "OMA.Research.A086811.DivisorPairing.quotient_weight_relation",
+          "guard_name": "OMA.Research.A086811.DivisorPairing.Guards.weight_relation"
+        },
+        {
+          "name": "OMA.Research.A086811.DivisorPairing.div_mem_representatives",
+          "guard_name": "OMA.Research.A086811.DivisorPairing.Guards.divided_representative"
+        },
+        {
+          "name": "OMA.Research.A086811.DivisorPairing.divisors_eq_partition",
+          "guard_name": "OMA.Research.A086811.DivisorPairing.Guards.partition_coverage"
+        },
+        {
+          "name": "OMA.Research.A086811.DivisorPairing.representatives_disjoint_image",
+          "guard_name": "OMA.Research.A086811.DivisorPairing.Guards.pairs_disjoint"
+        },
+        {
+          "name": "OMA.Research.A086811.DivisorPairing.rest_disjoint_pairs",
+          "guard_name": "OMA.Research.A086811.DivisorPairing.Guards.rest_disjoint"
+        },
+        {
+          "name": "OMA.Research.A086811.DivisorPairing.pair_weights_two_dvd",
+          "guard_name": "OMA.Research.A086811.DivisorPairing.Guards.pair_weight_parity"
+        },
+        {
+          "name": "OMA.Research.A086811.DivisorPairing.four_dvd_of_dvd_of_odd_quotient",
+          "guard_name": "OMA.Research.A086811.DivisorPairing.Guards.four_dvd_divisor"
+        },
+        {
+          "name": "OMA.Research.A086811.DivisorPairing.representative_cyclotomic_index",
+          "guard_name": "OMA.Research.A086811.DivisorPairing.Guards.representative_index"
+        },
+        {
+          "name": "OMA.Research.A086811.DivisorPairing.divisor_pairing_data",
+          "guard_name": "OMA.Research.A086811.DivisorPairing.Guards.pairing_data"
+        }
+      ]
+    }
+  ]
+}

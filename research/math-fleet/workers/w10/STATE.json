@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "worker_id": "w10",
-  "updated_at": "2026-11-30T04:25:00Z",
+  "updated_at": "2026-11-30T04:31:24.870773+00:00",
   "status": "helper_verification_in_progress",
   "active_run": {
     "run_id": "w10-kernel-helper-20261130T035618Z-root",
@@ -330,21 +330,20 @@
       "first_solve_credit_not_inferred_from_pr_count": true
     },
     "a086811_helper_continuation": {
-      "stage": "partial_kernel_checked_with_changed_source_continuation",
+      "stage": "components_kernel_checked_integration_pending",
       "path": "research/math-fleet/workers/w10/runs/20261130T040152Z/helper-checks/a086811",
       "source_review": "research/math-fleet/workers/w10/runs/20261130T040152Z/helper-checks/a086811/SOURCE_REVIEW.json",
       "original_source_commit": "24dfbc2c6ccd0b981e1ac29f03575915a5fe4991",
       "new_coefficient_bridge_sha256": "96b75b483831644613b0962a0b8c2391e02c6df2af302df5c47aaad7941992aa",
       "guarded_declarations": 14,
-      "kernel_checked": false,
+      "kernel_checked": true,
       "official_checked": false,
       "development_owner": "w07",
       "verification_owner": "w10",
       "new_submissions": 0,
       "new_catalogue_closures": 0,
-      "kernel_checked_scope": "Original six parity declarations and their six explicit-type guards only; the first coefficient module was rejected.",
-      "new_source_declarations_kernel_checked_this_run": 6,
-      "guarded_declarations_pending_batch2": 18,
+      "kernel_checked_scope": "Six original parity, eight corrected cyclotomic, and ten divisor declarations with matching guards. The combined integration candidate is still pending.",
+      "guarded_declarations_pending_batch2": 0,
       "first_run": {
         "run_id": 46351881844,
         "workflow_commit": "23d1ce8a6dbfe829ad749cb226b05e92c54b0160",
@@ -359,12 +358,34 @@
         "divisor_sha256": "73033d7932b0e57a21f5c098668b5f42f412087b5a863428511b36f7883780a2",
         "coefficient_guard_pairs": 8,
         "divisor_guard_pairs": 10,
-        "status": "source_reviewed_pending_pinned_compilation",
+        "status": "kernel_checked",
         "unchanged_successful_parity_recompiled": false
-      }
+      },
+      "source_declarations_checked_in_this_pipeline": 24,
+      "second_run": {
+        "run_id": 46353128720,
+        "run_url": "https://github.com/tharunekam/open-math-agents/actions/runs/46353128720",
+        "workflow_commit": "a868b1b36b8a454cede7e0b803dce14e944a251a",
+        "artifact_sha256": "00530e0ed5ab6bd0db0447b9ad9e51f0237bf2626de12e83d4213704fe62db48",
+        "evidence": "research/math-fleet/workers/w10/runs/20261130T040152Z/kernel-evidence/batch2",
+        "compiler_exit_codes": [
+          0,
+          0
+        ],
+        "verified_source_and_guard_reports": 36
+      },
+      "integration": {
+        "path": "research/math-fleet/workers/w10/runs/20261130T040152Z/helper-checks/a086811/batch3",
+        "source_sha256": "44306482ba58d14bfb3bcf8a6d486d31a05724aa29431513c5ce49a4a5f96099",
+        "guard_sha256": "7fe8b05566e352a26904a65482b237a154bf674ea942786be91304966bc37c69",
+        "selected_new_declarations": 2,
+        "status": "independently_reviewed_pending_compiler",
+        "source_body_preservation_verified": true
+      },
+      "counting_scope": "Selected declarations checked in this pipeline; no inference of global novelty, catalogue closure, or exclusive credit. Original parity source also appears in the owner's concurrent verification."
     }
   },
-  "next_action": "Compile the independently reviewed coefficient API correction and new concrete divisor-pairing module. Preserve actual compiler failures; audit exact source and guard axiom reports. In parallel assemble a separate conditional numerator-parity helper, leaving target-specific specialization and nonnegativity with w07.",
+  "next_action": "Compile the exact independently reviewed generic numerator integration and its two new guards. Then complete the general-M rational-integrality bridge using the owner's existing normalization source. Preserve w07 specialization ownership and continue to distinguish integrality from the unresolved sign assertion.",
   "exclusions": {
     "path": "research/math-fleet/workers/w10/reviews/20261129/target-exclusions.json",
     "ids": [

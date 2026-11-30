@@ -1,0 +1,60 @@
+{
+  "schema_version": 1,
+  "reviewer_role": "independent integration and assembly reviewer",
+  "verdict": "PASS_INTEGRATION_AND_EXACT_ASSEMBLY_PENDING_COMPILER",
+  "scope": "Only the two new integration declarations, component-interface invocation, exact assembly, and two expected-type guards; component proof reviews were not repeated.",
+  "source_sha256": "44306482ba58d14bfb3bcf8a6d486d31a05724aa29431513c5ce49a4a5f96099",
+  "tail_sha256": "f9a34b37a37565d5367c912c4cb83831e03d6ff438b7ec2b6778bcf7219ae54b",
+  "guard_sha256": "7fe8b05566e352a26904a65482b237a154bf674ea942786be91304966bc37c69",
+  "declarations_sha256": "9fc4d520958bc589c15c643fdc49a7e7b6e2f3a9eededec1de7d48607f66adf4",
+  "assembled_bytes": 32431,
+  "assembled_lines": 742,
+  "findings": [
+    "Representative membership and four dividing M supply d greater than one and four dividing d.",
+    "Prime ell and ell dividing M supply d*ell dividing M; q not dividing M therefore excludes q from the paired index.",
+    "The coefficient index (d*ell)*q matches the pair map exactly.",
+    "The six actual set/weight inputs are obtained from divisor_pairing_data; coefficient parity is proved internally by rewriting the exact paired equality.",
+    "The final sum computes each quotient in Nat before casting to Int.",
+    "The final theorem contains no abstract partition, weight, coefficient-congruence, or parity assumptions.",
+    "Both expected-type guard statements and explicit binder orders match the source."
+  ],
+  "assembly_review": {
+    "reproduced_exactly_in_memory": true,
+    "component_files_equal_previous_frozen_sources": true,
+    "removed_prefix_bytes": 15,
+    "removed_prefix_utf8": "import Mathlib\n",
+    "all_remaining_component_bytes_preserved": true,
+    "component_body_hashes_and_ranges_verified": true,
+    "integration_tail_exact": true,
+    "import_statements": [
+      "import Mathlib"
+    ]
+  },
+  "component_evidence_inspected": [
+    {
+      "run_id": "46351881844",
+      "scope": "Original parity helper",
+      "compiler_exit_code": 0,
+      "status": "kernel_checked",
+      "source_declarations": 6,
+      "guards": 6
+    },
+    {
+      "run_id": "46353128720",
+      "scope": "Corrected coefficient helper and divisor helper",
+      "compiler_exit_codes": [
+        0,
+        0
+      ],
+      "status": "kernel_checked",
+      "source_declarations": 18,
+      "guards": 18
+    }
+  ],
+  "integration_compiled": false,
+  "official_checked": false,
+  "catalog_acceptance": false,
+  "reviewer_edits": false,
+  "external_mutations": false,
+  "next_gate": "Hosted compilation and axiom checks of this exact assembled source and its two guards."
+}

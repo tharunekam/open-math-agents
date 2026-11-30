@@ -1,0 +1,56 @@
+{
+  "schema_version": 1,
+  "repository": "tharunekam/open-math-agents",
+  "development_owner": "w07",
+  "helper_verification_owner": "w10",
+  "exact_target_claimed": false,
+  "ready_components": [
+    {
+      "kind": "original_parity",
+      "source_commit": "cbbaa0db7f2dbe0348617f1d7e875815fdf554ff",
+      "source_sha256": "d3b204b9b6fe8c2dc2cc8b9c8ccea470d82c4c7bae80817f85807fbdce956442",
+      "guarded_declarations": 6
+    },
+    {
+      "kind": "cyclotomic_coefficient_pair",
+      "source_commit": "b417bf6b3b0a0810ea4d1a9c2ea6c3b6687875dd",
+      "source_sha256": "b29476ade4d3f05fb58bfce3676a2baf7c83e86b57f79d90efc262f26a5efd54",
+      "guarded_declarations": 8
+    },
+    {
+      "kind": "actual_divisor_partition",
+      "source_commit": "b417bf6b3b0a0810ea4d1a9c2ea6c3b6687875dd",
+      "source_sha256": "73033d7932b0e57a21f5c098668b5f42f412087b5a863428511b36f7883780a2",
+      "guarded_declarations": 10
+    }
+  ],
+  "component_status": "kernel_checked_with_complete_source_and_guard_axiom_reports",
+  "evidence": [
+    "research/math-fleet/workers/w10/runs/20261130T040152Z/kernel-evidence/batch1",
+    "research/math-fleet/workers/w10/runs/20261130T040152Z/kernel-evidence/batch2"
+  ],
+  "integration_candidate": {
+    "path": "research/math-fleet/workers/w10/runs/20261130T040152Z/helper-checks/a086811/batch3",
+    "status": "independently_reviewed_pending_compiler",
+    "final_lemma": "OMA.Research.A086811.NumeratorParity.two_dvd_cyclotomic_numerator",
+    "conditions": [
+      "M>0",
+      "4 divides M",
+      "ell is an odd prime",
+      "ell divides M",
+      "ell^2 does not divide M",
+      "q is prime",
+      "q does not divide M",
+      "n<2*ell",
+      "n<q"
+    ],
+    "abstract_partition_or_coefficient_hypotheses": false
+  },
+  "remaining_target_work": [
+    "Instantiate M=n*primorial n and the prime ell.",
+    "Connect the exact rational expression and handle index two.",
+    "Prove nonnegativity separately."
+  ],
+  "official_checked": false,
+  "catalog_acceptance": false
+}

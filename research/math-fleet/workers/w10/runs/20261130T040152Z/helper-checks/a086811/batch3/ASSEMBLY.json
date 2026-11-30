@@ -1,0 +1,73 @@
+{
+  "schema_version": 1,
+  "repository_scope": "tharunekam/open-math-agents",
+  "status": "CANDIDATE_PENDING_COMPILER",
+  "mathlib_revision": "0df444a360eaa60ab8c11dca51a86af692955474",
+  "lean_toolchain": "leanprover/lean4:v4.33.1",
+  "assembled_source": "NumeratorParity.lean",
+  "assembled_sha256": "44306482ba58d14bfb3bcf8a6d486d31a05724aa29431513c5ce49a4a5f96099",
+  "assembled_bytes": 32431,
+  "assembled_lines": 742,
+  "transformation": "Remove exactly the leading import Mathlib newline from each component; preserve every subsequent byte; surround with inert boundary comments; append the exact integration tail.",
+  "components": [
+    {
+      "component": "ParityPairing.lean",
+      "source_path": "components/ParityPairing.lean",
+      "source_bytes": 5303,
+      "source_sha256": "d3b204b9b6fe8c2dc2cc8b9c8ccea470d82c4c7bae80817f85807fbdce956442",
+      "removed_prefix_utf8": "import Mathlib\n",
+      "embedded_body_sha256": "c3698ecc7ca80461b5adc6880c08575f31ff37c07ed375f880cec48e1798d8f4",
+      "embedded_start_byte": 804,
+      "embedded_end_byte_exclusive": 6092,
+      "embedded_first_line": 19,
+      "original_body_first_line": 2,
+      "body_exactly_preserved": true
+    },
+    {
+      "component": "TruncatedCyclotomicPair.lean",
+      "source_path": "components/TruncatedCyclotomicPair.lean",
+      "source_bytes": 9628,
+      "source_sha256": "b29476ade4d3f05fb58bfce3676a2baf7c83e86b57f79d90efc262f26a5efd54",
+      "removed_prefix_utf8": "import Mathlib\n",
+      "embedded_body_sha256": "aae59a082f0f24a09f24308795cfdd34a15bc5a387dc40143ddc4fb73642b5e5",
+      "embedded_start_byte": 6264,
+      "embedded_end_byte_exclusive": 15877,
+      "embedded_first_line": 149,
+      "original_body_first_line": 2,
+      "body_exactly_preserved": true
+    },
+    {
+      "component": "DivisorPairing.lean",
+      "source_path": "components/DivisorPairing.lean",
+      "source_bytes": 12730,
+      "source_sha256": "73033d7932b0e57a21f5c098668b5f42f412087b5a863428511b36f7883780a2",
+      "removed_prefix_utf8": "import Mathlib\n",
+      "embedded_body_sha256": "f13978f247e3795e2d4b402ff7ba357d1a533a184d70ae31b9e0f5b0e98846e5",
+      "embedded_start_byte": 16050,
+      "embedded_end_byte_exclusive": 28765,
+      "embedded_first_line": 399,
+      "original_body_first_line": 2,
+      "body_exactly_preserved": true
+    }
+  ],
+  "integration_tail": {
+    "path": "IntegrationTail.lean",
+    "source_sha256": "f9a34b37a37565d5367c912c4cb83831e03d6ff438b7ec2b6778bcf7219ae54b",
+    "source_bytes": 3545,
+    "embedded_start_byte": 28847,
+    "embedded_end_byte_exclusive": 32392,
+    "embedded_first_line": 672,
+    "body_exactly_preserved": true
+  },
+  "guards": {
+    "path": "NumeratorParity.guard.lean",
+    "sha256": "7fe8b05566e352a26904a65482b237a154bf674ea942786be91304966bc37c69",
+    "selected_declarations": 2
+  },
+  "declarations": {
+    "path": "NumeratorParity.declarations.json",
+    "sha256": "9fc4d520958bc589c15c643fdc49a7e7b6e2f3a9eededec1de7d48607f66adf4"
+  },
+  "official_checked": false,
+  "catalog_acceptance": false
+}
