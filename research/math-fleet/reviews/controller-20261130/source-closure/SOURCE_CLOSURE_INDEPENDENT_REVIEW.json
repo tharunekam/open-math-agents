@@ -1,0 +1,100 @@
+{
+  "schema_version": 1,
+  "repository": "tharunekam/open-math-agents",
+  "reviewer": "Independent source-composition reviewer",
+  "reviewed_at_utc": "2026-11-30T07:09:30.888119+00:00",
+  "verdict": "PASS_FOR_BOUNDED_OFFLINE_LITERAL_SOURCE_REVIEW",
+  "implementation": {
+    "file": "source_closure.py",
+    "bytes": 16074,
+    "sha256": "8daf9ff99a8baad0d26d46f88b8ac9c67fb7f9b951310182ab9fe6a7d763cbbf",
+    "git_blob": "0bbe0620c88c0c4a0606f25798db07b6c40167a0"
+  },
+  "final_version_reproductions": {
+    "attributed_declaration_shadow": {
+      "rejected": true,
+      "error": "unsupported attributed declaration or quoted identifier"
+    },
+    "quoted_identifier_shadow": {
+      "rejected": true,
+      "error": "unsupported attributed declaration or quoted identifier"
+    }
+  },
+  "earlier_reproductions_verified": {
+    "extra_string_in_interface": {
+      "verified_at_sha256": "7a2bdbe93989983e43e2b29a45586728761f1ca94256c226d14583180acf0f7a",
+      "rejected": true
+    },
+    "split_identifier_token_concatenation": {
+      "verified_at_sha256": "7a2bdbe93989983e43e2b29a45586728761f1ca94256c226d14583180acf0f7a",
+      "rejected": true
+    },
+    "wrong_lexical_namespace": {
+      "verified_at_sha256": "7a2bdbe93989983e43e2b29a45586728761f1ca94256c226d14583180acf0f7a",
+      "rejected": true
+    },
+    "local_notation_rebinding": {
+      "verified_at_sha256": "7a2bdbe93989983e43e2b29a45586728761f1ca94256c226d14583180acf0f7a",
+      "rejected": true
+    },
+    "quoted_command_decoy": {
+      "verified_at_sha256": "4076e4f74833976cc17e6563c49481bd664b23b487a1834212f2bf6037e0d9c9",
+      "rejected": true
+    },
+    "nearer_qualified_target_shadow": {
+      "verified_at_sha256": "4076e4f74833976cc17e6563c49481bd664b23b487a1834212f2bf6037e0d9c9",
+      "rejected": true
+    },
+    "private_public_interface_mismatch": {
+      "verified_at_sha256": "4076e4f74833976cc17e6563c49481bd664b23b487a1834212f2bf6037e0d9c9",
+      "rejected": true
+    }
+  },
+  "real_six_source_packet": {
+    "target_id": "Erdos827.erdos_827.variants.n_five_le.R1.H3.R3.H2",
+    "source_commit": "5f6ad4f06bff89441b747a758069a716ffaac40e",
+    "last_independent_execution_implementation_sha256": "7a2bdbe93989983e43e2b29a45586728761f1ca94256c226d14583180acf0f7a",
+    "independently_observed_status": "source_closure_established",
+    "direct_source_count": 4,
+    "reduction_source_count": 2,
+    "certificate_rounds": [
+      0,
+      0,
+      0,
+      0,
+      1,
+      2
+    ],
+    "admission_authorized": false,
+    "source_git_blobs": [
+      "98306d185dc797a0fac07be916e03aae12e897a7",
+      "a11567dc97122b350c2e9cedd5720766da18d8a8",
+      "c3e56cbd1c987fcf7e94daddea78eb94ae4afa1e",
+      "539af7db7a44feb966eea5d1717522efa1acd6d1",
+      "9cf22fba4fa993d5aef5db05692f061aa59cfe4e",
+      "038270f2f0f784441c5e29905911ccc56f85c6d0"
+    ],
+    "final_version_status_reported_by_implementer": "The same six-source fixture passes.",
+    "final_version_packet_not_independently_rerun": "Requested final work was limited to the two pending parser reproductions; the additional refusal guards were inspected."
+  },
+  "code_review_findings": [
+    "Source Git blob and SHA256 values are checked before interfaces enter closure.",
+    "Nested comments are masked while strings retain nonspace sentinels; required headers compare exact tokens rather than concatenating whitespace-separated terms.",
+    "Required declarations have exact lexical namespaces, no variable-dependent context, and public visibility. Nearer declared target/prefix shadows are refused.",
+    "Unmasked Lean quotations, attributed declarations, quoted identifiers, grammar-extension commands, and unrecognized declaration spellings/prefixes are refused conservatively.",
+    "The root proof is a literal theorem of the registered intermediate target. Each reduction requires contiguous H1 through Hn Prop definitions, n between two and four, and an exact main implication consuming all of them.",
+    "Absolute paths, parent traversal, backslashes, NUL paths, escaping resolved paths, duplicate records, wrong repository/schema, hash mismatches, and target-name sanitization collisions are rejected.",
+    "AND/OR least-fixed-point closure is deterministic: all children of one alternative must already be certified; unseeded cycles cannot establish closure.",
+    "Certificates record direct sources and chosen reduction/children with increasing rounds. Incomplete supplied evidence yields no eligibility or kernel-acceptance inference."
+  ],
+  "blocking_findings": [],
+  "limitations": [
+    "This is a conservative source-interface reader, not a complete Lean parser, elaborator, or kernel checker.",
+    "Proof bodies, imported axioms, imported syntax, and actual repository commit membership are not established by this offline reader.",
+    "The manifest's commit association must be independently authenticated against the pinned repository sources.",
+    "Valid Lean outside the supported literal grammar may be refused.",
+    "A source-closure certificate does not create an official acceptance, an admission decision, or permission to develop an unclosed target.",
+    "No implementation files, repository state, worker branches, or leases were changed by this reviewer.",
+    "No Lean compilation or optional test sweep was performed; only the two pending reproduced parser cases were executed on the final implementation bytes."
+  ]
+}

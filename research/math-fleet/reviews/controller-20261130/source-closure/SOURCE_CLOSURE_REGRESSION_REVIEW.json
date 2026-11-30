@@ -1,0 +1,93 @@
+{
+  "schema_version": 1,
+  "repository": "tharunekam/open-math-agents",
+  "review_kind": "independent_adversarial_regression_review",
+  "status": "pass",
+  "implementation": {
+    "repository_path": "research/math-fleet/tools/source_closure.py",
+    "sha256": "8daf9ff99a8baad0d26d46f88b8ac9c67fb7f9b951310182ab9fe6a7d763cbbf"
+  },
+  "tests": {
+    "repository_path": "research/math-fleet/tests/test_source_closure.py",
+    "sha256": "851cdc314b996e31101485fee1ba81efb42e502e591510c93537b68c3d85643a",
+    "unittest_methods_run": 49,
+    "result": "OK",
+    "exit_code": 0,
+    "execution_command": "python3 -I test_source_closure.py",
+    "execution_location": "directory containing the local implementation and tests",
+    "portable_repository_command": "python3 -I research/math-fleet/tests/test_source_closure.py",
+    "implementation_and_test_hashes_unchanged_during_run": true,
+    "network_calls_by_tests": false,
+    "frozen_math_packet_modified": false,
+    "required_final_reruns": 1,
+    "test_log": {
+      "file": "SOURCE_CLOSURE_TEST_LOG.txt",
+      "sha256": "e62959ee1d7eccba1a7f5bfc499576aa15bb5195859a2027c2dd7f359ec32c05"
+    }
+  },
+  "documentation_sha256": "a48d39c486ebdcdebf9c3f111c2131368219913fbfd230da7bb0379fb376fa4b",
+  "example_report_sha256": "226aeb588a0fc87871939f6183d8736a8fd307dade18d6fc29a2edd50e793a2a",
+  "real_fixture": {
+    "repository_manifest_path": "research/math-fleet/reviews/controller-20261130/erdos827/h2-composition/CLOSURE_INPUT.json",
+    "source_commit": "5f6ad4f06bff89441b747a758069a716ffaac40e",
+    "target_id": "Erdos827.erdos_827.variants.n_five_le.R1.H3.R3.H2",
+    "direct_sources": 4,
+    "reduction_sources": 2,
+    "certificate_nodes": 6,
+    "positive_case_passed": true,
+    "each_of_four_leaf_omissions_tested": true,
+    "changed_actual_source_rejected_against_original_hashes": true
+  },
+  "covered_risks": [
+    "AND requires every child, while one complete OR alternative suffices.",
+    "Cycles and self-cycles cannot create evidence; a real seed breaks a cycle without a cyclic certificate.",
+    "Transitive derivation rounds strictly precede their parents, and alternative selection is deterministic under input permutation.",
+    "Unrelated direct proofs cannot close the selected target, and empty missing children do not manufacture an axiom.",
+    "Nested comments, ordinary strings and escaped-string declaration decoys cannot supply a proof or import.",
+    "A string token in an actual theorem header cannot disappear as whitespace, and H followed by a separate numeral cannot become the identifier H1.",
+    "Qualified reduction main declarations outside the expected lexical namespace cannot borrow unqualified hypothesis names.",
+    "Grammar extensions with local or scoped modifiers are refused.",
+    "Private target declarations, wrong kinds, wrong namespaces, wrong suffixes, duplicate declarations, ambient variables and missing or reordered hypotheses are refused.",
+    "Attributed and quoted-identifier declarations cannot hide a relative target shadow inside the expected reduction namespace.",
+    "Both source digests are independently checked, including Git blob framing with the UTF-8 byte length.",
+    "Unsafe paths, symlink escapes, invalid UTF-8, missing files, missing fields, duplicate records, sanitized-ID collisions and invalid schema values are rejected.",
+    "CLI exits 0, 2 and 3 preserve the distinction between source closure, invalid input and closure not established; none claims kernel acceptance or admission authority."
+  ],
+  "concrete_regression_found": {
+    "issue": "The earlier reader accepted private theorem OMA.solution as a public direct source.",
+    "resolution": "The implementation author retained declaration visibility and rejected private audited interfaces.",
+    "verification": "The independent private-declaration regression and all 49 tests pass against the implementation hash above."
+  },
+  "limits": [
+    "This utility and test suite are not Lean elaboration, proof-body validation or an imported-axiom audit.",
+    "Synthetic source fixtures exercise the literal-reader contract and are not presented as compiled Lean proofs.",
+    "The manifest supplies the repository/commit membership observation; matching hashes alone do not authenticate that observation.",
+    "The intentionally narrow grammar can reject valid Lean forms, including a root-qualified target declared in a non-root lexical context.",
+    "A result of source_closure_not_established or invalid_input never establishes mathematical openness, target availability or development eligibility.",
+    "This is a bounded regression review, not an exhaustive verification of every possible Lean syntax form."
+  ],
+  "new_kernel_check_performed": false,
+  "official_acceptance_claimed": false,
+  "admission_authorized": false,
+  "remote_mutations_by_reviewer": false,
+  "required_final_regressions": {
+    "previous_implementation_sha256": "4076e4f74833976cc17e6563c49481bd664b23b487a1834212f2bf6037e0d9c9",
+    "scope": "Exactly two new full-manifest regression methods were added after the prior 47-test review.",
+    "cases": [
+      {
+        "test": "test_attributed_declaration_cannot_hide_relative_target_shadow",
+        "shadow_source": "@[simp] def OMA.R_Demo_R1.H1 : Prop := True",
+        "lexical_namespace": "OMA.R_Demo_R1_H1_R1",
+        "result": "AuditError as required"
+      },
+      {
+        "test": "test_quoted_identifier_cannot_hide_relative_target_shadow",
+        "shadow_source": "def «OMA».R_Demo_R1.H1 : Prop := True",
+        "lexical_namespace": "OMA.R_Demo_R1_H1_R1",
+        "result": "AuditError as required"
+      }
+    ],
+    "resolution": "The implementation author rejects attributed declarations and quoted identifiers and requires every declaration keyword to match a recognized declaration start.",
+    "verification": "One final 49-test run passed; implementation, test, documentation and example-report hashes were unchanged during that run."
+  }
+}

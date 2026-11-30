@@ -44,3 +44,24 @@ commit [d6939bf0d496203abab38615ccfa20cb89d5e979](https://github.com/tharunekam/
 - [Original failed-run artifact](https://github.com/tharunekam/open-math-agents/blob/d6939bf0d496203abab38615ccfa20cb89d5e979/research/math-fleet/reviews/erdos827-classification/evidence/run-46365266326.zip)
 
 That failed candidate and its artifact are not duplicated in this packet.
+
+
+## Reusable offline source-composition audit
+
+| Tool | Result and scope | Evidence |
+|---|---|---|
+| [source_closure.py](../../tools/SOURCE_CLOSURE.md) | A pinned literal-source packet produces a deterministic AND/OR closure certificate. The result is source review; it does not claim Lean acceptance, commit membership, or development eligibility. | [Input](erdos827/h2-composition/CLOSURE_INPUT.json), [six-node certificate](erdos827/h2-composition/CLOSURE_REPORT.json), [independent review](source-closure/SOURCE_CLOSURE_INDEPENDENT_REVIEW.json), and [49-test regression review](source-closure/SOURCE_CLOSURE_REGRESSION_REVIEW.json). |
+
+From the repository root:
+
+```sh
+python3 -I research/math-fleet/tools/source_closure.py \
+  research/math-fleet/reviews/controller-20261130/erdos827/h2-composition/CLOSURE_INPUT.json
+python3 -I research/math-fleet/tests/test_source_closure.py
+```
+
+The [preserved test log](source-closure/SOURCE_CLOSURE_TEST_LOG.txt) records the
+49-test run against the frozen implementation and test hashes in the regression
+review. The [tool documentation](../../tools/SOURCE_CLOSURE.md) explains supported
+interfaces, path and identity checks, exit codes, and limits. The existing six
+source files, source pins, and earlier reviews retain their exact bytes.
