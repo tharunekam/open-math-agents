@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "worker_id": "w10",
-  "updated_at": "2026-11-30T09:02:16Z",
+  "updated_at": "2026-11-30T09:08:46Z",
   "status": "active_color_cover_construction_research",
   "active_run": {
     "run_id": "w10-color-cover-recurrence-20261130T0711Z",
@@ -1116,7 +1116,7 @@
       "source_path": "research/math-fleet/workers/w10/runs/20261130T0711Z-color-cover/ColorCoverBudget.lean",
       "guard_path": "research/math-fleet/workers/w10/runs/20261130T0711Z-color-cover/ColorCoverBudgetGuards.lean",
       "source_review": "independent pass",
-      "compiler_status": "pending_request",
+      "compiler_status": "batched_with_normalized_three_color_core_in_next57_request",
       "new_pairs": 2,
       "expected_reports": 4,
       "total_source_guard_pairs": 56,
@@ -1145,6 +1145,28 @@
       "path": "research/math-fleet/workers/w10/runs/20261130T0711Z-color-cover/gadgets/PARTIAL_CLONE_K3_NONVACUITY_PROOF.md",
       "normalized_Lean_core_in_progress": true,
       "scope": "For any independent S and independent T, exact3-chromatic G gives output3-colorable iff G-S has a2-coloring monochromatic onT; output otherwise exactly4."
+    },
+    "three_core_packet": {
+      "identity": {
+        "source": {
+          "bytes": 97223,
+          "sha256": "a8804d5cabca946f651c2c4ccc44c076528dd9fe28d280021e54cef61d4731cc",
+          "git_blob": "9d6ae265a4c32fca5e5da19f7347e57b31d422ac"
+        },
+        "guard": {
+          "bytes": 40798,
+          "sha256": "adf74dd6cbbdbe65be38a4da62a5cfde8300a1c32533ed4a5b31ea3c30dfa477",
+          "git_blob": "8835e702efd10c46b47dfc8e72d0de6831adca00"
+        }
+      },
+      "source_path": "research/math-fleet/workers/w10/runs/20261130T0711Z-color-cover/ColorCoverThreeCore.lean",
+      "guard_path": "research/math-fleet/workers/w10/runs/20261130T0711Z-color-cover/ColorCoverThreeCoreGuards.lean",
+      "new_pairs": 3,
+      "total_source_guard_pairs": 57,
+      "expected_reports": 6,
+      "status": "source_and_full_guards_independently_reviewed_pending_request",
+      "scope": "General-b cover budget inequalities and genuine normalizedFin3-to-Fin2 partial-clone recoloring core.",
+      "R2_H2_solved": false
     }
   }
 }

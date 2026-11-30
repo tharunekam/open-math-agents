@@ -1,0 +1,98 @@
+{
+  "R2_H2_solved": false,
+  "accepted_prefix": {
+    "accepted_source_guard_pairs": 54,
+    "guard_sha256": "73d09c0c8eac39d763438f87f4a99e1aa7325b24b3fb2a931015b75b0d057969",
+    "preserved_byte_for_byte": true,
+    "run_id": 46383885139,
+    "source_sha256": "f75ce6db0127ff748be55d5e25b00a6efa7d25fe0163c0337a56107d02e7906b"
+  },
+  "budget_review": {
+    "file": "INDEPENDENT_BUDGET_PRECOMPILE_REVIEW.json",
+    "guard_sha256": "7251b486fc44c4bc57a2c809b7957d78ae8e1263223d68e0223dba7d7831c04f",
+    "review_passed": true,
+    "sha256": "da0bc125ec04af3ccb5ffb60acfdfdcddd99d677d485c62b291304f451ebae46",
+    "source_sha256": "ff2210e047083b1dd337ae99b63f9e757aba1fb50d03bc999b679c114f4a48a9"
+  },
+  "catalog_acceptance": false,
+  "checks": {
+    "exact_budget56_prefixes": true,
+    "exact_core_append": true,
+    "expected_reports": 6,
+    "forbidden_tokens": [],
+    "guard_theorems": 57,
+    "selected_pairs": 3,
+    "selected_root_refs": true,
+    "source_theorems": 57
+  },
+  "combined_packet": {
+    "assembled_bytes": 138540,
+    "assembled_sha256": "fec291dd074f89cd46340eaa7f961ab2f45a3be0db5d6de5d8bbb7ccedf3ee22",
+    "audit_bytes": 515,
+    "audit_sha256": "ec2b256b78e020c5d9b0abb2c8ebca27165bfd8a12af6620f9bf2fead645447d",
+    "guard_blob": "8835e702efd10c46b47dfc8e72d0de6831adca00",
+    "guard_bytes": 40798,
+    "guard_sha256": "adf74dd6cbbdbe65be38a4da62a5cfde8300a1c32533ed4a5b31ea3c30dfa477",
+    "source_blob": "9d6ae265a4c32fca5e5da19f7347e57b31d422ac",
+    "source_bytes": 97223,
+    "source_sha256": "a8804d5cabca946f651c2c4ccc44c076528dd9fe28d280021e54cef61d4731cc"
+  },
+  "counts": {
+    "accepted_before_run": 54,
+    "accepted_new_pairs_at_review_time": 0,
+    "compiled_packet_target": 57,
+    "expected_actual_reports": 6,
+    "selected_pairs": 3,
+    "uncompiled_new_candidates": 3
+  },
+  "expected_audit": "#print axioms _root_.MathFleetColorCover.independent_cover_complement_shape_bound\n#print axioms _root_.MathFleetColorCoverAudit.independent_cover_complement_shape_bound\n#print axioms _root_.MathFleetColorCover.independent_cover_extra_vertices_order_bound\n#print axioms _root_.MathFleetColorCoverAudit.independent_cover_extra_vertices_order_bound\n#print axioms _root_.MathFleetColorCover.partial_clone_three_normalized_extension\n#print axioms _root_.MathFleetColorCoverAudit.partial_clone_three_normalized_extension\n",
+  "independent_mathematical_review": {
+    "actual_input_colorings_and_clone_edge_constraints": true,
+    "conclusion": "Decode colors 1 and 2 injectively to Fin 2. The resulting actual coloring of G-S is constant 0 on all of T.",
+    "finite_cases": "Closed Fin 3 case classification and decode injectivity are proved with ordinary decide, with no native_decide or new axioms.",
+    "isolation": "For a color-2 vertex t in independent T, any neighbor x must be color 0 and lie outside T and S. Its S-neighbor must be color 1, leaving no permissible clone color at x; hence t is globally isolated.",
+    "literal_T_fully_expanded_in_guard": true,
+    "no_desired_coloring_conclusion_assumed": true,
+    "no_finiteness_or_triangle_free_assumption_needed": true,
+    "recoloring": "Replace the independent original 0-color class by its clone colors, then change globally isolated T vertices of original color 2 to color 1. Both colorings remain proper and avoid color 0."
+  },
+  "kernel_checked": false,
+  "new_mathematical_result_claimed": false,
+  "no_new_imports_beyond_accepted54": true,
+  "normalized_core_guard": {
+    "bytes": 913,
+    "content": "namespace MathFleetColorCoverAudit\n\nuniverse u_three_core_guard\n\ntheorem partial_clone_three_normalized_extension\n    {V : Type u_three_core_guard}\n    (G : _root_.SimpleGraph V)\n    (S : _root_.Set V)\n    (c : G.Coloring (_root_.Fin 3))\n    (d : Sᶜ → _root_.Fin 3)\n    (hT : G.IsIndepSet\n      {v : V | v ∉ S ∧ ∀ s : V, s ∈ S → ¬ G.Adj v s})\n    (hScolor : ∀ s : V, s ∈ S → c s ≠ 2)\n    (hapex : ∀ v : Sᶜ, d v ≠ 0)\n    (hold : ∀ v : Sᶜ, ∀ x : V, G.Adj v.val x → d v ≠ c x)\n    (hnew : ∀ v : Sᶜ,\n      (v.val ∉ S ∧ ∀ s : V, s ∈ S → ¬ G.Adj v.val s) → d v ≠ 2) :\n    ∃ f : (G.induce Sᶜ).Coloring (_root_.Fin 2),\n      ∀ v : Sᶜ,\n        (v.val ∉ S ∧ ∀ s : V, s ∈ S → ¬ G.Adj v.val s) → f v = 0 :=\n  _root_.MathFleetColorCover.partial_clone_three_normalized_extension\n    G S c d hT hScolor hapex hold hnew\n\nend MathFleetColorCoverAudit\n",
+    "git_blob": "32ce97da3d676c06b086bd9b709c5fa967b7fa39",
+    "name": "PartialCloneThreeCoreGuardsAppend.lean",
+    "sha256": "f4565ff2b264d69841570e3485a6a7e78d5e301ffeab4b0a5497316a38e968ee"
+  },
+  "normalized_core_source": {
+    "bytes": 6167,
+    "content": "/-!\n# The genuine three-color partial-clone recoloring step\n\nThe original and clone colors below obey the actual edges of the\npartial-clone construction, normalized so that the apex is 0 and\nthe added original is 2.  Independent nonneighbors then admit the\nrequired monochromatic two-color extension.  No conclusion about\nthe desired extension is assumed among the hypotheses.\n-/\n\nnamespace MathFleetColorCover\n\nuniverse u_three_core\n\nvariable {V : Type u_three_core}\n\n/-- Vertices outside S with no neighbor in S. -/\ndef nonneighborsOutside (G : SimpleGraph V) (S : Set V) : Set V :=\n  {v | v ∉ S ∧ ∀ s : V, s ∈ S → ¬ G.Adj v s}\n\n/--\nNormalize the apex to color 0 and the added original to color 2.\nIf the original and clone color functions satisfy every actual edge\nconstraint, and the nonneighbors outside S are independent, then\nG-S has a proper two-coloring making all these nonneighbors color 0.\n-/\ntheorem partial_clone_three_normalized_extension\n    (G : SimpleGraph V)\n    (S : Set V)\n    (c : G.Coloring (Fin 3))\n    (d : Sᶜ → Fin 3)\n    (hT : G.IsIndepSet (nonneighborsOutside G S))\n    (hScolor : ∀ s : V, s ∈ S → c s ≠ 2)\n    (hapex : ∀ v : Sᶜ, d v ≠ 0)\n    (hold : ∀ v : Sᶜ, ∀ x : V, G.Adj v.val x → d v ≠ c x)\n    (hnew : ∀ v : Sᶜ, v.val ∈ nonneighborsOutside G S → d v ≠ 2) :\n    ∃ f : (G.induce Sᶜ).Coloring (Fin 2),\n      ∀ v : Sᶜ, v.val ∈ nonneighborsOutside G S → f v = 0 := by\n  classical\n  have hcases : ∀ a : Fin 3, a = 0 ∨ a = 1 ∨ a = 2 := by decide\n  have hTclone :\n      ∀ v : Sᶜ, v.val ∈ nonneighborsOutside G S → d v = 1 := by\n    intro v hv\n    rcases hcases (d v) with hzero | hone | htwo\n    · exact False.elim (hapex v hzero)\n    · exact hone\n    · exact False.elim (hnew v hv htwo)\n  have hisolated :\n      ∀ t : V, t ∈ nonneighborsOutside G S → c t = 2 →\n        ∀ x : V, ¬ G.Adj t x := by\n    intro t ht htcolor x htx\n    have hxS : x ∉ S := by\n      intro hx\n      exact ht.2 x hx htx\n    have hxT : x ∉ nonneighborsOutside G S := by\n      intro hx\n      exact hT ht hx (G.ne_of_adj htx) htx\n    have hxone : c x ≠ 1 := by\n      intro hx\n      exact hold ⟨t, ht.1⟩ x htx\n        ((hTclone ⟨t, ht.1⟩ ht).trans hx.symm)\n    have hxtwo : c x ≠ 2 := by\n      intro hx\n      exact c.valid htx (htcolor.trans hx.symm)\n    have hxzero : c x = 0 := by\n      rcases hcases (c x) with hzero | hone | htwo\n      · exact hzero\n      · exact False.elim (hxone hone)\n      · exact False.elim (hxtwo htwo)\n    have hSneigh : ∃ s : V, s ∈ S ∧ G.Adj x s := by\n      by_contra hnone\n      apply hxT\n      refine ⟨hxS, ?_⟩\n      intro s hs hxs\n      exact hnone ⟨s, hs, hxs⟩\n    obtain ⟨s, hs, hxs⟩ := hSneigh\n    have hscolor : c s = 1 := by\n      rcases hcases (c s) with hzero | hone | htwo\n      · exact False.elim (c.valid hxs (hxzero.trans hzero.symm))\n      · exact hone\n      · exact False.elim (hScolor s hs htwo)\n    rcases hcases (d ⟨x, hxS⟩) with hzero | hone | htwo\n    · exact hapex ⟨x, hxS⟩ hzero\n    · exact hold ⟨x, hxS⟩ s hxs (hone.trans hscolor.symm)\n    · exact hold ⟨x, hxS⟩ t htx.symm (htwo.trans htcolor.symm)\n  let c₁ : (G.induce Sᶜ).Coloring (Fin 3) :=\n    SimpleGraph.Coloring.mk\n      (fun v => if c v.val = 0 then d v else c v.val) (by\n        intro v w hvw\n        by_cases hv : c v.val = 0\n        · by_cases hw : c w.val = 0\n          · exact False.elim (c.valid hvw (hv.trans hw.symm))\n          · simp only [if_pos hv, if_neg hw]\n            exact hold v w.val hvw\n        · by_cases hw : c w.val = 0\n          · simp only [if_neg hv, if_pos hw]\n            exact fun heq => hold w v.val hvw.symm heq.symm\n          · simpa only [if_neg hv, if_neg hw] using c.valid hvw)\n  have hc₁ : ∀ v : Sᶜ, c₁ v ≠ 0 := by\n    intro v\n    change (if c v.val = 0 then d v else c v.val) ≠ 0\n    by_cases hv : c v.val = 0\n    · simpa only [if_pos hv] using hapex v\n    · simpa only [if_neg hv] using hv\n  let c₂ : (G.induce Sᶜ).Coloring (Fin 3) :=\n    SimpleGraph.Coloring.mk\n      (fun v =>\n        if v.val ∈ nonneighborsOutside G S ∧ c v.val = 2\n        then 1 else c₁ v) (by\n        intro v w hvw\n        by_cases hv : v.val ∈ nonneighborsOutside G S ∧ c v.val = 2\n        · exact False.elim (hisolated v.val hv.1 hv.2 w.val hvw)\n        · by_cases hw : w.val ∈ nonneighborsOutside G S ∧ c w.val = 2\n          · exact False.elim (hisolated w.val hw.1 hw.2 v.val hvw.symm)\n          · simpa only [if_neg hv, if_neg hw] using c₁.valid hvw)\n  have hc₂ : ∀ v : Sᶜ, c₂ v ≠ 0 := by\n    intro v\n    change\n      (if v.val ∈ nonneighborsOutside G S ∧ c v.val = 2\n       then (1 : Fin 3) else c₁ v) ≠ 0\n    by_cases hv : v.val ∈ nonneighborsOutside G S ∧ c v.val = 2\n    · simpa only [if_pos hv] using (show (1 : Fin 3) ≠ 0 by decide)\n    · simpa only [if_neg hv] using hc₁ v\n  have hTcolor :\n      ∀ v : Sᶜ, v.val ∈ nonneighborsOutside G S → c₂ v = 1 := by\n    intro v hv\n    change\n      (if v.val ∈ nonneighborsOutside G S ∧ c v.val = 2\n       then (1 : Fin 3) else c₁ v) = 1\n    by_cases htwo : c v.val = 2\n    · rw [if_pos ⟨hv, htwo⟩]\n    · rw [if_neg (fun h => htwo h.2)]\n      change (if c v.val = 0 then d v else c v.val) = 1\n      rcases hcases (c v.val) with hzero | hone | htwo'\n      · rw [if_pos hzero]\n        exact hTclone v hv\n      · have hnotzero : c v.val ≠ 0 := by\n          rw [hone]\n          decide\n        rw [if_neg hnotzero]\n        exact hone\n      · exact False.elim (htwo htwo')\n  let decode : Fin 3 → Fin 2 := fun a => if a = 1 then 0 else 1\n  have hdecode :\n      ∀ a b : Fin 3, a ≠ 0 → b ≠ 0 →\n        (if a = 1 then (0 : Fin 2) else 1) =\n          (if b = 1 then (0 : Fin 2) else 1) → a = b := by decide\n  let f : (G.induce Sᶜ).Coloring (Fin 2) :=\n    SimpleGraph.Coloring.mk (fun v => decode (c₂ v)) (by\n      intro v w hvw heq\n      exact c₂.valid hvw (hdecode _ _ (hc₂ v) (hc₂ w) heq))\n  refine ⟨f, ?_⟩\n  intro v hv\n  change decode (c₂ v) = 0\n  rw [hTcolor v hv]\n  simp only [decode, if_pos rfl]\n\nend MathFleetColorCover\n\n",
+    "git_blob": "8805c89e72828d57eb9ca51e8b2811165eb82d27",
+    "name": "PartialCloneThreeCoreAppend.lean",
+    "sha256": "05c38a06c51fa41ba01e5cd56cb04459ebefc842d9e6c66d1505dd5179a64dcd"
+  },
+  "novelty_claimed": false,
+  "official_checked": false,
+  "reviewed_at": "2026-11-30 09:07:21 UTC",
+  "reviewer": "verification_continuation",
+  "schema_version": 1,
+  "scope": "Two graph-dependent budget-shape obstructions plus one normalized recoloring core. Full unnormalized and actual-construction iff wrappers remain separate work.",
+  "selected_declarations": [
+    {
+      "guard_name": "MathFleetColorCoverAudit.independent_cover_complement_shape_bound",
+      "name": "MathFleetColorCover.independent_cover_complement_shape_bound"
+    },
+    {
+      "guard_name": "MathFleetColorCoverAudit.independent_cover_extra_vertices_order_bound",
+      "name": "MathFleetColorCover.independent_cover_extra_vertices_order_bound"
+    },
+    {
+      "guard_name": "MathFleetColorCoverAudit.partial_clone_three_normalized_extension",
+      "name": "MathFleetColorCover.partial_clone_three_normalized_extension"
+    }
+  ],
+  "source_and_guard_policy_passed": true,
+  "status": "independent_source_and_full_guard_review_passed_kernel_pending"
+}
