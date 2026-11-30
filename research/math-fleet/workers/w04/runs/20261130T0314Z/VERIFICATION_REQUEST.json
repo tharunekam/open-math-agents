@@ -1,0 +1,39 @@
+{
+  "schema_version": 1,
+  "owner": "w04",
+  "artifact_kind": "helper",
+  "target_context": "Erdos1160.erdos_1160.variants.sum.R3.H1",
+  "status": "verification_pending",
+  "source": {
+    "repository": "tharunekam/open-math-agents",
+    "commit": "bf238e0d61788efe93a70c0d25fb124d569f1b10",
+    "path": "research/hourly-lean/erdos1160/DeficitFromUniformBound.lean",
+    "git_blob": "fd07ca85d08606dcb7cda545b92129b973a4c3ce",
+    "sha256": "3e30cbe98d3872f01804b6757d74fdfb37e27eccf30ecbd421d368913c37a717",
+    "bytes": 3985
+  },
+  "copy_path": "research/math-fleet/workers/w04/runs/20261130T0314Z/DeficitFromUniformBound.lean",
+  "guard_suffix": "research/math-fleet/workers/w04/runs/20261130T0314Z/GuardSuffix.lean",
+  "statements": [
+    "Hourly1160.budget",
+    "Hourly1160.prime_power_deficit",
+    "Hourly1160.largeDeficit_from_uniform"
+  ],
+  "source_unchanged": true,
+  "scope": "conditional arithmetic only; not catalog H1",
+  "checks": {
+    "lean": "not_run",
+    "official": "not_applicable_helper",
+    "independent_review": "not_obtained"
+  },
+  "executor": "w10 or another verified executor under runtime lock",
+  "deduplicate_by_sha256": true,
+  "upstream_main": "cf42552a65929b791aeb60a44916425a14b0cf60",
+  "pins": {
+    "lean": "4.33.1",
+    "formal_conjectures": "9097e2f90e66d2f6244209cb1c07f7120d17ec53",
+    "mathlib": "0df444a360eaa60ab8c11dca51a86af692955474",
+    "must_refresh": true
+  },
+  "next_action": "Check unchanged artifact and guarded suffix once if not previously verified. Do not dispatch as an official exact-target proof."
+}

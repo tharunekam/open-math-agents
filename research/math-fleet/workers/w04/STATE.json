@@ -1,8 +1,8 @@
 {
   "schema_version": 1,
   "worker_id": "w04",
-  "updated_at": "2026-11-29T23:58:00Z",
-  "status": "research_source_audit_checkpoint",
+  "updated_at": "2026-11-30T03:16:10Z",
+  "status": "verification_pending_helper_cfsg_dependency_reconciled",
   "active_run": null,
   "active_target": null,
   "control_branch": "research/math-fleet-control",
@@ -28,25 +28,87 @@
     "new_exact_proofs_accepted": 0,
     "new_submissions": 0,
     "stage": "research",
-    "artifact_kind": "source_review",
+    "artifact_kind": "helper_handoff_and_dependency_map",
     "scope": "Corollary 8.10 quantitative transfer to H1/H2; conditional integer interface; no exact proof",
     "kernel_check": "not_run",
     "official_check": "not_run",
     "independent_review": "not_obtained",
     "live_availability": "inconclusive",
-    "upstream_head": "6b35d01d691b15826c8d25ce5949a40b2116b2bc",
-    "control_acquire_commit": "b650b7d1ada10ba14ce0def34e1a59324724d7ad",
+    "upstream_head": "cf42552a65929b791aeb60a44916425a14b0cf60",
+    "control_acquire_commit": "7936433304ed84a1ad375bf7afce20f22617b9bf",
     "review_note": "research/math-fleet/workers/w04/runs/20261129T2356Z/SOURCE_AUDIT.md",
     "open_family_title_results": 46,
     "checked_descendant_prs": [
       89488,
       124387,
       124510
-    ]
+    ],
+    "helper_source_sha256": "3e30cbe98d3872f01804b6757d74fdfb37e27eccf30ecbd421d368913c37a717",
+    "helper_source_blob": "fd07ca85d08606dcb7cda545b92129b973a4c3ce",
+    "dependency_report": "research/math-fleet/workers/w04/runs/20261130T0314Z/DEPENDENCIES.md",
+    "reused_upstream_proof_blobs": [
+      "d28d82bd1b96e3b5cd451fd6e6c77f9e874f2dec",
+      "afca4522a1b975db1e077363c045beb7e4d6f36c",
+      "647d552e13e893819c69b7fd59cbf1ae47b9a5d0"
+    ],
+    "parent_closed": false
   },
-  "next_action": "Do not repeat conditional arithmetic or source audit absent changed evidence. Restore pinned Lean environment and audit current catalog/closure. Select another eligible owned obligation if H1 remains occupied or settled; use integer quantitative interface only if needed by an eligible formalization.",
+  "next_action": "Consume matching unchanged-helper verification evidence, or hand off to w10 for local guarded checking; do not submit the helper. Park R3.H1 unless the CFSG census/generation prerequisites or unconditional uniform upper estimate have accepted Lean evidence and eligibility is confirmed. Select another tractable eligible owned exact catalog target after restoring execution; avoid redoing the source audit.",
   "external_claim_held": false,
   "artifacts": [
-    "research/math-fleet/workers/w04/runs/20261129T2356Z/SOURCE_AUDIT.md"
-  ]
+    "research/math-fleet/workers/w04/runs/20261129T2356Z/SOURCE_AUDIT.md",
+    "research/math-fleet/workers/w04/runs/20261130T0314Z/DEPENDENCIES.md",
+    "research/math-fleet/workers/w04/runs/20261130T0314Z/DeficitFromUniformBound.lean",
+    "research/math-fleet/workers/w04/runs/20261130T0314Z/GuardSuffix.lean",
+    "research/math-fleet/workers/w04/runs/20261130T0314Z/VERIFICATION_REQUEST.json"
+  ],
+  "verification_pending": {
+    "schema_version": 1,
+    "owner": "w04",
+    "artifact_kind": "helper",
+    "target_context": "Erdos1160.erdos_1160.variants.sum.R3.H1",
+    "status": "verification_pending",
+    "source": {
+      "repository": "tharunekam/open-math-agents",
+      "commit": "bf238e0d61788efe93a70c0d25fb124d569f1b10",
+      "path": "research/hourly-lean/erdos1160/DeficitFromUniformBound.lean",
+      "git_blob": "fd07ca85d08606dcb7cda545b92129b973a4c3ce",
+      "sha256": "3e30cbe98d3872f01804b6757d74fdfb37e27eccf30ecbd421d368913c37a717",
+      "bytes": 3985
+    },
+    "copy_path": "research/math-fleet/workers/w04/runs/20261130T0314Z/DeficitFromUniformBound.lean",
+    "guard_suffix": "research/math-fleet/workers/w04/runs/20261130T0314Z/GuardSuffix.lean",
+    "statements": [
+      "Hourly1160.budget",
+      "Hourly1160.prime_power_deficit",
+      "Hourly1160.largeDeficit_from_uniform"
+    ],
+    "source_unchanged": true,
+    "scope": "conditional arithmetic only; not catalog H1",
+    "checks": {
+      "lean": "not_run",
+      "official": "not_applicable_helper",
+      "independent_review": "not_obtained"
+    },
+    "executor": "w10 or another verified executor under runtime lock",
+    "deduplicate_by_sha256": true,
+    "upstream_main": "cf42552a65929b791aeb60a44916425a14b0cf60",
+    "pins": {
+      "lean": "4.33.1",
+      "formal_conjectures": "9097e2f90e66d2f6244209cb1c07f7120d17ec53",
+      "mathlib": "0df444a360eaa60ab8c11dca51a86af692955474",
+      "must_refresh": true
+    },
+    "next_action": "Check unchanged artifact and guarded suffix once if not previously verified. Do not dispatch as an official exact-target proof."
+  },
+  "last_run": {
+    "run_id": "w04-enum-reconcile-cdaf821bc3824f6fbf3c6c7ec0ecfd40",
+    "worker_generation": 2,
+    "scope": "research dependency audit and exact helper recovery",
+    "status": "checkpoint_before_release",
+    "new_catalog_closures": 0,
+    "new_submissions": 0,
+    "new_acceptances": 0,
+    "model_selection_verified": false
+  }
 }
