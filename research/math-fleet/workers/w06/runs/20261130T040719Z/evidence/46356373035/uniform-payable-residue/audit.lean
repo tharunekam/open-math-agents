@@ -1,0 +1,8 @@
+#print axioms _root_.Research.Erdos396.UniformPayableResidue.quotient_successor_payment
+#print axioms _root_.UniformPayableResidueStatementGuard.quotient_successor_payment_guard
+#print axioms _root_.Research.Erdos396.UniformPayableResidue.uniform_payable_residue
+#print axioms _root_.UniformPayableResidueStatementGuard.uniform_payable_residue_guard
+#print axioms _root_.Research.Erdos396.UniformPayableResidue.uniform_payable_window
+#print axioms _root_.UniformPayableResidueStatementGuard.uniform_payable_window_guard
+#print axioms _root_.Research.Erdos396.UniformPayableResidue.uniform_payable_progression
+#print axioms _root_.UniformPayableResidueStatementGuard.uniform_payable_progression_guard

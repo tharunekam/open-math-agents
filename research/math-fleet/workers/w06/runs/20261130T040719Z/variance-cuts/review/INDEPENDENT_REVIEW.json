@@ -1,0 +1,76 @@
+{
+  "schema_version": 1,
+  "repository_scope": "tharunekam/open-math-agents",
+  "reviewer": "/root/fleet_w01_w05",
+  "author": "/root/fleet_control",
+  "independent_review": true,
+  "mathematical_review": "PASS",
+  "statement_guard_review": "PASS",
+  "source_review": "PASS_NO_DEFINITE_ELABORATION_DEFECT_FOUND",
+  "kernel_verification": "UNCOMPILED",
+  "new_kernel_checks": 0,
+  "numerical_tests_run": 0,
+  "remote_exact_source_reads": 2,
+  "remote_mutations": 0,
+  "author_files_edited": false,
+  "catalog_completion": false,
+  "exact_h2_target_proved": false,
+  "input_directory": "session-local/fleet_control/continuation/variance_cuts",
+  "input_files": {
+    "FiniteVarianceCuts.lean": {
+      "sha256": "5f16123d03e48d8b2e2a837d022b1e50549e1544b14afb285217c082e108ab9b"
+    },
+    "FiniteVarianceCuts.guard.lean": {
+      "sha256": "b22a968475f73ea000a4b6246abdbe470ea3b1c8814dbccc69c552d9e32117e5"
+    },
+    "declarations.json": {
+      "sha256": "cfc3ea2cf1d40742b6602c6cda034a9c323fc49087e8810e829bf43df4a5f9fc"
+    },
+    "verifier-input/source.lean": {
+      "sha256": "5f16123d03e48d8b2e2a837d022b1e50549e1544b14afb285217c082e108ab9b"
+    },
+    "verifier-input/guard.lean": {
+      "sha256": "dd159f07250346f66d0ceeccabaa68a2d007a01f95c94d6ef789970d6d05fd6f"
+    }
+  },
+  "public_theorems": 5,
+  "original_statement_guards": 5,
+  "requested_axiom_outputs": 10,
+  "normalized_guard_change": "Only ten axiom-print commands removed; all guarded theorem declarations are byte-identical.",
+  "reviewed_declarations": [
+    "FleetVarianceCuts.sum_ge_center_sub_error",
+    "FleetVarianceCuts.lower_sum_after_deletions",
+    "FleetVarianceCuts.moment_bound_le_cut_budget",
+    "FleetVarianceCuts.large_cut_lower_bound",
+    "FleetVarianceCuts.large_cut_after_bounded_deletion"
+  ],
+  "findings": [
+    "Finite Cauchy-Schwarz gives the stated error radius, including empty selected sets.",
+    "All signed multiplication directions follow from explicit nonnegativity premises.",
+    "The two second-moment terms each fit mu^2*s^2*t/128.",
+    "The initial cut coefficient is exactly 7*mu/8.",
+    "The row threshold pays the per-column total deletion budget with at most mu*s/16.",
+    "The residual cut coefficient is exactly 13*mu/16.",
+    "No mu<=1 assumption, hidden positive-cardinality assumption, or omitted diagonal premise is introduced.",
+    "All five root-qualified guards preserve the full explicit statements."
+  ],
+  "api_sources_independently_read": [
+    {
+      "commit": "3203d50bc2849586d20b24686804382926d0bab6",
+      "path": "proofs/mo-330944.lean",
+      "git_blob": "4f00cde81c81d5e12ae76f2b4c44d00c2945bfd0"
+    },
+    {
+      "commit": "3203d50bc2849586d20b24686804382926d0bab6",
+      "path": "proofs/mo-407449.lean",
+      "git_blob": "da9f0f21710c16a6ec0121126089906655c9240d"
+    }
+  ],
+  "concrete_fixes_requested": [],
+  "remaining_validation": [
+    "Compile exact source and statement guards in the pinned environment.",
+    "Execute and inspect all ten paired axiom outputs and compiler exit status.",
+    "Rebind review after any source or guard modification.",
+    "Prove actual H2 parameter, variance and total-deletion premises before applying the helper."
+  ]
+}

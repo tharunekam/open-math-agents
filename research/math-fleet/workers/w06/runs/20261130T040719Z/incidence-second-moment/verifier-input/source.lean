@@ -15,7 +15,7 @@ open scoped BigOperators Classical
 namespace FleetIncidence
 
 private theorem sum_indicator_eq_card {X : Type*}
-    (S : Finset X) (predicate : X → Prop) :
+    (S : Finset X) (predicate : X → Prop) [DecidablePred predicate] :
     (∑ x ∈ S, if predicate x then (1 : ℝ) else 0) =
       ((S.filter predicate).card : ℝ) := by
   classical
@@ -55,7 +55,7 @@ theorem same_label_ordered_pairs_le {X K : Type*}
         (fun pair => label pair.2 = label pair.1)).symm
     _ = ∑ x ∈ S, ∑ x' ∈ S,
         if label x' = label x then (1 : ℝ) else 0 := by
-      rw [Finset.sum_product]
+      rw [Finset.product_eq_sprod, Finset.sum_product]
     _ ≤ W * (S.card : ℝ) := same_label_pair_mass_le S label W hcap
 
 /-- The squared column sums equal the sum of all ordered row inner products. -/
@@ -138,7 +138,7 @@ theorem matrix_second_moment_bound {X Y K : Type*}
       _ = goodBound * s ^ 2 + badBound *
           (∑ x ∈ S, ∑ x' ∈ S, if label x' = label x then (1 : ℝ) else 0) := hdouble
       _ ≤ goodBound * s ^ 2 + badBound * (W * s) :=
-        add_le_add_left (mul_le_mul_of_nonneg_left hbadpairs hbad) _
+        add_le_add le_rfl (mul_le_mul_of_nonneg_left hbadpairs hbad)
       _ = goodBound * s ^ 2 + badBound * W * s := by ring
   have hmass : s * ((1 - p) * μ * m) ≤
       ∑ y ∈ T, ∑ x ∈ S, a x y := by

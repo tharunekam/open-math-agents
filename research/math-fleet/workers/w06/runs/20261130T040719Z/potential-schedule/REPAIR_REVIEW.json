@@ -1,0 +1,90 @@
+{
+  "schema_version": 1,
+  "repository": "tharunekam/open-math-agents",
+  "reviewer": "/root/fleet_w06_w10",
+  "status": "independent_repair_source_review_pass_rerun_pending",
+  "independent_review": true,
+  "mathematical_review": "PASS",
+  "statement_guard_review": "PASS_UNCHANGED_BYTES",
+  "source_policy": "PASS",
+  "kernel_verification": "RERUN_PENDING",
+  "compiler_invocations_by_reviewer": 0,
+  "author_files_edited": false,
+  "remote_mutations": 0,
+  "catalog_completion": false,
+  "baseline_run": 46356373035,
+  "baseline_source": {
+    "path": "session-local/continuation/ci/46356373035/potential-schedule/source.lean",
+    "bytes": 15225,
+    "sha256": "c6ea54a6a76fd084418f6502b062f75bb760e6f4dd41e79a93fc538e17cddfc9"
+  },
+  "repaired_component": {
+    "path": "session-local/fleet_w01_w05/h2-potential-continuation/FinitePotentialChoice.lean",
+    "bytes": 7744,
+    "sha256": "a14f3fd1bce5c0aa4ee05e99b624d6804667afca9c0a2c1ea3951fd307b92278"
+  },
+  "repaired_source": {
+    "path": "session-local/continuation/published/research/math-fleet/workers/w06/runs/20261130T040719Z/potential-schedule/verifier-input/source.lean",
+    "bytes": 15237,
+    "sha256": "17244f225fa92ff7a2150c0356114f54fe948e4bd5f65d7f7834d6bb275c75e2"
+  },
+  "guard": {
+    "path": "session-local/continuation/published/research/math-fleet/workers/w06/runs/20261130T040719Z/potential-schedule/verifier-input/guard.lean",
+    "bytes": 6081,
+    "sha256": "0bce013edd421c6da30e3581ca2a15f4fade7f1efe5e73c97658395829343915"
+  },
+  "diagnostic_log": {
+    "path": "session-local/continuation/ci/46356373035/potential-schedule/compile.log",
+    "bytes": 2755,
+    "sha256": "9aa2cb116741a47b9b801b9b11dcf20c3f4f918a81e20f9f971aa18d6a4b57aa"
+  },
+  "exact_changes": "Three proof-expression replacements and one nonsemantic status-comment edit; no other source bytes changed.",
+  "six_public_statements_unchanged": true,
+  "guard_bytes_identical_to_baseline": true,
+  "component_is_exact_prefix_of_rebuilt_source": true,
+  "declarations": [
+    {
+      "name": "FleetPotential.sum_exp_centered_le_card",
+      "guard_name": "FleetPotentialGuard.sum_exp_centered_le_card_guard"
+    },
+    {
+      "name": "FleetPotential.sum_potential_updates_le",
+      "guard_name": "FleetPotentialGuard.sum_potential_updates_le_guard"
+    },
+    {
+      "name": "FleetPotential.exists_nonincreasing_choice",
+      "guard_name": "FleetPotentialGuard.exists_nonincreasing_choice_guard"
+    },
+    {
+      "name": "FleetPotentialSchedule.exists_adaptive_schedule",
+      "guard_name": "FleetPotentialScheduleGuard.exists_adaptive_schedule_guard"
+    },
+    {
+      "name": "FleetPotentialSchedule.load_le_of_potential_bound",
+      "guard_name": "FleetPotentialScheduleGuard.load_le_of_potential_bound_guard"
+    },
+    {
+      "name": "FleetPotentialSchedule.exists_adaptive_potential_schedule",
+      "guard_name": "FleetPotentialScheduleGuard.exists_adaptive_potential_schedule_guard"
+    }
+  ],
+  "named_source_declarations": 6,
+  "named_guards": 6,
+  "expected_axiom_reports": 12,
+  "assembled_sha256": "905eb0192d37009a232291db08000e500acafa5fa753cf96a7490ef5d08edfd2",
+  "adapter_audit_sha256": "761425684095066949346e386be13df0fa7f639b01cf08b6fcf2e56876d27b5a",
+  "adapter_snapshot": {
+    "path": "session-local/continuation/w06-runner/research/math-fleet/workers/w06/helper-verifier/verify.py",
+    "bytes": 24620,
+    "sha256": "84d9656a8efb25a34647e77b24eb9132ae7826640c70201dff588b430febb83f"
+  },
+  "findings": [
+    "Dropping (a := ...) and (b := ...) avoids binding the And.right proposition parameters; nonnegative coefficient premises infer the intended real weights 1-z and z.",
+    "Convexity uses endpoints 0 and 1 with nonnegative weights summing to 1, yielding the same exponential chord bound.",
+    "Both add_le_add replacements preserve the fixed left summand explicitly and have the exact requested inequality orientation.",
+    "All six public theorem statements and complete guard bytes remain unchanged.",
+    "The exact original combined source transforms to the repaired source by only the enumerated edits.",
+    "The pure deployed-adapter assembly accepts the repaired source and unchanged guards and generates twelve named axiom requests."
+  ],
+  "remaining_validation": "Actual rerun must confirm elaboration, zero rejected axioms and compiler exit status. This review does not label the repair kernel-checked."
+}

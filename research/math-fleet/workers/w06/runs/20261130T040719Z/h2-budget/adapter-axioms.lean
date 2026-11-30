@@ -1,0 +1,8 @@
+#print axioms _root_.FleetH2Budget.scalar_load_budget_margin
+#print axioms _root_.FleetH2BudgetGuard.scalar_load_budget_margin_guard
+#print axioms _root_.FleetH2Budget.log_two_mul_sq_le_three_log
+#print axioms _root_.FleetH2BudgetGuard.log_two_mul_sq_le_three_log_guard
+#print axioms _root_.FleetH2Budget.logarithmic_scale_bound
+#print axioms _root_.FleetH2BudgetGuard.logarithmic_scale_bound_guard
+#print axioms _root_.FleetH2Budget.load_budget_margin_of_logarithmic_scale
+#print axioms _root_.FleetH2BudgetGuard.load_budget_margin_of_logarithmic_scale_guard

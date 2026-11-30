@@ -2,11 +2,12 @@
 
 ## Status and scope
 
-Status: **uncompiled research candidate; independent source review requested**.
-The Lean source contains complete attempted proof scripts, with no admitted
-statement or proof placeholder. Neither those scripts nor the attached guard
-have been run through Lean in this session. There is no kernel verdict, exact
-H2 proof, catalog submission, or remote write associated with this candidate.
+Status: **compiler-guided repair; independent repair review and rerun pending**.
+The prior exact bundle was compiled in run46356373035 and rejected on three
+elaboration mismatches. This revision removes the named-coefficient projection
+ambiguity and uses explicit two-sided addition monotonicity. All original
+statement guards and public theorem statements remain unchanged. The corrected
+bytes await a new compiler pass; no kernel or exact-H2 verdict is claimed.
 
 This is complementary work under the parent-coordinated w06 helper run
 `w06-complementary-lean-7cf1dcf2-f795-4b3e-bd68-1c5966f2a8e2`, generation 4,

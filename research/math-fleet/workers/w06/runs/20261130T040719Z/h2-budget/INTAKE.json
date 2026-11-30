@@ -1,0 +1,95 @@
+{
+  "id": "h2-budget",
+  "declaration_count": 4,
+  "declarations": [
+    {
+      "name": "FleetH2Budget.scalar_load_budget_margin",
+      "guard_name": "FleetH2BudgetGuard.scalar_load_budget_margin_guard"
+    },
+    {
+      "name": "FleetH2Budget.log_two_mul_sq_le_three_log",
+      "guard_name": "FleetH2BudgetGuard.log_two_mul_sq_le_three_log_guard"
+    },
+    {
+      "name": "FleetH2Budget.logarithmic_scale_bound",
+      "guard_name": "FleetH2BudgetGuard.logarithmic_scale_bound_guard"
+    },
+    {
+      "name": "FleetH2Budget.load_budget_margin_of_logarithmic_scale",
+      "guard_name": "FleetH2BudgetGuard.load_budget_margin_of_logarithmic_scale_guard"
+    }
+  ],
+  "author": {
+    "source": {
+      "path": "session-local/fleet_w06_w10/continuation/h2_budget/H2LoadBudget.lean",
+      "bytes": 3673,
+      "sha256": "03a3d8991235fbdc9d9839d2aedc7be8c2cb43f14b3614c9c38a2b1f42d840cd"
+    },
+    "guard": {
+      "path": "session-local/fleet_w06_w10/continuation/h2_budget/H2LoadBudget.guard.lean",
+      "bytes": 2079,
+      "sha256": "9b62c5945dce13570af8ce64dcefa2f88be9157e0bbf6409cbd79d9b6da871e5"
+    },
+    "declarations": {
+      "path": "session-local/fleet_w06_w10/continuation/h2_budget/H2LoadBudget.declarations.json",
+      "bytes": 571,
+      "sha256": "5e0d76f551e46c3ca4d380005b7aec878ed8134bf11db1436909d1fd1e32ea35"
+    }
+  },
+  "review_status": "independent_source_math_pass_uncompiled",
+  "reviews": {
+    "INDEPENDENT_REVIEW.md": {
+      "path": "session-local/fleet_w01_w05/h2-budget-review/INDEPENDENT_REVIEW.md",
+      "bytes": 2885,
+      "sha256": "8267b623063847c7c36b8bea2c1a48b75d9ef3c6cb0c8db45130248e51468f1f"
+    },
+    "INDEPENDENT_REVIEW.json": {
+      "path": "session-local/fleet_w01_w05/h2-budget-review/INDEPENDENT_REVIEW.json",
+      "bytes": 2288,
+      "sha256": "262ef2bdbb7ed9c1a54f1d670603fdf11a0be58e5feb5f5711ba32c02277a859"
+    }
+  },
+  "verifier_input": {
+    "source": {
+      "path": "h2-budget/verifier-input/source.lean",
+      "bytes": 3673,
+      "sha256": "03a3d8991235fbdc9d9839d2aedc7be8c2cb43f14b3614c9c38a2b1f42d840cd"
+    },
+    "guard": {
+      "path": "h2-budget/verifier-input/guard.lean",
+      "bytes": 1575,
+      "sha256": "a2cb4815daf1b16138701e19d010d4581368de71d8cfdbdfdb02aee774454dd2"
+    },
+    "declarations": {
+      "path": "h2-budget/verifier-input/declarations.json",
+      "bytes": 571,
+      "sha256": "5e0d76f551e46c3ca4d380005b7aec878ed8134bf11db1436909d1fd1e32ea35"
+    }
+  },
+  "transformation": "Source and declaration bytes unchanged; removed only standalone #print axioms command lines from the guard.",
+  "removed_print_commands": [
+    "FleetH2Budget.scalar_load_budget_margin",
+    "FleetH2Budget.log_two_mul_sq_le_three_log",
+    "FleetH2Budget.logarithmic_scale_bound",
+    "FleetH2Budget.load_budget_margin_of_logarithmic_scale",
+    "FleetH2BudgetGuard.scalar_load_budget_margin_guard",
+    "FleetH2BudgetGuard.log_two_mul_sq_le_three_log_guard",
+    "FleetH2BudgetGuard.logarithmic_scale_bound_guard",
+    "FleetH2BudgetGuard.load_budget_margin_of_logarithmic_scale_guard"
+  ],
+  "assembled": {
+    "path": "h2-budget/assembled.lean",
+    "bytes": 5812,
+    "sha256": "14ef513dd65acf4716a237f6ff2fe6f8256689694b4c7089cb40028805f5dbdc"
+  },
+  "adapter_axioms": {
+    "path": "h2-budget/adapter-axioms.lean",
+    "bytes": 560,
+    "sha256": "6612c58b9a049742fa9da3798022418bfae0ac64a275f1114d6b9fbeff4be3a8"
+  },
+  "pure_adapter_source_policy": "PASS",
+  "expected_axiom_reports": 8,
+  "kernel_verification": "UNCOMPILED",
+  "compiler_invocations_by_staging": 0,
+  "publication_commit": null
+}

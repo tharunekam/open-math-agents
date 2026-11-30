@@ -1,0 +1,51 @@
+{
+  "schema_version": 1,
+  "repository": "tharunekam/open-math-agents",
+  "status": "compiler_directed_repair_pending_rerun",
+  "run_id": 46356373035,
+  "original_source_sha256": "03636edb331d0edacd79aa536ab81455b1b3a383e2207e156eb64ba2d2d937dd",
+  "repaired_source_sha256": "e3ec2bbdb9b5622c84c2c527c79fb4845d63248cab2bec21703a5e3546e78bd8",
+  "guard_sha256_unchanged": "6c77b3d5f26657748fa1911483be2a75c2fe6bb1dceb7c26f0162bd84b8bb51d",
+  "declarations_sha256_unchanged": "3672612cca1215da26ba364a268196ef3be0fbe580c2c34b3ae1f5fbe1cbf483",
+  "original_compile_result": "FAILED_THREE_ELABORATION_DIAGNOSTICS",
+  "compile_log_path": "session-local/continuation/ci/46356373035/incidence-second-moment/compile.log",
+  "compile_log_sha256": "b758fa12e94f8ad1a8aa8db3cae45b1be9add24a49e005391c68b19a4ea99fd7",
+  "public_statement_changes": false,
+  "guard_changes": false,
+  "declaration_map_changes": false,
+  "artifact_files_edited": false,
+  "rerun_started_by_author": false,
+  "rerun_result": null,
+  "changes": [
+    {
+      "diagnostic_line": 58,
+      "failure": "sum_product rewrite could not match explicit S.product S",
+      "repair": "Rewrite Finset.product_eq_sprod before Finset.sum_product."
+    },
+    {
+      "diagnostic_line": 141,
+      "failure": "add_le_add_left produced the baseline term in the wrong syntactic position",
+      "repair": "Use add_le_add le_rfl with the existing multiplied inequality."
+    },
+    {
+      "diagnostic_line": 218,
+      "failure": "Indicator equality used Classical.propDecidable where the conjunction had instDecidableAnd",
+      "repair": "Add an explicit DecidablePred instance parameter to the private indicator helper."
+    }
+  ],
+  "api_evidence": [
+    {
+      "commit": "db230c690cf156e619ea19c172a35d978480b80e",
+      "path": "proofs/oeis-a246600.lean",
+      "git_blob": "ea79a587f8de935eaa06e5e8278d85d25ccc6bbc",
+      "observed": "Finset.product_eq_sprod followed by card_filter and sum_product"
+    },
+    {
+      "commit": "db230c690cf156e619ea19c172a35d978480b80e",
+      "path": "proofs/erdos-970.R1.H2.lean",
+      "git_blob": "425b37202805993a4921b1be49ec48a1e12d49ee",
+      "observed": "Finset.product_eq_sprod before a finite product-sum expansion"
+    }
+  ],
+  "interpretation": "The old compiler recovery sorryAx output is failure evidence, not a kernel pass or authored placeholder. The repaired source requires a fresh exact-byte compiler result."
+}

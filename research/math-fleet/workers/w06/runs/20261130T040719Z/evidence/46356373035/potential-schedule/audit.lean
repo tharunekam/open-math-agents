@@ -1,0 +1,12 @@
+#print axioms _root_.FleetPotential.sum_exp_centered_le_card
+#print axioms _root_.FleetPotentialGuard.sum_exp_centered_le_card_guard
+#print axioms _root_.FleetPotential.sum_potential_updates_le
+#print axioms _root_.FleetPotentialGuard.sum_potential_updates_le_guard
+#print axioms _root_.FleetPotential.exists_nonincreasing_choice
+#print axioms _root_.FleetPotentialGuard.exists_nonincreasing_choice_guard
+#print axioms _root_.FleetPotentialSchedule.exists_adaptive_schedule
+#print axioms _root_.FleetPotentialScheduleGuard.exists_adaptive_schedule_guard
+#print axioms _root_.FleetPotentialSchedule.load_le_of_potential_bound
+#print axioms _root_.FleetPotentialScheduleGuard.load_le_of_potential_bound_guard
+#print axioms _root_.FleetPotentialSchedule.exists_adaptive_potential_schedule
+#print axioms _root_.FleetPotentialScheduleGuard.exists_adaptive_potential_schedule_guard

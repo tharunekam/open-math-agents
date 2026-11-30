@@ -1,0 +1,47 @@
+/home/runner/work/open-math-agents/open-math-agents/helper-evidence/potential-schedule/assembled.lean:31:25: error: Application type mismatch: The argument
+  z
+has type
+  ℝ
+but is expected to have type
+  Prop
+in the application
+  @And.right (1 - z) z
+/home/runner/work/open-math-agents/open-math-agents/helper-evidence/potential-schedule/assembled.lean:31:12: error(lean.synthInstanceFailed): failed to synthesize instance of type class
+  HSub ℕ ℝ Prop
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+/home/runner/work/open-math-agents/open-math-agents/helper-evidence/potential-schedule/assembled.lean:38:6: error: Type mismatch
+  add_le_add_left (mul_le_mul_of_nonneg_left he hz0) ?m.132
+has type
+  z * Real.exp 1 + ?m.132 ≤ z * 3 + ?m.132
+but is expected to have type
+  1 - z + z * Real.exp 1 ≤ 1 - z + z * 3
+/home/runner/work/open-math-agents/open-math-agents/helper-evidence/potential-schedule/assembled.lean:72:8: error: Type mismatch
+  add_le_add_left (mul_le_mul_of_nonneg_left hmean hscale) ?m.211
+has type
+  2 / W * ∑ p ∈ P, increment p + ?m.211 ≤ 2 / W * (↑P.card * allowance) + ?m.211
+but is expected to have type
+  ↑P.card + 2 / W * ∑ p ∈ P, increment p ≤ ↑P.card + 2 / W * (↑P.card * allowance)
+'FleetPotential.sum_exp_centered_le_card' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'FleetPotentialGuard.sum_exp_centered_le_card_guard' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'FleetPotential.sum_potential_updates_le' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'FleetPotentialGuard.sum_potential_updates_le_guard' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'FleetPotential.exists_nonincreasing_choice' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'FleetPotentialGuard.exists_nonincreasing_choice_guard' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+'FleetPotentialSchedule.exists_adaptive_schedule' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FleetPotentialScheduleGuard.exists_adaptive_schedule_guard' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FleetPotentialSchedule.load_le_of_potential_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FleetPotentialScheduleGuard.load_le_of_potential_bound_guard' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'FleetPotentialSchedule.exists_adaptive_potential_schedule' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+'FleetPotentialScheduleGuard.exists_adaptive_potential_schedule_guard' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]

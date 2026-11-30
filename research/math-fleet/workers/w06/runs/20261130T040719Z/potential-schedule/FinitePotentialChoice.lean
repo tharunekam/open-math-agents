@@ -2,7 +2,7 @@ import Mathlib
 
 /-!
 An isolated research candidate for the finite exponential-potential choice step
-in the Erdos743 H2 argument. This file has NOT been compiled in this session.
+in the Erdos743 H2 argument. This repaired version awaits its next compiler check.
 It is not an exact-target proof and makes no kernel-verification claim.
 
 The option set and the test set are arbitrary finite sets. Graph construction,
@@ -28,14 +28,14 @@ private theorem exp_le_one_add_two_mul {z : ℝ}
     have h := _root_.convexOn_exp.2
       (show (0 : ℝ) ∈ Set.univ from Set.mem_univ _)
       (show (1 : ℝ) ∈ Set.univ from Set.mem_univ _)
-      (a := 1 - z) (b := z) (sub_nonneg.mpr hz1) hz0 (by ring)
+      (sub_nonneg.mpr hz1) hz0 (by ring)
     simpa [smul_eq_mul] using h
   have he : Real.exp 1 ≤ 3 := by
     linarith [Real.exp_one_lt_d9]
   calc
     Real.exp z ≤ (1 - z) + z * Real.exp 1 := hchord
     _ ≤ (1 - z) + z * 3 :=
-      add_le_add_left (mul_le_mul_of_nonneg_left he hz0) _
+      add_le_add (le_refl (1 - z)) (mul_le_mul_of_nonneg_left he hz0)
     _ = 1 + 2 * z := by ring
 
 /-- One test, summed over all options. No probability space is needed. -/
@@ -69,7 +69,7 @@ theorem sum_exp_centered_le_card {ι : Type*}
         intro p hp
         ring
       _ ≤ (P.card : ℝ) + (2 / W) * ((P.card : ℝ) * allowance) :=
-        add_le_add_left (mul_le_mul_of_nonneg_left hmean hscale) _
+        add_le_add (le_refl (P.card : ℝ)) (mul_le_mul_of_nonneg_left hmean hscale)
       _ = (P.card : ℝ) * (1 + 2 * allowance / W) := by ring
   have hcancel : (1 + 2 * allowance / W) *
       Real.exp (-(2 * allowance / W)) ≤ 1 := by

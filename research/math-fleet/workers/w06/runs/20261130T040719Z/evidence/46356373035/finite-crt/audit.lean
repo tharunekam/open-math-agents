@@ -1,0 +1,10 @@
+#print axioms _root_.Research.Erdos396.FinitePrimeCRT.prime_power_residue_class
+#print axioms _root_.FinitePrimeCRTStatementGuard.prime_power_residue_class_guard
+#print axioms _root_.Research.Erdos396.FinitePrimeCRT.window_payment_of_modEq
+#print axioms _root_.FinitePrimeCRTStatementGuard.window_payment_of_modEq_guard
+#print axioms _root_.Research.Erdos396.FinitePrimeCRT.window_avoidance_of_modEq
+#print axioms _root_.FinitePrimeCRTStatementGuard.window_avoidance_of_modEq_guard
+#print axioms _root_.Research.Erdos396.FinitePrimeCRT.finite_prime_payment_class
+#print axioms _root_.FinitePrimeCRTStatementGuard.finite_prime_payment_class_guard
+#print axioms _root_.Research.Erdos396.FinitePrimeCRT.finite_prime_payments_above
+#print axioms _root_.FinitePrimeCRTStatementGuard.finite_prime_payments_above_guard

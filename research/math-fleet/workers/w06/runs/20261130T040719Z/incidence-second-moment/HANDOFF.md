@@ -2,8 +2,9 @@
 
 ## Status and boundary
 
-**Independent mathematical/source/guard review passed; Lean compilation is
-still pending.**
+**Compiler-directed repair prepared; independent repair review and a new
+compiler run are pending.** The original mathematical/source/guard review
+passed, but the first actual compiler attempt found three elaboration errors.
 The source contains complete attempted proofs and no proof placeholders. No
 compiler invocation, kernel verdict, catalog claim, or remote mutation was
 performed by the author. The exact Erdos743 H2 target remains open in this
@@ -14,14 +15,48 @@ The parent authorized this work under the w06 complementary helper run
 with no exact target claim. The previously prepared potential family was
 left unchanged while this separate family was written.
 
-Reviewer `/root/fleet_w06_w10` inspected the exact source, all four guards, and
-the declaration map. The review found no definite source/API defect and
-requested no change. Its JSON report is at
+Reviewer `/root/fleet_w06_w10` inspected the original source, all four guards,
+and the declaration map. That review found no definite source/API defect and
+requested no change before the first compiler run. It binds the original
+source SHA256 `03636edb331d0edacd79aa536ab81455b1b3a383e2207e156eb64ba2d2d937dd`,
+not the repaired bytes. Its JSON report is at
 `fleet_w06_w10/continuation/incidence_review/INDEPENDENT_REVIEW.json`, SHA256
 `718b8620b6f06782025db621bc293562846b872befabb839c75a08403141ff82`.
 The companion Markdown review has SHA256
 `f1f2f15701d53aa96dfb00861cecb90432afc244aa1b127bb1664a493bd2aac7`.
 This independent review is not an elaboration or kernel result.
+
+## Repair from actual compiler run 46356373035
+
+The first owner-controlled compiler attempt reported three errors and a failed
+family result. Its immutable local log is
+`continuation/ci/46356373035/incidence-second-moment/compile.log`, SHA256
+`b758fa12e94f8ad1a8aa8db3cae45b1be9add24a49e005391c68b19a4ea99fd7`.
+The compiler's recovery output included `sorryAx`; it is not an acceptance or
+an authored proof placeholder.
+
+Exactly three source edits address those diagnostics:
+
+1. The product sum first rewrites `Finset.product_eq_sprod`, then applies
+   `Finset.sum_product`. The explicit `.product` and notation-based product
+   need this conversion in the pinned API.
+2. The additive monotonicity step uses `add_le_add le_rfl` to keep the baseline
+   term on the same side of the addition as the target expression.
+3. The private indicator-count lemma now takes `[DecidablePred predicate]`,
+   preserving the caller's actual decision instance. This addresses the
+   conjunction's `instDecidableAnd` versus `Classical.propDecidable` mismatch.
+
+The repaired source SHA256 is
+`e3ec2bbdb9b5622c84c2c527c79fb4845d63248cab2bec21703a5e3546e78bd8`.
+Every public theorem statement, the complete guard file, and the declaration
+map are unchanged. No compiler artifact was edited. The repair has not yet
+been rerun; a successful result must not be inferred from these source edits.
+
+The product conversion was checked against owned-repository source at commit
+`db230c690cf156e619ea19c172a35d978480b80e`, including
+`proofs/oeis-a246600.lean` (blob `ea79a587f8de935eaa06e5e8278d85d25ccc6bbc`)
+and `proofs/erdos-970.R1.H2.lean`
+(blob `425b37202805993a4921b1be49ec48a1e12d49ee`).
 
 ## Exact mathematical statement
 
@@ -181,7 +216,7 @@ repository were the only inputs.
 
 ## Verification still required
 
-The source and guard have not been compiled. A future owner-controlled check
+The repaired source has not yet been rerun. A new owner-controlled check
 must verify the exact bytes, all four named statement guards, and all eight
 axiom outputs. In particular, the finite-sum proof scripts still need compiler
 confirmation for `Finset.sum_filter`, `Finset.sum_product`, `Finset.sum_comm`,

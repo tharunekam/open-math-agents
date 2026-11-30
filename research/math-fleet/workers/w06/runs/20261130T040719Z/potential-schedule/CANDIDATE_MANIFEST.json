@@ -2,7 +2,7 @@
   "schema": 1,
   "repository": "tharunekam/open-math-agents",
   "kind": "complementary_finite_potential_choice_helper",
-  "status": "source_review_pass_kernel_pending",
+  "status": "compiler_guided_repair_review_pending",
   "compiled": false,
   "kernel_verdict": null,
   "exact_target_closed": false,
@@ -69,8 +69,8 @@
   ],
   "files": {
     "FinitePotentialChoice.lean": {
-      "sha256": "993f20101df28956f8b00bdc0266075b58c1d589c867ea2b9d1b3be4a7e34773",
-      "bytes": 7732
+      "sha256": "a14f3fd1bce5c0aa4ee05e99b624d6804667afca9c0a2c1ea3951fd307b92278",
+      "bytes": 7744
     },
     "FinitePotentialChoiceGuard.lean": {
       "sha256": "61163ed044b568e25f3a9b8ebdece34ca788180b53791d8dda0f6eb88c39f6cb",
@@ -85,8 +85,8 @@
       "bytes": 123
     },
     "HANDOFF.md": {
-      "sha256": "fcc2c78a4e673085e03e1407852e437677e007666ce29a23357638148ca0a596",
-      "bytes": 9788
+      "sha256": "b81b187fc44ec8bbc52533ecfd5ba16a272613f14d83915ad63881d97effae62",
+      "bytes": 9863
     },
     "API_SEAM_EVIDENCE.json": {
       "sha256": "256addbcac18641fd495882d50934c7ec5e6c3661aff8199745f3e0abf4e3568",
@@ -108,5 +108,16 @@
     }
   ],
   "axiom_print_count": 6,
-  "namespace_repair_evidence": "API_SEAM_EVIDENCE.json"
+  "namespace_repair_evidence": "API_SEAM_EVIDENCE.json",
+  "previous_compiler_attempt": {
+    "run_id": 46356373035,
+    "status": "rejected",
+    "prior_intake_source_sha256": "c6ea54a6a76fd084418f6502b062f75bb760e6f4dd41e79a93fc538e17cddfc9",
+    "errors": [
+      "named a,b arguments bound And.right projection rather than convexity coefficients",
+      "addition monotonicity orientation at chord bound",
+      "addition monotonicity orientation at mean bound"
+    ]
+  },
+  "repair_preserves_guards_and_public_statements": true
 }

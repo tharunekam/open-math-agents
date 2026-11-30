@@ -1,0 +1,87 @@
+{
+  "schema_version": 1,
+  "repository": "tharunekam/open-math-agents",
+  "reviewer": "/root/fleet_w06_w10",
+  "status": "independent_repair_source_review_pass_rerun_pending",
+  "independent_review": true,
+  "mathematical_review": "PASS",
+  "statement_guard_review": "PASS_UNCHANGED_BYTES",
+  "source_policy": "PASS",
+  "kernel_verification": "RERUN_PENDING",
+  "compiler_invocations_by_reviewer": 0,
+  "author_files_edited": false,
+  "remote_mutations": 0,
+  "catalog_completion": false,
+  "baseline_run": 46356373035,
+  "baseline_source": {
+    "path": "session-local/continuation/ci/46356373035/incidence-second-moment/source.lean",
+    "bytes": 10301,
+    "sha256": "03636edb331d0edacd79aa536ab81455b1b3a383e2207e156eb64ba2d2d937dd"
+  },
+  "repaired_source": {
+    "path": "session-local/fleet_w01_w05/h2-incidence-continuation/FiniteIncidenceSecondMoment.lean",
+    "bytes": 10352,
+    "sha256": "e3ec2bbdb9b5622c84c2c527c79fb4845d63248cab2bec21703a5e3546e78bd8"
+  },
+  "original_guard": {
+    "path": "session-local/fleet_w01_w05/h2-incidence-continuation/FiniteIncidenceSecondMomentGuard.lean",
+    "bytes": 3301,
+    "sha256": "6c77b3d5f26657748fa1911483be2a75c2fe6bb1dceb7c26f0162bd84b8bb51d"
+  },
+  "normalized_guard": {
+    "path": "strip_only_print_commands_from_original_guard",
+    "bytes": 2793,
+    "sha256": "4d831e427a800183a2f31e01dc1b65ffb36d7b9b280897a15bdc93b94f7d6101"
+  },
+  "declaration_metadata": {
+    "path": "session-local/fleet_w01_w05/h2-incidence-continuation/declarations.json",
+    "bytes": 575,
+    "sha256": "3672612cca1215da26ba364a268196ef3be0fbe580c2c34b3ae1f5fbe1cbf483"
+  },
+  "diagnostic_log": {
+    "path": "session-local/continuation/ci/46356373035/incidence-second-moment/compile.log",
+    "bytes": 2585,
+    "sha256": "b758fa12e94f8ad1a8aa8db3cae45b1be9add24a49e005391c68b19a4ea99fd7"
+  },
+  "exact_changes": "Exactly three substitutions: explicit private DecidablePred binder; product_eq_sprod before sum_product; explicit add_le_add le_rfl. No other bytes changed.",
+  "four_public_statements_unchanged": true,
+  "original_guard_bytes_unchanged": true,
+  "normalized_guard_bytes_identical_to_baseline": true,
+  "declarations": [
+    {
+      "name": "FleetIncidence.same_label_ordered_pairs_le",
+      "guard_name": "FleetIncidenceGuard.same_label_ordered_pairs_le_guard"
+    },
+    {
+      "name": "FleetIncidence.sum_column_sq_eq_sum_codegrees",
+      "guard_name": "FleetIncidenceGuard.sum_column_sq_eq_sum_codegrees_guard"
+    },
+    {
+      "name": "FleetIncidence.matrix_second_moment_bound",
+      "guard_name": "FleetIncidenceGuard.matrix_second_moment_bound_guard"
+    },
+    {
+      "name": "FleetIncidence.incidence_second_moment_bound",
+      "guard_name": "FleetIncidenceGuard.incidence_second_moment_bound_guard"
+    }
+  ],
+  "named_source_declarations": 4,
+  "named_guards": 4,
+  "expected_axiom_reports": 8,
+  "assembled_sha256": "a8801112c0b0c2d21dea42b957df31ed4c8c81d20e87eb59d671fd58a434e16d",
+  "adapter_audit_sha256": "7d89193dd3daacea2705a60b14fb481b6124559f0d32666aba9425ce6924ef89",
+  "adapter_snapshot": {
+    "path": "session-local/continuation/w06-runner/research/math-fleet/workers/w06/helper-verifier/verify.py",
+    "bytes": 24620,
+    "sha256": "84d9656a8efb25a34647e77b24eb9132ae7826640c70201dff588b430febb83f"
+  },
+  "findings": [
+    "An explicit DecidablePred parameter lets the private indicator identity share the caller decidability witness, including conjunctions; no public hypothesis changes.",
+    "product_eq_sprod transports the exact Cartesian product to the notation recognized by sum_product; all ordered and diagonal pairs remain present.",
+    "add_le_add le_rfl preserves the same goodBound*s^2 left summand and retains the nonnegative badBound multiplier on the fiber cap.",
+    "All four public theorem statements, original guard bytes and normalized guard bytes are unchanged.",
+    "The actual compiled baseline transforms into the repair by exactly three enumerated local substitutions.",
+    "Pure adapter assembly accepts the repaired source and unchanged normalized guards, producing eight named axiom requests."
+  ],
+  "remaining_validation": "Actual rerun must confirm elaboration, zero rejected axioms and compiler exit status. The original finite-incidence mathematical review remains applicable, but this repair is not yet kernel-checked."
+}
