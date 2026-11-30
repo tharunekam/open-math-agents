@@ -321,9 +321,17 @@
       "run_id": "w10-root-h2-review-0817d0ce-16a6-45d0-9dfa-9e57a19c572a",
       "target": null,
       "worker": "w10"
+    },
+    {
+      "at": "2026-11-30T00:50:20Z",
+      "op": "record",
+      "revision": 40,
+      "run_id": "w02-continuation-617ec1ef-5cde-4887-b5ba-4720b9282044",
+      "target": "Erdos743.erdos_743.variants.almost_linear_degree.R2.H1.R1.H2",
+      "worker": "w02"
     }
   ],
-  "revision": 39,
+  "revision": 40,
   "schema_version": 1,
   "targets": {
     "Erdos743.erdos_743.variants.almost_linear_degree.R2.H1.R1.H2": {
@@ -342,12 +350,13 @@
       "record": {
         "evidence": {
           "artifact": {
-            "head_sha": "c9a5bb9bdf502734b4fd3c946533999497e6a5da",
+            "head_sha": "3787758614528a87b5f8095480586dc27116546b",
             "kind": "helper",
-            "path": "research/math-fleet/workers/w02/runs/20261130T000458Z/HallFactor.lean",
-            "proof_sha256": "9cb1030106d4b9dd0e9b080eea64136b5a20aafe977e805f2e79b6676db1f808",
+            "path": "research/math-fleet/workers/w02/runs/20261130T002805Z/verification/FactorRelationBridgeCheck.lean",
+            "proof_sha256": "f5a5241901ed106146ae4593b237428bb80ed0c15ea683effc9e7a0b4172b7bf",
             "target_id": "Erdos743.erdos_743.variants.almost_linear_degree.R2.H1.R1.H2"
           },
+          "candidate_exclusions_ref": "https://github.com/tharunekam/open-math-agents/blob/3787758614528a87b5f8095480586dc27116546b/research/math-fleet/workers/w02/runs/20261130T002805Z/review/continuation-candidates.json",
           "companion_helper": {
             "kernel_exit_code": 0,
             "path": "research/math-fleet/workers/w02/runs/20261130T000458Z/FactorCutArithmetic.lean",
@@ -355,27 +364,43 @@
             "sorry_ax": false,
             "statement_guard": true
           },
+          "companion_review": {
+            "proof_sha256": "497b20066cb94547d7c55fcd427398f880141223c870378ae6d81c2805fdfaa8",
+            "report_ref": "https://github.com/tharunekam/open-math-agents/blob/3787758614528a87b5f8095480586dc27116546b/research/math-fleet/workers/w02/runs/20261130T002805Z/review/regular-pool-independent-review.json",
+            "reviewer_id": "/root/eligibility",
+            "verdict": "pass"
+          },
+          "coordination_reconciliation": {
+            "initial_expected_head": "bfae52544828e4fd1e57167259cf0a6e4568e300",
+            "initial_record_commit": "ea065b9d05d5fa401ceddb4dc06ad2d4eafc6eda",
+            "initial_write_applied": false,
+            "observed_other_worker_head": "d077136038fc2659dcf1f467b131128e7cb38fcb",
+            "reason": "GitHub update returned UNKNOWN; readback showed only the w10 heartbeat at revision 39 and retained the previous w02 artifact. Fresh coordinator plan preserves that event."
+          },
+          "hourly_task_receipt_ref": "https://github.com/tharunekam/open-math-agents/blob/3787758614528a87b5f8095480586dc27116546b/research/math-fleet/workers/w02/runs/20261130T002805Z/HOURLY_TASK.json",
           "independent_review": {
-            "proof_sha256": "9cb1030106d4b9dd0e9b080eea64136b5a20aafe977e805f2e79b6676db1f808",
-            "report_ref": "https://github.com/tharunekam/open-math-agents/blob/c9a5bb9bdf502734b4fd3c946533999497e6a5da/research/math-fleet/workers/w02/runs/20261130T000458Z/review/hall-final-review.json",
-            "reviewer_id": "/root/hall_review",
+            "proof_sha256": "f5a5241901ed106146ae4593b237428bb80ed0c15ea683effc9e7a0b4172b7bf",
+            "report_ref": "https://github.com/tharunekam/open-math-agents/blob/3787758614528a87b5f8095480586dc27116546b/research/math-fleet/workers/w02/runs/20261130T002805Z/review/factor-bridge-independent-review.json",
+            "reviewer_id": "/root/runtime_audit",
             "verdict": "pass"
           },
           "kernel": {
+            "audit_sha256": "0db20af222b7213f56a83044044a1e45be87bdc6aae05073f43a657d31e7210d",
             "axioms": [
               "Classical.choice",
               "Quot.sound",
               "propext"
             ],
             "exit_code": 0,
-            "proof_sha256": "9cb1030106d4b9dd0e9b080eea64136b5a20aafe977e805f2e79b6676db1f808",
-            "report_ref": "https://github.com/tharunekam/open-math-agents/blob/c9a5bb9bdf502734b4fd3c946533999497e6a5da/research/math-fleet/workers/w02/runs/20261130T000458Z/VERIFICATION.json",
+            "guard_scope": "exact conditional helper statement; not catalog H2",
+            "proof_sha256": "f5a5241901ed106146ae4593b237428bb80ed0c15ea683effc9e7a0b4172b7bf",
+            "report_ref": "https://github.com/tharunekam/open-math-agents/blob/3787758614528a87b5f8095480586dc27116546b/research/math-fleet/workers/w02/runs/20261130T002805Z/VERIFICATION.json",
             "sorry_ax": false,
             "statement_guard": true
           },
           "new_acceptances": 0,
           "new_submissions": 0,
-          "next_action_ref": "https://github.com/tharunekam/open-math-agents/blob/c9a5bb9bdf502734b4fd3c946533999497e6a5da/research/math-fleet/workers/w02/runs/20261130T000458Z/OBLIGATION.md",
+          "next_action_ref": "https://github.com/tharunekam/open-math-agents/blob/3787758614528a87b5f8095480586dc27116546b/research/math-fleet/workers/w02/runs/20261130T002805Z/INTEGRATION_MAP.md",
           "official_check": "not_run_helpers_are_not_catalog_proofs",
           "parent_target_closed": false,
           "pending_competing_pr": {
@@ -384,15 +409,30 @@
             "state": "open_unmerged",
             "url": "https://github.com/lefttosolve2/open-math-agents/pull/112729"
           },
-          "scope": "Full Hall condition and capacity-one factor extraction under all-cut premise; helper only. Exact H2 remains unresolved."
+          "previous_helper_record": {
+            "head_sha": "c9a5bb9bdf502734b4fd3c946533999497e6a5da",
+            "kind": "helper",
+            "path": "research/math-fleet/workers/w02/runs/20261130T000458Z/HallFactor.lean",
+            "proof_sha256": "9cb1030106d4b9dd0e9b080eea64136b5a20aafe977e805f2e79b6676db1f808",
+            "target_id": "Erdos743.erdos_743.variants.almost_linear_degree.R2.H1.R1.H2"
+          },
+          "research_readback": {
+            "audit_blob": "29b28df7739cec4e38cb268607114c71fba18dcf",
+            "checkpoint_blob": "c672d8ea1218e3a9130c4c3656ff6d9f61d2145e",
+            "exact_content_matches": true,
+            "head_sha": "3787758614528a87b5f8095480586dc27116546b",
+            "proof_blob": "8e0bb295a8eaffa2b6330f5c8b555d0427422a0b",
+            "review_blob": "c8b169c5d2139184d7b0a6acc9c701e4abd3101d"
+          },
+          "scope": "Integrated full factor cut criterion and injective edge endpoints yield a legal cardinal-k matching pool with pair multiplicity at most one and uniform frequency at most 1/k; helper only."
         },
         "owner": "w02",
         "stage": "kernel_checked",
-        "updated_at": "2026-11-30T00:22:09.324846Z"
+        "updated_at": "2026-11-30T00:50:20Z"
       }
     }
   },
-  "updated_at": "2026-11-30T00:48:44.206000Z",
+  "updated_at": "2026-11-30T00:50:20Z",
   "upstream_repository": "lefttosolve2/open-math-agents",
   "workers": {
     "w01": {
