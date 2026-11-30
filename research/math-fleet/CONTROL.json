@@ -14,14 +14,6 @@
   },
   "events": [
     {
-      "at": "2026-11-30T07:45:08Z",
-      "op": "heartbeat",
-      "revision": 403,
-      "run_id": "w07-proof-continuation-20261130T0705Z",
-      "target": "Erdos1052.erdos_1052.R2.H1.R3.H2.R2.H1.R1.H2.R3.H1",
-      "worker": "w07"
-    },
-    {
       "at": "2026-11-30T07:46:33Z",
       "authority": {
         "policy_commit": "8c30cbdbe379c4b5d13be35836f705185a7cbe2b",
@@ -821,9 +813,17 @@
       "run_id": "w10-color-cover-recurrence-20261130T0711Z",
       "target": null,
       "worker": "w10"
+    },
+    {
+      "at": "2026-11-30T09:42:23Z",
+      "op": "record",
+      "revision": 503,
+      "run_id": "w05-root-catalog-33b0382d-1c69-4d72-8db3-041ac0ef4e2d",
+      "target": "Erdos1052.erdos_1052.R1.H2.R1.H1.R1.H1.R1.H1.R1.H2.R3.H4.R1.H1.R1.H1.R1.H1.R1.H2",
+      "worker": "w05"
     }
   ],
-  "revision": 502,
+  "revision": 503,
   "schema_version": 1,
   "targets": {
     "Erdos1013.erdos_1013.parts.ii.R2.H1": {
@@ -957,7 +957,59 @@
         "worker_generation": 5
       },
       "publish_intent": null,
-      "record": null
+      "record": {
+        "evidence": {
+          "artifact": {
+            "head_sha": "029cea07ef54ee57d186218c9d3fa8e6bcee3062",
+            "kind": "exact_target_proof",
+            "path": "research/math-fleet/workers/w05/runs/20261130T0835Z-erdos1052-hosted/ExactTarget.lean",
+            "proof_sha256": "f69d741959ba4cb9386af0314f1d31f924ff803773443a79f3c00b0115e7812b",
+            "target_id": "Erdos1052.erdos_1052.R1.H2.R1.H1.R1.H1.R1.H1.R1.H2.R3.H4.R1.H1.R1.H1.R1.H1.R1.H2"
+          },
+          "continuation_owner": "w05; finish prerequisite integration and canonical proof-head publication. The completed exact H2 proof must not be independently rebuilt or counted as merged/credited.",
+          "independent_review": {
+            "artifact_sha256": "7bea77deb5d284fe68a2e1d6c35c4939a35a2d2d9f17576b11c4f016ef3907f4",
+            "proof_sha256": "f69d741959ba4cb9386af0314f1d31f924ff803773443a79f3c00b0115e7812b",
+            "report_ref": "https://github.com/tharunekam/open-math-agents/actions/runs/46386261416/job/141737250562",
+            "review_sha256": "94b46b3c227f3ec3ee0f5fcb94e57d66a88f10a38b944a85d4bf4d5fb988c81e",
+            "reviewer_id": "max_submission_followthrough",
+            "verdict": "pass"
+          },
+          "kernel": {
+            "axioms": [
+              "propext",
+              "Classical.choice",
+              "Quot.sound"
+            ],
+            "exit_code": 0,
+            "proof_sha256": "f69d741959ba4cb9386af0314f1d31f924ff803773443a79f3c00b0115e7812b",
+            "report_ref": "https://github.com/tharunekam/open-math-agents/actions/runs/46386261416/job/141737250562",
+            "sorry_ax": false,
+            "statement_guard": true
+          },
+          "local_diagnostic": {
+            "elapsed_seconds": 1800.307,
+            "exit_code": 124,
+            "scope": "Slower local guarded direct Lean run timed out; hosted official run above accepted the identical underlying proof."
+          },
+          "official_reference": {
+            "candidate_head": null,
+            "checker_revision": "da3218741bea753c4f0299dbcda039d780d23a24",
+            "dependency_reference_commit": "7063d4ba1a1921940fc6edf4ea5ff3d2503629d2",
+            "proof_sha256": "f69d741959ba4cb9386af0314f1d31f924ff803773443a79f3c00b0115e7812b",
+            "report_ref": "https://github.com/tharunekam/open-math-agents/actions/runs/46386261416/job/141737250562",
+            "seconds": 1460.627,
+            "source_head": "029cea07ef54ee57d186218c9d3fa8e6bcee3062",
+            "verdict": "accepted",
+            "verdict_sha256": "4fb1c216a5f38c701ce2a7b35b9955de07937c951afff4142289b2dfa1fedcfc"
+          },
+          "publication_gate": "Canonical one-proof candidate head remains unset. Fork main is missing exact original parent reduction; source-author-preserving patch prepared and original checker running. Full coordinator currently handles exact proof publication, not prerequisite reduction integration; preserve this boundary.",
+          "scope": "Complete exact imported intermediate H2 proof, not the full Erdős 1052 conjecture. All 20,960 charge rows and 978,910 certificate bits covered. Ten exact pinned reduction imports compiled."
+        },
+        "owner": "w05",
+        "stage": "kernel_checked",
+        "updated_at": "2026-11-30T09:42:23Z"
+      }
     },
     "Erdos1052.erdos_1052.R2.H1.R3.H2.R2.H1.R1.H2.R3.H1": {
       "generation": 1,
@@ -2892,7 +2944,7 @@
       }
     }
   },
-  "updated_at": "2026-11-30T09:41:55Z",
+  "updated_at": "2026-11-30T09:42:23Z",
   "upstream_repository": "tharunekam/open-math-agents",
   "workers": {
     "w01": {
