@@ -11,14 +11,6 @@
   },
   "events": [
     {
-      "at": "2026-11-30T03:23:53Z",
-      "op": "acquire",
-      "revision": 67,
-      "run_id": "w04-independent-review-20261130-a086811-root",
-      "target": null,
-      "worker": "w04"
-    },
-    {
       "at": "2026-11-30T03:24:42.671000Z",
       "op": "acquire",
       "revision": 68,
@@ -809,9 +801,17 @@
       "run_id": "w08-continue-solve-e6371607-9797-40fa-9bd8-c73fe52e2b8c",
       "target": "VizingConjecture.vizing_conjecture.R2.H1",
       "worker": "w08"
+    },
+    {
+      "at": "2026-11-30T04:45:43.779437Z",
+      "op": "take",
+      "revision": 167,
+      "run_id": "w08-continue-solve-e6371607-9797-40fa-9bd8-c73fe52e2b8c",
+      "target": "Erdos850.erdos_850.R1.H1",
+      "worker": "w08"
     }
   ],
-  "revision": 166,
+  "revision": 167,
   "schema_version": 1,
   "targets": {
     "Erdos1013.erdos_1013.parts.ii.R2.H1": {
@@ -990,8 +990,17 @@
       }
     },
     "Erdos850.erdos_850.R1.H1": {
-      "generation": 1,
-      "lease": null,
+      "generation": 2,
+      "lease": {
+        "expires_at": "2026-11-30T06:15:43.779437Z",
+        "heartbeat_at": "2026-11-30T04:45:43.779437Z",
+        "run_id": "w08-continue-solve-e6371607-9797-40fa-9bd8-c73fe52e2b8c",
+        "started_at": "2026-11-30T04:22:24.484345Z",
+        "target": "Erdos850.erdos_850.R1.H1",
+        "target_generation": 2,
+        "worker": "w08",
+        "worker_generation": 3
+      },
       "publish_intent": null,
       "record": {
         "evidence": {
@@ -1538,7 +1547,7 @@
       }
     }
   },
-  "updated_at": "2026-11-30T04:45:37.438760Z",
+  "updated_at": "2026-11-30T04:45:43.779437Z",
   "upstream_repository": "lefttosolve2/open-math-agents",
   "workers": {
     "w01": {
@@ -1621,11 +1630,11 @@
     "w08": {
       "generation": 3,
       "lease": {
-        "expires_at": "2026-11-30T06:09:55.187678Z",
-        "heartbeat_at": "2026-11-30T04:39:55.187678Z",
+        "expires_at": "2026-11-30T06:15:43.779437Z",
+        "heartbeat_at": "2026-11-30T04:45:43.779437Z",
         "run_id": "w08-continue-solve-e6371607-9797-40fa-9bd8-c73fe52e2b8c",
         "started_at": "2026-11-30T04:22:24.484345Z",
-        "target": null,
+        "target": "Erdos850.erdos_850.R1.H1",
         "worker_generation": 3
       }
     },
