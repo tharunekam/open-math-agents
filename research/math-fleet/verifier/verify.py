@@ -11,7 +11,7 @@ import sys
 from datetime import datetime, timezone
 
 PINS = {
-    "checker_repository": "lefttosolve2/open-math-agents",
+    "checker_repository": "tharunekam/open-math-agents",
     "checker_commit": "e191f84ed55c2358d609a1160837cbc1397e06bd",
     "formal_conjectures_repository": "google-deepmind/formal-conjectures",
     "formal_conjectures_commit": "9097e2f90e66d2f6244209cb1c07f7120d17ec53",
@@ -63,7 +63,7 @@ def validate_request(raw):
     require(all(type(v) is str for k, v in d.items() if k != "schema_version"), "fields must be strings")
     require(re.fullmatch(r"[a-z0-9][a-z0-9-]{0,79}", d["request_id"]), "invalid request_id")
     require(d["purpose"] in {"ci_deployment_validation", "proof_verification"}, "invalid purpose")
-    require(d["source_repository"] in {"tharunekam/open-math-agents", PINS["checker_repository"]},
+    require(d["source_repository"] == "tharunekam/open-math-agents",
             "source repository is not approved")
     require(re.fullmatch(r"[A-Za-z0-9_][A-Za-z0-9_.'-]{0,199}", d["target_id"]), "invalid target_id")
     require(d["proof_path"] == "proofs/" + d["target_id"] + ".lean", "noncanonical proof path")

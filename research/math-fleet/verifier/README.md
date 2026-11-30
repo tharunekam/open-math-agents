@@ -17,7 +17,7 @@ problem, a new submission, or a solution of the whole Hilbert fifth problem.
 
 | Input | Pin |
 | --- | --- |
-| Official checker | `lefttosolve2/open-math-agents@e191f84ed55c2358d609a1160837cbc1397e06bd` |
+| Official checker | `tharunekam/open-math-agents@e191f84ed55c2358d609a1160837cbc1397e06bd` |
 | formal-conjectures | `google-deepmind/formal-conjectures@9097e2f90e66d2f6244209cb1c07f7120d17ec53` |
 | Mathlib | `0df444a360eaa60ab8c11dca51a86af692955474` |
 | Lean | `leanprover/lean4:v4.33.1` |
@@ -164,3 +164,11 @@ conflicting evidence. All outcomes retain
 Until a real push-triggered run and its evidence have been observed, runner
 availability, Actions enablement for the fork, cache/download access, resource
 capacity, and job completion remain unverified deployment conditions.
+
+## Selected project repository restriction — 2026-11-30
+
+The active workflow and adapter now require both the proof source and checker checkout to use `tharunekam/open-math-agents`. The exact checker commit is present in this repository; its three checked tool hashes, policy, target statements, compiler and dependency pins are unchanged. The earlier checkout from another fork is not an allowed active project source. Historical receipts and initial-proof attribution above retain their original identities; this repair does not relabel those runs or access that fork.
+
+The separately pinned FormalConjectures, Mathlib and Lean bootstrap remain toolchain dependencies. They are not accepted as project proof sources. The strict request schema, immutable source hashes, one-commit push guard, unchanged official checker, guard/axiom audits, read-only permissions and evidence gate are preserved.
+
+The repair is deployed with one new, independently reviewed w01 proof request, instead of rerunning the historical Hilbert deployment example. A new verification key and actual receipt must bind the selected repository and exact new proof. A later publication still requires the owner's ordinary coordinator and PR gates.

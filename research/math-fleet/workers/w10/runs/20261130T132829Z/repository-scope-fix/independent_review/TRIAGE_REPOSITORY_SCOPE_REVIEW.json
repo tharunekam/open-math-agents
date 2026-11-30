@@ -1,0 +1,97 @@
+{
+  "approved_files": {
+    "proposed/README.md": {
+      "bytes": 11665,
+      "git_blob": "013f2365b3c22c774abb89f7eed6236bd19e21c3",
+      "sha256": "ccf6a783671975cac7d7f76969977fd4d53eb01a99552c79cacc63c9c5a16967"
+    },
+    "proposed/math-fleet-verify.yml": {
+      "bytes": 6051,
+      "git_blob": "6f33f3117a8ca48e4028b825d48e3fabe763d997",
+      "sha256": "1be655a10d2815243943852d7072995e0915c9e623bb6543df41925afb11fa7d"
+    },
+    "proposed/request.json": {
+      "bytes": 844,
+      "git_blob": "27e664eff8c43b186d806d65c9416315acf75c28",
+      "sha256": "ea487fefe3c155c382e5967f37cde9e7978d4381a1400bf34d73761db15fb028"
+    },
+    "proposed/verify.py": {
+      "bytes": 17027,
+      "git_blob": "b7f92e5ca0ba16f41f0f17c7ec5442aae11af746",
+      "sha256": "4ec113e42c4e52c22369d16c65f946e4808825d55bd4d32f533f6972930c157b"
+    }
+  },
+  "author_regression_sha256": "30a32cd0a64b7986be1dc221b3e7c6d7d675fa25877b367488282ff9dff42bf0",
+  "base_commit": "fa9e0cf893f81c5375528a9989f284399fe20d53",
+  "deployment_recommendation": "Approve the exact frozen single request after fresh w10 lease and head comparison/CAS. Observe and independently bind its actual native evidence before owner publication or acceptance. No duplicate request, dispatch or old receipt reuse.",
+  "evidence_and_scope": [
+    "Exact owner request pins the separately reviewed new60-witness candidate5bb5bfdf, not the historical deployment example.",
+    "Root's immutable selected-repository path readbacks are reused through SOURCE_BINDINGS; this review made no fresh remote reads.",
+    "Changing the active repository pin does not relabel historical source, checker or run receipts.",
+    "The new key is a content/policy key; actual receipt must still bind the distinct source and request heads.",
+    "This delta adds no environment filtering or adversarial sandbox claim; existing check() environment behavior is unchanged.",
+    "Only the three operational files and one README are approved by this packet; fresh lease/head CAS is external."
+  ],
+  "independent_pure_validation": {
+    "exact_driver_delta": "checker repository pin and strict source repository equality",
+    "exact_workflow_delta": "one checker repository literal",
+    "manifest_entries_verified": 8,
+    "native_execution": false,
+    "pure_request_cases": [
+      {
+        "accepted": true,
+        "case": "exact owner request"
+      },
+      {
+        "accepted": false,
+        "case": "former checker repository",
+        "reason": "pin mismatch: checker_repository"
+      },
+      {
+        "accepted": false,
+        "case": "former project proof repository",
+        "reason": "source repository is not approved"
+      },
+      {
+        "accepted": false,
+        "case": "public dependency as proof repository",
+        "reason": "source repository is not approved"
+      }
+    ],
+    "remote_operations": 0,
+    "source_review_binding": "793ca9e82d6664727f86a393c16c53ba2a61d8a8fd500cb50c7e44d9a4a8f917",
+    "status": "PASS",
+    "unchanged_checker_hashes": {
+      "tools/check.sh": "566f63c7c34f4541181ffa8a3a7bd2705dd59641b08555f93875abc3300124a6",
+      "tools/lint.py": "6dcf3edf50353063d982d6f9b54bdfa86bb8ef4772e8df2d0a86ec09302348ee",
+      "tools/oma_audit.lean": "a02f308e18dd140361e4a3f32d2f115dea2b9bcc8d699811cf9dcb8da32b506c"
+    },
+    "unchanged_nonrepository_pins": {
+      "checker_commit": "e191f84ed55c2358d609a1160837cbc1397e06bd",
+      "formal_conjectures_commit": "9097e2f90e66d2f6244209cb1c07f7120d17ec53",
+      "formal_conjectures_repository": "google-deepmind/formal-conjectures",
+      "lean_toolchain": "leanprover/lean4:v4.33.1",
+      "mathlib_commit": "0df444a360eaa60ab8c11dca51a86af692955474"
+    },
+    "verification_key": "2782f2a47cecdef1e52954d3460613b91a5f7cd1a05c4742b5b90b5c41f2c765"
+  },
+  "manifest_sha256": "87440bbbf390b6b332f680ec990d0ce64d19ffcb98b769234a899e0c920931e5",
+  "material_blockers": [],
+  "native_execution": false,
+  "remote_operations": false,
+  "repository": "tharunekam/open-math-agents",
+  "reviewer": "github_triage (independent noncontributor)",
+  "source_bindings_sha256": "b095bbeaf5605f9dd1dced02dc3cb9812f1d2e0d74baf611a229018f1ca2c4da",
+  "status": "PASS_MINIMAL_SELECTED_REPOSITORY_SCOPE_PATCH",
+  "unchanged_gates": [
+    "Selected repository job condition and w10-only push branch/path trigger.",
+    "Read-only contents permission and persist-credentials:false on all checkouts.",
+    "Exact request checkout, event before/after vs first parent, no forced/deleted push.",
+    "Strict request schema, immutable source commit, canonical proof path, regular Git mode, SHA256 and Git blob checks.",
+    "Exact checker commit and all three checker tool hashes; clean checkout.",
+    "Catalog and formal-conjectures pins, Mathlib pin, every package revision and clean tree, actual Lean4.33.1 version.",
+    "Trusted cache saved after environment verification and before submitted proof execution.",
+    "Unmodified official checker; actual guarded compiled bytes, proof/import exits, complete unique theorem axiom report restricted to three allowed axioms.",
+    "Always finalize/upload; final accepted-or-documentation-only gate."
+  ]
+}

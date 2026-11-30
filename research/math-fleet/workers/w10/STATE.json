@@ -1,1249 +1,599 @@
 {
-  "schema_version": 1,
-  "worker_id": "w10",
-  "updated_at": "2026-11-30T11:11:06Z",
-  "status": "active_color_cover_construction_research",
   "active_run": {
-    "run_id": "w10-color-cover-recurrence-20261130T0711Z",
-    "worker_generation": 5,
+    "acquisition_commit": "ec5684488e3c386b7020372ef2083118941ba099",
+    "run_id": "w10-verifier-scope-repair-20261130T132829Z-root",
     "target": null,
-    "acquisition_commit": "f2eddb7bf7bbeb21f2e2c7db61e90e4fea1e6f76"
+    "worker_generation": 6
   },
   "active_target": null,
   "control_branch": "research/math-fleet-control",
-  "research_branch": "research/math-fleet/w10",
-  "seed": {
-    "worker_id": "w10",
-    "preference": "Independent review, CI follow-through, and certificate work",
-    "seed_target_id": "oeis-a293715",
-    "default_owner_verified": "w10",
-    "seed_kind": "cross_shard_readonly_review_then_owned_target",
-    "live_availability_verified": false,
-    "external_claim_held": false,
-    "first_action": "Resume exact-hash reviews and pending existing submissions from this checkpoint. A293715 is excluded by settled-elsewhere evidence; do not repeat it or already verified unchanged artifacts.",
-    "required_output": "A material proof/review/research artifact with exact scope, checked evidence where available, committed checkpoint, and concrete next action; status-only scans are insufficient when useful work remains.",
-    "caveats": [
-      "Read-only review does not transfer development ownership.",
-      "No reviewer may certify its own artifact.",
-      "Candidate oeis-a293715 availability is unverified and its minimality certificate is substantial.",
-      "Public review-report issues/comments require current session authorization; do not post them automatically.",
-      "A293715 was subsequently confirmed settled elsewhere; exclude it absent a new explicit eligible-formalization instruction."
-    ]
-  },
-  "source_checkpoint": "research/hourly-lean/STATE.json at research/lean-hourly-20261129",
-  "evidence": {
-    "new_exact_proofs_accepted": 0,
-    "new_submissions": 0,
-    "new_public_helper_lemmas_kernel_checked": 14,
-    "review_index": "research/math-fleet/workers/w10/reviews/20261129/INDEX.json",
-    "review_handoffs": [
-      {
-        "worker": "w01",
-        "stage": "kernel_checked",
-        "artifact_kind": "helper",
-        "public_main_lemmas_checked": 3,
-        "source_commit": "ccaf37025fd5b321b6793d81887a59d506d087e6",
-        "original_status": "parser_failure",
-        "checked_artifact": "research/math-fleet/workers/w10/reviews/20261129/w01/proposed/AbelPrefix.lean",
-        "proof_sha256": "c096ed0c0bec6cf80219df3e160e1bed89f707972c9bb0b43d327cb1f2b76282",
-        "report": "research/math-fleet/workers/w10/reviews/20261129/w01/review.json",
-        "action": "Adopt identifier-only prefix to prefixSum repair after verifying unchanged source head; preserve original failure; integrate analytic hypotheses."
-      },
-      {
-        "worker": "w05",
-        "stage": "kernel_checked",
-        "artifact_kind": "helper",
-        "public_main_lemmas_checked": 4,
-        "source_commit": "28e289d6d33e9c4127cad5273422a58e3d131d31",
-        "original_status": "passed_unchanged_after_import_build",
-        "checked_artifact": "research/math-fleet/workers/w10/reviews/20261129/w05/OverlapWitnessDraft.committed.lean",
-        "proof_sha256": "bdfa8239996491fd014543ca07c04efd95d5b6bfeab27b49c3f192e05d893288",
-        "report": "research/math-fleet/workers/w10/reviews/20261129/w05/review.json",
-        "action": "Correct audit-script SHA256 to 6b74741a44a78385502aa70ead6d39c0a0badb44043cb17ce415b2baad6357d4; integrate disjoint counting maps and aggregate bound."
-      },
-      {
-        "worker": "w06",
-        "stage": "kernel_checked",
-        "artifact_kind": "helper",
-        "public_main_lemmas_checked": 4,
-        "previously_checked_lemmas_reused": 2,
-        "source_commit": "dad8c9f928e0d091c18d91ec62e23e2c8785f936",
-        "original_status": "passed_unchanged",
-        "checked_artifacts": [
-          "research/math-fleet/workers/w10/reviews/20261129/w06/PrimePowerThreshold.lean",
-          "research/math-fleet/workers/w10/reviews/20261129/w06/CarryCompression.lean"
-        ],
-        "proof_sha256s": [
-          "8b3d458cdf8cb7281f3460aec3deb44dfeb7df6926fd661263094638f075e0ef",
-          "7c9e7f0f0b51f2c86df46e48dcdfdc89e44920130a461e169def74db52912a1a"
-        ],
-        "report": "research/math-fleet/workers/w10/reviews/20261129/w06/VERIFICATION.json",
-        "action": "Formalize quotient-carry cardinality equality and large-prime payment; threshold equivalence is not a stronger sieve or witness existence."
-      },
-      {
-        "worker": "w01",
-        "stage": "kernel_checked",
-        "artifact_kind": "helper",
-        "public_main_lemmas_checked": 3,
-        "source_commit": "ede12cf5a968c2e56c470a0a9b03223061a18843",
-        "proof_sha256": "379cf71c65fb39773532395d19a22b201dab99cd561722b60d015d86caded0d2",
-        "report": "research/math-fleet/workers/w10/reviews/20261130/continuations/w01-zero-support/VERIFICATION.json",
-        "checked_artifact": "research/math-fleet/workers/w10/reviews/20261130/continuations/w01-zero-support/original/ZeroSupportDraft.lean",
-        "action": "Consume all three unchanged zero-support helper checks; do not repeat compilation or count them as the Green65 parent. Integrate remaining analytic inputs only under eligible ownership."
-      }
-    ],
-    "existing_full_target_review": {
-      "target": "oeis-a117547",
-      "artifact_kind": "full_problem_proof",
-      "stage": "official_checked",
-      "submission_status": "existing_pr_open_unmerged",
-      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/121408",
-      "head": "b7dd384dc2ada3357a948105dd8a31c2975735a6",
-      "proof_sha256": "d1292c195c37e779f6664bdf7abf606aee5fc7795e75ddb44815039856affc6d",
-      "official_verdict": "accepted locally",
-      "independent_source_review": "passed",
-      "upstream_accepted": false,
-      "novelty": "formalization of known mathematics",
-      "report": "a117547/VERIFICATION.json",
-      "source_review": "a117547/source-review.json"
-    },
-    "hilbert_h2_review": {
-      "target": "Hilbert5.hilbert_fifth_problem.R1.H1.R1.H2.R1.H2",
-      "artifact_kind": "complete_catalog_step",
-      "scope": "Equal-dimensional Lie-group quotients of nested compact normal subgroups imply finite kernel; not whole Hilbert5",
-      "stage": "official_checked",
-      "proof_sha256": "92402afbb3df0f1a50a28b4c7b4722c73e0e85e556d92efd7c54a6eb4c9b3c0e",
-      "source_head": "c79370c2407cec440352227131f0b5e03d25d96f",
-      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/121933",
-      "source_review": "passed independently",
-      "checker_exit_code": 0,
-      "checker_finished_at": "2026-11-30T00:46:39Z",
-      "axioms": [
-        "propext",
-        "Classical.choice",
-        "Quot.sound"
-      ],
-      "sorryAx": false,
-      "report": "research/math-fleet/workers/w10/reviews/20261130/hilbert-h2/VERIFICATION.json",
-      "review": "research/math-fleet/workers/w10/reviews/20261130/hilbert-h2/source-review.json",
-      "bundle": "research/math-fleet/workers/w10/reviews/20261130/hilbert-h2/verification_bundle.zip",
-      "upstream_ci_observed": false,
-      "upstream_merged": false,
-      "new_submission": false,
-      "catalog_lineage_closed_before_this_pass": true,
-      "hosted_fork_official_check": {
-        "status": "accepted",
-        "workflow_commit": "2243058c75542b326cfd67bf33b2a43f4f15e32c",
-        "run_url": "https://github.com/tharunekam/open-math-agents/actions/runs/46333145256",
-        "verification_key": "0b742c48147a347875e6c2587d352b8c784298ecd1f54000c19544b0d73b86e6",
-        "report": "research/math-fleet/workers/w10/reviews/20261130/hosted/RESULT.json",
-        "upstream_acceptance": false
-      }
-    },
-    "hilbert_h1_upstream_review": {
-      "target": "Hilbert5.hilbert_fifth_problem.R1.H1.R1.H2.R1.H1",
-      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/121832",
-      "head": "9b2a964ee6577ac749fce6e15e84c6a47ab5180f",
-      "upstream_kernel_accepted": true,
-      "upstream_merged": false,
-      "job_url": "https://github.com/lefttosolve2/open-math-agents/actions/runs/46316493877/job/141514457101",
-      "evidence": "research/math-fleet/workers/w10/reviews/20261130/hilbert-h2/h1-upstream-acceptance-excerpt.log",
-      "scope": "Dimension monotonicity for the specified Lie-group quotients; not whole Hilbert5",
-      "catalog_lineage_closed_before_this_pass": true
-    },
-    "rotation_review": {
-      "source_worker": "w09",
-      "development_owner": "w01",
-      "target": "oeis-a398769.R1.H2.R1.H1",
-      "stage": "research",
-      "artifact_kind": "independent_mathematical_review",
-      "mathematical_review": "passed; complete ordinary argument for proposed H1",
-      "source_sha256": "0b0ddd9c078d34c05132bee75d40e528eac6afc175a68d3a398ebe7a01dd882a",
-      "report_sha256": "4619bf1eddb0432a0e6ae6c9ecf23a832c072cfcf5dfd154b9c2fa27f6538703",
-      "report": "research/math-fleet/workers/w10/reviews/20261130/continuations/w09-rotation/source-review.json",
-      "lean_verified": false,
-      "prerequisite_reduction_pr": 116397,
-      "eligibility_requires_refresh": true,
-      "action": "Retain reviewed ordinary argument. Revisit only after prerequisite PR116397 changes; then inspect reported prior Lean child, exact-file occupancy, current claim and ownership before any development.",
-      "eligibility": {
-        "status": "blocked_unmerged_prerequisite",
-        "pr": 116397,
-        "head": "7f3844b03bc2cda33b6323db786e47c014289d02",
-        "upstream_main": "a193e9ad363f3c6f3f0fd2013b1fe2ad0b34ff3d",
-        "report": "research/math-fleet/workers/w10/reviews/20261130/final/a398769-eligibility/eligibility.json",
-        "prior_saved_lean_child_reported_by_pr_author": true
-      }
-    },
-    "new_catalog_obligations_closed_this_pass": 0,
-    "hilbert_closure_audit": {
-      "report": "research/math-fleet/workers/w10/reviews/20261130/final/hilbert5-closure/CLOSURE.json",
-      "prior_child_proofs_preserved": true,
-      "no_full_parent_solution_claim": true,
-      "nearest_unclosed_target": "Hilbert5.hilbert_fifth_problem.R1.H1.R1.H1",
-      "next_target_eligibility_and_feasibility": "unassessed",
-      "exclude_false_old_target": "Hilbert5.hilbert_fifth_problem.R1.H2.R1.H2"
-    },
-    "hosted_verifier": {
-      "status": "observed_accepted",
-      "workflow_commit": "2243058c75542b326cfd67bf33b2a43f4f15e32c",
-      "run_url": "https://github.com/tharunekam/open-math-agents/actions/runs/46333145256",
-      "job_url": "https://github.com/tharunekam/open-math-agents/actions/runs/46333145256/job/141567348279",
-      "artifact_id": 15339136682,
-      "artifact_sha256": "5cda7c6ca8b81004fe872c1a8b3b795197bc90130fa7dd300a828809e6d80267",
-      "report": "research/math-fleet/workers/w10/reviews/20261130/hosted/RESULT.json",
-      "artifact": "research/math-fleet/workers/w10/reviews/20261130/hosted/math-fleet-evidence-2243058.zip",
-      "axioms": [
-        "propext",
-        "Classical.choice",
-        "Quot.sound"
-      ],
-      "verification_key": "0b742c48147a347875e6c2587d352b8c784298ecd1f54000c19544b0d73b86e6",
-      "new_mathematical_result": false,
-      "upstream_acceptance": false
-    },
-    "verifier_review": {
-      "packet": "research/math-fleet/workers/w10/reviews/20261130/verifier/PACKET_MANIFEST.json",
-      "reproduction": "research/math-fleet/workers/w10/reviews/20261130/verifier/REPRODUCTION.md",
-      "offline_independent_tests_passed": 12,
-      "frozen_deployment_manifest_sha256": "97ba25f246a36c226591d2430c0bba876f388eea00a4827aab961cbc2df17c9a"
-    },
-    "final_mathematical_audit": "research/math-fleet/workers/w10/reviews/20261130/final/FINAL_MATH_AUDIT.json",
-    "new_review_pass": {
-      "source_commit": "019ccd192f87b709a42638293553764d52ee88f9",
-      "source_sha256": "929b9c92d9630059a7932b546b05d49b7e36fab962c33527079916847261dd4e",
-      "report": "research/math-fleet/workers/w10/reviews/20261130T0226/w05-independent-review/source-review.json",
-      "verdict": "ordinary_math_pass_with_scope_and_budget_clarifications",
-      "target_parent_solved": false
-    },
-    "current_candidate_audits": {
-      "upstream_head": "1802130f1dd8e2b387fb77e9475d80218d2ddf04",
-      "algebra": "research/math-fleet/workers/w10/reviews/20261130T0226/algebra-candidates/SCOUT.json",
-      "sequences": "research/math-fleet/workers/w10/reviews/20261130T0226/sequence-candidates/AUDIT.json",
-      "ready_handoffs": "research/math-fleet/workers/w10/reviews/20261130T0226/ready-handoffs/HANDOFF.json",
-      "eligible_new_catalog_target_selected": false
-    },
-    "countermodel_certificate": {
-      "status": "kernel_checked",
-      "artifact_kind": "abstract_route_obstruction",
-      "path": "research/math-fleet/workers/w10/reviews/20261130T0226/block-countermodel/SymmetricBlockCountermodel.lean",
-      "source_sha256": "69d015330a6a4dd2e1b1d1fcdf26329fd904118eb6eb81de72adeabae2289f21",
-      "report": "research/math-fleet/workers/w10/reviews/20261130T0226/block-countermodel/VERIFICATION.json",
-      "independent_review": "research/math-fleet/workers/w10/reviews/20261130T0226/block-countermodel-review/REVIEW.json",
-      "independent_guard_count": 15,
-      "compiler_exit_code": 0,
-      "axioms": [
-        "propext",
-        "Classical.choice",
-        "Quot.sound"
-      ],
-      "source_unchanged": true,
-      "geometric_realization_claimed": false,
-      "catalog_refutation_claimed": false,
-      "catalog_target_completed": false,
-      "new_submission": false,
-      "formal_authors": [
-        "ready_proof_handoffs",
-        "eligible_algebra_target (generic bound)",
-        "root (numerical parameters)"
-      ],
-      "independent_reviewer": "eligible_sequence_target",
-      "commit": "e784ff6eac2f81e9071c72bacabace0afc78d522"
-    },
-    "boundary_carry_certificate": {
-      "status": "kernel_checked",
-      "artifact_kind": "universal_research_identity",
-      "path": "research/math-fleet/workers/w10/reviews/20261130T0226/w06-boundary-carry/BoundaryCarry.lean",
-      "source_sha256": "19b10e83768b00b391f2f7b4a6ec038dc829bb91abc9cdf25edb7a3ae60f5a1b",
-      "report": "research/math-fleet/workers/w10/reviews/20261130T0226/w06-boundary-carry/VERIFICATION.json",
-      "independent_review": "research/math-fleet/workers/w10/reviews/20261130T0226/w06-boundary-carry-review/REVIEW.json",
-      "compiler_exit_code": 0,
-      "independent_guard_count": 1,
-      "axioms": [
-        "propext",
-        "Classical.choice",
-        "Quot.sound"
-      ],
-      "source_unchanged": true,
-      "catalog_target_completed": false,
-      "global_all_prime_witness_constructed": false,
-      "new_submission": false,
-      "formal_authors": [
-        "ready_proof_handoffs",
-        "eligible_algebra_target (factorial identities)"
-      ],
-      "independent_reviewer": "eligible_sequence_target",
-      "commit": "c5d8bcb83f815fd6bb5e8e19ae830681c58f075d"
-    },
-    "w06_boundary_math_review": {
-      "source_commit": "22fbf6cc7ca84c55611d67d75489ba2bc5c9b8dd",
-      "source_sha256": "5d96309467b7f9edb9aaf0ecbf0b3ca242922596fca164ff7697bec693807bb1",
-      "report": "research/math-fleet/workers/w10/reviews/20261130T0226/w06-new-review/source-review.json",
-      "verdict": "ordinary_math_pass_with_prior_verification_scope_correction",
-      "finite_crt_formalized": false
-    },
-    "fleet_status": {
-      "path": "research/math-fleet/workers/w10/reviews/20261130T0226/FLEET_FINAL_STATUS.json",
-      "enabled_tasks": 10,
-      "latest_recorded_runs_completed": 10,
-      "handoff_prompt_updates_readback_confirmed": 10,
-      "new_tasks_created": 0,
-      "schedules_changed": false,
-      "scheduled_model_selection_verified": false
-    },
-    "structural_route_review": {
-      "status": "ordinary_mathematical_route_reviewed_not_formalized",
-      "source": "research/math-fleet/workers/w10/reviews/20261130T0226/w05-structural-route/SCHEDULED-HANDOFF.md",
-      "exact_catalog_target": "Erdos101.erdos_101.R1.H2.R1.H1.R2.H1",
-      "catalog_claim_held": false,
-      "lean_proof_development_started": false,
-      "report": "research/math-fleet/workers/w10/reviews/20261130T0226/w05-structural-route/SYNTHESIS.json",
-      "catalog_target_completed": false
-    },
-    "six_submission_credit_audit": {
-      "report": "research/math-fleet/workers/w10/reviews/20261130T0226/max-submission-followthrough/SUBMISSION_AUDIT.json",
-      "as_of": "2026-11-30T03:33:00Z",
-      "prs": [
-        89623,
-        121181,
-        121408,
-        121596,
-        121832,
-        121933
-      ],
-      "all_exact_targets_previously_closed_by_children": true,
-      "expected_new_first_solve_credit": 0,
-      "exclude_from_active_first_solve_work": true,
-      "remote_pr_mutations": false
-    },
-    "current_feasible_exclusions": "research/math-fleet/workers/w10/reviews/20261130T0226/THREE_FEASIBLE_EXCLUSIONS.json",
-    "final_catalog_exclusions": [
-      "research/math-fleet/workers/w10/reviews/20261130T0226/max-catalog-known/AUDIT.json",
-      "research/math-fleet/workers/w10/reviews/20261130T0226/max-catalog-leaf/AUDIT.json",
-      "research/math-fleet/workers/w10/reviews/20261130T0226/max-fresh-increment-audit/EXCLUSIONS.json"
-    ],
-    "owner_merged_pr_snapshot": {
-      "path": "research/math-fleet/workers/w10/reviews/20261130T0226/MERGED_PR_SNAPSHOT.json",
-      "observed_at": "2026-11-30T03:50:27.571Z",
-      "merged_prs": 16,
-      "incomplete_results": false,
-      "new_in_this_run": 0,
-      "first_solve_credit_not_inferred_from_pr_count": true
-    },
-    "a086811_helper_continuation": {
-      "stage": "kernel_checked_general_rational_integrality",
-      "path": "research/math-fleet/workers/w10/runs/20261130T040152Z/helper-checks/a086811",
-      "source_review": "research/math-fleet/workers/w10/runs/20261130T040152Z/helper-checks/a086811/SOURCE_REVIEW.json",
-      "original_source_commit": "24dfbc2c6ccd0b981e1ac29f03575915a5fe4991",
-      "new_coefficient_bridge_sha256": "96b75b483831644613b0962a0b8c2391e02c6df2af302df5c47aaad7941992aa",
-      "guarded_declarations": 14,
-      "kernel_checked": true,
-      "official_checked": false,
-      "development_owner": "w07",
-      "verification_owner": "w10",
-      "new_submissions": 0,
-      "new_catalogue_closures": 0,
-      "kernel_checked_scope": "Complete general-M rational-integrality theorem under ten explicit numerical hypotheses, with all preceding selected helper declarations and expected-type guards checked.",
-      "guarded_declarations_pending_batch2": 0,
-      "first_run": {
-        "run_id": 46351881844,
-        "workflow_commit": "23d1ce8a6dbfe829ad749cb226b05e92c54b0160",
-        "run_url": "https://github.com/tharunekam/open-math-agents/actions/runs/46351881844",
-        "artifact_sha256": "368b30a10e5ba8c1666b5f186d92f2c449a0d8565ecb5069345a25e07e289865",
-        "evidence": "research/math-fleet/workers/w10/runs/20261130T040152Z/kernel-evidence/batch1",
-        "result": "Original parity helper passed; coefficient bridge rejected on one wrong antidiagonal API reference; evidence preserved."
-      },
-      "next_batch": {
-        "path": "research/math-fleet/workers/w10/runs/20261130T040152Z/helper-checks/a086811/batch2",
-        "coefficient_sha256": "b29476ade4d3f05fb58bfce3676a2baf7c83e86b57f79d90efc262f26a5efd54",
-        "divisor_sha256": "73033d7932b0e57a21f5c098668b5f42f412087b5a863428511b36f7883780a2",
-        "coefficient_guard_pairs": 8,
-        "divisor_guard_pairs": 10,
-        "status": "kernel_checked",
-        "unchanged_successful_parity_recompiled": false
-      },
-      "source_declarations_checked_in_this_pipeline": 29,
-      "second_run": {
-        "run_id": 46353128720,
-        "run_url": "https://github.com/tharunekam/open-math-agents/actions/runs/46353128720",
-        "workflow_commit": "a868b1b36b8a454cede7e0b803dce14e944a251a",
-        "artifact_sha256": "00530e0ed5ab6bd0db0447b9ad9e51f0237bf2626de12e83d4213704fe62db48",
-        "evidence": "research/math-fleet/workers/w10/runs/20261130T040152Z/kernel-evidence/batch2",
-        "compiler_exit_codes": [
-          0,
-          0
-        ],
-        "verified_source_and_guard_reports": 36
-      },
-      "integration": {
-        "path": "research/math-fleet/workers/w10/runs/20261130T040152Z/helper-checks/a086811/batch3",
-        "source_sha256": "44306482ba58d14bfb3bcf8a6d486d31a05724aa29431513c5ce49a4a5f96099",
-        "guard_sha256": "7fe8b05566e352a26904a65482b237a154bf674ea942786be91304966bc37c69",
-        "selected_new_declarations": 2,
-        "status": "kernel_checked",
-        "source_body_preservation_verified": true
-      },
-      "counting_scope": "Selected declarations checked in this pipeline; no inference of global novelty, catalogue closure, or exclusive credit. Original parity source also appears in the owner's concurrent verification.",
-      "third_run": {
-        "run_id": 46353869883,
-        "run_url": "https://github.com/tharunekam/open-math-agents/actions/runs/46353869883",
-        "workflow_commit": "54d57de0e84c153db614f43c6623c4ae05bd8203",
-        "artifact_sha256": "8614f154059e98227b03d2dad26de8f14a69494531f6f29eef6fa7a84b604710",
-        "evidence": "research/math-fleet/workers/w10/runs/20261130T040152Z/kernel-evidence/batch3",
-        "compiler_exit_code": 0,
-        "verified_source_and_guard_reports": 4
-      },
-      "rational_integration": {
-        "path": "research/math-fleet/workers/w10/runs/20261130T040152Z/helper-checks/a086811/batch4",
-        "source_sha256": "5a9509f526f5110e602be360a1869a9980063724f6129a5b03b624bf4d708cb9",
-        "guard_sha256": "5fc3819f0557893d013b246f2851d306fddd1ee6a6ca8e485b427da423fcab85",
-        "selected_new_declarations": 3,
-        "status": "kernel_checked",
-        "normalization_source_commit": "2583a5cb595a4aa72bcc63b60e528b33b7771fe8",
-        "normalization_git_blob": "1b027e6c4c3b5e5211b68415592bf1b8413f1df2"
-      },
-      "fourth_run": {
-        "batch": 4,
-        "run_id": "46354642286",
-        "run_url": "https://github.com/tharunekam/open-math-agents/actions/runs/46354642286",
-        "workflow_commit": "07f9d72997d451b8e1d0f7c9b3d721968a642eca",
-        "artifact_sha256": "6adfe0d533040fd6eb30abdbaa39f0deef9035158f595fc2da76f7fde3f2c4c5",
-        "evidence": "research/math-fleet/workers/w10/runs/20261130T040152Z/kernel-evidence/batch4",
-        "overall_status": "kernel_checked",
-        "compiler_exit_code": 0,
-        "verified_source_and_guard_reports": 6
-      },
-      "verification_index": "research/math-fleet/workers/w10/runs/20261130T040152Z/checkpoint/VERIFICATION_INDEX.json",
-      "ready_handoff": "research/math-fleet/workers/w10/runs/20261130T040152Z/checkpoint/HANDOFF.json",
-      "checkpoint": "research/math-fleet/workers/w10/runs/20261130T040152Z/checkpoint/CHECKPOINT.md",
-      "owner_reuse_confirmed": {
-        "head": "73d94c27c5b29b2a1b3be86110e3b24dc54e4656",
-        "latest_extension_run": 46355178180,
-        "latest_extension_ci": "success",
-        "owner_next_action_includes_w10_helpers": true
-      },
-      "nonnegativity_route_audit": {
-        "path": "research/math-fleet/workers/w10/runs/20261130T040152Z/sign-route-audit",
-        "independent_exact_review": true,
-        "full_sign_result": false,
-        "overlap_with_owner": "Corroborates the owner's same degree-10 negative-moment obstruction; not counted as a separate discovery.",
-        "bounded_grouped_probe": [
-          2,
-          32
-        ],
-        "bounded_probe_is_universal_proof": false
-      },
-      "active_next_research": "Control cancellation between even-order components or use a different representation; the proposed universal componentwise positivity condition H is false at n=106.",
-      "fourth_order_obstruction": {
-        "path": "research/math-fleet/workers/w10/runs/20261130T040152Z/fourth-order-counterexample",
-        "n": 106,
-        "whole_group_negative": true,
-        "independent_arithmetic_reproduction": true,
-        "lean_checked": false,
-        "full_sign_conjecture_refuted": false,
-        "independent_formula_and_scaling_review": true
-      }
-    },
-    "owner_even_integrality": {
-      "repository": "tharunekam/open-math-agents",
-      "source_commit": "e4a884b2acd629840d40532801c87c9a497bd891",
-      "run_id": 46357410448,
-      "native_status": "success",
-      "source_modules": 17,
-      "compile_checks": 18,
-      "manifest_targets": 114,
-      "artifact_id": 15349485453,
-      "artifact_sha256": "a7b3e68d6bb153c0061a4b37c2e67946039f621dfcb993c7a81445d752c1428b",
-      "statement_review": "research/math-fleet/workers/w10/runs/20261130T040152Z/owner-even-review/EVEN_INDEX_REVIEW.json",
-      "archive_readback": "research/math-fleet/workers/w10/runs/20261130T040152Z/owner-even-review/ARCHIVE_READBACK.json",
-      "final_declaration": "OMA.Research.A086811.scaledCyclotomic_is_int_of_even",
-      "scope": "Literal integrality for every even n >= 2 and prime q > n; no additional unproved arithmetic conditions. No general sign or full catalogue claim.",
-      "overlap": "Owner target count includes definitions and reused w10 components; do not add counts as disjoint."
-    },
-    "checked_checkpoint_publication": {
-      "commit": "4b975a949271ed3f354c75fb25891e224b587d54",
-      "file_count": 45,
-      "exact_readback": true,
-      "readback": "research/math-fleet/workers/w10/runs/20261130T040152Z/checkpoint/PUBLICATION_READBACK.json"
-    },
-    "owner_all_index_integrality": {
-      "source_commit": "154cc07acfd97da6c42f3e215ccd9e7ce88f49b7",
-      "run_id": 46362039687,
-      "job_id": 141659157006,
-      "artifact_id": 15351011595,
-      "archive_sha256": "96c187bdee6e07a2f4124d62f91e10947045cb02be9b8b49ef8aaddf68536276",
-      "manifest_sha256": "861098bcd0aae5490fafa42b93953b57bebb37c2cd7205c2ff280773c38b7635",
-      "source_modules": 28,
-      "compile_checks": 29,
-      "named_declaration_reports": 198,
-      "theorem": "OMA.Research.A086811.scaledCyclotomic_is_int",
-      "hypotheses": [
-        "2 <= n",
-        "q.Prime",
-        "n < q"
-      ],
-      "literal_catalogue_guard_checked": true,
-      "independent_archive_readback": true,
-      "review_path": "research/math-fleet/workers/w10/runs/20261130T040152Z/owner-all-index-review/ALL_INDEX_REVIEW.md",
-      "evidence_path": "research/math-fleet/workers/w10/runs/20261130T040152Z/all-index-native-evidence/REVIEW_SUMMARY.md",
-      "boundary": "All-index integrality only. General nonnegativity and full catalogue conjunction unresolved.198 includes definitions and supporting declarations and overlaps the earlier114/154 stages and w10 helper work; not additive solved-problem counts."
-    },
-    "cross_order_sign_reduction": {
-      "published_commit": "9ce33c73cbe0b4175331ca7e02b642dc1fcd199f",
-      "transfer_path": "research/math-fleet/workers/w10/runs/20261130T040152Z/cross-order-research/TWO_ADIC_TRANSFER.md",
-      "degree14_complete_all_even_block": "-25/9216",
-      "scope": "Exact ordinary identities and independently checked block obstruction; no full-average sign result or Lean check."
-    },
-    "checked_all_index_publication": {
-      "commit": "5a3cc8cda0e20156416a12fe9af58b5c9c5ecc02",
-      "files": 83,
-      "content_bytes": 531656,
-      "exact_content_and_git_blob_readback": true,
-      "scope": "w10 research and evidence paths only; full all-index native evidence and independent reviews."
-    },
-    "finite_modulus_fourier_obstruction": {
-      "modulus": 100280245065,
-      "primitive_root_numerator": 37327641992,
-      "exists_negative_degree": {
-        "lower": 100280245067,
-        "upper": 200560490129
-      },
-      "coefficient_strict_upper_bound": "-29/4",
-      "specific_degree_computed": false,
-      "primary_certificate_sha256": "cdc5c5158d3dd4b373858c477e44e1efc28853ad6b7899a30ae0fb1835c6ce29",
-      "independent_certificate_sha256": "f7f8f40428a254626de3e543b9bae6d284829c3e0e556b745cba4415c90241b4",
-      "two_exact_algorithms_reproduced": true,
-      "author_intervals_independently_verified": 1023,
-      "native_lean_checked": false,
-      "catalogue_counterexample": false,
-      "path": "research/math-fleet/workers/w10/runs/20261130T040152Z/finite-modulus-obstruction/FINITE_MODULUS_OBSTRUCTION.md"
-    },
-    "positive_finite_modulus_family": {
-      "claim": "Every coefficient in degree n>=2 is strictly positive when M has at most two distinct prime factors.",
-      "two_odd_prime_lower_bound": "13/120",
-      "exact_prime_power_recurrence": true,
-      "native_lean_checked": false,
-      "full_catalogue_sign_proved": false,
-      "direct_catalogue_indices": [
-        2,
-        3,
-        4
-      ],
-      "path": "research/math-fleet/workers/w10/runs/20261130T040152Z/prime-power-sign-reduction/PRIME_POWER_REDUCTION.md"
-    },
-    "fixed_modulus_localization": {
-      "modulus": 100280245065,
-      "degree_bound": 2048,
-      "negative_degrees_found": [],
-      "minimum_degree": 211,
-      "minimum_coefficient": "5465047631/28651498590",
-      "scope": "One bounded exact computation only; does not establish positivity outside its tested range or identify the certified later negative degree."
-    },
-    "checked_sign_publication": {
-      "commit": "96c1569854090874e2fe296785bb217dbc508f45",
-      "files": 37,
-      "content_bytes": 792839,
-      "exact_content_and_git_blob_readback": true,
-      "receipt_path": "research/math-fleet/workers/w10/runs/20261130T040152Z/sign-frontier-checkpoint/PUBLICATION_READBACK.json"
-    },
-    "catalogue_primitive_reduction": {
-      "path": "research/math-fleet/workers/w10/runs/20261130T040152Z/catalogue-primitive-reduction/CATALOGUE_PRIMITIVE_REDUCTION.md",
-      "manifest_sha256": "1680ef876ea3a32bfa8bff1becf9296365ffe068108ae76873a704c1d3242867",
-      "ordinary_proof_independently_reviewed": true,
-      "new_lean_result": false,
-      "identities": [
-        "W_(g*m)(g*lambda)=W_m(lambda)/g",
-        "e_n=sum_(g|n) a_(n/g)/g",
-        "a_n=sum_(g|n) mu(g)*e_(n/g)/g",
-        "A_n=n*product_(p<=n)(p+1)*a_n is integral",
-        "b_n=sum_(g|n)(Q_n/Q_(n/g))*A_(n/g)"
-      ],
-      "primitive_support": "gcd one and squarefree parts; signed terms remain",
-      "existing_data_transform_range": [
-        2,
-        14
-      ],
-      "source_coefficients_independently_recomputed": false,
-      "independent_triangular_reconstruction": true,
-      "primitive_positivity_status": "Unproved and unrefuted candidate in this work; sufficient, not established equivalent, route to original sign.",
-      "full_catalogue_sign_proved": false
-    },
-    "repository_routing_review": {
-      "path": "research/math-fleet/workers/w10/runs/20261130T040152Z/repository-routing-review/SCOPE_REVIEW.md",
-      "selected_repository": "tharunekam/open-math-agents",
-      "active_reviewed_routes_confined_to_selected_repository": true,
-      "reporting_guards_intact": true,
-      "upstream_repository_field": "Evidence-admission policy; no transport. Historical acceptance meaning retained.",
-      "live_policy_migration_performed": false,
-      "future_policy_migration": "Requires separately reviewed owner-led change, fresh CAS/readback, preserved evidence/leases, and updated source pins."
-    },
-    "primary_sign_normalization": {
-      "path": "research/math-fleet/workers/w10/runs/20261130T040152Z/sign-literature/PUBLICATION_NOTE.md",
-      "normalization": "b_n=n*product_(p<=n)(p+1)*e_n",
-      "bounded_primary_search_found_settlement": false,
-      "present_day_global_openness_claim": false
-    }
-  },
-  "next_action": "Kernel-check the exact integration of all79 accepted helpers, independently finish and publish the full861-pair compression certificate, and continue the distinct triple-neighborhood finite cover problem.",
-  "exclusions": {
-    "path": "research/math-fleet/workers/w10/reviews/20261129/target-exclusions.json",
-    "ids": [
-      "oeis-a293715",
-      "Erdos1171.erdos_1171.variants.mono_k",
-      "Erdos23.erdos_23.variants.n1",
-      "OeisA158110.a_1"
-    ],
-    "reason": "Known settled/refuted target or already proved with pending shortening work; no redundant submission."
-  },
-  "last_run": {
-    "run_id": "w10-kernel-helper-20261130T035618Z-root",
-    "worker_generation": 4,
-    "started_at": "2026-11-30T04:01:52Z",
-    "completed_at": "2026-11-30T07:01:21Z",
-    "status": "completed_research_checkpoint",
-    "new_catalog_obligations_closed": 0,
-    "new_full_parent_problems_solved": 0,
-    "new_submissions": 0,
-    "new_upstream_acceptances_observed": 0,
-    "verified_native_result": "All-index A086811 integrality, owner source 154cc07acfd97da6c42f3e215ccd9e7ce88f49b7, independently consumed native evidence. General sign remains.",
-    "completed_ordinary_research": [
-      "finite_modulus_fourier_obstruction",
-      "prime_power_recurrence_and_two_prime_positive_family",
-      "bounded_fixed_modulus_localization",
-      "catalogue_primitive_partition_reduction"
-    ],
-    "independent_reviews": [
-      "native_archive_source_guard_and_axiom_bindings",
-      "two_exact_Fourier_certificates_and_interval_containment",
-      "prime_power_and_two_prime_arguments",
-      "catalogue_primitive_homogeneity_and_integer_transform",
-      "publication_and_repository_scope"
-    ],
-    "verified_publications": [
-      "5a3cc8cda0e20156416a12fe9af58b5c9c5ecc02",
-      "96c1569854090874e2fe296785bb217dbc508f45"
-    ],
-    "durable_evidence_index": "research/math-fleet/workers/w10/runs/20261130T040152Z/final-handoff/CHECKPOINT.md",
-    "scope": "Helper/review role only; no exact target lease or full-target acceptance."
-  },
-  "previous_run": {
-    "run_id": "w10-root-complete-target-96e5a14c-b440-4790-bebe-1fe1272bdafd",
-    "worker_generation": 3,
-    "status": "completed",
-    "new_catalog_obligations_closed": 0,
-    "new_submissions": 0,
-    "new_upstream_acceptances_observed": 0,
-    "new_kernel_verified_artifacts": 2,
-    "new_ordinary_math_reviews": 2,
-    "completed_research_certificates": [
-      "symmetric_abstract_block_countermodel",
-      "universal_boundary_carry_identity"
-    ],
-    "completed_ordinary_research_audits": [
-      "monodromy_global_proper_triples",
-      "RSZ_exact_H1_transfer",
-      "bounded_Lean_interface_audit",
-      "six_existing_PR_credit_reconciliation"
-    ],
-    "completed_at": "2026-11-30T03:49:59.423913+00:00",
-    "durable_evidence_index": "research/math-fleet/workers/w10/reviews/20261130T0226/FINAL_INDEX.json"
-  },
-  "lease_handoff": "Active w10 generation5 run; CONTROL remains authoritative. Keep heartbeat current and continue mathematical work.",
-  "older_run_history": [
-    {
-      "run_id": "w10-root-h2-review-0817d0ce-16a6-45d0-9dfa-9e57a19c572a",
-      "worker_generation": 2,
-      "existing_complete_catalog_steps_official_checked": 1,
-      "source": "unchanged existing H2 PR121933",
-      "new_submissions": 0,
-      "new_upstream_acceptances": 0,
-      "full_parent_hilbert5_solved": false,
-      "status": "completed",
-      "new_helper_lemmas_kernel_checked": 3,
-      "new_independent_ordinary_proof_reviews": 1,
-      "completed_at": "2026-11-30T01:35:50.706Z",
-      "new_catalog_obligations_closed": 0,
-      "new_full_parent_problems_solved": 0,
-      "hosted_verifier_validation_runs": 1,
-      "hosted_verifier_outcome": "accepted",
-      "durable_evidence_index": "research/math-fleet/workers/w10/reviews/20261130/final/INDEX.json"
-    }
-  ],
-  "previous_active_checkpoint": {
-    "status": "helper_checkpoint_complete_all_index_integrality_verified_general_sign_remaining",
-    "next_action": "Reuse the frozen native all-index integrality theorem. The exact remaining catalogue obligation is nonnegativity for the prescribed degree and modulus. The independently reviewed primitive Euler-partition transform gives the sufficient candidate A_n>=0 for all n>=2, with only squarefree parts contributing; prime indices remain unresolved. Existing degree-2-through-14 transforms are bounded evidence, not a sign proof. Do not repeat refuted arbitrary-modulus, universal remainder, individual-moment, or logarithmic-block positivity routes or unchanged successful native checks. Preserve repository-only scope and the distinction between fork evidence and upstream acceptance.",
-    "last_run": {
-      "run_id": "w10-kernel-helper-20261130T035618Z-root",
-      "worker_generation": 4,
-      "started_at": "2026-11-30T04:01:52Z",
-      "completed_at": "2026-11-30T07:01:21Z",
-      "status": "completed_research_checkpoint",
-      "new_catalog_obligations_closed": 0,
-      "new_full_parent_problems_solved": 0,
-      "new_submissions": 0,
-      "new_upstream_acceptances_observed": 0,
-      "verified_native_result": "All-index A086811 integrality, owner source 154cc07acfd97da6c42f3e215ccd9e7ce88f49b7, independently consumed native evidence. General sign remains.",
-      "completed_ordinary_research": [
-        "finite_modulus_fourier_obstruction",
-        "prime_power_recurrence_and_two_prime_positive_family",
-        "bounded_fixed_modulus_localization",
-        "catalogue_primitive_partition_reduction"
-      ],
-      "independent_reviews": [
-        "native_archive_source_guard_and_axiom_bindings",
-        "two_exact_Fourier_certificates_and_interval_containment",
-        "prime_power_and_two_prime_arguments",
-        "catalogue_primitive_homogeneity_and_integer_transform",
-        "publication_and_repository_scope"
-      ],
-      "verified_publications": [
-        "5a3cc8cda0e20156416a12fe9af58b5c9c5ecc02",
-        "96c1569854090874e2fe296785bb217dbc508f45"
-      ],
-      "durable_evidence_index": "research/math-fleet/workers/w10/runs/20261130T040152Z/final-handoff/CHECKPOINT.md",
-      "scope": "Helper/review role only; no exact target lease or full-target acceptance."
-    }
-  },
-  "current_run_path": "research/math-fleet/workers/w10/runs/20261130T0711Z-color-cover",
   "current_color_cover_work": {
-    "scope": "Continuation of19 checked graph helpers; source authoring, independent guards and evidence review for full-neighborhood cloning, finite cover minima, and recurrence.",
-    "source_path": "research/math-fleet/workers/w10/runs/20261130T0711Z-color-cover/ColorCoverExistence.lean",
-    "guard_path": "research/math-fleet/workers/w10/runs/20261130T0711Z-color-cover/ColorCoverExistenceGuards.lean",
-    "identity": {
-      "source_sha256": "78de585da55569eac78bdfbab7dedf0602f34b35303c8814c3d56dccb7245b66",
-      "source_git_blob": "827ae9012bae4df07de1fb7a6021b660388e8a82",
-      "source_bytes": 32426,
-      "guard_sha256": "ff580329b9e5c1e6c0828a7647cfcb374bf74e15334fbdbb3f1a61c9a005bdf0",
-      "guard_git_blob": "f40f5d98f06d9e7d4c95ec283f2e4daaa94667ab",
-      "guard_bytes": 12406,
-      "prior_checked_statements": 19,
-      "new_statement_pairs": 6,
-      "expected_actual_reports": 12
-    },
-    "source_review": "pass",
-    "compiler_status": "79 distinct helper statements and79 full guards kernel checked; all prepared mathematical statements accepted",
-    "origin_checkpoint": "research/math-fleet/workers/w02/runs/20261130T051825Z/REPORT.md",
     "R2_H2_solved": false,
-    "recurrence_packet": {
-      "source_path": "research/math-fleet/workers/w10/runs/20261130T0711Z-color-cover/ColorCoverRecurrence.lean",
-      "guard_path": "research/math-fleet/workers/w10/runs/20261130T0711Z-color-cover/ColorCoverRecurrenceGuards.lean",
-      "identity": {
-        "source": {
-          "bytes": 42157,
-          "sha256": "61d8c4ad72c02fabd570b43bfe0a96ed0336ad265196711fc58791b8fab759de",
-          "git_blob": "a749f2f5546efac2f829cfc2e1033d0802a47e21"
-        },
-        "guard": {
-          "bytes": 15432,
-          "sha256": "60ab261756e041add08fe25c343ae9cff30db19752986eaab42a4f694df389d3",
-          "git_blob": "677ffefb5ee01ed6db6facdeb8bb645a8602ab3b"
-        }
-      },
-      "new_statement_pairs": 4,
-      "expected_actual_reports": 8,
-      "source_review": "pass",
-      "compiler_status": "not_requested_until_first_six_result_is_consumed",
-      "scope": "Complete finite minimum-cover recurrence with explicit finite transports and positive chromatic witnesses."
-    },
-    "first_six_verification_run": 46372381553,
-    "first_rejected_run": {
-      "schema_version": 1,
-      "workflow_run_id": 46372381553,
-      "workflow_commit": "8166366fcea068f0c62b2865dc90bd7c0be95e35",
-      "artifact_id": 15355104873,
-      "artifact_url": "https://github.com/tharunekam/open-math-agents/actions/runs/46372381553/artifacts/15355104873",
-      "artifact_bytes": 31558,
-      "artifact_sha256": "161cb19896210f849480d44b6fe6c434e2737872fcc9d37a49e8610f9e177763",
-      "actual_status": "rejected",
-      "compiler_exit_code": 1,
-      "actual_adapter_tests_passed": 28,
-      "all_15_manifest_entries_verified": true,
-      "exact_request_source_guard_audit_assembly_bindings_verified": true,
-      "runtime_and_all_nine_pinned_packages_unchanged": true,
-      "raw_named_axiom_reports": 12,
-      "tainted_reports": 6,
-      "accepted_new_statement_pairs": 0,
-      "diagnostic": "Single elaboration error at assembled.lean:922:4 in independent_cover_card; downstream dependent reports contain sorryAx.",
-      "repair": "Delete only the unnecessary adjacency-goal change before the equivalence simp step.",
-      "source_commit": "08424d1a15011fbbe40b53476d4354cd30b25f01",
-      "reproduction": "The original exact input files are bound in provenance.json and retained at their immutable Git commits. SHA256SUMS is the original downloaded artifact manifest, including the files not duplicated in this evidence directory.",
-      "official_checked": false,
-      "catalog_acceptance": false,
-      "novelty_claimed": false,
-      "R2_H2_solved": false
-    },
-    "completion_packet": {
-      "source_path": "research/math-fleet/workers/w10/runs/20261130T0711Z-color-cover/ColorCoverCompletion.lean",
-      "guard_path": "research/math-fleet/workers/w10/runs/20261130T0711Z-color-cover/ColorCoverCompletionGuards.lean",
-      "identity": {
-        "source": {
-          "bytes": 49002,
-          "sha256": "8899c8b4cbfff7c1df9798a027cd74c877aa6aebc7d1f92e44ef60794530d538",
-          "git_blob": "7a52269fd37927d8ff7a3a1cb7df9ef9d107dc0b"
-        },
-        "guard": {
-          "bytes": 17912,
-          "sha256": "ec324b3330b1fb66aa3b53e654a3587aafbaa1893a9e3e7e88b0acb918655376",
-          "git_blob": "e844a006b6b2a51e0f1cbcdd2d530b626c05647c"
-        }
-      },
-      "total_source_and_guard_pairs": 31,
-      "selected_new_statement_pairs": 12,
-      "expected_actual_reports": 24,
-      "source_review": "pass",
-      "compiler_status": "rejected on one explicit local-definition unfolding goal; minimal repair reviewed",
-      "R2_H2_solved": false,
-      "request_commit": "cc6ee20ac5fe679e84b014fed2b3778f265e06e1",
-      "actual_run_id": 46374809334
-    },
-    "blowup_packet": {
-      "source_path": "research/math-fleet/workers/w10/runs/20261130T0711Z-color-cover/ColorCoverBlowup.lean",
-      "guard_path": "research/math-fleet/workers/w10/runs/20261130T0711Z-color-cover/ColorCoverBlowupGuards.lean",
-      "identity": {
-        "source": {
-          "bytes": 51445,
-          "sha256": "5e2342bb000b27f8e57488ceb504f74ba00af8fac13323bee20255f3c55c0b6c",
-          "git_blob": "c02245b9a2c2913e296e5632287a5a5829b5a2d5"
-        },
-        "guard": {
-          "bytes": 19782,
-          "sha256": "7f16489ddac24065ace2e48fc72c24ad5e9beac12c5e0827c2abc3f68570431d",
-          "git_blob": "cff6316392bf1bf83e50914c692b09bf241a6d93"
-        }
-      },
-      "selected_new_statement_pairs": 2,
-      "expected_actual_reports": 4,
-      "source_review": "pass",
-      "compiler_status": "not_requested_until_completion_result_is_consumed"
-    },
-    "second_rejected_run": {
-      "schema_version": 1,
-      "workflow_run_id": 46374809334,
-      "workflow_commit": "cc6ee20ac5fe679e84b014fed2b3778f265e06e1",
-      "artifact_id": 15357180798,
-      "artifact_url": "https://github.com/tharunekam/open-math-agents/actions/runs/46374809334/artifacts/15357180798",
-      "artifact_bytes": 38902,
-      "artifact_sha256": "17a4204c00f78a99901cc6d11eb9ba5e983bff3539f61b174dca75a4f5b04094",
-      "actual_status": "rejected",
-      "compiler_exit_code": 1,
-      "timed_out": false,
-      "actual_adapter_tests_passed": 28,
-      "all_15_manifest_entries_verified": true,
-      "exact_request_source_guard_audit_assembly_bindings_verified": true,
-      "runtime_and_all_nine_pinned_packages_unchanged": true,
-      "raw_named_axiom_reports": 24,
-      "tainted_reports": 4,
-      "accepted_new_statement_pairs": 0,
-      "diagnostic": "One unsolved local-definition equality in literal_minimum_cover_recurrence at assembled.lean:1173:33; local Orders was not unfolded by the restricted simp set.",
-      "repair": "Add only `Orders, ` to the horder proof's simp-only list; eight UTF-8 bytes, no statement or guard change.",
-      "source_commit": "6c7bc731dd4c05cb3c9639c7a649ea826dccfc5f",
-      "reproduction": "Exact original input files remain at the immutable Git commit in provenance.json. SHA256SUMS is the original downloaded artifact manifest, including inputs not duplicated here.",
-      "official_checked": false,
-      "catalog_acceptance": false,
-      "novelty_claimed": false,
-      "R2_H2_solved": false
-    },
-    "repaired_full_packet": {
-      "source_path": "research/math-fleet/workers/w10/runs/20261130T0711Z-color-cover/ColorCoverCompleteRepair.lean",
-      "guard_path": "research/math-fleet/workers/w10/runs/20261130T0711Z-color-cover/ColorCoverBlowupGuards.lean",
-      "guard_commit": "2c59a4fa10b91bd1ea1755289364dd8df6ea67d2",
-      "identity": {
-        "source": {
-          "bytes": 51453,
-          "sha256": "74a166f1991fd8e63118eb509d87804b10366f54f42706d3388a619f77f7b780",
-          "git_blob": "a63ccf160d97b800fb3c03275d30a28a3064069e"
-        },
-        "guard": {
-          "bytes": 19782,
-          "sha256": "7f16489ddac24065ace2e48fc72c24ad5e9beac12c5e0827c2abc3f68570431d",
-          "git_blob": "cff6316392bf1bf83e50914c692b09bf241a6d93"
-        }
-      },
-      "selected_new_statement_pairs": 14,
-      "expected_actual_reports": 28,
-      "total_source_and_guard_pairs": 33,
-      "compiler_status": "pending_fresh_request",
-      "R2_H2_solved": false
-    },
     "accepted33": {
-      "schema_version": 1,
-      "status": "kernel_checked",
-      "checked_at": "2026-11-30T08:03:27Z",
-      "source": {
-        "commit": "a4632f4f9c7fa8b29d629724f37c6c2b3a7582f6",
-        "path": "research/math-fleet/workers/w10/runs/20261130T0711Z-color-cover/ColorCoverCompleteRepair.lean",
-        "bytes": 51453,
-        "sha256": "74a166f1991fd8e63118eb509d87804b10366f54f42706d3388a619f77f7b780",
-        "git_blob": "a63ccf160d97b800fb3c03275d30a28a3064069e"
-      },
-      "guard": {
-        "commit": "2c59a4fa10b91bd1ea1755289364dd8df6ea67d2",
-        "path": "research/math-fleet/workers/w10/runs/20261130T0711Z-color-cover/ColorCoverBlowupGuards.lean",
-        "bytes": 19782,
-        "sha256": "7f16489ddac24065ace2e48fc72c24ad5e9beac12c5e0827c2abc3f68570431d",
-        "git_blob": "cff6316392bf1bf83e50914c692b09bf241a6d93"
-      },
-      "request_commit": "63a507f006842ecce9b7c977fa66cfd037a1d273",
-      "workflow_run_id": 46376778981,
-      "request_identity": {
-        "request_sha256": "4e4740e80ffc2987e1ab3dc2b2e0be3c7c930a5435bd1b45f033a27b2063b5db",
-        "verification_key": "f1d7e76b88e008bf64704a210330ed22bf2f00e23d2963f5fae52583cfdd8d59",
-        "audit_sha256": "1e7e70714f6e2ca327a174b1c8770e1378f09efaa466378286514294305e6eea",
-        "assembled_sha256": "cc4ff83650373c2c17987de4ed491059a930d48a433a45c2deb8ec3b2c0ecfe2",
-        "assembly_bytes": 73253,
-        "audit_bytes": 2014,
-        "actual_reports_expected": 28
-      },
+      "R2_H2_solved": false,
+      "actual_named_reports": 28,
+      "actual_runtime_and_all_nine_pinned_packages_unchanged": true,
+      "adapter_tests_passed": 28,
+      "all_16_manifest_entries_verified": true,
+      "all_17_artifact_text_files_preserved": true,
+      "allowed_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
       "artifact": {
+        "archive_download_url": "https://api.github.com/repos/tharunekam/open-math-agents/actions/artifacts/15356684667/zip",
+        "created_at": "2026-11-30T08:03:24Z",
+        "digest": "sha256:9cf3591a797a2f4d5a33e245d9b1a53e53efafb78753f28d1948bb53d5d439c7",
+        "expired": false,
+        "expires_at": "2026-12-30T08:03:24Z",
         "id": 15356684667,
         "name": "math-fleet-helper-evidence-63a507f006842ecce9b7c977fa66cfd037a1d273-1",
         "size_in_bytes": 42005,
-        "url": "https://api.github.com/repos/tharunekam/open-math-agents/actions/artifacts/15356684667",
-        "archive_download_url": "https://api.github.com/repos/tharunekam/open-math-agents/actions/artifacts/15356684667/zip",
-        "expired": false,
-        "created_at": "2026-11-30T08:03:24Z",
-        "expires_at": "2026-12-30T08:03:24Z",
         "updated_at": "2026-11-30T08:03:24Z",
-        "digest": "sha256:9cf3591a797a2f4d5a33e245d9b1a53e53efafb78753f28d1948bb53d5d439c7",
+        "url": "https://api.github.com/repos/tharunekam/open-math-agents/actions/artifacts/15356684667",
         "workflow_run": {
-          "id": 46376778981,
-          "repository_id": 1476488944,
-          "head_repository_id": 1476488944,
           "head_branch": "research/math-fleet/w10",
-          "head_sha": "63a507f006842ecce9b7c977fa66cfd037a1d273"
+          "head_repository_id": 1476488944,
+          "head_sha": "63a507f006842ecce9b7c977fa66cfd037a1d273",
+          "id": 46376778981,
+          "repository_id": 1476488944
         }
       },
+      "catalog_acceptance": false,
+      "checked_at": "2026-11-30T08:03:27Z",
       "compiler_exit_code": 0,
-      "timed_out": false,
-      "adapter_tests_passed": 28,
-      "actual_named_reports": 28,
+      "exact_source_guard_request_audit_assembly_bindings_verified": true,
+      "exact_weighted_budget_equivalence_completed": true,
+      "finite_minimum_cover_recurrence_completed": true,
+      "forbidden_axiom_reports": 0,
+      "guard": {
+        "bytes": 19782,
+        "commit": "2c59a4fa10b91bd1ea1755289364dd8df6ea67d2",
+        "git_blob": "cff6316392bf1bf83e50914c692b09bf241a6d93",
+        "path": "research/math-fleet/workers/w10/runs/20261130T0711Z-color-cover/ColorCoverBlowupGuards.lean",
+        "sha256": "7f16489ddac24065ace2e48fc72c24ad5e9beac12c5e0827c2abc3f68570431d"
+      },
+      "independent_artifact_audit_pass": true,
+      "independent_blowup_invariance_completed": true,
+      "minimum_decomposition_optimality_completed": true,
       "new_checked_theorems": 14,
+      "novelty_claimed": false,
+      "official_checked": false,
       "prior_checked_theorems": 19,
+      "request_commit": "63a507f006842ecce9b7c977fa66cfd037a1d273",
+      "request_identity": {
+        "actual_reports_expected": 28,
+        "assembled_sha256": "cc4ff83650373c2c17987de4ed491059a930d48a433a45c2deb8ec3b2c0ecfe2",
+        "assembly_bytes": 73253,
+        "audit_bytes": 2014,
+        "audit_sha256": "1e7e70714f6e2ca327a174b1c8770e1378f09efaa466378286514294305e6eea",
+        "request_sha256": "4e4740e80ffc2987e1ab3dc2b2e0be3c7c930a5435bd1b45f033a27b2063b5db",
+        "verification_key": "f1d7e76b88e008bf64704a210330ed22bf2f00e23d2963f5fae52583cfdd8d59"
+      },
+      "root_artifact_audit_pass": true,
+      "schema_version": 1,
+      "source": {
+        "bytes": 51453,
+        "commit": "a4632f4f9c7fa8b29d629724f37c6c2b3a7582f6",
+        "git_blob": "a63ccf160d97b800fb3c03275d30a28a3064069e",
+        "path": "research/math-fleet/workers/w10/runs/20261130T0711Z-color-cover/ColorCoverCompleteRepair.lean",
+        "sha256": "74a166f1991fd8e63118eb509d87804b10366f54f42706d3388a619f77f7b780"
+      },
+      "status": "kernel_checked",
+      "timed_out": false,
       "total_distinct_checked_theorems": 33,
       "total_full_statement_guards": 33,
-      "all_16_manifest_entries_verified": true,
-      "all_17_artifact_text_files_preserved": true,
-      "exact_source_guard_request_audit_assembly_bindings_verified": true,
-      "actual_runtime_and_all_nine_pinned_packages_unchanged": true,
+      "workflow_run_id": 46376778981
+    },
+    "accepted54": {
+      "R2_H2_solved": false,
+      "actual_adapter_tests_passed": 28,
+      "all_artifact_text_files_preserved": 17,
       "allowed_axioms": [
         "propext",
         "Classical.choice",
         "Quot.sound"
       ],
-      "forbidden_axiom_reports": 0,
-      "independent_artifact_audit_pass": true,
-      "root_artifact_audit_pass": true,
-      "finite_minimum_cover_recurrence_completed": true,
-      "minimum_decomposition_optimality_completed": true,
-      "exact_weighted_budget_equivalence_completed": true,
-      "independent_blowup_invariance_completed": true,
-      "official_checked": false,
-      "catalog_acceptance": false,
-      "novelty_claimed": false,
-      "R2_H2_solved": false
-    },
-    "quantitative_packet": {
-      "source_path": "research/math-fleet/workers/w10/runs/20261130T0711Z-color-cover/ColorCoverQuantitative.lean",
-      "guard_path": "research/math-fleet/workers/w10/runs/20261130T0711Z-color-cover/ColorCoverQuantitativeGuards.lean",
-      "identity": {
-        "source": {
-          "bytes": 76452,
-          "sha256": "fc0640c57a8188ca01e2353c48ac63861f7217cc8ae0d426d30d0f7d5c132e0b",
-          "git_blob": "c9184ee9d3e94602af1783588f997b278ef23a17"
-        },
-        "guard": {
-          "bytes": 31958,
-          "sha256": "362991dcaca34d3607693bc7eee1ddcf2b6a78842ea885a88636111398e47545",
-          "git_blob": "030f3788a9d88bed4adf7cafa7881e11401fcc33"
-        }
-      },
-      "selected_new_statement_pairs": 14,
-      "expected_actual_reports": 28,
-      "total_source_and_guard_pairs": 47,
-      "source_review": "pass",
-      "compiler_status": "rejected",
-      "actual_run_id": 46380330428,
-      "accepted_new_pairs": 0
-    },
-    "quantitative_rejected_run": {
-      "schema_version": 1,
-      "workflow_run_id": 46380330428,
-      "workflow_commit": "cc6350aaf2e8d3563c87dea9bfd21aced72670d6",
-      "artifact_id": 15359285339,
-      "artifact_bytes": 51095,
-      "artifact_sha256": "0db7fccf7b0ca1641e600690c160d5a725f891b837cad2f7c7d753173c3197da",
-      "actual_status": "rejected",
-      "compiler_exit_code": 1,
-      "timed_out": false,
-      "all_manifest_entries_verified": 15,
-      "all_actual_artifact_files_preserved": 16,
-      "exact_request_source_guard_audit_assembly_bindings_verified": true,
-      "runtime_and_all_nine_pinned_packages_unchanged": true,
-      "raw_named_axiom_reports": 28,
-      "tainted_reports": 10,
-      "accepted_new_statement_pairs": 0,
-      "diagnostic": "Three cardinality presentation mismatches between CloneAt and neighborSet at assembled lines2044,2098,2162. The compiler inserted sorryAx into five dependent source/guard pairs; none is accepted.",
-      "repair": "Three explicit identity-on-values equivalences with Fintype.card_congr and Nat.card_eq_fintype_card; no statement or guard change.",
-      "source_commit": "fb84045b48fd4d16942146cef80f4c4818806130",
-      "manifest_sha256": "b4d4cdcd4b01465fdf30b2d711cca6c3b173ef629300974e1286123cf6a76f50",
-      "compile_log_sha256": "97e2ac54fc14d0a0d04a09853e73fd88fedee45b75916ba73d107810e8457b77",
-      "result_sha256": "ee06fe579895db2c749efdfd0be2c8cd45227ac7906e1425e30343a7fe0807db",
-      "official_checked": false,
-      "catalog_acceptance": false,
-      "novelty_claimed": false,
-      "R2_H2_solved": false,
-      "actual_adapter_tests_passed": 28
-    },
-    "density_packet": {
-      "source_path": "research/math-fleet/workers/w10/runs/20261130T0711Z-color-cover/ColorCoverDensity.lean",
-      "guard_path": "research/math-fleet/workers/w10/runs/20261130T0711Z-color-cover/ColorCoverDensityGuards.lean",
-      "identity": {
-        "source": {
-          "bytes": 86969,
-          "sha256": "f75ce6db0127ff748be55d5e25b00a6efa7d25fe0163c0337a56107d02e7906b",
-          "git_blob": "2598f012f46c8bf369ecf5417d3f6bd57eb8f86c"
-        },
-        "guard": {
-          "bytes": 37566,
-          "sha256": "73d09c0c8eac39d763438f87f4a99e1aa7325b24b3fb2a931015b75b0d057969",
-          "git_blob": "c04721fbc6fb9ee92d6f27b20ec2a8d7eea5891e"
-        }
-      },
-      "selected_new_statement_pairs": 21,
-      "expected_actual_reports": 42,
-      "total_source_and_guard_pairs": 54,
-      "source_review": "independent pass; exact54 statement and guard preservation reviewed",
-      "compiler_status": "kernel_checked",
-      "accepted33_preserved": true,
-      "official_checked": false,
-      "catalog_acceptance": false,
-      "R2_H2_solved": false,
-      "request_commit": "dfe5a624d34189b99b7e46f9a1c1e0402154f66d",
-      "actual_run_id": 46383885139
-    },
-    "partial_clone_counterexample": {
-      "status": "ordinary_finite_proof_and_independent_exact_certificate_passed",
-      "path": "research/math-fleet/workers/w10/runs/20261130T0711Z-color-cover/gadgets/PARTIAL_CLONE_COUNTEREXAMPLE.md",
-      "input": "C9 with S={0,3}",
-      "output_vertices": 18,
-      "output_edges": 35,
-      "output_chromatic_number": 3,
-      "claimed_construction_chromatic_number": 4,
-      "scope": "Refutes the specified partial-clone rule under the stated premise. Does not refute existence of some other18-vertex triangle-free4-chromatic graph or R2.H2.",
-      "kernel_checked": false,
-      "root_checker_passed": true,
-      "independent_review_passed": true
-    },
-    "accepted54": {
-      "schema_version": 1,
-      "status": "kernel_checked",
-      "checked_at": "2026-11-30T08:46:41.130834+00:00",
-      "workflow_run_id": 46383885139,
-      "workflow_commit": "dfe5a624d34189b99b7e46f9a1c1e0402154f66d",
-      "artifact_id": 15359713545,
       "artifact_bytes": 57423,
+      "artifact_id": 15359713545,
       "artifact_sha256": "1dc676ec9ab9304f92337724ad1d9aed038db519a9df96693e1b74a37e36b579",
+      "axioms_sha256": "db1a7f7ebf4df0ca8fd5490852b5949b2560f7c42658dae7081b7240809e5bbd",
+      "catalog_acceptance": false,
+      "checked_at": "2026-11-30T08:46:41.130834+00:00",
+      "compile_log_sha256": "efbc7ab91095f3d8c3cd40162d3bc23d303186a04449ae7b52641f4072512806",
       "compiler_exit_code": 0,
-      "timed_out": false,
-      "manifest_entries_verified": 16,
-      "all_artifact_text_files_preserved": 17,
       "exact_request_source_guard_audit_assembly_bindings_verified": true,
-      "runtime_and_all_nine_pinned_packages_unchanged": true,
-      "raw_named_axiom_reports": 42,
-      "tainted_reports": 0,
-      "new_checked_statement_pairs": 21,
-      "prior_checked_statement_pairs": 33,
-      "total_distinct_checked_statement_pairs": 54,
-      "source": {
-        "commit": "12a45139a245feb34facd5dd148b3870cb9fbe17",
-        "path": "research/math-fleet/workers/w10/runs/20261130T0711Z-color-cover/ColorCoverDensity.lean",
-        "git_blob": "2598f012f46c8bf369ecf5417d3f6bd57eb8f86c",
-        "sha256": "f75ce6db0127ff748be55d5e25b00a6efa7d25fe0163c0337a56107d02e7906b"
-      },
       "guard": {
         "commit": "12a45139a245feb34facd5dd148b3870cb9fbe17",
-        "path": "research/math-fleet/workers/w10/runs/20261130T0711Z-color-cover/ColorCoverDensityGuards.lean",
         "git_blob": "c04721fbc6fb9ee92d6f27b20ec2a8d7eea5891e",
+        "path": "research/math-fleet/workers/w10/runs/20261130T0711Z-color-cover/ColorCoverDensityGuards.lean",
         "sha256": "73d09c0c8eac39d763438f87f4a99e1aa7325b24b3fb2a931015b75b0d057969"
       },
+      "independent_artifact_audit_pass": true,
+      "manifest_entries_verified": 16,
+      "manifest_sha256": "e75472ba3177bf1770166a7bb68c2a4de205ed64a3467120b3276ab49ed957fc",
+      "new_checked_statement_pairs": 21,
+      "novelty_claimed": false,
+      "official_checked": false,
+      "prior_checked_statement_pairs": 33,
+      "raw_named_axiom_reports": 42,
       "request_identity": {
-        "request_sha256": "cf768d8b09c6a1e8537d6d47f1314fa5fbc4fc18c69937b18793abce4eb35044",
-        "verification_key": "b143cea0a22f843a236f76d13aa456ecff5ee7bba81a6c6dbbdf28a63fcfa358",
-        "audit_sha256": "33e5e9c57c13ac0bcbd2e2c74e076d11c49ad98293462ac5b287296ee95a1bf7",
+        "actual_reports_expected": 42,
         "assembled_sha256": "e9a4f4da579118af28e23995a4aeac68af5bd7b8440e84a6878e46b3828ad9a8",
         "assembly_bytes": 128002,
         "audit_bytes": 3463,
-        "actual_reports_expected": 42
+        "audit_sha256": "33e5e9c57c13ac0bcbd2e2c74e076d11c49ad98293462ac5b287296ee95a1bf7",
+        "request_sha256": "cf768d8b09c6a1e8537d6d47f1314fa5fbc4fc18c69937b18793abce4eb35044",
+        "verification_key": "b143cea0a22f843a236f76d13aa456ecff5ee7bba81a6c6dbbdf28a63fcfa358"
       },
-      "manifest_sha256": "e75472ba3177bf1770166a7bb68c2a4de205ed64a3467120b3276ab49ed957fc",
-      "compile_log_sha256": "efbc7ab91095f3d8c3cd40162d3bc23d303186a04449ae7b52641f4072512806",
       "result_sha256": "8e82e77383fae334f606ff14f2e515eb37cacc03be35157bea34520ed9d1367d",
-      "axioms_sha256": "db1a7f7ebf4df0ca8fd5490852b5949b2560f7c42658dae7081b7240809e5bbd",
       "root_artifact_audit_pass": true,
-      "allowed_axioms": [
-        "propext",
-        "Classical.choice",
-        "Quot.sound"
-      ],
-      "official_checked": false,
-      "catalog_acceptance": false,
-      "novelty_claimed": false,
-      "R2_H2_solved": false,
-      "actual_adapter_tests_passed": 28,
-      "independent_artifact_audit_pass": true
+      "runtime_and_all_nine_pinned_packages_unchanged": true,
+      "schema_version": 1,
+      "source": {
+        "commit": "12a45139a245feb34facd5dd148b3870cb9fbe17",
+        "git_blob": "2598f012f46c8bf369ecf5417d3f6bd57eb8f86c",
+        "path": "research/math-fleet/workers/w10/runs/20261130T0711Z-color-cover/ColorCoverDensity.lean",
+        "sha256": "f75ce6db0127ff748be55d5e25b00a6efa7d25fe0163c0337a56107d02e7906b"
+      },
+      "status": "kernel_checked",
+      "tainted_reports": 0,
+      "timed_out": false,
+      "total_distinct_checked_statement_pairs": 54,
+      "workflow_commit": "dfe5a624d34189b99b7e46f9a1c1e0402154f66d",
+      "workflow_run_id": 46383885139
     },
-    "ordinary_cycle_classification": {
-      "status": "complete_general_ordinary_proof_independently_reviewed",
-      "path": "research/math-fleet/workers/w10/runs/20261130T0711Z-color-cover/gadgets/ODD_CYCLE_PARTIAL_CLONE_CLASSIFICATION.md",
-      "all_odd_cycles_n_ge_5": true,
-      "finite_independent_pairs_checked": 516,
-      "finite_max_cycle_order": 19,
-      "criterion": "output chromatic number3 iff odd S–S arc has length3, otherwise4",
-      "kernel_checked": false
+    "accepted60": {
+      "R2_H2_solved": false,
+      "accepted_new_pairs": 6,
+      "actual_named_reports": 12,
+      "actual_verifier_tests_passed": 28,
+      "artifact_api_digest_size_and_head_matched": true,
+      "artifact_files_preserved": 17,
+      "artifact_id": 15370375024,
+      "artifact_zip_bytes": 61601,
+      "artifact_zip_sha256": "2b26cc7ccf7241106cae31be4bfaaee4bcfcf76afee5291d8a79a75798de1bd9",
+      "assembled_sha256": "d9a4c58358bbf5569a230a4014f964f623a17634b5bd427df2cef8b6b7ca2bf9",
+      "audit_sha256": "61f9242da44cb47116fabf949f4c039d6a5ac7917db3b46929409c26ecc786fe",
+      "catalog_acceptance": false,
+      "compile_log_sha256": "491e0a6ba347f34f8857d563723b2d84b5655982ffe3dad6c48013ee2a3f504c",
+      "compiler_exit_code": 0,
+      "elan_installer_script_sha256": "a620ff1641616222c8d37c54845492004bb84d6877cdbc944dd65c1aa685bf53",
+      "elan_manager_version": "elan 4.5.0 (36ddaff58 2026-11-30)",
+      "elan_manager_version_is_recorded_not_pinned_by_driver": true,
+      "environment_sha256": "b74bfda722641df66901c8e26667904ef1312f796789596253b359c73e49d79b",
+      "errors": [],
+      "evidence_path": "research/math-fleet/workers/w10/runs/20261130T0711Z-color-cover/evidence/46396603621-kernel-checked",
+      "exact_request_source_guard_audit_assembly_bindings_verified": true,
+      "guard_sha256": "28d9968cf9626d407eac6f8d18ff93b259cbc987dd60e41b6280887ee658944a",
+      "independent_artifact_audit_pass": true,
+      "manifest_entries_verified": 16,
+      "manifest_sha256": "73a5c69bb70c912092d0d3372a020c2c27aa3406bad8b7d74c43a3af1f5a21b2",
+      "new_accepted_pairs": 6,
+      "official_checked": false,
+      "pinned_lean_lake_manifest_and_all_nine_packages_verified": true,
+      "prior_accepted_pairs": 54,
+      "raw_evidence_integrity_pass": true,
+      "request_sha256": "3f2a706b6469940a2c455567c6005126b6d5253e6b02bbeffa3c46faf0b4cb5f",
+      "result_sha256": "dc680d0a9c9a0ca84ab94d810d58c393736514cb6849971d64423a63189de556",
+      "root_artifact_audit_pass": true,
+      "run_id": "46396603621",
+      "source_sha256": "36b89ebca4e3063dcb5b49f388594004000d81d4690df5575802c04647f47701",
+      "status": "kernel_checked",
+      "tainted_reports": [],
+      "timed_out": false,
+      "total_distinct_checked_statement_pairs": 60,
+      "verification_key": "4da97b063dfdfb5766867846ed5e1bf15b115327dd38aae2f8bb1baf1ae73d83",
+      "within_run_environment_bytes_unchanged": true,
+      "workflow_commit": "b331d06a4b7cc969bba5c16ebff681c9ff5dde1d"
+    },
+    "accepted68": {
+      "R2_H2_solved": false,
+      "accepted_new_pairs": 8,
+      "actual_named_reports": 16,
+      "actual_verifier_tests_passed": 28,
+      "artifact_api_digest_size_and_head_matched": true,
+      "artifact_files_preserved": 17,
+      "artifact_id": 15370838006,
+      "artifact_zip_bytes": 67329,
+      "artifact_zip_sha256": "84d261b25f60eb141ecbb55e387cdc7d31c34c8592b79fbbc94fb19a131bd9a0",
+      "assembled_sha256": "b2913ffe089f3834e1ee2cb692f73a6eb8ed0ab024ea37d88b4d3af946423610",
+      "audit_sha256": "504d3e7ac94ae7273c6a5b508b41e7e92749da4392e72af48305f3c620bcc58e",
+      "catalog_acceptance": false,
+      "compile_log_sha256": "04c3c84a529b7ba528dee8caa005c6c2f3089f53ef76c69decbaf8a3163152ed",
+      "compiler_exit_code": 0,
+      "elan_installer_script_sha256": "a620ff1641616222c8d37c54845492004bb84d6877cdbc944dd65c1aa685bf53",
+      "elan_manager_version": "elan 4.5.0 (36ddaff58 2026-11-30)",
+      "elan_manager_version_is_recorded_not_pinned_by_driver": true,
+      "environment_sha256": "b74bfda722641df66901c8e26667904ef1312f796789596253b359c73e49d79b",
+      "errors": [],
+      "evidence_path": "research/math-fleet/workers/w10/runs/20261130T0711Z-color-cover/evidence/46403830136-kernel-checked",
+      "exact_request_source_guard_audit_assembly_bindings_verified": true,
+      "guard_sha256": "d4732e762980496b013a5da9bc192519a032fff5fb6a154a79222a68bd70e595",
+      "independent_artifact_audit_pass": true,
+      "manifest_entries_verified": 16,
+      "manifest_sha256": "42673d0cf26d5584666b34c25ae3efd1a8a051f0faf906b0025cd3b3cf65b77d",
+      "official_checked": false,
+      "pinned_lean_lake_manifest_and_all_nine_packages_verified": true,
+      "prior_accepted_pairs": 60,
+      "raw_evidence_integrity_pass": true,
+      "request_sha256": "cdda3c2f51d6c0278832d841c3102aef47435c87e0be6fe96cf8b5818b75f78a",
+      "result_sha256": "7e8094a7e33c3d617caef7432d057ba47c79ebe7294f84bd280fa801c29f594a",
+      "root_artifact_audit_pass": true,
+      "run_id": "46403830136",
+      "source_sha256": "3de63937e828afcb8e450c347baa4b4ab715ac0637d2dbb1578506dbaa66fb44",
+      "status": "kernel_checked",
+      "tainted_reports": [],
+      "timed_out": false,
+      "total_distinct_checked_statement_pairs": 68,
+      "verification_key": "c5812478ac46b2626ead7019474ea7dcf45e5f57980c272db0b52a7c86036ea2",
+      "within_run_environment_bytes_unchanged": true,
+      "workflow_commit": "681981755ce8b4a4951979515d7d07fadf1f75dd"
+    },
+    "accepted79": {
+      "R2_H2_solved": false,
+      "accepted_new_pairs": 11,
+      "actual_named_reports": 22,
+      "actual_verifier_tests_passed": 28,
+      "artifact_api_digest_size_and_head_matched": true,
+      "artifact_files_preserved": 17,
+      "artifact_id": 15369984432,
+      "artifact_zip_bytes": 67124,
+      "artifact_zip_sha256": "f1d165f4858bb09673c7bb6ead6ed8c5bc32851fea3641982e9e1cded26ae8f1",
+      "assembled_sha256": "582ab69b7ddfee69b6232018153d38f147e3f41f5a3ab15d27ffb3cb4d3a04a6",
+      "audit_sha256": "5d17bc36cf0590f7a846a35f2b54503be2785f1bcb6928cfcdfad8df50fcc81e",
+      "catalog_acceptance": false,
+      "compile_log_sha256": "3b448e5a6de4621518d673aa54827ad0d6144fb21a3231316cdf326c014f9326",
+      "compiler_exit_code": 0,
+      "elan_installer_script_sha256": "a620ff1641616222c8d37c54845492004bb84d6877cdbc944dd65c1aa685bf53",
+      "elan_manager_version": "elan 4.5.0 (36ddaff58 2026-11-30)",
+      "elan_manager_version_is_recorded_not_pinned_by_driver": true,
+      "environment_sha256": "b74bfda722641df66901c8e26667904ef1312f796789596253b359c73e49d79b",
+      "errors": [],
+      "evidence_path": "research/math-fleet/workers/w10/runs/20261130T0711Z-color-cover/evidence/46404855481-kernel-checked",
+      "exact_request_source_guard_audit_assembly_bindings_verified": true,
+      "guard_sha256": "7f3d98b2a1456fc437c6db42337c5db83b2967e8a72df4ab0fe37e9d9feaa595",
+      "independent_artifact_audit_pass": true,
+      "manifest_entries_verified": 16,
+      "manifest_sha256": "1febf50a9ddc95b9df4947f02a767a0b3064de8949a5a45ddd339fbe4e5b97f3",
+      "official_checked": false,
+      "pinned_lean_lake_manifest_and_all_nine_packages_verified": true,
+      "prior_accepted_pairs": 68,
+      "raw_evidence_integrity_pass": true,
+      "request_sha256": "1884815720b522d23b79a5588d87d72fbb49f33dd839125495b1cd070576145c",
+      "result_sha256": "b03b7ecebe93143fd6948b84004f0f6fc0d0d08b634b6c53917d4fdba6b1cb55",
+      "root_artifact_audit_pass": true,
+      "run_id": "46404855481",
+      "source_sha256": "062a4c7015bb771fbd8fd5e6ea100ea7d20f120d539103d0167aec04cea2e78c",
+      "status": "kernel_checked",
+      "tainted_reports": [],
+      "timed_out": false,
+      "total_distinct_checked_statement_pairs": 79,
+      "verification_key": "f36dcc2c4be2ff8db336287c7a5774219984716ed89b4110f94d8ff3571bd824",
+      "within_run_environment_bytes_unchanged": true,
+      "workflow_commit": "63c23f97db1072a82974ac9a9ae77903b83acc15"
+    },
+    "blowup_packet": {
+      "compiler_status": "not_requested_until_completion_result_is_consumed",
+      "expected_actual_reports": 4,
+      "guard_path": "research/math-fleet/workers/w10/runs/20261130T0711Z-color-cover/ColorCoverBlowupGuards.lean",
+      "identity": {
+        "guard": {
+          "bytes": 19782,
+          "git_blob": "cff6316392bf1bf83e50914c692b09bf241a6d93",
+          "sha256": "7f16489ddac24065ace2e48fc72c24ad5e9beac12c5e0827c2abc3f68570431d"
+        },
+        "source": {
+          "bytes": 51445,
+          "git_blob": "c02245b9a2c2913e296e5632287a5a5829b5a2d5",
+          "sha256": "5e2342bb000b27f8e57488ceb504f74ba00af8fac13323bee20255f3c55c0b6c"
+        }
+      },
+      "selected_new_statement_pairs": 2,
+      "source_path": "research/math-fleet/workers/w10/runs/20261130T0711Z-color-cover/ColorCoverBlowup.lean",
+      "source_review": "pass"
     },
     "budget_packet": {
+      "R2_H2_solved": false,
+      "compiler_status": "batched_with_normalized_three_color_core_in_next57_request",
+      "expected_reports": 4,
+      "guard_path": "research/math-fleet/workers/w10/runs/20261130T0711Z-color-cover/ColorCoverBudgetGuards.lean",
       "identity": {
-        "source": {
-          "bytes": 91054,
-          "sha256": "5f2f88b556bbab6c49d1a7ef26e6106ac5e329da665c848d28aa2e43d1cc09ef",
-          "git_blob": "8f082c5446e5a7e5d7c6462a7bf0a386c17b3a5a"
-        },
         "guard": {
           "bytes": 39883,
-          "sha256": "ef0228674ceb3778fd1ea859af1a453c67a13d476368dd0c05eb32edc738999d",
-          "git_blob": "e6638880c4c7a2d4a86f7978c7503bbd5059b3f7"
+          "git_blob": "e6638880c4c7a2d4a86f7978c7503bbd5059b3f7",
+          "sha256": "ef0228674ceb3778fd1ea859af1a453c67a13d476368dd0c05eb32edc738999d"
+        },
+        "source": {
+          "bytes": 91054,
+          "git_blob": "8f082c5446e5a7e5d7c6462a7bf0a386c17b3a5a",
+          "sha256": "5f2f88b556bbab6c49d1a7ef26e6106ac5e329da665c848d28aa2e43d1cc09ef"
         }
       },
-      "source_path": "research/math-fleet/workers/w10/runs/20261130T0711Z-color-cover/ColorCoverBudget.lean",
-      "guard_path": "research/math-fleet/workers/w10/runs/20261130T0711Z-color-cover/ColorCoverBudgetGuards.lean",
-      "source_review": "independent pass",
-      "compiler_status": "batched_with_normalized_three_color_core_in_next57_request",
       "new_pairs": 2,
-      "expected_reports": 4,
-      "total_source_guard_pairs": 56,
       "scope": "Actual-cover graph inequality for any b>=0 added original vertices and one independent deleted set: h<=2r+b and3h+b+2<=2output.",
-      "R2_H2_solved": false
+      "source_path": "research/math-fleet/workers/w10/runs/20261130T0711Z-color-cover/ColorCoverBudget.lean",
+      "source_review": "independent pass",
+      "total_source_guard_pairs": 56
     },
-    "nonvacuous_partial_clone_counterexample": {
-      "status": "complete_ordinary_finite_proof_independently_verified",
-      "input_vertices": 12,
-      "input_chromatic_number": 4,
-      "output_vertices": 24,
-      "output_edges": 76,
-      "output_chromatic_number": 4,
-      "T_is_two_colorable": true,
-      "common_neighbors": [
-        1,
-        3
-      ],
-      "G_minus_S_three_colorings": 126,
-      "no_T_two_coloring_extends": true,
-      "path": "research/math-fleet/workers/w10/runs/20261130T0711Z-color-cover/gadgets/NONVACUOUS_PARTIAL_CLONE_COUNTEREXAMPLE.md",
-      "kernel_checked": false
-    },
-    "palette_three_criterion": {
-      "status": "complete_general_ordinary_proof",
-      "path": "research/math-fleet/workers/w10/runs/20261130T0711Z-color-cover/gadgets/PARTIAL_CLONE_K3_NONVACUITY_PROOF.md",
-      "normalized_Lean_core_in_progress": true,
-      "scope": "For any independent S and independent T, exact3-chromatic G gives output3-colorable iff G-S has a2-coloring monochromatic onT; output otherwise exactly4."
-    },
-    "three_core_packet": {
+    "certificate_packet": {
+      "R2_H2_solved": false,
+      "accepted54_exact_prefix_preserved": true,
+      "actual_run_id": 46396603621,
+      "expected_reports": 12,
+      "finite_certificate_instances_kernel_checked": false,
+      "guard_path": "research/math-fleet/workers/w10/runs/20261130T0711Z-color-cover/ColorCoverCertificatesGuards.lean",
       "identity": {
-        "source": {
-          "bytes": 97223,
-          "sha256": "a8804d5cabca946f651c2c4ccc44c076528dd9fe28d280021e54cef61d4731cc",
-          "git_blob": "9d6ae265a4c32fca5e5da19f7347e57b31d422ac"
-        },
         "guard": {
-          "bytes": 40798,
-          "sha256": "adf74dd6cbbdbe65be38a4da62a5cfde8300a1c32533ed4a5b31ea3c30dfa477",
-          "git_blob": "8835e702efd10c46b47dfc8e72d0de6831adca00"
+          "bytes": 44048,
+          "git_blob": "06304f92a0fd3717f02a0e8d6e6f1eef1d9159f8",
+          "sha256": "28d9968cf9626d407eac6f8d18ff93b259cbc987dd60e41b6280887ee658944a",
+          "theorems": 60
+        },
+        "source": {
+          "bytes": 96731,
+          "git_blob": "3a654368241386059e87a00160788c2d11a183c1",
+          "sha256": "36b89ebca4e3063dcb5b49f388594004000d81d4690df5575802c04647f47701",
+          "theorems": 60
         }
       },
-      "source_path": "research/math-fleet/workers/w10/runs/20261130T0711Z-color-cover/ColorCoverThreeCore.lean",
-      "guard_path": "research/math-fleet/workers/w10/runs/20261130T0711Z-color-cover/ColorCoverThreeCoreGuards.lean",
-      "new_pairs": 3,
-      "total_source_guard_pairs": 57,
-      "expected_reports": 6,
-      "status": "rejected; zero new pairs accepted",
-      "scope": "General-b cover budget inequalities and genuine normalizedFin3-to-Fin2 partial-clone recoloring core.",
-      "R2_H2_solved": false
+      "new_pairs": 6,
+      "no_pending_three_color_dependency": true,
+      "request_commit": "b331d06a4b7cc969bba5c16ebff681c9ff5dde1d",
+      "scope": "Exclusive and integer-weighted requirement lower bounds on actual covers and attained tau; graph-homomorphism injectivity and cardinal bound from adjacency or three-edge paths.",
+      "source_path": "research/math-fleet/workers/w10/runs/20261130T0711Z-color-cover/ColorCoverCertificates.lean",
+      "status": "kernel_checked: all six new source/guard pairs accepted",
+      "total_source_guard_pairs": 60
     },
-    "three_core_rejected_run": {
-      "schema_version": 1,
-      "workflow_run_id": 46387967731,
-      "workflow_commit": "6da4e7a1b1afb4064c385fbd2fce35dfd3d071c5",
-      "artifact_id": 15361726424,
-      "artifact_bytes": 60814,
-      "artifact_sha256": "e86ea75d1531620c3402b6f041259c2795fc131b18920e11cdb4db8397ceae2d",
-      "actual_status": "rejected",
-      "compiler_exit_code": 1,
-      "timed_out": false,
-      "all_manifest_entries_verified": 15,
-      "all_artifact_text_files_preserved": 16,
-      "exact_input_and_assembly_bindings_verified": true,
-      "runtime_and_all_nine_package_pins_unchanged": true,
-      "raw_named_reports": 6,
-      "tainted_reports": 2,
+    "class_barrier_packet": {
+      "R2_H2_solved": false,
+      "accepted54_exact_prefix_preserved": true,
+      "actual_run_id": 46403451397,
+      "expected_reports": 22,
+      "global_consecutive_ratio_lower_bound_claimed": false,
+      "guard_path": "research/math-fleet/workers/w10/runs/20261130T0711Z-color-cover/ColorCoverClassBarrierGuards.lean",
+      "identity": {
+        "guard": {
+          "bytes": 46734,
+          "filename": "ColorCoverClassBarrierGuards.lean",
+          "git_blob": "9aeb728c1edde0c130edf48b65a1092280a9a449",
+          "sha256": "7f3d98b2a1456fc437c6db42337c5db83b2967e8a72df4ab0fe37e9d9feaa595"
+        },
+        "source": {
+          "bytes": 109391,
+          "filename": "ColorCoverClassBarrier.lean",
+          "git_blob": "71299a43f99d47d9f5f76880836f5707a2396872",
+          "sha256": "b539e37c7f24b4dcb7aab7165aca500366ec3a7db028516000d0fd4cfbd90ef8"
+        }
+      },
+      "new_pairs": 11,
+      "no_other_pending_packet_dependency": true,
+      "ordinary_result": "For q=p+k, p,k>0 and the actual-cover/input/cardinal shape: (2^p+1)h_q+2^(p-1)(b+1)+1 <= 2^p*output. A target w*output <= (w+1)*h_q requires w<2^p.",
+      "request_commit": "64886d0c3bf3dadd66f0af4e52e5421bdec827d6",
+      "request_identity": {
+        "actual_reports_expected": 22,
+        "assembled_sha256": "31dce89a43626ac440fe55cc9892200e3c8db53fda0d54ff8d987fcabbe0dd91",
+        "audit_sha256": "5d17bc36cf0590f7a846a35f2b54503be2785f1bcb6928cfcdfad8df50fcc81e",
+        "request_git_blob": "489ae98f7d4ae11ed92881652bad41b324eb874f",
+        "request_sha256": "b61a680a5bd4d99c3c128a68817c89911c26c9af71197f0d09a9c12f7d629be2",
+        "verification_key": "7accf30eecbc5c48064f26ae875156052a2ce4fe84ea939548d075cb3428286a"
+      },
+      "source_path": "research/math-fleet/workers/w10/runs/20261130T0711Z-color-cover/ColorCoverClassBarrier.lean",
+      "status": "rejected whole request: one arithmetic normalization goal; zero accepted additions",
+      "total_source_guard_pairs": 65
+    },
+    "class_barrier_rejected_run": {
+      "R2_H2_solved": false,
       "accepted_new_pairs": 0,
-      "diagnostic": "Fourteen complement-as-type elaboration errors in source/guard and one induced-adjacency endpoint mismatch in the normalized core. Both budget pairs had clean raw reports but no pair is accepted from a failed batch.",
-      "repair": "Spell intended complement subtypes and induced sets explicitly, and expose original adjacency in the core recoloring proof. The mathematical statements are unchanged.",
-      "manifest_sha256": "2cb1ebba3cb8e35921bedcd10c5d7fdfa8e666ba4f8cedfe3a247b36d86f9cf3",
-      "compile_log_sha256": "078e897d450874a36f7637393c03d3c6205b13c98df79894e9a16530e43bb7ca",
-      "result_sha256": "9cc5562eea990773de5b49905009422abcc03b7a0b98d92f2a15db3572270aff",
-      "official_checked": false,
+      "actual_named_reports": 22,
+      "actual_verifier_tests_passed": 28,
+      "artifact_api_digest_size_and_head_matched": true,
+      "artifact_files_preserved": 16,
+      "artifact_id": 15370193065,
+      "artifact_zip_bytes": 66112,
+      "artifact_zip_sha256": "fa9494d84a1ca2ea003a6cbb18f0ca57c8a51cfb80a8ef643ebd0e065ba0108e",
+      "assembled_sha256": "31dce89a43626ac440fe55cc9892200e3c8db53fda0d54ff8d987fcabbe0dd91",
+      "audit_sha256": "5d17bc36cf0590f7a846a35f2b54503be2785f1bcb6928cfcdfad8df50fcc81e",
       "catalog_acceptance": false,
-      "novelty_claimed": false,
-      "R2_H2_solved": false,
-      "actual_adapter_tests_passed": 28
-    },
-    "three_complete_packet": {
-      "identity": {
-        "source": {
-          "bytes": 109404,
-          "sha256": "a37a7cecfdcc691dffd17a9801363c415f38ed1872aa38df7eb2ed6e3587586b",
-          "git_blob": "b7ad071906f312ddf4395d5d917b79f6c78302b8"
+      "compile_log_sha256": "53d2bba7e46bfe092824e6f5fea7648a5b0e48fa4ee49c2a86e53b091d3e8ddc",
+      "compiler_exit_code": 1,
+      "elan_installer_script_sha256": "a620ff1641616222c8d37c54845492004bb84d6877cdbc944dd65c1aa685bf53",
+      "elan_manager_version": "elan 4.5.0 (36ddaff58 2026-11-30)",
+      "elan_manager_version_is_recorded_not_pinned_by_driver": true,
+      "environment_sha256": "b74bfda722641df66901c8e26667904ef1312f796789596253b359c73e49d79b",
+      "errors": [
+        {
+          "column": 61,
+          "diagnostic": "unsolved goals",
+          "line": 3062
+        }
+      ],
+      "evidence_path": "research/math-fleet/workers/w10/runs/20261130T0711Z-color-cover/evidence/46403451397-rejected",
+      "exact_request_source_guard_audit_assembly_bindings_verified": true,
+      "guard_sha256": "7f3d98b2a1456fc437c6db42337c5db83b2967e8a72df4ab0fe37e9d9feaa595",
+      "independent_artifact_audit_pass": true,
+      "manifest_entries_verified": 15,
+      "manifest_sha256": "c75876384a8a37986b7e5231a01a3fe423f1bc53785cc47608d36a4a27bd6e32",
+      "official_checked": false,
+      "pinned_lean_lake_manifest_and_all_nine_packages_verified": true,
+      "raw_evidence_integrity_pass": true,
+      "request_sha256": "b61a680a5bd4d99c3c128a68817c89911c26c9af71197f0d09a9c12f7d629be2",
+      "result_sha256": "acdeadd7aa5460a3fa4d467af70840577ffc8c6568f1543f2f7c8edcc7438f4d",
+      "root_artifact_audit_pass": true,
+      "run_id": "46403451397",
+      "source_sha256": "b539e37c7f24b4dcb7aab7165aca500366ec3a7db028516000d0fd4cfbd90ef8",
+      "status": "rejected",
+      "tainted_reports": [
+        {
+          "axioms": [
+            "propext",
+            "sorryAx",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "name": "MathFleetColorCover.independent_cover_bounded_classes_order_bound"
         },
+        {
+          "axioms": [
+            "propext",
+            "sorryAx",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "name": "MathFleetColorCoverAudit.independent_cover_bounded_classes_order_bound"
+        },
+        {
+          "axioms": [
+            "propext",
+            "sorryAx",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "name": "MathFleetColorCover.independent_cover_target_ratio_requires_many_classes"
+        },
+        {
+          "axioms": [
+            "propext",
+            "sorryAx",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "name": "MathFleetColorCoverAudit.independent_cover_target_ratio_requires_many_classes"
+        }
+      ],
+      "timed_out": false,
+      "verification_key": "7accf30eecbc5c48064f26ae875156052a2ce4fe84ea939548d075cb3428286a",
+      "within_run_environment_bytes_unchanged": true,
+      "workflow_commit": "64886d0c3bf3dadd66f0af4e52e5421bdec827d6"
+    },
+    "class_barrier_repair_packet": {
+      "R2_H2_solved": false,
+      "actual_run_id": 46404855481,
+      "all_65_statements_and_guards_unchanged": true,
+      "expected_reports": 22,
+      "identity": {
         "guard": {
-          "bytes": 45234,
-          "sha256": "d4732e762980496b013a5da9bc192519a032fff5fb6a154a79222a68bd70e595",
-          "git_blob": "17e61e85adf6c49d9d0472df1bfa60d615b587b2"
+          "bytes": 46734,
+          "filename": "ColorCoverClassBarrierGuards.lean",
+          "git_blob": "9aeb728c1edde0c130edf48b65a1092280a9a449",
+          "sha256": "7f3d98b2a1456fc437c6db42337c5db83b2967e8a72df4ab0fe37e9d9feaa595"
+        },
+        "source": {
+          "bytes": 109508,
+          "filename": "ColorCoverClassBarrierRepair.lean",
+          "git_blob": "37bd97e7c8deb20e159443cca9b886dc6d23c01d",
+          "sha256": "062a4c7015bb771fbd8fd5e6ea100ea7d20f120d539103d0167aec04cea2e78c"
         }
       },
-      "source_path": "research/math-fleet/workers/w10/runs/20261130T0711Z-color-cover/ColorCoverThreeComplete.lean",
-      "guard_path": "research/math-fleet/workers/w10/runs/20261130T0711Z-color-cover/ColorCoverThreeCompleteGuards.lean",
-      "status": "rejected actual full62 run; zero new pairs accepted",
-      "new_pairs": 8,
-      "total_source_guard_pairs": 62,
-      "expected_reports": 16,
-      "accepted54_preserved": true,
-      "scope": "General-b construction budget and full actual three-color partial-clone iff, copied-color upper bound, triangle-freeness, and exact four-color criterion.",
-      "R2_H2_solved": false,
-      "source_commit": "c8f5947c8cbce0d45addec9dbe58fadf1f8f9f96",
-      "request_commit": "64c0aa7f820bdbae948000a199297bcc7d06806e",
-      "actual_run_id": 46393531426
+      "new_pairs": 11,
+      "request_commit": "63c23f97db1072a82974ac9a9ae77903b83acc15",
+      "status": "kernel_checked: all eleven source/guard pairs accepted"
     },
-    "witness22_exact_cover": {
-      "status": "complete exact finite proof with independent certificate checks",
-      "path": "research/math-fleet/workers/w10/runs/20261130T0711Z-color-cover/finite-covers/WITNESS22_EXACT_COVER_MINIMUM.md",
-      "input_commit": "d8effeb0081765561a56872267dbde2c8e870aee",
-      "input_git_blob": "fd32c37c435b28f8ea52cbf240649e74e5f2f4bc",
-      "vertices": 22,
-      "edges": 70,
-      "chromatic_number": 5,
-      "exact_tau": 22,
-      "minimum_extension_order": 45,
-      "all_independent_sets": 2995,
-      "maximal_independent_sets": 81,
-      "disjoint_requirement_certificate_rows": 22,
-      "root_four_color_search_nodes": 891,
-      "independent_review": true,
-      "kernel_checked_for_specific_graph": false,
-      "scope": "This fixed base only; arbitrary independent neighborhoods allowed."
+    "compiler_status": "79 distinct helper statements and79 full guards kernel checked; all prepared mathematical statements accepted",
+    "completion_packet": {
+      "R2_H2_solved": false,
+      "actual_run_id": 46374809334,
+      "compiler_status": "rejected on one explicit local-definition unfolding goal; minimal repair reviewed",
+      "expected_actual_reports": 24,
+      "guard_path": "research/math-fleet/workers/w10/runs/20261130T0711Z-color-cover/ColorCoverCompletionGuards.lean",
+      "identity": {
+        "guard": {
+          "bytes": 17912,
+          "git_blob": "e844a006b6b2a51e0f1cbcdd2d530b626c05647c",
+          "sha256": "ec324b3330b1fb66aa3b53e654a3587aafbaa1893a9e3e7e88b0acb918655376"
+        },
+        "source": {
+          "bytes": 49002,
+          "git_blob": "7a52269fd37927d8ff7a3a1cb7df9ef9d107dc0b",
+          "sha256": "8899c8b4cbfff7c1df9798a027cd74c877aa6aebc7d1f92e44ef60794530d538"
+        }
+      },
+      "request_commit": "cc6ee20ac5fe679e84b014fed2b3778f265e06e1",
+      "selected_new_statement_pairs": 12,
+      "source_path": "research/math-fleet/workers/w10/runs/20261130T0711Z-color-cover/ColorCoverCompletion.lean",
+      "source_review": "pass",
+      "total_source_and_guard_pairs": 31
+    },
+    "compression_obstructions": {
+      "R2_H2_solved": false,
+      "commit": "bb2809da9788685aabaf190392c7c267019d011c",
+      "primary_graph_edges": 225,
+      "primary_graph_vertices": 42,
+      "status": "homomorphism, deletion and three-edge modification packets independently checked and published",
+      "three_edge_minimal_cases": 252,
+      "three_edge_modification_pairs_checked": 861,
+      "unbounded_edge_deletion_certificate_status": "author-checked complete861-pair certificate; independent audit in progress"
+    },
+    "density_packet": {
+      "R2_H2_solved": false,
+      "accepted33_preserved": true,
+      "actual_run_id": 46383885139,
+      "catalog_acceptance": false,
+      "compiler_status": "kernel_checked",
+      "expected_actual_reports": 42,
+      "guard_path": "research/math-fleet/workers/w10/runs/20261130T0711Z-color-cover/ColorCoverDensityGuards.lean",
+      "identity": {
+        "guard": {
+          "bytes": 37566,
+          "git_blob": "c04721fbc6fb9ee92d6f27b20ec2a8d7eea5891e",
+          "sha256": "73d09c0c8eac39d763438f87f4a99e1aa7325b24b3fb2a931015b75b0d057969"
+        },
+        "source": {
+          "bytes": 86969,
+          "git_blob": "2598f012f46c8bf369ecf5417d3f6bd57eb8f86c",
+          "sha256": "f75ce6db0127ff748be55d5e25b00a6efa7d25fe0163c0337a56107d02e7906b"
+        }
+      },
+      "official_checked": false,
+      "request_commit": "dfe5a624d34189b99b7e46f9a1c1e0402154f66d",
+      "selected_new_statement_pairs": 21,
+      "source_path": "research/math-fleet/workers/w10/runs/20261130T0711Z-color-cover/ColorCoverDensity.lean",
+      "source_review": "independent pass; exact54 statement and guard preservation reviewed",
+      "total_source_and_guard_pairs": 54
     },
     "finite_cover_gain_chain": {
-      "status": "exact ordinary finite results independently verified",
-      "source_graph_commit": "d8effeb0081765561a56872267dbde2c8e870aee",
-      "source_graph_git_blob": "fd32c37c435b28f8ea52cbf240649e74e5f2f4bc",
+      "R2_H2_solved": false,
+      "actual_44_43_42_graphs_triangle_free_and_exactly_six_chromatic": true,
+      "catalog_acceptance": false,
+      "finite_search_space_exclusion": {
+        "all_have_checked_literal_five_colorings": true,
+        "candidates": 741,
+        "fixed_first_classes": [
+          [
+            16,
+            17
+          ],
+          [
+            10,
+            11
+          ]
+        ],
+        "other_covers_not_excluded": true,
+        "third_class_sizes": [
+          3,
+          4
+        ]
+      },
+      "global_six_chromatic_minimum_claimed": false,
+      "independent_complete_five_coloring_rejection_nodes": [
+        4353737,
+        3179737,
+        4946273
+      ],
+      "independent_subset_counts": [
+        2995,
+        4953,
+        8962,
+        14120
+      ],
+      "novelty_claimed": false,
+      "official_checked": false,
+      "proofs": [
+        "research/math-fleet/workers/w10/runs/20261130T0711Z-color-cover/finite-covers/WITNESS23_EXACT_COVER_GAIN.md",
+        "research/math-fleet/workers/w10/runs/20261130T0711Z-color-cover/finite-covers/WITNESS24_TWO_CLASS_COVER_GAIN.md",
+        "research/math-fleet/workers/w10/runs/20261130T0711Z-color-cover/finite-covers/WITNESS25_THREE_CLASS_COVER_GAIN.md"
+      ],
       "rows": [
         {
           "base_vertices": 22,
@@ -1251,18 +601,17 @@
           "minimum_extension_order": 45
         },
         {
-          "base_vertices": 23,
           "added_neighborhoods": [
             [
               16,
               17
             ]
           ],
+          "base_vertices": 23,
           "exact_tau": 20,
           "minimum_extension_order": 44
         },
         {
-          "base_vertices": 24,
           "added_neighborhoods": [
             [
               16,
@@ -1273,11 +622,11 @@
               11
             ]
           ],
+          "base_vertices": 24,
           "exact_tau": 18,
           "minimum_extension_order": 43
         },
         {
-          "base_vertices": 25,
           "added_neighborhoods": [
             [
               16,
@@ -1292,213 +641,101 @@
               8
             ]
           ],
+          "base_vertices": 25,
           "exact_tau": 16,
           "minimum_extension_order": 42
         }
       ],
-      "unrestricted_independent_cover_minima": true,
-      "independent_subset_counts": [
-        2995,
-        4953,
-        8962,
-        14120
-      ],
-      "actual_44_43_42_graphs_triangle_free_and_exactly_six_chromatic": true,
-      "independent_complete_five_coloring_rejection_nodes": [
-        4353737,
-        3179737,
-        4946273
-      ],
-      "finite_search_space_exclusion": {
-        "fixed_first_classes": [
-          [
-            16,
-            17
-          ],
-          [
-            10,
-            11
-          ]
-        ],
-        "third_class_sizes": [
-          3,
-          4
-        ],
-        "candidates": 741,
-        "all_have_checked_literal_five_colorings": true,
-        "other_covers_not_excluded": true
-      },
+      "source_graph_commit": "d8effeb0081765561a56872267dbde2c8e870aee",
+      "source_graph_git_blob": "fd32c37c435b28f8ea52cbf240649e74e5f2f4bc",
       "specific_graphs_kernel_checked": false,
-      "global_six_chromatic_minimum_claimed": false,
+      "status": "exact ordinary finite results independently verified",
+      "unrestricted_independent_cover_minima": true
+    },
+    "first_rejected_run": {
+      "R2_H2_solved": false,
+      "accepted_new_statement_pairs": 0,
+      "actual_adapter_tests_passed": 28,
+      "actual_status": "rejected",
+      "all_15_manifest_entries_verified": true,
+      "artifact_bytes": 31558,
+      "artifact_id": 15355104873,
+      "artifact_sha256": "161cb19896210f849480d44b6fe6c434e2737872fcc9d37a49e8610f9e177763",
+      "artifact_url": "https://github.com/tharunekam/open-math-agents/actions/runs/46372381553/artifacts/15355104873",
+      "catalog_acceptance": false,
+      "compiler_exit_code": 1,
+      "diagnostic": "Single elaboration error at assembled.lean:922:4 in independent_cover_card; downstream dependent reports contain sorryAx.",
+      "exact_request_source_guard_audit_assembly_bindings_verified": true,
       "novelty_claimed": false,
       "official_checked": false,
-      "catalog_acceptance": false,
-      "R2_H2_solved": false,
-      "proofs": [
-        "research/math-fleet/workers/w10/runs/20261130T0711Z-color-cover/finite-covers/WITNESS23_EXACT_COVER_GAIN.md",
-        "research/math-fleet/workers/w10/runs/20261130T0711Z-color-cover/finite-covers/WITNESS24_TWO_CLASS_COVER_GAIN.md",
-        "research/math-fleet/workers/w10/runs/20261130T0711Z-color-cover/finite-covers/WITNESS25_THREE_CLASS_COVER_GAIN.md"
-      ]
+      "raw_named_axiom_reports": 12,
+      "repair": "Delete only the unnecessary adjacency-goal change before the equivalence simp step.",
+      "reproduction": "The original exact input files are bound in provenance.json and retained at their immutable Git commits. SHA256SUMS is the original downloaded artifact manifest, including the files not duplicated in this evidence directory.",
+      "runtime_and_all_nine_pinned_packages_unchanged": true,
+      "schema_version": 1,
+      "source_commit": "08424d1a15011fbbe40b53476d4354cd30b25f01",
+      "tainted_reports": 6,
+      "workflow_commit": "8166366fcea068f0c62b2865dc90bd7c0be95e35",
+      "workflow_run_id": 46372381553
     },
-    "three_complete_rejected_run": {
-      "status": "rejected",
-      "raw_evidence_integrity_pass": true,
-      "run_id": "46393531426",
-      "workflow_commit": "64c0aa7f820bdbae948000a199297bcc7d06806e",
-      "artifact_zip_sha256": "3c94415cae6ce5bf3a3aa258a94b0be15e62769283997e9e9c5db42b29dd8b18",
-      "artifact_zip_bytes": 67051,
-      "manifest_entries_verified": 15,
-      "artifact_files_preserved": 16,
-      "exact_request_source_guard_audit_assembly_bindings_verified": true,
-      "actual_runtime_and_all_nine_package_pins_unchanged": true,
-      "request_sha256": "4b58fae190edef4d23233eb7f093fe54e66707cc7d27402fa82a3aee4f4fb6ff",
-      "verification_key": "65f17a53d5b17d1138f2f58e6a2160d206a16890eda7d8f7e249538077c51a29",
-      "source_sha256": "a37a7cecfdcc691dffd17a9801363c415f38ed1872aa38df7eb2ed6e3587586b",
-      "guard_sha256": "d4732e762980496b013a5da9bc192519a032fff5fb6a154a79222a68bd70e595",
-      "audit_sha256": "504d3e7ac94ae7273c6a5b508b41e7e92749da4392e72af48305f3c620bcc58e",
-      "assembled_sha256": "893f86a05babd1859eca6bd09729c649db2aa8ca52f9a43197426d141c0dd473",
-      "manifest_sha256": "9084abc64a0f4cedd86e191233a395745b98abea1a8ca436da6bb52792eb1694",
-      "compile_log_sha256": "5105d506161cb4f038e1ce4609c9c346325213111c9e04b4b5d36d1355e820dd",
-      "result_sha256": "178894f5fe18e100e616b8c472b996712bd4428e2c104881e79127d56b03991f",
-      "compiler_exit_code": 1,
-      "timed_out": false,
-      "actual_named_reports": 16,
-      "tainted_reports": [
-        {
-          "name": "MathFleetColorCover.partial_clone_three_extension_of_colors",
-          "axioms": [
-            "propext",
-            "sorryAx",
-            "Classical.choice",
-            "Quot.sound"
-          ]
-        },
-        {
-          "name": "MathFleetColorCoverAudit.partial_clone_three_extension_of_colors",
-          "axioms": [
-            "propext",
-            "sorryAx",
-            "Classical.choice",
-            "Quot.sound"
-          ]
-        },
-        {
-          "name": "MathFleetColorCover.partial_clone_colorable_three_iff",
-          "axioms": [
-            "propext",
-            "sorryAx",
-            "Classical.choice",
-            "Quot.sound"
-          ]
-        },
-        {
-          "name": "MathFleetColorCoverAudit.partial_clone_colorable_three_iff",
-          "axioms": [
-            "propext",
-            "sorryAx",
-            "Classical.choice",
-            "Quot.sound"
-          ]
-        },
-        {
-          "name": "MathFleetColorCover.partial_clone_chromaticNumber_four_iff",
-          "axioms": [
-            "propext",
-            "sorryAx",
-            "Classical.choice",
-            "Quot.sound"
-          ]
-        },
-        {
-          "name": "MathFleetColorCoverAudit.partial_clone_chromaticNumber_four_iff",
-          "axioms": [
-            "propext",
-            "sorryAx",
-            "Classical.choice",
-            "Quot.sound"
-          ]
-        }
-      ],
-      "errors": [
-        {
-          "line": 2909,
-          "column": 24,
-          "diagnostic": "unsolved goals"
-        },
-        {
-          "line": 3171,
-          "column": 6,
-          "diagnostic": "Tactic `rewrite` failed: Did not find an occurrence of the pattern"
-        }
-      ],
-      "accepted_new_pairs": 0,
-      "official_checked": false,
-      "catalog_acceptance": false,
-      "R2_H2_solved": false,
-      "artifact_id": 15364983441,
-      "actual_adapter_tests_passed": 28
-    },
-    "three_repair_packet": {
-      "identity": {
-        "source": {
-          "bytes": 109389,
-          "sha256": "0af5961e5eba7a74419859c86b54fc3503a3d7f308511debeb372570e1c5c654",
-          "git_blob": "23f14c1a20abe1e44bac44c1989e475650785569"
-        },
-        "guard": {
-          "bytes": 45234,
-          "sha256": "d4732e762980496b013a5da9bc192519a032fff5fb6a154a79222a68bd70e595",
-          "git_blob": "17e61e85adf6c49d9d0472df1bfa60d615b587b2"
-        }
-      },
-      "source_path": "research/math-fleet/workers/w10/runs/20261130T0711Z-color-cover/ColorCoverThreeRepair.lean",
-      "guard_path": "research/math-fleet/workers/w10/runs/20261130T0711Z-color-cover/ColorCoverThreeCompleteGuards.lean",
-      "guard_commit": "c8f5947c8cbce0d45addec9dbe58fadf1f8f9f96",
-      "status": "rejected whole request; zero accepted additions; one cast-normalization diagnostic remains",
-      "new_pairs": 8,
-      "total_source_guard_pairs": 62,
-      "expected_reports": 16,
-      "statements_and_guards_unchanged": true,
-      "accepted54_preserved": true,
-      "R2_H2_solved": false,
-      "source_commit": "0e8625fc5d1f0fe4be80de26948726545f212ec8",
-      "request_commit": "66c17400667428c4269fb8fb8cb08c2da2ad1756",
-      "actual_run_id": 46396129722
-    },
-    "certificate_packet": {
-      "identity": {
-        "source": {
-          "bytes": 96731,
-          "sha256": "36b89ebca4e3063dcb5b49f388594004000d81d4690df5575802c04647f47701",
-          "git_blob": "3a654368241386059e87a00160788c2d11a183c1",
-          "theorems": 60
-        },
-        "guard": {
-          "bytes": 44048,
-          "sha256": "28d9968cf9626d407eac6f8d18ff93b259cbc987dd60e41b6280887ee658944a",
-          "git_blob": "06304f92a0fd3717f02a0e8d6e6f1eef1d9159f8",
-          "theorems": 60
-        }
-      },
-      "source_path": "research/math-fleet/workers/w10/runs/20261130T0711Z-color-cover/ColorCoverCertificates.lean",
-      "guard_path": "research/math-fleet/workers/w10/runs/20261130T0711Z-color-cover/ColorCoverCertificatesGuards.lean",
-      "new_pairs": 6,
-      "expected_reports": 12,
-      "total_source_guard_pairs": 60,
-      "status": "kernel_checked: all six new source/guard pairs accepted",
-      "accepted54_exact_prefix_preserved": true,
-      "no_pending_three_color_dependency": true,
-      "scope": "Exclusive and integer-weighted requirement lower bounds on actual covers and attained tau; graph-homomorphism injectivity and cardinal bound from adjacency or three-edge paths.",
-      "finite_certificate_instances_kernel_checked": false,
-      "R2_H2_solved": false,
-      "request_commit": "b331d06a4b7cc969bba5c16ebff681c9ff5dde1d",
-      "actual_run_id": 46396603621
-    },
+    "first_six_verification_run": 46372381553,
     "fourth_addition_exact_boundaries": {
-      "status": "complete ordinary finite proofs independently verified",
-      "base_vertices": 26,
-      "base_edges": 78,
+      "R2_H2_solved": false,
+      "all_independent_sets_allowed": true,
+      "all_upper_graphs_exactly_six_chromatic": true,
       "base_chromatic_number": 5,
+      "base_edges": 78,
+      "base_vertices": 26,
+      "cases": [
+        {
+          "exact_tau": 15,
+          "extension_edges": 230,
+          "extension_vertices": 42,
+          "fourth": [
+            13,
+            19
+          ],
+          "independent_subsets": 20840,
+          "lower_certificate": "15 mutually exclusive requirements"
+        },
+        {
+          "exact_tau": 15,
+          "extension_edges": 228,
+          "extension_vertices": 42,
+          "fourth": [
+            12,
+            18
+          ],
+          "independent_subsets": 20376,
+          "weighted_capacity": 29,
+          "weighted_rows": 61,
+          "weighted_total": 427
+        },
+        {
+          "exact_tau": 16,
+          "extension_edges": 234,
+          "extension_vertices": 43,
+          "fourth": [
+            5,
+            14
+          ],
+          "independent_subsets": 22768,
+          "weighted_capacity": 841,
+          "weighted_rows": 67,
+          "weighted_total": 13080
+        },
+        {
+          "exact_tau": 16,
+          "extension_edges": 237,
+          "extension_vertices": 43,
+          "fourth": [
+            9,
+            19
+          ],
+          "independent_subsets": 21560,
+          "lower_certificate": "16 mutually exclusive requirements"
+        }
+      ],
       "fixed_previous_neighborhoods": [
         [
           16,
@@ -1513,450 +750,88 @@
           8
         ]
       ],
-      "cases": [
-        {
-          "fourth": [
-            13,
-            19
-          ],
-          "exact_tau": 15,
-          "extension_vertices": 42,
-          "extension_edges": 230,
-          "independent_subsets": 20840,
-          "lower_certificate": "15 mutually exclusive requirements"
-        },
-        {
-          "fourth": [
-            12,
-            18
-          ],
-          "exact_tau": 15,
-          "extension_vertices": 42,
-          "extension_edges": 228,
-          "independent_subsets": 20376,
-          "weighted_total": 427,
-          "weighted_capacity": 29,
-          "weighted_rows": 61
-        },
-        {
-          "fourth": [
-            5,
-            14
-          ],
-          "exact_tau": 16,
-          "extension_vertices": 43,
-          "extension_edges": 234,
-          "independent_subsets": 22768,
-          "weighted_total": 13080,
-          "weighted_capacity": 841,
-          "weighted_rows": 67
-        },
-        {
-          "fourth": [
-            9,
-            19
-          ],
-          "exact_tau": 16,
-          "extension_vertices": 43,
-          "extension_edges": 237,
-          "independent_subsets": 21560,
-          "lower_certificate": "16 mutually exclusive requirements"
-        }
-      ],
-      "all_independent_sets_allowed": true,
-      "independent_exact_integer_capacity_checks": true,
-      "independent_complete_five_color_rejection": true,
-      "all_upper_graphs_exactly_six_chromatic": true,
-      "specific_graphs_kernel_checked": false,
-      "R2_H2_solved": false,
       "global_minimum_claimed": false,
+      "independent_complete_five_color_rejection": true,
+      "independent_exact_integer_capacity_checks": true,
+      "independent_review": "research/math-fleet/workers/w10/runs/20261130T0711Z-color-cover/finite-covers/FOURTH_ADDITION_INDEPENDENT_REVIEW.json",
       "report": "research/math-fleet/workers/w10/runs/20261130T0711Z-color-cover/finite-covers/FOURTH_ADDITION_EXACT_BOUNDARIES.md",
-      "independent_review": "research/math-fleet/workers/w10/runs/20261130T0711Z-color-cover/finite-covers/FOURTH_ADDITION_INDEPENDENT_REVIEW.json"
+      "specific_graphs_kernel_checked": false,
+      "status": "complete ordinary finite proofs independently verified"
     },
-    "class_barrier_packet": {
-      "identity": {
-        "source": {
-          "filename": "ColorCoverClassBarrier.lean",
-          "bytes": 109391,
-          "sha256": "b539e37c7f24b4dcb7aab7165aca500366ec3a7db028516000d0fd4cfbd90ef8",
-          "git_blob": "71299a43f99d47d9f5f76880836f5707a2396872"
-        },
-        "guard": {
-          "filename": "ColorCoverClassBarrierGuards.lean",
-          "bytes": 46734,
-          "sha256": "7f3d98b2a1456fc437c6db42337c5db83b2967e8a72df4ab0fe37e9d9feaa595",
-          "git_blob": "9aeb728c1edde0c130edf48b65a1092280a9a449"
-        }
-      },
-      "source_path": "research/math-fleet/workers/w10/runs/20261130T0711Z-color-cover/ColorCoverClassBarrier.lean",
-      "guard_path": "research/math-fleet/workers/w10/runs/20261130T0711Z-color-cover/ColorCoverClassBarrierGuards.lean",
-      "new_pairs": 11,
-      "expected_reports": 22,
-      "total_source_guard_pairs": 65,
-      "status": "rejected whole request: one arithmetic normalization goal; zero accepted additions",
-      "accepted54_exact_prefix_preserved": true,
-      "no_other_pending_packet_dependency": true,
-      "ordinary_result": "For q=p+k, p,k>0 and the actual-cover/input/cardinal shape: (2^p+1)h_q+2^(p-1)(b+1)+1 <= 2^p*output. A target w*output <= (w+1)*h_q requires w<2^p.",
-      "R2_H2_solved": false,
-      "global_consecutive_ratio_lower_bound_claimed": false,
-      "request_commit": "64886d0c3bf3dadd66f0af4e52e5421bdec827d6",
-      "request_identity": {
-        "request_sha256": "b61a680a5bd4d99c3c128a68817c89911c26c9af71197f0d09a9c12f7d629be2",
-        "request_git_blob": "489ae98f7d4ae11ed92881652bad41b324eb874f",
-        "verification_key": "7accf30eecbc5c48064f26ae875156052a2ce4fe84ea939548d075cb3428286a",
-        "audit_sha256": "5d17bc36cf0590f7a846a35f2b54503be2785f1bcb6928cfcdfad8df50fcc81e",
-        "assembled_sha256": "31dce89a43626ac440fe55cc9892200e3c8db53fda0d54ff8d987fcabbe0dd91",
-        "actual_reports_expected": 22
-      },
-      "actual_run_id": 46403451397
-    },
-    "accepted60": {
-      "status": "kernel_checked",
-      "raw_evidence_integrity_pass": true,
-      "run_id": "46396603621",
-      "workflow_commit": "b331d06a4b7cc969bba5c16ebff681c9ff5dde1d",
-      "artifact_zip_sha256": "2b26cc7ccf7241106cae31be4bfaaee4bcfcf76afee5291d8a79a75798de1bd9",
-      "artifact_zip_bytes": 61601,
-      "manifest_entries_verified": 16,
-      "artifact_files_preserved": 17,
-      "exact_request_source_guard_audit_assembly_bindings_verified": true,
-      "within_run_environment_bytes_unchanged": true,
-      "pinned_lean_lake_manifest_and_all_nine_packages_verified": true,
-      "environment_sha256": "b74bfda722641df66901c8e26667904ef1312f796789596253b359c73e49d79b",
-      "elan_manager_version": "elan 4.5.0 (36ddaff58 2026-11-30)",
-      "elan_manager_version_is_recorded_not_pinned_by_driver": true,
-      "elan_installer_script_sha256": "a620ff1641616222c8d37c54845492004bb84d6877cdbc944dd65c1aa685bf53",
-      "request_sha256": "3f2a706b6469940a2c455567c6005126b6d5253e6b02bbeffa3c46faf0b4cb5f",
-      "verification_key": "4da97b063dfdfb5766867846ed5e1bf15b115327dd38aae2f8bb1baf1ae73d83",
-      "source_sha256": "36b89ebca4e3063dcb5b49f388594004000d81d4690df5575802c04647f47701",
-      "guard_sha256": "28d9968cf9626d407eac6f8d18ff93b259cbc987dd60e41b6280887ee658944a",
-      "audit_sha256": "61f9242da44cb47116fabf949f4c039d6a5ac7917db3b46929409c26ecc786fe",
-      "assembled_sha256": "d9a4c58358bbf5569a230a4014f964f623a17634b5bd427df2cef8b6b7ca2bf9",
-      "manifest_sha256": "73a5c69bb70c912092d0d3372a020c2c27aa3406bad8b7d74c43a3af1f5a21b2",
-      "compile_log_sha256": "491e0a6ba347f34f8857d563723b2d84b5655982ffe3dad6c48013ee2a3f504c",
-      "result_sha256": "dc680d0a9c9a0ca84ab94d810d58c393736514cb6849971d64423a63189de556",
-      "compiler_exit_code": 0,
-      "timed_out": false,
-      "actual_named_reports": 12,
-      "tainted_reports": [],
-      "errors": [],
-      "accepted_new_pairs": 6,
-      "official_checked": false,
-      "catalog_acceptance": false,
-      "R2_H2_solved": false,
-      "artifact_id": 15370375024,
-      "artifact_api_digest_size_and_head_matched": true,
-      "prior_accepted_pairs": 54,
-      "new_accepted_pairs": 6,
-      "total_distinct_checked_statement_pairs": 60,
-      "root_artifact_audit_pass": true,
-      "independent_artifact_audit_pass": true,
-      "actual_verifier_tests_passed": 28,
-      "evidence_path": "research/math-fleet/workers/w10/runs/20261130T0711Z-color-cover/evidence/46396603621-kernel-checked"
-    },
-    "three_repair_rejected_run": {
-      "status": "rejected",
-      "raw_evidence_integrity_pass": true,
-      "run_id": "46396129722",
-      "workflow_commit": "66c17400667428c4269fb8fb8cb08c2da2ad1756",
-      "artifact_zip_sha256": "d3cc9ebd2c63b89e29a1fa19717ebaac0e80954afbd406d968dac4308849fb75",
-      "artifact_zip_bytes": 66572,
-      "manifest_entries_verified": 15,
-      "artifact_files_preserved": 16,
-      "exact_request_source_guard_audit_assembly_bindings_verified": true,
-      "within_run_environment_bytes_unchanged": true,
-      "pinned_lean_lake_manifest_and_all_nine_packages_verified": true,
-      "environment_sha256": "b74bfda722641df66901c8e26667904ef1312f796789596253b359c73e49d79b",
-      "elan_manager_version": "elan 4.5.0 (36ddaff58 2026-11-30)",
-      "elan_manager_version_is_recorded_not_pinned_by_driver": true,
-      "elan_installer_script_sha256": "a620ff1641616222c8d37c54845492004bb84d6877cdbc944dd65c1aa685bf53",
-      "request_sha256": "e1c8c878470afc7f802fe41175fd10668a573d027ab11f51365ea976425f1f1c",
-      "verification_key": "f5f8baa2e8312ea0145ccfd84c0623d3845e8be0bf319d80b373db3fc879cf39",
-      "source_sha256": "0af5961e5eba7a74419859c86b54fc3503a3d7f308511debeb372570e1c5c654",
-      "guard_sha256": "d4732e762980496b013a5da9bc192519a032fff5fb6a154a79222a68bd70e595",
-      "audit_sha256": "504d3e7ac94ae7273c6a5b508b41e7e92749da4392e72af48305f3c620bcc58e",
-      "assembled_sha256": "b8b4828338ee9374109874b16af03dcd33c42d97835566b16d1752dfa80d3af9",
-      "manifest_sha256": "53a8cb3aa2d112a67587b6b132df811d4b2a682a2d0057f6db0f509867ed3d07",
-      "compile_log_sha256": "9eadc093240f3f94100c6af790cda2fd245c8afd4e417a5ec476ae8f3ca1e7cf",
-      "result_sha256": "191b82ba5406b8b7d85704396bcdd82da1e6f38a84df77dd45d226e6f60e4a59",
-      "compiler_exit_code": 1,
-      "timed_out": false,
-      "actual_named_reports": 16,
-      "tainted_reports": [
-        {
-          "name": "MathFleetColorCover.partial_clone_chromaticNumber_four_iff",
-          "axioms": [
-            "propext",
-            "sorryAx",
-            "Classical.choice",
-            "Quot.sound"
-          ]
-        },
-        {
-          "name": "MathFleetColorCoverAudit.partial_clone_chromaticNumber_four_iff",
-          "axioms": [
-            "propext",
-            "sorryAx",
-            "Classical.choice",
-            "Quot.sound"
-          ]
-        }
-      ],
-      "errors": [
-        {
-          "line": 3171,
-          "column": 6,
-          "diagnostic": "Tactic `rewrite` failed: Did not find an occurrence of the pattern"
-        }
-      ],
-      "accepted_new_pairs": 0,
-      "official_checked": false,
-      "catalog_acceptance": false,
-      "R2_H2_solved": false,
-      "artifact_id": 15368838517,
-      "artifact_api_digest_size_and_head_matched": true,
-      "evidence_path": "research/math-fleet/workers/w10/runs/20261130T0711Z-color-cover/evidence/46396129722-rejected"
-    },
-    "three_cast_repair_packet": {
-      "identity": {
-        "source": {
-          "filename": "ColorCoverThreeCastRepair.lean",
-          "bytes": 109651,
-          "sha256": "3de63937e828afcb8e450c347baa4b4ab715ac0637d2dbb1578506dbaa66fb44",
-          "git_blob": "04b33c3a8ace308f3d67b55499339b95fd5e2ce0"
-        },
-        "guard": {
-          "filename": "ColorCoverThreeCompleteGuards.lean",
-          "bytes": 45234,
-          "sha256": "d4732e762980496b013a5da9bc192519a032fff5fb6a154a79222a68bd70e595",
-          "git_blob": "17e61e85adf6c49d9d0472df1bfa60d615b587b2"
-        }
-      },
-      "status": "kernel_checked: all eight source/guard pairs accepted",
-      "new_pairs": 8,
-      "expected_reports": 16,
-      "theorem_statements_and_full_guards_unchanged": true,
-      "accepted54_exact_prefix_preserved": true,
-      "R2_H2_solved": false,
-      "request_commit": "681981755ce8b4a4951979515d7d07fadf1f75dd",
-      "actual_run_id": 46403830136
-    },
-    "class_barrier_rejected_run": {
-      "status": "rejected",
-      "raw_evidence_integrity_pass": true,
-      "run_id": "46403451397",
-      "workflow_commit": "64886d0c3bf3dadd66f0af4e52e5421bdec827d6",
-      "artifact_zip_sha256": "fa9494d84a1ca2ea003a6cbb18f0ca57c8a51cfb80a8ef643ebd0e065ba0108e",
-      "artifact_zip_bytes": 66112,
-      "manifest_entries_verified": 15,
-      "artifact_files_preserved": 16,
-      "exact_request_source_guard_audit_assembly_bindings_verified": true,
-      "within_run_environment_bytes_unchanged": true,
-      "pinned_lean_lake_manifest_and_all_nine_packages_verified": true,
-      "environment_sha256": "b74bfda722641df66901c8e26667904ef1312f796789596253b359c73e49d79b",
-      "elan_manager_version": "elan 4.5.0 (36ddaff58 2026-11-30)",
-      "elan_manager_version_is_recorded_not_pinned_by_driver": true,
-      "elan_installer_script_sha256": "a620ff1641616222c8d37c54845492004bb84d6877cdbc944dd65c1aa685bf53",
-      "request_sha256": "b61a680a5bd4d99c3c128a68817c89911c26c9af71197f0d09a9c12f7d629be2",
-      "verification_key": "7accf30eecbc5c48064f26ae875156052a2ce4fe84ea939548d075cb3428286a",
-      "source_sha256": "b539e37c7f24b4dcb7aab7165aca500366ec3a7db028516000d0fd4cfbd90ef8",
-      "guard_sha256": "7f3d98b2a1456fc437c6db42337c5db83b2967e8a72df4ab0fe37e9d9feaa595",
-      "audit_sha256": "5d17bc36cf0590f7a846a35f2b54503be2785f1bcb6928cfcdfad8df50fcc81e",
-      "assembled_sha256": "31dce89a43626ac440fe55cc9892200e3c8db53fda0d54ff8d987fcabbe0dd91",
-      "manifest_sha256": "c75876384a8a37986b7e5231a01a3fe423f1bc53785cc47608d36a4a27bd6e32",
-      "compile_log_sha256": "53d2bba7e46bfe092824e6f5fea7648a5b0e48fa4ee49c2a86e53b091d3e8ddc",
-      "result_sha256": "acdeadd7aa5460a3fa4d467af70840577ffc8c6568f1543f2f7c8edcc7438f4d",
-      "compiler_exit_code": 1,
-      "timed_out": false,
-      "actual_named_reports": 22,
-      "tainted_reports": [
-        {
-          "name": "MathFleetColorCover.independent_cover_bounded_classes_order_bound",
-          "axioms": [
-            "propext",
-            "sorryAx",
-            "Classical.choice",
-            "Quot.sound"
-          ]
-        },
-        {
-          "name": "MathFleetColorCoverAudit.independent_cover_bounded_classes_order_bound",
-          "axioms": [
-            "propext",
-            "sorryAx",
-            "Classical.choice",
-            "Quot.sound"
-          ]
-        },
-        {
-          "name": "MathFleetColorCover.independent_cover_target_ratio_requires_many_classes",
-          "axioms": [
-            "propext",
-            "sorryAx",
-            "Classical.choice",
-            "Quot.sound"
-          ]
-        },
-        {
-          "name": "MathFleetColorCoverAudit.independent_cover_target_ratio_requires_many_classes",
-          "axioms": [
-            "propext",
-            "sorryAx",
-            "Classical.choice",
-            "Quot.sound"
-          ]
-        }
-      ],
-      "errors": [
-        {
-          "line": 3062,
-          "column": 61,
-          "diagnostic": "unsolved goals"
-        }
-      ],
-      "accepted_new_pairs": 0,
-      "official_checked": false,
-      "catalog_acceptance": false,
-      "R2_H2_solved": false,
-      "artifact_id": 15370193065,
-      "artifact_api_digest_size_and_head_matched": true,
-      "actual_verifier_tests_passed": 28,
-      "root_artifact_audit_pass": true,
-      "independent_artifact_audit_pass": true,
-      "evidence_path": "research/math-fleet/workers/w10/runs/20261130T0711Z-color-cover/evidence/46403451397-rejected"
-    },
-    "class_barrier_repair_packet": {
-      "identity": {
-        "source": {
-          "filename": "ColorCoverClassBarrierRepair.lean",
-          "bytes": 109508,
-          "sha256": "062a4c7015bb771fbd8fd5e6ea100ea7d20f120d539103d0167aec04cea2e78c",
-          "git_blob": "37bd97e7c8deb20e159443cca9b886dc6d23c01d"
-        },
-        "guard": {
-          "filename": "ColorCoverClassBarrierGuards.lean",
-          "bytes": 46734,
-          "sha256": "7f3d98b2a1456fc437c6db42337c5db83b2967e8a72df4ab0fe37e9d9feaa595",
-          "git_blob": "9aeb728c1edde0c130edf48b65a1092280a9a449"
-        }
-      },
-      "status": "kernel_checked: all eleven source/guard pairs accepted",
-      "new_pairs": 11,
-      "expected_reports": 22,
-      "all_65_statements_and_guards_unchanged": true,
-      "R2_H2_solved": false,
-      "request_commit": "63c23f97db1072a82974ac9a9ae77903b83acc15",
-      "actual_run_id": 46404855481
-    },
-    "accepted68": {
-      "status": "kernel_checked",
-      "raw_evidence_integrity_pass": true,
-      "run_id": "46403830136",
-      "workflow_commit": "681981755ce8b4a4951979515d7d07fadf1f75dd",
-      "artifact_zip_sha256": "84d261b25f60eb141ecbb55e387cdc7d31c34c8592b79fbbc94fb19a131bd9a0",
-      "artifact_zip_bytes": 67329,
-      "manifest_entries_verified": 16,
-      "artifact_files_preserved": 17,
-      "exact_request_source_guard_audit_assembly_bindings_verified": true,
-      "within_run_environment_bytes_unchanged": true,
-      "pinned_lean_lake_manifest_and_all_nine_packages_verified": true,
-      "environment_sha256": "b74bfda722641df66901c8e26667904ef1312f796789596253b359c73e49d79b",
-      "elan_manager_version": "elan 4.5.0 (36ddaff58 2026-11-30)",
-      "elan_manager_version_is_recorded_not_pinned_by_driver": true,
-      "elan_installer_script_sha256": "a620ff1641616222c8d37c54845492004bb84d6877cdbc944dd65c1aa685bf53",
-      "request_sha256": "cdda3c2f51d6c0278832d841c3102aef47435c87e0be6fe96cf8b5818b75f78a",
-      "verification_key": "c5812478ac46b2626ead7019474ea7dcf45e5f57980c272db0b52a7c86036ea2",
-      "source_sha256": "3de63937e828afcb8e450c347baa4b4ab715ac0637d2dbb1578506dbaa66fb44",
-      "guard_sha256": "d4732e762980496b013a5da9bc192519a032fff5fb6a154a79222a68bd70e595",
-      "audit_sha256": "504d3e7ac94ae7273c6a5b508b41e7e92749da4392e72af48305f3c620bcc58e",
-      "assembled_sha256": "b2913ffe089f3834e1ee2cb692f73a6eb8ed0ab024ea37d88b4d3af946423610",
-      "manifest_sha256": "42673d0cf26d5584666b34c25ae3efd1a8a051f0faf906b0025cd3b3cf65b77d",
-      "compile_log_sha256": "04c3c84a529b7ba528dee8caa005c6c2f3089f53ef76c69decbaf8a3163152ed",
-      "result_sha256": "7e8094a7e33c3d617caef7432d057ba47c79ebe7294f84bd280fa801c29f594a",
-      "compiler_exit_code": 0,
-      "timed_out": false,
-      "actual_named_reports": 16,
-      "tainted_reports": [],
-      "errors": [],
-      "accepted_new_pairs": 8,
-      "official_checked": false,
-      "catalog_acceptance": false,
-      "R2_H2_solved": false,
-      "artifact_id": 15370838006,
-      "artifact_api_digest_size_and_head_matched": true,
-      "actual_verifier_tests_passed": 28,
-      "prior_accepted_pairs": 60,
-      "total_distinct_checked_statement_pairs": 68,
-      "root_artifact_audit_pass": true,
-      "independent_artifact_audit_pass": true,
-      "evidence_path": "research/math-fleet/workers/w10/runs/20261130T0711Z-color-cover/evidence/46403830136-kernel-checked"
-    },
-    "accepted79": {
-      "status": "kernel_checked",
-      "raw_evidence_integrity_pass": true,
-      "run_id": "46404855481",
-      "workflow_commit": "63c23f97db1072a82974ac9a9ae77903b83acc15",
-      "artifact_zip_sha256": "f1d165f4858bb09673c7bb6ead6ed8c5bc32851fea3641982e9e1cded26ae8f1",
-      "artifact_zip_bytes": 67124,
-      "manifest_entries_verified": 16,
-      "artifact_files_preserved": 17,
-      "exact_request_source_guard_audit_assembly_bindings_verified": true,
-      "within_run_environment_bytes_unchanged": true,
-      "pinned_lean_lake_manifest_and_all_nine_packages_verified": true,
-      "environment_sha256": "b74bfda722641df66901c8e26667904ef1312f796789596253b359c73e49d79b",
-      "elan_manager_version": "elan 4.5.0 (36ddaff58 2026-11-30)",
-      "elan_manager_version_is_recorded_not_pinned_by_driver": true,
-      "elan_installer_script_sha256": "a620ff1641616222c8d37c54845492004bb84d6877cdbc944dd65c1aa685bf53",
-      "request_sha256": "1884815720b522d23b79a5588d87d72fbb49f33dd839125495b1cd070576145c",
-      "verification_key": "f36dcc2c4be2ff8db336287c7a5774219984716ed89b4110f94d8ff3571bd824",
-      "source_sha256": "062a4c7015bb771fbd8fd5e6ea100ea7d20f120d539103d0167aec04cea2e78c",
-      "guard_sha256": "7f3d98b2a1456fc437c6db42337c5db83b2967e8a72df4ab0fe37e9d9feaa595",
-      "audit_sha256": "5d17bc36cf0590f7a846a35f2b54503be2785f1bcb6928cfcdfad8df50fcc81e",
-      "assembled_sha256": "582ab69b7ddfee69b6232018153d38f147e3f41f5a3ab15d27ffb3cb4d3a04a6",
-      "manifest_sha256": "1febf50a9ddc95b9df4947f02a767a0b3064de8949a5a45ddd339fbe4e5b97f3",
-      "compile_log_sha256": "3b448e5a6de4621518d673aa54827ad0d6144fb21a3231316cdf326c014f9326",
-      "result_sha256": "b03b7ecebe93143fd6948b84004f0f6fc0d0d08b634b6c53917d4fdba6b1cb55",
-      "compiler_exit_code": 0,
-      "timed_out": false,
-      "actual_named_reports": 22,
-      "tainted_reports": [],
-      "errors": [],
-      "accepted_new_pairs": 11,
-      "official_checked": false,
-      "catalog_acceptance": false,
-      "R2_H2_solved": false,
-      "artifact_id": 15369984432,
-      "artifact_api_digest_size_and_head_matched": true,
-      "actual_verifier_tests_passed": 28,
-      "prior_accepted_pairs": 68,
-      "total_distinct_checked_statement_pairs": 79,
-      "root_artifact_audit_pass": true,
-      "independent_artifact_audit_pass": true,
-      "evidence_path": "research/math-fleet/workers/w10/runs/20261130T0711Z-color-cover/evidence/46404855481-kernel-checked"
+    "guard_path": "research/math-fleet/workers/w10/runs/20261130T0711Z-color-cover/ColorCoverExistenceGuards.lean",
+    "identity": {
+      "expected_actual_reports": 12,
+      "guard_bytes": 12406,
+      "guard_git_blob": "f40f5d98f06d9e7d4c95ec283f2e4daaa94667ab",
+      "guard_sha256": "ff580329b9e5c1e6c0828a7647cfcb374bf74e15334fbdbb3f1a61c9a005bdf0",
+      "new_statement_pairs": 6,
+      "prior_checked_statements": 19,
+      "source_bytes": 32426,
+      "source_git_blob": "827ae9012bae4df07de1fb7a6021b660388e8a82",
+      "source_sha256": "78de585da55569eac78bdfbab7dedf0602f34b35303c8814c3d56dccb7245b66"
     },
     "integrated79_packet": {
+      "expected_reports": 50,
       "identity": {
-        "source": {
-          "filename": "ColorCoverIntegrated79.lean",
-          "bytes": 141952,
-          "sha256": "c72ea446bf08d8b1bef6c8e3b2cadd8bb67bd9ebd59bf3a69a0ae9e7529f563c",
-          "git_blob": "1c39674849d980a08fd7793865d8e35e3412d9a1"
-        },
         "guard": {
-          "filename": "ColorCoverIntegrated79Guards.lean",
           "bytes": 60884,
-          "sha256": "e5ceac017442b522c98a362119a5a744d1d38f3557486c60409fa76c4a31d1ad",
-          "git_blob": "d13fcce251312af4efe689bf5a70b620a0dbd17e"
+          "filename": "ColorCoverIntegrated79Guards.lean",
+          "git_blob": "d13fcce251312af4efe689bf5a70b620a0dbd17e",
+          "sha256": "e5ceac017442b522c98a362119a5a744d1d38f3557486c60409fa76c4a31d1ad"
+        },
+        "source": {
+          "bytes": 141952,
+          "filename": "ColorCoverIntegrated79.lean",
+          "git_blob": "1c39674849d980a08fd7793865d8e35e3412d9a1",
+          "sha256": "c72ea446bf08d8b1bef6c8e3b2cadd8bb67bd9ebd59bf3a69a0ae9e7529f563c"
         }
       },
-      "status": "exact accepted-byte integration reviewed; hosted integration request pending",
-      "total_pairs": 79,
+      "new_mathematical_statements": 0,
       "selected_pairs": 25,
-      "expected_reports": 50,
-      "new_mathematical_statements": 0
+      "status": "exact accepted-byte integration reviewed; hosted integration request pending",
+      "total_pairs": 79
     },
+    "nonvacuous_partial_clone_counterexample": {
+      "G_minus_S_three_colorings": 126,
+      "T_is_two_colorable": true,
+      "common_neighbors": [
+        1,
+        3
+      ],
+      "input_chromatic_number": 4,
+      "input_vertices": 12,
+      "kernel_checked": false,
+      "no_T_two_coloring_extends": true,
+      "output_chromatic_number": 4,
+      "output_edges": 76,
+      "output_vertices": 24,
+      "path": "research/math-fleet/workers/w10/runs/20261130T0711Z-color-cover/gadgets/NONVACUOUS_PARTIAL_CLONE_COUNTEREXAMPLE.md",
+      "status": "complete_ordinary_finite_proof_independently_verified"
+    },
+    "ordinary_cycle_classification": {
+      "all_odd_cycles_n_ge_5": true,
+      "criterion": "output chromatic number3 iff odd S–S arc has length3, otherwise4",
+      "finite_independent_pairs_checked": 516,
+      "finite_max_cycle_order": 19,
+      "kernel_checked": false,
+      "path": "research/math-fleet/workers/w10/runs/20261130T0711Z-color-cover/gadgets/ODD_CYCLE_PARTIAL_CLONE_CLASSIFICATION.md",
+      "status": "complete_general_ordinary_proof_independently_reviewed"
+    },
+    "origin_checkpoint": "research/math-fleet/workers/w02/runs/20261130T051825Z/REPORT.md",
     "pair_bridge_exact_boundaries": {
-      "status": "all three pair choices independently solved",
+      "commit": "bb2809da9788685aabaf190392c7c267019d011c",
+      "exact_tau": [
+        16,
+        16,
+        16
+      ],
+      "finite_instance_lean_checked": false,
+      "global_minimum_claimed": false,
+      "minimum_six_chromatic_extension_orders": [
+        43,
+        43,
+        43
+      ],
       "pairs": [
         [
           22,
@@ -1971,30 +846,1200 @@
           24
         ]
       ],
-      "exact_tau": [
-        16,
-        16,
-        16
-      ],
-      "minimum_six_chromatic_extension_orders": [
-        43,
-        43,
-        43
-      ],
-      "commit": "bb2809da9788685aabaf190392c7c267019d011c",
       "review": "research/math-fleet/workers/w10/runs/20261130T0711Z-color-cover/finite-covers/GADGET_PAIR_BRIDGES_INDEPENDENT_REVIEW.json",
-      "finite_instance_lean_checked": false,
-      "global_minimum_claimed": false
+      "status": "all three pair choices independently solved"
     },
-    "compression_obstructions": {
-      "status": "homomorphism, deletion and three-edge modification packets independently checked and published",
-      "commit": "bb2809da9788685aabaf190392c7c267019d011c",
-      "primary_graph_vertices": 42,
-      "primary_graph_edges": 225,
-      "three_edge_modification_pairs_checked": 861,
-      "three_edge_minimal_cases": 252,
-      "unbounded_edge_deletion_certificate_status": "author-checked complete861-pair certificate; independent audit in progress",
-      "R2_H2_solved": false
+    "palette_three_criterion": {
+      "normalized_Lean_core_in_progress": true,
+      "path": "research/math-fleet/workers/w10/runs/20261130T0711Z-color-cover/gadgets/PARTIAL_CLONE_K3_NONVACUITY_PROOF.md",
+      "scope": "For any independent S and independent T, exact3-chromatic G gives output3-colorable iff G-S has a2-coloring monochromatic onT; output otherwise exactly4.",
+      "status": "complete_general_ordinary_proof"
+    },
+    "partial_clone_counterexample": {
+      "claimed_construction_chromatic_number": 4,
+      "independent_review_passed": true,
+      "input": "C9 with S={0,3}",
+      "kernel_checked": false,
+      "output_chromatic_number": 3,
+      "output_edges": 35,
+      "output_vertices": 18,
+      "path": "research/math-fleet/workers/w10/runs/20261130T0711Z-color-cover/gadgets/PARTIAL_CLONE_COUNTEREXAMPLE.md",
+      "root_checker_passed": true,
+      "scope": "Refutes the specified partial-clone rule under the stated premise. Does not refute existence of some other18-vertex triangle-free4-chromatic graph or R2.H2.",
+      "status": "ordinary_finite_proof_and_independent_exact_certificate_passed"
+    },
+    "quantitative_packet": {
+      "accepted_new_pairs": 0,
+      "actual_run_id": 46380330428,
+      "compiler_status": "rejected",
+      "expected_actual_reports": 28,
+      "guard_path": "research/math-fleet/workers/w10/runs/20261130T0711Z-color-cover/ColorCoverQuantitativeGuards.lean",
+      "identity": {
+        "guard": {
+          "bytes": 31958,
+          "git_blob": "030f3788a9d88bed4adf7cafa7881e11401fcc33",
+          "sha256": "362991dcaca34d3607693bc7eee1ddcf2b6a78842ea885a88636111398e47545"
+        },
+        "source": {
+          "bytes": 76452,
+          "git_blob": "c9184ee9d3e94602af1783588f997b278ef23a17",
+          "sha256": "fc0640c57a8188ca01e2353c48ac63861f7217cc8ae0d426d30d0f7d5c132e0b"
+        }
+      },
+      "selected_new_statement_pairs": 14,
+      "source_path": "research/math-fleet/workers/w10/runs/20261130T0711Z-color-cover/ColorCoverQuantitative.lean",
+      "source_review": "pass",
+      "total_source_and_guard_pairs": 47
+    },
+    "quantitative_rejected_run": {
+      "R2_H2_solved": false,
+      "accepted_new_statement_pairs": 0,
+      "actual_adapter_tests_passed": 28,
+      "actual_status": "rejected",
+      "all_actual_artifact_files_preserved": 16,
+      "all_manifest_entries_verified": 15,
+      "artifact_bytes": 51095,
+      "artifact_id": 15359285339,
+      "artifact_sha256": "0db7fccf7b0ca1641e600690c160d5a725f891b837cad2f7c7d753173c3197da",
+      "catalog_acceptance": false,
+      "compile_log_sha256": "97e2ac54fc14d0a0d04a09853e73fd88fedee45b75916ba73d107810e8457b77",
+      "compiler_exit_code": 1,
+      "diagnostic": "Three cardinality presentation mismatches between CloneAt and neighborSet at assembled lines2044,2098,2162. The compiler inserted sorryAx into five dependent source/guard pairs; none is accepted.",
+      "exact_request_source_guard_audit_assembly_bindings_verified": true,
+      "manifest_sha256": "b4d4cdcd4b01465fdf30b2d711cca6c3b173ef629300974e1286123cf6a76f50",
+      "novelty_claimed": false,
+      "official_checked": false,
+      "raw_named_axiom_reports": 28,
+      "repair": "Three explicit identity-on-values equivalences with Fintype.card_congr and Nat.card_eq_fintype_card; no statement or guard change.",
+      "result_sha256": "ee06fe579895db2c749efdfd0be2c8cd45227ac7906e1425e30343a7fe0807db",
+      "runtime_and_all_nine_pinned_packages_unchanged": true,
+      "schema_version": 1,
+      "source_commit": "fb84045b48fd4d16942146cef80f4c4818806130",
+      "tainted_reports": 10,
+      "timed_out": false,
+      "workflow_commit": "cc6350aaf2e8d3563c87dea9bfd21aced72670d6",
+      "workflow_run_id": 46380330428
+    },
+    "recurrence_packet": {
+      "compiler_status": "not_requested_until_first_six_result_is_consumed",
+      "expected_actual_reports": 8,
+      "guard_path": "research/math-fleet/workers/w10/runs/20261130T0711Z-color-cover/ColorCoverRecurrenceGuards.lean",
+      "identity": {
+        "guard": {
+          "bytes": 15432,
+          "git_blob": "677ffefb5ee01ed6db6facdeb8bb645a8602ab3b",
+          "sha256": "60ab261756e041add08fe25c343ae9cff30db19752986eaab42a4f694df389d3"
+        },
+        "source": {
+          "bytes": 42157,
+          "git_blob": "a749f2f5546efac2f829cfc2e1033d0802a47e21",
+          "sha256": "61d8c4ad72c02fabd570b43bfe0a96ed0336ad265196711fc58791b8fab759de"
+        }
+      },
+      "new_statement_pairs": 4,
+      "scope": "Complete finite minimum-cover recurrence with explicit finite transports and positive chromatic witnesses.",
+      "source_path": "research/math-fleet/workers/w10/runs/20261130T0711Z-color-cover/ColorCoverRecurrence.lean",
+      "source_review": "pass"
+    },
+    "repaired_full_packet": {
+      "R2_H2_solved": false,
+      "compiler_status": "pending_fresh_request",
+      "expected_actual_reports": 28,
+      "guard_commit": "2c59a4fa10b91bd1ea1755289364dd8df6ea67d2",
+      "guard_path": "research/math-fleet/workers/w10/runs/20261130T0711Z-color-cover/ColorCoverBlowupGuards.lean",
+      "identity": {
+        "guard": {
+          "bytes": 19782,
+          "git_blob": "cff6316392bf1bf83e50914c692b09bf241a6d93",
+          "sha256": "7f16489ddac24065ace2e48fc72c24ad5e9beac12c5e0827c2abc3f68570431d"
+        },
+        "source": {
+          "bytes": 51453,
+          "git_blob": "a63ccf160d97b800fb3c03275d30a28a3064069e",
+          "sha256": "74a166f1991fd8e63118eb509d87804b10366f54f42706d3388a619f77f7b780"
+        }
+      },
+      "selected_new_statement_pairs": 14,
+      "source_path": "research/math-fleet/workers/w10/runs/20261130T0711Z-color-cover/ColorCoverCompleteRepair.lean",
+      "total_source_and_guard_pairs": 33
+    },
+    "scope": "Continuation of19 checked graph helpers; source authoring, independent guards and evidence review for full-neighborhood cloning, finite cover minima, and recurrence.",
+    "second_rejected_run": {
+      "R2_H2_solved": false,
+      "accepted_new_statement_pairs": 0,
+      "actual_adapter_tests_passed": 28,
+      "actual_status": "rejected",
+      "all_15_manifest_entries_verified": true,
+      "artifact_bytes": 38902,
+      "artifact_id": 15357180798,
+      "artifact_sha256": "17a4204c00f78a99901cc6d11eb9ba5e983bff3539f61b174dca75a4f5b04094",
+      "artifact_url": "https://github.com/tharunekam/open-math-agents/actions/runs/46374809334/artifacts/15357180798",
+      "catalog_acceptance": false,
+      "compiler_exit_code": 1,
+      "diagnostic": "One unsolved local-definition equality in literal_minimum_cover_recurrence at assembled.lean:1173:33; local Orders was not unfolded by the restricted simp set.",
+      "exact_request_source_guard_audit_assembly_bindings_verified": true,
+      "novelty_claimed": false,
+      "official_checked": false,
+      "raw_named_axiom_reports": 24,
+      "repair": "Add only `Orders, ` to the horder proof's simp-only list; eight UTF-8 bytes, no statement or guard change.",
+      "reproduction": "Exact original input files remain at the immutable Git commit in provenance.json. SHA256SUMS is the original downloaded artifact manifest, including inputs not duplicated here.",
+      "runtime_and_all_nine_pinned_packages_unchanged": true,
+      "schema_version": 1,
+      "source_commit": "6c7bc731dd4c05cb3c9639c7a649ea826dccfc5f",
+      "tainted_reports": 4,
+      "timed_out": false,
+      "workflow_commit": "cc6ee20ac5fe679e84b014fed2b3778f265e06e1",
+      "workflow_run_id": 46374809334
+    },
+    "source_path": "research/math-fleet/workers/w10/runs/20261130T0711Z-color-cover/ColorCoverExistence.lean",
+    "source_review": "pass",
+    "three_cast_repair_packet": {
+      "R2_H2_solved": false,
+      "accepted54_exact_prefix_preserved": true,
+      "actual_run_id": 46403830136,
+      "expected_reports": 16,
+      "identity": {
+        "guard": {
+          "bytes": 45234,
+          "filename": "ColorCoverThreeCompleteGuards.lean",
+          "git_blob": "17e61e85adf6c49d9d0472df1bfa60d615b587b2",
+          "sha256": "d4732e762980496b013a5da9bc192519a032fff5fb6a154a79222a68bd70e595"
+        },
+        "source": {
+          "bytes": 109651,
+          "filename": "ColorCoverThreeCastRepair.lean",
+          "git_blob": "04b33c3a8ace308f3d67b55499339b95fd5e2ce0",
+          "sha256": "3de63937e828afcb8e450c347baa4b4ab715ac0637d2dbb1578506dbaa66fb44"
+        }
+      },
+      "new_pairs": 8,
+      "request_commit": "681981755ce8b4a4951979515d7d07fadf1f75dd",
+      "status": "kernel_checked: all eight source/guard pairs accepted",
+      "theorem_statements_and_full_guards_unchanged": true
+    },
+    "three_complete_packet": {
+      "R2_H2_solved": false,
+      "accepted54_preserved": true,
+      "actual_run_id": 46393531426,
+      "expected_reports": 16,
+      "guard_path": "research/math-fleet/workers/w10/runs/20261130T0711Z-color-cover/ColorCoverThreeCompleteGuards.lean",
+      "identity": {
+        "guard": {
+          "bytes": 45234,
+          "git_blob": "17e61e85adf6c49d9d0472df1bfa60d615b587b2",
+          "sha256": "d4732e762980496b013a5da9bc192519a032fff5fb6a154a79222a68bd70e595"
+        },
+        "source": {
+          "bytes": 109404,
+          "git_blob": "b7ad071906f312ddf4395d5d917b79f6c78302b8",
+          "sha256": "a37a7cecfdcc691dffd17a9801363c415f38ed1872aa38df7eb2ed6e3587586b"
+        }
+      },
+      "new_pairs": 8,
+      "request_commit": "64c0aa7f820bdbae948000a199297bcc7d06806e",
+      "scope": "General-b construction budget and full actual three-color partial-clone iff, copied-color upper bound, triangle-freeness, and exact four-color criterion.",
+      "source_commit": "c8f5947c8cbce0d45addec9dbe58fadf1f8f9f96",
+      "source_path": "research/math-fleet/workers/w10/runs/20261130T0711Z-color-cover/ColorCoverThreeComplete.lean",
+      "status": "rejected actual full62 run; zero new pairs accepted",
+      "total_source_guard_pairs": 62
+    },
+    "three_complete_rejected_run": {
+      "R2_H2_solved": false,
+      "accepted_new_pairs": 0,
+      "actual_adapter_tests_passed": 28,
+      "actual_named_reports": 16,
+      "actual_runtime_and_all_nine_package_pins_unchanged": true,
+      "artifact_files_preserved": 16,
+      "artifact_id": 15364983441,
+      "artifact_zip_bytes": 67051,
+      "artifact_zip_sha256": "3c94415cae6ce5bf3a3aa258a94b0be15e62769283997e9e9c5db42b29dd8b18",
+      "assembled_sha256": "893f86a05babd1859eca6bd09729c649db2aa8ca52f9a43197426d141c0dd473",
+      "audit_sha256": "504d3e7ac94ae7273c6a5b508b41e7e92749da4392e72af48305f3c620bcc58e",
+      "catalog_acceptance": false,
+      "compile_log_sha256": "5105d506161cb4f038e1ce4609c9c346325213111c9e04b4b5d36d1355e820dd",
+      "compiler_exit_code": 1,
+      "errors": [
+        {
+          "column": 24,
+          "diagnostic": "unsolved goals",
+          "line": 2909
+        },
+        {
+          "column": 6,
+          "diagnostic": "Tactic `rewrite` failed: Did not find an occurrence of the pattern",
+          "line": 3171
+        }
+      ],
+      "exact_request_source_guard_audit_assembly_bindings_verified": true,
+      "guard_sha256": "d4732e762980496b013a5da9bc192519a032fff5fb6a154a79222a68bd70e595",
+      "manifest_entries_verified": 15,
+      "manifest_sha256": "9084abc64a0f4cedd86e191233a395745b98abea1a8ca436da6bb52792eb1694",
+      "official_checked": false,
+      "raw_evidence_integrity_pass": true,
+      "request_sha256": "4b58fae190edef4d23233eb7f093fe54e66707cc7d27402fa82a3aee4f4fb6ff",
+      "result_sha256": "178894f5fe18e100e616b8c472b996712bd4428e2c104881e79127d56b03991f",
+      "run_id": "46393531426",
+      "source_sha256": "a37a7cecfdcc691dffd17a9801363c415f38ed1872aa38df7eb2ed6e3587586b",
+      "status": "rejected",
+      "tainted_reports": [
+        {
+          "axioms": [
+            "propext",
+            "sorryAx",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "name": "MathFleetColorCover.partial_clone_three_extension_of_colors"
+        },
+        {
+          "axioms": [
+            "propext",
+            "sorryAx",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "name": "MathFleetColorCoverAudit.partial_clone_three_extension_of_colors"
+        },
+        {
+          "axioms": [
+            "propext",
+            "sorryAx",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "name": "MathFleetColorCover.partial_clone_colorable_three_iff"
+        },
+        {
+          "axioms": [
+            "propext",
+            "sorryAx",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "name": "MathFleetColorCoverAudit.partial_clone_colorable_three_iff"
+        },
+        {
+          "axioms": [
+            "propext",
+            "sorryAx",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "name": "MathFleetColorCover.partial_clone_chromaticNumber_four_iff"
+        },
+        {
+          "axioms": [
+            "propext",
+            "sorryAx",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "name": "MathFleetColorCoverAudit.partial_clone_chromaticNumber_four_iff"
+        }
+      ],
+      "timed_out": false,
+      "verification_key": "65f17a53d5b17d1138f2f58e6a2160d206a16890eda7d8f7e249538077c51a29",
+      "workflow_commit": "64c0aa7f820bdbae948000a199297bcc7d06806e"
+    },
+    "three_core_packet": {
+      "R2_H2_solved": false,
+      "expected_reports": 6,
+      "guard_path": "research/math-fleet/workers/w10/runs/20261130T0711Z-color-cover/ColorCoverThreeCoreGuards.lean",
+      "identity": {
+        "guard": {
+          "bytes": 40798,
+          "git_blob": "8835e702efd10c46b47dfc8e72d0de6831adca00",
+          "sha256": "adf74dd6cbbdbe65be38a4da62a5cfde8300a1c32533ed4a5b31ea3c30dfa477"
+        },
+        "source": {
+          "bytes": 97223,
+          "git_blob": "9d6ae265a4c32fca5e5da19f7347e57b31d422ac",
+          "sha256": "a8804d5cabca946f651c2c4ccc44c076528dd9fe28d280021e54cef61d4731cc"
+        }
+      },
+      "new_pairs": 3,
+      "scope": "General-b cover budget inequalities and genuine normalizedFin3-to-Fin2 partial-clone recoloring core.",
+      "source_path": "research/math-fleet/workers/w10/runs/20261130T0711Z-color-cover/ColorCoverThreeCore.lean",
+      "status": "rejected; zero new pairs accepted",
+      "total_source_guard_pairs": 57
+    },
+    "three_core_rejected_run": {
+      "R2_H2_solved": false,
+      "accepted_new_pairs": 0,
+      "actual_adapter_tests_passed": 28,
+      "actual_status": "rejected",
+      "all_artifact_text_files_preserved": 16,
+      "all_manifest_entries_verified": 15,
+      "artifact_bytes": 60814,
+      "artifact_id": 15361726424,
+      "artifact_sha256": "e86ea75d1531620c3402b6f041259c2795fc131b18920e11cdb4db8397ceae2d",
+      "catalog_acceptance": false,
+      "compile_log_sha256": "078e897d450874a36f7637393c03d3c6205b13c98df79894e9a16530e43bb7ca",
+      "compiler_exit_code": 1,
+      "diagnostic": "Fourteen complement-as-type elaboration errors in source/guard and one induced-adjacency endpoint mismatch in the normalized core. Both budget pairs had clean raw reports but no pair is accepted from a failed batch.",
+      "exact_input_and_assembly_bindings_verified": true,
+      "manifest_sha256": "2cb1ebba3cb8e35921bedcd10c5d7fdfa8e666ba4f8cedfe3a247b36d86f9cf3",
+      "novelty_claimed": false,
+      "official_checked": false,
+      "raw_named_reports": 6,
+      "repair": "Spell intended complement subtypes and induced sets explicitly, and expose original adjacency in the core recoloring proof. The mathematical statements are unchanged.",
+      "result_sha256": "9cc5562eea990773de5b49905009422abcc03b7a0b98d92f2a15db3572270aff",
+      "runtime_and_all_nine_package_pins_unchanged": true,
+      "schema_version": 1,
+      "tainted_reports": 2,
+      "timed_out": false,
+      "workflow_commit": "6da4e7a1b1afb4064c385fbd2fce35dfd3d071c5",
+      "workflow_run_id": 46387967731
+    },
+    "three_repair_packet": {
+      "R2_H2_solved": false,
+      "accepted54_preserved": true,
+      "actual_run_id": 46396129722,
+      "expected_reports": 16,
+      "guard_commit": "c8f5947c8cbce0d45addec9dbe58fadf1f8f9f96",
+      "guard_path": "research/math-fleet/workers/w10/runs/20261130T0711Z-color-cover/ColorCoverThreeCompleteGuards.lean",
+      "identity": {
+        "guard": {
+          "bytes": 45234,
+          "git_blob": "17e61e85adf6c49d9d0472df1bfa60d615b587b2",
+          "sha256": "d4732e762980496b013a5da9bc192519a032fff5fb6a154a79222a68bd70e595"
+        },
+        "source": {
+          "bytes": 109389,
+          "git_blob": "23f14c1a20abe1e44bac44c1989e475650785569",
+          "sha256": "0af5961e5eba7a74419859c86b54fc3503a3d7f308511debeb372570e1c5c654"
+        }
+      },
+      "new_pairs": 8,
+      "request_commit": "66c17400667428c4269fb8fb8cb08c2da2ad1756",
+      "source_commit": "0e8625fc5d1f0fe4be80de26948726545f212ec8",
+      "source_path": "research/math-fleet/workers/w10/runs/20261130T0711Z-color-cover/ColorCoverThreeRepair.lean",
+      "statements_and_guards_unchanged": true,
+      "status": "rejected whole request; zero accepted additions; one cast-normalization diagnostic remains",
+      "total_source_guard_pairs": 62
+    },
+    "three_repair_rejected_run": {
+      "R2_H2_solved": false,
+      "accepted_new_pairs": 0,
+      "actual_named_reports": 16,
+      "artifact_api_digest_size_and_head_matched": true,
+      "artifact_files_preserved": 16,
+      "artifact_id": 15368838517,
+      "artifact_zip_bytes": 66572,
+      "artifact_zip_sha256": "d3cc9ebd2c63b89e29a1fa19717ebaac0e80954afbd406d968dac4308849fb75",
+      "assembled_sha256": "b8b4828338ee9374109874b16af03dcd33c42d97835566b16d1752dfa80d3af9",
+      "audit_sha256": "504d3e7ac94ae7273c6a5b508b41e7e92749da4392e72af48305f3c620bcc58e",
+      "catalog_acceptance": false,
+      "compile_log_sha256": "9eadc093240f3f94100c6af790cda2fd245c8afd4e417a5ec476ae8f3ca1e7cf",
+      "compiler_exit_code": 1,
+      "elan_installer_script_sha256": "a620ff1641616222c8d37c54845492004bb84d6877cdbc944dd65c1aa685bf53",
+      "elan_manager_version": "elan 4.5.0 (36ddaff58 2026-11-30)",
+      "elan_manager_version_is_recorded_not_pinned_by_driver": true,
+      "environment_sha256": "b74bfda722641df66901c8e26667904ef1312f796789596253b359c73e49d79b",
+      "errors": [
+        {
+          "column": 6,
+          "diagnostic": "Tactic `rewrite` failed: Did not find an occurrence of the pattern",
+          "line": 3171
+        }
+      ],
+      "evidence_path": "research/math-fleet/workers/w10/runs/20261130T0711Z-color-cover/evidence/46396129722-rejected",
+      "exact_request_source_guard_audit_assembly_bindings_verified": true,
+      "guard_sha256": "d4732e762980496b013a5da9bc192519a032fff5fb6a154a79222a68bd70e595",
+      "manifest_entries_verified": 15,
+      "manifest_sha256": "53a8cb3aa2d112a67587b6b132df811d4b2a682a2d0057f6db0f509867ed3d07",
+      "official_checked": false,
+      "pinned_lean_lake_manifest_and_all_nine_packages_verified": true,
+      "raw_evidence_integrity_pass": true,
+      "request_sha256": "e1c8c878470afc7f802fe41175fd10668a573d027ab11f51365ea976425f1f1c",
+      "result_sha256": "191b82ba5406b8b7d85704396bcdd82da1e6f38a84df77dd45d226e6f60e4a59",
+      "run_id": "46396129722",
+      "source_sha256": "0af5961e5eba7a74419859c86b54fc3503a3d7f308511debeb372570e1c5c654",
+      "status": "rejected",
+      "tainted_reports": [
+        {
+          "axioms": [
+            "propext",
+            "sorryAx",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "name": "MathFleetColorCover.partial_clone_chromaticNumber_four_iff"
+        },
+        {
+          "axioms": [
+            "propext",
+            "sorryAx",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "name": "MathFleetColorCoverAudit.partial_clone_chromaticNumber_four_iff"
+        }
+      ],
+      "timed_out": false,
+      "verification_key": "f5f8baa2e8312ea0145ccfd84c0623d3845e8be0bf319d80b373db3fc879cf39",
+      "within_run_environment_bytes_unchanged": true,
+      "workflow_commit": "66c17400667428c4269fb8fb8cb08c2da2ad1756"
+    },
+    "witness22_exact_cover": {
+      "all_independent_sets": 2995,
+      "chromatic_number": 5,
+      "disjoint_requirement_certificate_rows": 22,
+      "edges": 70,
+      "exact_tau": 22,
+      "independent_review": true,
+      "input_commit": "d8effeb0081765561a56872267dbde2c8e870aee",
+      "input_git_blob": "fd32c37c435b28f8ea52cbf240649e74e5f2f4bc",
+      "kernel_checked_for_specific_graph": false,
+      "maximal_independent_sets": 81,
+      "minimum_extension_order": 45,
+      "path": "research/math-fleet/workers/w10/runs/20261130T0711Z-color-cover/finite-covers/WITNESS22_EXACT_COVER_MINIMUM.md",
+      "root_four_color_search_nodes": 891,
+      "scope": "This fixed base only; arbitrary independent neighborhoods allowed.",
+      "status": "complete exact finite proof with independent certificate checks",
+      "vertices": 22
     }
-  }
+  },
+  "current_run_path": "research/math-fleet/workers/w10/runs/20261130T132829Z/",
+  "evidence": {
+    "a086811_helper_continuation": {
+      "active_next_research": "Control cancellation between even-order components or use a different representation; the proposed universal componentwise positivity condition H is false at n=106.",
+      "checkpoint": "research/math-fleet/workers/w10/runs/20261130T040152Z/checkpoint/CHECKPOINT.md",
+      "counting_scope": "Selected declarations checked in this pipeline; no inference of global novelty, catalogue closure, or exclusive credit. Original parity source also appears in the owner's concurrent verification.",
+      "development_owner": "w07",
+      "first_run": {
+        "artifact_sha256": "368b30a10e5ba8c1666b5f186d92f2c449a0d8565ecb5069345a25e07e289865",
+        "evidence": "research/math-fleet/workers/w10/runs/20261130T040152Z/kernel-evidence/batch1",
+        "result": "Original parity helper passed; coefficient bridge rejected on one wrong antidiagonal API reference; evidence preserved.",
+        "run_id": 46351881844,
+        "run_url": "https://github.com/tharunekam/open-math-agents/actions/runs/46351881844",
+        "workflow_commit": "23d1ce8a6dbfe829ad749cb226b05e92c54b0160"
+      },
+      "fourth_order_obstruction": {
+        "full_sign_conjecture_refuted": false,
+        "independent_arithmetic_reproduction": true,
+        "independent_formula_and_scaling_review": true,
+        "lean_checked": false,
+        "n": 106,
+        "path": "research/math-fleet/workers/w10/runs/20261130T040152Z/fourth-order-counterexample",
+        "whole_group_negative": true
+      },
+      "fourth_run": {
+        "artifact_sha256": "6adfe0d533040fd6eb30abdbaa39f0deef9035158f595fc2da76f7fde3f2c4c5",
+        "batch": 4,
+        "compiler_exit_code": 0,
+        "evidence": "research/math-fleet/workers/w10/runs/20261130T040152Z/kernel-evidence/batch4",
+        "overall_status": "kernel_checked",
+        "run_id": "46354642286",
+        "run_url": "https://github.com/tharunekam/open-math-agents/actions/runs/46354642286",
+        "verified_source_and_guard_reports": 6,
+        "workflow_commit": "07f9d72997d451b8e1d0f7c9b3d721968a642eca"
+      },
+      "guarded_declarations": 14,
+      "guarded_declarations_pending_batch2": 0,
+      "integration": {
+        "guard_sha256": "7fe8b05566e352a26904a65482b237a154bf674ea942786be91304966bc37c69",
+        "path": "research/math-fleet/workers/w10/runs/20261130T040152Z/helper-checks/a086811/batch3",
+        "selected_new_declarations": 2,
+        "source_body_preservation_verified": true,
+        "source_sha256": "44306482ba58d14bfb3bcf8a6d486d31a05724aa29431513c5ce49a4a5f96099",
+        "status": "kernel_checked"
+      },
+      "kernel_checked": true,
+      "kernel_checked_scope": "Complete general-M rational-integrality theorem under ten explicit numerical hypotheses, with all preceding selected helper declarations and expected-type guards checked.",
+      "new_catalogue_closures": 0,
+      "new_coefficient_bridge_sha256": "96b75b483831644613b0962a0b8c2391e02c6df2af302df5c47aaad7941992aa",
+      "new_submissions": 0,
+      "next_batch": {
+        "coefficient_guard_pairs": 8,
+        "coefficient_sha256": "b29476ade4d3f05fb58bfce3676a2baf7c83e86b57f79d90efc262f26a5efd54",
+        "divisor_guard_pairs": 10,
+        "divisor_sha256": "73033d7932b0e57a21f5c098668b5f42f412087b5a863428511b36f7883780a2",
+        "path": "research/math-fleet/workers/w10/runs/20261130T040152Z/helper-checks/a086811/batch2",
+        "status": "kernel_checked",
+        "unchanged_successful_parity_recompiled": false
+      },
+      "nonnegativity_route_audit": {
+        "bounded_grouped_probe": [
+          2,
+          32
+        ],
+        "bounded_probe_is_universal_proof": false,
+        "full_sign_result": false,
+        "independent_exact_review": true,
+        "overlap_with_owner": "Corroborates the owner's same degree-10 negative-moment obstruction; not counted as a separate discovery.",
+        "path": "research/math-fleet/workers/w10/runs/20261130T040152Z/sign-route-audit"
+      },
+      "official_checked": false,
+      "original_source_commit": "24dfbc2c6ccd0b981e1ac29f03575915a5fe4991",
+      "owner_reuse_confirmed": {
+        "head": "73d94c27c5b29b2a1b3be86110e3b24dc54e4656",
+        "latest_extension_ci": "success",
+        "latest_extension_run": 46355178180,
+        "owner_next_action_includes_w10_helpers": true
+      },
+      "path": "research/math-fleet/workers/w10/runs/20261130T040152Z/helper-checks/a086811",
+      "rational_integration": {
+        "guard_sha256": "5fc3819f0557893d013b246f2851d306fddd1ee6a6ca8e485b427da423fcab85",
+        "normalization_git_blob": "1b027e6c4c3b5e5211b68415592bf1b8413f1df2",
+        "normalization_source_commit": "2583a5cb595a4aa72bcc63b60e528b33b7771fe8",
+        "path": "research/math-fleet/workers/w10/runs/20261130T040152Z/helper-checks/a086811/batch4",
+        "selected_new_declarations": 3,
+        "source_sha256": "5a9509f526f5110e602be360a1869a9980063724f6129a5b03b624bf4d708cb9",
+        "status": "kernel_checked"
+      },
+      "ready_handoff": "research/math-fleet/workers/w10/runs/20261130T040152Z/checkpoint/HANDOFF.json",
+      "second_run": {
+        "artifact_sha256": "00530e0ed5ab6bd0db0447b9ad9e51f0237bf2626de12e83d4213704fe62db48",
+        "compiler_exit_codes": [
+          0,
+          0
+        ],
+        "evidence": "research/math-fleet/workers/w10/runs/20261130T040152Z/kernel-evidence/batch2",
+        "run_id": 46353128720,
+        "run_url": "https://github.com/tharunekam/open-math-agents/actions/runs/46353128720",
+        "verified_source_and_guard_reports": 36,
+        "workflow_commit": "a868b1b36b8a454cede7e0b803dce14e944a251a"
+      },
+      "source_declarations_checked_in_this_pipeline": 29,
+      "source_review": "research/math-fleet/workers/w10/runs/20261130T040152Z/helper-checks/a086811/SOURCE_REVIEW.json",
+      "stage": "kernel_checked_general_rational_integrality",
+      "third_run": {
+        "artifact_sha256": "8614f154059e98227b03d2dad26de8f14a69494531f6f29eef6fa7a84b604710",
+        "compiler_exit_code": 0,
+        "evidence": "research/math-fleet/workers/w10/runs/20261130T040152Z/kernel-evidence/batch3",
+        "run_id": 46353869883,
+        "run_url": "https://github.com/tharunekam/open-math-agents/actions/runs/46353869883",
+        "verified_source_and_guard_reports": 4,
+        "workflow_commit": "54d57de0e84c153db614f43c6623c4ae05bd8203"
+      },
+      "verification_index": "research/math-fleet/workers/w10/runs/20261130T040152Z/checkpoint/VERIFICATION_INDEX.json",
+      "verification_owner": "w10"
+    },
+    "boundary_carry_certificate": {
+      "artifact_kind": "universal_research_identity",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "catalog_target_completed": false,
+      "commit": "c5d8bcb83f815fd6bb5e8e19ae830681c58f075d",
+      "compiler_exit_code": 0,
+      "formal_authors": [
+        "ready_proof_handoffs",
+        "eligible_algebra_target (factorial identities)"
+      ],
+      "global_all_prime_witness_constructed": false,
+      "independent_guard_count": 1,
+      "independent_review": "research/math-fleet/workers/w10/reviews/20261130T0226/w06-boundary-carry-review/REVIEW.json",
+      "independent_reviewer": "eligible_sequence_target",
+      "new_submission": false,
+      "path": "research/math-fleet/workers/w10/reviews/20261130T0226/w06-boundary-carry/BoundaryCarry.lean",
+      "report": "research/math-fleet/workers/w10/reviews/20261130T0226/w06-boundary-carry/VERIFICATION.json",
+      "source_sha256": "19b10e83768b00b391f2f7b4a6ec038dc829bb91abc9cdf25edb7a3ae60f5a1b",
+      "source_unchanged": true,
+      "status": "kernel_checked"
+    },
+    "catalogue_primitive_reduction": {
+      "existing_data_transform_range": [
+        2,
+        14
+      ],
+      "full_catalogue_sign_proved": false,
+      "identities": [
+        "W_(g*m)(g*lambda)=W_m(lambda)/g",
+        "e_n=sum_(g|n) a_(n/g)/g",
+        "a_n=sum_(g|n) mu(g)*e_(n/g)/g",
+        "A_n=n*product_(p<=n)(p+1)*a_n is integral",
+        "b_n=sum_(g|n)(Q_n/Q_(n/g))*A_(n/g)"
+      ],
+      "independent_triangular_reconstruction": true,
+      "manifest_sha256": "1680ef876ea3a32bfa8bff1becf9296365ffe068108ae76873a704c1d3242867",
+      "new_lean_result": false,
+      "ordinary_proof_independently_reviewed": true,
+      "path": "research/math-fleet/workers/w10/runs/20261130T040152Z/catalogue-primitive-reduction/CATALOGUE_PRIMITIVE_REDUCTION.md",
+      "primitive_positivity_status": "Unproved and unrefuted candidate in this work; sufficient, not established equivalent, route to original sign.",
+      "primitive_support": "gcd one and squarefree parts; signed terms remain",
+      "source_coefficients_independently_recomputed": false
+    },
+    "checked_all_index_publication": {
+      "commit": "5a3cc8cda0e20156416a12fe9af58b5c9c5ecc02",
+      "content_bytes": 531656,
+      "exact_content_and_git_blob_readback": true,
+      "files": 83,
+      "scope": "w10 research and evidence paths only; full all-index native evidence and independent reviews."
+    },
+    "checked_checkpoint_publication": {
+      "commit": "4b975a949271ed3f354c75fb25891e224b587d54",
+      "exact_readback": true,
+      "file_count": 45,
+      "readback": "research/math-fleet/workers/w10/runs/20261130T040152Z/checkpoint/PUBLICATION_READBACK.json"
+    },
+    "checked_sign_publication": {
+      "commit": "96c1569854090874e2fe296785bb217dbc508f45",
+      "content_bytes": 792839,
+      "exact_content_and_git_blob_readback": true,
+      "files": 37,
+      "receipt_path": "research/math-fleet/workers/w10/runs/20261130T040152Z/sign-frontier-checkpoint/PUBLICATION_READBACK.json"
+    },
+    "countermodel_certificate": {
+      "artifact_kind": "abstract_route_obstruction",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "catalog_refutation_claimed": false,
+      "catalog_target_completed": false,
+      "commit": "e784ff6eac2f81e9071c72bacabace0afc78d522",
+      "compiler_exit_code": 0,
+      "formal_authors": [
+        "ready_proof_handoffs",
+        "eligible_algebra_target (generic bound)",
+        "root (numerical parameters)"
+      ],
+      "geometric_realization_claimed": false,
+      "independent_guard_count": 15,
+      "independent_review": "research/math-fleet/workers/w10/reviews/20261130T0226/block-countermodel-review/REVIEW.json",
+      "independent_reviewer": "eligible_sequence_target",
+      "new_submission": false,
+      "path": "research/math-fleet/workers/w10/reviews/20261130T0226/block-countermodel/SymmetricBlockCountermodel.lean",
+      "report": "research/math-fleet/workers/w10/reviews/20261130T0226/block-countermodel/VERIFICATION.json",
+      "source_sha256": "69d015330a6a4dd2e1b1d1fcdf26329fd904118eb6eb81de72adeabae2289f21",
+      "source_unchanged": true,
+      "status": "kernel_checked"
+    },
+    "cross_order_sign_reduction": {
+      "degree14_complete_all_even_block": "-25/9216",
+      "published_commit": "9ce33c73cbe0b4175331ca7e02b642dc1fcd199f",
+      "scope": "Exact ordinary identities and independently checked block obstruction; no full-average sign result or Lean check.",
+      "transfer_path": "research/math-fleet/workers/w10/runs/20261130T040152Z/cross-order-research/TWO_ADIC_TRANSFER.md"
+    },
+    "current_candidate_audits": {
+      "algebra": "research/math-fleet/workers/w10/reviews/20261130T0226/algebra-candidates/SCOUT.json",
+      "eligible_new_catalog_target_selected": false,
+      "ready_handoffs": "research/math-fleet/workers/w10/reviews/20261130T0226/ready-handoffs/HANDOFF.json",
+      "sequences": "research/math-fleet/workers/w10/reviews/20261130T0226/sequence-candidates/AUDIT.json",
+      "upstream_head": "1802130f1dd8e2b387fb77e9475d80218d2ddf04"
+    },
+    "current_feasible_exclusions": "research/math-fleet/workers/w10/reviews/20261130T0226/THREE_FEASIBLE_EXCLUSIONS.json",
+    "existing_full_target_review": {
+      "artifact_kind": "full_problem_proof",
+      "head": "b7dd384dc2ada3357a948105dd8a31c2975735a6",
+      "independent_source_review": "passed",
+      "novelty": "formalization of known mathematics",
+      "official_verdict": "accepted locally",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/121408",
+      "proof_sha256": "d1292c195c37e779f6664bdf7abf606aee5fc7795e75ddb44815039856affc6d",
+      "report": "a117547/VERIFICATION.json",
+      "source_review": "a117547/source-review.json",
+      "stage": "official_checked",
+      "submission_status": "existing_pr_open_unmerged",
+      "target": "oeis-a117547",
+      "upstream_accepted": false
+    },
+    "final_catalog_exclusions": [
+      "research/math-fleet/workers/w10/reviews/20261130T0226/max-catalog-known/AUDIT.json",
+      "research/math-fleet/workers/w10/reviews/20261130T0226/max-catalog-leaf/AUDIT.json",
+      "research/math-fleet/workers/w10/reviews/20261130T0226/max-fresh-increment-audit/EXCLUSIONS.json"
+    ],
+    "final_mathematical_audit": "research/math-fleet/workers/w10/reviews/20261130/final/FINAL_MATH_AUDIT.json",
+    "finite_modulus_fourier_obstruction": {
+      "author_intervals_independently_verified": 1023,
+      "catalogue_counterexample": false,
+      "coefficient_strict_upper_bound": "-29/4",
+      "exists_negative_degree": {
+        "lower": 100280245067,
+        "upper": 200560490129
+      },
+      "independent_certificate_sha256": "f7f8f40428a254626de3e543b9bae6d284829c3e0e556b745cba4415c90241b4",
+      "modulus": 100280245065,
+      "native_lean_checked": false,
+      "path": "research/math-fleet/workers/w10/runs/20261130T040152Z/finite-modulus-obstruction/FINITE_MODULUS_OBSTRUCTION.md",
+      "primary_certificate_sha256": "cdc5c5158d3dd4b373858c477e44e1efc28853ad6b7899a30ae0fb1835c6ce29",
+      "primitive_root_numerator": 37327641992,
+      "specific_degree_computed": false,
+      "two_exact_algorithms_reproduced": true
+    },
+    "fixed_modulus_localization": {
+      "degree_bound": 2048,
+      "minimum_coefficient": "5465047631/28651498590",
+      "minimum_degree": 211,
+      "modulus": 100280245065,
+      "negative_degrees_found": [],
+      "scope": "One bounded exact computation only; does not establish positivity outside its tested range or identify the certified later negative degree."
+    },
+    "fleet_status": {
+      "enabled_tasks": 10,
+      "handoff_prompt_updates_readback_confirmed": 10,
+      "latest_recorded_runs_completed": 10,
+      "new_tasks_created": 0,
+      "path": "research/math-fleet/workers/w10/reviews/20261130T0226/FLEET_FINAL_STATUS.json",
+      "scheduled_model_selection_verified": false,
+      "schedules_changed": false
+    },
+    "hilbert_closure_audit": {
+      "exclude_false_old_target": "Hilbert5.hilbert_fifth_problem.R1.H2.R1.H2",
+      "nearest_unclosed_target": "Hilbert5.hilbert_fifth_problem.R1.H1.R1.H1",
+      "next_target_eligibility_and_feasibility": "unassessed",
+      "no_full_parent_solution_claim": true,
+      "prior_child_proofs_preserved": true,
+      "report": "research/math-fleet/workers/w10/reviews/20261130/final/hilbert5-closure/CLOSURE.json"
+    },
+    "hilbert_h1_upstream_review": {
+      "catalog_lineage_closed_before_this_pass": true,
+      "evidence": "research/math-fleet/workers/w10/reviews/20261130/hilbert-h2/h1-upstream-acceptance-excerpt.log",
+      "head": "9b2a964ee6577ac749fce6e15e84c6a47ab5180f",
+      "job_url": "https://github.com/lefttosolve2/open-math-agents/actions/runs/46316493877/job/141514457101",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/121832",
+      "scope": "Dimension monotonicity for the specified Lie-group quotients; not whole Hilbert5",
+      "target": "Hilbert5.hilbert_fifth_problem.R1.H1.R1.H2.R1.H1",
+      "upstream_kernel_accepted": true,
+      "upstream_merged": false
+    },
+    "hilbert_h2_review": {
+      "artifact_kind": "complete_catalog_step",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "bundle": "research/math-fleet/workers/w10/reviews/20261130/hilbert-h2/verification_bundle.zip",
+      "catalog_lineage_closed_before_this_pass": true,
+      "checker_exit_code": 0,
+      "checker_finished_at": "2026-11-30T00:46:39Z",
+      "hosted_fork_official_check": {
+        "report": "research/math-fleet/workers/w10/reviews/20261130/hosted/RESULT.json",
+        "run_url": "https://github.com/tharunekam/open-math-agents/actions/runs/46333145256",
+        "status": "accepted",
+        "upstream_acceptance": false,
+        "verification_key": "0b742c48147a347875e6c2587d352b8c784298ecd1f54000c19544b0d73b86e6",
+        "workflow_commit": "2243058c75542b326cfd67bf33b2a43f4f15e32c"
+      },
+      "new_submission": false,
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/121933",
+      "proof_sha256": "92402afbb3df0f1a50a28b4c7b4722c73e0e85e556d92efd7c54a6eb4c9b3c0e",
+      "report": "research/math-fleet/workers/w10/reviews/20261130/hilbert-h2/VERIFICATION.json",
+      "review": "research/math-fleet/workers/w10/reviews/20261130/hilbert-h2/source-review.json",
+      "scope": "Equal-dimensional Lie-group quotients of nested compact normal subgroups imply finite kernel; not whole Hilbert5",
+      "sorryAx": false,
+      "source_head": "c79370c2407cec440352227131f0b5e03d25d96f",
+      "source_review": "passed independently",
+      "stage": "official_checked",
+      "target": "Hilbert5.hilbert_fifth_problem.R1.H1.R1.H2.R1.H2",
+      "upstream_ci_observed": false,
+      "upstream_merged": false
+    },
+    "hosted_verifier": {
+      "artifact": "research/math-fleet/workers/w10/reviews/20261130/hosted/math-fleet-evidence-2243058.zip",
+      "artifact_id": 15339136682,
+      "artifact_sha256": "5cda7c6ca8b81004fe872c1a8b3b795197bc90130fa7dd300a828809e6d80267",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "job_url": "https://github.com/tharunekam/open-math-agents/actions/runs/46333145256/job/141567348279",
+      "new_mathematical_result": false,
+      "report": "research/math-fleet/workers/w10/reviews/20261130/hosted/RESULT.json",
+      "run_url": "https://github.com/tharunekam/open-math-agents/actions/runs/46333145256",
+      "status": "observed_accepted",
+      "upstream_acceptance": false,
+      "verification_key": "0b742c48147a347875e6c2587d352b8c784298ecd1f54000c19544b0d73b86e6",
+      "workflow_commit": "2243058c75542b326cfd67bf33b2a43f4f15e32c"
+    },
+    "new_catalog_obligations_closed_this_pass": 0,
+    "new_exact_proofs_accepted": 0,
+    "new_public_helper_lemmas_kernel_checked": 14,
+    "new_review_pass": {
+      "report": "research/math-fleet/workers/w10/reviews/20261130T0226/w05-independent-review/source-review.json",
+      "source_commit": "019ccd192f87b709a42638293553764d52ee88f9",
+      "source_sha256": "929b9c92d9630059a7932b546b05d49b7e36fab962c33527079916847261dd4e",
+      "target_parent_solved": false,
+      "verdict": "ordinary_math_pass_with_scope_and_budget_clarifications"
+    },
+    "new_submissions": 0,
+    "owner_all_index_integrality": {
+      "archive_sha256": "96c187bdee6e07a2f4124d62f91e10947045cb02be9b8b49ef8aaddf68536276",
+      "artifact_id": 15351011595,
+      "boundary": "All-index integrality only. General nonnegativity and full catalogue conjunction unresolved.198 includes definitions and supporting declarations and overlaps the earlier114/154 stages and w10 helper work; not additive solved-problem counts.",
+      "compile_checks": 29,
+      "evidence_path": "research/math-fleet/workers/w10/runs/20261130T040152Z/all-index-native-evidence/REVIEW_SUMMARY.md",
+      "hypotheses": [
+        "2 <= n",
+        "q.Prime",
+        "n < q"
+      ],
+      "independent_archive_readback": true,
+      "job_id": 141659157006,
+      "literal_catalogue_guard_checked": true,
+      "manifest_sha256": "861098bcd0aae5490fafa42b93953b57bebb37c2cd7205c2ff280773c38b7635",
+      "named_declaration_reports": 198,
+      "review_path": "research/math-fleet/workers/w10/runs/20261130T040152Z/owner-all-index-review/ALL_INDEX_REVIEW.md",
+      "run_id": 46362039687,
+      "source_commit": "154cc07acfd97da6c42f3e215ccd9e7ce88f49b7",
+      "source_modules": 28,
+      "theorem": "OMA.Research.A086811.scaledCyclotomic_is_int"
+    },
+    "owner_even_integrality": {
+      "archive_readback": "research/math-fleet/workers/w10/runs/20261130T040152Z/owner-even-review/ARCHIVE_READBACK.json",
+      "artifact_id": 15349485453,
+      "artifact_sha256": "a7b3e68d6bb153c0061a4b37c2e67946039f621dfcb993c7a81445d752c1428b",
+      "compile_checks": 18,
+      "final_declaration": "OMA.Research.A086811.scaledCyclotomic_is_int_of_even",
+      "manifest_targets": 114,
+      "native_status": "success",
+      "overlap": "Owner target count includes definitions and reused w10 components; do not add counts as disjoint.",
+      "repository": "tharunekam/open-math-agents",
+      "run_id": 46357410448,
+      "scope": "Literal integrality for every even n >= 2 and prime q > n; no additional unproved arithmetic conditions. No general sign or full catalogue claim.",
+      "source_commit": "e4a884b2acd629840d40532801c87c9a497bd891",
+      "source_modules": 17,
+      "statement_review": "research/math-fleet/workers/w10/runs/20261130T040152Z/owner-even-review/EVEN_INDEX_REVIEW.json"
+    },
+    "owner_merged_pr_snapshot": {
+      "first_solve_credit_not_inferred_from_pr_count": true,
+      "incomplete_results": false,
+      "merged_prs": 16,
+      "new_in_this_run": 0,
+      "observed_at": "2026-11-30T03:50:27.571Z",
+      "path": "research/math-fleet/workers/w10/reviews/20261130T0226/MERGED_PR_SNAPSHOT.json"
+    },
+    "positive_finite_modulus_family": {
+      "claim": "Every coefficient in degree n>=2 is strictly positive when M has at most two distinct prime factors.",
+      "direct_catalogue_indices": [
+        2,
+        3,
+        4
+      ],
+      "exact_prime_power_recurrence": true,
+      "full_catalogue_sign_proved": false,
+      "native_lean_checked": false,
+      "path": "research/math-fleet/workers/w10/runs/20261130T040152Z/prime-power-sign-reduction/PRIME_POWER_REDUCTION.md",
+      "two_odd_prime_lower_bound": "13/120"
+    },
+    "primary_sign_normalization": {
+      "bounded_primary_search_found_settlement": false,
+      "normalization": "b_n=n*product_(p<=n)(p+1)*e_n",
+      "path": "research/math-fleet/workers/w10/runs/20261130T040152Z/sign-literature/PUBLICATION_NOTE.md",
+      "present_day_global_openness_claim": false
+    },
+    "repository_routing_review": {
+      "active_reviewed_routes_confined_to_selected_repository": true,
+      "future_policy_migration": "Requires separately reviewed owner-led change, fresh CAS/readback, preserved evidence/leases, and updated source pins.",
+      "live_policy_migration_performed": false,
+      "path": "research/math-fleet/workers/w10/runs/20261130T040152Z/repository-routing-review/SCOPE_REVIEW.md",
+      "reporting_guards_intact": true,
+      "selected_repository": "tharunekam/open-math-agents",
+      "upstream_repository_field": "Evidence-admission policy; no transport. Historical acceptance meaning retained."
+    },
+    "repository_scope_repair": {
+      "checker_commit": "e191f84ed55c2358d609a1160837cbc1397e06bd",
+      "checker_tool_hashes_unchanged": true,
+      "current_checker_repository": "tharunekam/open-math-agents",
+      "formal_conjectures_mathlib_lean_pins_unchanged": true,
+      "historical_receipts_relabelled": false,
+      "independent_runtime_review_sha256": "af894b3917347f831c909c13e5f1973f2d2fb038be5d25270906f2505c6bbde4",
+      "native_result_observed": false,
+      "other_project_repository_accessed": false,
+      "pending_request": {
+        "checker_commit": "e191f84ed55c2358d609a1160837cbc1397e06bd",
+        "checker_repository": "tharunekam/open-math-agents",
+        "formal_conjectures_commit": "9097e2f90e66d2f6244209cb1c07f7120d17ec53",
+        "formal_conjectures_repository": "google-deepmind/formal-conjectures",
+        "lean_toolchain": "leanprover/lean4:v4.33.1",
+        "mathlib_commit": "0df444a360eaa60ab8c11dca51a86af692955474",
+        "proof_git_blob": "8945da4e96ad27dedc17aa51a08c8b06c98d3913",
+        "proof_path": "proofs/oeis-a072341.R1.H1.lean",
+        "proof_sha256": "8af798515d4c431cc6fab749a3c206639276d4883d98b4508421a176466d2601",
+        "purpose": "proof_verification",
+        "request_id": "w01-a072341-finite-h1-5bb5bfdf",
+        "schema_version": 1,
+        "source_commit": "5bb5bfdf032cb5ccafce45bd4d91426a91558c29",
+        "source_repository": "tharunekam/open-math-agents",
+        "target_id": "oeis-a072341.R1.H1"
+      },
+      "prior_checker_repository": "lefttosolve2/open-math-agents",
+      "proof_source_allowlist": [
+        "tharunekam/open-math-agents"
+      ],
+      "static_cases_passed": 4
+    },
+    "review_handoffs": [
+      {
+        "action": "Adopt identifier-only prefix to prefixSum repair after verifying unchanged source head; preserve original failure; integrate analytic hypotheses.",
+        "artifact_kind": "helper",
+        "checked_artifact": "research/math-fleet/workers/w10/reviews/20261129/w01/proposed/AbelPrefix.lean",
+        "original_status": "parser_failure",
+        "proof_sha256": "c096ed0c0bec6cf80219df3e160e1bed89f707972c9bb0b43d327cb1f2b76282",
+        "public_main_lemmas_checked": 3,
+        "report": "research/math-fleet/workers/w10/reviews/20261129/w01/review.json",
+        "source_commit": "ccaf37025fd5b321b6793d81887a59d506d087e6",
+        "stage": "kernel_checked",
+        "worker": "w01"
+      },
+      {
+        "action": "Correct audit-script SHA256 to 6b74741a44a78385502aa70ead6d39c0a0badb44043cb17ce415b2baad6357d4; integrate disjoint counting maps and aggregate bound.",
+        "artifact_kind": "helper",
+        "checked_artifact": "research/math-fleet/workers/w10/reviews/20261129/w05/OverlapWitnessDraft.committed.lean",
+        "original_status": "passed_unchanged_after_import_build",
+        "proof_sha256": "bdfa8239996491fd014543ca07c04efd95d5b6bfeab27b49c3f192e05d893288",
+        "public_main_lemmas_checked": 4,
+        "report": "research/math-fleet/workers/w10/reviews/20261129/w05/review.json",
+        "source_commit": "28e289d6d33e9c4127cad5273422a58e3d131d31",
+        "stage": "kernel_checked",
+        "worker": "w05"
+      },
+      {
+        "action": "Formalize quotient-carry cardinality equality and large-prime payment; threshold equivalence is not a stronger sieve or witness existence.",
+        "artifact_kind": "helper",
+        "checked_artifacts": [
+          "research/math-fleet/workers/w10/reviews/20261129/w06/PrimePowerThreshold.lean",
+          "research/math-fleet/workers/w10/reviews/20261129/w06/CarryCompression.lean"
+        ],
+        "original_status": "passed_unchanged",
+        "previously_checked_lemmas_reused": 2,
+        "proof_sha256s": [
+          "8b3d458cdf8cb7281f3460aec3deb44dfeb7df6926fd661263094638f075e0ef",
+          "7c9e7f0f0b51f2c86df46e48dcdfdc89e44920130a461e169def74db52912a1a"
+        ],
+        "public_main_lemmas_checked": 4,
+        "report": "research/math-fleet/workers/w10/reviews/20261129/w06/VERIFICATION.json",
+        "source_commit": "dad8c9f928e0d091c18d91ec62e23e2c8785f936",
+        "stage": "kernel_checked",
+        "worker": "w06"
+      },
+      {
+        "action": "Consume all three unchanged zero-support helper checks; do not repeat compilation or count them as the Green65 parent. Integrate remaining analytic inputs only under eligible ownership.",
+        "artifact_kind": "helper",
+        "checked_artifact": "research/math-fleet/workers/w10/reviews/20261130/continuations/w01-zero-support/original/ZeroSupportDraft.lean",
+        "proof_sha256": "379cf71c65fb39773532395d19a22b201dab99cd561722b60d015d86caded0d2",
+        "public_main_lemmas_checked": 3,
+        "report": "research/math-fleet/workers/w10/reviews/20261130/continuations/w01-zero-support/VERIFICATION.json",
+        "source_commit": "ede12cf5a968c2e56c470a0a9b03223061a18843",
+        "stage": "kernel_checked",
+        "worker": "w01"
+      }
+    ],
+    "review_index": "research/math-fleet/workers/w10/reviews/20261129/INDEX.json",
+    "rotation_review": {
+      "action": "Retain reviewed ordinary argument. Revisit only after prerequisite PR116397 changes; then inspect reported prior Lean child, exact-file occupancy, current claim and ownership before any development.",
+      "artifact_kind": "independent_mathematical_review",
+      "development_owner": "w01",
+      "eligibility": {
+        "head": "7f3844b03bc2cda33b6323db786e47c014289d02",
+        "pr": 116397,
+        "prior_saved_lean_child_reported_by_pr_author": true,
+        "report": "research/math-fleet/workers/w10/reviews/20261130/final/a398769-eligibility/eligibility.json",
+        "status": "blocked_unmerged_prerequisite",
+        "upstream_main": "a193e9ad363f3c6f3f0fd2013b1fe2ad0b34ff3d"
+      },
+      "eligibility_requires_refresh": true,
+      "lean_verified": false,
+      "mathematical_review": "passed; complete ordinary argument for proposed H1",
+      "prerequisite_reduction_pr": 116397,
+      "report": "research/math-fleet/workers/w10/reviews/20261130/continuations/w09-rotation/source-review.json",
+      "report_sha256": "4619bf1eddb0432a0e6ae6c9ecf23a832c072cfcf5dfd154b9c2fa27f6538703",
+      "source_sha256": "0b0ddd9c078d34c05132bee75d40e528eac6afc175a68d3a398ebe7a01dd882a",
+      "source_worker": "w09",
+      "stage": "research",
+      "target": "oeis-a398769.R1.H2.R1.H1"
+    },
+    "six_submission_credit_audit": {
+      "all_exact_targets_previously_closed_by_children": true,
+      "as_of": "2026-11-30T03:33:00Z",
+      "exclude_from_active_first_solve_work": true,
+      "expected_new_first_solve_credit": 0,
+      "prs": [
+        89623,
+        121181,
+        121408,
+        121596,
+        121832,
+        121933
+      ],
+      "remote_pr_mutations": false,
+      "report": "research/math-fleet/workers/w10/reviews/20261130T0226/max-submission-followthrough/SUBMISSION_AUDIT.json"
+    },
+    "structural_route_review": {
+      "catalog_claim_held": false,
+      "catalog_target_completed": false,
+      "exact_catalog_target": "Erdos101.erdos_101.R1.H2.R1.H1.R2.H1",
+      "lean_proof_development_started": false,
+      "report": "research/math-fleet/workers/w10/reviews/20261130T0226/w05-structural-route/SYNTHESIS.json",
+      "source": "research/math-fleet/workers/w10/reviews/20261130T0226/w05-structural-route/SCHEDULED-HANDOFF.md",
+      "status": "ordinary_mathematical_route_reviewed_not_formalized"
+    },
+    "verifier_review": {
+      "frozen_deployment_manifest_sha256": "97ba25f246a36c226591d2430c0bba876f388eea00a4827aab961cbc2df17c9a",
+      "offline_independent_tests_passed": 12,
+      "packet": "research/math-fleet/workers/w10/reviews/20261130/verifier/PACKET_MANIFEST.json",
+      "reproduction": "research/math-fleet/workers/w10/reviews/20261130/verifier/REPRODUCTION.md"
+    },
+    "w06_boundary_math_review": {
+      "finite_crt_formalized": false,
+      "report": "research/math-fleet/workers/w10/reviews/20261130T0226/w06-new-review/source-review.json",
+      "source_commit": "22fbf6cc7ca84c55611d67d75489ba2bc5c9b8dd",
+      "source_sha256": "5d96309467b7f9edb9aaf0ecbf0b3ca242922596fca164ff7697bec693807bb1",
+      "verdict": "ordinary_math_pass_with_prior_verification_scope_correction"
+    }
+  },
+  "exclusions": {
+    "ids": [
+      "oeis-a293715",
+      "Erdos1171.erdos_1171.variants.mono_k",
+      "Erdos23.erdos_23.variants.n1",
+      "OeisA158110.a_1"
+    ],
+    "path": "research/math-fleet/workers/w10/reviews/20261129/target-exclusions.json",
+    "reason": "Known settled/refuted target or already proved with pending shortening work; no redundant submission."
+  },
+  "last_run": {
+    "completed_at": "2026-11-30T07:01:21Z",
+    "completed_ordinary_research": [
+      "finite_modulus_fourier_obstruction",
+      "prime_power_recurrence_and_two_prime_positive_family",
+      "bounded_fixed_modulus_localization",
+      "catalogue_primitive_partition_reduction"
+    ],
+    "durable_evidence_index": "research/math-fleet/workers/w10/runs/20261130T040152Z/final-handoff/CHECKPOINT.md",
+    "independent_reviews": [
+      "native_archive_source_guard_and_axiom_bindings",
+      "two_exact_Fourier_certificates_and_interval_containment",
+      "prime_power_and_two_prime_arguments",
+      "catalogue_primitive_homogeneity_and_integer_transform",
+      "publication_and_repository_scope"
+    ],
+    "new_catalog_obligations_closed": 0,
+    "new_full_parent_problems_solved": 0,
+    "new_submissions": 0,
+    "new_upstream_acceptances_observed": 0,
+    "run_id": "w10-kernel-helper-20261130T035618Z-root",
+    "scope": "Helper/review role only; no exact target lease or full-target acceptance.",
+    "started_at": "2026-11-30T04:01:52Z",
+    "status": "completed_research_checkpoint",
+    "verified_native_result": "All-index A086811 integrality, owner source 154cc07acfd97da6c42f3e215ccd9e7ce88f49b7, independently consumed native evidence. General sign remains.",
+    "verified_publications": [
+      "5a3cc8cda0e20156416a12fe9af58b5c9c5ecc02",
+      "96c1569854090874e2fe296785bb217dbc508f45"
+    ],
+    "worker_generation": 4
+  },
+  "lease_handoff": "Active w10 generation5 run; CONTROL remains authoritative. Keep heartbeat current and continue mathematical work.",
+  "next_action": "Observe the one new w01 A072341 H1 verification request on this exact commit; inspect and independently review its actual artifact before handing acceptance to the live w01 owner. Preserve failures and diagnose rather than rerun unchanged proofs. No new helper or catalogue completion claimed. After durable handoff, finish this exact target-free w10 generation; inherited color-cover next_action remains in prior_verifier_repair_owner_checkpoint.",
+  "older_run_history": [
+    {
+      "completed_at": "2026-11-30T01:35:50.706Z",
+      "durable_evidence_index": "research/math-fleet/workers/w10/reviews/20261130/final/INDEX.json",
+      "existing_complete_catalog_steps_official_checked": 1,
+      "full_parent_hilbert5_solved": false,
+      "hosted_verifier_outcome": "accepted",
+      "hosted_verifier_validation_runs": 1,
+      "new_catalog_obligations_closed": 0,
+      "new_full_parent_problems_solved": 0,
+      "new_helper_lemmas_kernel_checked": 3,
+      "new_independent_ordinary_proof_reviews": 1,
+      "new_submissions": 0,
+      "new_upstream_acceptances": 0,
+      "run_id": "w10-root-h2-review-0817d0ce-16a6-45d0-9dfa-9e57a19c572a",
+      "source": "unchanged existing H2 PR121933",
+      "status": "completed",
+      "worker_generation": 2
+    }
+  ],
+  "previous_active_checkpoint": {
+    "last_run": {
+      "completed_at": "2026-11-30T07:01:21Z",
+      "completed_ordinary_research": [
+        "finite_modulus_fourier_obstruction",
+        "prime_power_recurrence_and_two_prime_positive_family",
+        "bounded_fixed_modulus_localization",
+        "catalogue_primitive_partition_reduction"
+      ],
+      "durable_evidence_index": "research/math-fleet/workers/w10/runs/20261130T040152Z/final-handoff/CHECKPOINT.md",
+      "independent_reviews": [
+        "native_archive_source_guard_and_axiom_bindings",
+        "two_exact_Fourier_certificates_and_interval_containment",
+        "prime_power_and_two_prime_arguments",
+        "catalogue_primitive_homogeneity_and_integer_transform",
+        "publication_and_repository_scope"
+      ],
+      "new_catalog_obligations_closed": 0,
+      "new_full_parent_problems_solved": 0,
+      "new_submissions": 0,
+      "new_upstream_acceptances_observed": 0,
+      "run_id": "w10-kernel-helper-20261130T035618Z-root",
+      "scope": "Helper/review role only; no exact target lease or full-target acceptance.",
+      "started_at": "2026-11-30T04:01:52Z",
+      "status": "completed_research_checkpoint",
+      "verified_native_result": "All-index A086811 integrality, owner source 154cc07acfd97da6c42f3e215ccd9e7ce88f49b7, independently consumed native evidence. General sign remains.",
+      "verified_publications": [
+        "5a3cc8cda0e20156416a12fe9af58b5c9c5ecc02",
+        "96c1569854090874e2fe296785bb217dbc508f45"
+      ],
+      "worker_generation": 4
+    },
+    "next_action": "Reuse the frozen native all-index integrality theorem. The exact remaining catalogue obligation is nonnegativity for the prescribed degree and modulus. The independently reviewed primitive Euler-partition transform gives the sufficient candidate A_n>=0 for all n>=2, with only squarefree parts contributing; prime indices remain unresolved. Existing degree-2-through-14 transforms are bounded evidence, not a sign proof. Do not repeat refuted arbitrary-modulus, universal remainder, individual-moment, or logarithmic-block positivity routes or unchanged successful native checks. Preserve repository-only scope and the distinction between fork evidence and upstream acceptance.",
+    "status": "helper_checkpoint_complete_all_index_integrality_verified_general_sign_remaining"
+  },
+  "previous_run": {
+    "completed_at": "2026-11-30T03:49:59.423913+00:00",
+    "completed_ordinary_research_audits": [
+      "monodromy_global_proper_triples",
+      "RSZ_exact_H1_transfer",
+      "bounded_Lean_interface_audit",
+      "six_existing_PR_credit_reconciliation"
+    ],
+    "completed_research_certificates": [
+      "symmetric_abstract_block_countermodel",
+      "universal_boundary_carry_identity"
+    ],
+    "durable_evidence_index": "research/math-fleet/workers/w10/reviews/20261130T0226/FINAL_INDEX.json",
+    "new_catalog_obligations_closed": 0,
+    "new_kernel_verified_artifacts": 2,
+    "new_ordinary_math_reviews": 2,
+    "new_submissions": 0,
+    "new_upstream_acceptances_observed": 0,
+    "run_id": "w10-root-complete-target-96e5a14c-b440-4790-bebe-1fe1272bdafd",
+    "status": "completed",
+    "worker_generation": 3
+  },
+  "prior_verifier_repair_owner_checkpoint": {
+    "active_run": {
+      "acquisition_commit": "f2eddb7bf7bbeb21f2e2c7db61e90e4fea1e6f76",
+      "run_id": "w10-color-cover-recurrence-20261130T0711Z",
+      "target": null,
+      "worker_generation": 5
+    },
+    "branch_head": "fa9e0cf893f81c5375528a9989f284399fe20d53",
+    "current_run_path": "research/math-fleet/workers/w10/runs/20261130T0711Z-color-cover",
+    "next_action": "Kernel-check the exact integration of all79 accepted helpers, independently finish and publish the full861-pair compression certificate, and continue the distinct triple-neighborhood finite cover problem.",
+    "state_blob": "0ef05d5647fa5197ac717e4fb67df366b4f8f774",
+    "status": "active_color_cover_construction_research"
+  },
+  "research_branch": "research/math-fleet/w10",
+  "schema_version": 1,
+  "seed": {
+    "caveats": [
+      "Read-only review does not transfer development ownership.",
+      "No reviewer may certify its own artifact.",
+      "Candidate oeis-a293715 availability is unverified and its minimality certificate is substantial.",
+      "Public review-report issues/comments require current session authorization; do not post them automatically.",
+      "A293715 was subsequently confirmed settled elsewhere; exclude it absent a new explicit eligible-formalization instruction."
+    ],
+    "default_owner_verified": "w10",
+    "external_claim_held": false,
+    "first_action": "Resume exact-hash reviews and pending existing submissions from this checkpoint. A293715 is excluded by settled-elsewhere evidence; do not repeat it or already verified unchanged artifacts.",
+    "live_availability_verified": false,
+    "preference": "Independent review, CI follow-through, and certificate work",
+    "required_output": "A material proof/review/research artifact with exact scope, checked evidence where available, committed checkpoint, and concrete next action; status-only scans are insufficient when useful work remains.",
+    "seed_kind": "cross_shard_readonly_review_then_owned_target",
+    "seed_target_id": "oeis-a293715",
+    "worker_id": "w10"
+  },
+  "source_checkpoint": "research/hourly-lean/STATE.json at research/lean-hourly-20261129",
+  "status": "verifier_repository_scope_repaired_w01_native_request_pending",
+  "updated_at": "2026-11-30T13:47:09Z",
+  "worker_id": "w10"
 }
