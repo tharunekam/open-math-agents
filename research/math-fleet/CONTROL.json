@@ -14,14 +14,6 @@
   },
   "events": [
     {
-      "at": "2026-11-30T08:20:59Z",
-      "op": "heartbeat",
-      "revision": 446,
-      "run_id": "w07-proof-continuation-20261130T0705Z",
-      "target": "Erdos1052.erdos_1052.R2.H2.R2.H1.R2.H1.R3.H2.R47.H1",
-      "worker": "w07"
-    },
-    {
       "at": "2026-11-30T08:22:22Z",
       "op": "heartbeat",
       "revision": 447,
@@ -812,9 +804,17 @@
       "run_id": "w08-controller-graph-continuation-20261130T0851Z",
       "target": "oeis-a343411.R1.H1",
       "worker": "w08"
+    },
+    {
+      "at": "2026-11-30T10:59:53.388801Z",
+      "op": "release_target",
+      "revision": 546,
+      "run_id": "w08-controller-graph-continuation-20261130T0851Z",
+      "target": "oeis-a343411.R1.H1",
+      "worker": "w08"
     }
   ],
-  "revision": 545,
+  "revision": 546,
   "schema_version": 1,
   "targets": {
     "Erdos1013.erdos_1013.parts.ii.R2.H1": {
@@ -2719,16 +2719,7 @@
     },
     "oeis-a343411.R1.H1": {
       "generation": 1,
-      "lease": {
-        "expires_at": "2026-11-30T12:19:45.674938Z",
-        "heartbeat_at": "2026-11-30T10:49:45.674938Z",
-        "run_id": "w08-controller-graph-continuation-20261130T0851Z",
-        "started_at": "2026-11-30T08:52:56.132286Z",
-        "target": "oeis-a343411.R1.H1",
-        "target_generation": 1,
-        "worker": "w08",
-        "worker_generation": 5
-      },
+      "lease": null,
       "publish_intent": {
         "branch": "math-fleet/proof/d27387b81f37ad6ca79467459319f714f66838216c10be529df4568ea46b3e99",
         "expires_at": "2026-11-30T11:02:19.246576Z",
@@ -3311,7 +3302,7 @@
       }
     }
   },
-  "updated_at": "2026-11-30T10:59:06.705478Z",
+  "updated_at": "2026-11-30T10:59:53.388801Z",
   "upstream_repository": "tharunekam/open-math-agents",
   "workers": {
     "w01": {
@@ -3391,7 +3382,7 @@
         "heartbeat_at": "2026-11-30T10:49:45.674938Z",
         "run_id": "w08-controller-graph-continuation-20261130T0851Z",
         "started_at": "2026-11-30T08:52:56.132286Z",
-        "target": "oeis-a343411.R1.H1",
+        "target": null,
         "worker_generation": 5
       }
     },
