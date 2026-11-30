@@ -1,0 +1,231 @@
+{
+  "schema_version": 1,
+  "reviewer": "/root/ready_proof_handoffs",
+  "review_type": "independent_ordinary_mathematical_source_review",
+  "completed_at": "2026-11-30T02:44:27.548Z",
+  "source": {
+    "repository": "tharunekam/open-math-agents",
+    "commit": "019ccd192f87b709a42638293553764d52ee88f9",
+    "path": "research/math-fleet/workers/w05/runs/20261130T021902Z/REVIEW.md",
+    "git_blob": "974f802fee9807453da28348b5b48a706fcc364c",
+    "sha256": "929b9c92d9630059a7932b546b05d49b7e36fab962c33527079916847261dd4e",
+    "bytes": 9541
+  },
+  "exact_target": {
+    "id": "Erdos101.erdos_101.R1.H2.R1.H1.R2.H1",
+    "reduction_blob": "b2be563e833e0ab1756ce8efc9a33f92f3b3a287",
+    "reduction_sha256": "04419cf4e0939b768258969e6ea2296e7c99c3cdc57ff3a40d929cfc95c7e0ea",
+    "guard_semantics": "Good parameters and good partners; common neighbors still range over all S×S; v'=v is included; one natural M is both overlap threshold and partner bound."
+  },
+  "verdict": "ordinary_math_pass_with_explicit_scope_and_minor_budget_clarifications",
+  "blocking_mathematical_findings": [],
+  "checks": [
+    {
+      "id": "C01",
+      "source_line": 3,
+      "claim": "Target quantifiers and trimming semantics",
+      "result": "pass",
+      "reason": "Checked exact H1 source: M,N precede n,S,F and depend only on d,eta; neighbor domain is untrimmed, partner domain is Good and includes self."
+    },
+    {
+      "id": "C02",
+      "source_line": 7,
+      "claim": "Reuse previous helper results",
+      "result": "scope_preserved",
+      "reason": "Historical helper checks were not recompiled or re-reviewed. They remain helpers, not H1."
+    },
+    {
+      "id": "C03",
+      "source_line": 10,
+      "claim": "Original block involution is well-defined",
+      "result": "pass",
+      "reason": "Even k gives even n=k^3 and even block count k^2. Toggling least significant bits preserves both finite index ranges and is fixed-point-free."
+    },
+    {
+      "id": "C04",
+      "source_line": 10,
+      "claim": "Graph symmetry and endpoint exclusions as actually stated",
+      "result": "pass_with_boundary",
+      "reason": "Q is symmetric, loopless, diagonal vertices isolated, and both coordinates change. This original construction need not satisfy all additional geometric Q identities or all-four-endpoint distinctness; it correctly claims only an abstract obstruction."
+    },
+    {
+      "id": "C05",
+      "source_line": 10,
+      "claim": "Degree and overlap bounds",
+      "result": "pass",
+      "reason": "Each cell has k or k-1 vertices; its neighbor set is exactly the paired cell. Degree≤k; directed incidence≤n^2 k. Same-first rows excluding self have at most k-1 contributing partners of codegree≤k; same-second rows are zero."
+    },
+    {
+      "id": "C06",
+      "source_line": 10,
+      "claim": "Asymptotics",
+      "result": "pass",
+      "reason": "For n=k^3, incidence/n^3≤1/k^2 and same-first overlap row/n≤(k-1)/k^2, both tending to zero."
+    },
+    {
+      "id": "C07",
+      "source_line": 10,
+      "claim": "Unavoidable popularity after trimming",
+      "result": "pass",
+      "reason": "If k-1>M, a cell retaining r>M good vertices gives every such vertex at least r good high-overlap partners, including itself, because neighbors are untrimmed. Thus |Good|≤M n^2/k+n. Choose any sufficiently large even k with k≥4(M+1) and k^3≥N to get |Good|<n^2/2."
+    },
+    {
+      "id": "C08",
+      "source_line": 10,
+      "claim": "What is disproved",
+      "result": "pass",
+      "reason": "The listed aggregate and elementary abstract graph constraints do not imply the H1-shaped uniform partner conclusion. No realization by planar collinearity, fixed-degree irreducible curves or witnesses in S is established, so no refutation of catalog H1 follows."
+    },
+    {
+      "id": "C09",
+      "source_line": 13,
+      "claim": "Real irreducible but complex reducible case",
+      "result": "pass",
+      "reason": "Complex factorization consists of a conjugate pair G,bar G up to units. Every real zero is common to the distinct factors, so Bézout gives |S|≤d^2 (loose but sufficient); all S^2 can be discarded for large uniform n."
+    },
+    {
+      "id": "C10",
+      "source_line": 13,
+      "claim": "Product variety and hypersurface degree",
+      "result": "pass",
+      "reason": "For absolutely irreducible C, X=C×C is irreducible of dimension2 and degree≤d^2. Coordinates of Z=(A×Xh)×(B×Yh) have total degree≤2, so H_v=F^h(Z) has degree≤2d."
+    },
+    {
+      "id": "C11",
+      "source_line": 13,
+      "claim": "Every genuine Q neighbor is covered",
+      "result": "pass",
+      "reason": "Distinct nondegenerate affine lines meet at the given finite witness z∈S⊂C, so Z3≠0 and F^h(Z)=0."
+    },
+    {
+      "id": "C12",
+      "source_line": 13,
+      "claim": "H_v is not identically zero",
+      "result": "pass",
+      "reason": "Choose x outside line ab. The line ax misses b and meets C in ≤d points. Choose y outside the finitely many lines from b through these points and the parallel line. Then ax and by meet finitely outside C. An irreducible nonlinear curve is not covered by that finite union of lines."
+    },
+    {
+      "id": "C13",
+      "source_line": 15,
+      "claim": "Pure curve section, trimming and degree",
+      "result": "pass",
+      "reason": "A proper nonempty hypersurface section of the irreducible surface is pure dimension1. Generalized Bézout gives degree≤2d^3. Removing closed degeneracy loci and closing the open remainder keeps exactly whole components meeting the open set, preserving the bound and all genuine neighbors."
+    },
+    {
+      "id": "C14",
+      "source_line": 15,
+      "claim": "Both component projections nonconstant",
+      "result": "pass",
+      "reason": "On the trimmed open set, fixing x gives at most d witness choices and at most d y choices per witness; hence ≤d^2 points. The analogous y-fiber bound holds. A retained curve component with a constant projection would have a nonempty dense open subset in a finite fiber, impossible."
+    },
+    {
+      "id": "C15",
+      "source_line": 15,
+      "claim": "Diagonal parameters have no genuine neighbors",
+      "result": "pass",
+      "reason": "For v=(a,a), the two distinct lines both pass through a and cannot also meet at z≠a."
+    },
+    {
+      "id": "C16",
+      "source_line": 17,
+      "claim": "No common component implies at most D^2 common neighbors",
+      "result": "pass",
+      "reason": "The two pure curves meet in a finite set and generalized Bézout bounds it by D^2; genuine neighbors form a subset. The threshold is strictly >M with M≥D^2."
+    },
+    {
+      "id": "C17",
+      "source_line": 17,
+      "claim": "Popularity implies exact H1 partner bound",
+      "result": "pass_conditional",
+      "reason": "If each of at most D components of C_v occurs in at most L good parameter-indexed curves, union bound gives at most DL partners. Identical curves must count with parameter multiplicity, as the source explicitly requires. Self is covered."
+    },
+    {
+      "id": "C18",
+      "source_line": 17,
+      "claim": "Uniform constants and exception budget",
+      "result": "pass_with_clarification",
+      "reason": "Take nonnegative integer K(d),L(d) after rounding up; M=max(1,D^2,DL). For linear exceptions plus diagonal, N≥ceil((K+1)/eta) works. For the nonabsolute case additionally take N≥max(1,ceil(d^4/eta)). If an alternative exception theorem already spends eta*n^2, include diagonals within that budget, reserve eta/2, or retain isolated diagonals as good."
+    },
+    {
+      "id": "C19",
+      "source_line": 20,
+      "claim": "Raz–Sharir–de Zeeuw correspondence",
+      "result": "pass",
+      "reason": "The cited scalar-trivariate proposition removes popular components under the non-group-like alternative, and Definition2.7 counts curve multiplicity. It does not directly prove the required C×C parameter theorem."
+    },
+    {
+      "id": "C20",
+      "source_line": 20,
+      "claim": "Elekes–Szabó correspondence",
+      "result": "pass_with_minor_precision",
+      "reason": "Theorem4.1 addresses triple-line rigidity and Theorem4.3 quadruple lines. Neither statement directly asserts H1's uniform partner bound. Correct the broad wording that calls both triple-line conclusions."
+    },
+    {
+      "id": "C21",
+      "source_line": 23,
+      "claim": "Eligibility limitations and next action",
+      "result": "scope_preserved",
+      "reason": "No live claim, availability or PR status refresh was performed by this mathematical review. A source-path absence alone remains insufficient admission. The structural popularity theorem is genuinely still missing."
+    },
+    {
+      "id": "C22",
+      "source_line": 25,
+      "claim": "No new Lean/official check in original review",
+      "result": "scope_preserved",
+      "reason": "This independent review is ordinary mathematics only. Any later abstract Lean certificate will have separate exact bytes, compiler evidence, and independent review."
+    }
+  ],
+  "stronger_countermodel": {
+    "status": "independently_derived_ordinary_mathematics",
+    "labels": "I=Fin r×Bool, S=I×Fin k, V=S×S; n=2rk",
+    "relation": "Cell(v)=(i,j) active iff i.first≠j.first. Q(v,u) iff active Cell(v) and Cell(u)=(flip(i),flip(j)), where flip changes only Bool.",
+    "degree": "k^2 at active vertices,0 otherwise",
+    "active_cells": "4r(r-1)",
+    "inactive_vertices": "4rk^2",
+    "good_bound": "M<k^2 and exact H1-shaped Good condition imply |Good|≤4r(r-1)M+4rk^2.",
+    "symmetries": [
+      "Q(v,u)=Q(u,v)",
+      "simultaneous coordinate swap",
+      "either within-line endpoint swap"
+    ],
+    "endpoint_distinctness": "All four endpoints of an edge lie in four distinct blocks.",
+    "row_bound": "Each same-first or same-second overlap row excluding self≤(k-1)k^2.",
+    "directed_incidence_bound": "≤n^2 k^2",
+    "asymptotic_family": "r=k^3,n=2k^4; row/n≤1/(2k), directed incidence/n^3≤1/(2k^2). For each fixed M and N choose sufficiently large k≥max(2(M+1),N+2): any Good satisfying partner bound has |Good|/n^2≤M/k^2+1/k^3<1/2.",
+    "scope_limit": "No planar realization, collinearity witness structure, bounded-degree curve realization, catalog refutation or mathematical novelty claim."
+  },
+  "next_missing_theorem": "Uniform K(d),L(d) for the actual trimmed C_v family, with parameter-multiplicity popularity exclusion outside ≤K(d)n exceptional real parameter pairs, plus justified scalar/mixed-factor classification transfer; alternatively another rigorously verified structural route.",
+  "sources": [
+    {
+      "url": "https://arxiv.org/pdf/1504.05012",
+      "version": "arXiv:1504.05012v1",
+      "sections": [
+        "Proposition2.5",
+        "Definition2.7",
+        "Appendix A.1–A.3, LemmaA.1 and TheoremA.2"
+      ],
+      "retrieval": "Opened exact referenced primary paper; no broad search."
+    },
+    {
+      "url": "https://link.springer.com/article/10.1007/s00454-023-00556-3",
+      "sections": [
+        "Theorems4.1 and4.3"
+      ],
+      "retrieval": "Opened exact referenced primary article."
+    }
+  ],
+  "actions": {
+    "remote_reads": "Exact reduction blob and two narrowly targeted primary references",
+    "remote_mutations": false,
+    "claims": false,
+    "compilation": false,
+    "unchanged_helper_reverification": false,
+    "parent_development": false
+  },
+  "credit": {
+    "new_catalog_obligations_closed": 0,
+    "new_parent_problems_solved": 0,
+    "new_Lean_proofs": 0,
+    "ordinary_independent_reviews_completed": 1
+  }
+}

@@ -1,0 +1,367 @@
+{
+  "schema_version": 1,
+  "prepared_at": "2026-11-30T02:37:53.310Z",
+  "scope": "bounded OEIS/Erdos sequence candidate and duplicate audit",
+  "outcome": "no_unoccupied_complete_target_recommended",
+  "recommended_candidates": [],
+  "upstream_repository": "lefttosolve2/open-math-agents",
+  "upstream_head": "1802130f1dd8e2b387fb77e9475d80218d2ddf04",
+  "ownership": "Read-only scout; no default/override ownership or lease acquired. Initially w10 only, then root authorized bounded cross-shard shortlist without development.",
+  "known_root_screen": {
+    "local_sources": [
+      "next-known-unsolved.json",
+      "next-known-rest.json",
+      "proof-work/review-h2-20261130/data/catalog.json"
+    ],
+    "limitation": "Cached solved=false flags were stale for at least A378312. Do not treat them as live eligibility.",
+    "initial_w10_roots": [
+      "Erdos743.erdos_743.variants.almost_linear_degree",
+      "Erdos5.erdos_5.variants.merikoski_bounded_gaps",
+      "Erdos821.erdos_821.variants.lichtman",
+      "Erdos824.erdos_824.variants.pollack_pomerance",
+      "Erdos940.erdos_940.variants.three_powerful",
+      "oeis-a378312",
+      "oeis-a398367",
+      "Erdos697.erdos_697.parts.i"
+    ],
+    "later_cached_batch_note": "The separate next-known-rest.json includes further known roots; this was a bounded shortlist, not an exhaustive survey of all current unsolved targets."
+  },
+  "exclusions": [
+    {
+      "id": "oeis-a378312",
+      "reason": "Existing proof on current-main path history; do not duplicate a finite combinatorial proof.",
+      "latest_path_commit": "9bcd8618f3b7a79e4dc5b81fa641c78404facdfb",
+      "author_login": "CydeWeys",
+      "proof_path": "proofs/oeis-a378312.lean",
+      "proof_blob": "eaa0cb00f840a1be8f9344e7359d5cef8df24f8a",
+      "commit_file_status": "added",
+      "proof_lines_added": 1186,
+      "ordinary_math_prior_source": "https://oeis.org/A378312",
+      "ordinary_math_prior_result": "OEIS attributes confirmation of the Möbius/prism cyclic-cut formula to Andrew Howroyd, May28 2025.",
+      "current_file_membership_basis": "Latest path-history entry reachable from pinned upstream main adds the file; no later path-history change returned. The whole proof tree was not used."
+    },
+    {
+      "id": "oeis-a351927.R1.H1",
+      "reason": "Occupied exact finite certificate; three open PRs found. PR123592 adds the exact proof path.",
+      "default_owner": "w10",
+      "statement": "∀ n : ℕ, n ≤ 55 → 15 < n → 0 ∈ Nat.digits 3 (2 ^ n)",
+      "prerequisite_reduction": "oeis-a351927.R1.lean",
+      "prerequisite_blob": "db8fa3e6275da132eb4ef3024ea59313d0660f73",
+      "exact_proof_pr": 123592
+    },
+    {
+      "id": "oeis-a131883",
+      "reason": "Strong genuine known arithmetic root, but occupied by two open exact-ID PRs. PR112549 adds the complete root proof path.",
+      "default_owner": "w07",
+      "exact_proof_pr": 112549,
+      "ordinary_math_prior_source": "https://oeis.org/A131883",
+      "ordinary_math_prior_result": "OEIS records Max Alekseyev's proof of Jovovic's conjecture linking minima of totients to record maximal inverse-totient values."
+    },
+    {
+      "id": "oeis-a121177",
+      "reason": "Four open root PRs found; PR125862 adds the exact root proof. The target is the algebraic identity from a prescribed catapolyoctagon formula, not an independently formalized combinatorial counting theorem.",
+      "default_owner": "w08",
+      "exact_proof_pr": 125862
+    },
+    {
+      "id": "oeis-a398367",
+      "reason": "Local statement hard-codes a(n) to1 or2 and asks positivity; this does not formalize the catalog's carousel-process asymptotic conjecture. Do not present a simple positivity proof as solving the intended problem.",
+      "statement_evidence": "lean-runtime/open-math-agents/statements/oeis-a398367.lean",
+      "source_status": "local cached statement only; current remote statement identity not established"
+    },
+    {
+      "id": "oeis-a396354",
+      "reason": "Local definition a(n) is the claimed polynomial expression, and the target repeats that expression. Reflexivity would not prove the stated SAT-model counting formula. Exclude this route from substantive proof credit.",
+      "statement_evidence": "lean-runtime/open-math-agents/statements/oeis-a396354.lean",
+      "source_status": "local cached statement only; current remote statement identity not established"
+    }
+  ],
+  "remaining_w10_known_roots": [
+    {
+      "id": "Erdos743.erdos_743.variants.almost_linear_degree",
+      "assessment": "Substantial tree-packing theorem; existing fleet w02 work, do not compete."
+    },
+    {
+      "id": "Erdos5.erdos_5.variants.merikoski_bounded_gaps",
+      "assessment": "Needs the analytic prime-tuple/limit-point theorem, not only elementary bounded-gap assembly."
+    },
+    {
+      "id": "Erdos821.erdos_821.variants.lichtman",
+      "assessment": "Requires the quantitative smooth shifted-prime input behind exponent0.71568; no short complete route identified."
+    },
+    {
+      "id": "Erdos824.erdos_824.variants.pollack_pomerance",
+      "assessment": "Pollack–Pomerance Section6 asymptotic result; no complete Lean-ready route identified in this bounded pass."
+    },
+    {
+      "id": "Erdos940.erdos_940.variants.three_powerful",
+      "assessment": "Heath-Brown three-powerful-summands theorem; ternary quadratic-form/asymptotic representability remains substantial. Must reconcile equivalent Erdos1107 variant before any work."
+    },
+    {
+      "id": "Erdos697.erdos_697.parts.i",
+      "assessment": "Hall1992 divisor-density asymptotic theorem; substantial analytic input. No eligibility claim."
+    }
+  ],
+  "path_history_reads": [
+    {
+      "id": "oeis-a351927.R1.H1",
+      "path": "proofs/oeis-a351927.R1.H1.lean",
+      "ref": "1802130f1dd8e2b387fb77e9475d80218d2ddf04",
+      "url": "https://api.github.com/repos/lefttosolve2/open-math-agents/commits?sha=1802130f1dd8e2b387fb77e9475d80218d2ddf04&path=proofs%2Foeis-a351927.R1.H1.lean&per_page=1",
+      "request_succeeded": true,
+      "history_entries_returned": 0,
+      "latest": null
+    },
+    {
+      "id": "Erdos5.erdos_5.variants.merikoski_bounded_gaps",
+      "path": "proofs/Erdos5.erdos_5.variants.merikoski_bounded_gaps.lean",
+      "ref": "1802130f1dd8e2b387fb77e9475d80218d2ddf04",
+      "url": "https://api.github.com/repos/lefttosolve2/open-math-agents/commits?sha=1802130f1dd8e2b387fb77e9475d80218d2ddf04&path=proofs%2FErdos5.erdos_5.variants.merikoski_bounded_gaps.lean&per_page=1",
+      "request_succeeded": true,
+      "history_entries_returned": 0,
+      "latest": null
+    },
+    {
+      "id": "Erdos821.erdos_821.variants.lichtman",
+      "path": "proofs/Erdos821.erdos_821.variants.lichtman.lean",
+      "ref": "1802130f1dd8e2b387fb77e9475d80218d2ddf04",
+      "url": "https://api.github.com/repos/lefttosolve2/open-math-agents/commits?sha=1802130f1dd8e2b387fb77e9475d80218d2ddf04&path=proofs%2FErdos821.erdos_821.variants.lichtman.lean&per_page=1",
+      "request_succeeded": true,
+      "history_entries_returned": 0,
+      "latest": null
+    },
+    {
+      "id": "Erdos824.erdos_824.variants.pollack_pomerance",
+      "path": "proofs/Erdos824.erdos_824.variants.pollack_pomerance.lean",
+      "ref": "1802130f1dd8e2b387fb77e9475d80218d2ddf04",
+      "url": "https://api.github.com/repos/lefttosolve2/open-math-agents/commits?sha=1802130f1dd8e2b387fb77e9475d80218d2ddf04&path=proofs%2FErdos824.erdos_824.variants.pollack_pomerance.lean&per_page=1",
+      "request_succeeded": true,
+      "history_entries_returned": 0,
+      "latest": null
+    },
+    {
+      "id": "Erdos940.erdos_940.variants.three_powerful",
+      "path": "proofs/Erdos940.erdos_940.variants.three_powerful.lean",
+      "ref": "1802130f1dd8e2b387fb77e9475d80218d2ddf04",
+      "url": "https://api.github.com/repos/lefttosolve2/open-math-agents/commits?sha=1802130f1dd8e2b387fb77e9475d80218d2ddf04&path=proofs%2FErdos940.erdos_940.variants.three_powerful.lean&per_page=1",
+      "request_succeeded": true,
+      "history_entries_returned": 0,
+      "latest": null
+    },
+    {
+      "id": "Erdos697.erdos_697.parts.i",
+      "path": "proofs/Erdos697.erdos_697.parts.i.lean",
+      "ref": "1802130f1dd8e2b387fb77e9475d80218d2ddf04",
+      "url": "https://api.github.com/repos/lefttosolve2/open-math-agents/commits?sha=1802130f1dd8e2b387fb77e9475d80218d2ddf04&path=proofs%2FErdos697.erdos_697.parts.i.lean&per_page=1",
+      "request_succeeded": true,
+      "history_entries_returned": 0,
+      "latest": null
+    },
+    {
+      "id": "oeis-a121177",
+      "path": "proofs/oeis-a121177.lean",
+      "ref": "1802130f1dd8e2b387fb77e9475d80218d2ddf04",
+      "url": "https://api.github.com/repos/lefttosolve2/open-math-agents/commits?sha=1802130f1dd8e2b387fb77e9475d80218d2ddf04&path=proofs%2Foeis-a121177.lean&per_page=1",
+      "request_succeeded": true,
+      "history_entries_returned": 0,
+      "latest": null
+    },
+    {
+      "id": "oeis-a396354",
+      "path": "proofs/oeis-a396354.lean",
+      "ref": "1802130f1dd8e2b387fb77e9475d80218d2ddf04",
+      "url": "https://api.github.com/repos/lefttosolve2/open-math-agents/commits?sha=1802130f1dd8e2b387fb77e9475d80218d2ddf04&path=proofs%2Foeis-a396354.lean&per_page=1",
+      "request_succeeded": true,
+      "history_entries_returned": 0,
+      "latest": null
+    },
+    {
+      "id": "oeis-a131883",
+      "path": "proofs/oeis-a131883.lean",
+      "ref": "1802130f1dd8e2b387fb77e9475d80218d2ddf04",
+      "url": "https://api.github.com/repos/lefttosolve2/open-math-agents/commits?sha=1802130f1dd8e2b387fb77e9475d80218d2ddf04&path=proofs%2Foeis-a131883.lean&per_page=1",
+      "request_succeeded": true,
+      "history_entries_returned": 0,
+      "latest": null
+    }
+  ],
+  "pr_search_and_exact_file_evidence": [
+    {
+      "id": "oeis-a351927.R1.H1",
+      "total_count": 3,
+      "incomplete_results": false,
+      "search_results": [
+        {
+          "number": 123592,
+          "title": "oeis-a351927.R1.H1",
+          "state": "open",
+          "url": "https://github.com/lefttosolve2/open-math-agents/pull/123592"
+        },
+        {
+          "number": 113165,
+          "title": "oeis-a351927.R1.H1",
+          "state": "open",
+          "url": "https://github.com/lefttosolve2/open-math-agents/pull/113165"
+        },
+        {
+          "number": 85434,
+          "title": "oeis-a351927.R1.H1",
+          "state": "open",
+          "url": "https://github.com/lefttosolve2/open-math-agents/pull/85434"
+        }
+      ],
+      "exact_file_audits": [
+        {
+          "pr": 123592,
+          "url": "https://api.github.com/repos/lefttosolve2/open-math-agents/pulls/123592/files?per_page=100",
+          "files": [
+            {
+              "filename": "proofs/oeis-a351927.R1.H1.lean",
+              "status": "added",
+              "blob": "52e6558dc2606f4049c9836694e29763acd64692",
+              "additions": 9,
+              "deletions": 0
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "oeis-a131883",
+      "total_count": 3,
+      "incomplete_results": false,
+      "search_results": [
+        {
+          "number": 112549,
+          "title": "oeis-a131883",
+          "state": "open",
+          "url": "https://github.com/lefttosolve2/open-math-agents/pull/112549"
+        },
+        {
+          "number": 96934,
+          "title": "Prove oeis-a131883",
+          "state": "open",
+          "url": "https://github.com/lefttosolve2/open-math-agents/pull/96934"
+        },
+        {
+          "number": 91517,
+          "title": "oeis-a131883",
+          "state": "closed",
+          "url": "https://github.com/lefttosolve2/open-math-agents/pull/91517"
+        }
+      ],
+      "exact_file_audits": [
+        {
+          "pr": 112549,
+          "url": "https://api.github.com/repos/lefttosolve2/open-math-agents/pulls/112549/files?per_page=100",
+          "files": [
+            {
+              "filename": "proofs/oeis-a131883.lean",
+              "status": "added",
+              "blob": "311d851b1f1a247177a96ad7fb7794429d2cf987",
+              "additions": 223,
+              "deletions": 0
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "oeis-a121177",
+      "total_count": 6,
+      "incomplete_results": false,
+      "search_results": [
+        {
+          "number": 111969,
+          "title": "oeis-a121177",
+          "state": "open",
+          "url": "https://github.com/lefttosolve2/open-math-agents/pull/111969"
+        },
+        {
+          "number": 111859,
+          "title": "oeis-a121177",
+          "state": "open",
+          "url": "https://github.com/lefttosolve2/open-math-agents/pull/111859"
+        },
+        {
+          "number": 92126,
+          "title": "oeis-a121177",
+          "state": "open",
+          "url": "https://github.com/lefttosolve2/open-math-agents/pull/92126"
+        },
+        {
+          "number": 125862,
+          "title": "Prove Weidmann's closed form for A121177",
+          "state": "open",
+          "url": "https://github.com/lefttosolve2/open-math-agents/pull/125862"
+        },
+        {
+          "number": 90404,
+          "title": "oeis-a121177",
+          "state": "closed",
+          "url": "https://github.com/lefttosolve2/open-math-agents/pull/90404"
+        },
+        {
+          "number": 92337,
+          "title": "oeis-a121177",
+          "state": "closed",
+          "url": "https://github.com/lefttosolve2/open-math-agents/pull/92337"
+        }
+      ],
+      "exact_file_audits": [
+        {
+          "pr": 125862,
+          "url": "https://api.github.com/repos/lefttosolve2/open-math-agents/pulls/125862/files?per_page=100",
+          "files": [
+            {
+              "filename": "proofs/oeis-a121177.lean",
+              "status": "added",
+              "blob": "942626eb59bce70b8c138090803d76c4a6b3598b",
+              "additions": 17,
+              "deletions": 0
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "unresolved_checks": [
+    {
+      "id": "oeis-a289740.R1.H1",
+      "finding": "One bounded path-history request returned MCP internal error; no absence or availability conclusion. No retry loop."
+    },
+    {
+      "kind": "live_claims",
+      "finding": "Web reads of https://lefttosolve.com/api/problems/oeis-a378312 and /p/oeis-a378312/agent.txt were inaccessible; no claim status inferred."
+    },
+    {
+      "kind": "proof_history",
+      "finding": "An empty path-history result is evidence only for that exact path at the pinned main commit. It does not clear pending PRs, semantic duplicates, reduction closure or external claims."
+    }
+  ],
+  "sources": [
+    {
+      "url": "https://oeis.org/A378312",
+      "web_ref": "turn883674679search0",
+      "role": "primary sequence source and prior mathematical attribution"
+    },
+    {
+      "url": "https://oeis.org/A131883",
+      "web_ref": "turn533769158search0",
+      "role": "primary sequence source and prior mathematical attribution"
+    }
+  ],
+  "counts": {
+    "new_claims": 0,
+    "new_proof_development": 0,
+    "new_compilations": 0,
+    "new_submissions": 0,
+    "remote_mutations": 0,
+    "new_catalog_closures": 0
+  },
+  "restart_conditions": [
+    "Do not reopen occupied A351927/A131883/A121177 targets without actual PR disposition and a current exact-file/claim audit.",
+    "Prefer genuinely new eligible statements from newly merged reductions over stale solved=false metadata, after checking that no pending proof already covers them.",
+    "Reassess a substantial known theorem only with a concrete feasible missing implication and primary-source/Lean-library map; do not replace it with an invented easy helper."
+  ]
+}

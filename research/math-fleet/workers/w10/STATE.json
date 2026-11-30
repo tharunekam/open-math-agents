@@ -1,9 +1,13 @@
 {
   "schema_version": 1,
   "worker_id": "w10",
-  "updated_at": "2026-11-30T01:35:50.706Z",
-  "status": "hosted_verifier_validated_and_reviews_checkpointed",
-  "active_run": null,
+  "updated_at": "2026-11-30T02:46:48.546Z",
+  "status": "completing_parametric_symmetric_block_countermodel_certificate",
+  "active_run": {
+    "run_id": "w10-root-complete-target-96e5a14c-b440-4790-bebe-1fe1272bdafd",
+    "worker_generation": 3,
+    "scope": "independent_research_review_and_Lean_certificate"
+  },
   "active_target": null,
   "control_branch": "research/math-fleet-control",
   "research_branch": "research/math-fleet/w10",
@@ -202,9 +206,33 @@
       "offline_independent_tests_passed": 12,
       "frozen_deployment_manifest_sha256": "97ba25f246a36c226591d2430c0bba876f388eea00a4827aab961cbc2df17c9a"
     },
-    "final_mathematical_audit": "research/math-fleet/workers/w10/reviews/20261130/final/FINAL_MATH_AUDIT.json"
+    "final_mathematical_audit": "research/math-fleet/workers/w10/reviews/20261130/final/FINAL_MATH_AUDIT.json",
+    "new_review_pass": {
+      "source_commit": "019ccd192f87b709a42638293553764d52ee88f9",
+      "source_sha256": "929b9c92d9630059a7932b546b05d49b7e36fab962c33527079916847261dd4e",
+      "report": "research/math-fleet/workers/w10/reviews/20261130T0226/w05-independent-review/source-review.json",
+      "verdict": "ordinary_math_pass_with_scope_and_budget_clarifications",
+      "target_parent_solved": false
+    },
+    "current_candidate_audits": {
+      "upstream_head": "1802130f1dd8e2b387fb77e9475d80218d2ddf04",
+      "algebra": "research/math-fleet/workers/w10/reviews/20261130T0226/algebra-candidates/SCOUT.json",
+      "sequences": "research/math-fleet/workers/w10/reviews/20261130T0226/sequence-candidates/AUDIT.json",
+      "ready_handoffs": "research/math-fleet/workers/w10/reviews/20261130T0226/ready-handoffs/HANDOFF.json",
+      "eligible_new_catalog_target_selected": false
+    },
+    "countermodel_certificate": {
+      "status": "under_development_not_yet_kernel_checked",
+      "artifact_kind": "abstract_route_obstruction",
+      "future_path": "research/math-fleet/workers/w10/reviews/20261130T0226/block-countermodel/SymmetricBlockCountermodel.lean",
+      "scope": "Parametric finite symmetric relation whose small aggregate row/incidence bounds do not imply H1-like bounded popularity after small trimming.",
+      "geometric_realization_claimed": false,
+      "catalog_refutation_claimed": false,
+      "formal_author": "ready_proof_handoffs with isolated generic lemma by eligible_algebra_target",
+      "independent_reviewer": "eligible_sequence_target"
+    }
   },
-  "next_action": "Under a new valid w10 lease, consume exact-hash accepted H2/ZeroSupport and mathematical audit evidence without rerunning unchanged checks. Process the next owner-supplied complete exact proof candidate through the deployed verifier README after eligibility, independent review and duplicate checks; one request commit per run. If no candidate is ready, resolve a concrete missing input or different eligible target rather than repeating deployment validation or blocked status scans. A398769 requires a prerequisite change; old Hilbert NSS-to-Lie H2 is excluded; the substantial Gleason–Yamabe target remains unassessed. Follow actual upstream CI/merge separately.",
+  "next_action": "Finish the full parametric symmetric block-countermodel Lean certificate, including exact cardinality/popularity bounds and quantitative large-parameter obstruction, then freeze bytes for separate independent source/guard/axiom review. Keep it scoped to abstract research; do not submit a catalog proof or claim geometric H1 refuted. Use the recorded exclusions rather than repeat occupied easy targets.",
   "exclusions": {
     "path": "research/math-fleet/workers/w10/reviews/20261129/target-exclusions.json",
     "ids": [
@@ -216,6 +244,16 @@
     "reason": "Known settled/refuted target or already proved with pending shortening work; no redundant submission."
   },
   "last_run": {
+    "run_id": "w10-root-complete-target-96e5a14c-b440-4790-bebe-1fe1272bdafd",
+    "worker_generation": 3,
+    "status": "ongoing",
+    "new_catalog_obligations_closed": 0,
+    "new_submissions": 0,
+    "new_upstream_acceptances_observed": 0,
+    "new_kernel_verified_artifacts": 0,
+    "new_ordinary_math_reviews": 1
+  },
+  "previous_run": {
     "run_id": "w10-root-h2-review-0817d0ce-16a6-45d0-9dfa-9e57a19c572a",
     "worker_generation": 2,
     "existing_complete_catalog_steps_official_checked": 1,
@@ -232,13 +270,5 @@
     "hosted_verifier_validation_runs": 1,
     "hosted_verifier_outcome": "accepted",
     "durable_evidence_index": "research/math-fleet/workers/w10/reviews/20261130/final/INDEX.json"
-  },
-  "previous_run": {
-    "run_id": "w10-independent-review-20261129T2308Z",
-    "worker_generation": 1,
-    "helper_main_lemmas_checked": 11,
-    "existing_full_targets_official_checked": 1,
-    "new_submissions": 0,
-    "new_acceptances": 0
   }
 }

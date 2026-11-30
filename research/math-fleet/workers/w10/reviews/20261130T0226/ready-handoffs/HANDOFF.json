@@ -1,0 +1,225 @@
+{
+  "schema_version": 1,
+  "observed_at": "2026-11-30T02:31:08.785Z",
+  "audit_kind": "read_only_changed_worker_checkpoint_reconciliation",
+  "repository": "tharunekam/open-math-agents",
+  "baseline_evidence_commit": "bb3fa192430a40b6051f0614d9b061c81cb77c60",
+  "scope": {
+    "workers": "w01-w09",
+    "method": "Read all nine current refs; inspect immutable commit metadata for potentially changed branches; inspect new w02 and w05 STATE and research artifacts. Reuse existing baseline for unchanged sources. No repeated mathematical review.",
+    "live_CONTROL_read": "local root-supplied snapshot only",
+    "live_lease_status": "At root snapshot revision50 w05 and w06 leases are unexpired, w02 and w10 are free, and w07 recorded lease is expired. No takeover authorization is inferred."
+  },
+  "conclusion": {
+    "new_complete_exact_proof_candidates_found": 0,
+    "new_nearly_complete_exact_proof_candidates_certified": 0,
+    "new_verifier_requests_recommended": 0,
+    "new_submissions_recommended": 0,
+    "new_research_checkpoints_reconciled": 2,
+    "no_exhaustive_absence_claim_beyond_this_snapshot": true
+  },
+  "workers": {
+    "w01": {
+      "head": "ede12cf5a968c2e56c470a0a9b03223061a18843",
+      "commit_date": null,
+      "commit_message": null,
+      "source_inspected": false,
+      "note": "Exact head matches prior recorded source; unchanged mathematical content not re-reviewed."
+    },
+    "w02": {
+      "head": "5819fbacc7926a631dbf771c80e0a55a69333c45",
+      "commit_date": "2026-11-30T01:59:44Z",
+      "commit_message": "w02: reconcile exact H2 competitor and matching-pool reuse seam",
+      "source_inspected": true,
+      "note": "New review checkpoint inspected."
+    },
+    "w03": {
+      "head": "b70eaf30a50b3a90e083ca194330d582a619922e",
+      "commit_date": null,
+      "commit_message": null,
+      "source_inspected": false,
+      "note": "Initial fleet system commit, no published worker advance observed."
+    },
+    "w04": {
+      "head": "06f71e2ce148492d7529192acf22e7ed8b6f069c",
+      "commit_date": "2026-11-29T23:59:23Z",
+      "commit_message": "w04: audit quantitative enumeration source and record exact conditional transfer",
+      "source_inspected": false,
+      "note": "Current tip predates previous final evidence checkpoint; no new post-checkpoint artifact identified. Unchanged mathematical content not re-reviewed."
+    },
+    "w05": {
+      "head": "019ccd192f87b709a42638293553764d52ee88f9",
+      "commit_date": "2026-11-30T02:26:12Z",
+      "commit_message": "w05: isolate popularity obstruction and consume verified witness review",
+      "source_inspected": true,
+      "note": "New review checkpoint inspected."
+    },
+    "w06": {
+      "head": "dad8c9f928e0d091c18d91ec62e23e2c8785f936",
+      "commit_date": null,
+      "commit_message": null,
+      "source_inspected": false,
+      "note": "Exact head matches prior recorded source; unchanged mathematical content not re-reviewed."
+    },
+    "w07": {
+      "head": "b3743aa0cd21735bb579165c817724ee1893bde2",
+      "commit_date": "2026-11-29T22:56:53Z",
+      "commit_message": "w07: audit pending cyclotomic discriminants and derive even-index integrality route",
+      "source_inspected": false,
+      "note": "Current tip predates previous final evidence checkpoint; no new post-checkpoint artifact identified. Unchanged mathematical content not re-reviewed."
+    },
+    "w08": {
+      "head": "9022c04362ddea54f83818720ab39cf3251986c7",
+      "commit_date": "2026-11-29T22:57:15Z",
+      "commit_message": "w08: sharpen four-face collision and rich-radius budgets (research draft)",
+      "source_inspected": false,
+      "note": "Current tip predates previous final evidence checkpoint; no new post-checkpoint artifact identified. Unchanged mathematical content not re-reviewed."
+    },
+    "w09": {
+      "head": "7cc1202415b18d0ff8748109025e397f7d8e7327",
+      "commit_date": null,
+      "commit_message": null,
+      "source_inspected": false,
+      "note": "Exact head matches prior recorded source; unchanged mathematical content not re-reviewed."
+    }
+  },
+  "new_handoffs": [
+    {
+      "worker": "w02",
+      "head": "5819fbacc7926a631dbf771c80e0a55a69333c45",
+      "state_blob": "1785e6ff00ed1fc033e0ab3d71ebee3c14c8f79f",
+      "state_sha256": "a2b5f64c92a7d977cd64c9d528dea4ab28cc41fe56e0d802f47db8fcdb5ce828",
+      "target": "Erdos743.erdos_743.variants.almost_linear_degree.R2.H1.R1.H2",
+      "artifact": {
+        "path": "research/math-fleet/workers/w02/runs/20261130T015626Z/REVIEW.md",
+        "blob": "ecbe3b8d5caabd67e7df5fa7d323d036c9937478",
+        "sha256": "9d573e089b4fdb1bfc1c66628557ef68e66e18f1fc08aa8905c1a27b690c527c",
+        "kind": "ordinary_read_only_exact_file_coverage_review"
+      },
+      "reported_finding": "Pending exact-file PR112729 already attempts all residual H2 components from the old integration map, including cross-round deterministic potential scheduling; no concrete gap justifying a competing H2 file identified.",
+      "prior_checked_helper": {
+        "path": "research/math-fleet/workers/w02/runs/20261130T002805Z/verification/FactorRelationBridgeCheck.lean",
+        "sha256": "f5a5241901ed106146ae4593b237428bb80ed0c15ea683effc9e7a0b4172b7bf",
+        "scope": "All-cut criterion plus simple endpoint identity implies a finite legal matching pool with pair count at most one and uniform frequency at most 1/k.",
+        "status": "reported_prior_integrated_kernel_check_and_independent_review; not re-executed in this audit"
+      },
+      "competing_proof": {
+        "pr": 112729,
+        "repository": "peters/open-math-agents",
+        "head": "f61f3dec97c2307f0ec233eb6776d079c390b475",
+        "blob": "adc468a4ec1bbe4c41778a8d3494d3adbaabc256",
+        "reported_status": "open_unmerged_with_no_visible_combined_status_or_PR_workflow",
+        "freshness": "status reported in inspected worker checkpoint; not independently refreshed here"
+      },
+      "queue_effect": {
+        "job04": "coverage_resolved_occupied",
+        "job05": "superseded_while_complete_exact_file_pending"
+      },
+      "verification": {
+        "new_Lean": false,
+        "official_checker": false,
+        "independent_review_of_new_coverage": false,
+        "scope": "Coverage review is not a complete correctness certificate of the pending proof."
+      },
+      "next_action": "Park exact H2 and reuse prior helper evidence. Revisit only on changed head/disposition or a concrete defect; otherwise select a different eligible owned catalog obligation. Do not infer full-pool edge marginal from a regular matching subpool."
+    },
+    {
+      "worker": "w05",
+      "head": "019ccd192f87b709a42638293553764d52ee88f9",
+      "state_blob": "eeb5c19f5c8ea16199f6225a83e072ac0b3504e8",
+      "state_sha256": "c8e2da10ee539f3f3f27205e62df5ee05262b605bb9dbf53a68119b83485b842",
+      "target": "Erdos101.erdos_101.R1.H2.R1.H1.R2.H1",
+      "artifact": {
+        "path": "research/math-fleet/workers/w05/runs/20261130T021902Z/REVIEW.md",
+        "blob": "974f802fee9807453da28348b5b48a706fcc364c",
+        "sha256": "929b9c92d9630059a7932b546b05d49b7e36fab962c33527079916847261dd4e",
+        "kind": "ordinary_research_route_obstruction_and_conditional_curve_cover"
+      },
+      "reported_finding": "Abstract graph countermodel shows that even stronger aggregate overlap/incidence estimates plus elementary symmetry restrictions do not imply the exact trimmed-partner assertion. This is an obstruction to the proposed inference, not a refutation of the geometric target.",
+      "remaining_implication": "A uniform popularity exclusion for nondegenerate collinearity correspondence components, with a valid transfer of the group-like classification to the actual C\u00d7C branches; current scalar polynomial theorem cannot simply be imported.",
+      "prior_checked_helpers": {
+        "source_commit": "28e289d6d33e9c4127cad5273422a58e3d131d31",
+        "proof_sha256": "bdfa8239996491fd014543ca07c04efd95d5b6bfeab27b49c3f192e05d893288",
+        "count": 4,
+        "status": "Previously independently checked, unchanged; not re-executed."
+      },
+      "queue_effect": {
+        "jobs_10_11_12": "Park counting-only formalization as a claimed route to H1 until structural popularity bridge is established.",
+        "job13": "Refine blocker from generic Euclidean improvement to exact popularity and classification-transfer obligation."
+      },
+      "verification": {
+        "new_Lean": false,
+        "official_checker": false,
+        "independent_review_of_new_arguments": "pending",
+        "scope": "No complete target proof, no planar realization of abstract countermodel, and no novelty claim certified in this audit."
+      },
+      "next_action": "Seek rigorous structural bridge or choose a different eligible tractable w05 target; do not spend verification on unchanged helper bytes or promote aggregate estimates to H1."
+    }
+  ],
+  "remote_fetch_count": 25,
+  "remote_mutations": false,
+  "compilation": false,
+  "claims_or_assignments": false,
+  "mathematical_re_review": false,
+  "new_catalog_closures": 0,
+  "files": [
+    "branch-observations.json",
+    "w02-STATE.json",
+    "w02-tree.json",
+    "w02-REVIEW.md",
+    "w05-STATE.json",
+    "w05-tree.json",
+    "w05-REVIEW.md"
+  ],
+  "control_observation": {
+    "source": "root-supplied exact local CONTROL snapshot",
+    "control_commit": "766fa2a09f4ac6f585fd92124f5581f86cb78af5",
+    "control_revision": 50,
+    "control_sha256": "139ab171c858cf80b255774b4d473f86845ddda1998da8905a9e630efdac90ae",
+    "workers": {
+      "w02": {
+        "generation": 4,
+        "lease": null
+      },
+      "w05": {
+        "generation": 2,
+        "lease": {
+          "expires_at": "2026-11-30T03:49:02.568735Z",
+          "heartbeat_at": "2026-11-30T02:19:02.568735Z",
+          "run_id": "w05-review-147a2953-1399-4150-b610-7060077d52f8",
+          "started_at": "2026-11-30T02:19:02.568735Z",
+          "target": null,
+          "worker_generation": 2
+        }
+      },
+      "w06": {
+        "generation": 2,
+        "lease": {
+          "expires_at": "2026-11-30T03:56:06.164777Z",
+          "heartbeat_at": "2026-11-30T02:26:06.164777Z",
+          "run_id": "w06-review-221cf78b-b4dc-4810-8f88-155ef6185a83",
+          "started_at": "2026-11-30T02:26:06.164777Z",
+          "target": null,
+          "worker_generation": 2
+        }
+      },
+      "w07": {
+        "generation": 2,
+        "lease": {
+          "expires_at": "2026-11-30T01:25:18.064767Z",
+          "heartbeat_at": "2026-11-29T23:55:18.064767Z",
+          "run_id": "w07-8a428785-2d48-4e03-b482-9525e2d4db34",
+          "started_at": "2026-11-29T23:55:18.064767Z",
+          "target": null,
+          "worker_generation": 2
+        }
+      },
+      "w10": {
+        "generation": 2,
+        "lease": null
+      }
+    },
+    "current_assignment_not_granted": true,
+    "freshness": "Parent snapshot; no new remote registry request was made by this audit."
+  }
+}
