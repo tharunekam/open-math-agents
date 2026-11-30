@@ -1,0 +1,20 @@
+2026-11-30T07:12:29.2766272Z ##[group]Checking out the ref
+2026-11-30T07:12:29.2777504Z [command]/usr/bin/git checkout --progress --force refs/remotes/pull/28/merge
+2026-11-30T07:12:35.3125326Z Updating files:   0% (1/35929)
+2026-11-30T07:12:37.6059936Z 
+2026-11-30T07:12:37.6060386Z HEAD is now at 9ba8ab7f Merge b21622c9daece290391ff476b244e7e18c7a6186 into 8f25765fb90e6a449159638d3082a1cd62b03583
+2026-11-30T07:12:37.6119967Z ##[endgroup]
+2026-11-30T07:12:37.7541011Z [command]/usr/bin/git log -1 --format=%H
+2026-11-30T07:12:37.7567356Z 9ba8ab7f22d70b949ba01501650d2be14581095a
+2026-11-30T07:16:35.2644445Z Already decompressed 8690 file(s)
+2026-11-30T07:16:35.3254310Z ##[group]Run tools/check.sh "$FILE" verdict.json || true
+2026-11-30T07:16:35.3254648Z [36;1mtools/check.sh "$FILE" verdict.json || true[0m
+2026-11-30T07:16:35.3286474Z shell: /usr/bin/bash -e {0}
+2026-11-30T07:20:18.7162768Z ##[endgroup]
+2026-11-30T07:20:18.7340434Z accepted - kernel accepted; axioms within propext, Classical.choice, Quot.sound
+2026-11-30T07:20:18.7473862Z ##[group]Run actions/upload-artifact@v4
+2026-11-30T07:20:19.1654278Z Finished uploading artifact content to blob storage!
+2026-11-30T07:20:19.1655204Z SHA256 digest of uploaded artifact zip is 6cd89ea670007701bf938d77f8b268bad99001d2ad2231f719267a91e1e87ac2
+2026-11-30T07:20:19.1656838Z Finalizing artifact upload
+2026-11-30T07:20:19.4903471Z Artifact verdict.zip successfully finalized. Artifact ID 15355177303
+2026-11-30T07:20:19.4904210Z Artifact verdict has been successfully uploaded! Final size is 944 bytes. Artifact ID is 15355177303

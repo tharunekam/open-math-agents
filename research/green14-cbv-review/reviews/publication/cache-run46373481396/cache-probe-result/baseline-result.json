@@ -1,0 +1,74 @@
+{
+  "axiom_reports": {
+    "OMA.Green14CacheReview.conditionalRegisteredTargetGuard": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OMA.W315Gap112.cachedFiniteSubtree82Guard": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OMA.green15_diagnostic": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "_private.Green14CacheBaseline.0.OMA.W315Gap112.timedSubtree82": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
+  },
+  "command": [
+    "/usr/bin/time",
+    "-v",
+    "-o",
+    "/mnt/oma/cache-probe-result/baseline-resources.log",
+    "lake",
+    "env",
+    "lean",
+    "-j1",
+    "-DElab.async=false",
+    "-M10000",
+    "-o",
+    "/mnt/oma/fc/green14-cache-objects-sq95nspt/Green14CacheBaseline.olean",
+    "Green14CacheBaseline.lean"
+  ],
+  "compiler_returncode": 0,
+  "elapsed_seconds": 23.871,
+  "errors": [],
+  "finished_utc": "2026-11-30T07:29:25.969001+00:00",
+  "full_target_proved": false,
+  "limits": {
+    "address_space_cap": null,
+    "lean_memory_option_mb": 10000,
+    "termination_grace_seconds": 10,
+    "timeout_seconds": 300
+  },
+  "log": {
+    "bytes": 86820,
+    "sha256": "b12e4041c2cd67b810099f39526e70a0589d6e50872f47a758be3fa51ab74397"
+  },
+  "maximum_rss_kib": 9951576,
+  "module": "Green14CacheBaseline",
+  "object": {
+    "bytes": 3349624,
+    "sha256": "c1225ef8f46d95469fcc55f8f70a53245419cd0dd7df157caee700d9c934916c"
+  },
+  "object_retained": false,
+  "official_acceptance": false,
+  "passed": true,
+  "resources": {
+    "bytes": 877,
+    "sha256": "850c0ca51d5b04c3e780e86cbf0fac9772857acacaf343c280e0a0fcaa11b3db"
+  },
+  "source": {
+    "bytes": 396786,
+    "sha256": "ff1796c3c4273fa48230e58eb1d1ba0039312c0cc7c958230279a79e4f107eeb"
+  },
+  "started_utc": "2026-11-30T07:29:02.090682+00:00",
+  "timed_out": false,
+  "variant": "baseline"
+}

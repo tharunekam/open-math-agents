@@ -1,0 +1,63 @@
+name: Check repaired A387940 finite proof
+
+on:
+  push:
+    branches: [research/continuation-proof-review-20261130]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: continuation-proof-review-20261130
+  cancel-in-progress: false
+
+jobs:
+  finite:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    strategy:
+      fail-fast: false
+      max-parallel: 1
+      matrix:
+        id: [oeis-a387940.R1.H1]
+    env:
+      ELAN_HOME: /mnt/oma/elan
+      OMA_FC: /mnt/oma/fc
+      PYTHONUNBUFFERED: 1
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          fetch-depth: 1
+          persist-credentials: false
+          sparse-checkout: |
+            tools
+            data
+            reductions
+            statements
+            research/continuation-proof-review
+      - name: Fetch immutable runtime source
+        run: bash research/continuation-proof-review/setup_runtime.sh fetch
+      - uses: actions/cache/restore@0057852bfaa89a56745cba8c7296529d2fc39830
+        id: cache
+        with:
+          path: |
+            /mnt/oma/elan
+            /mnt/oma/fc/.lake
+          key: lean-mnt-v1-9097e2f90e66d2f6244209cb1c07f7120d17ec53
+      - name: Load pinned Lean and Mathlib
+        env:
+          CACHE_HIT: ${{ steps.cache.outputs.cache-hit }}
+        run: bash research/continuation-proof-review/setup_runtime.sh ready "$CACHE_HIT"
+      - name: Run unchanged official checker on frozen proof bytes
+        env:
+          PROBLEM_ID: ${{ matrix.id }}
+        run: |
+          set -euo pipefail
+          python3 -I research/continuation-proof-review/run_finite.py --repo "$PWD" --fc "$OMA_FC" --id "$PROBLEM_ID" --out /mnt/oma/finite-result
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: finite-${{ matrix.id }}
+          path: /mnt/oma/finite-result/
+          if-no-files-found: warn
+          retention-days: 30

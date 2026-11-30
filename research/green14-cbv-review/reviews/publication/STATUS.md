@@ -30,23 +30,66 @@ The canonical source-and-coverage review is reproducible with
 identities. An implication run or one terminal run is not ordinary acceptance of
 the complete case tree.
 
-## Active work
+## Official publication
 
-The [complementary continuation run](https://github.com/tharunekam/open-math-agents/actions/runs/46373481396)
-at commit `29295efc39dfda3a54f5508f48629fef2c1f7b51` checks a cached-convolution
-pilot against the original cut82 baseline with identical type guards and bounded
-kernel execution. The source change has independent mathematical and execution
-reviews. A performance conclusion requires its actual paired result.
+[PR28](https://github.com/tharunekam/open-math-agents/pull/28) passed the unchanged
+normal checker in run 46371945630 and merged as
+`1d471b463a7a77e3da1deca46b701eb13292fca6`. Its exact 3,379-byte reduction
+(SHA256 `29d9ae752c7db35fed715c60cf703908d982750ef490740bc5c4e8970dd8302f`)
+registers four exhaustive original-color cases. The independent reviewer observed
+the concurrent merge; root submitted no merge request. The actual verdict ZIP,
+checked merge/source bindings, unchanged gates and post-merge comparison are in
+`pr28/`. Two unrelated proof additions intervened between its checked base and
+merge parent; the entire trees are not asserted to be identical.
 
-The same run checks two next existing finite obligations with the unchanged
-official checker: A276825 H1 (299 cases) and A387940 H1 (300 cases). Their witness
-sources were independently reviewed. Their unbounded H2 statements and parent
-conjectures remain separate. This isolated branch does not acquire fleet ownership,
-submit normal proof PRs or automatically merge results.
+The owner's [56-leaf submitted-shape verification](https://github.com/tharunekam/open-math-agents/actions/runs/46372047914)
+is running at exact head `395c43b6410b74470a4ffdd0af6e6be0d4bea779`.
+These final sources need their own actual verdicts: the original successful
+terminal2044 pilot is not a substitute for changed source bytes. The owner's
+normal publication is proceeding through the registered case graph.
+
+## Closed cached-convolution experiment
+
+The [paired run](https://github.com/tharunekam/open-math-agents/actions/runs/46373481396)
+at `29295efc39dfda3a54f5508f48629fef2c1f7b51` checked both exact guarded
+cut-82 sources. Baseline took 23.871 seconds and 9,951,576 KiB maximum RSS;
+the cache candidate took 23.467 seconds and 9,958,620 KiB. Both exits were zero,
+with exactly the four expected allowed-axiom reports and no errors or sorryAx.
+The authenticated source, logs and process evidence are in `cache-run46373481396/`.
+
+The 0.404-second difference from one sequential pair does not establish a useful
+repeatable speedup, and memory increased slightly. The candidate is not adopted
+for publication and no larger terminal cache test is justified by this result.
+This closes the experiment while preserving its actual successful, limited proof
+scope: unconditional cut82 plus an endpoint with explicit CutEvidence.
+
+## Next finite proofs
+
+The same run accepted the exact existing A276825 H1 at source SHA256
+`ceed66c316ecdde85c3bee7f6c17236c50c9d8da95a5d2cce80dd411cb2c9541`,
+covering all 299 integers from 2 through 300. It rejected the first A387940 H1
+source because the semiprime predicate lacked the requested Decidable instance.
+Both original actual outcomes are preserved in `../continuation/46373481396/`.
+
+The narrow A387940 repair uses the pinned Mathlib theorem
+`Nat.Prime.mul_isAlmostPrime_two` at the same 300 existing pairs of distinct primes.
+An independent inverse edit recovers the entire original source; every witness,
+squarefree field, square identity, bound and target is unchanged. The repaired
+SHA256 `f0f1d74bd6ecb8f352fc8962c57ef871d36dd6e95881cc6230d73f76afb60bed`
+was accepted by the unchanged checker in [run 46375358125](https://github.com/tharunekam/open-math-agents/actions/runs/46375358125),
+at exact support head `e76a477a28e5f3180e0da953c58d078f2ee756d8`.
+It took 40.456 seconds and reported only the three standard permitted axioms.
+The repair source and reproducible independent audit are committed at that head.
+
+Both finite sources now have successful hosted prechecks. Their clean one-file
+candidate commits are prepared for checks bound to their actual candidate heads,
+followed by normal PR verification and integration. The support-run head is never
+relabeled as a different checked commit. The unbounded H2 statements and parent
+conjectures remain open obligations.
 
 ## Completion criterion
 
 For ordinary Green14 acceptance, the genuine case reductions and their exact
-terminal proofs still require the unchanged official checks and normal integration.
+terminal proofs require unchanged official checks and normal integration.
 The older validation-only PR3 source must not be substituted for that work. No
 checker, axiom policy, target or file-size limit has been weakened.

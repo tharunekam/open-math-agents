@@ -1,0 +1,67 @@
+{
+  "format": "complementary-official-check-result-v1",
+  "problem": "oeis-a387940.R1.H1",
+  "run_id": "46375358125",
+  "run_head": "e76a477a28e5f3180e0da953c58d078f2ee756d8",
+  "proof": {
+    "bytes": 48482,
+    "sha256": "f0f1d74bd6ecb8f352fc8962c57ef871d36dd6e95881cc6230d73f76afb60bed",
+    "git_blob": "1799f2ba93a4924dd2aba1c24caeeac78bf83b70"
+  },
+  "manifest": {
+    "bytes": 2241,
+    "sha256": "eae8b73d74bad29bfa3821647725f8547ab623418f02021615caa0900df359d8",
+    "git_blob": "043d627d296ec3a315cc4af52e13987081432d5f"
+  },
+  "runner": {
+    "bytes": 5472,
+    "sha256": "c13a64e5670147b174565890bf5df35053084eabbb1e0034d92655fdb1e1084b",
+    "git_blob": "b63f7e6bb899360eaaa39b5d7a88cbb011f8556c"
+  },
+  "checker_accepted": true,
+  "normal_pr_acceptance": false,
+  "parent_conjecture_proved": false,
+  "target_claim_or_lease_created": false,
+  "source_mutated": false,
+  "inputs_verified": true,
+  "command": [
+    "bash",
+    "tools/check.sh",
+    "proofs/oeis-a387940.R1.H1.lean",
+    "/mnt/oma/finite-result/verdict.json"
+  ],
+  "exit_code": 0,
+  "elapsed_seconds": 40.456,
+  "checker_log": {
+    "bytes": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "git_blob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391"
+  },
+  "verdict": {
+    "bytes": 543,
+    "sha256": "97b99becea91c127068073743434e543fa5a16d974bbde9734144dba4fa76a4b",
+    "git_blob": "3111f365136b394840928f40c952b94f4355417a"
+  },
+  "actual_verdict": {
+    "file": "proofs/oeis-a387940.R1.H1.lean",
+    "type": "step",
+    "problem": "oeis-a387940.R1.H1",
+    "ok": true,
+    "kind": "open",
+    "polarity": "proof",
+    "theorem": "OMA.solution",
+    "imports": "OMAReductions.R_oeis_a387940_R1",
+    "errors": [],
+    "target": "OMA.R_oeis_a387940_R1.H1",
+    "prerequisite": "reductions/oeis-a387940.R1.lean",
+    "needsReduction": "oeis-a387940.R1",
+    "verdict": "accepted",
+    "reason": "kernel accepted; axioms within propext, Classical.choice, Quot.sound",
+    "log": "'OMA.solution' depends on axioms: [propext, Classical.choice, Quot.sound]"
+  },
+  "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ]
+}
