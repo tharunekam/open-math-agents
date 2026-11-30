@@ -14,14 +14,6 @@
   },
   "events": [
     {
-      "at": "2026-11-30T08:52:56.132286Z",
-      "op": "acquire",
-      "revision": 477,
-      "run_id": "w08-controller-graph-continuation-20261130T0851Z",
-      "target": "oeis-a343387.R1.H1",
-      "worker": "w08"
-    },
-    {
       "at": "2026-11-30T08:53:38Z",
       "op": "heartbeat",
       "revision": 478,
@@ -812,9 +804,17 @@
       "run_id": "w05-root-catalog-33b0382d-1c69-4d72-8db3-041ac0ef4e2d",
       "target": "oeis-a394500.R1.H1",
       "worker": "w05"
+    },
+    {
+      "at": "2026-11-30T11:37:17.818328Z",
+      "op": "record",
+      "revision": 577,
+      "run_id": "w08-controller-graph-continuation-20261130T0851Z",
+      "target": "oeis-a267861.R1.H1",
+      "worker": "w08"
     }
   ],
-  "revision": 576,
+  "revision": 577,
   "schema_version": 1,
   "targets": {
     "Erdos1013.erdos_1013.parts.ii.R2.H1": {
@@ -2296,7 +2296,52 @@
         "worker_generation": 5
       },
       "publish_intent": null,
-      "record": null
+      "record": {
+        "evidence": {
+          "artifact": {
+            "head_sha": "5da563a78bda37670a3f61af7d41efb95687aa82",
+            "kind": "exact_target_proof",
+            "path": "proofs/oeis-a267861.R1.H1.lean",
+            "proof_sha256": "ec766b9c6608b2346b7934db1af64f298faf56053679c0a325261043244e5cdd",
+            "target_id": "oeis-a267861.R1.H1"
+          },
+          "evidence_checkpoint": "eacf6f233dead3010452e9e76acb4d8fd169000d",
+          "independent_source_review": {
+            "proof_sha256": "ec766b9c6608b2346b7934db1af64f298faf56053679c0a325261043244e5cdd",
+            "report_ref": "https://github.com/tharunekam/open-math-agents/blob/eacf6f233dead3010452e9e76acb4d8fd169000d/research/math-fleet/workers/w08/runs/20261130T0851Z/a267861/review/REVIEW.json",
+            "reviewer_id": "review_erdos386",
+            "verdict": "pass"
+          },
+          "novelty_claim": false,
+          "ordinary_proof": {
+            "explicit_witness_count": 1000,
+            "finite_range": "1 through 1000",
+            "report_ref": "https://github.com/tharunekam/open-math-agents/blob/eacf6f233dead3010452e9e76acb4d8fd169000d/research/math-fleet/workers/w08/runs/20261130T0851Z/a267861/proof/ORDINARY_PROOF.md",
+            "status": "complete"
+          },
+          "parent_conjecture_closed": false,
+          "static_official_lint": {
+            "ok": true,
+            "report_ref": "https://github.com/tharunekam/open-math-agents/blob/eacf6f233dead3010452e9e76acb4d8fd169000d/research/math-fleet/workers/w08/runs/20261130T0851Z/a267861/proof/LINT.json"
+          },
+          "verification_request": {
+            "conclusion": null,
+            "job_id": 141816590933,
+            "observed_at": "2026-11-30T11:37:15Z",
+            "official_checker_success_observed": false,
+            "request_sha256": "84796a85c4d13e96ccc71954ed46100ced7ffb7ba03103e643b8d5e3b4881e87",
+            "run_attempt": 1,
+            "run_id": 46409554062,
+            "run_url": "https://github.com/tharunekam/open-math-agents/actions/runs/46409554062",
+            "status": "queued",
+            "verification_key": "a252bf06449bc6e3ae2c6a3507fd6e974b2cae9d84061451b9f362dc99039449",
+            "workflow_commit_W": "95cd0a5e3a8840e811aaa9efec960f58e4f335ab"
+          }
+        },
+        "owner": "w08",
+        "stage": "research",
+        "updated_at": "2026-11-30T11:37:17.818328Z"
+      }
     },
     "oeis-a276825.R1.H1": {
       "generation": 1,
@@ -3638,7 +3683,7 @@
       }
     }
   },
-  "updated_at": "2026-11-30T11:34:48Z",
+  "updated_at": "2026-11-30T11:37:17.818328Z",
   "upstream_repository": "tharunekam/open-math-agents",
   "workers": {
     "w01": {
