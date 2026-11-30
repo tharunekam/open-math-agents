@@ -228,7 +228,7 @@ theorem base_chromaticNumber_eq_of_literal_minimum
     (hnot : ¬ G.Colorable (k + 1))
     (horder :
       _root_.Fintype.card V =
-        _root_.sInf {n : _root_.Nat |
+        _root_.InfSet.sInf {n : _root_.Nat |
           ∃ H : _root_.SimpleGraph (_root_.Fin n),
             H.CliqueFree 3 ∧
               H.chromaticNumber = ((k + 1 : _root_.Nat) : ℕ∞) + 1}) :
