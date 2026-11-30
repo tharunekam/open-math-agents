@@ -14,14 +14,6 @@
   },
   "events": [
     {
-      "at": "2026-11-30T08:47:05Z",
-      "op": "heartbeat",
-      "revision": 470,
-      "run_id": "w01-finite-continuation-20261130T0740Z",
-      "target": "oeis-a390799.R1.H1",
-      "worker": "w01"
-    },
-    {
       "at": "2026-11-30T08:47:17Z",
       "op": "record",
       "revision": 471,
@@ -812,9 +804,17 @@
       "run_id": "w07-proof-continuation-20261130T110457242Z-opio7a4",
       "target": "Erdos1052.erdos_1052.R2.H2.R2.H1.R2.H1.R3.H2.R47.H1",
       "worker": "w07"
+    },
+    {
+      "at": "2026-11-30T11:24:03.540000Z",
+      "op": "record",
+      "revision": 570,
+      "run_id": "w07-proof-continuation-20261130T110457242Z-opio7a4",
+      "target": "Erdos1052.erdos_1052.R2.H2.R2.H1.R2.H1.R3.H2.R47.H1",
+      "worker": "w07"
     }
   ],
-  "revision": 569,
+  "revision": 570,
   "schema_version": 1,
   "targets": {
     "Erdos1013.erdos_1013.parts.ii.R2.H1": {
@@ -1127,61 +1127,137 @@
       "record": {
         "evidence": {
           "artifact": {
-            "git_blob": "c167ebeab306d12d3fe88a58c8671a7fe8a79e9a",
-            "head_sha": "2d4dfef81a3bc2e9c390f38cfac162f1219aac80",
+            "git_blob": "a53f23b2a8ce70db4646e2fd8c19fbc7a2df86ea",
+            "head_sha": "449ed3ebf58eaf5707718023031939a2887cfb79",
             "kind": "exact_target_proof",
             "path": "proofs/Erdos1052.erdos_1052.R2.H2.R2.H1.R2.H1.R3.H2.R47.H1.lean",
-            "proof_sha256": "c9ce81b881fcdf93bc31b14c0e5eb9eef86ae6d61d00e907ac3f9e34c061718d",
+            "proof_sha256": "ab2bb4cb98b9e7388f2230ef9fdb80aa74775e20b1e0a88ad71319b89908991a",
             "target_id": "Erdos1052.erdos_1052.R2.H2.R2.H1.R2.H1.R3.H2.R47.H1"
           },
-          "hosted_verification": {
-            "actual_acceptance_observed": false,
+          "independent_review": {
+            "proof_sha256": "ab2bb4cb98b9e7388f2230ef9fdb80aa74775e20b1e0a88ad71319b89908991a",
+            "report_ref": "https://github.com/tharunekam/open-math-agents/blob/ba4263f8b6f62e4aa282eea5d1dae911552b88c9/research/math-fleet/workers/w03/runs/20261130T035409Z/w07-replay-helper/native-46390774112/TRIAGE_ACTUAL_REPLAY_RECEIPT_REVIEW.json",
+            "report_sha256": "36a5b35d02050faefadc7fddc9ac203608d4f63e7b22e123f4fd8a2190207ad4",
+            "reviewer_id": "independent-native-receipt-reviewer",
+            "verdict": "pass"
+          },
+          "kernel": {
+            "axioms": [
+              "Classical.choice",
+              "Quot.sound",
+              "propext"
+            ],
+            "compiled_sha256": "3d33d96a57f5c86ca2a533ad2a7020f30686a7064eb12e3901cd572ceb09944d",
+            "exit_code": 0,
+            "proof_sha256": "ab2bb4cb98b9e7388f2230ef9fdb80aa74775e20b1e0a88ad71319b89908991a",
+            "report_ref": "https://github.com/tharunekam/open-math-agents/blob/ba4263f8b6f62e4aa282eea5d1dae911552b88c9/research/math-fleet/workers/w03/runs/20261130T035409Z/w07-replay-helper/native-46390774112/artifact/result.json",
+            "sorry_ax": false,
+            "statement_guard": true
+          },
+          "official_local": {
             "checker_revision": "e191f84ed55c2358d609a1160837cbc1397e06bd",
-            "conclusion": null,
-            "head_sha": "2d4dfef81a3bc2e9c390f38cfac162f1219aac80",
-            "last_observed_at": "2026-11-30T08:29:26Z",
-            "run_id": 46382073872,
-            "run_url": "https://github.com/tharunekam/open-math-agents/actions/runs/46382073872",
-            "status": "queued"
+            "head_sha": "449ed3ebf58eaf5707718023031939a2887cfb79",
+            "proof_sha256": "ab2bb4cb98b9e7388f2230ef9fdb80aa74775e20b1e0a88ad71319b89908991a",
+            "report_ref": "https://github.com/tharunekam/open-math-agents/blob/ba4263f8b6f62e4aa282eea5d1dae911552b88c9/research/math-fleet/workers/w03/runs/20261130T035409Z/w07-replay-helper/native-46390774112/artifact/verdict.json",
+            "run_url": "https://github.com/tharunekam/open-math-agents/actions/runs/46390774112",
+            "verdict": "accepted"
           },
           "ownership": {
-            "claim_commit": "ae4dfe5ec4cb9b873911b896dc74c1df2194eae0",
-            "run_id": "w07-proof-continuation-20261130T0705Z",
-            "target_generation": 1,
-            "worker_generation": 5,
-            "worker_id": "w07"
+            "commit": "d3ffdd2b19d0784d5bfc5f91056de2b1a13c6865",
+            "control_blob": "63482390b23219d504bc9a165b6d1c8e6f9f943c",
+            "lease": {
+              "expires_at": "2026-11-30T12:43:38.008000Z",
+              "heartbeat_at": "2026-11-30T11:13:38.008000Z",
+              "run_id": "w07-proof-continuation-20261130T110457242Z-opio7a4",
+              "started_at": "2026-11-30T11:04:57.242000Z",
+              "target": "Erdos1052.erdos_1052.R2.H2.R2.H1.R2.H1.R3.H2.R47.H1",
+              "worker_generation": 7
+            },
+            "readback_exact": true,
+            "repository": "tharunekam/open-math-agents",
+            "revision": 564,
+            "run_id": "w07-proof-continuation-20261130T110457242Z-opio7a4",
+            "target": "Erdos1052.erdos_1052.R2.H2.R2.H1.R2.H1.R3.H2.R47.H1",
+            "target_generation": 2,
+            "worker": "w07",
+            "worker_generation": 7
+          },
+          "previous_owner_attempt": {
+            "evidence": {
+              "artifact": {
+                "git_blob": "c167ebeab306d12d3fe88a58c8671a7fe8a79e9a",
+                "head_sha": "2d4dfef81a3bc2e9c390f38cfac162f1219aac80",
+                "kind": "exact_target_proof",
+                "path": "proofs/Erdos1052.erdos_1052.R2.H2.R2.H1.R2.H1.R3.H2.R47.H1.lean",
+                "proof_sha256": "c9ce81b881fcdf93bc31b14c0e5eb9eef86ae6d61d00e907ac3f9e34c061718d",
+                "target_id": "Erdos1052.erdos_1052.R2.H2.R2.H1.R2.H1.R3.H2.R47.H1"
+              },
+              "hosted_verification": {
+                "actual_acceptance_observed": false,
+                "checker_revision": "e191f84ed55c2358d609a1160837cbc1397e06bd",
+                "conclusion": null,
+                "head_sha": "2d4dfef81a3bc2e9c390f38cfac162f1219aac80",
+                "last_observed_at": "2026-11-30T08:29:26Z",
+                "run_id": 46382073872,
+                "run_url": "https://github.com/tharunekam/open-math-agents/actions/runs/46382073872",
+                "status": "queued"
+              },
+              "ownership": {
+                "claim_commit": "ae4dfe5ec4cb9b873911b896dc74c1df2194eae0",
+                "run_id": "w07-proof-continuation-20261130T0705Z",
+                "target_generation": 1,
+                "worker_generation": 5,
+                "worker_id": "w07"
+              },
+              "scope": {
+                "description": "Exact universal replay theorem for all natural D,x,L, arbitrary finite prime support satisfying original positivity/support/balance, all iteration indices k>=card and j<card.",
+                "new_hypotheses": false,
+                "parent_complete": false,
+                "root_problem_solved": false,
+                "unresolved_parent_hypothesis": "H3"
+              },
+              "selected_repository_publication": {
+                "canonical_branch": "math-fleet/proof/3a32c461f7152479a3607416aa9898ff9b78e299e90e98e70e31906f631f98a0",
+                "merged": false,
+                "normal_ci_verified": false,
+                "repository": "tharunekam/open-math-agents",
+                "status": "not_created"
+              },
+              "source_review": {
+                "check_count": 28,
+                "proof_sha256": "c9ce81b881fcdf93bc31b14c0e5eb9eef86ae6d61d00e907ac3f9e34c061718d",
+                "report_ref": "https://github.com/tharunekam/open-math-agents/blob/2d4dfef81a3bc2e9c390f38cfac162f1219aac80/research/math-fleet/workers/w07/runs/20261130T0705Z/erdos1052-replay/attempts/01/REVIEW.json",
+                "review_sha256": "527536c383bca29c8c0c44925006fbb9f10b9d96483522ea61d1a3f711aa06c8",
+                "reviewer_id": "independent-mathematical-source-reviewer",
+                "verdict": "pass_source_mathematics_and_scope_pending_runtime"
+              },
+              "static_lint": {
+                "exit_code": 0,
+                "report_ref": "research/math-fleet/workers/w07/runs/20261130T0705Z/erdos1052-replay/attempts/01/LINT.json",
+                "report_sha256": "a7761b537742e9dd24eb9b58f1cb8c43d0e5d497ac0a6b5b991468af1ef5d724"
+              }
+            },
+            "owner": "w07",
+            "stage": "research",
+            "updated_at": "2026-11-30T08:30:14Z"
+          },
+          "publication": {
+            "canonical_branch": "math-fleet/proof/3a32c461f7152479a3607416aa9898ff9b78e299e90e98e70e31906f631f98a0",
+            "clean_head": "b91192d2a0f46937d7fd362c64c38182b3ade1ad",
+            "normal_proof_pr_created": false,
+            "old_source_receipt_not_relabelled": true,
+            "status": "clean_head_requires_its_own_official_receipt"
           },
           "scope": {
-            "description": "Exact universal replay theorem for all natural D,x,L, arbitrary finite prime support satisfying original positivity/support/balance, all iteration indices k>=card and j<card.",
-            "new_hypotheses": false,
+            "description": "Exact registered R47.H1 universal balanced prime-cover replay theorem; no new assumptions.",
             "parent_complete": false,
             "root_problem_solved": false,
             "unresolved_parent_hypothesis": "H3"
-          },
-          "selected_repository_publication": {
-            "canonical_branch": "math-fleet/proof/3a32c461f7152479a3607416aa9898ff9b78e299e90e98e70e31906f631f98a0",
-            "merged": false,
-            "normal_ci_verified": false,
-            "repository": "tharunekam/open-math-agents",
-            "status": "not_created"
-          },
-          "source_review": {
-            "check_count": 28,
-            "proof_sha256": "c9ce81b881fcdf93bc31b14c0e5eb9eef86ae6d61d00e907ac3f9e34c061718d",
-            "report_ref": "https://github.com/tharunekam/open-math-agents/blob/2d4dfef81a3bc2e9c390f38cfac162f1219aac80/research/math-fleet/workers/w07/runs/20261130T0705Z/erdos1052-replay/attempts/01/REVIEW.json",
-            "review_sha256": "527536c383bca29c8c0c44925006fbb9f10b9d96483522ea61d1a3f711aa06c8",
-            "reviewer_id": "independent-mathematical-source-reviewer",
-            "verdict": "pass_source_mathematics_and_scope_pending_runtime"
-          },
-          "static_lint": {
-            "exit_code": 0,
-            "report_ref": "research/math-fleet/workers/w07/runs/20261130T0705Z/erdos1052-replay/attempts/01/LINT.json",
-            "report_sha256": "a7761b537742e9dd24eb9b58f1cb8c43d0e5d497ac0a6b5b991468af1ef5d724"
           }
         },
         "owner": "w07",
-        "stage": "research",
-        "updated_at": "2026-11-30T08:30:14Z"
+        "stage": "official_checked",
+        "updated_at": "2026-11-30T11:24:03.540000Z"
       }
     },
     "Erdos324.erdos_324.R1.H1": {
@@ -3502,7 +3578,7 @@
       }
     }
   },
-  "updated_at": "2026-11-30T11:22:19.784000Z",
+  "updated_at": "2026-11-30T11:24:03.540000Z",
   "upstream_repository": "tharunekam/open-math-agents",
   "workers": {
     "w01": {
