@@ -1,0 +1,44 @@
+{
+  "schema_version": 1,
+  "repository": "tharunekam/open-math-agents",
+  "permitted_scope": "Public official API documentation for the already imported Mathlib dependency only. No other project repository opened.",
+  "current_documentation_is_pinned_runtime_validation": false,
+  "expected_mathlib_pin_from_coordinator": "0df444a360eaa60ab8c11dca51a86af692955474",
+  "entries": [
+    {
+      "declaration": "Finset.eq_of_subset_of_card_le",
+      "url": "https://leanprover-community.github.io/mathlib4_docs/Mathlib/Data/Finset/Card.html#Finset.eq_of_subset_of_card_le",
+      "source_ref": "turn930820751view1",
+      "observed_interface": "Subset s\u2286t and card(t)\u2264card(s) imply s=t.",
+      "use": "Equality of finite related-pair sets from refinement and minimal measure."
+    },
+    {
+      "declaration": "Fintype.card_pos_iff",
+      "url": "https://leanprover-community.github.io/mathlib4_docs/Mathlib/Data/Fintype/Card.html#Fintype.card_pos_iff",
+      "source_ref": "turn973561517view0",
+      "observed_interface": "Positive cardinality of a finite type is equivalent to Nonempty.",
+      "use": "The block of x\u2080 proves positive quotient degree."
+    }
+  ],
+  "same_repository_api_evidence": [
+    {
+      "path": "resume2-affine/inputs/PrimitiveSolubleH3.lean",
+      "sha256": "c93eaba51600544589ef550a38e3b3638f8289cb2869dc216d0f30bfda0d8d31",
+      "uses": [
+        "Nat.find_min",
+        "Fintype.one_lt_card",
+        "Setoid constructor and invariant-equivalence reasoning"
+      ]
+    },
+    {
+      "path": "resume2-counting/LabelledPartitionCount.lean",
+      "sha256": "23fe60aef00f829c01d5b495ce550e08f495e70aeced28cd595e0db1323db2c4",
+      "uses": [
+        "Setoid.ext",
+        "Quotient.sound",
+        "Quotient.exact"
+      ],
+      "note": "Consulted as same-repository API evidence; none of its source body is copied or required by this candidate."
+    }
+  ]
+}

@@ -1,0 +1,122 @@
+{
+  "schema_version": 1,
+  "repository": "tharunekam/open-math-agents",
+  "created_at_utc": "2026-11-30T06:18:08.038360+00:00",
+  "status": "frozen_complete_sources_pending_independent_review_and_compilation",
+  "files": [
+    {
+      "path": "MinimalInvariantRelation.lean",
+      "bytes": 7464,
+      "lines": 182,
+      "sha256": "00446f4f1c96b7f4d5cc17b69be3cdc98b83c11ce401914211ae722203a92209",
+      "git_blob": "0678206321d5c4de2fcca509e949e1e9322ec20c"
+    },
+    {
+      "path": "MinimalBlockPrimitive.lean",
+      "bytes": 34535,
+      "lines": 815,
+      "sha256": "59f4d27407a7c31df07ac01f365b4a7faad87059fa883ae4347420e1956a54ea",
+      "git_blob": "1272af1f38685be6eae7e9a3fb957bf9d5598909"
+    },
+    {
+      "path": "MinimalBlockPrimitive.inc",
+      "bytes": 7107,
+      "lines": 155,
+      "sha256": "c3f1520a9d0004587c2b4bf6d9a6ff97cba03fc290050546f12cbd645f9fd1d8",
+      "git_blob": "9b2fbe983fc6cd10aeac69aeb269119620000c31"
+    },
+    {
+      "path": "build_bundle.py",
+      "bytes": 1355,
+      "lines": 30,
+      "sha256": "4814e4d21a932b72b3ddee43cd5486881dd4556df612ff84dbd55ee9c6653c4e",
+      "git_blob": "10dfd3f94797c477037acda1a0bc3cdccdfc2b4c"
+    },
+    {
+      "path": "check_sources.py",
+      "bytes": 4768,
+      "lines": 133,
+      "sha256": "5916a4013c49756f77f7a42c7a132be25aca5004157fb865fb5f50d583bf8e24",
+      "git_blob": "c44e358799baf3525280c732493547fbdee08a4f"
+    },
+    {
+      "path": "SOURCE_CHECK.json",
+      "bytes": 5275,
+      "lines": 172,
+      "sha256": "833a5fa650c12298cec8b1571bda252b5d04215705eb17380730d35c463a7f53",
+      "git_blob": "7d4671a4d69a7da7aeed1fd0e711eff57e215426"
+    },
+    {
+      "path": "API_EVIDENCE.json",
+      "bytes": 1909,
+      "lines": 44,
+      "sha256": "408aad6a6247294250069c7c0c6a6033740fd8bede379949f69f2cc77c9f463a",
+      "git_blob": "3f83574c7779ad19d6bccff3dd3548ff3c3f3e56"
+    },
+    {
+      "path": "DEVELOPMENT.md",
+      "bytes": 11189,
+      "lines": 102,
+      "sha256": "f7f40548482af141086d7c39286bd41c7c74fd97c020d89dbca232b359f03b8d",
+      "git_blob": "adb9b17d4e442e72a6f0236f951624122e4673c0"
+    }
+  ],
+  "main_declarations": [
+    "MinimalInvariantRelation.exists_minimal",
+    "MinimalInvariantRelation.base_relation_universal_of_minimal",
+    "MinimalBlockPrimitive.baseImage_isPrimitive",
+    "MinimalBlockPrimitive.exists_minimal_primitive_block",
+    "MinimalBlockPrimitive.exists_minimal_soluble_primitive_decomposition"
+  ],
+  "new_theorems": 18,
+  "dependencies": [
+    {
+      "path": "../resume2-primitive/PrimitiveSolubleRegular.lean",
+      "sha256": "7a0fef8590b57e91ddf096ccdb246db5feff654360ccf43d93fd09ec87bb4604",
+      "body_preserved_exactly_once": true,
+      "source_changed": false
+    },
+    {
+      "path": "../resume2-block-coordinates/BlockSystemCoordinates.lean",
+      "sha256": "7c924eca620ef7ca59dfa755c4991f91c89c20d4d0feadfa4060f9a343fd4358",
+      "body_preserved_exactly_once": true,
+      "source_changed": false
+    }
+  ],
+  "mathematical_inputs_derived": [
+    "minimal invariant non-diagonal setoid",
+    "same-block coordinate characterization",
+    "nontrivial base fiber",
+    "actual baseImage primitivity",
+    "strict quotient-degree decrease"
+  ],
+  "final_hypotheses": [
+    "Finite \u03b1",
+    "Nontrivial \u03b1",
+    "D : Subgroup (Equiv.Perm \u03b1)",
+    "Group.IsSolvable D",
+    "explicit transitivity of D",
+    "specified base point x\u2080 : \u03b1"
+  ],
+  "independent_review": {
+    "status": "assigned_pending",
+    "reviewer": "/root/live_proof_review",
+    "source_hashes": {
+      "MinimalInvariantRelation.lean": "00446f4f1c96b7f4d5cc17b69be3cdc98b83c11ce401914211ae722203a92209",
+      "MinimalBlockPrimitive.lean": "59f4d27407a7c31df07ac01f365b4a7faad87059fa883ae4347420e1956a54ea"
+    }
+  },
+  "verification": {
+    "lexical_and_exact_assembly_checks_passed": true,
+    "compiler_executed": false,
+    "kernel_checked": false,
+    "actual_axiom_reports_observed": false,
+    "official_checker_executed": false,
+    "current_docs_are_pinned_runtime_validation": false
+  },
+  "existing_helper_request_changed": false,
+  "earlier_frozen_sources_changed": false,
+  "remote_mutations": false,
+  "other_project_repository_accessed": false,
+  "full_H2_target_claimed": false
+}

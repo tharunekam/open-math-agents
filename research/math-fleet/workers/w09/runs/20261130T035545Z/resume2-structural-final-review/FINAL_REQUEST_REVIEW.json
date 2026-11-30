@@ -1,0 +1,182 @@
+{
+  "schema_version": 1,
+  "verdict": "pass_independent_final_request_binding_schema_and_assembly_only",
+  "reviewer": "/root/repository_scope_audit",
+  "binding_author": "/root",
+  "guard_author": "/root/live_proof_review",
+  "reviewed_at_utc": "2026-11-30T06:25:23.650200+00:00",
+  "repository": "tharunekam/open-math-agents",
+  "request": {
+    "path": "resume2-structural-request/request.json",
+    "sha256": "c7460606bc59377efcd0c474114095d6262da53cf8c68ebf142b1f0f65e9be2e",
+    "git_blob": "dfe7dfa0aff02e30e813687bdd764b86d0c00f4c",
+    "bytes": 14497
+  },
+  "verification_key": "20644fa65c9f3def55ad9ec1b3363be12af7f263db45ee680f229582f3761752",
+  "counts": {
+    "helpers": 4,
+    "selected_source_guard_pairs": 58,
+    "unique_required_actual_reports": 116,
+    "input_bytes": 92637
+  },
+  "helper_checks": [
+    {
+      "id": "affine-container",
+      "pairs": 31,
+      "required_actual_reports": 62,
+      "source_bytes": 22685,
+      "guard_bytes": 11748,
+      "assembled_bytes": 39404,
+      "assembled_sha256": "393a752027ddc3381fc3f3753acef8a940e9a92d44c48b8bfa4e87a211210cf9",
+      "audit_suffix_sha256": "ae45d17460409ee386d22762797d317900885b1a3622f66f17fc9f047df15cf3",
+      "all_exact_schema_policy_and_hash_checks_pass": true,
+      "root_independent_full_type_review_matches": true
+    },
+    {
+      "id": "factorization-choice-new",
+      "pairs": 12,
+      "required_actual_reports": 24,
+      "source_bytes": 18283,
+      "guard_bytes": 4163,
+      "assembled_bytes": 24426,
+      "assembled_sha256": "3d20d07f4d5729a28a82a8fd3b370ce16d75d45b41306d98747ac6d1d490d9a1",
+      "audit_suffix_sha256": "4d80186f1daf08f80955ebec61e049e72464d32add6d2405a8c2ccf44cb2325d",
+      "all_exact_schema_policy_and_hash_checks_pass": true,
+      "root_independent_full_type_review_matches": true
+    },
+    {
+      "id": "primitive-soluble-affine-new",
+      "pairs": 5,
+      "required_actual_reports": 10,
+      "source_bytes": 25968,
+      "guard_bytes": 3083,
+      "assembled_bytes": 29972,
+      "assembled_sha256": "6068ff8ab564a0a5058623ba956ae8cf687495674171cd3f1740f0b753e5caa4",
+      "audit_suffix_sha256": "e59c9295e7b71293cd8c052bc43585252b9227e15c903ec837494e196fcc81df",
+      "all_exact_schema_policy_and_hash_checks_pass": true,
+      "root_independent_full_type_review_matches": true
+    },
+    {
+      "id": "labelled-partition-count",
+      "pairs": 10,
+      "required_actual_reports": 20,
+      "source_bytes": 4266,
+      "guard_bytes": 2441,
+      "assembled_bytes": 8383,
+      "assembled_sha256": "140202e96045c746640d071ee43c2c1edc9e2f10b02dc7278ac2876181b1b309",
+      "audit_suffix_sha256": "0f1fb128103079d9dd1173d4098cb866afeaed3a95288b00719187a5f7d372d4",
+      "all_exact_schema_policy_and_hash_checks_pass": true,
+      "root_independent_full_type_review_matches": true
+    }
+  ],
+  "all_eight_immutable_source_guard_contents_independently_fetched": true,
+  "immutable_guard_commit": "a0f0fb8a213b31c857cc00d2d20225f8f2b24dde",
+  "all_full_immutable_refs_valid": true,
+  "exact_unchanged_adapter_schema_policy_assembly_pass": true,
+  "all_limits_pass": true,
+  "no_arbitrary_command_or_execution_fields": true,
+  "source_and_guard_selected_names_unique": true,
+  "expected_actual_report_names_exact_order_match": true,
+  "full_guard_type_review": {
+    "path": "resume2-structural-request-review/GUARD_REVIEW.json",
+    "sha256": "d11dbd129abb2c5006cb2971885be3c558acbb82970da55d1f0a557f5ae0c3be",
+    "reviewer": "/root",
+    "guard_author": "/root/live_proof_review",
+    "independently_reviewed_complete_types": true
+  },
+  "source_review_records": [
+    {
+      "key": "affine",
+      "path": "resume2-affine-container-review/REVIEW.json",
+      "sha256": "c37cbaef43037245683bcfd99492edd909e1f492342e3796f121fdedd0a4a62e",
+      "git_blob": "f35c160643de7c63f5ca5139d46bc16a45ce8edd",
+      "verdict": "pass_ordinary_mathematics_and_source_review_only_after_targeted_rewrite_correction",
+      "exact_source_hash_present": true,
+      "source_sha256": "2e32a88b8546e87a214580c7263017dc5e36875e89cf807843f1adc9667eccdd"
+    },
+    {
+      "key": "factor",
+      "path": "resume2-dependent-family-review/REVIEW.json",
+      "sha256": "2075cbe2fef326e0d6903a5d10bb8036d8186e9735db066c56c664077ad3ad12",
+      "git_blob": "825e880041ba97528ac316079d246709b913d4c5",
+      "verdict": "pass_ordinary_mathematics_and_source_review_only",
+      "exact_source_hash_present": true,
+      "source_sha256": "6ce928426b1857ce74ad8fd88b9663e7e5bb67d39c1cd766d81135f4dc16870b"
+    },
+    {
+      "key": "primitive",
+      "path": "resume2-primitive-review/REVIEW.json",
+      "sha256": "e978cb8e953663d7e3216c01018b2244b99b44b29f99514f3af0d413603bae18",
+      "git_blob": "79732f85f6ab18897d41a16e9002854567d0013a",
+      "verdict": "pass_ordinary_mathematics_and_source_after_scope_restoration",
+      "exact_source_hash_present": true,
+      "source_sha256": "d81532194c8499f4b465180db840a9d2c404ba6564c1dec43db0a66ad2045205"
+    },
+    {
+      "key": "label",
+      "path": "resume2-labelled-review/REVIEW.json",
+      "sha256": "199c7724a3c347447f60c7b42e9717de93e0c3f8b5fb31025241026add7179de",
+      "git_blob": "883f02a09659f7b5688f0c5cbecf9e993619294a",
+      "verdict": "pass_ordinary_mathematics_and_source_review_only_after_simplifier_clarification",
+      "exact_source_hash_present": true,
+      "source_sha256": "23fe60aef00f829c01d5b495ce550e08f495e70aeced28cd595e0db1323db2c4"
+    }
+  ],
+  "current_56_request_unchanged_sha256": "4ac503295b4aa3c91bc66b24b78b1046ff3cb69acd6f55a161ae50a0b6e43999",
+  "selected_source_name_overlap_with_current_56": [],
+  "copied_dependency_bodies_overlap_intentionally": true,
+  "deployed_runtime_observed_at": "5a3cc8cda0e20156416a12fe9af58b5c9c5ecc02",
+  "deployed_workflow_and_adapter_original_blobs_unchanged": true,
+  "evidence": [
+    {
+      "path": "resume2-structural-final-review/FINAL_STATIC_CHECKS.json",
+      "sha256": "99bfcb0062ffb97db24bdfa8e00cdf83740c010ddc208caaa0a0d09a968f684c",
+      "git_blob": "9eb940da40d41d6948836a33332660c80707e8ba",
+      "bytes": 5980
+    },
+    {
+      "path": "resume2-structural-final-review/IMMUTABLE_READBACK_CHECKS.json",
+      "sha256": "2ea6eda8e112987d876c39fc2af8f09a79977611fb4f21514f71b66282407f99",
+      "git_blob": "8ee1036ae41c64d19c5999224083854b5514bcec",
+      "bytes": 8751
+    },
+    {
+      "path": "resume2-structural-final-review/DEPLOYED_ADAPTER_CHECK.json",
+      "sha256": "66bccb60303bd24506b2fe001d2090b9be23e94ec13d9e114b76c3954742bb6d",
+      "git_blob": "13354b722409599e08f2f56ae8f057d718190180",
+      "bytes": 1291
+    },
+    {
+      "path": "resume2-structural-final-review/SOURCE_READBACK_CHECK.json",
+      "sha256": "b13d7e7d7223b8fdd3acb86ac90bf6a89f5cbc564bc8fee5fcfab7bdeec1e2c0",
+      "git_blob": "141926a83c9b50997194308f2630d6eb1400dfaa",
+      "bytes": 4493
+    },
+    {
+      "path": "resume2-structural-final-review/FINAL_REQUEST_REVIEW.md",
+      "sha256": "1a0d8f5f2cc4589c23d0cb1e0fb0ac0cc06bb9e2139cfdbcba57fcb4d8694cab",
+      "git_blob": "e1d1b650d1185219c5f795599020c08be1e6fb90",
+      "bytes": 11702
+    }
+  ],
+  "root_final_preflight": {
+    "path": "resume2-structural-request/FINAL_PREFLIGHT.json",
+    "sha256": "beb796ab29989f14cfdabd5b019542155bc63a4c3646b30f758b9583ba59fce9",
+    "git_blob": "4c701a06a4d0c27e63b7ba7a0c868bdffdab402b",
+    "bytes": 6361
+  },
+  "final_manifest_reviewed": false,
+  "final_manifest_note": "Coordinator will create a final manifest after this report to bind review artifacts; no absent artifact is claimed checked.",
+  "git_tree_mode_independently_observed": false,
+  "mode_gate": "The unchanged adapter prepare must verify committed mode 100644 before execution.",
+  "owner_and_future_event_gate": "Refresh w10 current base and preserve live owner/active request; request-only single nonmerge squash commit is required by the existing push contract. This review grants no merge or dispatch authorization.",
+  "source_or_guard_edits": false,
+  "request_edits": false,
+  "remote_mutations": false,
+  "workflow_dispatches": 0,
+  "compiler_executed": false,
+  "kernel_validation_performed": false,
+  "actual_axiom_reports_observed": false,
+  "current_or_next_request_accepted_claimed": false,
+  "corrections_requested": []
+}

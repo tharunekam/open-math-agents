@@ -1,0 +1,2774 @@
+import Mathlib
+
+
+/-! Canonical per-degree affine-family composition candidate. All inputs are hash-bound; no compilation or full H2 result is claimed. -/
+
+/-! Complete standard-coordinate research bundle; uncompiled. -/
+
+
+/-! Standalone primitive soluble affine-coordinate research bundle.
+No Lean compilation or kernel acceptance is claimed. -/
+
+/-!
+Translations and affine coordinates for a regular normal abelian subgroup.
+
+This is an independently developed research helper, not an OMA target proof.
+The source has not been elaborated or kernel-checked in this workspace.
+The regular-orbit argument follows the pinned same-repository H3 proof;
+exact provenance is recorded in DEVELOPMENT.md and MANIFEST.json.
+-/
+
+namespace TranslationNormalizerAffine
+
+section Additive
+
+variable {V : Type*} [AddGroup V]
+
+/-- Left translation, also for a noncommutative additive group. -/
+def translation (a : V) : Equiv.Perm V where
+  toFun x := a + x
+  invFun x := -a + x
+  left_inv x := by simp [← add_assoc]
+  right_inv x := by simp [← add_assoc]
+
+/-- Each conjugate of a left translation is a left translation. -/
+def NormalizesTranslations (g : Equiv.Perm V) : Prop :=
+  ∀ a : V, ∃ b : V, g * translation a * g⁻¹ = translation b
+
+theorem conjugation_translation_apply (g : Equiv.Perm V) (a b : V)
+    (h : g * translation a * g⁻¹ = translation b) (x : V) :
+    g (a + x) = b + g x := by
+  have hx := congrArg (fun f : Equiv.Perm V => f (g x)) h
+  change g (a + g.symm (g x)) = b + g x at hx
+  simpa only [g.symm_apply_apply] using hx
+
+theorem normalizes_of_intertwines (g : Equiv.Perm V)
+    (h : ∀ a : V, ∃ b : V, ∀ x : V, g (a + x) = b + g x) :
+    NormalizesTranslations g := by
+  intro a
+  obtain ⟨b, hb⟩ := h a
+  refine ⟨b, ?_⟩
+  ext x
+  change g (a + g.symm x) = b + x
+  rw [hb, g.apply_symm_apply]
+
+/-- Removing the image of zero gives an additive automorphism. -/
+def additivePart (g : Equiv.Perm V) (hg : NormalizesTranslations g) : V ≃+ V where
+  toFun x := g x - g 0
+  invFun y := g.symm (y + g 0)
+  left_inv x := by
+    change g.symm ((g x - g 0) + g 0) = x
+    simpa using g.symm_apply_apply x
+  right_inv y := by
+    change g (g.symm (y + g 0)) - g 0 = y
+    rw [g.apply_symm_apply]
+    simp
+  map_add' x y := by
+    obtain ⟨b, hb⟩ := hg x
+    have hxy := conjugation_translation_apply g x b hb y
+    have hx0 := conjugation_translation_apply g x b hb 0
+    simp only [add_zero] at hx0
+    change g (x + y) - g 0 = (g x - g 0) + (g y - g 0)
+    rw [hxy, hx0]
+    simp [sub_eq_add_neg, add_assoc]
+
+theorem additivePart_apply (g : Equiv.Perm V) (hg : NormalizesTranslations g)
+    (x : V) : additivePart g hg x = g x - g 0 := rfl
+
+theorem affine_formula_right (g : Equiv.Perm V) (hg : NormalizesTranslations g)
+    (x : V) : g x = additivePart g hg x + g 0 := by
+  change g x = (g x - g 0) + g 0
+  simp
+
+theorem additivePart_intertwines (g : Equiv.Perm V) (hg : NormalizesTranslations g)
+    (a x : V) : g (a + x) = additivePart g hg a + g x := by
+  calc
+    g (a + x) = additivePart g hg (a + x) + g 0 := affine_formula_right g hg _
+    _ = (additivePart g hg a + additivePart g hg x) + g 0 := by rw [map_add]
+    _ = additivePart g hg a + (additivePart g hg x + g 0) := add_assoc _ _ _
+    _ = additivePart g hg a + g x := by rw [← affine_formula_right g hg x]
+
+theorem normalizes_one : NormalizesTranslations (1 : Equiv.Perm V) := by
+  intro a
+  exact ⟨a, by group⟩
+
+theorem normalizes_mul (g h : Equiv.Perm V)
+    (hg : NormalizesTranslations g) (hh : NormalizesTranslations h) :
+    NormalizesTranslations (g * h) := by
+  intro a
+  obtain ⟨b, hb⟩ := hh a
+  obtain ⟨c, hc⟩ := hg b
+  refine ⟨c, ?_⟩
+  calc
+    (g * h) * translation a * (g * h)⁻¹ =
+        g * (h * translation a * h⁻¹) * g⁻¹ := by group
+    _ = g * translation b * g⁻¹ := by rw [hb]
+    _ = translation c := hc
+
+theorem normalizes_inv (g : Equiv.Perm V) (hg : NormalizesTranslations g) :
+    NormalizesTranslations g⁻¹ := by
+  apply normalizes_of_intertwines
+  intro a
+  refine ⟨(additivePart g hg).symm a, ?_⟩
+  intro x
+  apply g.injective
+  change g (g.symm (a + x)) = g ((additivePart g hg).symm a + g.symm x)
+  rw [g.apply_symm_apply, additivePart_intertwines,
+    (additivePart g hg).apply_symm_apply, g.apply_symm_apply]
+
+/-- The translation normalizers, defined by their explicit conjugation condition. -/
+def normalizers : Subgroup (Equiv.Perm V) where
+  carrier := {g | NormalizesTranslations g}
+  one_mem' := normalizes_one
+  mul_mem' := fun hg hh => normalizes_mul _ _ hg hh
+  inv_mem' := fun hg => normalizes_inv _ hg
+
+end Additive
+
+section PrimeTorsion
+
+variable {V : Type*} [AddCommGroup V]
+
+/-- The explicit prime-field module structure on an abelian group of exponent p. -/
+def primeTorsionModule (p : ℕ) [Fact p.Prime] (hV : ∀ x : V, p • x = 0) :
+    Module (ZMod p) V where
+  smul c x := c.val • x
+  one_smul x := by
+    have h1 : (1 : ZMod p).val = 1 := ZMod.val_one p
+    change (1 : ZMod p).val • x = x
+    rw [h1, one_nsmul]
+  mul_smul c₁ c₂ x := by
+    change (c₁ * c₂).val • x = c₁.val • (c₂.val • x)
+    rw [ZMod.val_mul, ← mul_nsmul, mul_comm c₂.val c₁.val]
+    have hmod : c₁.val * c₂.val =
+        p * (c₁.val * c₂.val / p) + (c₁.val * c₂.val % p) :=
+      (Nat.div_add_mod _ _).symm
+    conv_rhs => rw [hmod, add_nsmul, mul_comm p, mul_nsmul, hV, zero_add]
+  smul_zero c := smul_zero c.val
+  smul_add c x y := smul_add c.val x y
+  add_smul c₁ c₂ x := by
+    change (c₁ + c₂).val • x = c₁.val • x + c₂.val • x
+    rw [ZMod.val_add, ← add_nsmul]
+    have hmod : c₁.val + c₂.val =
+        p * ((c₁.val + c₂.val) / p) + ((c₁.val + c₂.val) % p) :=
+      (Nat.div_add_mod _ _).symm
+    conv_rhs => rw [hmod, add_nsmul, mul_comm p, mul_nsmul, hV, zero_add]
+  zero_smul x := by
+    change (0 : ZMod p).val • x = 0
+    rw [ZMod.val_zero, zero_nsmul]
+
+end PrimeTorsion
+
+section PrimeField
+
+variable {p : ℕ} [Fact p.Prime]
+variable {V : Type*} [AddCommGroup V] [Module (ZMod p) V]
+
+/-- Prime-field scalars act by the corresponding natural repeated addition. -/
+theorem zmod_smul_eq_nsmul (c : ZMod p) (x : V) : c • x = c.val • x := by
+  have hn : ∀ n : ℕ, (n : ZMod p) • x = n • x := by
+    intro n
+    induction n with
+    | zero => simp
+    | succ n ih =>
+      change ((n + 1 : ℕ) : ZMod p) • x = (n + 1) • x
+      rw [Nat.cast_add, Nat.cast_one, add_smul, add_nsmul, one_smul, one_nsmul, ih]
+  have hc : (c.val : ZMod p) = c := by simp
+  calc
+    c • x = (c.val : ZMod p) • x := by rw [hc]
+    _ = c.val • x := hn c.val
+
+/-- Every additive automorphism of a prime-field module is linear. -/
+def linearEquivOfAddEquiv (f : V ≃+ V) : V ≃ₗ[ZMod p] V where
+  toFun := f
+  invFun := f.symm
+  left_inv := f.symm_apply_apply
+  right_inv := f.apply_symm_apply
+  map_add' := f.map_add
+  map_smul' c x := by
+    change f (c • x) = c • f x
+    rw [zmod_smul_eq_nsmul, zmod_smul_eq_nsmul]
+    exact f.map_nsmul c.val x
+
+def linearPart (g : Equiv.Perm V) (hg : NormalizesTranslations g) :
+    V ≃ₗ[ZMod p] V :=
+  linearEquivOfAddEquiv (additivePart g hg)
+
+theorem linearPart_apply (g : Equiv.Perm V) (hg : NormalizesTranslations g)
+    (x : V) : linearPart (p := p) g hg x = g x - g 0 := rfl
+
+theorem affine_formula (g : Equiv.Perm V) (hg : NormalizesTranslations g)
+    (x : V) : g x = g 0 + linearPart (p := p) g hg x := by
+  change g x = g 0 + (g x - g 0)
+  abel
+
+theorem existsUnique_linearPart (g : Equiv.Perm V) (hg : NormalizesTranslations g) :
+    ∃! L : V ≃ₗ[ZMod p] V, ∀ x : V, g x = g 0 + L x := by
+  refine ⟨linearPart (p := p) g hg, affine_formula g hg, ?_⟩
+  intro L hL
+  ext x
+  exact add_left_cancel ((hL x).symm.trans (affine_formula g hg x))
+
+/-- Taking the linear part respects composition. -/
+def linearPartHom : normalizers (V := V) →* (V ≃ₗ[ZMod p] V) where
+  toFun g := linearPart g.1 g.2
+  map_one' := by
+    ext x
+    change x - (0 : V) = x
+    simp
+  map_mul' g h := by
+    ext x
+    change g.1 (h.1 x) - g.1 (h.1 0) =
+      linearPart (p := p) g.1 g.2 (h.1 x - h.1 0)
+    rw [map_sub]
+    change g.1 (h.1 x) - g.1 (h.1 0) =
+      (g.1 (h.1 x) - g.1 0) - (g.1 (h.1 0) - g.1 0)
+    abel
+
+/-- The translation vector together with the linear part determines the permutation. -/
+theorem affine_parameters_injective :
+    Function.Injective
+      (fun g : normalizers (V := V) => (g.1 0, linearPartHom (p := p) g)) := by
+  intro g h heq
+  have hb : g.1 0 = h.1 0 := congrArg Prod.fst heq
+  have hL : linearPart (p := p) g.1 g.2 = linearPart (p := p) h.1 h.2 :=
+    congrArg Prod.snd heq
+  apply Subtype.ext
+  ext x
+  rw [affine_formula g.1 g.2 x, affine_formula h.1 h.2 x, hb, hL]
+
+end PrimeField
+
+section Coordinates
+
+variable {V α : Type*}
+
+/-- Transport a permutation to the coordinates specified by an equivalence. -/
+def inCoordinates (e : V ≃ α) (g : Equiv.Perm α) : Equiv.Perm V :=
+  (e.trans g).trans e.symm
+
+theorem inCoordinates_apply (e : V ≃ α) (g : Equiv.Perm α) (x : V) :
+    inCoordinates e g x = e.symm (g (e x)) := rfl
+
+theorem inCoordinates_intertwines (e : V ≃ α) (g : Equiv.Perm α) (x : V) :
+    e (inCoordinates e g x) = g (e x) := e.apply_symm_apply _
+
+def inCoordinatesHom (e : V ≃ α) : Equiv.Perm α →* Equiv.Perm V where
+  toFun := inCoordinates e
+  map_one' := by
+    ext x
+    exact e.symm_apply_apply x
+  map_mul' g h := by
+    ext x
+    change e.symm (g (h (e x))) = e.symm (g (e (e.symm (h (e x)))))
+    rw [e.apply_symm_apply]
+
+theorem inCoordinates_injective (e : V ≃ α) : Function.Injective (inCoordinates e) := by
+  intro g h heq
+  ext y
+  obtain ⟨x, rfl⟩ := e.surjective y
+  have hx := congrArg (fun f : Equiv.Perm V => e (f x)) heq
+  simpa only [inCoordinates_intertwines] using hx
+
+end Coordinates
+
+section RegularNormal
+
+variable {α : Type*} (D : Subgroup (Equiv.Perm α)) (N : Subgroup D)
+variable (hcomm : ∀ a b : N, a * b = b * a)
+variable (x₀ : α)
+variable (htrans : ∀ y : α, ∃ a : N, ((a : D) : Equiv.Perm α) x₀ = y)
+
+/-- A transitive abelian permutation subgroup acts regularly. -/
+theorem orbit_bijective :
+    Function.Bijective (fun a : N => ((a : D) : Equiv.Perm α) x₀) := by
+  refine ⟨?_, htrans⟩
+  intro a b heq
+  let c : N := b⁻¹ * a
+  have hc₀ : ((c : D) : Equiv.Perm α) x₀ = x₀ := by
+    change ((b⁻¹ : D) : Equiv.Perm α) (((a : D) : Equiv.Perm α) x₀) = x₀
+    rw [heq]
+    change (((b⁻¹ * b : N) : D) : Equiv.Perm α) x₀ = x₀
+    simp
+  have hc : c = 1 := by
+    apply Subtype.ext
+    apply Subtype.ext
+    ext y
+    obtain ⟨k, hk⟩ := htrans y
+    rw [← hk]
+    change (((c * k : N) : D) : Equiv.Perm α) x₀ =
+      ((k : D) : Equiv.Perm α) x₀
+    rw [hcomm c k]
+    change ((k : D) : Equiv.Perm α) (((c : D) : Equiv.Perm α) x₀) =
+      ((k : D) : Equiv.Perm α) x₀
+    rw [hc₀]
+  exact (eq_of_inv_mul_eq_one hc).symm
+
+/-- Coordinates supplied by the orbit map of the regular abelian subgroup. -/
+noncomputable def regularCoordinates : Additive N ≃ α :=
+  Additive.toMul.trans
+    (Equiv.ofBijective _ (orbit_bijective D N hcomm x₀ htrans))
+
+theorem regularCoordinates_apply (a : Additive N) :
+    regularCoordinates D N hcomm x₀ htrans a =
+      (((Additive.toMul a : N) : D) : Equiv.Perm α) x₀ := rfl
+
+theorem regularCoordinates_add (a b : Additive N) :
+    regularCoordinates D N hcomm x₀ htrans (a + b) =
+      (((Additive.toMul a : N) : D) : Equiv.Perm α)
+        (regularCoordinates D N hcomm x₀ htrans b) := rfl
+
+/-- Normality makes the transported action normalize the translation group. -/
+theorem regularCoordinates_normalizes (hN : N.Normal) (g : D) :
+    NormalizesTranslations
+      (inCoordinates (regularCoordinates D N hcomm x₀ htrans) (g : Equiv.Perm α)) := by
+  let e : Additive N ≃ α := regularCoordinates D N hcomm x₀ htrans
+  apply normalizes_of_intertwines
+  intro a
+  let b : Additive N := Additive.ofMul
+    ⟨g * (Additive.toMul a).1 * g⁻¹,
+      hN.conj_mem (Additive.toMul a).1 (Additive.toMul a).2 g⟩
+  refine ⟨b, ?_⟩
+  intro x
+  apply e.injective
+  have hmul : g * (Additive.toMul a).1 = (Additive.toMul b).1 * g := by
+    change g * (Additive.toMul a).1 =
+      (g * (Additive.toMul a).1 * g⁻¹) * g
+    group
+  have hact := congrArg (fun d : D => (d : Equiv.Perm α) (e x)) hmul
+  change (g : Equiv.Perm α)
+      ((((Additive.toMul a : N) : D) : Equiv.Perm α) (e x)) =
+    (((Additive.toMul b : N) : D) : Equiv.Perm α)
+      ((g : Equiv.Perm α) (e x)) at hact
+  calc
+    e (inCoordinates e (g : Equiv.Perm α) (a + x)) =
+        (g : Equiv.Perm α) (e (a + x)) := inCoordinates_intertwines _ _ _
+    _ = (g : Equiv.Perm α)
+        ((((Additive.toMul a : N) : D) : Equiv.Perm α) (e x)) := rfl
+    _ = (((Additive.toMul b : N) : D) : Equiv.Perm α)
+        ((g : Equiv.Perm α) (e x)) := hact
+    _ = (((Additive.toMul b : N) : D) : Equiv.Perm α)
+        (e (inCoordinates e (g : Equiv.Perm α) x)) := by
+          rw [inCoordinates_intertwines]
+    _ = e (b + inCoordinates e (g : Equiv.Perm α) x) := rfl
+
+/-- The coordinate embedding lands in the subgroup of translation normalizers. -/
+noncomputable def regularNormalizerHom (hN : N.Normal) :
+    D →* normalizers (V := Additive N) where
+  toFun g :=
+    ⟨inCoordinates (regularCoordinates D N hcomm x₀ htrans) (g : Equiv.Perm α),
+      regularCoordinates_normalizes D N hcomm x₀ htrans hN g⟩
+  map_one' := by
+    apply Subtype.ext
+    exact (inCoordinatesHom (regularCoordinates D N hcomm x₀ htrans)).map_one
+  map_mul' g h := by
+    apply Subtype.ext
+    exact (inCoordinatesHom (regularCoordinates D N hcomm x₀ htrans)).map_mul
+      (g : Equiv.Perm α) (h : Equiv.Perm α)
+
+theorem regularNormalizerHom_injective (hN : N.Normal) :
+    Function.Injective (regularNormalizerHom D N hcomm x₀ htrans hN) := by
+  intro g h heq
+  apply Subtype.ext
+  apply inCoordinates_injective (regularCoordinates D N hcomm x₀ htrans)
+  exact congrArg Subtype.val heq
+
+end RegularNormal
+
+
+section AffineRepresentation
+
+variable {α : Type*} (D : Subgroup (Equiv.Perm α)) (N : Subgroup D)
+
+/-- Add commutativity without replacing any underlying subgroup group operation. -/
+def commGroupOfCommuting (hcomm : ∀ a b : N, a * b = b * a) : CommGroup N :=
+  { (inferInstance : Group N) with mul_comm := hcomm }
+
+/--
+A regular normal elementary abelian subgroup supplies explicit affine coordinates.
+The linear image is soluble when the original permutation group is soluble.
+All module and coordinate structures are constructed from the stated inputs.
+-/
+theorem exists_soluble_affine_coordinates [Group.IsSolvable D]
+    (hN : N.Normal) (hcomm : ∀ a b : N, a * b = b * a)
+    (p : ℕ) [Fact p.Prime] (hpow : ∀ a : N, a ^ p = 1)
+    (x₀ : α)
+    (htrans : ∀ y : α, ∃ a : N, ((a : D) : Equiv.Perm α) x₀ = y) :
+    letI : CommGroup N := commGroupOfCommuting D N hcomm
+    letI : Module (ZMod p) (Additive N) :=
+      primeTorsionModule p (fun a : Additive N => hpow (Additive.toMul a))
+    ∃ (e : Additive N ≃ α) (L : D →* (Additive N ≃ₗ[ZMod p] Additive N)),
+      e 0 = x₀ ∧
+      Function.Injective (fun g : D => (e.symm ((g : Equiv.Perm α) x₀), L g)) ∧
+      Group.IsSolvable L.range ∧
+      ∀ (g : D) (x : Additive N),
+        e.symm ((g : Equiv.Perm α) (e x)) =
+          e.symm ((g : Equiv.Perm α) x₀) + L g x := by
+  letI : CommGroup N := commGroupOfCommuting D N hcomm
+  letI : Module (ZMod p) (Additive N) :=
+    primeTorsionModule p (fun a : Additive N => hpow (Additive.toMul a))
+  let e : Additive N ≃ α := regularCoordinates D N hcomm x₀ htrans
+  let ρ : D →* normalizers (V := Additive N) :=
+    regularNormalizerHom D N hcomm x₀ htrans hN
+  let L : D →* (Additive N ≃ₗ[ZMod p] Additive N) :=
+    (linearPartHom (p := p)).comp ρ
+  refine ⟨e, L, rfl, ?_, ?_, ?_⟩
+  · intro g h heq
+    apply regularNormalizerHom_injective D N hcomm x₀ htrans hN
+    apply affine_parameters_injective (p := p)
+    exact heq
+  · exact Group.isSolvable_of_surjective L.rangeRestrict_surjective
+  · intro g x
+    exact affine_formula (ρ g).1 (ρ g).2 x
+
+end AffineRepresentation
+
+end TranslationNormalizerAffine
+
+/-! Public primitive-soluble structural input. -/
+
+/-!
+Public structural inputs extracted from the same-repository primitive soluble
+permutation proof.  This candidate has not been compiled or kernel-checked.
+The complete normal elementary-abelian construction is retained from the pinned
+H3 source, with its private visibility removed and its namespace changed.
+-/
+
+namespace PrimitiveSolubleAction
+
+open scoped Classical commutatorElement
+
+variable {α : Type*}
+
+/-- Transitivity of a concrete permutation subgroup. -/
+def IsTransitive (D : Subgroup (Equiv.Perm α)) : Prop :=
+  ∀ x y : α, ∃ g : D, (g : Equiv.Perm α) x = y
+
+/--
+A primitive action is transitive and has no proper invariant equivalence relation
+containing two distinct related points.  Faithfulness is built into the concrete
+subgroup of permutations rather than supplied as an additional abstract action.
+-/
+def IsPrimitive (D : Subgroup (Equiv.Perm α)) : Prop :=
+  IsTransitive D ∧
+    ∀ s : Setoid α,
+      (∀ (g : D) (x y : α), s.r x y →
+        s.r ((g : Equiv.Perm α) x) ((g : Equiv.Perm α) y)) →
+      (∃ x y : α, x ≠ y ∧ s.r x y) →
+      ∀ u v : α, s.r u v
+
+theorem exists_normal_elem_abelian {G : Type*} [Group G] [Finite G]
+    [Group.IsSolvable G] (hG : Nontrivial G) :
+    ∃ (p : ℕ) (_ : Fact p.Prime) (N : Subgroup G),
+      N.Normal ∧ N ≠ ⊥ ∧ (∀ x y : N, x * y = y * x) ∧ (∀ x : N, x ^ p = 1) := by
+  have hex : ∃ m, derivedSeries G m = ⊥ := Group.IsSolvable.solvable
+  let m := Nat.find hex
+  have hm : derivedSeries G m = ⊥ := Nat.find_spec hex
+  have hm0 : m ≠ 0 := by
+    intro h0
+    rw [h0, derivedSeries_zero] at hm
+    obtain ⟨x, y, hxy⟩ := hG
+    have hx : x = 1 := (Subgroup.mem_bot.mp (hm ▸ Subgroup.mem_top x))
+    have hy : y = 1 := (Subgroup.mem_bot.mp (hm ▸ Subgroup.mem_top y))
+    exact hxy (hx.trans hy.symm)
+  let k := m - 1
+  have hkm : k + 1 = m := Nat.sub_add_cancel (Nat.pos_of_ne_zero hm0)
+  let A : Subgroup G := derivedSeries G k
+  have hA_ne : A ≠ ⊥ := Nat.find_min hex (show k < m by omega)
+  have hA_norm : A.Normal := derivedSeries_normal G k
+  have hA_comm : ∀ x ∈ A, ∀ y ∈ A, x * y = y * x := by
+    intro x hx y hy
+    have hcomm : ⁅x, y⁆ ∈ derivedSeries G (k + 1) := by
+      rw [derivedSeries_succ]
+      exact Subgroup.commutator_mem_commutator hx hy
+    rw [hkm, hm, Subgroup.mem_bot] at hcomm
+    rw [commutatorElement_def] at hcomm
+    calc x * y = (x * y * x⁻¹ * y⁻¹) * (y * x) := by group
+      _ = 1 * (y * x) := by rw [hcomm]
+      _ = y * x := one_mul _
+  have hA_nontriv : Nontrivial A := by
+    rw [Subgroup.nontrivial_iff_ne_bot]
+    exact hA_ne
+  let _ : Fintype A := Fintype.ofFinite A
+  have hcardA : 1 < Fintype.card A := Fintype.one_lt_card
+  obtain ⟨p, hp, hpdvd⟩ := Nat.exists_prime_and_dvd (Nat.ne_of_gt hcardA)
+  have : Fact p.Prime := ⟨hp⟩
+  obtain ⟨a, ha_ord⟩ := exists_prime_orderOf_dvd_card (G := A) p hpdvd
+  let N : Subgroup G := {
+    carrier := {g : G | g ∈ A ∧ g ^ p = 1}
+    one_mem' := ⟨A.one_mem, one_pow p⟩
+    mul_mem' := fun {x y} hx hy => by
+      refine ⟨A.mul_mem hx.1 hy.1, ?_⟩
+      rw [(show Commute x y from hA_comm x hx.1 y hy.1).mul_pow, hx.2, hy.2, one_mul]
+    inv_mem' := fun {x} hx => ⟨A.inv_mem hx.1, by rw [inv_pow, hx.2, inv_one]⟩
+  }
+  have hN_norm : N.Normal := {
+    conj_mem := fun n hn g => by
+      refine ⟨hA_norm.conj_mem n hn.1 g, ?_⟩
+      rw [conj_pow, hn.2, mul_one, mul_inv_cancel]
+  }
+  have hN_ne : N ≠ ⊥ := by
+    intro hbot
+    have haN : (a : G) ∈ N := by
+      refine ⟨a.2, ?_⟩
+      have h1 : a ^ p = 1 := by rw [← ha_ord, pow_orderOf_eq_one]
+      have h2 := congrArg Subtype.val h1
+      simpa using h2
+    rw [hbot, Subgroup.mem_bot] at haN
+    have ha1 : a = 1 := Subtype.ext haN
+    rw [ha1, orderOf_one] at ha_ord
+    exact hp.ne_one ha_ord.symm
+  refine ⟨p, ⟨hp⟩, N, hN_norm, hN_ne, ?_, ?_⟩
+  · intro x y
+    exact Subtype.ext (hA_comm x.1 x.2.1 y.1 y.2.1)
+  · intro x
+    exact Subtype.ext x.2.2
+
+/-- A transitive action on a nontrivial set has a nontrivial permutation group. -/
+theorem nontrivial_of_transitive [Nontrivial α]
+    (D : Subgroup (Equiv.Perm α)) (htrans : IsTransitive D) : Nontrivial D := by
+  obtain ⟨x, y, hxy⟩ := (inferInstance : Nontrivial α)
+  obtain ⟨g, hg⟩ := htrans x y
+  refine ⟨⟨g, 1, ?_⟩⟩
+  intro h1
+  rw [h1] at hg
+  exact hxy hg
+
+/-- Every nontrivial normal subgroup of a primitive permutation group is transitive. -/
+theorem normal_subgroup_transitive
+    (D : Subgroup (Equiv.Perm α)) (hprim : IsPrimitive D)
+    (N : Subgroup D) (hN : N.Normal) (hN_ne : N ≠ ⊥) :
+    ∀ x y : α, ∃ g : N, ((g : D) : Equiv.Perm α) x = y := by
+  let sN : Setoid α := {
+    r := fun x y => ∃ g : N, ((g : D) : Equiv.Perm α) x = y
+    iseqv := {
+      refl := fun x => ⟨1, rfl⟩
+      symm := fun {x y} ⟨g, hg⟩ => ⟨g⁻¹, by
+        rw [← hg]
+        change (((g⁻¹ * g : N) : D) : Equiv.Perm α) x = x
+        simp⟩
+      trans := fun {x y z} ⟨g₁, h₁⟩ ⟨g₂, h₂⟩ => ⟨g₂ * g₁, by
+        change ((g₂ : D) : Equiv.Perm α) (((g₁ : D) : Equiv.Perm α) x) = z
+        rw [h₁, h₂]⟩
+    }
+  }
+  have hsN_inv : ∀ (g : D) (x y : α), sN.r x y →
+      sN.r ((g : Equiv.Perm α) x) ((g : Equiv.Perm α) y) := by
+    intro g x y ⟨a, ha⟩
+    refine ⟨⟨g * a.1 * g⁻¹, hN.conj_mem a.1 a.2 g⟩, ?_⟩
+    change ((g : Equiv.Perm α) (((a : D) : Equiv.Perm α)
+      (((g⁻¹ : D) : Equiv.Perm α) ((g : Equiv.Perm α) x)))) =
+        (g : Equiv.Perm α) y
+    have hcancel : (((g⁻¹ : D) : Equiv.Perm α) ((g : Equiv.Perm α) x)) = x := by
+      change ((g⁻¹ * g : D) : Equiv.Perm α) x = x
+      simp
+    rw [hcancel, ha]
+  have hsN_nondiag : ∃ x y : α, x ≠ y ∧ sN.r x y := by
+    have hexN : ∃ g : N, g ≠ 1 := by
+      by_contra hall
+      push Not at hall
+      apply hN_ne
+      rw [Subgroup.eq_bot_iff_forall]
+      intro g hg
+      exact congrArg Subtype.val (hall ⟨g, hg⟩)
+    obtain ⟨g, hgne⟩ := hexN
+    have hperm_ne : ((g : D) : Equiv.Perm α) ≠ 1 := by
+      intro h1
+      exact hgne (Subtype.ext (Subtype.ext h1))
+    have hex_x : ∃ x : α, ((g : D) : Equiv.Perm α) x ≠ x := by
+      by_contra hall
+      push Not at hall
+      apply hperm_ne
+      ext x
+      exact hall x
+    obtain ⟨x, hx⟩ := hex_x
+    exact ⟨x, ((g : D) : Equiv.Perm α) x, hx.symm, g, rfl⟩
+  exact hprim.2 sN hsN_inv hsN_nondiag
+
+/-- A finite nontrivial primitive soluble permutation group has a transitive elementary abelian normal subgroup. -/
+theorem exists_normal_elem_abelian_transitive [Fintype α] [Nontrivial α]
+    (D : Subgroup (Equiv.Perm α)) [Group.IsSolvable D] (hprim : IsPrimitive D) :
+    ∃ (p : ℕ) (_ : Fact p.Prime) (N : Subgroup D),
+      N.Normal ∧ N ≠ ⊥ ∧ (∀ a b : N, a * b = b * a) ∧
+      (∀ a : N, a ^ p = 1) ∧
+      (∀ x y : α, ∃ a : N, ((a : D) : Equiv.Perm α) x = y) := by
+  obtain ⟨p, hp, N, hN, hN_ne, hcomm, hpow⟩ :=
+    exists_normal_elem_abelian (G := D) (nontrivial_of_transitive D hprim.1)
+  exact ⟨p, hp, N, hN, hN_ne, hcomm, hpow,
+    normal_subgroup_transitive D hprim N hN hN_ne⟩
+
+end PrimitiveSolubleAction
+
+/-! Composition and positive prime-power degree. -/
+
+namespace PrimitiveSolubleAction
+
+/--
+A finite nontrivial primitive soluble permutation group admits faithful affine
+coordinates over a prime field, and its degree is the corresponding prime power.
+The normal elementary abelian subgroup is derived from the primitive/soluble
+hypotheses, rather than assumed.
+-/
+theorem exists_primitive_soluble_affine_coordinates
+    {α : Type*} [Fintype α] [Nontrivial α]
+    (D : Subgroup (Equiv.Perm α)) [Group.IsSolvable D]
+    (hprim : IsPrimitive D) (x₀ : α) :
+    ∃ (p : ℕ) (hp : Fact p.Prime) (N : Subgroup D)
+      (hcomm : ∀ a b : N, a * b = b * a) (hpow : ∀ a : N, a ^ p = 1),
+      letI : Fact p.Prime := hp
+      letI : CommGroup N := TranslationNormalizerAffine.commGroupOfCommuting D N hcomm
+      letI : Module (ZMod p) (Additive N) :=
+        TranslationNormalizerAffine.primeTorsionModule p
+          (fun a : Additive N => hpow (Additive.toMul a))
+      ∃ (e : Additive N ≃ α) (L : D →* (Additive N ≃ₗ[ZMod p] Additive N)),
+        N.Normal ∧ N ≠ ⊥ ∧ e 0 = x₀ ∧
+        1 ≤ Module.finrank (ZMod p) (Additive N) ∧
+        Fintype.card α = p ^ Module.finrank (ZMod p) (Additive N) ∧
+        Function.Injective (fun g : D => (e.symm ((g : Equiv.Perm α) x₀), L g)) ∧
+        Group.IsSolvable L.range ∧
+        ∀ (g : D) (x : Additive N),
+          e.symm ((g : Equiv.Perm α) (e x)) =
+            e.symm ((g : Equiv.Perm α) x₀) + L g x := by
+  obtain ⟨p, hp, N, hN, hN_ne, hcomm, hpow, htrans⟩ :=
+    exists_normal_elem_abelian_transitive D hprim
+  letI : Fact p.Prime := hp
+  letI : CommGroup N := TranslationNormalizerAffine.commGroupOfCommuting D N hcomm
+  letI : Module (ZMod p) (Additive N) :=
+    TranslationNormalizerAffine.primeTorsionModule p
+      (fun a : Additive N => hpow (Additive.toMul a))
+  obtain ⟨e, L, he₀, hinj, hsolv, hformula⟩ :=
+    TranslationNormalizerAffine.exists_soluble_affine_coordinates
+      D N hN hcomm p hpow x₀ (htrans x₀)
+  letI : Fintype N := Fintype.ofFinite N
+  letI : Fintype (Additive N) := Fintype.ofFinite (Additive N)
+  let d := Module.finrank (ZMod p) (Additive N)
+  have hcard : Fintype.card α = p ^ d := by
+    calc
+      Fintype.card α = Fintype.card (Additive N) := (Fintype.card_congr e).symm
+      _ = (Fintype.card (ZMod p)) ^ d :=
+        Module.card_eq_pow_finrank (K := ZMod p) (V := Additive N)
+      _ = p ^ d := by rw [ZMod.card]
+  have hd : 1 ≤ d := by
+    have hα : 1 < Fintype.card α := Fintype.one_lt_card
+    by_contra hlt
+    have hd₀ : d = 0 := by omega
+    rw [hd₀, pow_zero] at hcard
+    omega
+  exact ⟨p, hp, N, hcomm, hpow, e, L, hN, hN_ne, he₀, hd, hcard,
+    hinj, hsolv, hformula⟩
+
+end PrimitiveSolubleAction
+
+
+/-!
+Transport affine representations to one fixed finite-function vector space.
+The basis API was checked in current official Mathlib documentation, not against
+the pinned runtime.  This complete source candidate has not been compiled.
+-/
+
+namespace StandardAffineCoordinates
+
+open scoped Classical
+
+section Conjugacy
+
+variable {F V W : Type*} [Field F]
+variable [AddCommGroup V] [Module F V] [AddCommGroup W] [Module F W]
+
+def conjugateLinear (c : V ≃ₗ[F] W) (A : V ≃ₗ[F] V) : W ≃ₗ[F] W :=
+  (c.symm.trans A).trans c
+
+theorem conjugateLinear_apply (c : V ≃ₗ[F] W) (A : V ≃ₗ[F] V) (x : W) :
+    conjugateLinear c A x = c (A (c.symm x)) := rfl
+
+def conjugateLinearHom (c : V ≃ₗ[F] W) :
+    (V ≃ₗ[F] V) →* (W ≃ₗ[F] W) where
+  toFun := conjugateLinear c
+  map_one' := by
+    ext x
+    exact c.apply_symm_apply x
+  map_mul' A B := by
+    ext x
+    change c (A (B (c.symm x))) = c (A (c.symm (c (B (c.symm x)))))
+    rw [c.symm_apply_apply]
+
+theorem conjugateLinearHom_injective (c : V ≃ₗ[F] W) :
+    Function.Injective (conjugateLinearHom c) := by
+  intro A B h
+  ext x
+  apply c.injective
+  have hx := congrArg (fun L : W ≃ₗ[F] W => L (c x)) h
+  change c (A (c.symm (c x))) = c (B (c.symm (c x))) at hx
+  simpa only [c.symm_apply_apply] using hx
+
+theorem conjugateLinearHom_surjective (c : V ≃ₗ[F] W) :
+    Function.Surjective (conjugateLinearHom c) := by
+  intro B
+  refine ⟨(c.trans B).trans c.symm, ?_⟩
+  ext x
+  change c (c.symm (B (c (c.symm x)))) = B x
+  simp only [c.apply_symm_apply]
+
+theorem conjugate_subgroups_injective (c : V ≃ₗ[F] W) :
+    Function.Injective
+      (fun H : Subgroup (V ≃ₗ[F] V) => H.map (conjugateLinearHom c)) := by
+  intro H K hHK
+  apply le_antisymm
+  · intro A hA
+    have hA' : conjugateLinearHom c A ∈ H.map (conjugateLinearHom c) :=
+      ⟨A, hA, rfl⟩
+    rw [hHK] at hA'
+    obtain ⟨B, hB, hBA⟩ := hA'
+    have hBA' : B = A := conjugateLinearHom_injective c hBA
+    exact hBA' ▸ hB
+  · intro A hA
+    have hA' : conjugateLinearHom c A ∈ K.map (conjugateLinearHom c) :=
+      ⟨A, hA, rfl⟩
+    rw [← hHK] at hA'
+    obtain ⟨B, hB, hBA⟩ := hA'
+    have hBA' : B = A := conjugateLinearHom_injective c hBA
+    exact hBA' ▸ hB
+
+theorem conjugate_subgroups_surjective (c : V ≃ₗ[F] W) :
+    Function.Surjective
+      (fun H : Subgroup (V ≃ₗ[F] V) => H.map (conjugateLinearHom c)) := by
+  intro K
+  refine ⟨K.comap (conjugateLinearHom c), ?_⟩
+  ext A
+  constructor
+  · rintro ⟨B, hB, rfl⟩
+    exact hB
+  · intro hA
+    obtain ⟨B, rfl⟩ := conjugateLinearHom_surjective c A
+    exact ⟨B, hA, rfl⟩
+
+/-- Choosing linear coordinates does not multiply the number of subgroup choices. -/
+theorem card_subgroups_eq (c : V ≃ₗ[F] W) :
+    Nat.card (Subgroup (V ≃ₗ[F] V)) = Nat.card (Subgroup (W ≃ₗ[F] W)) := by
+  exact Nat.card_congr (Equiv.ofBijective
+    (fun H : Subgroup (V ≃ₗ[F] V) => H.map (conjugateLinearHom c))
+    ⟨conjugate_subgroups_injective c, conjugate_subgroups_surjective c⟩)
+
+def transportLinearHom {G : Type*} [Group G]
+    (c : V ≃ₗ[F] W) (L : G →* (V ≃ₗ[F] V)) : G →* (W ≃ₗ[F] W) :=
+  (conjugateLinearHom c).comp L
+
+theorem transportLinearHom_apply {G : Type*} [Group G]
+    (c : V ≃ₗ[F] W) (L : G →* (V ≃ₗ[F] V)) (g : G) (x : W) :
+    transportLinearHom c L g x = c (L g (c.symm x)) := rfl
+
+theorem transport_linear_image_soluble {G : Type*} [Group G] [Group.IsSolvable G]
+    (c : V ≃ₗ[F] W) (L : G →* (V ≃ₗ[F] V)) :
+    Group.IsSolvable (transportLinearHom c L).range :=
+  Group.isSolvable_of_surjective (transportLinearHom c L).rangeRestrict_surjective
+
+end Conjugacy
+
+section AffineTransport
+
+variable {F V W α : Type*} [Field F]
+variable [AddCommGroup V] [Module F V] [AddCommGroup W] [Module F W]
+
+def transportCoordinates (c : V ≃ₗ[F] W) (e : V ≃ α) : W ≃ α :=
+  c.symm.toEquiv.trans e
+
+theorem transportCoordinates_apply (c : V ≃ₗ[F] W) (e : V ≃ α) (x : W) :
+    transportCoordinates c e x = e (c.symm x) := rfl
+
+theorem transportCoordinates_symm_apply (c : V ≃ₗ[F] W) (e : V ≃ α) (x : α) :
+    (transportCoordinates c e).symm x = c (e.symm x) := rfl
+
+theorem transportCoordinates_zero (c : V ≃ₗ[F] W) (e : V ≃ α)
+    (x₀ : α) (he : e 0 = x₀) : transportCoordinates c e 0 = x₀ := by
+  change e (c.symm 0) = x₀
+  rw [map_zero, he]
+
+theorem transport_affine_formula
+    (c : V ≃ₗ[F] W) (D : Subgroup (Equiv.Perm α)) (x₀ : α)
+    (e : V ≃ α) (L : D →* (V ≃ₗ[F] V))
+    (hformula : ∀ (g : D) (x : V),
+      e.symm ((g : Equiv.Perm α) (e x)) = e.symm ((g : Equiv.Perm α) x₀) + L g x)
+    (g : D) (x : W) :
+    (transportCoordinates c e).symm
+      ((g : Equiv.Perm α) (transportCoordinates c e x)) =
+      (transportCoordinates c e).symm ((g : Equiv.Perm α) x₀) +
+        transportLinearHom c L g x := by
+  change c (e.symm ((g : Equiv.Perm α) (e (c.symm x)))) =
+    c (e.symm ((g : Equiv.Perm α) x₀)) + c (L g (c.symm x))
+  rw [hformula, map_add]
+
+theorem transport_parameters_injective
+    (c : V ≃ₗ[F] W) (D : Subgroup (Equiv.Perm α)) (x₀ : α)
+    (e : V ≃ α) (L : D →* (V ≃ₗ[F] V))
+    (hinj : Function.Injective (fun g : D => (e.symm ((g : Equiv.Perm α) x₀), L g))) :
+    Function.Injective (fun g : D =>
+      ((transportCoordinates c e).symm ((g : Equiv.Perm α) x₀),
+        transportLinearHom c L g)) := by
+  intro g h heq
+  apply hinj
+  have hb : c (e.symm ((g : Equiv.Perm α) x₀)) =
+      c (e.symm ((h : Equiv.Perm α) x₀)) := congrArg Prod.fst heq
+  have hL : conjugateLinearHom c (L g) = conjugateLinearHom c (L h) :=
+    congrArg Prod.snd heq
+  exact Prod.ext (c.injective hb) (conjugateLinearHom_injective c hL)
+
+end AffineTransport
+
+section StandardModel
+
+variable (F V : Type*) [Field F] [AddCommGroup V] [Module F V]
+variable [FiniteDimensional F V]
+
+/-- One fixed finite-basis coordinate map; bases are not an additional family index. -/
+noncomputable def standardCoordinates :
+    V ≃ₗ[F] (Fin (Module.finrank F V) → F) :=
+  (Module.finBasis F V).equivFun
+
+theorem standard_subgroup_count :
+    Nat.card (Subgroup (V ≃ₗ[F] V)) =
+      Nat.card (Subgroup
+        ((Fin (Module.finrank F V) → F) ≃ₗ[F] (Fin (Module.finrank F V) → F))) :=
+  card_subgroups_eq (standardCoordinates F V)
+
+theorem exists_standard_affine_coordinates
+    {α : Type*} (D : Subgroup (Equiv.Perm α)) [Group.IsSolvable D]
+    (x₀ : α) (e : V ≃ α) (L : D →* (V ≃ₗ[F] V))
+    (he : e 0 = x₀)
+    (hinj : Function.Injective (fun g : D => (e.symm ((g : Equiv.Perm α) x₀), L g)))
+    (hformula : ∀ (g : D) (x : V),
+      e.symm ((g : Equiv.Perm α) (e x)) = e.symm ((g : Equiv.Perm α) x₀) + L g x) :
+    ∃ (E : (Fin (Module.finrank F V) → F) ≃ α)
+      (A : D →* ((Fin (Module.finrank F V) → F) ≃ₗ[F]
+        (Fin (Module.finrank F V) → F))),
+      E 0 = x₀ ∧
+      Function.Injective (fun g : D => (E.symm ((g : Equiv.Perm α) x₀), A g)) ∧
+      Group.IsSolvable A.range ∧
+      ∀ (g : D) (x : Fin (Module.finrank F V) → F),
+        E.symm ((g : Equiv.Perm α) (E x)) = E.symm ((g : Equiv.Perm α) x₀) + A g x := by
+  let c := standardCoordinates F V
+  refine ⟨transportCoordinates c e, transportLinearHom c L, ?_, ?_, ?_, ?_⟩
+  · exact transportCoordinates_zero c e x₀ he
+  · exact transport_parameters_injective c D x₀ e L hinj
+  · exact transport_linear_image_soluble c L
+  · exact transport_affine_formula c D x₀ e L hformula
+
+end StandardModel
+
+end StandardAffineCoordinates
+
+
+/-!
+Uniqueness of positive prime-power presentations for canonical degree indexing.
+Complete source candidate; no Lean compilation or kernel acceptance is claimed.
+-/
+
+namespace PrimePowerPresentation
+
+theorem prime_power_unique {p q d e : ℕ}
+    (hp : p.Prime) (hq : q.Prime) (hd : 0 < d) (he : 0 < e)
+    (hpow : p ^ d = q ^ e) : p = q ∧ d = e := by
+  have hpdiv : p ∣ p ^ d := by
+    obtain ⟨k, hk⟩ : ∃ k : ℕ, d = k + 1 := ⟨d - 1, by omega⟩
+    rw [hk, pow_succ]
+    exact ⟨p ^ k, Nat.mul_comm _ _⟩
+  have hpdivq : p ∣ q ^ e := by rw [← hpow]; exact hpdiv
+  have hpq : p ∣ q := hp.dvd_of_dvd_pow hpdivq
+  have hp_eq_q : p = q := ((Nat.dvd_prime hq).1 hpq).resolve_left hp.ne_one
+  refine ⟨hp_eq_q, ?_⟩
+  rw [← hp_eq_q] at hpow
+  have hp_one : 1 < p := by have := hp.two_le; omega
+  apply Nat.le_antisymm
+  · exact (Nat.pow_le_pow_iff_right hp_one).1 hpow.le
+  · exact (Nat.pow_le_pow_iff_right hp_one).1 hpow.symm.le
+
+def Data := {pd : ℕ × ℕ // pd.1.Prime ∧ 0 < pd.2}
+
+def degree (a : Data) : ℕ := a.1.1 ^ a.1.2
+
+theorem degree_injective : Function.Injective degree := by
+  intro a b h
+  obtain ⟨hp, hd⟩ := prime_power_unique a.2.1 b.2.1 a.2.2 b.2.2 h
+  exact Subtype.ext (Prod.ext hp hd)
+
+theorem presentation_subsingleton (n : ℕ) : Subsingleton {a : Data // degree a = n} := by
+  refine ⟨?_⟩
+  intro a b
+  apply Subtype.ext
+  exact degree_injective (a.2.trans b.2.symm)
+
+end PrimePowerPresentation
+
+
+namespace StandardAffineCoordinates
+
+/-- Primitive soluble actions use a fixed standard vector space for their degree. -/
+theorem primitive_soluble_standard_model
+    {α : Type*} [Fintype α] [Nontrivial α]
+    (D : Subgroup (Equiv.Perm α)) [Group.IsSolvable D]
+    (hprim : PrimitiveSolubleAction.IsPrimitive D) (x₀ : α) :
+    ∃ (p : ℕ) (hp : Fact p.Prime) (d : ℕ),
+      letI : Fact p.Prime := hp
+      ∃ (E : (Fin d → ZMod p) ≃ α)
+        (A : D →* ((Fin d → ZMod p) ≃ₗ[ZMod p] (Fin d → ZMod p))),
+        1 ≤ d ∧ Fintype.card α = p ^ d ∧ E 0 = x₀ ∧
+        Function.Injective (fun g : D => (E.symm ((g : Equiv.Perm α) x₀), A g)) ∧
+        Group.IsSolvable A.range ∧
+        ∀ (g : D) (x : Fin d → ZMod p),
+          E.symm ((g : Equiv.Perm α) (E x)) = E.symm ((g : Equiv.Perm α) x₀) + A g x := by
+  obtain ⟨p, hp, N, hcomm, hpow, hrep⟩ :=
+    PrimitiveSolubleAction.exists_primitive_soluble_affine_coordinates D hprim x₀
+  letI : Fact p.Prime := hp
+  letI : CommGroup N := TranslationNormalizerAffine.commGroupOfCommuting D N hcomm
+  letI : Module (ZMod p) (Additive N) :=
+    TranslationNormalizerAffine.primeTorsionModule p
+      (fun a : Additive N => hpow (Additive.toMul a))
+  obtain ⟨e, L, hN, hN_ne, he₀, hd, hcard, hinj, hsolv, hformula⟩ := hrep
+  letI : FiniteDimensional (ZMod p) (Additive N) :=
+    FiniteDimensional.of_finrank_pos (by omega)
+  obtain ⟨E, A, hE, hAinj, hAsolv, hAformula⟩ :=
+    exists_standard_affine_coordinates (ZMod p) (Additive N)
+      D x₀ e L he₀ hinj hformula
+  exact ⟨p, hp, Module.finrank (ZMod p) (Additive N), E, A,
+    hd, hcard, hE, hAinj, hAsolv, hAformula⟩
+
+end StandardAffineCoordinates
+
+/-!
+Actual affine overgroups attached to linear subgroups. This section is appended
+to the frozen TranslationNormalizerAffine source in the standalone bundle.
+The public Mathlib Solvable documentation supplies the extension and injective
+solvability API names; actual pinned-runtime compilation remains outstanding.
+-/
+
+namespace AffineContainer
+
+open TranslationNormalizerAffine
+
+universe u
+
+variable {p : ℕ} [Fact p.Prime]
+variable {V : Type u} [AddCommGroup V] [Module (ZMod p) V]
+
+def linearPreimage (H : Subgroup (V ≃ₗ[ZMod p] V)) :
+    Subgroup (normalizers (V := V)) :=
+  H.comap (linearPartHom (p := p))
+
+def affineSubgroup (H : Subgroup (V ≃ₗ[ZMod p] V)) :
+    Subgroup (Equiv.Perm V) :=
+  (linearPreimage H).map (normalizers (V := V)).subtype
+
+theorem mem_affineSubgroup_normalizer (H : Subgroup (V ≃ₗ[ZMod p] V))
+    (g : Equiv.Perm V) :
+    g ∈ affineSubgroup H ↔
+      ∃ hg : NormalizesTranslations g, linearPart (p := p) g hg ∈ H := by
+  change (∃ z : normalizers (V := V),
+      linearPartHom (p := p) z ∈ H ∧ (z : Equiv.Perm V) = g) ↔ _
+  constructor
+  · rintro ⟨z, hz, rfl⟩
+    exact ⟨z.2, hz⟩
+  · rintro ⟨hg, hL⟩
+    exact ⟨⟨g, hg⟩, hL, rfl⟩
+
+/-- This subgroup is exactly the full affine group with linear part in H. -/
+theorem mem_affineSubgroup_iff (H : Subgroup (V ≃ₗ[ZMod p] V))
+    (g : Equiv.Perm V) :
+    g ∈ affineSubgroup H ↔
+      ∃ (b : V) (L : V ≃ₗ[ZMod p] V), L ∈ H ∧ ∀ x : V, g x = b + L x := by
+  constructor
+  · intro hg
+    obtain ⟨hn, hL⟩ := (mem_affineSubgroup_normalizer H g).mp hg
+    exact ⟨g 0, linearPart (p := p) g hn, hL, affine_formula g hn⟩
+  · rintro ⟨b, L, hL, hformula⟩
+    have hg0 : g 0 = b := by simpa using hformula 0
+    have hn : NormalizesTranslations g := by
+      apply normalizes_of_intertwines
+      intro a
+      refine ⟨L a, ?_⟩
+      intro x
+      rw [hformula (a + x), map_add, hformula x]
+      abel
+    have hpart : linearPart (p := p) g hn = L := by
+      ext x
+      change g x - g 0 = L x
+      rw [hformula x, hg0]
+      abel
+    apply (mem_affineSubgroup_normalizer H g).mpr
+    exact ⟨hn, hpart.symm ▸ hL⟩
+
+theorem translation_mem (H : Subgroup (V ≃ₗ[ZMod p] V)) (b : V) :
+    translation b ∈ affineSubgroup H := by
+  apply (mem_affineSubgroup_iff H (translation b)).mpr
+  refine ⟨b, 1, H.one_mem, ?_⟩
+  intro x
+  rfl
+
+/-- The translations make the full affine subgroup transitive. -/
+theorem affineSubgroup_transitive (H : Subgroup (V ≃ₗ[ZMod p] V)) :
+    ∀ x y : V, ∃ g : affineSubgroup H, (g : Equiv.Perm V) x = y := by
+  intro x y
+  refine ⟨⟨translation (y - x), translation_mem H (y - x)⟩, ?_⟩
+  change (y - x) + x = y
+  exact sub_add_cancel y x
+
+def linearProjection (H : Subgroup (V ≃ₗ[ZMod p] V)) :
+    linearPreimage H →* H where
+  toFun g := ⟨linearPartHom (p := p) g.1, g.2⟩
+  map_one' := by
+    apply Subtype.ext
+    exact (linearPartHom (p := p)).map_one
+  map_mul' g h := by
+    apply Subtype.ext
+    exact (linearPartHom (p := p)).map_mul g.1 h.1
+
+/-- Elements in the kernel have identity linear part and hence are translations.
+Their commutativity is proved directly from the explicit affine formula. -/
+theorem linearProjection_kernel_comm (H : Subgroup (V ≃ₗ[ZMod p] V)) :
+    ∀ a b : (linearProjection H).ker, a * b = b * a := by
+  intro a b
+  have ha : linearPartHom (p := p) a.1.1 = 1 := by
+    have h : linearProjection H a.1 = 1 := a.2
+    exact congrArg Subtype.val h
+  have hb : linearPartHom (p := p) b.1.1 = 1 := by
+    have h : linearProjection H b.1 = 1 := b.2
+    exact congrArg Subtype.val h
+  have hfa (x : V) : a.1.1.1 x = a.1.1.1 0 + x := by
+    have h := affine_formula (p := p) a.1.1.1 a.1.1.2 x
+    change a.1.1.1 x = a.1.1.1 0 + (linearPartHom (p := p) a.1.1) x at h
+    rw [ha] at h
+    simpa using h
+  have hfb (x : V) : b.1.1.1 x = b.1.1.1 0 + x := by
+    have h := affine_formula (p := p) b.1.1.1 b.1.1.2 x
+    change b.1.1.1 x = b.1.1.1 0 + (linearPartHom (p := p) b.1.1) x at h
+    rw [hb] at h
+    simpa using h
+  apply Subtype.ext
+  apply Subtype.ext
+  apply Subtype.ext
+  ext x
+  change a.1.1.1 (b.1.1.1 x) = b.1.1.1 (a.1.1.1 x)
+  calc
+    a.1.1.1 (b.1.1.1 x) = a.1.1.1 0 + (b.1.1.1 0 + x) := by rw [hfa, hfb]
+    _ = b.1.1.1 0 + (a.1.1.1 0 + x) := by abel
+    _ = b.1.1.1 (a.1.1.1 x) := by rw [hfb (a.1.1.1 x), hfa x]
+
+theorem linearPreimage_isSolvable (H : Subgroup (V ≃ₗ[ZMod p] V))
+    [Group.IsSolvable H] : Group.IsSolvable (linearPreimage H) := by
+  let φ := linearProjection H
+  letI : Group.IsSolvable φ.ker :=
+    Group.isSolvable_of_comm (linearProjection_kernel_comm H)
+  apply Group.isSolvable_of_ker_le_range φ.ker.subtype φ
+  intro g hg
+  exact ⟨⟨g, hg⟩, rfl⟩
+
+def toAffine (H : Subgroup (V ≃ₗ[ZMod p] V)) :
+    linearPreimage H →* affineSubgroup H where
+  toFun g := ⟨g.1.1,
+    (mem_affineSubgroup_normalizer H g.1.1).mpr ⟨g.1.2, g.2⟩⟩
+  map_one' := Subtype.ext rfl
+  map_mul' _ _ := Subtype.ext rfl
+
+theorem toAffine_surjective (H : Subgroup (V ≃ₗ[ZMod p] V)) :
+    Function.Surjective (toAffine H) := by
+  rintro ⟨g, hg⟩
+  obtain ⟨hn, hL⟩ := (mem_affineSubgroup_normalizer H g).mp hg
+  refine ⟨⟨⟨g, hn⟩, hL⟩, ?_⟩
+  exact Subtype.ext rfl
+
+/-- The constructed overgroup is itself soluble when its linear subgroup is. -/
+theorem affineSubgroup_isSolvable (H : Subgroup (V ≃ₗ[ZMod p] V))
+    [Group.IsSolvable H] : Group.IsSolvable (affineSubgroup H) := by
+  letI : Group.IsSolvable (linearPreimage H) := linearPreimage_isSolvable H
+  exact Group.isSolvable_of_surjective (toAffine_surjective H)
+
+/-- Counting the actual family of full affine overgroups costs no more than
+counting all linear subgroups. The solvability filter remains in the family. -/
+theorem card_soluble_affine_family_le [Finite V] :
+    Nat.card (Set.range (fun H : {H : Subgroup (V ≃ₗ[ZMod p] V) // Group.IsSolvable H} =>
+      affineSubgroup H.1)) ≤ Nat.card (Subgroup (V ≃ₗ[ZMod p] V)) := by
+  classical
+  letI : Finite (V ≃ₗ[ZMod p] V) :=
+    Finite.of_injective DFunLike.coe DFunLike.coe_injective
+  let D := {H : Subgroup (V ≃ₗ[ZMod p] V) // Group.IsSolvable H}
+  let build : D → Subgroup (Equiv.Perm V) := fun H => affineSubgroup H.1
+  let onto : D → Set.range build := fun H => ⟨build H, ⟨H, rfl⟩⟩
+  have honto : Function.Surjective onto := by
+    rintro ⟨g, H, hH⟩
+    exact ⟨H, Subtype.ext hH⟩
+  letI : Finite (Set.range build) := Finite.of_surjective onto honto
+  calc
+    Nat.card (Set.range build) ≤ Nat.card D := Nat.card_le_card_of_surjective onto honto
+    _ ≤ Nat.card (Subgroup (V ≃ₗ[ZMod p] V)) :=
+      Nat.card_le_card_of_injective Subtype.val Subtype.val_injective
+
+end AffineContainer
+
+/-!
+# Finite linear automorphism subgroup count
+
+Self-contained source candidate assembled from exact dependency bodies.
+No compilation or kernel acceptance is claimed. See DEVELOPMENT.md.
+-/
+
+/- Begin exact body: FiniteGroupGeneratorBound.lean; SHA-256 35a58cdb63aa80097e303d8be9b15040f04f087726b33d0b00b8653d05b2936e. -/
+
+/-!
+Elementary generator bounds from an upper bound on finite group order.
+
+Status: complete candidate source, not compiled or kernel-checked in this
+session.  This file is an independent helper and does not declare the H2
+target.  It does not change either earlier frozen counting helper.
+
+The proof uses a greedy closure chain and an explicit two-coset injection.
+It needs no maximal-subgroup, quotient-index, or generator-rank API.
+-/
+
+namespace FiniteGroupGeneratorBound
+
+section Tuples
+
+variable {G : Type*} [Group G]
+
+/-- Prepend one element to an indexed generating tuple. -/
+def prepend {t : ℕ} (g : G) (x : Fin t → G) : Fin (t + 1) → G :=
+  Fin.cases g x
+
+theorem mem_closure_prepend {t : ℕ} (g : G) (x : Fin t → G) :
+    g ∈ Subgroup.closure (Set.range (prepend g x)) := by
+  exact Subgroup.subset_closure ⟨0, by simp [prepend]⟩
+
+theorem closure_le_closure_prepend {t : ℕ} (g : G) (x : Fin t → G) :
+    Subgroup.closure (Set.range x) ≤
+      Subgroup.closure (Set.range (prepend g x)) := by
+  apply Subgroup.closure_le.mpr
+  rintro _ ⟨i, rfl⟩
+  exact Subgroup.subset_closure ⟨i.succ, by simp [prepend]⟩
+
+theorem closure_prepend_le {t : ℕ} (H : Subgroup G) (g : G) (x : Fin t → G)
+    (hg : g ∈ H) (hx : Subgroup.closure (Set.range x) ≤ H) :
+    Subgroup.closure (Set.range (prepend g x)) ≤ H := by
+  apply Subgroup.closure_le.mpr
+  rintro _ ⟨i, rfl⟩
+  refine Fin.cases ?_ ?_ i
+  · simpa [prepend] using hg
+  · intro j
+    simpa [prepend] using hx (Subgroup.subset_closure ⟨j, rfl⟩)
+
+/-- Adding an identity gives an exact longer tuple with the same closure. -/
+theorem closure_prepend_one_eq {t : ℕ} (x : Fin t → G) :
+    Subgroup.closure (Set.range (prepend 1 x)) =
+      Subgroup.closure (Set.range x) := by
+  apply le_antisymm
+  · exact closure_prepend_le _ 1 x
+      (Subgroup.closure (Set.range x)).one_mem le_rfl
+  · exact closure_le_closure_prepend 1 x
+
+/-- At-most-length tuples can be padded to the prescribed exact length. -/
+theorem exists_padding {j t : ℕ} (hjt : j ≤ t) (x : Fin j → G) :
+    ∃ y : Fin t → G,
+      Subgroup.closure (Set.range y) = Subgroup.closure (Set.range x) := by
+  induction t, hjt using Nat.le_induction with
+  | base => exact ⟨x, rfl⟩
+  | succ k hk ih =>
+      obtain ⟨y, hy⟩ := ih
+      exact ⟨prepend 1 y, (closure_prepend_one_eq y).trans hy⟩
+
+private theorem exists_mem_not_mem_of_ne (K H : Subgroup G)
+    (hKH : K ≤ H) (hne : K ≠ H) : ∃ g ∈ H, g ∉ K := by
+  classical
+  by_contra h
+  apply hne
+  apply le_antisymm hKH
+  intro g hg
+  by_contra hgK
+  exact h ⟨g, hg, hgK⟩
+
+end Tuples
+
+section Finite
+
+variable {G : Type*} [Group G] [Finite G]
+
+private theorem one_le_card_subgroup (H : Subgroup G) : 1 ≤ Nat.card H := by
+  classical
+  let _ : Fintype H := Fintype.ofFinite H
+  have hpos : 0 < Fintype.card H := Fintype.card_pos_iff.mpr ⟨1⟩
+  have hpos' : 0 < Nat.card H := by
+    simpa only [Nat.card_eq_fintype_card] using hpos
+  omega
+
+/-- A proper subgroup and one of its distinct left cosets give two disjoint
+copies of it inside any subgroup containing both. -/
+theorem two_mul_card_le_of_mem_not_mem (K L : Subgroup G) (hKL : K ≤ L)
+    (g : G) (hgL : g ∈ L) (hgK : g ∉ K) :
+    2 * Nat.card K ≤ Nat.card L := by
+  classical
+  let code : Fin 2 × K → L := fun p =>
+    if p.1 = 0 then
+      ⟨(p.2 : G), hKL p.2.2⟩
+    else
+      ⟨g * (p.2 : G), L.mul_mem hgL (hKL p.2.2)⟩
+  have hcode : Function.Injective code := by
+    rintro ⟨i, a⟩ ⟨j, b⟩ heq
+    have hvalue := congrArg (fun z : L => (z : G)) heq
+    fin_cases i <;> fin_cases j
+    · have hab : a = b := Subtype.ext (by simpa [code] using hvalue)
+      cases hab
+      rfl
+    · have hab : (a : G) = g * (b : G) := by
+        simpa [code] using hvalue
+      exfalso
+      apply hgK
+      have hmem : (a : G) * (b : G)⁻¹ ∈ K :=
+        K.mul_mem a.2 (K.inv_mem b.2)
+      rw [hab] at hmem
+      simpa only [mul_assoc, mul_inv_cancel, mul_one] using hmem
+    · have hab : g * (a : G) = (b : G) := by
+        simpa [code] using hvalue
+      exfalso
+      apply hgK
+      have hmem : (b : G) * (a : G)⁻¹ ∈ K :=
+        K.mul_mem b.2 (K.inv_mem a.2)
+      rw [← hab] at hmem
+      simpa only [mul_assoc, mul_inv_cancel, mul_one] using hmem
+    · have hab : g * (a : G) = g * (b : G) := by
+        simpa [code] using hvalue
+      have hab' : a = b := Subtype.ext (mul_left_cancel hab)
+      cases hab'
+      rfl
+  simpa only [Nat.card_prod, Nat.card_fin] using
+    (Nat.card_le_card_of_injective code hcode)
+
+/-- After `t` greedy choices, either the tuple already generates `H`, or
+its generated subgroup has order at least `2^t`.  Once generation is
+complete, further choices are identities. -/
+theorem exists_tuple_with_order_growth (H : Subgroup G) (t : ℕ) :
+    ∃ x : Fin t → G, Subgroup.closure (Set.range x) ≤ H ∧
+      (Subgroup.closure (Set.range x) = H ∨
+        2 ^ t ≤ Nat.card (Subgroup.closure (Set.range x))) := by
+  classical
+  induction t with
+  | zero =>
+      let x : Fin 0 → G := Fin.elim0
+      refine ⟨x, ?_, Or.inr ?_⟩
+      · apply Subgroup.closure_le.mpr
+        rintro _ ⟨i, rfl⟩
+        exact Fin.elim0 i
+      · simpa only [pow_zero] using
+          one_le_card_subgroup (Subgroup.closure (Set.range x))
+  | succ t ih =>
+      obtain ⟨x, hxle, hxgrowth⟩ := ih
+      let K : Subgroup G := Subgroup.closure (Set.range x)
+      have hKH : K ≤ H := hxle
+      by_cases hKH_eq : K = H
+      · refine ⟨prepend 1 x, ?_, Or.inl ?_⟩
+        · exact closure_prepend_le H 1 x H.one_mem hxle
+        · exact (closure_prepend_one_eq x).trans hKH_eq
+      · obtain ⟨g, hgH, hgK⟩ := exists_mem_not_mem_of_ne K H hKH hKH_eq
+        have hsize : 2 ^ t ≤ Nat.card K := hxgrowth.resolve_left hKH_eq
+        let y : Fin (t + 1) → G := prepend g x
+        let L : Subgroup G := Subgroup.closure (Set.range y)
+        have hKL : K ≤ L := closure_le_closure_prepend g x
+        have hgL : g ∈ L := mem_closure_prepend g x
+        refine ⟨y, ?_, Or.inr ?_⟩
+        · exact closure_prepend_le H g x hgH hxle
+        · calc
+            2 ^ (t + 1) = 2 * 2 ^ t := by rw [pow_succ']
+            _ ≤ 2 * Nat.card K := Nat.mul_le_mul_left 2 hsize
+            _ ≤ Nat.card L := two_mul_card_le_of_mem_not_mem K L hKL g hgL hgK
+
+/-- The sharper subgroup-specific form of the order-to-generators bound. -/
+theorem subgroup_exists_generating_tuple_of_card_le (H : Subgroup G) (t : ℕ)
+    (hcard : Nat.card H ≤ 2 ^ t) :
+    ∃ x : Fin t → G, Subgroup.closure (Set.range x) = H := by
+  classical
+  obtain ⟨x, hxle, hxgrowth⟩ := exists_tuple_with_order_growth H t
+  by_cases hgen : Subgroup.closure (Set.range x) = H
+  · exact ⟨x, hgen⟩
+  · have hsize : 2 ^ t ≤ Nat.card (Subgroup.closure (Set.range x)) :=
+      hxgrowth.resolve_left hgen
+    obtain ⟨g, hgH, hgK⟩ :=
+      exists_mem_not_mem_of_ne (Subgroup.closure (Set.range x)) H hxle hgen
+    have hdouble : 2 * Nat.card (Subgroup.closure (Set.range x)) ≤ Nat.card H :=
+      two_mul_card_le_of_mem_not_mem _ H hxle g hgH hgK
+    have hgrowth : 2 * 2 ^ t ≤ Nat.card H :=
+      (Nat.mul_le_mul_left 2 hsize).trans hdouble
+    have hpositive : 1 ≤ 2 ^ t := Nat.one_le_two_pow
+    exfalso
+    omega
+
+/-- An order bound for `G` gives an exact-length generating tuple for every
+subgroup of `G`, including the trivial group and `t = 0`. -/
+theorem every_subgroup_generated_by_tuple (t : ℕ) (hG : Nat.card G ≤ 2 ^ t) :
+    ∀ H : Subgroup G, ∃ x : Fin t → G,
+      Subgroup.closure (Set.range x) = H := by
+  intro H
+  apply subgroup_exists_generating_tuple_of_card_le H t
+  have hH : Nat.card H ≤ Nat.card G :=
+    Nat.card_le_card_of_injective Subtype.val Subtype.val_injective
+  exact hH.trans hG
+
+/-- Count subgroups by the exact-length tuples generating them. -/
+theorem card_subgroup_le_pow_of_card_le (t : ℕ) (hG : Nat.card G ≤ 2 ^ t) :
+    Nat.card (Subgroup G) ≤ (Nat.card G) ^ t := by
+  let generate : (Fin t → G) → Subgroup G :=
+    fun x => Subgroup.closure (Set.range x)
+  have hgenerate : Function.Surjective generate := by
+    intro H
+    exact every_subgroup_generated_by_tuple t hG H
+  simpa only [Nat.card_fun, Nat.card_fin] using
+    (Nat.card_le_card_of_surjective generate hgenerate)
+
+end Finite
+
+end FiniteGroupGeneratorBound
+
+/- End exact body: FiniteGroupGeneratorBound.lean. -/
+
+/- Begin exact body: CoarseContainerArithmetic.lean; SHA-256 bace6dc2d66c8eb36c1092710da7f474c377baa53625ea05b6ad4864ac116652. -/
+
+/-!
+Elementary natural-number arithmetic for the coarse-container argument.
+
+Status: candidate source only. This file has not been compiled or checked by
+a Lean kernel in this session. It is not a proof of the catalogue H2 target.
+It uses no real logarithms and introduces no external theorem assumptions.
+-/
+
+namespace CoarseContainerArithmetic
+
+/-- Above six, the fourth power grows by a factor at most two per step. -/
+theorem fourth_succ_le_twice (m : ℕ) (hm : 6 ≤ m) :
+    (m + 1) ^ 4 ≤ 2 * m ^ 4 := by
+  let u := m - 6
+  have hm_eq : m = u + 6 := by
+    dsimp [u]
+    omega
+  rw [hm_eq]
+  calc
+    (u + 6 + 1) ^ 4 ≤ (u + 6 + 1) ^ 4 +
+        (u ^ 4 + 20 * u ^ 3 + 138 * u ^ 2 + 356 * u + 191) :=
+      Nat.le_add_right _ _
+    _ = 2 * (u + 6) ^ 4 := by ring
+
+/-- The discrete estimate used to count subgroups of an affine factor. -/
+theorem fourth_le_64_mul_two_pow_pred (m : ℕ) (hm : 1 ≤ m) :
+    m ^ 4 ≤ 64 * 2 ^ (m - 1) := by
+  revert hm
+  induction m with
+  | zero =>
+      intro hm
+      omega
+  | succ m ih =>
+      intro hm
+      change (m + 1) ^ 4 ≤ 64 * 2 ^ m
+      by_cases hsmall : m ≤ 5
+      · interval_cases m <;> decide +kernel
+      · have hm6 : 6 ≤ m := by omega
+        have hprev : m ^ 4 ≤ 64 * 2 ^ (m - 1) := ih (by omega)
+        calc
+          (m + 1) ^ 4 ≤ 2 * m ^ 4 := fourth_succ_le_twice m hm6
+          _ ≤ 2 * (64 * 2 ^ (m - 1)) := Nat.mul_le_mul_left 2 hprev
+          _ = 64 * 2 ^ ((m - 1) + 1) := by
+            rw [pow_succ]
+            ring
+          _ = 64 * 2 ^ m := by
+            rw [show m - 1 + 1 = m by omega]
+
+/-- Two integers at least two have sum at most their product. -/
+theorem add_le_mul_of_two_le (a b : ℕ) (ha : 2 ≤ a) (hb : 2 ≤ b) :
+    a + b ≤ a * b := by
+  let u := a - 2
+  let v := b - 2
+  have ha_eq : a = u + 2 := by
+    dsimp [u]
+    omega
+  have hb_eq : b = v + 2 := by
+    dsimp [v]
+    omega
+  rw [ha_eq, hb_eq]
+  calc
+    (u + 2) + (v + 2) ≤ (u + 2) + (v + 2) + (u * v + u + v) :=
+      Nat.le_add_right _ _
+    _ = (u + 2) * (v + 2) := by ring
+
+/-- A degree chain has sum at most product. The empty chain is included. -/
+theorem list_sum_le_prod_of_two_le (l : List ℕ)
+    (hl : ∀ a ∈ l, 2 ≤ a) : l.sum ≤ l.prod := by
+  revert hl
+  induction l with
+  | nil =>
+      intro hl
+      simp
+  | cons a l ih =>
+      intro hl
+      have ha : 2 ≤ a := hl a (by simp)
+      have htail : ∀ b ∈ l, 2 ≤ b := by
+        intro b hb
+        exact hl b (by simp only [List.mem_cons]; exact Or.inr hb)
+      have ihl : l.sum ≤ l.prod := ih htail
+      cases l with
+      | nil => simp
+      | cons b t =>
+          have hb : 2 ≤ b := htail b (by simp)
+          have hsum : 2 ≤ (b :: t).sum := by
+            simp only [List.sum_cons]
+            omega
+          have hprod : 2 ≤ (b :: t).prod := hsum.trans ihl
+          calc
+            (a :: b :: t).sum = a + (b :: t).sum := by
+              simp only [List.sum_cons]
+            _ ≤ a + (b :: t).prod := Nat.add_le_add_left ihl a
+            _ ≤ a * (b :: t).prod := add_le_mul_of_two_le a _ ha hprod
+            _ = (a :: b :: t).prod := by
+              simp only [List.prod_cons]
+
+/-- The purely natural exponent chain after bounding the fourth power. -/
+theorem pow_sq_le_two_pow_of_fourth_bound (M m q : ℕ)
+    (hM : M ≤ 2 ^ (m ^ 2)) (hfourth : m ^ 4 ≤ 64 * q) :
+    M ^ (m ^ 2) ≤ 2 ^ (64 * q) := by
+  calc
+    M ^ (m ^ 2) ≤ (2 ^ (m ^ 2)) ^ (m ^ 2) :=
+      Nat.pow_le_pow_left hM _
+    _ = 2 ^ (m ^ 4) := by
+      rw [← pow_mul]
+      congr 1
+      ring
+    _ ≤ 2 ^ (64 * q) := Nat.pow_le_pow_right (by omega) hfourth
+
+/-- The affine-factor counting estimate from a dyadic lower bound for q. -/
+theorem pow_sq_le_two_pow_of_dyadic_bound (M m q : ℕ)
+    (hM : M ≤ 2 ^ (m ^ 2)) (hm : 1 ≤ m)
+    (hq : 2 ^ (m - 1) ≤ q) :
+    M ^ (m ^ 2) ≤ 2 ^ (64 * q) := by
+  apply pow_sq_le_two_pow_of_fourth_bound M m q hM
+  exact (fourth_le_64_mul_two_pow_pred m hm).trans
+    (Nat.mul_le_mul_left 64 hq)
+
+end CoarseContainerArithmetic
+
+/- End exact body: CoarseContainerArithmetic.lean. -/
+
+/- Begin exact body: LinearAutomorphismCardinality.lean; SHA-256 f90aa43de639418ce8dedf5e0d85865c090302c07246caf3398d4452806b53a1. -/
+
+/-!
+# Finite linear automorphism cardinality
+
+Standalone source candidate. No compilation or kernel acceptance is claimed.
+The cardinality APIs follow the same-repository H3 proof identified in
+DEVELOPMENT.md. All finite hypotheses are explicit.
+-/
+
+namespace LinearAutomorphismCardinality
+
+universe u v
+
+variable {F : Type u} {V : Type v}
+variable [Field F] [AddCommGroup V] [Module F V]
+
+/-- Forgetting linear structure embeds the automorphism type into all functions.
+This bound only needs the underlying vector space to be a finite type. -/
+theorem card_linearEquiv_le_card_fun [Finite V] :
+    Nat.card (V ≃ₗ[F] V) ≤ (Nat.card V) ^ (Nat.card V) := by
+  have h : Nat.card (V ≃ₗ[F] V) ≤ Nat.card (V → V) :=
+    Nat.card_le_card_of_injective DFunLike.coe DFunLike.coe_injective
+  simpa only [Nat.card_fun] using h
+
+/-- The two field elements zero and one give the required cardinal lower bound. -/
+theorem two_le_card_field [Finite F] : 2 ≤ Nat.card F := by
+  let pair : Bool → F := fun b => if b then 1 else 0
+  have hpair : Function.Injective pair := by
+    intro a b h
+    cases a <;> cases b <;> simp_all [pair]
+  have h : Nat.card Bool ≤ Nat.card F :=
+    Nat.card_le_card_of_injective pair hpair
+  have htwo : Nat.card Bool = 2 := by
+    norm_num [Nat.card_eq_fintype_card]
+  simpa only [htwo] using h
+
+section FiniteField
+
+variable [Finite F] [Finite V] [FiniteDimensional F V]
+
+/-- A linear endomorphism is specified by a square matrix in any basis. -/
+theorem card_linearMap_eq_pow_finrank_sq :
+    Nat.card (V →ₗ[F] V) =
+      (Nat.card F) ^ (Module.finrank F V * Module.finrank F V) := by
+  classical
+  letI : Fintype F := Fintype.ofFinite F
+  letI : Fintype V := Fintype.ofFinite V
+  letI : Finite (V →ₗ[F] V) :=
+    Finite.of_injective DFunLike.coe DFunLike.coe_injective
+  letI : Fintype (V →ₗ[F] V) := Fintype.ofFinite _
+  have h : Fintype.card (V →ₗ[F] V) =
+      (Fintype.card F) ^ Module.finrank F (V →ₗ[F] V) :=
+    Module.card_eq_pow_finrank
+  rw [Module.finrank_linearMap] at h
+  simpa only [Nat.card_eq_fintype_card] using h
+
+/-- The invertible linear maps inject into all linear maps. -/
+theorem card_linearEquiv_le_pow_finrank_sq :
+    Nat.card (V ≃ₗ[F] V) ≤
+      (Nat.card F) ^ (Module.finrank F V * Module.finrank F V) := by
+  letI : Finite (V →ₗ[F] V) :=
+    Finite.of_injective DFunLike.coe DFunLike.coe_injective
+  let forget : (V ≃ₗ[F] V) → (V →ₗ[F] V) := fun e => e.toLinearMap
+  have hforget : Function.Injective forget := by
+    intro e f h
+    apply DFunLike.coe_injective
+    funext x
+    exact congrArg (fun L : V →ₗ[F] V => L x) h
+  exact (Nat.card_le_card_of_injective forget hforget).trans
+    (le_of_eq (card_linearMap_eq_pow_finrank_sq (F := F) (V := V)))
+
+end FiniteField
+
+/-- An upper dyadic bound for `p^d`, with `p` at least two, bounds `d`. -/
+theorem exponent_le_of_pow_le_two_pow (p d m : ℕ)
+    (hp : 2 ≤ p) (hupper : p ^ d ≤ 2 ^ m) : d ≤ m := by
+  by_contra hnot
+  have hmd : m + 1 ≤ d := by omega
+  have hbad : 2 ^ (m + 1) ≤ 2 ^ m :=
+    (Nat.pow_le_pow_right (by omega) hmd).trans
+      ((Nat.pow_le_pow_left hp d).trans hupper)
+  have hpositive : 1 ≤ 2 ^ m := Nat.one_le_two_pow
+  rw [pow_succ] at hbad
+  omega
+
+/-- Every positive natural number has a dyadic bracket with a positive index.
+The choice `m = 1` also covers `q = 1`. -/
+theorem exists_dyadic_bracket (q : ℕ) (hq : 1 ≤ q) :
+    ∃ m : ℕ, 1 ≤ m ∧ 2 ^ (m - 1) ≤ q ∧ q ≤ 2 ^ m := by
+  have hsucc : ∀ k : ℕ,
+      ∃ m : ℕ, 1 ≤ m ∧ 2 ^ (m - 1) ≤ k + 1 ∧ k + 1 ≤ 2 ^ m := by
+    intro k
+    induction k with
+    | zero =>
+        refine ⟨1, by omega, ?_, ?_⟩ <;> norm_num
+    | succ k ih =>
+        obtain ⟨m, hm, hlower, hupper⟩ := ih
+        by_cases hnext : k + 1 + 1 ≤ 2 ^ m
+        · refine ⟨m, hm, ?_, ?_⟩ <;> omega
+        · have heq : k + 1 = 2 ^ m := by omega
+          refine ⟨m + 1, by omega, ?_, ?_⟩
+          · have hexponent : m + 1 - 1 = m := by omega
+            rw [hexponent]
+            omega
+          · rw [pow_succ]
+            have hpositive : 1 ≤ 2 ^ m := Nat.one_le_two_pow
+            omega
+  obtain ⟨m, hm, hlower, hupper⟩ := hsucc (q - 1)
+  exact ⟨m, hm, by omega, by omega⟩
+
+/-- The square-matrix bound in the dyadic form used by subgroup counting.
+The field cardinal and the dimension are supplied as exact equalities. -/
+theorem card_linearEquiv_le_two_pow_sq
+    [Finite F] [Finite V] [FiniteDimensional F V]
+    (p d m : ℕ) (hF : Nat.card F = p) (hd : Module.finrank F V = d)
+    (hp : 2 ≤ p) (hupper : p ^ d ≤ 2 ^ m) :
+    Nat.card (V ≃ₗ[F] V) ≤ 2 ^ (m ^ 2) := by
+  have hdm : d ≤ m := exponent_le_of_pow_le_two_pow p d m hp hupper
+  calc
+    Nat.card (V ≃ₗ[F] V) ≤ p ^ (d * d) := by
+      simpa only [hF, hd] using
+        (card_linearEquiv_le_pow_finrank_sq (F := F) (V := V))
+    _ = (p ^ d) ^ d := by rw [pow_mul]
+    _ ≤ (2 ^ m) ^ d := Nat.pow_le_pow_left hupper d
+    _ = 2 ^ (m * d) := by rw [pow_mul]
+    _ ≤ 2 ^ (m * m) :=
+      Nat.pow_le_pow_right (by omega) (Nat.mul_le_mul_left m hdm)
+    _ = 2 ^ (m ^ 2) := by rw [pow_two]
+
+end LinearAutomorphismCardinality
+
+/- End exact body: LinearAutomorphismCardinality.lean. -/
+
+namespace LinearAutomorphismSubgroupBound
+
+universe u v
+
+variable {F : Type u} {V : Type v}
+variable [Field F] [AddCommGroup V] [Module F V]
+variable [Finite F] [Finite V] [FiniteDimensional F V]
+
+/-- Compose the matrix, tuple-counting, and quartic estimates with an explicit
+dyadic bracket. No subgroup-counting inequality is a premise. -/
+theorem card_subgroup_linearEquiv_le_of_dyadic
+    (p d m : ℕ) (hF : Nat.card F = p) (hd : Module.finrank F V = d)
+    (hm : 1 ≤ m) (hlower : 2 ^ (m - 1) ≤ p ^ d)
+    (hupper : p ^ d ≤ 2 ^ m) :
+    Nat.card (Subgroup (V ≃ₗ[F] V)) ≤ 2 ^ (64 * p ^ d) := by
+  letI : Finite (V ≃ₗ[F] V) :=
+    Finite.of_injective DFunLike.coe DFunLike.coe_injective
+  have hp : 2 ≤ p := by
+    simpa only [hF] using
+      (LinearAutomorphismCardinality.two_le_card_field (F := F))
+  have horder : Nat.card (V ≃ₗ[F] V) ≤ 2 ^ (m ^ 2) :=
+    LinearAutomorphismCardinality.card_linearEquiv_le_two_pow_sq
+      (F := F) (V := V) p d m hF hd hp hupper
+  have hsubgroups : Nat.card (Subgroup (V ≃ₗ[F] V)) ≤
+      (Nat.card (V ≃ₗ[F] V)) ^ (m ^ 2) :=
+    FiniteGroupGeneratorBound.card_subgroup_le_pow_of_card_le
+      (G := V ≃ₗ[F] V) (m ^ 2) horder
+  exact hsubgroups.trans
+    (CoarseContainerArithmetic.pow_sq_le_two_pow_of_dyadic_bound
+      (Nat.card (V ≃ₗ[F] V)) m (p ^ d) horder hm hlower)
+
+/-- The elementary `2^(64*p^d)` bound under exact field-cardinality and
+dimension premises. This includes dimension zero. -/
+theorem card_subgroup_linearEquiv_le_of_card_eq
+    (p d : ℕ) (hF : Nat.card F = p) (hd : Module.finrank F V = d) :
+    Nat.card (Subgroup (V ≃ₗ[F] V)) ≤ 2 ^ (64 * p ^ d) := by
+  have hp : 2 ≤ p := by
+    simpa only [hF] using
+      (LinearAutomorphismCardinality.two_le_card_field (F := F))
+  have hpositive : 0 < p ^ d := pow_pos (by omega) d
+  obtain ⟨m, hm, hlower, hupper⟩ :=
+    LinearAutomorphismCardinality.exists_dyadic_bracket (p ^ d) (by omega)
+  exact card_subgroup_linearEquiv_le_of_dyadic
+    (F := F) (V := V) p d m hF hd hm hlower hupper
+
+/-- The same bound with the field cardinal and dimension written canonically. -/
+theorem card_subgroup_linearEquiv_le :
+    Nat.card (Subgroup (V ≃ₗ[F] V)) ≤
+      2 ^ (64 * (Nat.card F) ^ (Module.finrank F V)) := by
+  exact card_subgroup_linearEquiv_le_of_card_eq
+    (F := F) (V := V) (Nat.card F) (Module.finrank F V) rfl rfl
+
+end LinearAutomorphismSubgroupBound
+
+/-!
+Count finite dependent choices over a bounded family of degree lists.
+
+This separate candidate is not yet reviewed or compiled. It does not change
+any frozen verification request. Its hypotheses expose the factor counts,
+index count, and degree-sum bound needed for the container construction;
+it proves the intervening dependent-family cardinality estimate.
+-/
+
+namespace FiniteDependentFamilyCount
+
+universe u v w
+
+/-- A tuple with one choice from each degree-indexed factor family. -/
+def Choices (A : ℕ → Type u) : List ℕ → Type u
+  | [] => PUnit
+  | q :: l => A q × Choices A l
+
+theorem choices_finite (A : ℕ → Type u) [∀ q, Finite (A q)] (l : List ℕ) :
+    Finite (Choices A l) := by
+  induction l with
+  | nil =>
+      change Finite PUnit
+      infer_instance
+  | cons q l ih =>
+      let _ : Finite (Choices A l) := ih
+      change Finite (A q × Choices A l)
+      infer_instance
+
+/-- Multiplying the individual factor counts adds their degree exponents. -/
+theorem card_choices_le (A : ℕ → Type u) [∀ q, Finite (A q)] (c : ℕ)
+    (hA : ∀ q : ℕ, 2 ≤ q → Nat.card (A q) ≤ 2 ^ (c * q))
+    (l : List ℕ) (hl : ∀ q ∈ l, 2 ≤ q) :
+    Nat.card (Choices A l) ≤ 2 ^ (c * l.sum) := by
+  revert hl
+  induction l with
+  | nil =>
+      intro hl
+      simp [Choices]
+  | cons q l ih =>
+      intro hl
+      have hq : 2 ≤ q := hl q (by simp)
+      have htail : ∀ a ∈ l, 2 ≤ a := by
+        intro a ha
+        exact hl a (by simp only [List.mem_cons]; exact Or.inr ha)
+      have hrest := ih htail
+      calc
+        Nat.card (Choices A (q :: l)) =
+            Nat.card (A q) * Nat.card (Choices A l) := by
+          simp only [Choices, Nat.card_prod]
+        _ ≤ 2 ^ (c * q) * 2 ^ (c * l.sum) := Nat.mul_le_mul (hA q hq) hrest
+        _ = 2 ^ (c * (q :: l).sum) := by
+          rw [← pow_add, List.sum_cons, Nat.mul_add]
+
+/-- A finite dependent sum with uniformly bounded fibers injects into the
+index type times `Fin M`. No uniform choice of fiber identifications is assumed. -/
+theorem card_sigma_le_const (ι : Type u) (β : ι → Type v)
+    [Finite ι] [∀ i, Finite (β i)] (M : ℕ)
+    (hβ : ∀ i, Nat.card (β i) ≤ M) :
+    Nat.card (Sigma β) ≤ Nat.card ι * M := by
+  classical
+  let _ : ∀ i, Fintype (β i) := fun i => Fintype.ofFinite (β i)
+  have hsize (i : ι) : Fintype.card (β i) ≤ M := by
+    simpa only [Nat.card_eq_fintype_card] using hβ i
+  let encode (i : ι) (b : β i) : Fin M :=
+    ⟨(Fintype.equivFin (β i) b).val,
+      Nat.lt_of_lt_of_le (Fintype.equivFin (β i) b).isLt (hsize i)⟩
+  let code : Sigma β → ι × Fin M := fun x => (x.1, encode x.1 x.2)
+  have hcode : Function.Injective code := by
+    rintro ⟨i, b⟩ ⟨j, d⟩ heq
+    have hij : i = j := congrArg Prod.fst heq
+    subst j
+    have hbd : b = d := by
+      apply (Fintype.equivFin (β i)).injective
+      apply Fin.ext
+      have hval := congrArg (fun z : ι × Fin M => z.2.val) heq
+      exact hval
+    subst d
+    rfl
+  simpa only [Nat.card_prod, Nat.card_fin] using
+    (Nat.card_le_card_of_injective code hcode)
+
+/-- At most `2^n` degree lists, each with degree sum at most `n`, and
+factor-family bounds `2^(c*q)` give at most `2^((c+1)*n)` actual choice tuples. -/
+theorem card_indexed_choices_le (ι : Type u) (A : ℕ → Type v)
+    [Finite ι] [∀ q, Finite (A q)] (l : ι → List ℕ) (c n : ℕ)
+    (hι : Nat.card ι ≤ 2 ^ n)
+    (hA : ∀ q : ℕ, 2 ≤ q → Nat.card (A q) ≤ 2 ^ (c * q))
+    (hpos : ∀ i q, q ∈ l i → 2 ≤ q)
+    (hsum : ∀ i, (l i).sum ≤ n) :
+    Nat.card (Σ i : ι, Choices A (l i)) ≤ 2 ^ ((c + 1) * n) := by
+  let _ : ∀ i, Finite (Choices A (l i)) := fun i => choices_finite A (l i)
+  have hfiber (i : ι) : Nat.card (Choices A (l i)) ≤ 2 ^ (c * n) := by
+    calc
+      _ ≤ 2 ^ (c * (l i).sum) := card_choices_le A c hA (l i) (hpos i)
+      _ ≤ 2 ^ (c * n) :=
+        Nat.pow_le_pow_right (by omega) (Nat.mul_le_mul_left c (hsum i))
+  calc
+    Nat.card (Σ i : ι, Choices A (l i)) ≤ Nat.card ι * 2 ^ (c * n) :=
+      card_sigma_le_const ι (fun i => Choices A (l i)) (2 ^ (c * n)) hfiber
+    _ ≤ 2 ^ n * 2 ^ (c * n) := Nat.mul_le_mul_right _ hι
+    _ = 2 ^ ((c + 1) * n) := by
+      rw [← pow_add]
+      congr 1
+      ring
+
+/-- Passing from the choice tuples to their canonical image cannot increase
+the cardinality, even when different tuples build the same container. -/
+theorem card_range_le (D : Type u) (T : Type v) [Finite D] (build : D → T) :
+    Nat.card (Set.range build) ≤ Nat.card D := by
+  let onto : D → Set.range build := fun d => ⟨build d, ⟨d, rfl⟩⟩
+  have honto : Function.Surjective onto := by
+    rintro ⟨t, d, hd⟩
+    exact ⟨d, Subtype.ext hd⟩
+  let _ : Finite (Set.range build) := Finite.of_surjective onto honto
+  exact Nat.card_le_card_of_surjective onto honto
+
+/-- The complete numerical bound for any canonical construction from the
+indexed factor choices. This does not assume the image-cardinality conclusion. -/
+theorem card_constructed_family_le (ι : Type u) (A : ℕ → Type v) (T : Type w)
+    [Finite ι] [∀ q, Finite (A q)] (l : ι → List ℕ) (c n : ℕ)
+    (hι : Nat.card ι ≤ 2 ^ n)
+    (hA : ∀ q : ℕ, 2 ≤ q → Nat.card (A q) ≤ 2 ^ (c * q))
+    (hpos : ∀ i q, q ∈ l i → 2 ≤ q)
+    (hsum : ∀ i, (l i).sum ≤ n)
+    (build : (Σ i : ι, Choices A (l i)) → T) :
+    Nat.card (Set.range build) ≤ 2 ^ ((c + 1) * n) := by
+  let _ : ∀ i, Finite (Choices A (l i)) := fun i => choices_finite A (l i)
+  exact (card_range_le (Σ i : ι, Choices A (l i)) T build).trans
+    (card_indexed_choices_le ι A l c n hι hA hpos hsum)
+
+end FiniteDependentFamilyCount
+
+/-!
+Canonical per-degree affine families. This section is assembled with the exact
+reviewed standard-coordinate, affine-container, linear-subgroup-counting, and
+dependent-family sources. It is not a standalone compilation unit by itself.
+No compiler or kernel acceptance is claimed.
+-/
+
+namespace CanonicalAffineFamily
+
+open TranslationNormalizerAffine
+
+open scoped Classical
+
+abbrev Data := PrimePowerPresentation.Data
+abbrev Presentation (n : ℕ) := {a : Data // PrimePowerPresentation.degree a = n}
+abbrev Vector (a : Data) := Fin a.1.2 → ZMod a.1.1
+abbrev Linear (a : Data) := Vector a ≃ₗ[ZMod a.1.1] Vector a
+abbrev LinearFamily (a : Data) := {H : Subgroup (Linear a) // Group.IsSolvable H}
+abbrev Index (n : ℕ) := Σ a : Presentation n, LinearFamily a.1
+
+instance presentation_subsingleton (n : ℕ) : Subsingleton (Presentation n) :=
+  PrimePowerPresentation.presentation_subsingleton n
+
+instance presentation_finite (n : ℕ) : Finite (Presentation n) := inferInstance
+
+instance vector_finite (a : Data) : Finite (Vector a) := by
+  letI : Fact a.1.1.Prime := ⟨a.2.1⟩
+  change Finite (Fin a.1.2 → ZMod a.1.1)
+  infer_instance
+
+instance linear_finite (a : Data) : Finite (Linear a) :=
+  Finite.of_injective DFunLike.coe DFunLike.coe_injective
+
+instance linear_family_finite (a : Data) : Finite (LinearFamily a) := inferInstance
+instance index_finite (n : ℕ) : Finite (Index n) := inferInstance
+
+theorem vector_card (a : Data) : Nat.card (Vector a) = PrimePowerPresentation.degree a := by
+  letI : Fact a.1.1.Prime := ⟨a.2.1⟩
+  change Nat.card (Fin a.1.2 → ZMod a.1.1) = a.1.1 ^ a.1.2
+  rw [Nat.card_fun, Nat.card_fin, Nat.card_eq_fintype_card, ZMod.card]
+
+/-- There is at most one positive prime-power presentation at any degree. -/
+theorem card_presentations_le_one (n : ℕ) : Nat.card (Presentation n) ≤ 1 := by
+  have hinj : Function.Injective (fun _ : Presentation n => (PUnit.unit : PUnit)) := by
+    intro a b _
+    exact Subsingleton.elim a b
+  simpa using Nat.card_le_card_of_injective _ hinj
+
+theorem card_linear_family_le (a : Data) :
+    Nat.card (LinearFamily a) ≤ 2 ^ (64 * PrimePowerPresentation.degree a) := by
+  letI : Fact a.1.1.Prime := ⟨a.2.1⟩
+  letI : FiniteDimensional (ZMod a.1.1) (Vector a) := inferInstance
+  letI : Fintype (Vector a) := Fintype.ofFinite _
+  have hcard : Nat.card (Vector a) =
+      (Nat.card (ZMod a.1.1)) ^ Module.finrank (ZMod a.1.1) (Vector a) := by
+    simpa only [Nat.card_eq_fintype_card] using
+      (Module.card_eq_pow_finrank (K := ZMod a.1.1) (V := Vector a))
+  have hdegree : (Nat.card (ZMod a.1.1)) ^ Module.finrank (ZMod a.1.1) (Vector a) =
+      PrimePowerPresentation.degree a := hcard.symm.trans (vector_card a)
+  have hbound := LinearAutomorphismSubgroupBound.card_subgroup_linearEquiv_le
+    (F := ZMod a.1.1) (V := Vector a)
+  calc
+    Nat.card (LinearFamily a) ≤ Nat.card (Subgroup (Linear a)) :=
+      Nat.card_le_card_of_injective Subtype.val Subtype.val_injective
+    _ ≤ 2 ^ (64 * PrimePowerPresentation.degree a) := by
+      simpa only [hdegree] using hbound
+
+theorem card_index_le (n : ℕ) : Nat.card (Index n) ≤ 2 ^ (64 * n) := by
+  have hfiber (a : Presentation n) : Nat.card (LinearFamily a.1) ≤ 2 ^ (64 * n) := by
+    simpa only [a.2] using card_linear_family_le a.1
+  calc
+    Nat.card (Index n) ≤ Nat.card (Presentation n) * 2 ^ (64 * n) :=
+      FiniteDependentFamilyCount.card_sigma_le_const
+        (Presentation n) (fun a => LinearFamily a.1) (2 ^ (64 * n)) hfiber
+    _ ≤ 1 * 2 ^ (64 * n) := Nat.mul_le_mul_right _ (card_presentations_le_one n)
+    _ = 2 ^ (64 * n) := one_mul _
+
+/-- Fix one labelling of the standard vector space, without indexing by labels. -/
+noncomputable def label {n : ℕ} (a : Presentation n) : Vector a.1 ≃ Fin n := by
+  letI : Fintype (Vector a.1) := Fintype.ofFinite _
+  have hcard : Fintype.card (Vector a.1) = n := by
+    simpa only [Nat.card_eq_fintype_card] using (vector_card a.1).trans a.2
+  exact Fintype.equivFinOfCardEq hcard
+
+noncomputable def container (n : ℕ) (i : Index n) : Subgroup (Equiv.Perm (Fin n)) := by
+  letI : Fact i.1.1.1.1.Prime := ⟨i.1.1.2.1⟩
+  exact (AffineContainer.affineSubgroup i.2.1).map
+    (inCoordinatesHom (label i.1).symm)
+
+def family (n : ℕ) : Set (Subgroup (Equiv.Perm (Fin n))) := Set.range (container n)
+
+theorem card_family_le (n : ℕ) : Nat.card (family n) ≤ 2 ^ (64 * n) := by
+  exact (FiniteDependentFamilyCount.card_range_le
+    (Index n) (Subgroup (Equiv.Perm (Fin n))) (container n)).trans (card_index_le n)
+
+section MapSolvability
+
+variable {G K : Type*} [Group G] [Group K]
+
+def mapOnto (H : Subgroup G) (f : G →* K) : H →* H.map f where
+  toFun h := ⟨f h.1, ⟨h.1, h.2, rfl⟩⟩
+  map_one' := Subtype.ext f.map_one
+  map_mul' x y := Subtype.ext (f.map_mul x.1 y.1)
+
+theorem mapOnto_surjective (H : Subgroup G) (f : G →* K) :
+    Function.Surjective (mapOnto H f) := by
+  rintro ⟨x, y, hy, hyx⟩
+  exact ⟨⟨y, hy⟩, Subtype.ext hyx⟩
+
+theorem subgroup_map_isSolvable (H : Subgroup G) (f : G →* K)
+    [Group.IsSolvable H] : Group.IsSolvable (H.map f) :=
+  Group.isSolvable_of_surjective (mapOnto_surjective H f)
+
+end MapSolvability
+
+theorem container_isSolvable (n : ℕ) (i : Index n) : Group.IsSolvable (container n i) := by
+  letI : Fact i.1.1.1.1.Prime := ⟨i.1.1.2.1⟩
+  letI : Group.IsSolvable i.2.1 := i.2.2
+  letI : Group.IsSolvable (AffineContainer.affineSubgroup i.2.1) :=
+    AffineContainer.affineSubgroup_isSolvable i.2.1
+  exact subgroup_map_isSolvable (AffineContainer.affineSubgroup i.2.1)
+    (inCoordinatesHom (label i.1).symm)
+
+theorem container_transitive (n : ℕ) (i : Index n) :
+    ∀ x y : Fin n, ∃ g : container n i, (g : Equiv.Perm (Fin n)) x = y := by
+  letI : Fact i.1.1.1.1.Prime := ⟨i.1.1.2.1⟩
+  intro x y
+  obtain ⟨g, hg⟩ := AffineContainer.affineSubgroup_transitive i.2.1
+    ((label i.1).symm x) ((label i.1).symm y)
+  refine ⟨⟨inCoordinatesHom (label i.1).symm g.1, ⟨g.1, g.2, rfl⟩⟩, ?_⟩
+  change label i.1 (g.1 ((label i.1).symm x)) = y
+  rw [hg, (label i.1).apply_symm_apply]
+
+/-- Every finite nontrivial primitive soluble permutation action is contained,
+in one final coordinate system, in a member of the canonical degree family. -/
+theorem covers_primitive
+    {α : Type*} [Fintype α] [Nontrivial α]
+    (D : Subgroup (Equiv.Perm α)) [Group.IsSolvable D]
+    (hprim : PrimitiveSolubleAction.IsPrimitive D) (x₀ : α)
+    (n : ℕ) (hn : Fintype.card α = n) :
+    ∃ (i : Index n) (e : Fin n ≃ α),
+      ∀ g : D, inCoordinates e (g : Equiv.Perm α) ∈ container n i := by
+  obtain ⟨p, hp, d, E, A, hd, hcard, hE, hinj, hsolv, hformula⟩ :=
+    StandardAffineCoordinates.primitive_soluble_standard_model D hprim x₀
+  letI : Fact p.Prime := hp
+  let a : Data := ⟨(p, d), hp.out, by omega⟩
+  have ha : PrimePowerPresentation.degree a = n := hcard.symm.trans hn
+  let t : Presentation n := ⟨a, ha⟩
+  let i : Index n := ⟨t, ⟨A.range, hsolv⟩⟩
+  let e : Fin n ≃ α := (label t).symm.trans E
+  refine ⟨i, e, ?_⟩
+  intro g
+  have hstd : inCoordinates E (g : Equiv.Perm α) ∈ AffineContainer.affineSubgroup A.range := by
+    apply (AffineContainer.mem_affineSubgroup_iff A.range _).mpr
+    refine ⟨E.symm ((g : Equiv.Perm α) x₀), A g, ⟨g, rfl⟩, ?_⟩
+    intro x
+    exact hformula g x
+  change inCoordinates e (g : Equiv.Perm α) ∈
+    (AffineContainer.affineSubgroup A.range).map (inCoordinatesHom (label t).symm)
+  refine ⟨inCoordinates E (g : Equiv.Perm α), hstd, ?_⟩
+  ext x
+  rfl
+
+/-- The canonical family itself consists of soluble transitive groups. -/
+theorem family_properties (n : ℕ) (H : Subgroup (Equiv.Perm (Fin n))) (hH : H ∈ family n) :
+    Group.IsSolvable H ∧
+      (∀ x y : Fin n, ∃ g : H, (g : Equiv.Perm (Fin n)) x = y) := by
+  obtain ⟨i, rfl⟩ := hH
+  exact ⟨container_isSolvable n i, container_transitive n i⟩
+
+end CanonicalAffineFamily
+
+
+/-!
+Concrete imprimitive wreath actions and a kernel-based solvability proof.
+
+The local action is (x,b) ↦ (p_b x,q b), with every p_b in the same P.
+This is a source candidate, not a compilation or kernel-validation claim.
+See DEVELOPMENT.md for the exact API provenance and remaining checks.
+-/
+
+namespace ConcreteWreathAction
+
+section Action
+
+variable {α β : Type*}
+variable (P : Subgroup (Equiv.Perm α)) (Q : Subgroup (Equiv.Perm β))
+
+/-- An input-block-indexed local permutation family and a top permutation. -/
+def action (p : β → P) (q : Q) : Equiv.Perm (α × β) where
+  toFun z := (((p z.2 : P) : Equiv.Perm α) z.1, (q : Equiv.Perm β) z.2)
+  invFun z :=
+    (((p ((q : Equiv.Perm β).symm z.2) : Equiv.Perm α).symm) z.1,
+      (q : Equiv.Perm β).symm z.2)
+  left_inv z := by
+    rcases z with ⟨x, b⟩
+    simp
+  right_inv z := by
+    rcases z with ⟨x, b⟩
+    simp
+
+theorem action_apply (p : β → P) (q : Q) (x : α) (b : β) :
+    action P Q p q (x, b) =
+      (((p b : P) : Equiv.Perm α) x, (q : Equiv.Perm β) b) := rfl
+
+theorem action_one : action P Q (fun _ => 1) 1 = 1 := by
+  apply Equiv.ext
+  rintro ⟨x, b⟩
+  rfl
+
+theorem action_mul (p r : β → P) (q s : Q) :
+    action P Q p q * action P Q r s =
+      action P Q (fun b => p ((s : Equiv.Perm β) b) * r b) (q * s) := by
+  apply Equiv.ext
+  rintro ⟨x, b⟩
+  rfl
+
+theorem action_inv (p : β → P) (q : Q) :
+    (action P Q p q)⁻¹ =
+      action P Q (fun b => (p ((q : Equiv.Perm β).symm b))⁻¹) q⁻¹ := by
+  apply Equiv.ext
+  rintro ⟨x, b⟩
+  rfl
+
+theorem action_mul_one (p r : β → P) :
+    action P Q p 1 * action P Q r 1 = action P Q (p * r) 1 := by
+  apply Equiv.ext
+  rintro ⟨x, b⟩
+  rfl
+
+/-- The concrete subgroup of permutations with one common local factor P. -/
+def wreath : Subgroup (Equiv.Perm (α × β)) where
+  carrier := {g | ∃ q : Q, ∃ p : β → P, g = action P Q p q}
+  one_mem' := ⟨1, fun _ => 1, (action_one P Q).symm⟩
+  mul_mem' := by
+    intro g h hg hh
+    obtain ⟨q, p, rfl⟩ := hg
+    obtain ⟨s, r, rfl⟩ := hh
+    exact ⟨q * s, fun b => p ((s : Equiv.Perm β) b) * r b,
+      action_mul P Q p r q s⟩
+  inv_mem' := by
+    intro g hg
+    obtain ⟨q, p, rfl⟩ := hg
+    exact ⟨q⁻¹, fun b => (p ((q : Equiv.Perm β).symm b))⁻¹,
+      action_inv P Q p q⟩
+
+theorem action_mem (p : β → P) (q : Q) : action P Q p q ∈ wreath P Q :=
+  ⟨q, p, rfl⟩
+
+/-- A blockwise transporter formula gives actual membership in the subgroup. -/
+theorem mem_of_local_components (g : Equiv.Perm (α × β))
+    (h : ∃ q : Q, ∀ b : β, ∃ p : P, ∀ x : α,
+      g (x, b) = ((p : Equiv.Perm α) x, (q : Equiv.Perm β) b)) :
+    g ∈ wreath P Q := by
+  classical
+  obtain ⟨q, hq⟩ := h
+  choose p hp using hq
+  refine ⟨q, p, ?_⟩
+  apply Equiv.ext
+  rintro ⟨x, b⟩
+  exact hp b x
+
+/-- Local parameters are recoverable without a nonemptiness assumption. -/
+theorem base_eq_of_action_eq (p r : β → P) (q s : Q)
+    (h : action P Q p q = action P Q r s) : p = r := by
+  funext b
+  apply Subtype.ext
+  apply Equiv.ext
+  intro x
+  exact congrArg (fun g : Equiv.Perm (α × β) => (g (x, b)).1) h
+
+/-- Recovering the top parameter needs a point in the local action domain. -/
+theorem top_eq_of_action_eq [Nonempty α] (p r : β → P) (q s : Q)
+    (h : action P Q p q = action P Q r s) : q = s := by
+  obtain ⟨x₀⟩ := ‹Nonempty α›
+  apply Subtype.ext
+  apply Equiv.ext
+  intro b
+  exact congrArg (fun g : Equiv.Perm (α × β) => (g (x₀, b)).2) h
+
+theorem action_parameters_injective [Nonempty α] :
+    Function.Injective (fun t : (β → P) × Q => action P Q t.1 t.2) := by
+  rintro ⟨p, q⟩ ⟨r, s⟩ h
+  exact Prod.ext (base_eq_of_action_eq P Q p r q s h)
+    (top_eq_of_action_eq P Q p r q s h)
+
+/-- Transitivity uses a constant local family; it needs no finite index set. -/
+theorem wreath_transitive
+    (hP : ∀ x y : α, ∃ p : P, (p : Equiv.Perm α) x = y)
+    (hQ : ∀ b c : β, ∃ q : Q, (q : Equiv.Perm β) b = c) :
+    ∀ u v : α × β, ∃ g : wreath P Q, (g : Equiv.Perm (α × β)) u = v := by
+  rintro ⟨x, b⟩ ⟨y, c⟩
+  obtain ⟨p, hp⟩ := hP x y
+  obtain ⟨q, hq⟩ := hQ b c
+  refine ⟨⟨action P Q (fun _ => p) q, action_mem P Q _ q⟩, ?_⟩
+  change ((p : Equiv.Perm α) x, (q : Equiv.Perm β) b) = (y, c)
+  rw [hp, hq]
+
+noncomputable def chosenTop (g : wreath P Q) : Q :=
+  Classical.choose g.2
+
+private theorem exists_base_for_chosenTop (g : wreath P Q) :
+    ∃ p : β → P, (g : Equiv.Perm (α × β)) = action P Q p (chosenTop P Q g) :=
+  Classical.choose_spec g.2
+
+noncomputable def chosenBase (g : wreath P Q) : β → P :=
+  Classical.choose (exists_base_for_chosenTop P Q g)
+
+theorem chosen_representation (g : wreath P Q) :
+    (g : Equiv.Perm (α × β)) =
+      action P Q (chosenBase P Q g) (chosenTop P Q g) :=
+  Classical.choose_spec (exists_base_for_chosenTop P Q g)
+
+private theorem chosenBase_one : chosenBase P Q (1 : wreath P Q) = 1 := by
+  apply base_eq_of_action_eq P Q _ _ (chosenTop P Q 1) 1
+  exact (chosen_representation P Q 1).symm.trans (action_one P Q).symm
+
+private theorem chosenTop_eq_of_representation [Nonempty α]
+    (g : wreath P Q) (p : β → P) (q : Q)
+    (h : (g : Equiv.Perm (α × β)) = action P Q p q) :
+    chosenTop P Q g = q :=
+  top_eq_of_action_eq P Q _ p _ q ((chosen_representation P Q g).symm.trans h)
+
+/-- The genuine quotient-coordinate homomorphism on a nonempty local domain. -/
+noncomputable def topProjection [Nonempty α] : wreath P Q →* Q where
+  toFun := chosenTop P Q
+  map_one' := chosenTop_eq_of_representation P Q 1 (fun _ => 1) 1
+    (action_one P Q).symm
+  map_mul' g h := by
+    apply chosenTop_eq_of_representation P Q (g * h)
+      (fun b => chosenBase P Q g ((chosenTop P Q h : Equiv.Perm β) b) * chosenBase P Q h b)
+      (chosenTop P Q g * chosenTop P Q h)
+    change (g : Equiv.Perm (α × β)) * (h : Equiv.Perm (α × β)) = _
+    rw [chosen_representation P Q g, chosen_representation P Q h,
+      action_mul]
+
+theorem topProjection_action [Nonempty α] (p : β → P) (q : Q) :
+    topProjection P Q ⟨action P Q p q, action_mem P Q p q⟩ = q :=
+  chosenTop_eq_of_representation P Q _ p q rfl
+
+theorem topProjection_surjective [Nonempty α] :
+    Function.Surjective (topProjection P Q) := by
+  intro q
+  exact ⟨⟨action P Q (fun _ => 1) q, action_mem P Q _ q⟩,
+    topProjection_action P Q _ q⟩
+
+theorem kernel_representation [Nonempty α] (g : (topProjection P Q).ker) :
+    (g.1 : Equiv.Perm (α × β)) = action P Q (chosenBase P Q g.1) 1 := by
+  have htop : chosenTop P Q g.1 = 1 := g.2
+  simpa only [htop] using chosen_representation P Q g.1
+
+/-- The top kernel embeds into the pointwise group of local components. -/
+noncomputable def kernelBaseHom [Nonempty α] :
+    (topProjection P Q).ker →* (β → P) where
+  toFun g := chosenBase P Q g.1
+  map_one' := chosenBase_one P Q
+  map_mul' g h := by
+    apply base_eq_of_action_eq P Q _ _ (1 : Q) 1
+    calc
+      action P Q (chosenBase P Q (g * h).1) 1 =
+          ((g * h).1 : Equiv.Perm (α × β)) := (kernel_representation P Q (g * h)).symm
+      _ = (g.1 : Equiv.Perm (α × β)) * (h.1 : Equiv.Perm (α × β)) := rfl
+      _ = action P Q (chosenBase P Q g.1) 1 *
+          action P Q (chosenBase P Q h.1) 1 := by
+            rw [kernel_representation P Q g, kernel_representation P Q h]
+      _ = action P Q (chosenBase P Q g.1 * chosenBase P Q h.1) 1 :=
+        action_mul_one P Q _ _
+
+theorem kernelBaseHom_injective [Nonempty α] :
+    Function.Injective (kernelBaseHom P Q) := by
+  intro g h heq
+  have hb : chosenBase P Q g.1 = chosenBase P Q h.1 := heq
+  apply Subtype.ext
+  apply Subtype.ext
+  calc
+    (g.1 : Equiv.Perm (α × β)) = action P Q (chosenBase P Q g.1) 1 :=
+      kernel_representation P Q g
+    _ = action P Q (chosenBase P Q h.1) 1 := by rw [hb]
+    _ = (h.1 : Equiv.Perm (α × β)) := (kernel_representation P Q h).symm
+
+end Action
+
+section Coordinates
+
+variable {α β γ : Type*}
+variable (P : Subgroup (Equiv.Perm α)) (Q : Subgroup (Equiv.Perm β))
+
+/-- Transport from an arbitrary action domain to the common block coordinates. -/
+def coordinate (e : (α × β) ≃ γ) (g : Equiv.Perm γ) : Equiv.Perm (α × β) :=
+  (e.trans g).trans e.symm
+
+theorem coordinate_intertwines (e : (α × β) ≃ γ) (g : Equiv.Perm γ) (z : α × β) :
+    e (coordinate e g z) = g (e z) := e.apply_symm_apply _
+
+def coordinateHom (e : (α × β) ≃ γ) : Equiv.Perm γ →* Equiv.Perm (α × β) where
+  toFun := coordinate e
+  map_one' := by
+    apply Equiv.ext
+    intro z
+    exact e.symm_apply_apply z
+  map_mul' g h := by
+    apply Equiv.ext
+    intro z
+    change e.symm (g (h (e z))) = e.symm (g (e (e.symm (h (e z)))))
+    rw [e.apply_symm_apply]
+
+theorem coordinate_injective (e : (α × β) ≃ γ) : Function.Injective (coordinate e) := by
+  intro g h heq
+  apply Equiv.ext
+  intro y
+  obtain ⟨z, rfl⟩ := e.surjective y
+  have hz := congrArg (fun f : Equiv.Perm (α × β) => e (f z)) heq
+  simpa only [coordinate_intertwines] using hz
+
+/-- The explicit transporter equation supplies a member of the wreath subgroup. -/
+theorem coordinate_mem (e : (α × β) ≃ γ) (g : Equiv.Perm γ) (q : Q)
+    (h : ∀ b : β, ∃ p : P, ∀ x : α,
+      g (e (x, b)) = e ((p : Equiv.Perm α) x, (q : Equiv.Perm β) b)) :
+    coordinate e g ∈ wreath P Q := by
+  apply mem_of_local_components P Q
+  refine ⟨q, ?_⟩
+  intro b
+  obtain ⟨p, hp⟩ := h b
+  refine ⟨p, ?_⟩
+  intro x
+  apply e.injective
+  exact (coordinate_intertwines e g (x, b)).trans (hp x)
+
+theorem coordinate_subgroup_le (D : Subgroup (Equiv.Perm γ)) (e : (α × β) ≃ γ)
+    (h : ∀ g : D, ∃ q : Q, ∀ b : β, ∃ p : P, ∀ x : α,
+      (g : Equiv.Perm γ) (e (x, b)) =
+        e ((p : Equiv.Perm α) x, (q : Equiv.Perm β) b)) :
+    D.map (coordinateHom e) ≤ wreath P Q := by
+  rintro g ⟨d, hd, rfl⟩
+  obtain ⟨q, hq⟩ := h ⟨d, hd⟩
+  exact coordinate_mem P Q e d q hq
+
+/-- A faithful homomorphism, with the uniform P requirement in its hypothesis. -/
+noncomputable def transporterHom
+    (D : Subgroup (Equiv.Perm γ)) (e : (α × β) ≃ γ)
+    (h : ∀ g : D, ∃ q : Q, ∀ b : β, ∃ p : P, ∀ x : α,
+      (g : Equiv.Perm γ) (e (x, b)) =
+        e ((p : Equiv.Perm α) x, (q : Equiv.Perm β) b)) :
+    D →* wreath P Q where
+  toFun g := ⟨coordinate e (g : Equiv.Perm γ), by
+    obtain ⟨q, hq⟩ := h g
+    exact coordinate_mem P Q e (g : Equiv.Perm γ) q hq⟩
+  map_one' := by
+    apply Subtype.ext
+    exact (coordinateHom e).map_one
+  map_mul' g k := by
+    apply Subtype.ext
+    exact (coordinateHom e).map_mul (g : Equiv.Perm γ) (k : Equiv.Perm γ)
+
+theorem transporterHom_injective
+    (D : Subgroup (Equiv.Perm γ)) (e : (α × β) ≃ γ)
+    (h : ∀ g : D, ∃ q : Q, ∀ b : β, ∃ p : P, ∀ x : α,
+      (g : Equiv.Perm γ) (e (x, b)) =
+        e ((p : Equiv.Perm α) x, (q : Equiv.Perm β) b)) :
+    Function.Injective (transporterHom P Q D e h) := by
+  intro g k heq
+  apply Subtype.ext
+  apply coordinate_injective e
+  exact congrArg Subtype.val heq
+
+end Coordinates
+
+section Solvability
+
+/-- Finite products of one soluble group, proved by a head/tail exact sequence. -/
+theorem fin_function_isSolvable (G : Type*) [Group G] [Group.IsSolvable G] (n : ℕ) :
+    Group.IsSolvable (Fin n → G) := by
+  induction n with
+  | zero =>
+      let collapse : G →* (Fin 0 → G) := {
+        toFun := fun _ _ => 1
+        map_one' := rfl
+        map_mul' := fun _ _ => by
+          funext i
+          exact Fin.elim0 i
+      }
+      have hsurj : Function.Surjective collapse := by
+        intro f
+        refine ⟨1, ?_⟩
+        funext i
+        exact Fin.elim0 i
+      exact Group.isSolvable_of_surjective hsurj
+  | succ n ih =>
+      letI : Group.IsSolvable (Fin n → G) := ih
+      let headInclusion : G →* (Fin (n + 1) → G) := {
+        toFun := fun a => Fin.cases a (fun _ => 1)
+        map_one' := by
+          funext i
+          refine Fin.cases ?_ ?_ i
+          · rfl
+          · intro j
+            rfl
+        map_mul' := fun a b => by
+          funext i
+          refine Fin.cases ?_ ?_ i
+          · rfl
+          · intro j
+            change (1 : G) = 1 * 1
+            simp
+      }
+      let tailProjection : (Fin (n + 1) → G) →* (Fin n → G) := {
+        toFun := fun f i => f i.succ
+        map_one' := rfl
+        map_mul' := fun _ _ => rfl
+      }
+      have hkernel : tailProjection.ker ≤ headInclusion.range := by
+        intro f hf
+        refine ⟨f 0, ?_⟩
+        funext i
+        refine Fin.cases ?_ ?_ i
+        · rfl
+        · intro j
+          have ht : tailProjection f = 1 := hf
+          exact (congrArg (fun z : Fin n → G => z j) ht).symm
+      exact Group.isSolvable_of_ker_le_range headInclusion tailProjection hkernel
+
+/-- Transfer the Fin-indexed product proof along a finite indexing equivalence. -/
+theorem finite_function_isSolvable (G ι : Type*)
+    [Group G] [Group.IsSolvable G] [Finite ι] : Group.IsSolvable (ι → G) := by
+  classical
+  letI : Fintype ι := Fintype.ofFinite ι
+  let e : ι ≃ Fin (Fintype.card ι) := Fintype.equivFin ι
+  letI : Group.IsSolvable (Fin (Fintype.card ι) → G) :=
+    fin_function_isSolvable G (Fintype.card ι)
+  let pull : (Fin (Fintype.card ι) → G) →* (ι → G) := {
+    toFun := fun f i => f (e i)
+    map_one' := rfl
+    map_mul' := fun _ _ => rfl
+  }
+  have hsurj : Function.Surjective pull := by
+    intro f
+    refine ⟨fun j => f (e.symm j), ?_⟩
+    funext i
+    change f (e.symm (e i)) = f i
+    rw [e.symm_apply_apply]
+  exact Group.isSolvable_of_surjective hsurj
+
+/-- Solubility follows from an actual kernel embedding and a soluble target. -/
+theorem isSolvable_of_kernel_embedding
+    {A B K : Type*} [Group A] [Group B] [Group K]
+    [Group.IsSolvable B] [Group.IsSolvable K]
+    (π : A →* B) (i : π.ker →* K) (hi : Function.Injective i) :
+    Group.IsSolvable A := by
+  letI : Group.IsSolvable π.ker :=
+    Group.isSolvable_of_isSolvable_injective hi
+  apply Group.isSolvable_of_ker_le_range π.ker.subtype π
+  intro a ha
+  exact ⟨⟨a, ha⟩, rfl⟩
+
+variable {α β : Type*}
+variable (P : Subgroup (Equiv.Perm α)) (Q : Subgroup (Equiv.Perm β))
+
+theorem wreath_isSolvable_of_nonempty [Nonempty α] [Finite β]
+    [Group.IsSolvable P] [Group.IsSolvable Q] : Group.IsSolvable (wreath P Q) := by
+  letI : Group.IsSolvable (β → P) := finite_function_isSolvable P β
+  exact isSolvable_of_kernel_embedding (topProjection P Q) (kernelBaseHom P Q)
+    (kernelBaseHom_injective P Q)
+
+/-- Actual solvability from P and Q, with an explicit empty-local-domain case. -/
+theorem wreath_isSolvable [Finite β]
+    [Group.IsSolvable P] [Group.IsSolvable Q] : Group.IsSolvable (wreath P Q) := by
+  classical
+  by_cases hα : Nonempty α
+  · letI : Nonempty α := hα
+    exact wreath_isSolvable_of_nonempty P Q
+  · let collapse : Q →* wreath P Q := {
+      toFun := fun _ => 1
+      map_one' := rfl
+      map_mul' := fun _ _ => by simp
+    }
+    have hsurj : Function.Surjective collapse := by
+      intro g
+      refine ⟨1, ?_⟩
+      apply Subtype.ext
+      apply Equiv.ext
+      rintro ⟨x, b⟩
+      exact False.elim (hα ⟨x⟩)
+    exact Group.isSolvable_of_surjective hsurj
+
+end Solvability
+
+end ConcreteWreathAction
+
+
+/-!
+Encode positive lists of total sum at most n by n binary coordinates.
+Ordered factorizations with every factor at least two then number at most 2^n.
+
+Status: complete candidate source, not compiled or kernel-checked here.
+This file is independent of the earlier frozen helper files and declares
+no catalogue target.  It uses a recursive endpoint set, with no sorting,
+composition-enumeration, or partial-sum library API.
+-/
+
+namespace FactorizationChainCount
+
+/-- Positive partial sums, represented as a finite set. -/
+def endpoints : List ℕ → Finset ℕ
+  | [] => ∅
+  | a :: l => insert a ((endpoints l).image (fun b => a + b))
+
+theorem mem_endpoints_cons {a k : ℕ} {l : List ℕ} :
+    k ∈ endpoints (a :: l) ↔ k = a ∨ ∃ t ∈ endpoints l, a + t = k := by
+  simp only [endpoints, Finset.mem_insert, Finset.mem_image]
+
+theorem head_mem_endpoints (a : ℕ) (l : List ℕ) : a ∈ endpoints (a :: l) := by
+  exact mem_endpoints_cons.mpr (Or.inl rfl)
+
+theorem head_le_of_mem_endpoints {a k : ℕ} {l : List ℕ}
+    (hk : k ∈ endpoints (a :: l)) : a ≤ k := by
+  rcases mem_endpoints_cons.mp hk with rfl | ⟨t, _ht, htk⟩
+  · exact le_rfl
+  · omega
+
+theorem endpoint_pos (l : List ℕ) (hl : ∀ a ∈ l, 0 < a) {k : ℕ}
+    (hk : k ∈ endpoints l) : 0 < k := by
+  cases l with
+  | nil => simp [endpoints] at hk
+  | cons a l =>
+      exact lt_of_lt_of_le (hl a (by simp)) (head_le_of_mem_endpoints hk)
+
+theorem endpoint_le_sum (l : List ℕ) :
+    ∀ {k : ℕ}, k ∈ endpoints l → k ≤ l.sum := by
+  induction l with
+  | nil =>
+      intro k hk
+      simp [endpoints] at hk
+  | cons a l ih =>
+      intro k hk
+      rcases mem_endpoints_cons.mp hk with rfl | ⟨t, ht, htk⟩
+      · simp only [List.sum_cons]
+        omega
+      · have ht_le : t ≤ l.sum := ih ht
+        simp only [List.sum_cons]
+        omega
+
+/-- Once the common positive head is removed, translation of endpoint sets
+can be cancelled.  Positivity rules out confusing a tail endpoint with zero. -/
+theorem tail_endpoint_mem_of_cons_eq (a : ℕ) (l m : List ℕ)
+    (hl : ∀ b ∈ l, 0 < b) (heq : endpoints (a :: l) = endpoints (a :: m))
+    {k : ℕ} (hk : k ∈ endpoints l) : k ∈ endpoints m := by
+  have hkpos : 0 < k := endpoint_pos l hl hk
+  have hlarge : a + k ∈ endpoints (a :: m) := by
+    rw [← heq]
+    exact mem_endpoints_cons.mpr (Or.inr ⟨k, hk, rfl⟩)
+  rcases mem_endpoints_cons.mp hlarge with hzero | ⟨u, hu, huk⟩
+  · omega
+  · have hu_eq : u = k := by omega
+    simpa only [hu_eq] using hu
+
+/-- The endpoint set determines a positive list, including the empty list. -/
+theorem endpoints_injective_on_positive (l : List ℕ) :
+    ∀ m : List ℕ, (∀ a ∈ l, 0 < a) → (∀ a ∈ m, 0 < a) →
+      endpoints l = endpoints m → l = m := by
+  induction l with
+  | nil =>
+      intro m _hl _hm heq
+      cases m with
+      | nil => rfl
+      | cons b m =>
+          have hb : b ∈ endpoints ([] : List ℕ) := by
+            rw [heq]
+            exact head_mem_endpoints b m
+          simp [endpoints] at hb
+  | cons a l ih =>
+      intro m hl hm heq
+      cases m with
+      | nil =>
+          have ha : a ∈ endpoints ([] : List ℕ) := by
+            rw [← heq]
+            exact head_mem_endpoints a l
+          simp [endpoints] at ha
+      | cons b m =>
+          have hab : a ≤ b := head_le_of_mem_endpoints (a := a) (l := l) (by
+            rw [heq]
+            exact head_mem_endpoints b m)
+          have hba : b ≤ a := head_le_of_mem_endpoints (a := b) (l := m) (by
+            rw [← heq]
+            exact head_mem_endpoints a l)
+          have hab_eq : a = b := le_antisymm hab hba
+          subst b
+          have hl' : ∀ u ∈ l, 0 < u := by
+            intro u hu
+            exact hl u (by simp only [List.mem_cons]; exact Or.inr hu)
+          have hm' : ∀ u ∈ m, 0 < u := by
+            intro u hu
+            exact hm u (by simp only [List.mem_cons]; exact Or.inr hu)
+          have htail : endpoints l = endpoints m := by
+            apply Finset.ext
+            intro k
+            constructor
+            · exact tail_endpoint_mem_of_cons_eq a l m hl' heq
+            · exact tail_endpoint_mem_of_cons_eq a m l hm' heq.symm
+          exact congrArg (List.cons a) (ih m hl' hm' htail)
+
+/-- The coordinate i records whether i+1 is an endpoint. -/
+def endpointCode (n : ℕ) (l : List ℕ) : Fin n → Fin 2 :=
+  fun i => if i.1 + 1 ∈ endpoints l then 1 else 0
+
+theorem endpoint_mem_of_code_eq {n : ℕ} (l m : List ℕ)
+    (hl : ∀ a ∈ l, 0 < a) (hsum : l.sum ≤ n)
+    (heq : endpointCode n l = endpointCode n m) {k : ℕ}
+    (hk : k ∈ endpoints l) : k ∈ endpoints m := by
+  classical
+  have hkpos : 0 < k := endpoint_pos l hl hk
+  have hkle : k ≤ n := (endpoint_le_sum l hk).trans hsum
+  let i : Fin n := ⟨k - 1, by omega⟩
+  have hi : i.1 + 1 = k := by
+    dsimp [i]
+    omega
+  have hvalue := congrFun heq i
+  by_contra hnot
+  have hbad : (1 : Fin 2) = 0 := by
+    simpa [endpointCode, hi, hk, hnot] using hvalue
+  have hbad_nat : (1 : ℕ) = 0 := congrArg Fin.val hbad
+  omega
+
+theorem endpointCode_injective_on_bounded_positive_lists (n : ℕ) :
+    Function.Injective
+      (fun l : {l : List ℕ // (∀ a ∈ l, 0 < a) ∧ l.sum ≤ n} =>
+        endpointCode n l.1) := by
+  intro l m heq
+  apply Subtype.ext
+  apply endpoints_injective_on_positive l.1 m.1 l.2.1 m.2.1
+  apply Finset.ext
+  intro k
+  constructor
+  · exact endpoint_mem_of_code_eq l.1 m.1 l.2.1 l.2.2 heq
+  · exact endpoint_mem_of_code_eq m.1 l.1 m.2.1 m.2.2 heq.symm
+
+theorem finite_bounded_positive_lists (n : ℕ) :
+    Finite {l : List ℕ // (∀ a ∈ l, 0 < a) ∧ l.sum ≤ n} :=
+  Finite.of_injective _ (endpointCode_injective_on_bounded_positive_lists n)
+
+/-- Positive lists of total sum at most n inject into n binary coordinates. -/
+theorem card_bounded_positive_lists_le (n : ℕ) :
+    Nat.card {l : List ℕ // (∀ a ∈ l, 0 < a) ∧ l.sum ≤ n} ≤ 2 ^ n := by
+  let code : {l : List ℕ // (∀ a ∈ l, 0 < a) ∧ l.sum ≤ n} → Fin n → Fin 2 :=
+    fun l => endpointCode n l.1
+  have hcode : Function.Injective code :=
+    endpointCode_injective_on_bounded_positive_lists n
+  let _ : Finite {l : List ℕ // (∀ a ∈ l, 0 < a) ∧ l.sum ≤ n} :=
+    finite_bounded_positive_lists n
+  simpa only [Nat.card_fun, Nat.card_fin] using
+    (Nat.card_le_card_of_injective code hcode)
+
+/- The following two elementary inequalities follow the already written
+   CoarseContainerArithmetic candidate, copied here to keep this file standalone. -/
+
+private theorem add_le_mul_of_two_le (a b : ℕ) (ha : 2 ≤ a) (hb : 2 ≤ b) :
+    a + b ≤ a * b := by
+  let u := a - 2
+  let v := b - 2
+  have ha_eq : a = u + 2 := by
+    dsimp [u]
+    omega
+  have hb_eq : b = v + 2 := by
+    dsimp [v]
+    omega
+  rw [ha_eq, hb_eq]
+  calc
+    (u + 2) + (v + 2) ≤ (u + 2) + (v + 2) + (u * v + u + v) :=
+      Nat.le_add_right _ _
+    _ = (u + 2) * (v + 2) := by ring
+
+theorem sum_le_prod_of_two_le (l : List ℕ) (hl : ∀ a ∈ l, 2 ≤ a) :
+    l.sum ≤ l.prod := by
+  revert hl
+  induction l with
+  | nil =>
+      intro hl
+      simp
+  | cons a l ih =>
+      intro hl
+      have ha : 2 ≤ a := hl a (by simp)
+      have htail : ∀ b ∈ l, 2 ≤ b := by
+        intro b hb
+        exact hl b (by simp only [List.mem_cons]; exact Or.inr hb)
+      have ihl : l.sum ≤ l.prod := ih htail
+      cases l with
+      | nil => simp
+      | cons b t =>
+          have hb : 2 ≤ b := htail b (by simp)
+          have hsum : 2 ≤ (b :: t).sum := by
+            simp only [List.sum_cons]
+            omega
+          have hprod : 2 ≤ (b :: t).prod := hsum.trans ihl
+          calc
+            (a :: b :: t).sum = a + (b :: t).sum := by
+              simp only [List.sum_cons]
+            _ ≤ a + (b :: t).prod := Nat.add_le_add_left ihl a
+            _ ≤ a * (b :: t).prod := add_le_mul_of_two_le a _ ha hprod
+            _ = (a :: b :: t).prod := by simp only [List.prod_cons]
+
+/-- The ordered degree chains required for the wreath-container count.
+The empty list is allowed and has product one. The inequality also holds at n=0. -/
+theorem card_factorization_chains_le (n : ℕ) :
+    Nat.card {l : List ℕ // (∀ a ∈ l, 2 ≤ a) ∧ l.prod = n} ≤ 2 ^ n := by
+  let toPositive : {l : List ℕ // (∀ a ∈ l, 2 ≤ a) ∧ l.prod = n} →
+      {l : List ℕ // (∀ a ∈ l, 0 < a) ∧ l.sum ≤ n} := fun l =>
+    ⟨l.1, by
+      constructor
+      · intro a ha
+        have htwo : 2 ≤ a := l.2.1 a ha
+        omega
+      · have hsum := sum_le_prod_of_two_le l.1 l.2.1
+        simpa only [l.2.2] using hsum⟩
+  have hinjective : Function.Injective toPositive := by
+    intro l m heq
+    apply Subtype.ext
+    exact congrArg Subtype.val heq
+  let _ : Finite {l : List ℕ // (∀ a ∈ l, 0 < a) ∧ l.sum ≤ n} :=
+    finite_bounded_positive_lists n
+  let _ : Finite {l : List ℕ // (∀ a ∈ l, 2 ≤ a) ∧ l.prod = n} :=
+    Finite.of_injective toPositive hinjective
+  exact (Nat.card_le_card_of_injective toPositive hinjective).trans
+    (card_bounded_positive_lists_le n)
+
+end FactorizationChainCount
+
+
+namespace IteratedAffineContainers
+
+open TranslationNormalizerAffine
+
+/-- Ordered degree chains with all factors at least two; [] has degree one. -/
+abbrev Chain (n : ℕ) :=
+  {l : List ℕ // (∀ q ∈ l, 2 ≤ q) ∧ l.prod = n}
+
+/-- One actual canonical affine index for every degree in the chain. -/
+abbrev Choices (l : List ℕ) :=
+  FiniteDependentFamilyCount.Choices CanonicalAffineFamily.Index l
+
+/-- The Cartesian action domain is associated to the right. -/
+def Space : List ℕ → Type
+  | [] => PUnit
+  | q :: l => Fin q × Space l
+
+instance space_finite (l : List ℕ) : Finite (Space l) := by
+  induction l with
+  | nil =>
+      change Finite PUnit
+      infer_instance
+  | cons q l ih =>
+      letI : Finite (Space l) := ih
+      change Finite (Fin q × Space l)
+      infer_instance
+
+theorem space_card (l : List ℕ) : Nat.card (Space l) = l.prod := by
+  induction l with
+  | nil => simp [Space]
+  | cons q l ih =>
+      simp only [Space, Nat.card_prod, Nat.card_fin, ih, List.prod_cons]
+
+/-- A concrete iterated wreath subgroup, not an assumed containing family. -/
+noncomputable def iterated : (l : List ℕ) → Choices l → Subgroup (Equiv.Perm (Space l))
+  | [], _ => ⊤
+  | q :: l, c => ConcreteWreathAction.wreath
+      (CanonicalAffineFamily.container q c.1) (iterated l c.2)
+
+theorem iterated_isSolvable (l : List ℕ) :
+    ∀ c : Choices l, Group.IsSolvable (iterated l c) := by
+  induction l with
+  | nil =>
+      intro c
+      change Group.IsSolvable (⊤ : Subgroup (Equiv.Perm PUnit))
+      apply Group.isSolvable_of_comm
+      intro a b
+      apply Subtype.ext
+      apply Equiv.ext
+      intro x
+      exact Subsingleton.elim _ _
+  | cons q l ih =>
+      intro c
+      letI : Group.IsSolvable (CanonicalAffineFamily.container q c.1) :=
+        CanonicalAffineFamily.container_isSolvable q c.1
+      letI : Group.IsSolvable (iterated l c.2) := ih c.2
+      exact ConcreteWreathAction.wreath_isSolvable
+        (CanonicalAffineFamily.container q c.1) (iterated l c.2)
+
+theorem iterated_transitive (l : List ℕ) : ∀ c : Choices l,
+    ∀ x y : Space l, ∃ g : iterated l c, (g : Equiv.Perm (Space l)) x = y := by
+  induction l with
+  | nil =>
+      intro c x y
+      refine ⟨1, ?_⟩
+      exact Subsingleton.elim _ _
+  | cons q l ih =>
+      intro c
+      exact ConcreteWreathAction.wreath_transitive
+        (CanonicalAffineFamily.container q c.1) (iterated l c.2)
+        (CanonicalAffineFamily.container_transitive q c.1) (ih c.2)
+
+/-- Embed degree chains into the already counted bounded positive lists. -/
+def chainToPositive (n : ℕ) (l : Chain n) :
+    {l : List ℕ // (∀ q ∈ l, 0 < q) ∧ l.sum ≤ n} :=
+  ⟨l.1, by
+    constructor
+    · intro q hq
+      have htwo : 2 ≤ q := l.2.1 q hq
+      omega
+    · have hsum := FactorizationChainCount.sum_le_prod_of_two_le l.1 l.2.1
+      simpa only [l.2.2] using hsum⟩
+
+theorem chainToPositive_injective (n : ℕ) : Function.Injective (chainToPositive n) := by
+  intro l m heq
+  apply Subtype.ext
+  exact congrArg Subtype.val heq
+
+instance chain_finite (n : ℕ) : Finite (Chain n) := by
+  letI : Finite {l : List ℕ // (∀ q ∈ l, 0 < q) ∧ l.sum ≤ n} :=
+    FactorizationChainCount.finite_bounded_positive_lists n
+  exact Finite.of_injective (chainToPositive n) (chainToPositive_injective n)
+
+instance choices_finite (l : List ℕ) : Finite (Choices l) :=
+  FiniteDependentFamilyCount.choices_finite CanonicalAffineFamily.Index l
+
+/-- The complete canonical index contains only a degree chain and its factors. -/
+abbrev Index (n : ℕ) := Σ l : Chain n, Choices l.1
+
+instance index_finite (n : ℕ) : Finite (Index n) := inferInstance
+
+theorem card_index_le (n : ℕ) : Nat.card (Index n) ≤ 2 ^ (65 * n) := by
+  have hsum (l : Chain n) : l.1.sum ≤ n := by
+    simpa only [l.2.2] using
+      FactorizationChainCount.sum_le_prod_of_two_le l.1 l.2.1
+  exact FiniteDependentFamilyCount.card_indexed_choices_le
+    (Chain n) CanonicalAffineFamily.Index (fun l => l.1) 64 n
+    (FactorizationChainCount.card_factorization_chains_le n)
+    (fun q _ => CanonicalAffineFamily.card_index_le q)
+    (fun l => l.2.1) hsum
+
+/-- Fix the final labels once per degree chain, without adding an index choice. -/
+noncomputable def label {n : ℕ} (l : Chain n) : Space l.1 ≃ Fin n := by
+  letI : Fintype (Space l.1) := Fintype.ofFinite _
+  have hcard : Fintype.card (Space l.1) = n := by
+    simpa only [Nat.card_eq_fintype_card] using (space_card l.1).trans l.2.2
+  exact Fintype.equivFinOfCardEq hcard
+
+noncomputable def container (n : ℕ) (i : Index n) : Subgroup (Equiv.Perm (Fin n)) :=
+  (iterated i.1.1 i.2).map (inCoordinatesHom (label i.1).symm)
+
+theorem container_isSolvable (n : ℕ) (i : Index n) : Group.IsSolvable (container n i) := by
+  letI : Group.IsSolvable (iterated i.1.1 i.2) := iterated_isSolvable i.1.1 i.2
+  exact CanonicalAffineFamily.subgroup_map_isSolvable (iterated i.1.1 i.2)
+    (inCoordinatesHom (label i.1).symm)
+
+theorem container_transitive (n : ℕ) (i : Index n) :
+    ∀ x y : Fin n, ∃ g : container n i, (g : Equiv.Perm (Fin n)) x = y := by
+  intro x y
+  obtain ⟨g, hg⟩ := iterated_transitive i.1.1 i.2
+    ((label i.1).symm x) ((label i.1).symm y)
+  refine ⟨⟨inCoordinatesHom (label i.1).symm g.1, ⟨g.1, g.2, rfl⟩⟩, ?_⟩
+  change label i.1 (g.1 ((label i.1).symm x)) = y
+  rw [hg, (label i.1).apply_symm_apply]
+
+/-- The actual canonical family is the image of this concrete builder. -/
+def family (n : ℕ) : Set (Subgroup (Equiv.Perm (Fin n))) := Set.range (container n)
+
+instance family_finite (n : ℕ) : Finite (family n) := by
+  let onto : Index n → family n := fun i => ⟨container n i, ⟨i, rfl⟩⟩
+  have honto : Function.Surjective onto := by
+    rintro ⟨H, i, hi⟩
+    exact ⟨i, Subtype.ext hi⟩
+  exact Finite.of_surjective onto honto
+
+theorem card_family_le (n : ℕ) : Nat.card (family n) ≤ 2 ^ (65 * n) :=
+  (FiniteDependentFamilyCount.card_range_le
+    (Index n) (Subgroup (Equiv.Perm (Fin n))) (container n)).trans (card_index_le n)
+
+theorem family_properties (n : ℕ) (H : Subgroup (Equiv.Perm (Fin n))) (hH : H ∈ family n) :
+    Group.IsSolvable H ∧
+      (∀ x y : Fin n, ∃ g : H, (g : Equiv.Perm (Fin n)) x = y) := by
+  obtain ⟨i, rfl⟩ := hH
+  exact ⟨container_isSolvable n i, container_transitive n i⟩
+
+/-- The empty chain supplies the one-point transitive container. -/
+def emptyIndex : Index 1 := by
+  refine ⟨⟨[], ?_⟩, PUnit.unit⟩
+  constructor
+  · intro q hq
+    simp at hq
+  · rfl
+
+/-- No factor chain of factors at least two has product zero. -/
+theorem index_zero_empty : IsEmpty (Index 0) := by
+  refine ⟨?_⟩
+  rintro ⟨⟨l, hl, hprod⟩, c⟩
+  cases l with
+  | nil => simp at hprod
+  | cons q l =>
+      have hq : 2 ≤ q := hl q (by simp)
+      have hsum : q + l.sum ≤ 0 := by
+        simpa only [hprod, List.sum_cons] using
+          FactorizationChainCount.sum_le_prod_of_two_le (q :: l) hl
+      omega
+
+end IteratedAffineContainers

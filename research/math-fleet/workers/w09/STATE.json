@@ -1,8 +1,8 @@
 {
   "schema_version": 1,
   "worker_id": "w09",
-  "updated_at": "2026-11-30T06:18:30.378746Z",
-  "status": "block_embedding_reviewed_minimal_block_and_canonical_family_review_active",
+  "updated_at": "2026-11-30T06:30:20.168006Z",
+  "status": "canonical_affine_family_and_minimal_block_reviewed_structural_request_ready",
   "active_run": {
     "run_id": "w09-resume-proof-1796010856475",
     "worker_generation": 3
@@ -123,7 +123,7 @@
       ],
       "complete_evidence": "research/math-fleet/workers/w09/runs/20261130T035545Z/resume2-a350860/verification/COMPLETE.json"
     },
-    "resume2_latest_milestone": "research/math-fleet/workers/w09/runs/20261130T035545Z/MILESTONE_9.json",
+    "resume2_latest_milestone": "research/math-fleet/workers/w09/runs/20261130T035545Z/MILESTONE_10.json",
     "resume2_helper_queue": {
       "created_at": "2026-11-30T04:41:21Z",
       "repository": "tharunekam/open-math-agents",
@@ -284,9 +284,37 @@
       "result": "Actual quotient and base-stabilizer images, chosen transports, uniform local factor, real faithful wreath embedding, actual soluble transitive container, exact degree product.",
       "new_theorems": 23,
       "kernel_checked": false
+    },
+    "resume2_structural_request_ready": {
+      "path": "resume2-structural-request/request.json",
+      "sha256": "c7460606bc59377efcd0c474114095d6262da53cf8c68ebf142b1f0f65e9be2e",
+      "verification_key": "20644fa65c9f3def55ad9ec1b3363be12af7f263db45ee680f229582f3761752",
+      "helpers": 4,
+      "pairs": 58,
+      "required_reports": 116,
+      "guard_commit": "a0f0fb8a213b31c857cc00d2d20225f8f2b24dde",
+      "manifest_sha256": "f875c496906ccebe24ce41e46d0f206d4edd8c28e9ac98d18a25e928475294ed",
+      "independent_review_sha256": "c7c2d3b594890568e091d72c64e5446928ef5e9f929ee4c1717c676f2c561f16",
+      "ready_for_request_only_owner_proposal": true,
+      "submitted_pr": null,
+      "actual_result_observed": false
+    },
+    "resume2_canonical_affine_family": {
+      "source_sha256": "8e1d3b6fc9b770792bfe7ee8b13b91dd8f176ad38b5f614cd2fcb4361a9eb82f",
+      "review_sha256": "50fd69b430090d97b2618a80b3336639cfca16f04c0dedd3a13434a372fe5fe1",
+      "new_public_theorems": 11,
+      "result": "Actual finite soluble/transitive affine family at every degree, bound 2^(64*n), primitive coverage with fixed labels and no additional choice factor.",
+      "kernel_checked": false
+    },
+    "resume2_minimal_block_primitive": {
+      "source_sha256": "59f4d27407a7c31df07ac01f365b4a7faad87059fa883ae4347420e1956a54ea",
+      "review_sha256": "f9e6c0763c72b2fd7db97993b06b269830bbf880c2b3d8c00f691809797585ba",
+      "new_public_theorems": 18,
+      "result": "Existence of a minimal non-diagonal invariant relation, actual primitive nontrivial soluble base, transitive soluble quotient, positive quotient of strictly smaller degree, exact degree product.",
+      "kernel_checked": false
     }
   },
-  "next_action": "Follow PR17 through the live-owner-coordinated unchanged verifier. Bind the independently reviewed 58-pair structural guards to this immutable checkpoint, read back exact bytes, run full unchanged-adapter preflight and independent final request review, and queue a request-only proposal. Finish minimal-block and canonical affine-family reviews, then actual recursive transitive-container coverage. Formalize the large-orbit generator input and orbit assembly. New structural sources are not yet kernel checked; full H2 remains open.",
+  "next_action": "Queue the independently reviewed 58-pair structural request as a request-only proposal to the refreshed live w10 base and continue PR17 through the unchanged verifier. Finish actual recursive transitive coverage; independently review the iterative builder and actual orbit-product construction. Assemble labelled orbit counts and the small/large support transfer. Resolve the precise large-orbit ordinary generating-tuple theorem, including its relative-generation issue. New structural sources remain uncompiled and the full H2 is open.",
   "previous_next_action": "Check existing PR121408 only for changed exact-head CI/disposition; both reduction hypotheses already merged. Share review of pending PR116397 H1 with w01, without exact claim or competing submission. Check live catalog and current proof files before choosing a distinct eligible w09-owned sequence obligation. Restore pinned Lean under runtime lock when network/runtime becomes available. Do not repeat finite audit or Shiu reduction.",
   "last_run": {
     "run_id": "w09-independent-counting-review-1796009082671",

@@ -1,0 +1,153 @@
+{
+  "repository": "tharunekam/open-math-agents",
+  "reviewer": "/root/live_proof_review",
+  "author": "/root/counting_formalization",
+  "independent": true,
+  "reviewed_at_utc": "2026-11-30T06:24:14.608564+00:00",
+  "verdict": "pass_ordinary_mathematics_and_source_review_only",
+  "source_correction_requested": false,
+  "sources": {
+    "core": {
+      "path": "resume2-minimal-block/MinimalInvariantRelation.lean",
+      "sha256": "00446f4f1c96b7f4d5cc17b69be3cdc98b83c11ce401914211ae722203a92209",
+      "git_blob": "0678206321d5c4de2fcca509e949e1e9322ec20c",
+      "bytes": 7464
+    },
+    "bundle": {
+      "path": "resume2-minimal-block/MinimalBlockPrimitive.lean",
+      "sha256": "59f4d27407a7c31df07ac01f365b4a7faad87059fa883ae4347420e1956a54ea",
+      "git_blob": "1272af1f38685be6eae7e9a3fb957bf9d5598909",
+      "bytes": 34535
+    },
+    "composition": {
+      "path": "resume2-minimal-block/MinimalBlockPrimitive.inc",
+      "sha256": "c3f1520a9d0004587c2b4bf6d9a6ff97cba03fc290050546f12cbd645f9fd1d8",
+      "git_blob": "9b2fbe983fc6cd10aeac69aeb269119620000c31",
+      "bytes": 7107
+    },
+    "primitive": {
+      "path": "resume2-primitive/PrimitiveSolubleRegular.lean",
+      "sha256": "7a0fef8590b57e91ddf096ccdb246db5feff654360ccf43d93fd09ec87bb4604",
+      "git_blob": "319759017705f848d17537e6b8e7b5d8554c5c3e",
+      "bytes": 7207
+    },
+    "block": {
+      "path": "resume2-block-coordinates/BlockSystemCoordinates.lean",
+      "sha256": "7c924eca620ef7ca59dfa755c4991f91c89c20d4d0feadfa4060f9a343fd4358",
+      "git_blob": "b27727535b9c7354d5f3ac3bbb730d78e5ffdf18",
+      "bytes": 12783
+    }
+  },
+  "immutable_commit_status": "No new minimal-block source commit supplied; this review binds exact local byte identities.",
+  "scope": {
+    "new_core_theorems": 9,
+    "new_core_definitions": 6,
+    "new_composition_theorems": 9,
+    "new_composition_definitions": 0,
+    "all_18_new_proof_bodies_read": true,
+    "preserved_dependency_theorems": 22,
+    "bundle_public_theorems": 40,
+    "bundle_definitions": 20,
+    "preserved_dependency_reviews": {
+      "block": {
+        "path": "resume2-block-review/REVIEW.json",
+        "sha256": "bb64fd3bf039e99adea47b384b74d125fc862a84b59310502becc3803cbc7807",
+        "reviewer": "/root/live_proof_review",
+        "verdict": "pass_ordinary_mathematics_and_source_review_only"
+      },
+      "primitive": {
+        "path": "resume2-primitive-review/REVIEW.json",
+        "sha256": "e978cb8e953663d7e3216c01018b2244b99b44b29f99514f3af0d413603bae18",
+        "reviewer": "/root",
+        "verdict": "pass_ordinary_mathematics_and_source_after_scope_restoration"
+      }
+    }
+  },
+  "mathematical_checks": [
+    "Related ordered pairs of a setoid form a finite set; pointwise relation refinement gives subset inclusion. Reverse cardinal inequality then forces equality of finite sets and of setoids.",
+    "The universal relation supplies a non-diagonal invariant candidate from Nontrivial alpha. Nat.find minimizes the attained finite pair count, and the selected witness carries invariance and non-diagonality.",
+    "A non-diagonal invariant refinement with smaller pair count contradicts Nat.find_min; any refinement with the necessary reverse cardinal inequality is equal to the selected relation. Minimality is therefore derived, not assumed, in exists_minimal.",
+    "The lifted relation is an actual setoid: two inverse-coordinate points must share a block index and have locally related first coordinates.",
+    "A chosen block index transports a distinct locally related pair to a distinct related pair globally; same-block compatibility gives refinement of the original relation.",
+    "Lift invariance uses the same local component p for two points in the same block. The uniform hypothesis has the necessary order: one q per g, then one p per block, before all local points.",
+    "Minimality makes any non-diagonal invariant local relation lift equal to the original relation. Restricting that equality to one block proves local universality.",
+    "The composition proves same-block compatibility from the actual coordinate map and quotient soundness/exactness and supplies uniform local equations from the proved block construction.",
+    "A distinct related pair has equal second inverse coordinates but distinct first inverse coordinates, proving nontriviality of every specified base fiber without transporter normalization.",
+    "Actual base-image transitivity combines with the lifted-relation universality result to prove the existing explicit IsPrimitive predicate.",
+    "Finiteness and nontriviality give base degree at least two; the base-point block makes the quotient degree positive. The exact degree product gives twice the quotient degree at most the original degree, hence strict quotient decrease.",
+    "Both final existential packages obtain the relation from exists_minimal internally. The soluble version also obtains actual base/quotient image solvability from D and quotient transitivity from the original action."
+  ],
+  "noncircularity": {
+    "final_existence_hypotheses": "Finite alpha, Nontrivial alpha, concrete D, transitivity, base point; add IsSolvable D only in the soluble package.",
+    "no_minimal_relation_input_to_final_packages": true,
+    "no_primitive_bottom_input": true,
+    "no_uniform_transporter_input_to_final_packages": true,
+    "generic_lift_helper_inputs_discharged_by_actual_block_source": true,
+    "no_assumed_coordinate_normalization": true,
+    "no_unique_minimal_relation_claim": true
+  },
+  "boundary_checks": [
+    "Universal selected relation is allowed; it has a one-block quotient, and quotient degree one is still strictly below the original nontrivial finite degree.",
+    "No theorem claims quotient degree at least two.",
+    "The final existence packages exclude empty and singleton original domains with Nontrivial alpha; a later recursive theorem needs its own initial cases.",
+    "The standalone quotient-degree-positive lemma needs only finiteness and an explicit point, not non-diagonality.",
+    "The generic lift lemmas retain independent universes for alpha, beta, and the index type, and an explicit block point where non-diagonality or universality needs it."
+  ],
+  "lean_source_checks": [
+    "The Nat.find witness shape is an existential setoid, a conjunction of invariance/non-diagonality, and an attained cardinal equation; hsize supplies the inequality context used by omega.",
+    "Setoid.ext receives an iff for each ordered pair, matching the documented interface.",
+    "The same chosen Fintype alpha instance is used throughout the pair-count minimization; the proof does not need a finite type of all setoids.",
+    "Invariant and PrimitiveSolubleAction.IsTransitive reduce to the raw hypotheses of BlockSystemCoordinates, with no new assumption inserted.",
+    "The source Finite and Nontrivial fiber instances are explicitly installed before Fintype cardinal use. On naturals, 1 < n supplies 2 <= n.",
+    "Existential invariance proofs and dependent base-image types are retained consistently in the final packages.",
+    "The full primitive, block, core, and composition bodies are preserved exactly once, with only initial repeated Mathlib imports removed."
+  ],
+  "api_evidence": {
+    "primary_current_docs": [
+      {
+        "declaration": "Setoid.ext",
+        "url": "https://leanprover-community.github.io/mathlib4_docs/Mathlib/Data/Quot.html#Setoid.ext",
+        "observation": "Pointwise iff of the two relations is the supplied premise."
+      },
+      {
+        "declaration": "Finset.eq_of_subset_of_card_le",
+        "url": "https://leanprover-community.github.io/mathlib4_docs/Mathlib/Data/Finset/Card.html#Finset.eq_of_subset_of_card_le",
+        "observation": "Subset plus reverse cardinal inequality gives equality in the direction used."
+      },
+      {
+        "declaration": "Fintype.card_pos_iff",
+        "url": "https://leanprover-community.github.io/mathlib4_docs/Mathlib/Data/Fintype/Card.html#Fintype.card_pos_iff",
+        "observation": "The direction from Nonempty to positive cardinal supports the explicit quotient-block witness."
+      }
+    ],
+    "all_three_pages_independently_opened_and_declarations_found": true,
+    "same_repo_H3_git_blob": "e37b5d863aa95c31b54984c8e6b60349c2e40626",
+    "same_repo_observations": [
+      "Nat.find_spec and Nat.find_min proof patterns",
+      "Fintype.one_lt_card",
+      "quotient and natural-cardinality interfaces"
+    ],
+    "qualification": "Current documentation and same-repository source observations do not establish pinned-runtime elaboration."
+  },
+  "scope_limits": [
+    "This package supplies a primitive bottom action and a strictly smaller soluble transitive quotient, not the completed recursively indexed container family.",
+    "It does not itself supply the full numeric container-family estimate or close the original target."
+  ],
+  "static_checks": {
+    "path": "BYTE_AND_POLICY_CHECK.json",
+    "sha256": "8ed551b0ab6df51cd51377be78554d1c0c7cd4fab61fbb5b7f7513b52f5fe55c",
+    "exact_adapter_policy": "pass",
+    "author_builder_executed": false
+  },
+  "remaining_runtime_gate": "Elaboration at the established pin and actual guarded axiom reports, including finite-pair reduction, Nat.find motive inference, quotient rewriting, and dependent alias/instance elaboration.",
+  "compiled": false,
+  "kernel_checked": false,
+  "actual_axiom_reports_observed": false,
+  "source_edits_by_reviewer": 0,
+  "current_requests_unchanged": true,
+  "github_mutations": 0,
+  "detailed_report": {
+    "path": "REVIEW.md",
+    "sha256": "e65c1f7e2836564c14bd2918133a4f9cfe209392042837cfcde2ef0f27db6ac8"
+  }
+}
