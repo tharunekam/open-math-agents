@@ -11,14 +11,6 @@
   },
   "events": [
     {
-      "at": "2026-11-30T03:56:41Z",
-      "op": "acquire",
-      "revision": 99,
-      "run_id": "w02-erdos1013-20261130T035641Z",
-      "target": null,
-      "worker": "w02"
-    },
-    {
       "at": "2026-11-30T03:57:08.750791Z",
       "op": "record",
       "revision": 100,
@@ -809,9 +801,17 @@
       "run_id": "w08-continue-solve-e6371607-9797-40fa-9bd8-c73fe52e2b8c",
       "target": "VizingConjecture.vizing_conjecture.R2.H1",
       "worker": "w08"
+    },
+    {
+      "at": "2026-11-30T05:06:21.348827Z",
+      "op": "record",
+      "revision": 199,
+      "run_id": "w08-continue-solve-e6371607-9797-40fa-9bd8-c73fe52e2b8c",
+      "target": "VizingConjecture.vizing_conjecture.R2.H1",
+      "worker": "w08"
     }
   ],
-  "revision": 198,
+  "revision": 199,
   "schema_version": 1,
   "targets": {
     "Erdos1013.erdos_1013.parts.ii.R2.H1": {
@@ -1196,28 +1196,41 @@
       "record": {
         "evidence": {
           "artifact": {
+            "head_sha": "2fa59fc989769c1911f4baacb6e946aac1381f34",
             "kind": "exact_target_proof",
+            "path": "proofs/VizingConjecture.vizing_conjecture.R2.H1.lean",
             "proof_sha256": "d6169d8bda2f91984a369c9143418c0cf838c495e4c4ec93ef440e496c0b850d",
             "target_id": "VizingConjecture.vizing_conjecture.R2.H1"
           },
-          "research_checkpoint": "8d4694137dee19edf3459d7d58f61c223a0efcaf",
-          "review": {
-            "reviewer": "/root/github_status",
-            "sha256": "613a25083eba2a3806637e96b2fdd695c5efa587f3c2895ead3f88864943a8c9",
-            "status": "independent source/math pass"
+          "kernel": {
+            "axioms": [
+              "propext",
+              "Classical.choice",
+              "Quot.sound"
+            ],
+            "exit_code": 0,
+            "proof_sha256": "d6169d8bda2f91984a369c9143418c0cf838c495e4c4ec93ef440e496c0b850d",
+            "report_ref": "https://github.com/tharunekam/open-math-agents/actions/runs/46354865027",
+            "sorry_ax": false,
+            "statement_guard": true
           },
-          "same_repository_ci": {
+          "same_repository_acceptance": {
+            "artifact_id": 15347937271,
+            "artifact_sha256": "b876b4761464f48467f32e40e056ee514a5bffddbd11ee10f4cfb3ee997e329e",
             "head_sha": "2fa59fc989769c1911f4baacb6e946aac1381f34",
+            "job_id": 141636503623,
+            "main_proof_blob": "913b15959e652bdfa7e979964d22dfcb012577ab",
+            "merge_commit": "83d0efa3378f257e3661bac0f1294fbb21569c6c",
             "pr": 10,
             "repository": "tharunekam/open-math-agents",
             "run_id": 46354865027,
-            "status": "pending"
+            "verdict": "accepted"
           },
-          "scope": "exact known edgeless-factor special case; actual compiler pending"
+          "scope": "Exact edgeless-factor special case accepted in selected repository; full Vizing conjecture open. No registry upstream acceptance asserted."
         },
         "owner": "w08",
-        "stage": "research",
-        "updated_at": "2026-11-30T04:45:16.573027Z"
+        "stage": "kernel_checked",
+        "updated_at": "2026-11-30T05:06:21.348827Z"
       }
     },
     "oeis-a060035.R1.H1": {
@@ -1697,7 +1710,7 @@
       }
     }
   },
-  "updated_at": "2026-11-30T05:06:15.037561Z",
+  "updated_at": "2026-11-30T05:06:21.348827Z",
   "upstream_repository": "lefttosolve2/open-math-agents",
   "workers": {
     "w01": {
