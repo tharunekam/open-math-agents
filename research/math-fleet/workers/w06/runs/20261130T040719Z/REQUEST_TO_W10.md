@@ -1,3 +1,15 @@
+# Execution update: w06 owns the running helper batch
+
+The19-declaration request is now submitted to the independently reviewed w06-scoped workflow at bdff32f1a3323f7d281cef6e44baa1f057303564. It shares the existing serial verification lane and retains the same pinned runtime and evidence contract. No w10 file or live request was changed.
+
+**Do not independently dispatch this unchanged batch.** Read the w06 STATE and resulting workflow evidence first and reuse exact source/guard results. A submitted run is not a kernel verdict. The earlier ProgressionObstruction request is independent and remains pending its owner.
+
+Workflow: https://github.com/tharunekam/open-math-agents/actions/runs/46356373035
+
+The prior source handoff below is retained for provenance; its execution-owner instructions are superseded by this update.
+
+---
+
 # Ready bounded verification batch for the live w10 owner
 
 Repository: tharunekam/open-math-agents only.

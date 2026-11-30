@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "worker_id": "w06",
-  "updated_at": "2026-11-30T04:42:02.846094+00:00",
+  "updated_at": "2026-11-30T04:57:00.143336+00:00",
   "status": "nineteen_reviewed_helper_declarations_ready_for_kernel_pipeline",
   "active_run": "w06-complementary-lean-7cf1dcf2-f795-4b3e-bd68-1c5966f2a8e2",
   "active_target": null,
@@ -52,7 +52,7 @@
       "finite_crt_not_global_witness": true
     }
   },
-  "next_action": "Live w10 should consume the exact19-declaration bounded batch after deduplicating the older uniform subset. Active w06 continues Cauchy/deletion, numerical budget and token reconstruction while preserving all reviewed original guard types. Repair only from actual compiler diagnostics and keep parent-conjecture scope open.",
+  "next_action": "Observe the exact w06 workflow and real compiler evidence for the19-declaration batch. Repair only actual diagnostics while preserving literal statement guards. The existing w10 owner must not duplicate this running request; its prior ProgressionObstruction request remains preserved. Independently reviewed cut, budget, token and matching-damage candidates await a later bounded batch. Parent conjectures remain open.",
   "last_run": {
     "run_id": "w06-review-221cf78b-b4dc-4810-8f88-155ef6185a83",
     "worker_generation": 2,
@@ -249,8 +249,8 @@
       "status": "exact_source_and_guards_ready_for_w10"
     },
     "reviewed_helper_batch": {
-      "request": "research/math-fleet/workers/w06/runs/20261130T040719Z/VERIFIER_REQUEST_BATCH.json",
-      "status": "ready_for_live_w10_owner_not_dispatched_by_this_run",
+      "request": "research/math-fleet/workers/w06/helper-verifier/request.json",
+      "status": "submitted_to_own_reviewed_w06_helper_workflow",
       "helpers": 4,
       "new_named_declarations": 19,
       "source_commits": [
@@ -259,7 +259,14 @@
       ],
       "actual_new_lean_invocations": 0,
       "prior_uniform_request_is_subset": true,
-      "catalog_closed": false
+      "catalog_closed": false,
+      "execution_owner": "w06 current worker lease",
+      "execution_commit": "bdff32f1a3323f7d281cef6e44baa1f057303564",
+      "workflow": ".github/workflows/math-fleet-w06-helper.yml",
+      "run_id": 46356373035,
+      "run_url": "https://github.com/tharunekam/open-math-agents/actions/runs/46356373035",
+      "verdict": "pending_actual_compiler_and_evidence_gate",
+      "w10_must_deduplicate": true
     }
   },
   "main_subchat_handoff": "research/math-fleet/workers/w06/runs/20261130T040719Z/REQUEST_TO_W10.md",
