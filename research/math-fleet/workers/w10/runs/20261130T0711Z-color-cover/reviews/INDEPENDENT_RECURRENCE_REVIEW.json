@@ -1,0 +1,156 @@
+{
+  "schema_version": 1,
+  "status": "pass_exact_source_and_full_statement_guards_precompilation",
+  "repository": "tharunekam/open-math-agents",
+  "published_snapshot_commit": "e2ff3a344c908b18deaeb17b4d3b05bdb3e3a74e",
+  "reviewer_role": "independent mathematical and pinned-API reviewer",
+  "combined_source": {
+    "filename": "ColorCoverRecurrence.lean",
+    "bytes": 42157,
+    "sha256": "61d8c4ad72c02fabd570b43bfe0a96ed0336ad265196711fc58791b8fab759de",
+    "git_blob": "a749f2f5546efac2f829cfc2e1033d0802a47e21"
+  },
+  "combined_guards": {
+    "filename": "ColorCoverRecurrenceGuards.lean",
+    "bytes": 15432,
+    "sha256": "60ab261756e041add08fe25c343ae9cff30db19752986eaab42a4f694df389d3",
+    "git_blob": "677ffefb5ee01ed6db6facdeb8bb645a8602ab3b"
+  },
+  "prefix_binding": {
+    "prior_source_filename": "ColorCoverExistence.lean",
+    "prior_source_git_blob": "827ae9012bae4df07de1fb7a6021b660388e8a82",
+    "prior_guard_filename": "ColorCoverExistenceGuards.lean",
+    "prior_guard_git_blob": "f40f5d98f06d9e7d4c95ec283f2e4daaa94667ab",
+    "exact_byte_prefixes": true,
+    "append_separator_bytes": "two newlines before each appendix",
+    "all_appendices_exact_and_no_other_edits": true
+  },
+  "reviewed_appendices": [
+    {
+      "filename": "FiniteTransportAppend.lean",
+      "bytes": 3488,
+      "sha256": "5829a408e3ef56be884acad1ce32f6d3a15ef7c5406acfb12360df65c655d260",
+      "git_blob": "7ca8bd2ddf08c36ece5be7da262e8cdde6600c28"
+    },
+    {
+      "filename": "LiteralRecurrenceAppend.lean",
+      "bytes": 6239,
+      "sha256": "766969dd7cbb24a465c2d75507cf9de3992a12152ca80692aa742bd5d2d25090",
+      "git_blob": "48cc27baa22d6cea8d9cb2b930e396e8bdf2dff1"
+    },
+    {
+      "filename": "FiniteTransportGuardsAppend.lean",
+      "bytes": 1982,
+      "sha256": "1c27aedf8ead4c76909e3d72da6a2cb58e1ef7c33875fcd0741fc5ad9e0a5953",
+      "git_blob": "f2836229e109984f5c3d332c985e07d8874536b1"
+    },
+    {
+      "filename": "LiteralRecurrenceGuardsAppend.lean",
+      "bytes": 1040,
+      "sha256": "bf0c47e100d6f4fd94285e52035ee7aad17318fffd4d5b2a3114743c6f16a939",
+      "git_blob": "83f82a06721b1e1bed2507e843f44cd2e97a2320"
+    }
+  ],
+  "selected_theorems": [
+    "independent_cover_of_finite_family",
+    "independent_cover_map_iso",
+    "triangle_free_exact_witness",
+    "literal_minimum_cover_recurrence"
+  ],
+  "mathematical_findings": [
+    "Finite family transport reindexes the actual family with Fintype.equivFin and its inverse, preserving its cardinality and full coloring property.",
+    "Graph-isomorphism transport uses inverse-image independent sets and pulls back each coloring along the graph homomorphism; it preserves the exact palette and family size.",
+    "Positive exact chromatic witnesses are constructed inductively from the neighborhood extension, with the one-vertex empty graph as the one-color base case.",
+    "Both outer natural-number defining sets in the recurrence have explicit witnesses before any minimum membership lemma is invoked.",
+    "The upper recurrence inequality uses an attained cover of a cost-minimizing base, constructs its triangle-free extension, and relabels the finite vertex type onto Fin.",
+    "The lower recurrence inequality uses a minimum-order successor-chromatic graph, explicitly obtains a vertex from noncolorability, and applies the previously verified literal-minimum base theorem.",
+    "The reverse decomposition supplies an actual independent covering family. Finite reindexing and graph-isomorphism transport put that family on a Fin-indexed base before bounding tau.",
+    "All cardinal equalities account for original vertices, clone vertices and the single apex. The recurrence's chromatic shifts agree in the source, defining sets and guard.",
+    "The guard expands the cover infimum completely through tau, HasIndependentCover and Covers, preserving every quantified proper coloring and every omitted apex color."
+  ],
+  "guard_findings": [
+    "Finite-family transport retains arbitrary independent vertex and family universes and assumes only Fintype J, family independence and the full cover property.",
+    "Isomorphism transport retains arbitrary independent source and target vertex universes, with no added finiteness or triangle-free hypothesis.",
+    "Positive exact witnesses include every natural k, including zero.",
+    "The recurrence retains hk>0. Its base palette is k+1 and target chromatic number is cast(k+1)+1.",
+    "All three infimum occurrences in the fully expanded recurrence guard use the actual canonical constant _root_.InfSet.sInf.",
+    "The fully expanded recurrence statement is definitionally identical to the source after unfolding tau, HasIndependentCover and Covers.",
+    "All four guard proofs reference the root-qualified corresponding source theorem. No scope weakening or replacement definition was found."
+  ],
+  "edge_cases": {
+    "base_palette_one_excluded_by_hk": true,
+    "unrestricted_transport_universes": true,
+    "finite_index_type_may_be_empty": true,
+    "minimum_sets_nonempty_before_attainment": true,
+    "positive_graph_existence_includes_k_zero": true
+  },
+  "pinned_apis": {
+    "mathlib_commit": "0df444a360eaa60ab8c11dca51a86af692955474",
+    "files": [
+      {
+        "path": "Mathlib/Combinatorics/SimpleGraph/Coloring/Vertex.lean",
+        "git_blob": "8116036b084a495c605567b6888bbf1adfc8bee1",
+        "checked": [
+          "chromaticNumber_congr",
+          "chromaticNumber_bot",
+          "chromaticNumber_eq_iff_colorable_not_colorable",
+          "colorable_zero_iff",
+          "Colorable.mono"
+        ]
+      },
+      {
+        "path": "Mathlib/Combinatorics/SimpleGraph/Maps.lean",
+        "git_blob": "f3d3129244c99f620ce228df926c0cad29d716bc",
+        "checked": [
+          "Hom.comp",
+          "Hom.map_adj",
+          "RelIso.apply_symm_apply",
+          "RelIso.symm_apply_apply",
+          "overFin",
+          "overFinIso"
+        ]
+      },
+      {
+        "path": "Mathlib/Order/Lattice/Nat.lean",
+        "git_blob": "a16dcb6fe4b5cfebaf1d74107b55a6f4afe47df1",
+        "checked": [
+          "Nat.sInf_mem",
+          "Nat.sInf_le"
+        ]
+      },
+      {
+        "path": "Mathlib/Order/SetNotation.lean",
+        "git_blob": "7704edbb335989410bd491805f6bbad58a10a1a4",
+        "checked": [
+          "InfSet.sInf canonical projection"
+        ]
+      }
+    ]
+  },
+  "lexical_policy": {
+    "status": "pass",
+    "verifier_commit": "bbd03cf51dffbae70b761c0cd3d89c4d61adaf8c",
+    "verifier_git_blob": "30c9292859b1742cf86e683e12cffccf1b9d50cc",
+    "extracted_pure_functions": [
+      "require",
+      "stripped_comments",
+      "check_source_policy"
+    ],
+    "source_imports": [
+      "Mathlib.Data.Fintype.Option",
+      "Mathlib.Data.Fintype.Sum",
+      "Mathlib.Combinatorics.SimpleGraph.Coloring.Vertex"
+    ],
+    "guard_imports": []
+  },
+  "concrete_mathematical_defect_found": false,
+  "concrete_pinned_api_defect_found": false,
+  "actual_compilation_performed_by_reviewer": false,
+  "expected_new_theorem_pairs": 4,
+  "expected_new_actual_axiom_reports": 8,
+  "total_source_and_guard_theorem_pairs": 29,
+  "actual_catalog_h3_imported": false,
+  "Erdos1013_R2_H2_solved": false,
+  "novelty_claimed": false,
+  "remote_mutations": 0
+}

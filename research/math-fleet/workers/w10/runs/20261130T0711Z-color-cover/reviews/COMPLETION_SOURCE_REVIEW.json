@@ -1,0 +1,98 @@
+{
+  "schema_version": 1,
+  "status": "independent_mathematical_and_complete_guard_review_pass_not_compiled",
+  "reviewed_at": "2026-11-30T07:34:18Z",
+  "identity": {
+    "source": {
+      "bytes": 49002,
+      "sha256": "8899c8b4cbfff7c1df9798a027cd74c877aa6aebc7d1f92e44ef60794530d538",
+      "git_blob": "7a52269fd37927d8ff7a3a1cb7df9ef9d107dc0b"
+    },
+    "guard": {
+      "bytes": 17912,
+      "sha256": "ec324b3330b1fb66aa3b53e654a3587aafbaa1893a9e3e7e88b0acb918655376",
+      "git_blob": "e844a006b6b2a51e0f1cbcdd2d530b626c05647c"
+    }
+  },
+  "total_source_declarations": 31,
+  "total_guard_declarations": 31,
+  "selected_statement_pairs": 12,
+  "expected_actual_reports": 24,
+  "declarations": [
+    {
+      "name": "MathFleetColorCover.full_neighborhood_cover",
+      "guard_name": "MathFleetColorCoverAudit.full_neighborhood_cover"
+    },
+    {
+      "name": "MathFleetColorCover.full_neighborhood_extension",
+      "guard_name": "MathFleetColorCoverAudit.full_neighborhood_extension"
+    },
+    {
+      "name": "MathFleetColorCover.independent_cover_card",
+      "guard_name": "MathFleetColorCoverAudit.independent_cover_card"
+    },
+    {
+      "name": "MathFleetColorCover.tau_le_of_independent_cover",
+      "guard_name": "MathFleetColorCoverAudit.tau_le_of_independent_cover"
+    },
+    {
+      "name": "MathFleetColorCover.independent_cover_at_tau",
+      "guard_name": "MathFleetColorCoverAudit.independent_cover_at_tau"
+    },
+    {
+      "name": "MathFleetColorCover.tau_le_card",
+      "guard_name": "MathFleetColorCoverAudit.tau_le_card"
+    },
+    {
+      "name": "MathFleetColorCover.independent_cover_of_finite_family",
+      "guard_name": "MathFleetColorCoverAudit.independent_cover_of_finite_family"
+    },
+    {
+      "name": "MathFleetColorCover.independent_cover_map_iso",
+      "guard_name": "MathFleetColorCoverAudit.independent_cover_map_iso"
+    },
+    {
+      "name": "MathFleetColorCover.triangle_free_exact_witness",
+      "guard_name": "MathFleetColorCoverAudit.triangle_free_exact_witness"
+    },
+    {
+      "name": "MathFleetColorCover.literal_minimum_cover_recurrence",
+      "guard_name": "MathFleetColorCoverAudit.literal_minimum_cover_recurrence"
+    },
+    {
+      "name": "MathFleetColorCover.tau_base_eq_clone_card_of_literal_minimum",
+      "guard_name": "MathFleetColorCoverAudit.tau_base_eq_clone_card_of_literal_minimum"
+    },
+    {
+      "name": "MathFleetColorCover.literal_cover_budget_iff",
+      "guard_name": "MathFleetColorCoverAudit.literal_cover_budget_iff"
+    }
+  ],
+  "prior_19_verified_source_prefix_preserved": true,
+  "prior_complete_guards_preserved": true,
+  "repair": {
+    "failed_run_id": 46372381553,
+    "failed_request_commit": "8166366fcea068f0c62b2865dc90bd7c0be95e35",
+    "diagnostic": "independent_cover_card: neighborhood membership did not simplify into an explicitly changed adjacency goal",
+    "change": "Delete the sole unnecessary `change G.Adj (e.symm (e v)) x` line; retain the same theorem statement and guard.",
+    "removed_utf8_bytes": 34,
+    "statement_changes": false,
+    "guard_changes": false
+  },
+  "reviewed_properties": [
+    "Every exact finite chromatic graph has a full-neighborhood color cover.",
+    "Finite triangle-free graphs have independent covers, and tau is attained after proving nonemptiness.",
+    "Finite index and graph isomorphism transports preserve actual covers.",
+    "Every positive chromatic number has a finite triangle-free witness.",
+    "Both sides of the literal finite recurrence are nonempty and both inequalities are proved.",
+    "The recurrence guard expands tau, family independence, and all coloring quantifiers.",
+    "Every vertex decomposition of a literal minimum graph has optimal cover size.",
+    "The weighted cover-budget equivalence retains weight zero and uses an actual finite family."
+  ],
+  "reviewer_role": "independent source and statement reviewers; neither source nor guard author",
+  "kernel_checked": false,
+  "official_checked": false,
+  "catalog_acceptance": false,
+  "novelty_claimed": false,
+  "R2_H2_solved": false
+}
