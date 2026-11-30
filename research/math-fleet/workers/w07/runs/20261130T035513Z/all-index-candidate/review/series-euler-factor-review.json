@@ -1,0 +1,28 @@
+{
+  "schema_version": 1,
+  "reviewer": "/root/cyclotomic_integrality",
+  "source": "w07_work/continuation/lean/drafts/SeriesEulerFactor.lean",
+  "source_sha256": "3ec84e84bbf4136dbcd6d16bcc5ed8092fcaaed46af3d4882de47dcd6f7fd919",
+  "source_bytes": 6061,
+  "declaration_count": 8,
+  "ordinary_mathematics": "pass",
+  "source_interface_review": "pass",
+  "native_lean_check": false,
+  "dependency_source": {
+    "SeriesPrefix.lean": "c79d5406cd41ef4d7e41c3b787cc8c12a10c73ce24cc59f34bfcb44db11e03f2",
+    "FinitePartitionExpansion.lean": "0314cc3d432959c25921ad4b353e9e5a724ae2cacfeb8e51fbc64c5538b6ef2f"
+  },
+  "checked": [
+    "All three actual exponent cases (0,1,-1) are handled by the existing explicit factorCoeff table.",
+    "The positive-index condition j>0 is present everywhere geometric degree growth or normalized units are used.",
+    "At n=0 the finite factor is 1 for every exponent and the exponent-one comparison is only a constant-coefficient statement.",
+    "For n>0 the exponent-one finite factor equals 1-X^j exactly.",
+    "For exponent -1 the product identity leaves the sole remainder -X^(j*(n+1)), whose degree exceeds n.",
+    "SeriesCoeffEqThrough.inverse_unique has precisely the left-inverse and right-inverse relations supplied.",
+    "The final theorem name, argument order, exponent alternatives and orientation match CyclotomicPartitionBridge.lean.",
+    "Official mul_neg_geom_sum and Fin.sum_univ_eq_sum_range APIs have the orientations used in the scripts."
+  ],
+  "remaining": "Native Lean elaboration and kernel checking are pending; this review makes no compiler-success claim.",
+  "previous_review_sha256": "7af3d54934cccd44fd474cce545ccb990ab0222bc1bb475ee1ff2e908fe8b6b6",
+  "dependency_refresh": "The partition-bundle dependency uses the diagnosed pinned-API correction coeff_monomial_apply to coeff_monomial. Exact byte reversal reproduces reviewed predecessor63d57500. All statements and mathematical steps are unchanged; no native success is inferred."
+}

@@ -1,0 +1,49 @@
+{
+  "schema_version": 1,
+  "reviewed_utc": "2026-11-30T05:19:38.007461+00:00",
+  "reviewer": "lean_feasibility",
+  "repository_scope": "tharunekam/open-math-agents only; remote operations read-only",
+  "classification": "bounded ordinary mathematical and source review; not native Lean verification",
+  "result": "PASS for the reviewed mathematical reduction; native elaboration and axiom audit remain required",
+  "source_sha256": {
+    "SeriesPrefix.lean": "c79d5406cd41ef4d7e41c3b787cc8c12a10c73ce24cc59f34bfcb44db11e03f2",
+    "NormalizedCyclotomicUnits.lean": "b7f7eb5d16db63e6439bd15bde0ab2787a5e208d2d8c300caaa3adf440b1a4fb",
+    "CyclotomicPartitionBridge.lean": "0d1a17f6fccfcf62f8adc33c8ef31ea7c8e7479b3e7e55888a0d7d0c716d3ab5"
+  },
+  "exact_scope": {
+    "SeriesPrefix.lean": 16,
+    "NormalizedCyclotomicUnits.lean": 9,
+    "CyclotomicPartitionBridge.lean": 9
+  },
+  "dependency_review": {
+    "SeriesEulerFactor.lean": "Authored by this reviewer; independently reviewed by cyclotomic_integrality in SeriesEulerFactor.source-review.json. It is not self-certified by this report.",
+    "FinitePartitionExpansion.lean": "Separately ordinary-reviewed; first native 154 run exposed an unavailable coefficient lemma name, currently under author repair.",
+    "PrimeSupportToggle.lean": "Separately ordinary-reviewed, native compilation pending after the finite-expansion repair."
+  },
+  "checks": [
+    "The series prefix relation is literal equality of every coefficient of degree at most n; multiplication only uses antidiagonal indices bounded by n.",
+    "Inverse uniqueness compares b*(a*c) and (b*a)*c and does not assume an unproved global reciprocal identity.",
+    "The unit at j=0 is explicitly totalized by 1; every use of 1-X^j has a positive-index proof.",
+    "C_1=1-X changes the ordinary divisor product sign exactly once, producing 1-X^d for every positive d; C_0 is harmless and is excluded from divisor-to-range use.",
+    "Multiplicative Mobius inversion is applied in the commutative group of units of integer formal power series; Nat.prod_divisorsAntidiagonal' produces the required exponent mu(d/j), not mu(j).",
+    "The common range through max(d,n) contains every positive divisor of d; nondivisors contribute exponent 0.",
+    "Factors indexed j>n agree with 1 through degree n for all three possible Mobius exponents; the negative case follows from prefix inverse uniqueness.",
+    "Removing the j=0 factor and passing from range(n+1) to Fin n uses exactly the positive parts 1,...,n, including n and excluding 0.",
+    "The finite Euler prefix holds at all truncation bounds n, including n=0; no coefficient stabilization or infinite product is assumed.",
+    "The final coefficient-pair theorem requires n>=2, d>0, q prime, n<q and q not dividing d. These hypotheses cover the d=1 normalization and give q not dividing every part i.val+1.",
+    "The exponent identity at d*q is obtained from the previously drafted arithmetic multiplication lemma; the second factor is E(-nu_d) with the correct sign.",
+    "The last theorem invokes the actual finite partition expansion and does not assume the desired cyclotomic/partition identity as a hypothesis.",
+    "No sorry, admit, axiom declaration, unsafe declaration, or native_decide token occurs in the reviewed source bytes."
+  ],
+  "official_documentation_checked": [
+    "https://leanprover-community.github.io/mathlib4_docs/Mathlib/NumberTheory/Divisors.html#Nat.prod_divisorsAntidiagonal%27",
+    "https://leanprover-community.github.io/mathlib4_docs/Mathlib/NumberTheory/ArithmeticFunction/Moebius.html#ArithmeticFunction.prod_eq_iff_prod_pow_moebius_eq",
+    "https://leanprover-community.github.io/mathlib4_docs/Mathlib/Algebra/BigOperators/Group/Finset/Basic.html#Finset.prod_subset"
+  ],
+  "limits": [
+    "Current rendered official documentation was used for signature review; compatibility with the pinned Mathlib commit must be decided by the actual compiler.",
+    "No native Lean process was run locally and no claim of kernel verification is made for these 34 declarations.",
+    "This is the coefficient identity needed by the integrality reduction; it does not itself assert all-index integrality or general nonnegativity.",
+    "A complete native compilation and per-declaration axiom audit must include these sources and all new dependencies before upgrading their status."
+  ]
+}

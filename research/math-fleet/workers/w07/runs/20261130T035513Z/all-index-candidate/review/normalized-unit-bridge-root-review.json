@@ -1,0 +1,34 @@
+{
+  "schema_version": 1,
+  "reviewer": "root",
+  "reviewed_at": "2026-11-30T05:12:56.915046+00:00",
+  "scope": "Independent ordinary mathematics and source review; native elaboration and complete axiom audit remain pending.",
+  "sources": [
+    {
+      "file": "SeriesPrefix.lean",
+      "sha256": "c79d5406cd41ef4d7e41c3b787cc8c12a10c73ce24cc59f34bfcb44db11e03f2"
+    },
+    {
+      "file": "NormalizedCyclotomicUnits.lean",
+      "sha256": "b7f7eb5d16db63e6439bd15bde0ab2787a5e208d2d8c300caaa3adf440b1a4fb"
+    }
+  ],
+  "verdict": "pass_ordinary_structure_native_check_pending",
+  "findings": [
+    "Coefficient-prefix equality is preserved by multiplication because every antidiagonal index is at most the requested coefficient degree.",
+    "Two-sided prefix inverse uniqueness follows from associativity and multiplication preserving prefix equality; commutativity is not silently required for that lemma.",
+    "The explicit constant-coefficient-one unit is used over integer power series. The zero Euler index is totalized separately and every displayed 1-X^j identification requires j>0.",
+    "Normalized C_1=1-X has the correct constant coefficient. Its coefficients at every degree>=2 agree with the original Phi_1, while those at degrees0,1 are not equated.",
+    "Replacing the unique divisor1 factor by its negative transforms the ordinary positive-index cyclotomic divisor product X^d-1 into 1-X^d, including d=1.",
+    "Multiplicative Mobius inversion is applied in the commutative group of formal power-series units, so negative exponents are actual inverses and no rational-function sign cancellation is assumed.",
+    "The output is an exact normalized unit-product identity. Finite-factor prefix approximation and divisor-to-Fin indexing remain separate proof obligations."
+  ],
+  "native_compiler_run": false,
+  "general_integrality_completed": false,
+  "general_nonnegativity_proved": false,
+  "pre_native_correction": {
+    "file": "SeriesPrefix.lean",
+    "change": "Use dif_neg for the proof-dependent zero-index if; no statement or mathematical change.",
+    "reverse_delta_restores_sha256": "628fddcbbd3ecede3ef406185bf257fdc74e4af8ac9c3e1e382eb37280e20519"
+  }
+}
