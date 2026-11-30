@@ -1,0 +1,51 @@
+--- before/LeafTokenReconstruction.lean
++++ after/LeafTokenReconstruction.lean
+@@ -153,7 +153,28 @@
+       (Q.filter fun t => t.val.1 = k).card ≤ w u k) ∧
+     (∀ (k : Set.Icc 2 n) (x : {v : Fin k // v ∉ C k}), 0 < w (host k x) k) := by
+   classical
+-  exact token_fiber_card_data (fun k : Set.Icc 2 n => {v : Fin k // v ∉ C k}) host
++  obtain ⟨htotal, hguest, hsubset, hpositive⟩ :=
++    token_fiber_card_data (fun k : Set.Icc 2 n => {v : Fin k // v ∉ C k}) host
++  refine ⟨htotal, hguest, ?_, hpositive⟩
++  intro u Q k
++  have hsub : Q.filter (fun t => t.val.1 = k) ⊆
++      (Finset.univ : Finset
++        {t : (Σ l : Set.Icc 2 n, {v : Fin l // v ∉ C l}) //
++          host t.1 t.2 = u}).filter (fun t => t.val.1 = k) := by
++    intro t ht
++    exact Finset.mem_filter.mpr
++      ⟨Finset.mem_univ _, (Finset.mem_filter.mp ht).2⟩
++  have hbound := Finset.card_le_card hsub
++  have hfull :
++      ((Finset.univ : Finset
++        {t : (Σ l : Set.Icc 2 n, {v : Fin l // v ∉ C l}) //
++          host t.1 t.2 = u}).filter (fun t => t.val.1 = k)).card =
++      Nat.card
++        {t : {token : (Σ l : Set.Icc 2 n, {v : Fin l // v ∉ C l}) //
++          host token.1 token.2 = u} // t.val.1 = k} := by
++    simp only [Nat.card_eq_fintype_card, Fintype.card_subtype]
++  rw [hfull, hguest u k] at hbound
++  exact hbound
+ 
+ /-- Exactly the concluding existential of H2, reconstructed on its original
+ dependent omitted-leaf domain from explicit completed-schedule outputs. -/
+@@ -173,8 +194,16 @@
+       (∀ k x, g k x ∈ D (host k x) ∩ A k) ∧
+       ∀ k l x y, host k x = host l y → g k x = g l y → k = l := by
+   classical
+-  exact reconstruct_embeddings (fun k : Set.Icc 2 n => {v : Fin k // v ∉ C k})
+-    host dest D A hlocal (fun t => hallowed t.1 t.2) hfresh
++  obtain ⟨g, hg, hseparate⟩ :=
++    reconstruct_embeddings (fun k : Set.Icc 2 n => {v : Fin k // v ∉ C k})
++      host dest D A hlocal
++      (by
++        rintro ⟨k, x⟩
++        simpa only [Finset.mem_inter] using hallowed k x)
++      hfresh
++  refine ⟨g, ?_, hseparate⟩
++  intro k x
++  simpa only [Finset.mem_inter] using hg k x
+ 
+ end FleetLeafTokens
+ 

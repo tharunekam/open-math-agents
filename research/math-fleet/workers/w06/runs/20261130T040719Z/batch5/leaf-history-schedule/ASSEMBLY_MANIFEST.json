@@ -1,0 +1,175 @@
+{
+  "id": "leaf-history-schedule",
+  "status": "independent_source_reviews_pass_kernel_uncompiled",
+  "source_declarations": 15,
+  "expected_axiom_reports": 30,
+  "components": [
+    {
+      "id": "leaf-tokens",
+      "source_included_separately": true,
+      "source": {
+        "bytes": 9276,
+        "sha256": "262118ffcdb4414e9eb4628738221decd052f0785e527339176e687642dba3c1",
+        "git_blob": "9ce32528f3f1295d16502d4bb5f9debbbd3c4a9e"
+      },
+      "original_guard": {
+        "bytes": 4834,
+        "sha256": "c701885799bf093db65c6f125a609a4b56d135ef7580b58d7245d58752509da8",
+        "git_blob": "98a3b7f1f293d3f1304b00399441a9c4e372a5b6"
+      },
+      "declarations": [
+        {
+          "name": "FleetLeafTokens.host_fiber_equiv",
+          "guard_name": "FleetLeafTokensGuard.host_fiber_equiv_guard"
+        },
+        {
+          "name": "FleetLeafTokens.guest_fiber_equiv",
+          "guard_name": "FleetLeafTokensGuard.guest_fiber_equiv_guard"
+        },
+        {
+          "name": "FleetLeafTokens.token_fiber_card_data",
+          "guard_name": "FleetLeafTokensGuard.token_fiber_card_data_guard"
+        },
+        {
+          "name": "FleetLeafTokens.reconstruct_embeddings",
+          "guard_name": "FleetLeafTokensGuard.reconstruct_embeddings_guard"
+        },
+        {
+          "name": "FleetLeafTokens.h2_token_fibers",
+          "guard_name": "FleetLeafTokensGuard.h2_token_fibers_guard"
+        },
+        {
+          "name": "FleetLeafTokens.h2_output_of_legal_schedule",
+          "guard_name": "FleetLeafTokensGuard.h2_output_of_legal_schedule_guard"
+        }
+      ],
+      "source_review": {
+        "md": {
+          "bytes": 2149,
+          "sha256": "4ff06024365e23e78c8b70f5ca79d04091b14f374bc77d87106215546cde09a5",
+          "git_blob": "1441de0afe9a6de63b94aa92ae6e72e8c9a27752"
+        },
+        "json": {
+          "bytes": 3044,
+          "sha256": "48b07fe0382773a1e16b5ed589ec9aadb7070b1b99e192adfaab712e21dbd198",
+          "git_blob": "5592f3d743f32c92cdd7953068b1e445161f3249"
+        }
+      }
+    },
+    {
+      "id": "host-history",
+      "source_included_separately": false,
+      "source": {
+        "bytes": 7676,
+        "sha256": "1d2d8b8bd4a46bba0700479a36005a1439f2e8a9f63b50debf3e1170ab588817",
+        "git_blob": "972300e3a59c653996bf3642e4f9477beaa931f2"
+      },
+      "original_guard": {
+        "bytes": 7130,
+        "sha256": "6017e0bbb080d2603f9d02ec5224fb735837d37cadb52f27edf615d82038f678",
+        "git_blob": "6fbcb64b2cc7669cb8b85872d6196a011dfd2533"
+      },
+      "declarations": [
+        {
+          "name": "FleetHostHistory.assigned_domain_after_step",
+          "guard_name": "FleetHostHistoryGuard.assigned_domain_after_step_guard"
+        },
+        {
+          "name": "FleetHostHistory.legality_and_injectivity_after_step",
+          "guard_name": "FleetHostHistoryGuard.legality_and_injectivity_after_step_guard"
+        },
+        {
+          "name": "FleetHostHistory.used_destinations_after_step",
+          "guard_name": "FleetHostHistoryGuard.used_destinations_after_step_guard"
+        },
+        {
+          "name": "FleetHostHistory.used_and_chosen_disjoint",
+          "guard_name": "FleetHostHistoryGuard.used_and_chosen_disjoint_guard"
+        },
+        {
+          "name": "FleetHostHistory.restricted_card_increment",
+          "guard_name": "FleetHostHistoryGuard.restricted_card_increment_guard"
+        }
+      ],
+      "source_review": {
+        "md": {
+          "bytes": 2371,
+          "sha256": "d7956a9e64d49aac2b638fc8fd5e7978339dffc09730f706b501841335e8cf75",
+          "git_blob": "bc8f4bee0748220f70a66cef51e023c3127fc34b"
+        },
+        "json": {
+          "bytes": 2225,
+          "sha256": "5ab3bb44aff5068de1c39719f7b9dd89ebbd13c193e21882c68234fe20c759b7",
+          "git_blob": "ffe789ff13b1909f3c120477fbbbe290993b2983"
+        }
+      }
+    },
+    {
+      "id": "concrete-schedule",
+      "source_included_separately": true,
+      "source": {
+        "bytes": 33630,
+        "sha256": "34d33e726ff94b9d4ecade789255471c174d5f7852d0456c0d91f2251033f4ae",
+        "git_blob": "94892af082bbecc257efd94b62e3262d7df645b4"
+      },
+      "original_guard": {
+        "bytes": 9068,
+        "sha256": "7407c734595c853aaa7058bff3e43190bcd93920c64af1736907fc008e01bccb",
+        "git_blob": "6ab246eccfc7b547efbbc6fd1091b1fe12c4e0f1"
+      },
+      "declarations": [
+        {
+          "name": "FleetConcreteHistorySchedule.valid_history_initial",
+          "guard_name": "FleetConcreteHistoryScheduleGuard.valid_history_initial_guard"
+        },
+        {
+          "name": "FleetConcreteHistorySchedule.valid_history_after_step",
+          "guard_name": "FleetConcreteHistoryScheduleGuard.valid_history_after_step_guard"
+        },
+        {
+          "name": "FleetConcreteHistorySchedule.total_destinations_of_valid_history",
+          "guard_name": "FleetConcreteHistoryScheduleGuard.total_destinations_of_valid_history_guard"
+        },
+        {
+          "name": "FleetConcreteHistorySchedule.exists_concrete_history_schedule",
+          "guard_name": "FleetConcreteHistoryScheduleGuard.exists_concrete_history_schedule_guard"
+        }
+      ],
+      "source_review": {
+        "md": {
+          "bytes": 3937,
+          "sha256": "9ebd78a254d1f11a499e44c4424de822d54145fbae5b32c252d7932ec23818a7",
+          "git_blob": "505d4223644b68b4a2c751dfe15499700e0f5b44"
+        },
+        "json": {
+          "bytes": 6260,
+          "sha256": "80e7d5cf3d00792241ddb3b41e8c72520b5617f7c24c8900bb65d6823c241f71",
+          "git_blob": "2f92fca1fe558cc03b7808fec87625d1162246d0"
+        }
+      }
+    }
+  ],
+  "source": {
+    "bytes": 42894,
+    "sha256": "a306a426bddc332e3fc32510b7e774f771d7f3625948c14e4279fe6c4b4f7366",
+    "git_blob": "857408371a2d02dd4fdc91db2dab8d862b4e735f"
+  },
+  "guard": {
+    "bytes": 20362,
+    "sha256": "2e337835e7e0ada0e3e29267af3140b996d0ba3ffff57e12b57850bccf9d2122",
+    "git_blob": "47a2afca6d14aee447e50557f54ec8e38e0b924a"
+  },
+  "assembled": {
+    "bytes": 65415,
+    "sha256": "792c41a81c0d071174cc49f7670c699f5624353cedae5b1b1b298a8d424828e1",
+    "git_blob": "121f6801fa93c024688f29ca067dc082ef6241e9"
+  },
+  "audit_suffix": {
+    "bytes": 2155,
+    "sha256": "1eb1da9f42fb12a3aad3d688fedf7c0f5808aca8f9b16dea0c242297c8aec4b6",
+    "git_blob": "a89648b28e6dd820a9b2809b85e4e24adc4ecb02"
+  },
+  "transformation": "Retain a single import Mathlib header; concatenate component sources after removing only their import lines; concatenate literal guards after removing only standalone axiom-print lines.",
+  "compiler_invocations_by_assembly": 0,
+  "adapter_policy": "pass"
+}

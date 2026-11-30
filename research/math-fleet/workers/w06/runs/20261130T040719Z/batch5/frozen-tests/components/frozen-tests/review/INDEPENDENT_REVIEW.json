@@ -1,0 +1,75 @@
+{
+  "reviewer": "/root/fleet_control",
+  "author": "/root/fleet_w06_w10",
+  "repository": "tharunekam/open-math-agents",
+  "verdict": "PASS_GUARD_TRANSPORT_REPAIR_REVIEW",
+  "kernel_status": "RERUN_PENDING",
+  "actual_failed_run": 46363804420,
+  "actual_helper": "frozen-tests",
+  "actual_log_sha256": "654c0c7107c7c6009f097503e261ce3e970df61b8a8b229056922faffe389bfa",
+  "observed_error_lines": [
+    311,
+    320,
+    340,
+    368
+  ],
+  "old_guard_sha256": "82c98191ba954a8dec3ed81e17ca1d5eeaad177095bdd9798c33d959cc793a1d",
+  "source": {
+    "path": "fleet_w06_w10/continuation/frozen_tests/FrozenTestHistory.lean",
+    "bytes": 13576,
+    "sha256": "79c6c34b347fc27795f32ed18d035457afb5dc22922a0551e3fcf64c93b1cedd"
+  },
+  "guard": {
+    "path": "fleet_w06_w10/continuation/frozen_tests/FrozenTestHistory.guard.lean",
+    "bytes": 9464,
+    "sha256": "deeabeb84518a2d2aafb3d00c5901fe39fabff3a5b365b239a769bd10ce7fde3"
+  },
+  "declarations": {
+    "path": "fleet_w06_w10/continuation/frozen_tests/declarations.json",
+    "bytes": 603,
+    "sha256": "6adfbfda73561c2e325e698ea56ca41913db20ed5dcccee5650ba16e8da18414"
+  },
+  "repair_manifest": {
+    "path": "fleet_w06_w10/continuation/frozen_tests/REPAIR_FROM_46363804420.json",
+    "bytes": 2115,
+    "sha256": "728f0ed06b3bffe16c4ad7416a157fe3c9bb2e5d03b5c6d518ec4834dcb4cfce"
+  },
+  "all_four_literal_statement_headers_byte_identical": true,
+  "source_exactly_equal_actual_failed_run_input": true,
+  "map_equal_actual_request": true,
+  "source_root_references_preserved": true,
+  "proof_review": [
+    {
+      "guards": "restrict_before_unchanged_of_not_lt_guard; restrict_before_assign_of_lt_guard",
+      "finding": "Pointwise congrFun of the source theorem and explicit host-order/equality cases reduce both decision-instance representations to the same values. No theorem is replaced by an assumed equation."
+    },
+    {
+      "guards": "frozen_row_card_increment_guard",
+      "finding": "Pointwise history equalities transport the update/restriction; extensional used/chosen finite-set equalities transport cardinalities; explicit u<v cases align the outer indicator. The fixed test set and all original premises remain unchanged."
+    },
+    {
+      "guards": "frozen_column_weight_increment_guard",
+      "finding": "Pointwise history transports and membership equivalences align each indicator; finite sum_congr preserves arbitrary real label weights. Explicit outer u<v cases retain zero frozen increments."
+    }
+  ],
+  "statement_weakening": false,
+  "ordinary_math_review_remains_applicable": true,
+  "prior_math_review": {
+    "path": "fleet_control/continuation/frozen_history_review/INDEPENDENT_REVIEW.json",
+    "bytes": 4961,
+    "sha256": "3d98adf2056df670afbc7d3ff76e9f72fed965cb7bb317068d5430626046e563"
+  },
+  "adapter_policy": "PASS",
+  "assembled_sha256": "a9374bf69c01467c12dad9c4e85543271a96ee2ffafe67faa8ee27ee271359ae",
+  "expected_paired_axiom_reports": 8,
+  "definite_remaining_source_defects": [],
+  "compiler_invocations": 0,
+  "tests_rerun": 0,
+  "remote_mutations": 0,
+  "author_files_modified": false,
+  "limits": [
+    "The prior rejected module is still rejected. Clean source reports do not give partial acceptance.",
+    "This review establishes source consistency of the transport repairs; actual elaboration and all eight paired reports require a successful rerun."
+  ],
+  "report_markdown_sha256": "9512ed800dd00009ff631c2ac8751f0f7c79f218bd9fe57199c2ce3b8d59d5ff"
+}

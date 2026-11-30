@@ -1,0 +1,116 @@
+{
+  "reviewer": "/root/fleet_control",
+  "author": "/root/fleet_w01_w05",
+  "repository": "tharunekam/open-math-agents",
+  "verdict": "PASS_SOURCE_MATHEMATICS_AND_BINDING",
+  "kernel_status": "UNCOMPILED",
+  "files": {
+    "H2LocalHostPool.append.lean": {
+      "path": "fleet_w01_w05/h2-local-host-pool-continuation/H2LocalHostPool.append.lean",
+      "bytes": 9258,
+      "sha256": "f07600b51fa7322d0d8e0d46b19e962a8973601548df965d4300f71aed6c76d9",
+      "git_blob": "03f0a90904431d66017b7dc45d9f37c2b2af083b"
+    },
+    "H2LocalHostPool.lean": {
+      "path": "fleet_w01_w05/h2-local-host-pool-continuation/H2LocalHostPool.lean",
+      "bytes": 98250,
+      "sha256": "db4d1f0d1236e48a644005e8b09b115d4b31d9abb823b42e7dbbe1138d73563d",
+      "git_blob": "99b33a3e44ac0e9c1618cb132460d59e2f789d2e"
+    },
+    "H2LocalHostPool.guard.lean": {
+      "path": "fleet_w01_w05/h2-local-host-pool-continuation/H2LocalHostPool.guard.lean",
+      "bytes": 2470,
+      "sha256": "41294d4b16d0af82832249303bc1b2c6fe28fabf6df74b10abc647a7204b8df3",
+      "git_blob": "78395b7c88ff62e1dae5786aa6144d190a8c66f0"
+    },
+    "declarations.json": {
+      "path": "fleet_w01_w05/h2-local-host-pool-continuation/declarations.json",
+      "bytes": 124,
+      "sha256": "9490021d4486e695ceee3a15ce3830a4a62f284751d1dd739413b60cd18d0a72",
+      "git_blob": "553e7a1e33a592058f30150e981047cf15db3e98"
+    },
+    "DEPENDENCIES.json": {
+      "path": "fleet_w01_w05/h2-local-host-pool-continuation/DEPENDENCIES.json",
+      "bytes": 994,
+      "sha256": "bcd56df5ea580004c8ef0fe415407701c935423bb8b59d2e5d32a86f855147d7",
+      "git_blob": "198d9cf3ecbc8f30d4f239365ce068a09f62b0e4"
+    },
+    "SOURCE_FREEZE.json": {
+      "path": "fleet_w01_w05/h2-local-host-pool-continuation/SOURCE_FREEZE.json",
+      "bytes": 1642,
+      "sha256": "62c3cc236beabe57ecef3705804318df0b9a0ca95a82f3e04bd05a6acd1d9985",
+      "git_blob": "ff1bb2d8d98512bcf920c2ba47ceb38a3257833b"
+    }
+  },
+  "original_target": {
+    "repository": "tharunekam/open-math-agents",
+    "commit": "528f38f78a24a16b211dc1bb4b27fe3e1b376221",
+    "path": "reductions/Erdos743.erdos_743.variants.almost_linear_degree.R2.H1.R1.lean",
+    "git_blob": "66668b714da69477fcc672afcba8906d04f32be6",
+    "sha256": "c48dd0360c7c6aa379fc0ce1ba091437ce5b97e0afbf563721346a3229f00328",
+    "independently_refetched_for_this_review": true
+  },
+  "dependency_bindings": [
+    {
+      "path": "fleet_w01_w05/h2-residual-pool-continuation/ResidualLabelledMatchingPool.lean",
+      "sha256": "a321a39dc59c6616b6c1bf449f05d8f546f27b7c8ba4febb9da2572e8f849710",
+      "bytes": 72998,
+      "transformation": "none"
+    },
+    {
+      "path": "fleet_w01_w05/h2-allowed-incidence-continuation/AllowedIncidenceCounts.lean",
+      "sha256": "6d99cb05fea86c096a54b1be2eacd30eb10375fc4bc43f900c924b96038cb016",
+      "bytes": 16005,
+      "transformation": "Only one leading import Mathlib line removed"
+    }
+  ],
+  "mathematical_checks": [
+    {
+      "aspect": "Original domain and structural premises",
+      "verdict": "PASS",
+      "finding": "The guest domain is Set.Icc 2 n, leaves are the literal omitted-leaf subtypes, and the six structural premises preserve original Nat.card weights, near targets and conditional hypotheses."
+    },
+    {
+      "aspect": "Actual side balance and positivity",
+      "verdict": "PASS",
+      "finding": "Token total cardinality and the destination-subtype bijection give equal actual side sizes. The chosen u proves n>0; \u03bc,p>0 imply m>0, p\u2264\u03bc/4096\u22641/4096 implies p<1, and the lower near-size bound yields a real token. Its fiber cap gives W\u22650 without a d/log sign assumption."
+    },
+    {
+      "aspect": "Conditional row and codegree premises",
+      "verdict": "PASS",
+      "finding": "Each actual token witnesses positive weight at its host; both witnesses are supplied to distinct-guest codegree control. No positivity is asserted for an empty guest fiber."
+    },
+    {
+      "aspect": "Column and deletion counts",
+      "verdict": "PASS",
+      "finding": "H5 is invoked only at destinations in D(u). The exact initial column count is the eligible fiber sum; the lost column retains both y\u2208A(k) and y\u2208used(k). The row loss is the literal D(u)\u2229A(k)\u2229used(k) cardinality."
+    },
+    {
+      "aspect": "Residual pool application and conclusion",
+      "verdict": "PASS",
+      "finding": "All quantitative premises, balanced sides, fiber cap, degree/codegree and actual loss premises match the reviewed residual theorem. The relation R\u2032 is precisely allowed and unused. The result gives actual bijections, nonempty prescribed pool size, endpoint multiplicity\u22641 and reciprocal frequency."
+    }
+  ],
+  "literal_guard_header_byte_identical": true,
+  "assembly_exact": true,
+  "normalized_guard_sha256": "bf5acefa53385413ce68aaf49e6b8a23590b62d49d1768f9b60b3365298f7c48",
+  "normalized_guard_bytes": 2365,
+  "guard_normalization": "Only the two standalone axiom-print lines removed; every other byte preserved",
+  "assembled_sha256": "dcbdcaa017763761f268ff7d4d7c564182826e43f5e7ebb41a754643177346e0",
+  "assembled_bytes": 100738,
+  "audit_suffix_sha256": "4edc0fa0c446aee2bc3fc4caa9a762b6e564bbc719c5abb44c9570cada985182",
+  "expected_paired_axiom_reports": 2,
+  "adapter_policy": "PASS",
+  "definite_remaining_source_defects": [],
+  "limits": [
+    "This proves a local availability interface conditional on the two exact history loss bounds; it does not establish those bounds globally.",
+    "The first six original H2 structural assumptions are preserved, while their numerical scale consequences are explicit helper premises.",
+    "The new wrapper and pending dependencies require successful actual Lean compilation and paired axiom auditing; source review gives no kernel acceptance.",
+    "No original H2 conclusion or completed schedule is assumed or established by this isolated wrapper."
+  ],
+  "compiler_invocations": 0,
+  "tests_rerun": 0,
+  "remote_mutations": 0,
+  "author_files_modified": false,
+  "report_markdown_sha256": "368c6f626567f5b991b8f4cc31c18bd1911c965c45c2eb8a4fc440b7ca39612b"
+}

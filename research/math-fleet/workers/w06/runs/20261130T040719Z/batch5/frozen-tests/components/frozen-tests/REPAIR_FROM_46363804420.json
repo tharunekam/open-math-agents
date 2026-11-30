@@ -1,0 +1,34 @@
+{
+  "schema_version": 1,
+  "revision": 3,
+  "repository": "tharunekam/open-math-agents",
+  "prior_run_id": "46363804420",
+  "prior_compile_log_sha256": "654c0c7107c7c6009f097503e261ce3e970df61b8a8b229056922faffe389bfa",
+  "prior_guard_sha256": "82c98191ba954a8dec3ed81e17ca1d5eeaad177095bdd9798c33d959cc793a1d",
+  "source_sha256": "79c6c34b347fc27795f32ed18d035457afb5dc22922a0551e3fcf64c93b1cedd",
+  "repaired_guard_sha256": "deeabeb84518a2d2aafb3d00c5901fe39fabff3a5b365b239a769bd10ce7fde3",
+  "declaration_map_sha256": "6adfbfda73561c2e325e698ea56ca41913db20ed5dcccee5650ba16e8da18414",
+  "source_bytes_unchanged": true,
+  "all_four_literal_guard_headers_byte_identical": true,
+  "observed_error_sites": [
+    311,
+    320,
+    340,
+    368
+  ],
+  "proof_repairs": [
+    "First two guards: function extensionality, congrFun of the source theorem, and explicit comparison/equality cases make each definition fully applied and erase decision-instance differences.",
+    "Row guard: pointwise old/new restricted-history equalities, finite-set membership extensionality, and cardinal transport connect the source statement to the literal filter/intersection counts.",
+    "Column guard: the same history equalities, explicit used/chosen membership equivalences, and membership case splits transport each weighted indicator before finite-sum congruence.",
+    "Both load guards split u < v explicitly at the final transport so the outer frozen conditional also does not rely on decision-instance definitional equality."
+  ],
+  "original_source_axiom_reports": "all four source reports use only allowed axioms; prior combined helper rejected because all four guards failed",
+  "repaired_kernel_status": "UNCOMPILED_RERUN_REQUIRED",
+  "independent_review_status": "REQUESTED_AFTER_THIS_FREEZE",
+  "pure_adapter_policy": "PASS",
+  "assembled_sha256": "a9374bf69c01467c12dad9c4e85543271a96ee2ffafe67faa8ee27ee271359ae",
+  "axiom_commands_sha256": "80f9c965979e0a5205ddf082dba1ebd2049bf873adf3b61c7b94085b840f89ee",
+  "expected_reports": 8,
+  "compiler_invoked_by_repair_author": false,
+  "remote_actions_by_author": []
+}

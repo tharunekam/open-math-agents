@@ -1,0 +1,78 @@
+{
+  "schema_version": 1,
+  "repository": "tharunekam/open-math-agents",
+  "purpose": "four complementary frozen-test history helper statements",
+  "kernel_status": "UNCOMPILED",
+  "independent_review_status": "REQUESTED_AFTER_THIS_FREEZE",
+  "base": {
+    "path": "session-local/continuation/h2-history/HostHistory.lean",
+    "sha256": "1d2d8b8bd4a46bba0700479a36005a1439f2e8a9f63b50debf3e1170ab588817",
+    "bytes": 7676,
+    "kernel_status_at_freeze": "awaiting_batch_3"
+  },
+  "assembly": "FrozenTestHistory.lean = exact frozen HostHistory.lean bytes + one newline + FrozenTestHistory.append.lean bytes",
+  "preserved_base_bytes": true,
+  "guard_normalization": "none; author guard contains no print commands",
+  "pure_adapter_source_policy": "PASS",
+  "compiler_invoked": false,
+  "remote_actions_by_author": [],
+  "declarations": [
+    {
+      "name": "FleetFrozenTests.restrict_before_unchanged_of_not_lt",
+      "guard_name": "FleetFrozenTestsGuard.restrict_before_unchanged_of_not_lt_guard"
+    },
+    {
+      "name": "FleetFrozenTests.restrict_before_assign_of_lt",
+      "guard_name": "FleetFrozenTestsGuard.restrict_before_assign_of_lt_guard"
+    },
+    {
+      "name": "FleetFrozenTests.frozen_row_card_increment",
+      "guard_name": "FleetFrozenTestsGuard.frozen_row_card_increment_guard"
+    },
+    {
+      "name": "FleetFrozenTests.frozen_column_weight_increment",
+      "guard_name": "FleetFrozenTestsGuard.frozen_column_weight_increment_guard"
+    }
+  ],
+  "source_declaration_count": 4,
+  "expected_paired_axiom_reports": 8,
+  "files": {
+    "FrozenTestHistory.append.lean": {
+      "bytes": 5899,
+      "sha256": "c4e35cf91c44e4788ce5c056f97998414c4b43833a5cdba25c31a571d915a3bf"
+    },
+    "FrozenTestHistory.lean": {
+      "bytes": 13576,
+      "sha256": "79c6c34b347fc27795f32ed18d035457afb5dc22922a0551e3fcf64c93b1cedd"
+    },
+    "FrozenTestHistory.guard.lean": {
+      "bytes": 3936,
+      "sha256": "6f2c20c84343559390e21ffccb21bea1c60e91655888fb318f46105ca86d98cf"
+    },
+    "declarations.json": {
+      "bytes": 603,
+      "sha256": "6adfbfda73561c2e325e698ea56ca41913db20ed5dcccee5650ba16e8da18414"
+    },
+    "verifier-input/source.lean": {
+      "bytes": 13576,
+      "sha256": "79c6c34b347fc27795f32ed18d035457afb5dc22922a0551e3fcf64c93b1cedd"
+    },
+    "verifier-input/guard.lean": {
+      "bytes": 3936,
+      "sha256": "6f2c20c84343559390e21ffccb21bea1c60e91655888fb318f46105ca86d98cf"
+    },
+    "verifier-input/declarations.json": {
+      "bytes": 603,
+      "sha256": "6adfbfda73561c2e325e698ea56ca41913db20ed5dcccee5650ba16e8da18414"
+    },
+    "verifier-input/assembled.lean": {
+      "bytes": 18108,
+      "sha256": "c5717c154da23534d4dd81f9f862d6d1a5827a4285959a16473d516d780eefd8"
+    },
+    "verifier-input/axiom-commands.lean": {
+      "bytes": 592,
+      "sha256": "80f9c965979e0a5205ddf082dba1ebd2049bf873adf3b61c7b94085b840f89ee"
+    }
+  },
+  "scope": "strict before-host restriction; exact row and weighted column updates; no existence of a full schedule or H2 conclusion"
+}

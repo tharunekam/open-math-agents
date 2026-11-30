@@ -1,0 +1,46 @@
+--- before/LeafTokenReconstruction.lean
++++ after/LeafTokenReconstruction.lean
+@@ -151,7 +151,7 @@
+     (∀ u (Q : Finset
+       {t : (Σ k : Set.Icc 2 n, {v : Fin k // v ∉ C k}) // host t.1 t.2 = u}) k,
+       (Q.filter fun t => t.val.1 = k).card ≤ w u k) ∧
+-    (∀ k (x : {v : Fin k // v ∉ C k}), 0 < w (host k x) k) := by
++    (∀ (k : Set.Icc 2 n) (x : {v : Fin k // v ∉ C k}), 0 < w (host k x) k) := by
+   classical
+   exact token_fiber_card_data (fun k : Set.Icc 2 n => {v : Fin k // v ∉ C k}) host
+ 
+@@ -165,9 +165,9 @@
+     (hlocal : ∀ u, Function.Injective
+       (fun t : {token : (Σ k : Set.Icc 2 n, {v : Fin k // v ∉ C k}) //
+         host token.1 token.2 = u} => dest t.val))
+-    (hallowed : ∀ k (x : {v : Fin k // v ∉ C k}),
++    (hallowed : ∀ (k : Set.Icc 2 n) (x : {v : Fin k // v ∉ C k}),
+       dest ⟨k, x⟩ ∈ D (host k x) ∩ A k)
+-    (hfresh : ∀ k (x y : {v : Fin k // v ∉ C k}), host k x < host k y →
++    (hfresh : ∀ (k : Set.Icc 2 n) (x y : {v : Fin k // v ∉ C k}), host k x < host k y →
+       dest ⟨k, x⟩ ≠ dest ⟨k, y⟩) :
+     ∃ g : (k : Set.Icc 2 n) → {v : Fin k // v ∉ C k} ↪ Fin n,
+       (∀ k x, g k x ∈ D (host k x) ∩ A k) ∧
+--- before/LeafTokenReconstructionGuard.lean
++++ after/LeafTokenReconstructionGuard.lean
+@@ -62,7 +62,7 @@
+     (∀ u (Q : Finset
+       {t : (Σ k : Set.Icc 2 n, {v : Fin k // v ∉ C k}) // host t.1 t.2 = u}) k,
+       (Q.filter fun t => t.val.1 = k).card ≤ w u k) ∧
+-    (∀ k (x : {v : Fin k // v ∉ C k}), 0 < w (host k x) k) :=
++    (∀ (k : Set.Icc 2 n) (x : {v : Fin k // v ∉ C k}), 0 < w (host k x) k) :=
+   _root_.FleetLeafTokens.h2_token_fibers n C host
+ 
+ theorem h2_output_of_legal_schedule_guard (n : ℕ)
+@@ -73,9 +73,9 @@
+     (hlocal : ∀ u, Function.Injective
+       (fun t : {token : (Σ k : Set.Icc 2 n, {v : Fin k // v ∉ C k}) //
+         host token.1 token.2 = u} => dest t.val))
+-    (hallowed : ∀ k (x : {v : Fin k // v ∉ C k}),
++    (hallowed : ∀ (k : Set.Icc 2 n) (x : {v : Fin k // v ∉ C k}),
+       dest ⟨k, x⟩ ∈ D (host k x) ∩ A k)
+-    (hfresh : ∀ k (x y : {v : Fin k // v ∉ C k}), host k x < host k y →
++    (hfresh : ∀ (k : Set.Icc 2 n) (x y : {v : Fin k // v ∉ C k}), host k x < host k y →
+       dest ⟨k, x⟩ ≠ dest ⟨k, y⟩) :
+     ∃ g : (k : Set.Icc 2 n) → {v : Fin k // v ∉ C k} ↪ Fin n,
+       (∀ k x, g k x ∈ D (host k x) ∩ A k) ∧

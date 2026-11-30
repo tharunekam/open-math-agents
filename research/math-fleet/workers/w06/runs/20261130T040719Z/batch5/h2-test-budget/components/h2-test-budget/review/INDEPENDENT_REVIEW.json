@@ -1,0 +1,68 @@
+{
+  "schema_version": 1,
+  "repository": "tharunekam/open-math-agents",
+  "author": "root",
+  "reviewer": "fleet_w06_w10",
+  "verdict": "PASS",
+  "mathematical_review": "PASS",
+  "literal_guard_review": "PASS",
+  "source_api_review": "PASS_NO_DEFINITE_DEFECT_FOUND",
+  "kernel_status": "UNCOMPILED",
+  "files": {
+    "H2TestBudget.lean": {
+      "path": "session-local/continuation/h2-test-budget/H2TestBudget.lean",
+      "bytes": 23617,
+      "sha256": "0bfcce8b21139b64cf0c2d84cd5bd9c39ae64874119ffdb0722da391c9a6ad03"
+    },
+    "H2TestBudget.append.lean": {
+      "path": "session-local/continuation/h2-test-budget/H2TestBudget.append.lean",
+      "bytes": 4718,
+      "sha256": "aec19eb00c5a59849b4f622d1ae2818c50d207c0a7d501ec99e34c2161eadb41"
+    },
+    "H2TestBudget.guard.lean": {
+      "path": "session-local/continuation/h2-test-budget/H2TestBudget.guard.lean",
+      "bytes": 2366,
+      "sha256": "5d7bc79cc736779af99cd0313c3d4a84fcaacb830a95df5aec50136018f5f663"
+    },
+    "declarations.json": {
+      "path": "session-local/continuation/h2-test-budget/declarations.json",
+      "bytes": 420,
+      "sha256": "fb729e96551ed683f78c8324a2085d0ad3621d48c8b0cc17540156df347df100"
+    }
+  },
+  "dependency_sha256s": {
+    "potential": "17244f225fa92ff7a2150c0356114f54fe948e4bd5f65d7f7834d6bb275c75e2",
+    "budget": "03a3d8991235fbdc9d9839d2aedc7be8c2cb43f14b3614c9c38a2b1f42d840cd"
+  },
+  "exact_dependency_assembly": {
+    "potential_prefix_byte_identical": true,
+    "budget_only_duplicate_import_removed": true,
+    "separator_newlines_before_budget": 2,
+    "separator_newlines_after_budget": 2,
+    "append_suffix_byte_identical": true
+  },
+  "literal_header_bindings": {
+    "test_card_le": "Exact Test-abbreviation expansion; whitespace ignored",
+    "loads_below_deletion_budget": "Exact Test-abbreviation expansion; whitespace ignored",
+    "row_column_losses_below_budget": "Exact Test-abbreviation expansion; whitespace ignored"
+  },
+  "mathematical_findings": [
+    "Guest map k -> k.val - 1 lands in Fin n and is injective because 2 <= k.val <= n; works also when the interval is empty.",
+    "The actual row/column sum type has cardinal n*card(Icc 2 n)+n*n <= 2*n^2; no omitted test family.",
+    "For n >= 2, scale W and C=2*n^2 are positive. The checked potential bound plus the checked strict budget margin yields load < mu^2*p*n/256, equal to the stated mu^2*(p*n/2)/128.",
+    "No credit nonnegativity or mu upper bound is needed at this bridge because the checked numerical lemma only requires the stated upper credit bound and positive mu,p,n.",
+    "The concrete row load is the exact triple intersection; the column load preserves y in D u and y in A k together with used-set membership. Used sets can be frozen independently per host."
+  ],
+  "api_review": [
+    "Fintype.card_le_of_injective and card_sum/card_prod/card_fin match the finite maps and product/sum types.",
+    "The checked load_le_of_potential_bound and load_budget_margin_of_logarithmic_scale arguments, scale, and constants match exactly.",
+    "Finset.univ/Fintype sum elaboration and the final ring identity are coherent; actual compilation remains required."
+  ],
+  "adapter_policy": "PASS",
+  "assembled_sha256": "288b7a0c5bae51a0ec1468bc4f4161feac0071a5b7458b20588d93c1cfec2477",
+  "axiom_commands_sha256": "262afb7122f45a52b2ff9d2174ac3b04f182c0f9918718fa23782b608ac14cc0",
+  "expected_reports": 6,
+  "fixes_requested": [],
+  "compiler_invoked_by_reviewer": false,
+  "remote_actions_by_reviewer": []
+}

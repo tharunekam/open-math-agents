@@ -1,0 +1,71 @@
+{
+  "id": "h2-test-budget",
+  "status": "independent_source_reviews_pass_kernel_uncompiled",
+  "source_declarations": 3,
+  "expected_axiom_reports": 6,
+  "components": [
+    {
+      "id": "h2-test-budget",
+      "source_included_separately": true,
+      "source": {
+        "bytes": 23617,
+        "sha256": "0bfcce8b21139b64cf0c2d84cd5bd9c39ae64874119ffdb0722da391c9a6ad03",
+        "git_blob": "2bb8c89406f11ed8ee17a59f6e84f7733868e1b9"
+      },
+      "original_guard": {
+        "bytes": 2366,
+        "sha256": "5d7bc79cc736779af99cd0313c3d4a84fcaacb830a95df5aec50136018f5f663",
+        "git_blob": "53dd60812a6c046ccc477fee3aa1eac6d21a613b"
+      },
+      "declarations": [
+        {
+          "name": "FleetH2TestBudget.test_card_le",
+          "guard_name": "FleetH2TestBudgetGuard.test_card_le_guard"
+        },
+        {
+          "name": "FleetH2TestBudget.loads_below_deletion_budget",
+          "guard_name": "FleetH2TestBudgetGuard.loads_below_deletion_budget_guard"
+        },
+        {
+          "name": "FleetH2TestBudget.row_column_losses_below_budget",
+          "guard_name": "FleetH2TestBudgetGuard.row_column_losses_below_budget_guard"
+        }
+      ],
+      "source_review": {
+        "md": {
+          "bytes": 2838,
+          "sha256": "8a57ab92782952338d771cd33fe08b120f22674a4ca6619cbd279e12aeb95319",
+          "git_blob": "50b4c5db8b36e07ea5156f207e3ae821c3e655a6"
+        },
+        "json": {
+          "bytes": 3585,
+          "sha256": "e625f0335637dd6641301c006c854617f40dcc443b828f342f607c453820c0db",
+          "git_blob": "9366b783294cdca22518376f809cc2ae1533ac24"
+        }
+      }
+    }
+  ],
+  "source": {
+    "bytes": 23617,
+    "sha256": "0bfcce8b21139b64cf0c2d84cd5bd9c39ae64874119ffdb0722da391c9a6ad03",
+    "git_blob": "2bb8c89406f11ed8ee17a59f6e84f7733868e1b9"
+  },
+  "guard": {
+    "bytes": 2366,
+    "sha256": "5d7bc79cc736779af99cd0313c3d4a84fcaacb830a95df5aec50136018f5f663",
+    "git_blob": "53dd60812a6c046ccc477fee3aa1eac6d21a613b"
+  },
+  "assembled": {
+    "bytes": 26398,
+    "sha256": "288b7a0c5bae51a0ec1468bc4f4161feac0071a5b7458b20588d93c1cfec2477",
+    "git_blob": "48d16695acf19652bfb963a47a1fb078e5abefc6"
+  },
+  "audit_suffix": {
+    "bytes": 411,
+    "sha256": "262afb7122f45a52b2ff9d2174ac3b04f182c0f9918718fa23782b608ac14cc0",
+    "git_blob": "19b37bb61610dd5317511482cd15e480464640dd"
+  },
+  "transformation": "Preserve the single reviewed source byte for byte; remove only standalone guard axiom-print lines.",
+  "compiler_invocations_by_assembly": 0,
+  "adapter_policy": "pass"
+}

@@ -1,0 +1,54 @@
+{
+  "reviewer": "/root/fleet_control",
+  "author": "/root/fleet_w01_w05",
+  "repository": "tharunekam/open-math-agents",
+  "verdict": "PASS_NARROW_SOURCE_REPAIR_REVIEW",
+  "kernel_status": "RERUN_PENDING",
+  "actual_failed_run": 46363804420,
+  "actual_failed_helper": "leaf-history",
+  "actual_diagnostic_lines": [
+    157,
+    178
+  ],
+  "actual_log_sha256": "9de867290ed64fe3af4b942bebaaf771d80cb7a55c4526219b38e5c86202dbf3",
+  "previous_source_sha256": "5f4bb76e6045d567f2754f1fb72dfcca94e5fdee6ea95e82beeb11ca4c91e940",
+  "source": {
+    "path": "fleet_w01_w05/h2-token-continuation/LeafTokenReconstruction.lean",
+    "bytes": 9276,
+    "sha256": "262118ffcdb4414e9eb4628738221decd052f0785e527339176e687642dba3c1"
+  },
+  "guard": {
+    "path": "fleet_w01_w05/h2-token-continuation/LeafTokenReconstructionGuard.lean",
+    "bytes": 4834,
+    "sha256": "c701885799bf093db65c6f125a609a4b56d135ef7580b58d7245d58752509da8"
+  },
+  "declarations": {
+    "path": "fleet_w01_w05/h2-token-continuation/declarations.json",
+    "bytes": 773,
+    "sha256": "a21b79dd8972f4e2d46a9752fb2a3cefb54eb3ec388acf274ea1e22aa08dad30"
+  },
+  "repair_diff": {
+    "path": "fleet_w01_w05/h2-token-continuation/REPAIR_FROM_46363804420.diff",
+    "bytes": 2174,
+    "sha256": "9f2dad42febea40cfb877e7727324a86bfcfda973293624a4d021e4737aa0e57"
+  },
+  "edits": [
+    "In h2_token_fibers, reuse the generic total, guest and positive-weight fields and prove the concrete subset-filter cardinality field directly via subset of the full label fiber, card_le_card and the exact guest-fiber identity.",
+    "In h2_output_of_legal_schedule, destruct the actual Sigma token and normalize Finset.mem_inter for both the generic input and concrete conclusion, avoiding incompatible native/classical intersection decision instances."
+  ],
+  "reasoning": "Both edits preserve the exact dependent H2 domain and all public statements. The first replaces only an instance-sensitive packaged application with a direct finite-subset bound; its full-fiber cardinality still comes from the existing generic equivalence. The other transports membership through its logical conjunction in both directions, preserving the two set-membership facts and the reconstructed embeddings. The two equivalence definitions and the first two public theorem bodies are byte-identical. The literal guard and declaration map are unchanged.",
+  "public_statement_headers_byte_identical": true,
+  "raw_guard_bytes_unchanged": true,
+  "declaration_map_unchanged": true,
+  "mathematical_hypothesis_weakening": false,
+  "adapter_policy": "PASS",
+  "assembled_sha256": "6097e4160bf45298d58c8f55c9a90439f2b92c9ca80f323b1fa9b589b0eadce6",
+  "normalized_guard_sha256": "7e628b0865fb532f9cf18386aefc96d15ef2f9277e0a16b3f8b912c935aae9e0",
+  "expected_axiom_reports": 12,
+  "definite_remaining_source_defects": [],
+  "compiler_invocations": 0,
+  "tests_rerun": 0,
+  "remote_mutations": 0,
+  "author_files_modified": false,
+  "report_markdown_sha256": "4ff06024365e23e78c8b70f5ca79d04091b14f374bc77d87106215546cde09a5"
+}
