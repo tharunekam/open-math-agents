@@ -1,0 +1,166 @@
+{
+  "schema_version": 1,
+  "created_at_utc": "2026-11-30T03:03:42.897717+00:00",
+  "artifact_kind": "abstract_route_obstruction",
+  "stage": "kernel_checked",
+  "source": "SymmetricBlockCountermodel.lean",
+  "source_sha256": "69d015330a6a4dd2e1b1d1fcdf26329fd904118eb6eb81de72adeabae2289f21",
+  "main_declaration": "Research.BlockCountermodel.arbitrarily_large_obstruction",
+  "verified_result": "For every M,N, arbitrarily large symmetric finite relations have the stated small normalized overlap and incidence bounds but fail uniform popularity after every deletion of at most half the vertex universe.",
+  "quantifiers": {
+    "M": "arbitrary natural",
+    "N": "arbitrary natural",
+    "k": "at least 2 and N",
+    "r": "k^3",
+    "n": "2*r*k, at least N",
+    "common_neighbor_domain": "full vertex universe",
+    "partner_domain": "Good, including self"
+  },
+  "runtime": {
+    "lean": "4.33.1",
+    "lean_commit": "819816b2e0a3bf405af45ae5c7af2491d8f5bee6",
+    "mathlib_commit": "0df444a360eaa60ab8c11dca51a86af692955474",
+    "formal_conjectures_host_commit": "9097e2f90e66d2f6244209cb1c07f7120d17ec53",
+    "mode": "pure Lean, shared runtime lock, one thread"
+  },
+  "author_check": {
+    "exit_code": 0,
+    "metadata": "SymmetricBlockCountermodel.verification.json",
+    "log": "SymmetricBlockCountermodel.axioms.log",
+    "source_unchanged": true
+  },
+  "independent_review": {
+    "reviewer": "eligible_sequence_target",
+    "source_review": "pass",
+    "mathematical_review": "pass",
+    "statement_guards": 15,
+    "kernel_exit_code": 0,
+    "kernel_finished_at_utc": "2026-11-30T02:59:06.533770+00:00",
+    "first_invocation_passed": true,
+    "source_unchanged": true,
+    "metadata": "../block-countermodel-review/REVIEW.json",
+    "kernel_metadata": "../block-countermodel-review/independent-kernel-check.json",
+    "kernel_log": "../block-countermodel-review/independent-kernel-check.log"
+  },
+  "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "sorryAx": false,
+  "source_policy_audit": {
+    "forbidden_proof_tokens": [],
+    "unicode_format_controls": [],
+    "author_and_reviewer_prefixes_exact": true
+  },
+  "official_catalog_checker": "not_applicable_not_invoked",
+  "catalog_completion": false,
+  "geometric_refutation": false,
+  "planar_realization": false,
+  "new_submission": false,
+  "novelty_claim": false,
+  "motivation_target": "Erdos101.erdos_101.R1.H2.R1.H1.R2.H1",
+  "next_geometric_gate": "A theorem for the actual bounded-degree curve family controlling parameter multiplicity of shared components after a valid exceptional-set deletion.",
+  "evidence_files": [
+    {
+      "path": "block-countermodel/SymmetricBlockCountermodel.lean",
+      "sha256": "69d015330a6a4dd2e1b1d1fcdf26329fd904118eb6eb81de72adeabae2289f21",
+      "bytes": 20226
+    },
+    {
+      "path": "block-countermodel/SOURCE-FREEZE.json",
+      "sha256": "3740ca7bf56cea54d13a6f2f4f0f327d864423050630793191d24e8d221f13a1",
+      "bytes": 1631
+    },
+    {
+      "path": "block-countermodel/SPEC.md",
+      "sha256": "61723fa0ccfb344706f767816adb92f7fa6a9ab4273ab5e2aea6089b49e5bea3",
+      "bytes": 5549
+    },
+    {
+      "path": "block-countermodel/README.md",
+      "sha256": "325fda47c290e335be7ac2ba0f4bbb19b7a0d755dc0593425b417a6bd050d471",
+      "bytes": 9755
+    },
+    {
+      "path": "block-countermodel/SymmetricBlockCountermodelAudit.lean",
+      "sha256": "ff19f95cb6387e597caeebd173ef3263a5bec966bcfa225474d8b083ef4536ff",
+      "bytes": 21150
+    },
+    {
+      "path": "block-countermodel/SymmetricBlockCountermodel.verification.json",
+      "sha256": "88192216164fb6a278d054b29f7019358e0ffc40ff1019613c85b792795e6927",
+      "bytes": 1648
+    },
+    {
+      "path": "block-countermodel/SymmetricBlockCountermodel.axioms.log",
+      "sha256": "6842c1c2476531218b4fa170fc3f997b8b0a0d9132ea0984fd25b0862be295e9",
+      "bytes": 1439
+    },
+    {
+      "path": "block-countermodel/attempt-06.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    {
+      "path": "block-countermodel/GenericPopularityBound.lean",
+      "sha256": "fee24e618b0ef7c4a9a450b459469c7c5f83de027e16e8f03c48b17934704879",
+      "bytes": 3013
+    },
+    {
+      "path": "block-countermodel/GenericPopularityBound.check.log",
+      "sha256": "da0c6ec7f171aebb19b3b75279e043467364437a253cbdd3217bda34a3df8b41",
+      "bytes": 128
+    },
+    {
+      "path": "block-countermodel/GenericPopularityBound.verification.json",
+      "sha256": "edc69b2ced32e539bd50edf27ffad773d7834abd1b5a13e6d18a4da8616894b8",
+      "bytes": 2219
+    },
+    {
+      "path": "block-countermodel/ParameterBounds.lean",
+      "sha256": "2e557e98d24927f9cc70a1fa054c74d1379454ec167d11f2e480339f31de0097",
+      "bytes": 1853
+    },
+    {
+      "path": "block-countermodel/parameter-bounds-check.json",
+      "sha256": "d04cf3781df011a7c4335c9b2c31a8857bf742f88328bf415a074a89acef4a68",
+      "bytes": 523
+    },
+    {
+      "path": "block-countermodel/parameter-bounds-check.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    {
+      "path": "block-countermodel-review/REVIEW.md",
+      "sha256": "a667ed1f57e0d53a03d53a3df96a3d347346880f626340558cc538b29cab6852",
+      "bytes": 11722
+    },
+    {
+      "path": "block-countermodel-review/REVIEW.json",
+      "sha256": "9aac12551e3ad065329943849159dc66ea92b2ae2c814cf7a15021eb467ca3f3",
+      "bytes": 4433
+    },
+    {
+      "path": "block-countermodel-review/IndependentGuards.appendix.lean",
+      "sha256": "912c0b7856701c89124f0643f63723c64904106676c1da52fb1c44fe3580e457",
+      "bytes": 8974
+    },
+    {
+      "path": "block-countermodel-review/SymmetricBlockCountermodelIndependentAudit.lean",
+      "sha256": "d5ca945236e1ade143767fc08079a332cd648ed41a8a129d2aabdb01e6cf5647",
+      "bytes": 29200
+    },
+    {
+      "path": "block-countermodel-review/independent-kernel-check.json",
+      "sha256": "695b25dbfd7a63fbb9bc955a677d2b7f174f68abe124574de2f5c443e8b367de",
+      "bytes": 4299
+    },
+    {
+      "path": "block-countermodel-review/independent-kernel-check.log",
+      "sha256": "66780d3ba5e3675ca51cd65dbe0ef784410de3e2394e4e4a6260aaa42207efba",
+      "bytes": 1650
+    }
+  ]
+}

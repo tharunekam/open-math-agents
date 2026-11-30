@@ -1,0 +1,87 @@
+{
+  "schema_version": 1,
+  "reviewer": "eligible_sequence_target",
+  "status": "independently_kernel_checked",
+  "mathematical_review": "pass",
+  "final_certificate_source_review": "pass",
+  "independent_kernel_run": "pass",
+  "scope": "Abstract finite countermodel to a counting-plus-symmetries implication; no geometric H1 or catalog completion claim.",
+  "geometric_comparison": {
+    "definition": "OMA.R_Erdos101_erdos_101_R1_H2_R1_H1_R2.H1",
+    "source_git_blob": "b2be563e833e0ab1756ce8efc9a33f92f3b3a287",
+    "source_sha256": "04419cf4e0939b768258969e6ea2296e7c99c3cdc57ff3a40d929cfc95c7e0ea",
+    "neighbor_domain": "full S x S",
+    "partner_domain": "Good",
+    "self_partner_included": true
+  },
+  "independently_checked_mathematics": [
+    "Exact cell-fiber cardinality k^2",
+    "Active-cell count 4*r*(r-1) and inactive-vertex count 4*r*k^2",
+    "Full common-neighbor count k^2 for equal active cells, zero otherwise",
+    "Each active Good fiber has at most M vertices when M<k^2",
+    "Good cardinality at most 4*r*(r-1)*M+4*r*k^2",
+    "Both within-line endpoint swaps, simultaneous line exchange, and graph symmetry",
+    "All six pairwise endpoint inequalities; no loops or nonisolated diagonal vertices",
+    "Off-diagonal shared-coordinate row (k-1)*k^2, hence at most k^3",
+    "Directed incidences 4*r*(r-1)*k^4",
+    "Scaled row, incidence, and Good-density bounds at r=k^3",
+    "For every fixed M,N, explicit parameters force Good density strictly below one half"
+  ],
+  "reviewed_dependencies": [
+    {
+      "file": "GenericPopularityBound.lean",
+      "source_sha256": "fee24e618b0ef7c4a9a450b459469c7c5f83de027e16e8f03c48b17934704879",
+      "independent_source_review": "pass",
+      "author_kernel_exit_code": 0,
+      "author_log_sha256": "da0c6ec7f171aebb19b3b75279e043467364437a253cbdd3217bda34a3df8b41",
+      "reported_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "independent_kernel_run": "integrated_form_checked_in_full_certificate; no_standalone_recheck"
+    },
+    {
+      "file": "ParameterBounds.lean",
+      "source_sha256": "2e557e98d24927f9cc70a1fa054c74d1379454ec167d11f2e480339f31de0097",
+      "independent_source_review": "pass",
+      "author_kernel_exit_code": 0,
+      "author_check_record": "parameter-bounds-check.json",
+      "independent_kernel_run": "integrated_form_checked_in_full_certificate; no_standalone_recheck"
+    }
+  ],
+  "proof_source_edited_by_reviewer": false,
+  "catalog_targets_claimed": [],
+  "remote_mutations": [],
+  "material_limitations": [
+    "No planar realization, collinearity witness system, or irreducible-curve hypotheses are established.",
+    "Formal directed incidence is bounded by (2*r*k)^2*k^2; the sharper ordinary exact formula is not separately formalized.",
+    "Small normalized aggregates are encoded by finite natural-number inequalities and arbitrarily large k, rather than a real-analysis limit theorem.",
+    "No catalog target is completed, externally claimed, officially verified, submitted, or accepted by this certificate."
+  ],
+  "finalized_at_utc": "2026-11-30T03:00:40.698009+00:00",
+  "original_statement_guards": "pass",
+  "source": "/workspace/scratch/4b675341ef51/progress/continue-20261130T0226/block-countermodel/SymmetricBlockCountermodel.lean",
+  "source_sha256": "69d015330a6a4dd2e1b1d1fcdf26329fd904118eb6eb81de72adeabae2289f21",
+  "source_bytes": 20226,
+  "source_unchanged": true,
+  "independent_audit": "/workspace/scratch/4b675341ef51/progress/continue-20261130T0226/block-countermodel-review/SymmetricBlockCountermodelIndependentAudit.lean",
+  "independent_audit_sha256": "d5ca945236e1ade143767fc08079a332cd648ed41a8a129d2aabdb01e6cf5647",
+  "independent_audit_source_prefix_exact": true,
+  "guard_count": 15,
+  "independent_kernel_exit_code": 0,
+  "independent_kernel_finished_at_utc": "2026-11-30T02:59:06.533770+00:00",
+  "independent_kernel_invocations": 1,
+  "independent_kernel_log": "/workspace/scratch/4b675341ef51/progress/continue-20261130T0226/block-countermodel-review/independent-kernel-check.log",
+  "independent_kernel_log_sha256": "66780d3ba5e3675ca51cd65dbe0ef784410de3e2394e4e4a6260aaa42207efba",
+  "axioms_union": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "all_guard_axioms_standard": true,
+  "source_forbidden_token_hits": [],
+  "outstanding_objections": [],
+  "runtime_builds": 0,
+  "dependency_downloads": 0
+}
