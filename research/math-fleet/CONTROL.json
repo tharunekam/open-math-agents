@@ -11,14 +11,6 @@
   },
   "events": [
     {
-      "at": "2026-11-30T04:40:37Z",
-      "op": "heartbeat",
-      "revision": 160,
-      "run_id": "w10-kernel-helper-20261130T035618Z-root",
-      "target": null,
-      "worker": "w10"
-    },
-    {
       "at": "2026-11-30T04:41:16Z",
       "op": "heartbeat",
       "revision": 161,
@@ -809,9 +801,17 @@
       "run_id": "w05-root-catalog-33b0382d-1c69-4d72-8db3-041ac0ef4e2d",
       "target": "Erdos1052.erdos_1052.R1.H2.R1.H1.R1.H1.R1.H1.R1.H2.R3.H4.R1.H1.R1.H1.R1.H1.R1.H2",
       "worker": "w05"
+    },
+    {
+      "at": "2026-11-30T05:51:07Z",
+      "op": "record",
+      "revision": 260,
+      "run_id": "w01-exact-finite-20261130T0520Z",
+      "target": "oeis-a338686.R1.H1",
+      "worker": "w01"
     }
   ],
-  "revision": 259,
+  "revision": 260,
   "schema_version": 1,
   "targets": {
     "Erdos1013.erdos_1013.parts.ii.R2.H1": {
@@ -1584,7 +1584,36 @@
         "worker_generation": 7
       },
       "publish_intent": null,
-      "record": null
+      "record": {
+        "evidence": {
+          "artifact": {
+            "head_sha": "7473ccc72b5e82ede562ba71eb96dec83318a3ad",
+            "kind": "exact_target_proof",
+            "path": "proofs/oeis-a338686.R1.H1.lean",
+            "proof_sha256": "499b8cd61355648de1c2c0dca6cfd56294cecdba5aa6ba1481cf7655f0d9d613",
+            "target_id": "oeis-a338686.R1.H1"
+          },
+          "independent_review": {
+            "proof_sha256": "499b8cd61355648de1c2c0dca6cfd56294cecdba5aa6ba1481cf7655f0d9d613",
+            "report_ref": "https://github.com/tharunekam/open-math-agents/blob/7473ccc72b5e82ede562ba71eb96dec83318a3ad/research/math-fleet/workers/w01/runs/20261130T0520Z/a338686/REVIEW.json",
+            "reviewer_id": "independent-mathematical-reviewer",
+            "verdict": "pass"
+          },
+          "scope": "Exact H1 for positive n ≤ 200, preserving y≥1,z≥2 and Nat floor division; H2 and parent remain open.",
+          "verification": {
+            "runs": [
+              {
+                "id": 46362313978,
+                "url": "https://github.com/tharunekam/open-math-agents/actions/runs/46362313978"
+              }
+            ],
+            "status": "in_progress"
+          }
+        },
+        "owner": "w01",
+        "stage": "research",
+        "updated_at": "2026-11-30T05:51:07Z"
+      }
     },
     "oeis-a343384.R1.H1": {
       "generation": 1,
@@ -1894,7 +1923,7 @@
       }
     }
   },
-  "updated_at": "2026-11-30T05:50:36Z",
+  "updated_at": "2026-11-30T05:51:07Z",
   "upstream_repository": "lefttosolve2/open-math-agents",
   "workers": {
     "w01": {
