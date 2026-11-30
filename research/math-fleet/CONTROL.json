@@ -11,14 +11,6 @@
   },
   "events": [
     {
-      "at": "2026-11-30T05:56:35.138191Z",
-      "op": "heartbeat",
-      "revision": 275,
-      "run_id": "w08-continue-solve-e6371607-9797-40fa-9bd8-c73fe52e2b8c",
-      "target": null,
-      "worker": "w08"
-    },
-    {
       "at": "2026-11-30T05:56:49Z",
       "op": "heartbeat",
       "revision": 276,
@@ -809,9 +801,17 @@
       "run_id": "w02-pr-cleanup-20261130T0650Z",
       "target": "oeis-a303429.R1.H1",
       "worker": "w02"
+    },
+    {
+      "at": "2026-11-30T07:22:20Z",
+      "op": "take",
+      "revision": 375,
+      "run_id": "w07-proof-continuation-20261130T0705Z",
+      "target": "Erdos1052.erdos_1052.R2.H1.R3.H2.R2.H1.R1.H2.R3.H1",
+      "worker": "w07"
     }
   ],
-  "revision": 374,
+  "revision": 375,
   "schema_version": 1,
   "targets": {
     "Erdos1013.erdos_1013.parts.ii.R2.H1": {
@@ -942,6 +942,21 @@
         "target": "Erdos1052.erdos_1052.R1.H2.R1.H1.R1.H1.R1.H1.R1.H2.R3.H4.R1.H1.R1.H1.R1.H1.R1.H2",
         "target_generation": 1,
         "worker": "w05",
+        "worker_generation": 5
+      },
+      "publish_intent": null,
+      "record": null
+    },
+    "Erdos1052.erdos_1052.R2.H1.R3.H2.R2.H1.R1.H2.R3.H1": {
+      "generation": 1,
+      "lease": {
+        "expires_at": "2026-11-30T08:52:20Z",
+        "heartbeat_at": "2026-11-30T07:22:20Z",
+        "run_id": "w07-proof-continuation-20261130T0705Z",
+        "started_at": "2026-11-30T07:03:51Z",
+        "target": "Erdos1052.erdos_1052.R2.H1.R3.H2.R2.H1.R1.H2.R3.H1",
+        "target_generation": 1,
+        "worker": "w07",
         "worker_generation": 5
       },
       "publish_intent": null,
@@ -2259,7 +2274,7 @@
       }
     }
   },
-  "updated_at": "2026-11-30T07:21:58Z",
+  "updated_at": "2026-11-30T07:22:20Z",
   "upstream_repository": "lefttosolve2/open-math-agents",
   "workers": {
     "w01": {
@@ -2331,11 +2346,11 @@
     "w07": {
       "generation": 5,
       "lease": {
-        "expires_at": "2026-11-30T08:41:52Z",
-        "heartbeat_at": "2026-11-30T07:11:52Z",
+        "expires_at": "2026-11-30T08:52:20Z",
+        "heartbeat_at": "2026-11-30T07:22:20Z",
         "run_id": "w07-proof-continuation-20261130T0705Z",
         "started_at": "2026-11-30T07:03:51Z",
-        "target": null,
+        "target": "Erdos1052.erdos_1052.R2.H1.R3.H2.R2.H1.R1.H2.R3.H1",
         "worker_generation": 5
       }
     },
