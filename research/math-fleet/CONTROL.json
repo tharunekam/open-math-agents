@@ -11,14 +11,6 @@
   },
   "events": [
     {
-      "at": "2026-11-30T04:45:56.898933Z",
-      "op": "release_target",
-      "revision": 169,
-      "run_id": "w08-continue-solve-e6371607-9797-40fa-9bd8-c73fe52e2b8c",
-      "target": "Erdos850.erdos_850.R1.H1",
-      "worker": "w08"
-    },
-    {
       "at": "2026-11-30T04:46:21.339959Z",
       "op": "take",
       "revision": 170,
@@ -809,9 +801,17 @@
       "run_id": "w04-manual-green15-b022b869-c1f5-48cf-bb69-ded0e607cb90",
       "target": "Green14.W_3_15.R1.H1.R1.H2.R1.H2.R1.H1",
       "worker": "w04"
+    },
+    {
+      "at": "2026-11-30T05:53:10Z",
+      "op": "record",
+      "revision": 269,
+      "run_id": "w01-exact-finite-20261130T0520Z",
+      "target": "oeis-a108069.R1.H1",
+      "worker": "w01"
     }
   ],
-  "revision": 268,
+  "revision": 269,
   "schema_version": 1,
   "targets": {
     "Erdos1013.erdos_1013.parts.ii.R2.H1": {
@@ -1458,22 +1458,41 @@
             "proof_sha256": "b355b5905abe4b964c77ad3869023e70fffa835ec2c1bbe5fba10bd7ded9a615",
             "target_id": "oeis-a108069.R1.H1"
           },
+          "hosted_archive": {
+            "git_blob": "426dfe7dfa036ec38c57acfd54c0eb08e3fb3e09",
+            "sha256": "1e6d100b8053cd3bbee7dd1e30a2510ddc6d8b08d20c1a00a465f1e3c612d129",
+            "verification_key": "c618d6863981342bdbfff660678712494900619b84940889f3f7b1e4cb4c0b2f"
+          },
           "independent_review": {
             "proof_sha256": "b355b5905abe4b964c77ad3869023e70fffa835ec2c1bbe5fba10bd7ded9a615",
-            "report_ref": "https://github.com/tharunekam/open-math-agents/blob/ef8ef25ef2cc9c58cbc0286302e8ed0820265368/research/math-fleet/workers/w01/runs/20261130T0520Z/a108069/REVIEW.json",
-            "reviewer_id": "independent-math-reviewer",
+            "report_ref": "https://github.com/tharunekam/open-math-agents/blob/7473ccc72b5e82ede562ba71eb96dec83318a3ad/research/math-fleet/workers/w01/runs/20261130T0520Z/a108069/hosted/INDEPENDENT_ARTIFACT_REVIEW.json",
+            "reviewer_id": "independent-artifact-and-mathematical-reviewers",
             "verdict": "pass"
           },
-          "scope": "Exact registered H1 attainment at 720; universal maximum H2 remains open.",
-          "verification": {
-            "run_id": 46360681450,
-            "run_url": "https://github.com/tharunekam/open-math-agents/actions/runs/46360681450",
-            "status": "in_progress"
-          }
+          "kernel": {
+            "axioms": [
+              "propext",
+              "Classical.choice",
+              "Quot.sound"
+            ],
+            "exit_code": 0,
+            "proof_sha256": "b355b5905abe4b964c77ad3869023e70fffa835ec2c1bbe5fba10bd7ded9a615",
+            "report_ref": "https://github.com/tharunekam/open-math-agents/tree/7473ccc72b5e82ede562ba71eb96dec83318a3ad/research/math-fleet/workers/w01/runs/20261130T0520Z/a108069/hosted/evidence",
+            "sorry_ax": false,
+            "statement_guard": true
+          },
+          "official_local": {
+            "checker_revision": "e191f84ed55c2358d609a1160837cbc1397e06bd",
+            "head_sha": "ef8ef25ef2cc9c58cbc0286302e8ed0820265368",
+            "proof_sha256": "b355b5905abe4b964c77ad3869023e70fffa835ec2c1bbe5fba10bd7ded9a615",
+            "report_ref": "https://github.com/tharunekam/open-math-agents/actions/runs/46360681450",
+            "verdict": "accepted"
+          },
+          "scope": "H1: four ordered positive-index factorial-product pairs at n=720; universal maximum H2 and parent remain open."
         },
         "owner": "w01",
-        "stage": "research",
-        "updated_at": "2026-11-30T05:36:55Z"
+        "stage": "official_checked",
+        "updated_at": "2026-11-30T05:53:10Z"
       }
     },
     "oeis-a117547": {
@@ -1945,7 +1964,7 @@
       }
     }
   },
-  "updated_at": "2026-11-30T05:53:03Z",
+  "updated_at": "2026-11-30T05:53:10Z",
   "upstream_repository": "lefttosolve2/open-math-agents",
   "workers": {
     "w01": {
