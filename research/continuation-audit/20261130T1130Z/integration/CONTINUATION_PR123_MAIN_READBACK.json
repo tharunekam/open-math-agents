@@ -1,0 +1,138 @@
+{
+  "schema": "continuation-pr123-main-readback-v1",
+  "verdict": "PASS",
+  "observed_at_utc": "2026-11-30 11:16:59 UTC",
+  "repository": "tharunekam/open-math-agents",
+  "pull_request": 123,
+  "pull_request_url": "https://github.com/tharunekam/open-math-agents/pull/123",
+  "merged_at": "2026-11-30T11:15:59Z",
+  "main_sha": "cf2c0f4d6dd3b92818d39e18fb116f3f87254884",
+  "main_tree": "8fff5931939220c7544005e07456d54fee78534a",
+  "parents": [
+    "928164636c735a5132ef08cec16ae0d8703d8386",
+    "93b1efba87ee48f8b586eb6d61436b942f46f905"
+  ],
+  "packet_path": "research/continuation-audit/20261130T0740Z",
+  "packet_tree": "eef710cd01a161daecd63fb46ced5b088b64aa61",
+  "packet_file_count": 304,
+  "packet_manifest_sha256": "2177cde37cbbc6558542ff0b3e8c4e42b283560af835867f7a22b10249797913",
+  "root_repair_files": [
+    {
+      "path": "tools/git_merge.sh",
+      "mode": "100755",
+      "blob": "336aadf10899dbaf2c48bacb704fbb7ba0d5e39a"
+    },
+    {
+      "path": "tests/test_group_commits.py",
+      "mode": "100644",
+      "blob": "96abcf148567b50d6fb67fd7cc9047f3d0a6ccbf"
+    }
+  ],
+  "preserved_new_proof_paths": [
+    "proofs/oeis-a066888.R1.H1.lean",
+    "proofs/oeis-a116943.R1.H1.lean",
+    "proofs/oeis-a343411.R1.H1.lean",
+    "proofs/oeis-a352632.R1.H1.lean"
+  ],
+  "preserved_latest_main_proofs_tree": "a01c8869772b6eb41a9148b2122f364ae6454f8f",
+  "checks": {
+    "main_at_reviewed_merge": true,
+    "github_pr_closed_and_merged": true,
+    "github_merge_sha_matches_main": true,
+    "reviewed_head_retained_as_second_parent": true,
+    "latest_main_retained_as_first_parent": true,
+    "research_tree_is_reviewed_tree": true,
+    "research_path_chain": true,
+    "exact_dated_packet_tree": true,
+    "root_tools_and_tests_are_reviewed_trees": true,
+    "four_new_proofs_only_in_premerge_main_diff": true,
+    "entire_latest_main_proofs_tree_preserved": true,
+    "ordinary_merge_scope_matches_prior_review": true,
+    "exact_repair_blobs_and_modes": true
+  },
+  "ci": {
+    "pr_head_run": 46405060220,
+    "pr_head_conclusion": "success",
+    "postmerge_run": 46407717167,
+    "postmerge_job": 141810260915,
+    "postmerge_head": "cf2c0f4d6dd3b92818d39e18fb116f3f87254884",
+    "postmerge_event": "push",
+    "postmerge_status_at_snapshot": "in_progress",
+    "postmerge_conclusion_at_snapshot": null,
+    "postmerge_result_will_be_preserved_separately": true
+  },
+  "scope": [
+    "Packet equality is established through exact Git tree identity; no duplicate 304-file download was necessary.",
+    "The complete proofs tree equals the latest premerge main tree. This verifies preservation of all four named files; their acceptance receipts were audited by the other agents, not repeated here.",
+    "The recorded merge and current-main observation are successful. Postmerge CI was still in progress at this snapshot; no passing result is inferred.",
+    "Research evidence and CI success do not close registered mathematical parent conjectures.",
+    "This read-only review changed no remote refs, leases, requests or worker state."
+  ],
+  "source_evidence": [
+    {
+      "path": "publication-scope-review/round11/postmerge-readback/AUDIT_TREE.json",
+      "bytes": 485,
+      "sha256": "f99ab5b84d839d1cb8bad669c8dbc1eec5ce5f5fa416c5dbbc3a552cd7157c49"
+    },
+    {
+      "path": "publication-scope-review/round11/postmerge-readback/INITIAL_POSTMERGE_JOBS.json",
+      "bytes": 3740,
+      "sha256": "0eb2929efe2592703a2ecf9f768404b9acc4da3647f85a6c2c1d8ad5ab50d397"
+    },
+    {
+      "path": "publication-scope-review/round11/postmerge-readback/INITIAL_POSTMERGE_RUN.json",
+      "bytes": 14612,
+      "sha256": "8a76b2ca87e368ac0314a78266edaa5c0fe2a5e405f43272ab354df7921389ce"
+    },
+    {
+      "path": "publication-scope-review/round11/postmerge-readback/NEW_PROOFS_DIFF.json",
+      "bytes": 1670,
+      "sha256": "1f2a9a02a8dc1de3c572b38cb42c2e7e868d9c09cf0a248d18b58748dc6a845e"
+    },
+    {
+      "path": "publication-scope-review/round11/postmerge-readback/OBSERVED_MERGE.json",
+      "bytes": 935,
+      "sha256": "9c6b505783706a80f192431da375fc6dd420dd584a3ed542e06669d186872632"
+    },
+    {
+      "path": "publication-scope-review/round11/postmerge-readback/RESEARCH_TREE.json",
+      "bytes": 1305,
+      "sha256": "3dcd66811a8f028d37447dbad95c0b9588c0c259877e3b1920931dc775ff9875"
+    },
+    {
+      "path": "publication-scope-review/round11/merge-candidate/CANDIDATE.json",
+      "bytes": 1912,
+      "sha256": "7ecdef509ce84c3d930a8684ab22dc2608ef0f799f2e274c64a4e02425e96480"
+    },
+    {
+      "path": "publication-scope-review/round11/merge-candidate/BASE_ROOT.json",
+      "bytes": 9324,
+      "sha256": "7fd95005da602e1cda87a8d91a134a74f8f6c81657795607b0ce74e4ceca0f47"
+    },
+    {
+      "path": "publication-scope-review/round11/merge-candidate/CANDIDATE_ROOT.json",
+      "bytes": 9324,
+      "sha256": "32c6983552bdbecab6b12bac1764b85eac57b6a10b81c7967b2ba3a64e6afd75"
+    },
+    {
+      "path": "publication-scope-review/round11/merge-candidate/REVIEWED_ROOT.json",
+      "bytes": 9324,
+      "sha256": "86c890e9a2f1cfdecda17535f40a1416480a3280ff0f16db34dc184fc35a9be1"
+    },
+    {
+      "path": "publication-scope-review/round11/merge-candidate/TOOLS_TREE.json",
+      "bytes": 15098,
+      "sha256": "95876e7dd975e21e453fd3f70d4541f0f003f27224754852d0427ec957a19f4f"
+    },
+    {
+      "path": "publication-scope-review/round11/merge-candidate/TESTS_TREE.json",
+      "bytes": 10564,
+      "sha256": "14486d62585b43fd0b32375109d6bee0cfc8d2fa6adb0e32029e5325f6f72308"
+    },
+    {
+      "path": "publication-scope-review/round11/merge-candidate/MERGE_CANDIDATE_REVIEW.json",
+      "bytes": 4590,
+      "sha256": "0baad977c2547760ec46b977e06d0443667d7adc2d0f0698e8a4b3941bf16e8f"
+    }
+  ]
+}

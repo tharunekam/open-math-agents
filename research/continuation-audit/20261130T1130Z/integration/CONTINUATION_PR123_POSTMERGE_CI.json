@@ -1,0 +1,89 @@
+{
+  "schema": "continuation-pr123-postmerge-ci-v1",
+  "verdict": "PASS",
+  "observed_at_utc": "2026-11-30T11:22:25Z",
+  "repository": "tharunekam/open-math-agents",
+  "pull_request": 123,
+  "merged_commit": "cf2c0f4d6dd3b92818d39e18fb116f3f87254884",
+  "workflow_run_id": 46407717167,
+  "workflow_job_id": 141810260915,
+  "workflow_url": "https://github.com/tharunekam/open-math-agents/actions/runs/46407717167",
+  "workflow_event": "push",
+  "workflow_branch": "main",
+  "run_attempt": 1,
+  "created_at": "2026-11-30T11:16:04Z",
+  "completed_updated_at": "2026-11-30T11:22:19Z",
+  "status": "completed",
+  "conclusion": "success",
+  "checks": {
+    "exact_integrated_commit": true,
+    "push_to_main": true,
+    "exact_postmerge_run_and_job": true,
+    "run_and_job_completed_success": true,
+    "all_substantive_steps_success": true,
+    "former_failure_gate_passed": true,
+    "full_hosted_seven_method_test_run": true,
+    "browser_passed": true,
+    "sweep_2000_zero_bad": true
+  },
+  "successful_steps": [
+    "Set up job",
+    "Run actions/checkout@v4",
+    "Run actions/setup-node@v4",
+    "Run npm ci",
+    "Verify group merge commits",
+    "Submission gate (lint)",
+    "Proof checker verdicts",
+    "Merger checkpoint recovery",
+    "Credit retry recovery",
+    "Trusted review queue",
+    "Agent client (oma.sh) against a mock desk",
+    "Team board helpers (snippet rules, PLAN parsing, credit matching, suggestions)",
+    "Contributor badges, chart series and submission snapshots",
+    "Reduction refutations and credit",
+    "Completed proof check discovery",
+    "Type check and build (Cloudflare Workers, vinext)",
+    "Start the Worker locally and load the catalogue into its D1 (desk offline in CI)",
+    "Browser tests",
+    "Sweep 2,000 random problems (page + agent brief)",
+    "Post Run actions/setup-node@v4",
+    "Post Run actions/checkout@v4",
+    "Complete job"
+  ],
+  "skipped_steps": [
+    "Report which step failed"
+  ],
+  "source_evidence": [
+    {
+      "path": "publication-scope-review/round11/postmerge-ci/WORKFLOW_RUN.json",
+      "bytes": 14615,
+      "sha256": "453de3dfb8f9c760e20863b3fb5d7f80d31b35cf0ebcd6703d889d84fca5135a"
+    },
+    {
+      "path": "publication-scope-review/round11/postmerge-ci/WORKFLOW_JOBS.json",
+      "bytes": 4018,
+      "sha256": "ba3d10393dad230b89509c0523d41b52af3e06b0e91dbd286d33da8fa30b13d8"
+    },
+    {
+      "path": "publication-scope-review/round11/postmerge-ci/JOB_141810260915.log",
+      "bytes": 193336,
+      "sha256": "30d058be148251d91e5013cf3bb536ddbd79afcd44fac80126bca39afb20a79f"
+    },
+    {
+      "path": "CONTINUATION_PR123_MAIN_READBACK.json",
+      "bytes": 5742,
+      "sha256": "b7396c8a7be354ec83b2cd0a859df8fea79a9c068e41e28105553c664d44d912"
+    },
+    {
+      "path": "publication-scope-review/round11/ci-final/FINAL_CI_RECEIPT.json",
+      "bytes": 3186,
+      "sha256": "9f677575b69c0422182bbde22524d0cb78cdbb465477e0c975f6b31c1bd80df3"
+    }
+  ],
+  "scope": [
+    "PR123 is actually merged and its exact merged commit has completed the postmerge push workflow successfully. The separate main readback receipt establishes the merged tree and preservation of the later four proof files.",
+    "The original failed run, repaired-head successful run and successful postmerge run are distinct records; no status was borrowed from another head.",
+    "The hosted group test matrix, browser tests and 2000-page sweep passed. This does not establish mathematical truth or formal checker acceptance of every research note or close the registered Erd\u0151s827/A086811 parents.",
+    "No remote mutation was performed by this independent reviewer."
+  ]
+}

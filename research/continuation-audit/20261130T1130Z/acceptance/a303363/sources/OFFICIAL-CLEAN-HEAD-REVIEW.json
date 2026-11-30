@@ -1,0 +1,47 @@
+{
+  "review": "independent acceptance and clean-head binding verified",
+  "reviewer": "max_catalog_known",
+  "repository": "tharunekam/open-math-agents",
+  "target": "oeis-a303363.R1.H1",
+  "candidate_head": "c820fd0ac5fa3f7510c8fadf815681bc9673e090",
+  "sole_parent": "15704bd6f3154f8b74e440a678d15c0477c3efdf",
+  "tree": "6cb61f81e24e50d208f4efd709d43c9620c1264e",
+  "sole_changed_path": "proofs/oeis-a303363.R1.H1.lean",
+  "proof_sha256": "c7afcb6ec928471f344a5506276c4307156e8809774fcb3a314c4a7212fcd63d",
+  "proof_git_blob": "ca0b9063b460d0c9afbf21142ef6223b28dc3490",
+  "source_review_sha256": "590f8e7c65a11b17269cb5448aff0d0c5d9cd0eded302afacbc2fdac65324da0",
+  "clean_head_review_sha256": "a9a4557fc68d645d621dad42a08e60ae3798dedc8da5163df9902321fe6be06d",
+  "official": {
+    "checker_revision": "a2e84e16313577c6f3c368337a65aff55477d991",
+    "checker_byte_equivalence_at_candidate_parent_verified": true,
+    "elapsed_seconds": 92.706,
+    "exit_code": 0,
+    "verdict": "accepted",
+    "theorem": "OMA.solution",
+    "target_statement": "OMA.R_oeis_a303363_R1.H1",
+    "actual_axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "checked_proof_and_footer_sha256": "916e78748395382e299e97fbde7334c331da850c470d93a2c2080a0f0e9ebee4",
+    "root_qualified_guard": "example : _root_.OMA.R_oeis_a303363_R1.H1 := _root_.OMA.solution",
+    "actual_lean_output": "'OMA.solution' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "import_timeout_seconds": 1200,
+    "proof_timeout_seconds": 1800,
+    "command": [
+      "bash",
+      "tools/check.sh",
+      "proofs/oeis-a303363.R1.H1.lean",
+      "<evidence>/verdict.json"
+    ]
+  },
+  "artifact_sha256": {
+    "EVIDENCE.json": "88336ea380ee036703dfcc69204b53b3bf655406a4d932ad12232f56908ee481",
+    "verdict.json": "3a2b3b6560f311a83eba2706fac8dc4e1e51669f78aa380ac960fb95b3e234c2",
+    "GUARD.json": "114217040b9c2d22d3899cd612fdfb17a2d8f52e27fd172be097a8c7ccfa7243",
+    "ACTUAL-CHECKER-FOOTER.lean.txt": "6a2ddeb633edc554015dca42abfce48a1a1abd7b90decf973e7221160cb9e596",
+    "official-compiler-output.log": "af941ee69dd7233461eab6de70b06fc5648471f014dc4ce4b1eb6f65ae9a5d5c"
+  },
+  "scope": "The finite H1 covers n=2 through 41. The candidate adds one canonical 86-line proof. The actual checker was staged at a2e84e16, with all eight input blobs equal to the exact clean parent 15704bd6."
+}
