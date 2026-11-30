@@ -11,14 +11,6 @@
   },
   "events": [
     {
-      "at": "2026-11-30T03:52:00.919636Z",
-      "op": "finish",
-      "revision": 94,
-      "run_id": "w10-root-complete-target-96e5a14c-b440-4790-bebe-1fe1272bdafd",
-      "target": null,
-      "worker": "w10"
-    },
-    {
       "at": "2026-11-30T03:52:57.138056Z",
       "op": "finish",
       "revision": 95,
@@ -809,9 +801,17 @@
       "run_id": "w09-resume-proof-1796010856475",
       "target": "oeis-a117547",
       "worker": "w09"
+    },
+    {
+      "at": "2026-11-30T05:04:38.124000Z",
+      "op": "record",
+      "revision": 194,
+      "run_id": "w09-resume-proof-1796010856475",
+      "target": "oeis-a117547",
+      "worker": "w09"
     }
   ],
-  "revision": 193,
+  "revision": 194,
   "schema_version": 1,
   "targets": {
     "Erdos1013.erdos_1013.parts.ii.R2.H1": {
@@ -1390,7 +1390,61 @@
         "worker_generation": 3
       },
       "publish_intent": null,
-      "record": null
+      "record": {
+        "evidence": {
+          "action": "Release target; preserve exclusion so future workers do not repeat a redundant assembly.",
+          "artifact": {
+            "kind": "existing_reduction_closure_audit",
+            "target_id": "oeis-a117547"
+          },
+          "closure_rule": {
+            "condition": "Every hypothesis of a registered reduction has proof credit; the parent receives derived proof credit.",
+            "git_blob": "e774e280a2c1bcff92e9596b0feaae8d80a80082",
+            "path": "lib/ledgercore.ts"
+          },
+          "counts": {
+            "new_parent_conjectures_closed": 0,
+            "new_proofs": 0,
+            "new_submissions": 0
+          },
+          "finding": "Exactly H1 and H2 are required; both existing proof files declare the exact qualified solutions and R1.main yields the root's full recurrence/generating-function conjunction. A newly written root assembly would duplicate the existing mathematical closure.",
+          "independent_review": {
+            "reviewer_id": "/root/counting_formalization",
+            "status": "reviewer_confirmation_received_archival_report_being_saved",
+            "verdict": "pass_existing_reduction_closure_audit"
+          },
+          "limitations": [
+            "No new Lean invocation or actual-axiom report",
+            "No live website/database credit verification",
+            "No other repository read or write"
+          ],
+          "repository_scope": "tharunekam/open-math-agents",
+          "source_main": "83d0efa3378f257e3661bac0f1294fbb21569c6c",
+          "sources": [
+            {
+              "git_blob": "129ccdf2d277a481c5727783bc2fd05ce865944e",
+              "path": "proofs/oeis-a117547.R1.H1.lean"
+            },
+            {
+              "git_blob": "72ec315853af11ac25d41a8ed4f1d2082407c591",
+              "path": "proofs/oeis-a117547.R1.H2.lean"
+            },
+            {
+              "git_blob": "0cceed1128815d6c07c197dd8e87c888cdde35ef",
+              "path": "statements/oeis-a117547.lean"
+            },
+            {
+              "git_blob": "979e1eb7709f035b4b314adf57aed9afde6204be",
+              "path": "reductions/oeis-a117547.R1.lean"
+            }
+          ],
+          "status": "excluded_existing_reduction_closure",
+          "target_id": "oeis-a117547"
+        },
+        "owner": "w09",
+        "stage": "research",
+        "updated_at": "2026-11-30T05:04:38.124000Z"
+      }
     },
     "oeis-a279931.R1.H1": {
       "generation": 1,
@@ -1615,7 +1669,7 @@
       "record": null
     }
   },
-  "updated_at": "2026-11-30T05:04:13.337000Z",
+  "updated_at": "2026-11-30T05:04:38.124000Z",
   "upstream_repository": "lefttosolve2/open-math-agents",
   "workers": {
     "w01": {
