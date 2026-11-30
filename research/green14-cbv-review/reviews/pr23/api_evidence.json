@@ -1,0 +1,113 @@
+{
+  "artifact": {
+    "archive_download_url": "https://api.github.com/repos/tharunekam/open-math-agents/actions/artifacts/15351202138/zip",
+    "created_at": "2026-11-30T05:55:47Z",
+    "digest": "sha256:c3b74f01ac22708d7a0517ed6c2e83b61f4577c82343ce5af78c277651c7f30b",
+    "expired": false,
+    "expires_at": "2027-02-28T05:53:51Z",
+    "id": 15351202138,
+    "name": "verdict",
+    "size_in_bytes": 524,
+    "updated_at": "2026-11-30T05:55:47Z",
+    "url": "https://api.github.com/repos/tharunekam/open-math-agents/actions/artifacts/15351202138",
+    "workflow_run": {
+      "head_branch": "math-fleet/proof/d8aac2631ec89d2336f24c3f2525ada9611bab2dd0b5693ef67f052945812f62",
+      "head_repository_id": 1476488944,
+      "head_sha": "92a92d4152f252d5f71992bf0f904105e41b18e4",
+      "id": 46362630251,
+      "repository_id": 1476488944
+    }
+  },
+  "changed_files": [
+    "proofs/oeis-a108069.R1.H1.lean"
+  ],
+  "checked_merge": {
+    "parents": [
+      "580adddf5fb8cea937b85b3b4bbec1b20b29b218",
+      "92a92d4152f252d5f71992bf0f904105e41b18e4"
+    ],
+    "sha": "5e75aa1c4d3bfc132b7589c83c5976af18f8b755",
+    "tree": "9bb695023d39dbd3e8451afd0af1aeb9ec7538f6"
+  },
+  "clean_head": "92a92d4152f252d5f71992bf0f904105e41b18e4",
+  "gate_blobs": {
+    "checker": "0863c4994bab16c572c45e96c10ce850144e9a47",
+    "linter": "914bb07844255fbc60d56444be5cb9542ddf0823",
+    "workflow": "4fae001ee37ca1939c5f26e07aab927b2a77c91f"
+  },
+  "job": {
+    "checkout_merge": "5e75aa1c4d3bfc132b7589c83c5976af18f8b755",
+    "id": 141661012228,
+    "url": "https://github.com/tharunekam/open-math-agents/actions/runs/46362630251/job/141661012228"
+  },
+  "merged_commit": {
+    "parents": [
+      "580adddf5fb8cea937b85b3b4bbec1b20b29b218"
+    ],
+    "sha": "18cc144b439b34ec6e759c08865f7287f3f1b913",
+    "tree": "9bb695023d39dbd3e8451afd0af1aeb9ec7538f6"
+  },
+  "observed_utc": "2026-11-30T06:23:42Z",
+  "official_run": {
+    "conclusion": "success",
+    "event": "pull_request",
+    "head_sha": "92a92d4152f252d5f71992bf0f904105e41b18e4",
+    "id": 46362630251,
+    "path": ".github/workflows/check-proof.yml",
+    "status": "completed",
+    "url": "https://github.com/tharunekam/open-math-agents/actions/runs/46362630251"
+  },
+  "pr": 23,
+  "pr_snapshot": {
+    "base": "main",
+    "head": "92a92d4152f252d5f71992bf0f904105e41b18e4",
+    "merge_commit": "18cc144b439b34ec6e759c08865f7287f3f1b913",
+    "merged": true,
+    "merged_at": "2026-11-30T06:00:12Z"
+  },
+  "proof_identity": {
+    "checked_blob": "d43219a816cefcb997ba17d0c4404a60e54f9c88",
+    "head_blob": "d43219a816cefcb997ba17d0c4404a60e54f9c88",
+    "head_checked_merged_content_identical": true,
+    "merged_blob": "d43219a816cefcb997ba17d0c4404a60e54f9c88",
+    "owner_recorded_sha256": "b355b5905abe4b964c77ad3869023e70fffa835ec2c1bbe5fba10bd7ded9a615"
+  },
+  "proof_path": "proofs/oeis-a108069.R1.H1.lean",
+  "repository": "tharunekam/open-math-agents",
+  "review_limits": [
+    "Actual official verdict ZIPs/payloads, immutable sources, actual job checkout excerpts, metadata, merged trees and checker/linter/workflow identities were reviewed.",
+    "This review did not invoke Lean or repeat the owners' complete prepublication mathematical and artifact audits. Official kernel acceptance is evidenced by the actual normal PR verdict.",
+    "No remote mutation or lease claim was performed by this reviewer."
+  ],
+  "reviewer": "/root/audit_pr15",
+  "schema": "independent-merged-proof-evidence-v1",
+  "source_scope": {
+    "numerical_enumeration_rerun_by_reviewer": false,
+    "remaining_obligation": "H2 asserts every sequence value is at most four; this PR proves attainment only.",
+    "represented_pairs": [
+      [
+        1,
+        6
+      ],
+      [
+        3,
+        5
+      ],
+      [
+        5,
+        3
+      ],
+      [
+        6,
+        1
+      ]
+    ],
+    "reviewed_argument": [
+      "Witness n=720. The proof retains lower bounds i>=1 and j>=1.",
+      "An induction proves 5040<=i! for every i>=7. Positivity of the other factorial implies i!<=720 in a participating pair, excluding such i. The symmetric bound excludes j>=7.",
+      "Both inclusions identify the exact original Icc 1 720 product filter with the Icc 1 6 product filter. Ordinary decide +kernel checks its cardinality as four."
+    ],
+    "statement": "4 \u2208 Set.range OMA.S_oeis_a108069.a, where a(n) counts ordered positive-index pairs (i,j) with i!*j!=n."
+  },
+  "target": "OMA.R_oeis_a108069_R1.H1"
+}

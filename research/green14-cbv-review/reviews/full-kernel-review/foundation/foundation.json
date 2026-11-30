@@ -1,0 +1,117 @@
+{
+  "build": {
+    "audits": {
+      "OMA.Green15H1Cert.endpointCase": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "OMA.Green15H1Cert.replayAt_sound": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "command": [
+      "lake",
+      "env",
+      "lean",
+      "-j1",
+      "-DElab.async=false",
+      "-M10000",
+      "-o",
+      ".lake/build/lib/lean/Green15H1/Common.olean",
+      "Green15H1/Common.lean"
+    ],
+    "elapsed_seconds": 6.931,
+    "exit_code": 0,
+    "finished_utc": "2026-11-30T05:53:51.374+00:00",
+    "log": {
+      "bytes": 656,
+      "sha256": "9da383a4a92e14d16009ac7097a738501181eaa6cdaf577165f05f4b1bb1dfb9"
+    },
+    "started_utc": "2026-11-30T05:53:44.442+00:00",
+    "timeout_seconds": 1800
+  },
+  "common_objects": {
+    "Common.olean": {
+      "bytes": 2362152,
+      "sha256": "95fa8c98ec12aab5fc6b72b8db83b72ce3a9511d39fa5ba1d53de5fe2580c0cb"
+    }
+  },
+  "common_source": {
+    "bytes": 68035,
+    "sha256": "d08033552cfb28043ac8ad819e91b9d53e4701ad6b1504ad6c0d79d5fc8b3ae4"
+  },
+  "fresh_import": {
+    "audits": {
+      "OMA.Green15H1Cert.endpointCase": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "OMA.Green15H1Cert.replayAt_sound": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "command": [
+      "lake",
+      "env",
+      "lean",
+      "-j1",
+      "-DElab.async=false",
+      "-M10000",
+      "Green15FoundationGuard.lean"
+    ],
+    "elapsed_seconds": 3.372,
+    "exit_code": 0,
+    "finished_utc": "2026-11-30T05:53:54.750+00:00",
+    "log": {
+      "bytes": 549,
+      "sha256": "b2064e0f6e534c0809476ba547018d80a694a3f617876635d931ff39909b9c02"
+    },
+    "started_utc": "2026-11-30T05:53:51.377+00:00",
+    "timeout_seconds": 1800
+  },
+  "guarded_source": {
+    "bytes": 68312,
+    "sha256": "50e6833734e4f5bdd5638bb912e8160a52df7bc2d8baaf425778c6852d213a88"
+  },
+  "import_guard": {
+    "bytes": 301,
+    "sha256": "91d4ac014095d0562ea356c41f1d73f47bf779b937bd155125be00d40ee70458"
+  },
+  "provenance": {
+    "helper": {
+      "bytes": 9873,
+      "sha256": "d283f2ef2c400204628d401e06ad5a5efa5c20a9e05374610c077ce2c5b00c9a"
+    },
+    "manifest_sha256": "2ae0a6a2f1c3faff9373d653b8ef078cb6508d5aedd63913979adcfc2e462f80",
+    "namespace": "OMA.Green15H1Cert",
+    "pilot_source_origin": {
+      "artifact_id": "15350014270",
+      "head": "cf6e3f21a82369208117061cfe3a7ad8d17f8131",
+      "run_id": "46360528950"
+    },
+    "run_head": "8afe98ba8bb11677423b6ebf3de8a5b2ab9ded1f",
+    "run_id": "46362408453",
+    "runner": {
+      "bytes": 16409,
+      "sha256": "188f01ef6bb19ba659912509235b7eab0a3ccc06b0395a94acc628c520f8b4e4"
+    },
+    "target": "OMA.R_Green14_W_3_15_R1_H1_R1_H2_R1_H2_R1.H1"
+  },
+  "schema": "green14-common-foundation-v1"
+}

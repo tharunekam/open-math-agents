@@ -1,0 +1,95 @@
+{
+  "artifact": {
+    "archive_download_url": "https://api.github.com/repos/tharunekam/open-math-agents/actions/artifacts/15351972018/zip",
+    "created_at": "2026-11-30T06:17:02Z",
+    "digest": "sha256:a4ae3210112790f0cf972ff49d5c8faf135a8d30e5b5e5fc16fbc7746a7c00a2",
+    "expired": false,
+    "expires_at": "2027-02-28T06:12:23Z",
+    "id": 15351972018,
+    "name": "verdict",
+    "size_in_bytes": 663,
+    "updated_at": "2026-11-30T06:17:02Z",
+    "url": "https://api.github.com/repos/tharunekam/open-math-agents/actions/artifacts/15351972018",
+    "workflow_run": {
+      "head_branch": "math-fleet/proof/8aa7b263dde60f0b38064a5a6ef974f10e41973b4241926ad3c720e9f057f1e0",
+      "head_repository_id": 1476488944,
+      "head_sha": "c8571dd830377502b33f4ef54238e943112ef16e",
+      "id": 46364700764,
+      "repository_id": 1476488944
+    }
+  },
+  "changed_files": [
+    "proofs/Erdos324.erdos_324.R1.H1.lean"
+  ],
+  "checked_merge": {
+    "parents": [
+      "04ed0fa875d29820eba49c1a95f8ff835764b2af",
+      "c8571dd830377502b33f4ef54238e943112ef16e"
+    ],
+    "sha": "a68636d4782862574b18ffb71f6913c7fecba7bb",
+    "tree": "0d185b15dfef39185b18239071aa401c8317d456"
+  },
+  "clean_head": "c8571dd830377502b33f4ef54238e943112ef16e",
+  "gate_blobs": {
+    "checker": "0863c4994bab16c572c45e96c10ce850144e9a47",
+    "linter": "914bb07844255fbc60d56444be5cb9542ddf0823",
+    "workflow": "4fae001ee37ca1939c5f26e07aab927b2a77c91f"
+  },
+  "job": {
+    "checkout_merge": "a68636d4782862574b18ffb71f6913c7fecba7bb",
+    "id": 141667570253,
+    "url": "https://github.com/tharunekam/open-math-agents/actions/runs/46364700764/job/141667570253"
+  },
+  "merged_commit": {
+    "parents": [
+      "04ed0fa875d29820eba49c1a95f8ff835764b2af"
+    ],
+    "sha": "5f6ad4f06bff89441b747a758069a716ffaac40e",
+    "tree": "0d185b15dfef39185b18239071aa401c8317d456"
+  },
+  "observed_utc": "2026-11-30T06:23:42Z",
+  "official_run": {
+    "conclusion": "success",
+    "event": "pull_request",
+    "head_sha": "c8571dd830377502b33f4ef54238e943112ef16e",
+    "id": 46364700764,
+    "path": ".github/workflows/check-proof.yml",
+    "status": "completed",
+    "url": "https://github.com/tharunekam/open-math-agents/actions/runs/46364700764"
+  },
+  "pr": 25,
+  "pr_snapshot": {
+    "base": "main",
+    "head": "c8571dd830377502b33f4ef54238e943112ef16e",
+    "merge_commit": "5f6ad4f06bff89441b747a758069a716ffaac40e",
+    "merged": true,
+    "merged_at": "2026-11-30T06:19:55Z"
+  },
+  "proof_identity": {
+    "checked_blob": "e6b5e815b2f41e1cf294c809c8a3bbceef705031",
+    "head_blob": "e6b5e815b2f41e1cf294c809c8a3bbceef705031",
+    "head_checked_merged_content_identical": true,
+    "merged_blob": "e6b5e815b2f41e1cf294c809c8a3bbceef705031",
+    "owner_recorded_sha256": "ac8eddae3dbe0885e0a71ffdb2909472d2433ed4b24a0434b7ea39a5b7aa4120"
+  },
+  "proof_path": "proofs/Erdos324.erdos_324.R1.H1.lean",
+  "repository": "tharunekam/open-math-agents",
+  "review_limits": [
+    "Actual official verdict ZIPs/payloads, immutable sources, actual job checkout excerpts, metadata, merged trees and checker/linter/workflow identities were reviewed.",
+    "This review did not invoke Lean or repeat the owners' complete prepublication mathematical and artifact audits. Official kernel acceptance is evidenced by the actual normal PR verdict.",
+    "No remote mutation or lease claim was performed by this reviewer."
+  ],
+  "reviewer": "/root/audit_pr15",
+  "schema": "independent-merged-proof-evidence-v1",
+  "source_scope": {
+    "numerical_enumeration_rerun_by_reviewer": false,
+    "remaining_obligation": "H2 is the existence of suitable coefficient data. The conditional bridge does not establish H2 or solve Erd\u0151s Problem 324.",
+    "reviewed_argument": [
+      "The coefficient tuple is introduced from H1's antecedent. The proof forms f=sum (C(c_i)*X^(i+1)) and establishes its evaluation formula by the standard polynomial evaluation lemmas.",
+      "For two pairs, le_total compares their first coordinates. The first case applies the supplied coefficient hypothesis directly; the second swaps the two complete pairs, reverses the sum equality, and reverses both resulting coordinate equalities.",
+      "Prod.ext closes equality of the pairs. All natural inputs and d are covered; no positive-degree or finite-input restriction was added."
+    ],
+    "statement": "Given finite integer coefficient data satisfying pair-sum injectivity for a1<b1, a2<b2 and a1<=a2, construct an integer polynomial whose pair sums are injective over all natural pairs a<b."
+  },
+  "target": "OMA.R_Erdos324_erdos_324_R1.H1"
+}

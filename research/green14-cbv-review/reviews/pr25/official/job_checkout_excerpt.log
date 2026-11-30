@@ -1,0 +1,12 @@
+2026-11-30T06:12:29.0854582Z [command]/usr/bin/git -c protocol.version=2 fetch --no-tags --prune --no-recurse-submodules --filter=blob:none --depth=2 origin +a68636d4782862574b18ffb71f6913c7fecba7bb:refs/remotes/pull/25/merge
+2026-11-30T06:12:29.5959558Z [command]/usr/bin/git checkout --progress --force refs/remotes/pull/25/merge
+2026-11-30T06:12:37.2921724Z Note: switching to 'refs/remotes/pull/25/merge'.
+2026-11-30T06:12:37.2926548Z HEAD is now at a68636d4 Merge c8571dd830377502b33f4ef54238e943112ef16e into 04ed0fa875d29820eba49c1a95f8ff835764b2af
+2026-11-30T06:12:37.3959535Z [command]/usr/bin/git log -1 --format=%H
+2026-11-30T06:12:37.4022318Z a68636d4782862574b18ffb71f6913c7fecba7bb
+2026-11-30T06:14:30.1540673Z ##[group]Run tools/check.sh "$FILE" verdict.json || true
+2026-11-30T06:17:01.5568176Z accepted - kernel accepted; axioms within propext, Classical.choice, Quot.sound
+2026-11-30T06:17:02.4764500Z SHA256 digest of uploaded artifact zip is a4ae3210112790f0cf972ff49d5c8faf135a8d30e5b5e5fc16fbc7746a7c00a2
+2026-11-30T06:17:02.8837523Z Artifact verdict.zip successfully finalized. Artifact ID 15351972018
+2026-11-30T06:17:02.8838259Z Artifact verdict has been successfully uploaded! Final size is 663 bytes. Artifact ID is 15351972018
+2026-11-30T06:17:02.8982199Z ##[group]Run python3 -I -c 'import json,sys; sys.exit(0 if json.load(open("verdict.json")).get("verdict") == "accepted" else 1)'
