@@ -1,0 +1,3525 @@
+{
+  "schema_version": 1,
+  "target_id": "oeis-a350012.R1.H1",
+  "reviewer": "Independent mathematical source reviewer",
+  "verdict": "pass_source_and_exact_arithmetic_review",
+  "scope": "Existing finite H1 for positive n at most 200; not H2 or the parent conjecture",
+  "proof": {
+    "path": "proofs/oeis-a350012.R1.H1.lean",
+    "sha256": "90002f795d0a2740d3466c0b792f568350a00d061a20c5b6b7d8fa6d0846dca0",
+    "git_blob": "aebaa7f2f530abd987f6960c64892757a44487ad",
+    "bytes": 8778
+  },
+  "source_pin": {
+    "repository": "tharunekam/open-math-agents",
+    "commit": "bd52a2fbaba43da1b990159816cfa1637ca36f15",
+    "files": {
+      "oeis-a350012.R1.lean": {
+        "sha256": "8baaea9a8924bf054c80b867bc09b04c0ba5005c1d4b4fa2e7365ed1548b93f6",
+        "git_blob": "2b23eed404b0b044eb8a894913222234756aa213",
+        "bytes": 803
+      },
+      "oeis-a350012.lean": {
+        "sha256": "58f0aeb960f9cc092f13653d165ad12f5c6d3b2b312b904b36c11410785d6217",
+        "git_blob": "590d9b6a04b338a8ef7193478fedad1b17e6ee4c",
+        "bytes": 1141
+      }
+    },
+    "independently_fetched_identical_sources_at": [
+      "127ba4d24a4e46b35eb664a7ee10a3d6579cf554",
+      "bd52a2fbaba43da1b990159816cfa1637ca36f15"
+    ]
+  },
+  "actual_lean_source_parsed": true,
+  "entire_executable_source_matched": true,
+  "author_generator_imported_or_executed": false,
+  "exact_registered_type": "OMA.R_oeis_a350012_R1.H1",
+  "cases": 200,
+  "coordinates_checked": 800,
+  "domain": "Natural numbers, including zero for each witness coordinate",
+  "range": {
+    "minimum": 1,
+    "maximum": 200,
+    "n_zero": "Vacuous because the target assumes 0 < n"
+  },
+  "all_doubled_equations_hold": true,
+  "all_quotient_numerators_even": true,
+  "all_original_rational_equations_hold": true,
+  "auxiliary_witness_table_matches_actual_proof": true,
+  "auxiliary_witness_table_identity": {
+    "sha256": "2d7f8bd836bea43f0a65d7a6ce8c8521155c216954848f0503913ad68e05811d",
+    "git_blob": "c7da40a9ea6945d3bd430a3fbfca310aad3d98ea",
+    "bytes": 20049
+  },
+  "maximum_coordinates": [
+    1,
+    12,
+    19,
+    4
+  ],
+  "endpoints": [
+    {
+      "n": 1,
+      "witness": [
+        0,
+        0,
+        1,
+        0
+      ],
+      "doubled_terms": [
+        0,
+        0,
+        1,
+        1
+      ],
+      "doubled_value": 2,
+      "exact_quotient": 1
+    },
+    {
+      "n": 200,
+      "witness": [
+        0,
+        0,
+        12,
+        4
+      ],
+      "doubled_terms": [
+        0,
+        0,
+        144,
+        256
+      ],
+      "doubled_value": 400,
+      "exact_quotient": 200
+    }
+  ],
+  "trust_review": {
+    "introduced_axioms": 0,
+    "admissions_in_candidate": 0,
+    "native_decide_in_candidate": false,
+    "custom_metaprogramming_in_candidate": false,
+    "extra_or_shadowing_declarations": false,
+    "parent_placeholder_used_as_a_proof": false,
+    "static_dependency_analysis": "H1 unfolds only to the displayed arithmetic proposition; candidate uses interval_cases and ordinary norm_num. Imported parent main contains the catalog placeholder but the candidate never references it.",
+    "actual_transitive_axiom_audit": "pending unchanged official checker",
+    "lean_compilation": "not performed by this review"
+  },
+  "source_fidelity": {
+    "primary_url": "https://oeis.org/A350012",
+    "primary_retrieval": "Domain-restricted search returned OEIS entry and internal entry; direct page open returned HTTP403",
+    "definition_matches": "The primary entry uses nonnegative x,y,z,w and the exact expression 4*x^4+y^2+(z^2+4^w)/2",
+    "positive_index_conjecture_matches": true,
+    "existing_empirical_range_reported_by_source": 1000000,
+    "new_numerical_record_claimed": false,
+    "new_mathematical_novelty_claimed": false
+  },
+  "finite_replay": [
+    {
+      "n": 1,
+      "witness": [
+        0,
+        0,
+        1,
+        0
+      ],
+      "doubled_terms": [
+        0,
+        0,
+        1,
+        1
+      ],
+      "doubled_value": 2,
+      "exact_quotient": 1
+    },
+    {
+      "n": 2,
+      "witness": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "doubled_terms": [
+        0,
+        0,
+        0,
+        4
+      ],
+      "doubled_value": 4,
+      "exact_quotient": 2
+    },
+    {
+      "n": 3,
+      "witness": [
+        0,
+        1,
+        0,
+        1
+      ],
+      "doubled_terms": [
+        0,
+        2,
+        0,
+        4
+      ],
+      "doubled_value": 6,
+      "exact_quotient": 2
+    },
+    {
+      "n": 4,
+      "witness": [
+        0,
+        0,
+        2,
+        1
+      ],
+      "doubled_terms": [
+        0,
+        0,
+        4,
+        4
+      ],
+      "doubled_value": 8,
+      "exact_quotient": 4
+    },
+    {
+      "n": 5,
+      "witness": [
+        0,
+        0,
+        3,
+        0
+      ],
+      "doubled_terms": [
+        0,
+        0,
+        9,
+        1
+      ],
+      "doubled_value": 10,
+      "exact_quotient": 5
+    },
+    {
+      "n": 6,
+      "witness": [
+        0,
+        1,
+        3,
+        0
+      ],
+      "doubled_terms": [
+        0,
+        2,
+        9,
+        1
+      ],
+      "doubled_value": 12,
+      "exact_quotient": 5
+    },
+    {
+      "n": 7,
+      "witness": [
+        1,
+        1,
+        0,
+        1
+      ],
+      "doubled_terms": [
+        8,
+        2,
+        0,
+        4
+      ],
+      "doubled_value": 14,
+      "exact_quotient": 2
+    },
+    {
+      "n": 8,
+      "witness": [
+        0,
+        0,
+        0,
+        2
+      ],
+      "doubled_terms": [
+        0,
+        0,
+        0,
+        16
+      ],
+      "doubled_value": 16,
+      "exact_quotient": 8
+    },
+    {
+      "n": 9,
+      "witness": [
+        0,
+        1,
+        0,
+        2
+      ],
+      "doubled_terms": [
+        0,
+        2,
+        0,
+        16
+      ],
+      "doubled_value": 18,
+      "exact_quotient": 8
+    },
+    {
+      "n": 10,
+      "witness": [
+        0,
+        0,
+        2,
+        2
+      ],
+      "doubled_terms": [
+        0,
+        0,
+        4,
+        16
+      ],
+      "doubled_value": 20,
+      "exact_quotient": 10
+    },
+    {
+      "n": 11,
+      "witness": [
+        0,
+        1,
+        2,
+        2
+      ],
+      "doubled_terms": [
+        0,
+        2,
+        4,
+        16
+      ],
+      "doubled_value": 22,
+      "exact_quotient": 10
+    },
+    {
+      "n": 12,
+      "witness": [
+        0,
+        2,
+        0,
+        2
+      ],
+      "doubled_terms": [
+        0,
+        8,
+        0,
+        16
+      ],
+      "doubled_value": 24,
+      "exact_quotient": 8
+    },
+    {
+      "n": 13,
+      "witness": [
+        0,
+        0,
+        5,
+        0
+      ],
+      "doubled_terms": [
+        0,
+        0,
+        25,
+        1
+      ],
+      "doubled_value": 26,
+      "exact_quotient": 13
+    },
+    {
+      "n": 14,
+      "witness": [
+        0,
+        1,
+        5,
+        0
+      ],
+      "doubled_terms": [
+        0,
+        2,
+        25,
+        1
+      ],
+      "doubled_value": 28,
+      "exact_quotient": 13
+    },
+    {
+      "n": 15,
+      "witness": [
+        1,
+        1,
+        2,
+        2
+      ],
+      "doubled_terms": [
+        8,
+        2,
+        4,
+        16
+      ],
+      "doubled_value": 30,
+      "exact_quotient": 10
+    },
+    {
+      "n": 16,
+      "witness": [
+        0,
+        0,
+        4,
+        2
+      ],
+      "doubled_terms": [
+        0,
+        0,
+        16,
+        16
+      ],
+      "doubled_value": 32,
+      "exact_quotient": 16
+    },
+    {
+      "n": 17,
+      "witness": [
+        0,
+        1,
+        4,
+        2
+      ],
+      "doubled_terms": [
+        0,
+        2,
+        16,
+        16
+      ],
+      "doubled_value": 34,
+      "exact_quotient": 16
+    },
+    {
+      "n": 18,
+      "witness": [
+        0,
+        4,
+        0,
+        1
+      ],
+      "doubled_terms": [
+        0,
+        32,
+        0,
+        4
+      ],
+      "doubled_value": 36,
+      "exact_quotient": 2
+    },
+    {
+      "n": 19,
+      "witness": [
+        0,
+        3,
+        2,
+        2
+      ],
+      "doubled_terms": [
+        0,
+        18,
+        4,
+        16
+      ],
+      "doubled_value": 38,
+      "exact_quotient": 10
+    },
+    {
+      "n": 20,
+      "witness": [
+        0,
+        0,
+        6,
+        1
+      ],
+      "doubled_terms": [
+        0,
+        0,
+        36,
+        4
+      ],
+      "doubled_value": 40,
+      "exact_quotient": 20
+    },
+    {
+      "n": 21,
+      "witness": [
+        0,
+        1,
+        6,
+        1
+      ],
+      "doubled_terms": [
+        0,
+        2,
+        36,
+        4
+      ],
+      "doubled_value": 42,
+      "exact_quotient": 20
+    },
+    {
+      "n": 22,
+      "witness": [
+        0,
+        3,
+        5,
+        0
+      ],
+      "doubled_terms": [
+        0,
+        18,
+        25,
+        1
+      ],
+      "doubled_value": 44,
+      "exact_quotient": 13
+    },
+    {
+      "n": 23,
+      "witness": [
+        1,
+        3,
+        2,
+        2
+      ],
+      "doubled_terms": [
+        8,
+        18,
+        4,
+        16
+      ],
+      "doubled_value": 46,
+      "exact_quotient": 10
+    },
+    {
+      "n": 24,
+      "witness": [
+        0,
+        2,
+        6,
+        1
+      ],
+      "doubled_terms": [
+        0,
+        8,
+        36,
+        4
+      ],
+      "doubled_value": 48,
+      "exact_quotient": 20
+    },
+    {
+      "n": 25,
+      "witness": [
+        0,
+        0,
+        7,
+        0
+      ],
+      "doubled_terms": [
+        0,
+        0,
+        49,
+        1
+      ],
+      "doubled_value": 50,
+      "exact_quotient": 25
+    },
+    {
+      "n": 26,
+      "witness": [
+        0,
+        0,
+        6,
+        2
+      ],
+      "doubled_terms": [
+        0,
+        0,
+        36,
+        16
+      ],
+      "doubled_value": 52,
+      "exact_quotient": 26
+    },
+    {
+      "n": 27,
+      "witness": [
+        0,
+        1,
+        6,
+        2
+      ],
+      "doubled_terms": [
+        0,
+        2,
+        36,
+        16
+      ],
+      "doubled_value": 54,
+      "exact_quotient": 26
+    },
+    {
+      "n": 28,
+      "witness": [
+        1,
+        2,
+        6,
+        1
+      ],
+      "doubled_terms": [
+        8,
+        8,
+        36,
+        4
+      ],
+      "doubled_value": 56,
+      "exact_quotient": 20
+    },
+    {
+      "n": 29,
+      "witness": [
+        0,
+        2,
+        7,
+        0
+      ],
+      "doubled_terms": [
+        0,
+        8,
+        49,
+        1
+      ],
+      "doubled_value": 58,
+      "exact_quotient": 25
+    },
+    {
+      "n": 30,
+      "witness": [
+        0,
+        2,
+        6,
+        2
+      ],
+      "doubled_terms": [
+        0,
+        8,
+        36,
+        16
+      ],
+      "doubled_value": 60,
+      "exact_quotient": 26
+    },
+    {
+      "n": 31,
+      "witness": [
+        1,
+        1,
+        6,
+        2
+      ],
+      "doubled_terms": [
+        8,
+        2,
+        36,
+        16
+      ],
+      "doubled_value": 62,
+      "exact_quotient": 26
+    },
+    {
+      "n": 32,
+      "witness": [
+        0,
+        0,
+        0,
+        3
+      ],
+      "doubled_terms": [
+        0,
+        0,
+        0,
+        64
+      ],
+      "doubled_value": 64,
+      "exact_quotient": 32
+    },
+    {
+      "n": 33,
+      "witness": [
+        0,
+        1,
+        0,
+        3
+      ],
+      "doubled_terms": [
+        0,
+        2,
+        0,
+        64
+      ],
+      "doubled_value": 66,
+      "exact_quotient": 32
+    },
+    {
+      "n": 34,
+      "witness": [
+        0,
+        0,
+        2,
+        3
+      ],
+      "doubled_terms": [
+        0,
+        0,
+        4,
+        64
+      ],
+      "doubled_value": 68,
+      "exact_quotient": 34
+    },
+    {
+      "n": 35,
+      "witness": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "doubled_terms": [
+        0,
+        2,
+        4,
+        64
+      ],
+      "doubled_value": 70,
+      "exact_quotient": 34
+    },
+    {
+      "n": 36,
+      "witness": [
+        0,
+        2,
+        0,
+        3
+      ],
+      "doubled_terms": [
+        0,
+        8,
+        0,
+        64
+      ],
+      "doubled_value": 72,
+      "exact_quotient": 32
+    },
+    {
+      "n": 37,
+      "witness": [
+        0,
+        6,
+        1,
+        0
+      ],
+      "doubled_terms": [
+        0,
+        72,
+        1,
+        1
+      ],
+      "doubled_value": 74,
+      "exact_quotient": 1
+    },
+    {
+      "n": 38,
+      "witness": [
+        0,
+        2,
+        2,
+        3
+      ],
+      "doubled_terms": [
+        0,
+        8,
+        4,
+        64
+      ],
+      "doubled_value": 76,
+      "exact_quotient": 34
+    },
+    {
+      "n": 39,
+      "witness": [
+        1,
+        1,
+        2,
+        3
+      ],
+      "doubled_terms": [
+        8,
+        2,
+        4,
+        64
+      ],
+      "doubled_value": 78,
+      "exact_quotient": 34
+    },
+    {
+      "n": 40,
+      "witness": [
+        0,
+        0,
+        4,
+        3
+      ],
+      "doubled_terms": [
+        0,
+        0,
+        16,
+        64
+      ],
+      "doubled_value": 80,
+      "exact_quotient": 40
+    },
+    {
+      "n": 41,
+      "witness": [
+        0,
+        0,
+        9,
+        0
+      ],
+      "doubled_terms": [
+        0,
+        0,
+        81,
+        1
+      ],
+      "doubled_value": 82,
+      "exact_quotient": 41
+    },
+    {
+      "n": 42,
+      "witness": [
+        0,
+        1,
+        9,
+        0
+      ],
+      "doubled_terms": [
+        0,
+        2,
+        81,
+        1
+      ],
+      "doubled_value": 84,
+      "exact_quotient": 41
+    },
+    {
+      "n": 43,
+      "witness": [
+        0,
+        3,
+        2,
+        3
+      ],
+      "doubled_terms": [
+        0,
+        18,
+        4,
+        64
+      ],
+      "doubled_value": 86,
+      "exact_quotient": 34
+    },
+    {
+      "n": 44,
+      "witness": [
+        0,
+        2,
+        4,
+        3
+      ],
+      "doubled_terms": [
+        0,
+        8,
+        16,
+        64
+      ],
+      "doubled_value": 88,
+      "exact_quotient": 40
+    },
+    {
+      "n": 45,
+      "witness": [
+        0,
+        2,
+        9,
+        0
+      ],
+      "doubled_terms": [
+        0,
+        8,
+        81,
+        1
+      ],
+      "doubled_value": 90,
+      "exact_quotient": 41
+    },
+    {
+      "n": 46,
+      "witness": [
+        0,
+        6,
+        2,
+        2
+      ],
+      "doubled_terms": [
+        0,
+        72,
+        4,
+        16
+      ],
+      "doubled_value": 92,
+      "exact_quotient": 10
+    },
+    {
+      "n": 47,
+      "witness": [
+        1,
+        3,
+        2,
+        3
+      ],
+      "doubled_terms": [
+        8,
+        18,
+        4,
+        64
+      ],
+      "doubled_value": 94,
+      "exact_quotient": 34
+    },
+    {
+      "n": 48,
+      "witness": [
+        0,
+        4,
+        0,
+        3
+      ],
+      "doubled_terms": [
+        0,
+        32,
+        0,
+        64
+      ],
+      "doubled_value": 96,
+      "exact_quotient": 32
+    },
+    {
+      "n": 49,
+      "witness": [
+        0,
+        3,
+        4,
+        3
+      ],
+      "doubled_terms": [
+        0,
+        18,
+        16,
+        64
+      ],
+      "doubled_value": 98,
+      "exact_quotient": 40
+    },
+    {
+      "n": 50,
+      "witness": [
+        0,
+        0,
+        6,
+        3
+      ],
+      "doubled_terms": [
+        0,
+        0,
+        36,
+        64
+      ],
+      "doubled_value": 100,
+      "exact_quotient": 50
+    },
+    {
+      "n": 51,
+      "witness": [
+        0,
+        1,
+        6,
+        3
+      ],
+      "doubled_terms": [
+        0,
+        2,
+        36,
+        64
+      ],
+      "doubled_value": 102,
+      "exact_quotient": 50
+    },
+    {
+      "n": 52,
+      "witness": [
+        0,
+        0,
+        10,
+        1
+      ],
+      "doubled_terms": [
+        0,
+        0,
+        100,
+        4
+      ],
+      "doubled_value": 104,
+      "exact_quotient": 52
+    },
+    {
+      "n": 53,
+      "witness": [
+        0,
+        1,
+        10,
+        1
+      ],
+      "doubled_terms": [
+        0,
+        2,
+        100,
+        4
+      ],
+      "doubled_value": 106,
+      "exact_quotient": 52
+    },
+    {
+      "n": 54,
+      "witness": [
+        0,
+        2,
+        6,
+        3
+      ],
+      "doubled_terms": [
+        0,
+        8,
+        36,
+        64
+      ],
+      "doubled_value": 108,
+      "exact_quotient": 50
+    },
+    {
+      "n": 55,
+      "witness": [
+        1,
+        1,
+        6,
+        3
+      ],
+      "doubled_terms": [
+        8,
+        2,
+        36,
+        64
+      ],
+      "doubled_value": 110,
+      "exact_quotient": 50
+    },
+    {
+      "n": 56,
+      "witness": [
+        0,
+        2,
+        10,
+        1
+      ],
+      "doubled_terms": [
+        0,
+        8,
+        100,
+        4
+      ],
+      "doubled_value": 112,
+      "exact_quotient": 52
+    },
+    {
+      "n": 57,
+      "witness": [
+        0,
+        4,
+        9,
+        0
+      ],
+      "doubled_terms": [
+        0,
+        32,
+        81,
+        1
+      ],
+      "doubled_value": 114,
+      "exact_quotient": 41
+    },
+    {
+      "n": 58,
+      "witness": [
+        0,
+        0,
+        10,
+        2
+      ],
+      "doubled_terms": [
+        0,
+        0,
+        100,
+        16
+      ],
+      "doubled_value": 116,
+      "exact_quotient": 58
+    },
+    {
+      "n": 59,
+      "witness": [
+        0,
+        1,
+        10,
+        2
+      ],
+      "doubled_terms": [
+        0,
+        2,
+        100,
+        16
+      ],
+      "doubled_value": 118,
+      "exact_quotient": 58
+    },
+    {
+      "n": 60,
+      "witness": [
+        1,
+        2,
+        10,
+        1
+      ],
+      "doubled_terms": [
+        8,
+        8,
+        100,
+        4
+      ],
+      "doubled_value": 120,
+      "exact_quotient": 52
+    },
+    {
+      "n": 61,
+      "witness": [
+        0,
+        0,
+        11,
+        0
+      ],
+      "doubled_terms": [
+        0,
+        0,
+        121,
+        1
+      ],
+      "doubled_value": 122,
+      "exact_quotient": 61
+    },
+    {
+      "n": 62,
+      "witness": [
+        0,
+        1,
+        11,
+        0
+      ],
+      "doubled_terms": [
+        0,
+        2,
+        121,
+        1
+      ],
+      "doubled_value": 124,
+      "exact_quotient": 61
+    },
+    {
+      "n": 63,
+      "witness": [
+        1,
+        1,
+        10,
+        2
+      ],
+      "doubled_terms": [
+        8,
+        2,
+        100,
+        16
+      ],
+      "doubled_value": 126,
+      "exact_quotient": 58
+    },
+    {
+      "n": 64,
+      "witness": [
+        0,
+        0,
+        8,
+        3
+      ],
+      "doubled_terms": [
+        0,
+        0,
+        64,
+        64
+      ],
+      "doubled_value": 128,
+      "exact_quotient": 64
+    },
+    {
+      "n": 65,
+      "witness": [
+        0,
+        1,
+        8,
+        3
+      ],
+      "doubled_terms": [
+        0,
+        2,
+        64,
+        64
+      ],
+      "doubled_value": 130,
+      "exact_quotient": 64
+    },
+    {
+      "n": 66,
+      "witness": [
+        0,
+        4,
+        6,
+        3
+      ],
+      "doubled_terms": [
+        0,
+        32,
+        36,
+        64
+      ],
+      "doubled_value": 132,
+      "exact_quotient": 50
+    },
+    {
+      "n": 67,
+      "witness": [
+        0,
+        3,
+        10,
+        2
+      ],
+      "doubled_terms": [
+        0,
+        18,
+        100,
+        16
+      ],
+      "doubled_value": 134,
+      "exact_quotient": 58
+    },
+    {
+      "n": 68,
+      "witness": [
+        0,
+        2,
+        8,
+        3
+      ],
+      "doubled_terms": [
+        0,
+        8,
+        64,
+        64
+      ],
+      "doubled_value": 136,
+      "exact_quotient": 64
+    },
+    {
+      "n": 69,
+      "witness": [
+        0,
+        7,
+        6,
+        1
+      ],
+      "doubled_terms": [
+        0,
+        98,
+        36,
+        4
+      ],
+      "doubled_value": 138,
+      "exact_quotient": 20
+    },
+    {
+      "n": 70,
+      "witness": [
+        0,
+        3,
+        11,
+        0
+      ],
+      "doubled_terms": [
+        0,
+        18,
+        121,
+        1
+      ],
+      "doubled_value": 140,
+      "exact_quotient": 61
+    },
+    {
+      "n": 71,
+      "witness": [
+        1,
+        3,
+        10,
+        2
+      ],
+      "doubled_terms": [
+        8,
+        18,
+        100,
+        16
+      ],
+      "doubled_value": 142,
+      "exact_quotient": 58
+    },
+    {
+      "n": 72,
+      "witness": [
+        0,
+        8,
+        0,
+        2
+      ],
+      "doubled_terms": [
+        0,
+        128,
+        0,
+        16
+      ],
+      "doubled_value": 144,
+      "exact_quotient": 8
+    },
+    {
+      "n": 73,
+      "witness": [
+        0,
+        3,
+        8,
+        3
+      ],
+      "doubled_terms": [
+        0,
+        18,
+        64,
+        64
+      ],
+      "doubled_value": 146,
+      "exact_quotient": 64
+    },
+    {
+      "n": 74,
+      "witness": [
+        0,
+        0,
+        12,
+        1
+      ],
+      "doubled_terms": [
+        0,
+        0,
+        144,
+        4
+      ],
+      "doubled_value": 148,
+      "exact_quotient": 74
+    },
+    {
+      "n": 75,
+      "witness": [
+        0,
+        1,
+        12,
+        1
+      ],
+      "doubled_terms": [
+        0,
+        2,
+        144,
+        4
+      ],
+      "doubled_value": 150,
+      "exact_quotient": 74
+    },
+    {
+      "n": 76,
+      "witness": [
+        0,
+        6,
+        4,
+        3
+      ],
+      "doubled_terms": [
+        0,
+        72,
+        16,
+        64
+      ],
+      "doubled_value": 152,
+      "exact_quotient": 40
+    },
+    {
+      "n": 77,
+      "witness": [
+        0,
+        4,
+        11,
+        0
+      ],
+      "doubled_terms": [
+        0,
+        32,
+        121,
+        1
+      ],
+      "doubled_value": 154,
+      "exact_quotient": 61
+    },
+    {
+      "n": 78,
+      "witness": [
+        0,
+        2,
+        12,
+        1
+      ],
+      "doubled_terms": [
+        0,
+        8,
+        144,
+        4
+      ],
+      "doubled_value": 156,
+      "exact_quotient": 74
+    },
+    {
+      "n": 79,
+      "witness": [
+        1,
+        1,
+        12,
+        1
+      ],
+      "doubled_terms": [
+        8,
+        2,
+        144,
+        4
+      ],
+      "doubled_value": 158,
+      "exact_quotient": 74
+    },
+    {
+      "n": 80,
+      "witness": [
+        0,
+        0,
+        12,
+        2
+      ],
+      "doubled_terms": [
+        0,
+        0,
+        144,
+        16
+      ],
+      "doubled_value": 160,
+      "exact_quotient": 80
+    },
+    {
+      "n": 81,
+      "witness": [
+        0,
+        1,
+        12,
+        2
+      ],
+      "doubled_terms": [
+        0,
+        2,
+        144,
+        16
+      ],
+      "doubled_value": 162,
+      "exact_quotient": 80
+    },
+    {
+      "n": 82,
+      "witness": [
+        0,
+        0,
+        10,
+        3
+      ],
+      "doubled_terms": [
+        0,
+        0,
+        100,
+        64
+      ],
+      "doubled_value": 164,
+      "exact_quotient": 82
+    },
+    {
+      "n": 83,
+      "witness": [
+        0,
+        1,
+        10,
+        3
+      ],
+      "doubled_terms": [
+        0,
+        2,
+        100,
+        64
+      ],
+      "doubled_value": 166,
+      "exact_quotient": 82
+    },
+    {
+      "n": 84,
+      "witness": [
+        0,
+        2,
+        12,
+        2
+      ],
+      "doubled_terms": [
+        0,
+        8,
+        144,
+        16
+      ],
+      "doubled_value": 168,
+      "exact_quotient": 80
+    },
+    {
+      "n": 85,
+      "witness": [
+        0,
+        0,
+        13,
+        0
+      ],
+      "doubled_terms": [
+        0,
+        0,
+        169,
+        1
+      ],
+      "doubled_value": 170,
+      "exact_quotient": 85
+    },
+    {
+      "n": 86,
+      "witness": [
+        0,
+        1,
+        13,
+        0
+      ],
+      "doubled_terms": [
+        0,
+        2,
+        169,
+        1
+      ],
+      "doubled_value": 172,
+      "exact_quotient": 85
+    },
+    {
+      "n": 87,
+      "witness": [
+        1,
+        1,
+        10,
+        3
+      ],
+      "doubled_terms": [
+        8,
+        2,
+        100,
+        64
+      ],
+      "doubled_value": 174,
+      "exact_quotient": 82
+    },
+    {
+      "n": 88,
+      "witness": [
+        0,
+        6,
+        10,
+        1
+      ],
+      "doubled_terms": [
+        0,
+        72,
+        100,
+        4
+      ],
+      "doubled_value": 176,
+      "exact_quotient": 52
+    },
+    {
+      "n": 89,
+      "witness": [
+        0,
+        2,
+        13,
+        0
+      ],
+      "doubled_terms": [
+        0,
+        8,
+        169,
+        1
+      ],
+      "doubled_value": 178,
+      "exact_quotient": 85
+    },
+    {
+      "n": 90,
+      "witness": [
+        0,
+        4,
+        12,
+        1
+      ],
+      "doubled_terms": [
+        0,
+        32,
+        144,
+        4
+      ],
+      "doubled_value": 180,
+      "exact_quotient": 74
+    },
+    {
+      "n": 91,
+      "witness": [
+        0,
+        3,
+        10,
+        3
+      ],
+      "doubled_terms": [
+        0,
+        18,
+        100,
+        64
+      ],
+      "doubled_value": 182,
+      "exact_quotient": 82
+    },
+    {
+      "n": 92,
+      "witness": [
+        1,
+        6,
+        10,
+        1
+      ],
+      "doubled_terms": [
+        8,
+        72,
+        100,
+        4
+      ],
+      "doubled_value": 184,
+      "exact_quotient": 52
+    },
+    {
+      "n": 93,
+      "witness": [
+        1,
+        2,
+        13,
+        0
+      ],
+      "doubled_terms": [
+        8,
+        8,
+        169,
+        1
+      ],
+      "doubled_value": 186,
+      "exact_quotient": 85
+    },
+    {
+      "n": 94,
+      "witness": [
+        0,
+        3,
+        13,
+        0
+      ],
+      "doubled_terms": [
+        0,
+        18,
+        169,
+        1
+      ],
+      "doubled_value": 188,
+      "exact_quotient": 85
+    },
+    {
+      "n": 95,
+      "witness": [
+        1,
+        3,
+        10,
+        3
+      ],
+      "doubled_terms": [
+        8,
+        18,
+        100,
+        64
+      ],
+      "doubled_value": 190,
+      "exact_quotient": 82
+    },
+    {
+      "n": 96,
+      "witness": [
+        0,
+        4,
+        12,
+        2
+      ],
+      "doubled_terms": [
+        0,
+        32,
+        144,
+        16
+      ],
+      "doubled_value": 192,
+      "exact_quotient": 80
+    },
+    {
+      "n": 97,
+      "witness": [
+        0,
+        6,
+        11,
+        0
+      ],
+      "doubled_terms": [
+        0,
+        72,
+        121,
+        1
+      ],
+      "doubled_value": 194,
+      "exact_quotient": 61
+    },
+    {
+      "n": 98,
+      "witness": [
+        0,
+        4,
+        10,
+        3
+      ],
+      "doubled_terms": [
+        0,
+        32,
+        100,
+        64
+      ],
+      "doubled_value": 196,
+      "exact_quotient": 82
+    },
+    {
+      "n": 99,
+      "witness": [
+        0,
+        5,
+        12,
+        1
+      ],
+      "doubled_terms": [
+        0,
+        50,
+        144,
+        4
+      ],
+      "doubled_value": 198,
+      "exact_quotient": 74
+    },
+    {
+      "n": 100,
+      "witness": [
+        0,
+        0,
+        14,
+        1
+      ],
+      "doubled_terms": [
+        0,
+        0,
+        196,
+        4
+      ],
+      "doubled_value": 200,
+      "exact_quotient": 100
+    },
+    {
+      "n": 101,
+      "witness": [
+        0,
+        1,
+        14,
+        1
+      ],
+      "doubled_terms": [
+        0,
+        2,
+        196,
+        4
+      ],
+      "doubled_value": 202,
+      "exact_quotient": 100
+    },
+    {
+      "n": 102,
+      "witness": [
+        0,
+        10,
+        0,
+        1
+      ],
+      "doubled_terms": [
+        0,
+        200,
+        0,
+        4
+      ],
+      "doubled_value": 204,
+      "exact_quotient": 2
+    },
+    {
+      "n": 103,
+      "witness": [
+        1,
+        5,
+        12,
+        1
+      ],
+      "doubled_terms": [
+        8,
+        50,
+        144,
+        4
+      ],
+      "doubled_value": 206,
+      "exact_quotient": 74
+    },
+    {
+      "n": 104,
+      "witness": [
+        0,
+        0,
+        12,
+        3
+      ],
+      "doubled_terms": [
+        0,
+        0,
+        144,
+        64
+      ],
+      "doubled_value": 208,
+      "exact_quotient": 104
+    },
+    {
+      "n": 105,
+      "witness": [
+        0,
+        1,
+        12,
+        3
+      ],
+      "doubled_terms": [
+        0,
+        2,
+        144,
+        64
+      ],
+      "doubled_value": 210,
+      "exact_quotient": 104
+    },
+    {
+      "n": 106,
+      "witness": [
+        0,
+        0,
+        14,
+        2
+      ],
+      "doubled_terms": [
+        0,
+        0,
+        196,
+        16
+      ],
+      "doubled_value": 212,
+      "exact_quotient": 106
+    },
+    {
+      "n": 107,
+      "witness": [
+        0,
+        1,
+        14,
+        2
+      ],
+      "doubled_terms": [
+        0,
+        2,
+        196,
+        16
+      ],
+      "doubled_value": 214,
+      "exact_quotient": 106
+    },
+    {
+      "n": 108,
+      "witness": [
+        0,
+        2,
+        12,
+        3
+      ],
+      "doubled_terms": [
+        0,
+        8,
+        144,
+        64
+      ],
+      "doubled_value": 216,
+      "exact_quotient": 104
+    },
+    {
+      "n": 109,
+      "witness": [
+        0,
+        3,
+        14,
+        1
+      ],
+      "doubled_terms": [
+        0,
+        18,
+        196,
+        4
+      ],
+      "doubled_value": 218,
+      "exact_quotient": 100
+    },
+    {
+      "n": 110,
+      "witness": [
+        0,
+        2,
+        14,
+        2
+      ],
+      "doubled_terms": [
+        0,
+        8,
+        196,
+        16
+      ],
+      "doubled_value": 220,
+      "exact_quotient": 106
+    },
+    {
+      "n": 111,
+      "witness": [
+        1,
+        1,
+        14,
+        2
+      ],
+      "doubled_terms": [
+        8,
+        2,
+        196,
+        16
+      ],
+      "doubled_value": 222,
+      "exact_quotient": 106
+    },
+    {
+      "n": 112,
+      "witness": [
+        1,
+        2,
+        12,
+        3
+      ],
+      "doubled_terms": [
+        8,
+        8,
+        144,
+        64
+      ],
+      "doubled_value": 224,
+      "exact_quotient": 104
+    },
+    {
+      "n": 113,
+      "witness": [
+        0,
+        0,
+        15,
+        0
+      ],
+      "doubled_terms": [
+        0,
+        0,
+        225,
+        1
+      ],
+      "doubled_value": 226,
+      "exact_quotient": 113
+    },
+    {
+      "n": 114,
+      "witness": [
+        0,
+        1,
+        15,
+        0
+      ],
+      "doubled_terms": [
+        0,
+        2,
+        225,
+        1
+      ],
+      "doubled_value": 228,
+      "exact_quotient": 113
+    },
+    {
+      "n": 115,
+      "witness": [
+        0,
+        3,
+        14,
+        2
+      ],
+      "doubled_terms": [
+        0,
+        18,
+        196,
+        16
+      ],
+      "doubled_value": 230,
+      "exact_quotient": 106
+    },
+    {
+      "n": 116,
+      "witness": [
+        0,
+        4,
+        14,
+        1
+      ],
+      "doubled_terms": [
+        0,
+        32,
+        196,
+        4
+      ],
+      "doubled_value": 232,
+      "exact_quotient": 100
+    },
+    {
+      "n": 117,
+      "witness": [
+        0,
+        2,
+        15,
+        0
+      ],
+      "doubled_terms": [
+        0,
+        8,
+        225,
+        1
+      ],
+      "doubled_value": 234,
+      "exact_quotient": 113
+    },
+    {
+      "n": 118,
+      "witness": [
+        0,
+        6,
+        10,
+        3
+      ],
+      "doubled_terms": [
+        0,
+        72,
+        100,
+        64
+      ],
+      "doubled_value": 236,
+      "exact_quotient": 82
+    },
+    {
+      "n": 119,
+      "witness": [
+        1,
+        3,
+        14,
+        2
+      ],
+      "doubled_terms": [
+        8,
+        18,
+        196,
+        16
+      ],
+      "doubled_value": 238,
+      "exact_quotient": 106
+    },
+    {
+      "n": 120,
+      "witness": [
+        0,
+        4,
+        12,
+        3
+      ],
+      "doubled_terms": [
+        0,
+        32,
+        144,
+        64
+      ],
+      "doubled_value": 240,
+      "exact_quotient": 104
+    },
+    {
+      "n": 121,
+      "witness": [
+        0,
+        6,
+        13,
+        0
+      ],
+      "doubled_terms": [
+        0,
+        72,
+        169,
+        1
+      ],
+      "doubled_value": 242,
+      "exact_quotient": 85
+    },
+    {
+      "n": 122,
+      "witness": [
+        0,
+        3,
+        15,
+        0
+      ],
+      "doubled_terms": [
+        0,
+        18,
+        225,
+        1
+      ],
+      "doubled_value": 244,
+      "exact_quotient": 113
+    },
+    {
+      "n": 123,
+      "witness": [
+        0,
+        7,
+        12,
+        1
+      ],
+      "doubled_terms": [
+        0,
+        98,
+        144,
+        4
+      ],
+      "doubled_value": 246,
+      "exact_quotient": 74
+    },
+    {
+      "n": 124,
+      "witness": [
+        1,
+        4,
+        12,
+        3
+      ],
+      "doubled_terms": [
+        8,
+        32,
+        144,
+        64
+      ],
+      "doubled_value": 248,
+      "exact_quotient": 104
+    },
+    {
+      "n": 125,
+      "witness": [
+        0,
+        5,
+        14,
+        1
+      ],
+      "doubled_terms": [
+        0,
+        50,
+        196,
+        4
+      ],
+      "doubled_value": 250,
+      "exact_quotient": 100
+    },
+    {
+      "n": 126,
+      "witness": [
+        0,
+        10,
+        6,
+        2
+      ],
+      "doubled_terms": [
+        0,
+        200,
+        36,
+        16
+      ],
+      "doubled_value": 252,
+      "exact_quotient": 26
+    },
+    {
+      "n": 127,
+      "witness": [
+        1,
+        7,
+        12,
+        1
+      ],
+      "doubled_terms": [
+        8,
+        98,
+        144,
+        4
+      ],
+      "doubled_value": 254,
+      "exact_quotient": 74
+    },
+    {
+      "n": 128,
+      "witness": [
+        0,
+        0,
+        0,
+        4
+      ],
+      "doubled_terms": [
+        0,
+        0,
+        0,
+        256
+      ],
+      "doubled_value": 256,
+      "exact_quotient": 128
+    },
+    {
+      "n": 129,
+      "witness": [
+        0,
+        1,
+        0,
+        4
+      ],
+      "doubled_terms": [
+        0,
+        2,
+        0,
+        256
+      ],
+      "doubled_value": 258,
+      "exact_quotient": 128
+    },
+    {
+      "n": 130,
+      "witness": [
+        0,
+        0,
+        2,
+        4
+      ],
+      "doubled_terms": [
+        0,
+        0,
+        4,
+        256
+      ],
+      "doubled_value": 260,
+      "exact_quotient": 130
+    },
+    {
+      "n": 131,
+      "witness": [
+        0,
+        1,
+        2,
+        4
+      ],
+      "doubled_terms": [
+        0,
+        2,
+        4,
+        256
+      ],
+      "doubled_value": 262,
+      "exact_quotient": 130
+    },
+    {
+      "n": 132,
+      "witness": [
+        0,
+        2,
+        0,
+        4
+      ],
+      "doubled_terms": [
+        0,
+        8,
+        0,
+        256
+      ],
+      "doubled_value": 264,
+      "exact_quotient": 128
+    },
+    {
+      "n": 133,
+      "witness": [
+        0,
+        9,
+        10,
+        1
+      ],
+      "doubled_terms": [
+        0,
+        162,
+        100,
+        4
+      ],
+      "doubled_value": 266,
+      "exact_quotient": 52
+    },
+    {
+      "n": 134,
+      "witness": [
+        0,
+        2,
+        2,
+        4
+      ],
+      "doubled_terms": [
+        0,
+        8,
+        4,
+        256
+      ],
+      "doubled_value": 268,
+      "exact_quotient": 130
+    },
+    {
+      "n": 135,
+      "witness": [
+        1,
+        1,
+        2,
+        4
+      ],
+      "doubled_terms": [
+        8,
+        2,
+        4,
+        256
+      ],
+      "doubled_value": 270,
+      "exact_quotient": 130
+    },
+    {
+      "n": 136,
+      "witness": [
+        0,
+        0,
+        4,
+        4
+      ],
+      "doubled_terms": [
+        0,
+        0,
+        16,
+        256
+      ],
+      "doubled_value": 272,
+      "exact_quotient": 136
+    },
+    {
+      "n": 137,
+      "witness": [
+        0,
+        1,
+        4,
+        4
+      ],
+      "doubled_terms": [
+        0,
+        2,
+        16,
+        256
+      ],
+      "doubled_value": 274,
+      "exact_quotient": 136
+    },
+    {
+      "n": 138,
+      "witness": [
+        0,
+        5,
+        15,
+        0
+      ],
+      "doubled_terms": [
+        0,
+        50,
+        225,
+        1
+      ],
+      "doubled_value": 276,
+      "exact_quotient": 113
+    },
+    {
+      "n": 139,
+      "witness": [
+        0,
+        3,
+        2,
+        4
+      ],
+      "doubled_terms": [
+        0,
+        18,
+        4,
+        256
+      ],
+      "doubled_value": 278,
+      "exact_quotient": 130
+    },
+    {
+      "n": 140,
+      "witness": [
+        0,
+        2,
+        4,
+        4
+      ],
+      "doubled_terms": [
+        0,
+        8,
+        16,
+        256
+      ],
+      "doubled_value": 280,
+      "exact_quotient": 136
+    },
+    {
+      "n": 141,
+      "witness": [
+        0,
+        10,
+        9,
+        0
+      ],
+      "doubled_terms": [
+        0,
+        200,
+        81,
+        1
+      ],
+      "doubled_value": 282,
+      "exact_quotient": 41
+    },
+    {
+      "n": 142,
+      "witness": [
+        0,
+        6,
+        14,
+        2
+      ],
+      "doubled_terms": [
+        0,
+        72,
+        196,
+        16
+      ],
+      "doubled_value": 284,
+      "exact_quotient": 106
+    },
+    {
+      "n": 143,
+      "witness": [
+        1,
+        3,
+        2,
+        4
+      ],
+      "doubled_terms": [
+        8,
+        18,
+        4,
+        256
+      ],
+      "doubled_value": 286,
+      "exact_quotient": 130
+    },
+    {
+      "n": 144,
+      "witness": [
+        0,
+        4,
+        0,
+        4
+      ],
+      "doubled_terms": [
+        0,
+        32,
+        0,
+        256
+      ],
+      "doubled_value": 288,
+      "exact_quotient": 128
+    },
+    {
+      "n": 145,
+      "witness": [
+        0,
+        0,
+        17,
+        0
+      ],
+      "doubled_terms": [
+        0,
+        0,
+        289,
+        1
+      ],
+      "doubled_value": 290,
+      "exact_quotient": 145
+    },
+    {
+      "n": 146,
+      "witness": [
+        0,
+        0,
+        6,
+        4
+      ],
+      "doubled_terms": [
+        0,
+        0,
+        36,
+        256
+      ],
+      "doubled_value": 292,
+      "exact_quotient": 146
+    },
+    {
+      "n": 147,
+      "witness": [
+        0,
+        1,
+        6,
+        4
+      ],
+      "doubled_terms": [
+        0,
+        2,
+        36,
+        256
+      ],
+      "doubled_value": 294,
+      "exact_quotient": 146
+    },
+    {
+      "n": 148,
+      "witness": [
+        0,
+        12,
+        2,
+        1
+      ],
+      "doubled_terms": [
+        0,
+        288,
+        4,
+        4
+      ],
+      "doubled_value": 296,
+      "exact_quotient": 4
+    },
+    {
+      "n": 149,
+      "witness": [
+        0,
+        2,
+        17,
+        0
+      ],
+      "doubled_terms": [
+        0,
+        8,
+        289,
+        1
+      ],
+      "doubled_value": 298,
+      "exact_quotient": 145
+    },
+    {
+      "n": 150,
+      "witness": [
+        0,
+        2,
+        6,
+        4
+      ],
+      "doubled_terms": [
+        0,
+        8,
+        36,
+        256
+      ],
+      "doubled_value": 300,
+      "exact_quotient": 146
+    },
+    {
+      "n": 151,
+      "witness": [
+        1,
+        1,
+        6,
+        4
+      ],
+      "doubled_terms": [
+        8,
+        2,
+        36,
+        256
+      ],
+      "doubled_value": 302,
+      "exact_quotient": 146
+    },
+    {
+      "n": 152,
+      "witness": [
+        0,
+        4,
+        4,
+        4
+      ],
+      "doubled_terms": [
+        0,
+        32,
+        16,
+        256
+      ],
+      "doubled_value": 304,
+      "exact_quotient": 136
+    },
+    {
+      "n": 153,
+      "witness": [
+        0,
+        5,
+        0,
+        4
+      ],
+      "doubled_terms": [
+        0,
+        50,
+        0,
+        256
+      ],
+      "doubled_value": 306,
+      "exact_quotient": 128
+    },
+    {
+      "n": 154,
+      "witness": [
+        0,
+        3,
+        17,
+        0
+      ],
+      "doubled_terms": [
+        0,
+        18,
+        289,
+        1
+      ],
+      "doubled_value": 308,
+      "exact_quotient": 145
+    },
+    {
+      "n": 155,
+      "witness": [
+        0,
+        3,
+        6,
+        4
+      ],
+      "doubled_terms": [
+        0,
+        18,
+        36,
+        256
+      ],
+      "doubled_value": 310,
+      "exact_quotient": 146
+    },
+    {
+      "n": 156,
+      "witness": [
+        1,
+        4,
+        4,
+        4
+      ],
+      "doubled_terms": [
+        8,
+        32,
+        16,
+        256
+      ],
+      "doubled_value": 312,
+      "exact_quotient": 136
+    },
+    {
+      "n": 157,
+      "witness": [
+        0,
+        12,
+        5,
+        0
+      ],
+      "doubled_terms": [
+        0,
+        288,
+        25,
+        1
+      ],
+      "doubled_value": 314,
+      "exact_quotient": 13
+    },
+    {
+      "n": 158,
+      "witness": [
+        0,
+        10,
+        10,
+        2
+      ],
+      "doubled_terms": [
+        0,
+        200,
+        100,
+        16
+      ],
+      "doubled_value": 316,
+      "exact_quotient": 58
+    },
+    {
+      "n": 159,
+      "witness": [
+        1,
+        3,
+        6,
+        4
+      ],
+      "doubled_terms": [
+        8,
+        18,
+        36,
+        256
+      ],
+      "doubled_value": 318,
+      "exact_quotient": 146
+    },
+    {
+      "n": 160,
+      "witness": [
+        0,
+        0,
+        8,
+        4
+      ],
+      "doubled_terms": [
+        0,
+        0,
+        64,
+        256
+      ],
+      "doubled_value": 320,
+      "exact_quotient": 160
+    },
+    {
+      "n": 161,
+      "witness": [
+        0,
+        1,
+        8,
+        4
+      ],
+      "doubled_terms": [
+        0,
+        2,
+        64,
+        256
+      ],
+      "doubled_value": 322,
+      "exact_quotient": 160
+    },
+    {
+      "n": 162,
+      "witness": [
+        0,
+        4,
+        6,
+        4
+      ],
+      "doubled_terms": [
+        0,
+        32,
+        36,
+        256
+      ],
+      "doubled_value": 324,
+      "exact_quotient": 146
+    },
+    {
+      "n": 163,
+      "witness": [
+        0,
+        9,
+        10,
+        3
+      ],
+      "doubled_terms": [
+        0,
+        162,
+        100,
+        64
+      ],
+      "doubled_value": 326,
+      "exact_quotient": 82
+    },
+    {
+      "n": 164,
+      "witness": [
+        0,
+        0,
+        18,
+        1
+      ],
+      "doubled_terms": [
+        0,
+        0,
+        324,
+        4
+      ],
+      "doubled_value": 328,
+      "exact_quotient": 164
+    },
+    {
+      "n": 165,
+      "witness": [
+        0,
+        1,
+        18,
+        1
+      ],
+      "doubled_terms": [
+        0,
+        2,
+        324,
+        4
+      ],
+      "doubled_value": 330,
+      "exact_quotient": 164
+    },
+    {
+      "n": 166,
+      "witness": [
+        0,
+        6,
+        2,
+        4
+      ],
+      "doubled_terms": [
+        0,
+        72,
+        4,
+        256
+      ],
+      "doubled_value": 332,
+      "exact_quotient": 130
+    },
+    {
+      "n": 167,
+      "witness": [
+        1,
+        9,
+        10,
+        3
+      ],
+      "doubled_terms": [
+        8,
+        162,
+        100,
+        64
+      ],
+      "doubled_value": 334,
+      "exact_quotient": 82
+    },
+    {
+      "n": 168,
+      "witness": [
+        0,
+        2,
+        18,
+        1
+      ],
+      "doubled_terms": [
+        0,
+        8,
+        324,
+        4
+      ],
+      "doubled_value": 336,
+      "exact_quotient": 164
+    },
+    {
+      "n": 169,
+      "witness": [
+        0,
+        3,
+        8,
+        4
+      ],
+      "doubled_terms": [
+        0,
+        18,
+        64,
+        256
+      ],
+      "doubled_value": 338,
+      "exact_quotient": 160
+    },
+    {
+      "n": 170,
+      "witness": [
+        0,
+        0,
+        18,
+        2
+      ],
+      "doubled_terms": [
+        0,
+        0,
+        324,
+        16
+      ],
+      "doubled_value": 340,
+      "exact_quotient": 170
+    },
+    {
+      "n": 171,
+      "witness": [
+        0,
+        1,
+        18,
+        2
+      ],
+      "doubled_terms": [
+        0,
+        2,
+        324,
+        16
+      ],
+      "doubled_value": 342,
+      "exact_quotient": 170
+    },
+    {
+      "n": 172,
+      "witness": [
+        0,
+        6,
+        4,
+        4
+      ],
+      "doubled_terms": [
+        0,
+        72,
+        16,
+        256
+      ],
+      "doubled_value": 344,
+      "exact_quotient": 136
+    },
+    {
+      "n": 173,
+      "witness": [
+        0,
+        3,
+        18,
+        1
+      ],
+      "doubled_terms": [
+        0,
+        18,
+        324,
+        4
+      ],
+      "doubled_value": 346,
+      "exact_quotient": 164
+    },
+    {
+      "n": 174,
+      "witness": [
+        0,
+        2,
+        18,
+        2
+      ],
+      "doubled_terms": [
+        0,
+        8,
+        324,
+        16
+      ],
+      "doubled_value": 348,
+      "exact_quotient": 170
+    },
+    {
+      "n": 175,
+      "witness": [
+        1,
+        1,
+        18,
+        2
+      ],
+      "doubled_terms": [
+        8,
+        2,
+        324,
+        16
+      ],
+      "doubled_value": 350,
+      "exact_quotient": 170
+    },
+    {
+      "n": 176,
+      "witness": [
+        0,
+        4,
+        8,
+        4
+      ],
+      "doubled_terms": [
+        0,
+        32,
+        64,
+        256
+      ],
+      "doubled_value": 352,
+      "exact_quotient": 160
+    },
+    {
+      "n": 177,
+      "witness": [
+        0,
+        7,
+        0,
+        4
+      ],
+      "doubled_terms": [
+        0,
+        98,
+        0,
+        256
+      ],
+      "doubled_value": 354,
+      "exact_quotient": 128
+    },
+    {
+      "n": 178,
+      "witness": [
+        0,
+        0,
+        10,
+        4
+      ],
+      "doubled_terms": [
+        0,
+        0,
+        100,
+        256
+      ],
+      "doubled_value": 356,
+      "exact_quotient": 178
+    },
+    {
+      "n": 179,
+      "witness": [
+        0,
+        1,
+        10,
+        4
+      ],
+      "doubled_terms": [
+        0,
+        2,
+        100,
+        256
+      ],
+      "doubled_value": 358,
+      "exact_quotient": 178
+    },
+    {
+      "n": 180,
+      "witness": [
+        0,
+        4,
+        18,
+        1
+      ],
+      "doubled_terms": [
+        0,
+        32,
+        324,
+        4
+      ],
+      "doubled_value": 360,
+      "exact_quotient": 164
+    },
+    {
+      "n": 181,
+      "witness": [
+        0,
+        0,
+        19,
+        0
+      ],
+      "doubled_terms": [
+        0,
+        0,
+        361,
+        1
+      ],
+      "doubled_value": 362,
+      "exact_quotient": 181
+    },
+    {
+      "n": 182,
+      "witness": [
+        0,
+        1,
+        19,
+        0
+      ],
+      "doubled_terms": [
+        0,
+        2,
+        361,
+        1
+      ],
+      "doubled_value": 364,
+      "exact_quotient": 181
+    },
+    {
+      "n": 183,
+      "witness": [
+        1,
+        1,
+        10,
+        4
+      ],
+      "doubled_terms": [
+        8,
+        2,
+        100,
+        256
+      ],
+      "doubled_value": 366,
+      "exact_quotient": 178
+    },
+    {
+      "n": 184,
+      "witness": [
+        0,
+        12,
+        4,
+        3
+      ],
+      "doubled_terms": [
+        0,
+        288,
+        16,
+        64
+      ],
+      "doubled_value": 368,
+      "exact_quotient": 40
+    },
+    {
+      "n": 185,
+      "witness": [
+        0,
+        2,
+        19,
+        0
+      ],
+      "doubled_terms": [
+        0,
+        8,
+        361,
+        1
+      ],
+      "doubled_value": 370,
+      "exact_quotient": 181
+    },
+    {
+      "n": 186,
+      "witness": [
+        0,
+        4,
+        18,
+        2
+      ],
+      "doubled_terms": [
+        0,
+        32,
+        324,
+        16
+      ],
+      "doubled_value": 372,
+      "exact_quotient": 170
+    },
+    {
+      "n": 187,
+      "witness": [
+        0,
+        3,
+        10,
+        4
+      ],
+      "doubled_terms": [
+        0,
+        18,
+        100,
+        256
+      ],
+      "doubled_value": 374,
+      "exact_quotient": 178
+    },
+    {
+      "n": 188,
+      "witness": [
+        1,
+        12,
+        4,
+        3
+      ],
+      "doubled_terms": [
+        8,
+        288,
+        16,
+        64
+      ],
+      "doubled_value": 376,
+      "exact_quotient": 40
+    },
+    {
+      "n": 189,
+      "witness": [
+        0,
+        5,
+        18,
+        1
+      ],
+      "doubled_terms": [
+        0,
+        50,
+        324,
+        4
+      ],
+      "doubled_value": 378,
+      "exact_quotient": 164
+    },
+    {
+      "n": 190,
+      "witness": [
+        0,
+        3,
+        19,
+        0
+      ],
+      "doubled_terms": [
+        0,
+        18,
+        361,
+        1
+      ],
+      "doubled_value": 380,
+      "exact_quotient": 181
+    },
+    {
+      "n": 191,
+      "witness": [
+        1,
+        3,
+        10,
+        4
+      ],
+      "doubled_terms": [
+        8,
+        18,
+        100,
+        256
+      ],
+      "doubled_value": 382,
+      "exact_quotient": 178
+    },
+    {
+      "n": 192,
+      "witness": [
+        0,
+        8,
+        0,
+        4
+      ],
+      "doubled_terms": [
+        0,
+        128,
+        0,
+        256
+      ],
+      "doubled_value": 384,
+      "exact_quotient": 128
+    },
+    {
+      "n": 193,
+      "witness": [
+        1,
+        5,
+        18,
+        1
+      ],
+      "doubled_terms": [
+        8,
+        50,
+        324,
+        4
+      ],
+      "doubled_value": 386,
+      "exact_quotient": 164
+    },
+    {
+      "n": 194,
+      "witness": [
+        0,
+        0,
+        18,
+        3
+      ],
+      "doubled_terms": [
+        0,
+        0,
+        324,
+        64
+      ],
+      "doubled_value": 388,
+      "exact_quotient": 194
+    },
+    {
+      "n": 195,
+      "witness": [
+        0,
+        1,
+        18,
+        3
+      ],
+      "doubled_terms": [
+        0,
+        2,
+        324,
+        64
+      ],
+      "doubled_value": 390,
+      "exact_quotient": 194
+    },
+    {
+      "n": 196,
+      "witness": [
+        0,
+        6,
+        8,
+        4
+      ],
+      "doubled_terms": [
+        0,
+        72,
+        64,
+        256
+      ],
+      "doubled_value": 392,
+      "exact_quotient": 160
+    },
+    {
+      "n": 197,
+      "witness": [
+        0,
+        4,
+        19,
+        0
+      ],
+      "doubled_terms": [
+        0,
+        32,
+        361,
+        1
+      ],
+      "doubled_value": 394,
+      "exact_quotient": 181
+    },
+    {
+      "n": 198,
+      "witness": [
+        0,
+        2,
+        18,
+        3
+      ],
+      "doubled_terms": [
+        0,
+        8,
+        324,
+        64
+      ],
+      "doubled_value": 396,
+      "exact_quotient": 194
+    },
+    {
+      "n": 199,
+      "witness": [
+        1,
+        1,
+        18,
+        3
+      ],
+      "doubled_terms": [
+        8,
+        2,
+        324,
+        64
+      ],
+      "doubled_value": 398,
+      "exact_quotient": 194
+    },
+    {
+      "n": 200,
+      "witness": [
+        0,
+        0,
+        12,
+        4
+      ],
+      "doubled_terms": [
+        0,
+        0,
+        144,
+        256
+      ],
+      "doubled_value": 400,
+      "exact_quotient": 200
+    }
+  ],
+  "required_before_acceptance": [
+    "Pinned Lean compilation of these exact bytes",
+    "Exact-target guard",
+    "Actual transitive axiom audit",
+    "Unchanged official checker acceptance",
+    "Selected-repository publication and merge evidence"
+  ]
+}

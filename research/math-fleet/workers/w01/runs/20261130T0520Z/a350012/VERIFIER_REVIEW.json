@@ -1,0 +1,114 @@
+{
+  "schema_version": 1,
+  "task": "Isolated prepublication verification of oeis-a350012.R1.H1 on w01",
+  "status": "proposal_prepared_and_syntax_checked_not_executed",
+  "prepared_by": "Verifier adapter author",
+  "independent_review": "Controller independently inspected the full wrapper, workflow and frozen verifier before this publication.",
+  "publish_allowlist": [
+    ".github/workflows/math-fleet-w01-a350012-verify.yml",
+    "research/math-fleet/workers/w01/verify_a350012.py",
+    "proofs/oeis-a350012.R1.H1.lean"
+  ],
+  "files": [
+    {
+      "local": "math-fleet-w01-a350012-verify.yml",
+      "bytes": 6477,
+      "sha256": "ebc5308acee17d25a5f5e6fcf5ad6dfa99c2780a9d1da9f5501330288de31f96",
+      "git_blob": "1a8a1e5cde47cef42c89f3a66cdf3a3b8e5b8b6d"
+    },
+    {
+      "local": "verify_a350012.py",
+      "bytes": 3825,
+      "sha256": "111a0a74c05b19c6fb33012100d372b3aaa8f59f7bf5402f68700e4d1fa90a53",
+      "git_blob": "8f9eaf812cd2609f9360b0662fed3f7a484dc503"
+    }
+  ],
+  "source_template": {
+    "repository": "tharunekam/open-math-agents",
+    "commit": "74b5efb5646f9b8835085af94ec7289d431e16b0",
+    "workflow": {
+      "path": ".github/workflows/math-fleet-w02-verify.yml",
+      "git_blob": "98d0445fdec3ab68b91320b1c7f1ac37b50efd79"
+    },
+    "driver": {
+      "path": "research/math-fleet/workers/w02/verify_erdos1013.py",
+      "git_blob": "2c8673080b96c05917f59c16aa77a84469c82b21"
+    },
+    "changes": "17 workflow identifier-only lines and seven driver identifier/target/reduction lines. No verifier algorithm, checker invocation, runtime pin, guard construction, allowed axiom, or proof policy change."
+  },
+  "pins": {
+    "verifier": {
+      "commit": "e7ef1b98250fda5d75b8dfbcb111e063e2d31bf8",
+      "path": "research/math-fleet/verifier/verify.py",
+      "git_blob": "8a703ca39450efd0b7bb4664e7f733bd28329b31",
+      "sha256": "dc5fc0993d8c14ca58102f4202ea66a728d58436cc58730fa5a1b44be3d5772c"
+    },
+    "checker": {
+      "repository": "tharunekam/open-math-agents",
+      "commit": "e191f84ed55c2358d609a1160837cbc1397e06bd"
+    },
+    "lean": "leanprover/lean4:v4.33.1",
+    "formal_conjectures": "9097e2f90e66d2f6244209cb1c07f7120d17ec53",
+    "mathlib": "0df444a360eaa60ab8c11dca51a86af692955474"
+  },
+  "current_main_equality": {
+    "tools/check.sh": "0863c4994bab16c572c45e96c10ce850144e9a47",
+    "tools/lint.py": "914bb07844255fbc60d56444be5cb9542ddf0823",
+    "tools/oma_audit.lean": "88d66374165cc645261df6e5549d4f2570cbef80",
+    "reductions/oeis-a350012.R1.lean": "2b23eed404b0b044eb8a894913222234756aa213",
+    "statements/oeis-a350012.lean": "590d9b6a04b338a8ef7193478fedad1b17e6ee4c"
+  },
+  "checked_invariants": [
+    "Source checkout uses pushed GITHUB_SHA; driver requires same repository, w01 ref, push event, source HEAD and fixed parent reduction blob.",
+    "Original request validation binds canonical proof path, immutable source commit, regular nonexecutable Git mode, Git blob and SHA256.",
+    "Original checker, lint and axiom tool SHA256 identities checked before and after execution.",
+    "Pinned FC commit/toolchain/Mathlib and every dependency Git revision checked; actual compiler versions recorded.",
+    "Actual compiled submission compared byte-for-byte with source and root-qualified target guard; full axiom report must match theorem and contain only approved axioms.",
+    "Original checker exit and proof invocation exit must be zero; result gate fails rejected/fault outcomes.",
+    "contents:read only, no secrets, persistent checkout credentials disabled, anonymous public build dependency fetch.",
+    "Trusted cache saved before proof compilation only; separate w01 concurrency group with no cancellation.",
+    "No live w10 request, branch, workflow or lease modified."
+  ],
+  "local_validation": {
+    "python_ast": "passed",
+    "yaml_parser": "PyYAML BaseLoader passed",
+    "bash_syntax": "all eight run steps passed bash -n",
+    "actual_lean_run": "not_run",
+    "modified_files_outside_proof_status": "none"
+  },
+  "execution": {
+    "trigger": "push research/math-fleet/w01 changing one of the three allowlisted paths",
+    "request_file": "generated inside job as evidence/request.json; no change to w10 request.json",
+    "stages": [
+      "prepare",
+      "environment",
+      "check",
+      "finalize",
+      "report",
+      "gate"
+    ],
+    "artifact": "math-fleet-w01-a350012-<GITHUB_SHA>-<GITHUB_RUN_ATTEMPT>",
+    "job_minutes": 95,
+    "checker_step_minutes": 52,
+    "official_import_minutes": 20,
+    "official_proof_minutes": 30,
+    "new_workflow_required": true
+  },
+  "acceptance_evidence": [
+    "actual workflow run head equals published w01 commit",
+    "download and verify artifact digest, SHA256SUMS, request/provenance/source bytes",
+    "result.json.status accepted and official verdict accepted",
+    "checker and proof invocation exit0",
+    "guard_bytes_verified true and actual allowed-axiom report",
+    "candidate proof/reduction/statement hashes unchanged"
+  ],
+  "limitations": [
+    "Workflow not deployed or run by this agent; local syntax checks are not Lean validation.",
+    "Hosted result binds the w01 source commit. A later clean proof branch is a different head and must receive its own normal official PR check before acceptance.",
+    "A350012 finite range only; full n>200 parent remains open.",
+    "Cache availability for a new branch is not guaranteed; cold setup may take longer.",
+    "Only the two new workflow/driver files should be copied from this proposal directory. frozen_verify.py and w02-source.* are review inputs, not publication files."
+  ],
+  "controller_review_verdict": "pass_for_hosted_execution",
+  "controller_review_scope": "Exact source/target bindings, owner repository routing, unchanged checker identities, immutable runtime pins, actual compiled guard and axiom log requirements, read-only job permissions."
+}

@@ -1,10 +1,18 @@
 {
   "schema_version": 1,
   "worker_id": "w01",
-  "updated_at": "2026-11-30T04:52:31.641Z",
-  "status": "source_audit_and_shorter_exponent_transfer_checkpointed",
-  "active_run": null,
-  "active_target": null,
+  "updated_at": "2026-11-30T05:25:39Z",
+  "status": "a350012_exact_candidate_reviewed_hosted_verification_pending",
+  "active_run": {
+    "run_id": "w01-exact-finite-20261130T0520Z",
+    "worker_generation": 7,
+    "control_acquire_commit": "178e47fe648a85865fc3b381aa6916ad4538d09e"
+  },
+  "active_target": {
+    "id": "oeis-a350012.R1.H1",
+    "target_generation": 1,
+    "control_take_commit": "63d9715a8b7807496854e8e69618d786fed4ebdb"
+  },
   "control_branch": "research/math-fleet-control",
   "research_branch": "research/math-fleet/w01",
   "seed": {
@@ -126,7 +134,7 @@
       "independent_new_review": false
     }
   },
-  "next_action": "Reuse the rendered BHP quantitative statement and alternative shorter-exponent transfer; no further unchanged source or helper verification. Find a genuinely checked quantitative premise with exponent <=0.525, or admit a different eligible owned exact target via an executor with the full coordinator. A398769 prerequisite absent on authorized main; external status intentionally unobserved. No target lease or Lean proof development until full admission.",
+  "next_action": "Inspect the exact pushed-commit w01 A350012 workflow; preserve its actual artifact, compiler exits, root-qualified guard and axiom report. Repair only demonstrated source defects. After official acceptance, prepare a clean one-file proof PR in this repository and verify that new PR head separately. Continue the other eligible w01 attainment target only after normal target coordination.",
   "last_run": {
     "run_id": "w01-analysis-20261130T044707Z",
     "worker_generation": 6,
@@ -306,5 +314,20 @@
     "schedule_evidence": "research/math-fleet/workers/w01/runs/20261130T0031Z/schedule-evidence.json",
     "private_ids_committed": false,
     "other_tasks_changed": false
+  },
+  "current_run_path": "research/math-fleet/workers/w01/runs/20261130T0520Z/a350012",
+  "current_work": {
+    "target": "oeis-a350012.R1.H1",
+    "proof_sha256": "90002f795d0a2740d3466c0b792f568350a00d061a20c5b6b7d8fa6d0846dca0",
+    "proof_path": "proofs/oeis-a350012.R1.H1.lean",
+    "cases": 200,
+    "independent_source_review": "pass",
+    "kernel_checked": false,
+    "official_checked": false,
+    "submitted_to_main": false,
+    "parent_closed": false,
+    "scope": "Positive n at most 200 only",
+    "workflow": ".github/workflows/math-fleet-w01-a350012-verify.yml",
+    "evidence_path": "research/math-fleet/workers/w01/runs/20261130T0520Z/a350012"
   }
 }
