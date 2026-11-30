@@ -14,14 +14,6 @@
   },
   "events": [
     {
-      "at": "2026-11-30T08:31:53Z",
-      "op": "heartbeat",
-      "revision": 454,
-      "run_id": "w07-proof-continuation-20261130T0705Z",
-      "target": "Erdos1052.erdos_1052.R2.H2.R2.H1.R2.H1.R3.H2.R47.H1",
-      "worker": "w07"
-    },
-    {
       "at": "2026-11-30T08:32:23Z",
       "op": "heartbeat",
       "revision": 455,
@@ -812,9 +804,17 @@
       "run_id": "w07-proof-continuation-20261130T110457242Z-opio7a4",
       "target": null,
       "worker": "w07"
+    },
+    {
+      "at": "2026-11-30T11:05:35.831079Z",
+      "op": "record",
+      "revision": 554,
+      "run_id": "w08-controller-graph-continuation-20261130T0851Z",
+      "target": "oeis-a352632.R1.H1",
+      "worker": "w08"
     }
   ],
-  "revision": 553,
+  "revision": 554,
   "schema_version": 1,
   "targets": {
     "Erdos1013.erdos_1013.parts.ii.R2.H1": {
@@ -3114,7 +3114,7 @@
         "proof_sha256": "c601888ba2ab0c390f4d023c885794ffaeda629ca6eeae4a1d26f046b5d0c258",
         "repair_pr_url": null,
         "run_id": "w08-controller-graph-continuation-20261130T0851Z",
-        "state": "authorized",
+        "state": "reconciled_existing",
         "target": "oeis-a352632.R1.H1",
         "target_generation": 2,
         "worker": "w08",
@@ -3164,11 +3164,17 @@
           "scope": {
             "exact_finite_H1": true,
             "parent_conjecture_closed": false
+          },
+          "submission": {
+            "head_sha": "d98a7773040110c6919231dd0a0d5f8b86dfcd6a",
+            "path": "proofs/oeis-a352632.R1.H1.lean",
+            "pr_url": "https://github.com/tharunekam/open-math-agents/pull/125",
+            "proof_sha256": "c601888ba2ab0c390f4d023c885794ffaeda629ca6eeae4a1d26f046b5d0c258"
           }
         },
         "owner": "w08",
-        "stage": "official_checked",
-        "updated_at": "2026-11-30T11:02:21.778410Z"
+        "stage": "submitted",
+        "updated_at": "2026-11-30T11:05:35.831079Z"
       }
     },
     "oeis-a387940.R1.H1": {
@@ -3364,7 +3370,7 @@
       }
     }
   },
-  "updated_at": "2026-11-30T11:04:57.242000Z",
+  "updated_at": "2026-11-30T11:05:35.831079Z",
   "upstream_repository": "tharunekam/open-math-agents",
   "workers": {
     "w01": {
