@@ -1,0 +1,729 @@
+/home/runner/work/open-math-agents/open-math-agents/helper-evidence/complete-h2-construction/assembled.lean:305:36: warning: Variable name `hp` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hp
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+/home/runner/work/open-math-agents/open-math-agents/helper-evidence/complete-h2-construction/assembled.lean:826:0: warning: automatically included section variable(s) unused in theorem `FleetFactor.gadget_hall`:
+  [Fintype X]
+  [Fintype Y]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fintype X] [Fintype Y] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+/home/runner/work/open-math-agents/open-math-agents/helper-evidence/complete-h2-construction/assembled.lean:891:0: warning: automatically included section variable(s) unused in theorem `FleetFactor.factor_of_auxiliary`:
+  [Fintype Y]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fintype Y] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+/home/runner/work/open-math-agents/open-math-agents/helper-evidence/complete-h2-construction/assembled.lean:1087:6: warning: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+/home/runner/work/open-math-agents/open-math-agents/helper-evidence/complete-h2-construction/assembled.lean:1136:0: warning: automatically included section variable(s) unused in theorem `FleetRegular.decomposition_covers`:
+  [Fintype X]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fintype X] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+/home/runner/work/open-math-agents/open-math-agents/helper-evidence/complete-h2-construction/assembled.lean:1267:2: warning: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+/home/runner/work/open-math-agents/open-math-agents/helper-evidence/complete-h2-construction/assembled.lean:1507:2: warning: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+/home/runner/work/open-math-agents/open-math-agents/helper-evidence/complete-h2-construction/assembled.lean:1714:4: warning: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+/home/runner/work/open-math-agents/open-math-agents/helper-evidence/complete-h2-construction/assembled.lean:2242:13: error: `simp` made no progress
+/home/runner/work/open-math-agents/open-math-agents/helper-evidence/complete-h2-construction/assembled.lean:2236:33: warning: This simp argument is unused:
+  if_true
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [hmask, if_false]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/home/runner/work/open-math-agents/open-math-agents/helper-evidence/complete-h2-construction/assembled.lean:2411:30: warning: This simp argument is unused:
+  nsmul_eq_mul
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [Finset.sum_const, F]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/home/runner/work/open-math-agents/open-math-agents/helper-evidence/complete-h2-construction/assembled.lean:2619:8: warning: This simp argument is unused:
+  Finset.filter_congr_decidable
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [Nat.card_eq_fintype_card, Fintype.card_subtype]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/home/runner/work/open-math-agents/open-math-agents/helper-evidence/complete-h2-construction/assembled.lean:2707:4: error: Tactic `simp` failed with a nested error:
+(deterministic) timeout at `«Lean.Meta.acLt»`, maximum number of heartbeats (200000) has been reached
+
+Note: Use `set_option maxHeartbeats <num>` to set the limit.
+
+Hint: Additional diagnostic information may be available using the `set_option diagnostics true` command.
+/home/runner/work/open-math-agents/open-math-agents/helper-evidence/complete-h2-construction/assembled.lean:2622:0: error: (deterministic) timeout at `whnf`, maximum number of heartbeats (200000) has been reached
+
+Note: Use `set_option maxHeartbeats <num>` to set the limit.
+
+Hint: Additional diagnostic information may be available using the `set_option diagnostics true` command.
+/home/runner/work/open-math-agents/open-math-agents/helper-evidence/complete-h2-construction/assembled.lean:2827:12: error: Type mismatch: After simplification, term
+  hsparse t a
+ has type
+  {f ∈ P | f t = a}.card ≤ 1
+but is expected to have type
+  {f ∈ P | f t = a}.card ≤ 1
+/home/runner/work/open-math-agents/open-math-agents/helper-evidence/complete-h2-construction/assembled.lean:2850:13: error: Tactic `apply` failed: failed to assign synthesized instance
+
+case pos
+n : ℕ
+μ p W : ℝ
+C : (k : ↑(Set.Icc 2 n)) → Set (Fin ↑k)
+host : (k : ↑(Set.Icc 2 n)) → { v // v ∉ C k } → Fin n
+D : Fin n → Finset (Fin n)
+A : ↑(Set.Icc 2 n) → Finset (Fin n)
+u v y : Fin n
+P : Finset ({ t // host t.fst t.snd = u } ≃ ↥(D u))
+hsize : 16 ≤ μ * (p * ↑n / 2)
+hcard : P.card = ⌈μ * (p * ↑n / 2) / 2⌉₊
+hsparse : ∀ (t : { t // host t.fst t.snd = u }) (z : ↥(D u)), {f ∈ P | f t = z}.card ≤ 1
+hlegal : ∀ f ∈ P, ∀ (t : { t // host t.fst t.snd = u }), ↑(f t) ∈ A (↑t).fst
+hW : 0 ≤ W
+hcap : ∀ (a : Fin n) (l : ↑(Set.Icc 2 n)), ↑(Nat.card { x // host l x = a }) ≤ W
+X : Type := ⋯
+Y : Type := ⋯
+label : X → ↑(Set.Icc 2 n) := ⋯
+w : Fin n → ↑(Set.Icc 2 n) → ℕ := ⋯
+weight : ↑(Set.Icc 2 n) → ℝ := ⋯
+β : ℝ := ⋯
+hP : P.Nonempty
+hβnonneg : 0 ≤ 4 / (μ * p * ↑n)
+hβ : 1 / ↑P.card ≤ 4 / (μ * p * ↑n)
+hfiber : ∀ (k : ↑(Set.Icc 2 n)), {t | label t = k}.card = w u k
+hy : y ∈ D u
+z : Y := ⋯
+hcolumn :
+  ∀ (f : X ≃ Y), (∑ t, if ↑(f t) = y then weight (label t) else 0) = ∑ t, if f t = z then weight (label t) else 0
+hpoint : ∀ (f : X ≃ Y), (∑ t, if ↑(f t) = y then weight (label t) else 0) = weight (label (f.symm z))
+hgroup :
+  (∑ k, if y ∈ A k then ↑{t | label t = k}.card * weight k else 0) = ∑ k, if y ∈ A k then ↑(w v k) * ↑(w u k) else 0
+k : ↑(Set.Icc 2 n)
+hk : k ∈ Finset.univ
+hkA : y ∈ A k
+⊢ {t | label t = k} = {x | label x = k}
+/home/runner/work/open-math-agents/open-math-agents/helper-evidence/complete-h2-construction/assembled.lean:2863:20: error: Tactic `simp` failed with a nested error:
+(deterministic) timeout at `isDefEq`, maximum number of heartbeats (200000) has been reached
+
+Note: Use `set_option maxHeartbeats <num>` to set the limit.
+
+Hint: Additional diagnostic information may be available using the `set_option diagnostics true` command.
+/home/runner/work/open-math-agents/open-math-agents/helper-evidence/complete-h2-construction/assembled.lean:2723:0: error: (deterministic) timeout at `whnf`, maximum number of heartbeats (200000) has been reached
+
+Note: Use `set_option maxHeartbeats <num>` to set the limit.
+
+Hint: Additional diagnostic information may be available using the `set_option diagnostics true` command.
+/home/runner/work/open-math-agents/open-math-agents/helper-evidence/complete-h2-construction/assembled.lean:3885:27: warning: This simp argument is unused:
+  Nat.add_zero
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [if_neg huv, add_zero] at h ⊢
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/home/runner/work/open-math-agents/open-math-agents/helper-evidence/complete-h2-construction/assembled.lean:3925:25: warning: This simp argument is unused:
+  true_and
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [hA, hS, if_true, if_false, false_and, and_true, and_false, mul_one, mul_zero, zero_mul]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/home/runner/work/open-math-agents/open-math-agents/helper-evidence/complete-h2-construction/assembled.lean:3925:35: warning: This simp argument is unused:
+  false_and
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [hA, hS, if_true, if_false, true_and, and_true, and_false, mul_one, mul_zero, zero_mul]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/home/runner/work/open-math-agents/open-math-agents/helper-evidence/complete-h2-construction/assembled.lean:3925:86: warning: This simp argument is unused:
+  zero_mul
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [hA, hS, if_true, if_false, true_and, false_and, and_true, and_false, mul_one, mul_zero]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/home/runner/work/open-math-agents/open-math-agents/helper-evidence/complete-h2-construction/assembled.lean:4176:0: error: (deterministic) timeout at `whnf`, maximum number of heartbeats (800000) has been reached
+
+Note: Use `set_option maxHeartbeats <num>` to set the limit.
+
+Hint: Additional diagnostic information may be available using the `set_option diagnostics true` command.
+/home/runner/work/open-math-agents/open-math-agents/helper-evidence/complete-h2-construction/assembled.lean:4276:47: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+/home/runner/work/open-math-agents/open-math-agents/helper-evidence/complete-h2-construction/assembled.lean:4294:37: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+/home/runner/work/open-math-agents/open-math-agents/helper-evidence/complete-h2-construction/assembled.lean:4294:37: warning: Unused tactic linter: `ring` does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+/home/runner/work/open-math-agents/open-math-agents/helper-evidence/complete-h2-construction/assembled.lean:4378:26: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+/home/runner/work/open-math-agents/open-math-agents/helper-evidence/complete-h2-construction/assembled.lean:4474:57: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+/home/runner/work/open-math-agents/open-math-agents/helper-evidence/complete-h2-construction/assembled.lean:4566:39: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+/home/runner/work/open-math-agents/open-math-agents/helper-evidence/complete-h2-construction/assembled.lean:4594:59: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+/home/runner/work/open-math-agents/open-math-agents/helper-evidence/complete-h2-construction/assembled.lean:4566:39: warning: Unused tactic linter: `ring` does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+/home/runner/work/open-math-agents/open-math-agents/helper-evidence/complete-h2-construction/assembled.lean:4886:72: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+/home/runner/work/open-math-agents/open-math-agents/helper-evidence/complete-h2-construction/assembled.lean:4901:6: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+/home/runner/work/open-math-agents/open-math-agents/helper-evidence/complete-h2-construction/assembled.lean:4901:6: warning: Unused tactic linter: `(
+  apply congrArg (fun r : ℝ => (4 / (μ * p * (n : ℝ))) * r)
+  apply Finset.sum_congr rfl
+  intro k hk
+  by_cases hA : y ∈ A k
+  · simp only [if_pos hA]
+  · simp only [if_neg hA])` does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+/home/runner/work/open-math-agents/open-math-agents/helper-evidence/complete-h2-construction/assembled.lean:4962:27: error(lean.unknownIdentifier): Unknown constant `Finset.not_mem_empty`
+/home/runner/work/open-math-agents/open-math-agents/helper-evidence/complete-h2-construction/assembled.lean:4959:6: error: unsolved goals
+case pos
+Token : Type u_1
+n : ℕ
+μ p W : ℝ
+D : Fin n → Finset (Fin n)
+A : ↑(Set.Icc 2 n) → Finset (Fin n)
+w : Fin n → ↑(Set.Icc 2 n) → ℕ
+host : Token → Fin n
+label : Token → ↑(Set.Icc 2 n)
+hempty : ∀ (v : Fin n) (k : ↑(Set.Icc 2 n)), usedAt host label (fun x => none) v k = ∅
+v y : Fin n
+hy : y ∈ D v
+k : ↑(Set.Icc 2 n)
+hk : k ∈ Finset.univ
+⊢ (if y ∈ A k ∧ y ∈ ∅ then ↑(w v k) else 0) = 0
+/home/runner/work/open-math-agents/open-math-agents/helper-evidence/complete-h2-construction/assembled.lean:4962:49: warning: This simp argument is unused:
+  and_false
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [hempty, Finset.not_mem_empty, if_false]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/home/runner/work/open-math-agents/open-math-agents/helper-evidence/complete-h2-construction/assembled.lean:4962:60: warning: This simp argument is unused:
+  if_false
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [hempty, Finset.not_mem_empty, and_false]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/home/runner/work/open-math-agents/open-math-agents/helper-evidence/complete-h2-construction/assembled.lean:5004:4: error: Type mismatch: After simplification, term
+  FleetH2HistoryLoads.column_loss_increment host label ⟨t, ht⟩ v y old choice D A w hunassigned hfresh
+ has type
+  @Eq ℝ
+    (if y ∈ D v then
+      ∑ k,
+        if
+            y ∈ A k ∧
+              y ∈
+                {z |
+                  ∃ x,
+                    label x = k ∧
+                      (if host x < v then if host x = ⟨t, ht⟩ then choice x else old x else none) = some z} then
+          ↑(w v k)
+        else 0
+    else 0)
+    ((if y ∈ D v then
+        ∑ k,
+          if y ∈ A k ∧ y ∈ {z | ∃ x, label x = k ∧ (if host x < v then old x else none) = some z} then ↑(w v k) else 0
+      else 0) +
+      if ⟨t, ht⟩ < v ∧ y ∈ D v then
+        ∑ k, if y ∈ A k ∧ y ∈ {z | ∃ x, label x = k ∧ host x = ⟨t, ht⟩ ∧ choice x = some z} then ↑(w v k) else 0
+      else 0)
+but is expected to have type
+  @Eq ℝ
+    (if y ∈ D v then
+      ∑ x,
+        if
+            y ∈ A x ∧
+              y ∈
+                {x_1 |
+                  ∃ x_2,
+                    label x_2 = x ∧
+                      (if host x_2 < v then if host x_2 = ⟨t, ht⟩ then choice x_2 else old x_2 else none) =
+                        some x_1} then
+          ↑(w v x)
+        else 0
+    else 0)
+    ((if y ∈ D v then
+        ∑ k,
+          if y ∈ A k ∧ y ∈ {y | ∃ x, label x = k ∧ (if host x < v then old x else none) = some y} then ↑(w v k) else 0
+      else 0) +
+      if ⟨t, ht⟩ < v ∧ y ∈ D v then
+        ∑ k, if y ∈ A k ∧ y ∈ {y | ∃ x, label x = k ∧ host x = ⟨t, ht⟩ ∧ choice x = some y} then ↑(w v k) else 0
+      else 0)
+/home/runner/work/open-math-agents/open-math-agents/helper-evidence/complete-h2-construction/assembled.lean:5074:4: error: linarith failed to find a contradiction
+n : ℕ
+μ p : ℝ
+D : Fin n → Finset (Fin n)
+A : ↑(Set.Icc 2 n) → Finset (Fin n)
+w : Fin n → ↑(Set.Icc 2 n) → ℕ
+hμ : 0 < μ
+hp : 0 < p
+hn : 0 < ↑n
+hμOne : μ ≤ 1
+hpQuarter : p ≤ 1 / 4
+hoverlap : ∀ (u v : Fin n), u ≠ v → ↑(D u ∩ D v).card ≤ 2 * p ^ 2 * ↑n
+hmass : ∀ (k : ↑(Set.Icc 2 n)), ∑ u, ↑(w u k) ≤ p * ↑n / μ
+hincoming : ∀ (k : ↑(Set.Icc 2 n)), ∀ y ∈ A k, (∑ u, if y ∈ D u then ↑(w u k) else 0) ≤ 10 * p ^ 2 * ↑n / μ
+hdegree : ∀ (v y : Fin n), y ∈ D v → (∑ k, if y ∈ A k then ↑(w v k) else 0) ≤ (1 + p) * μ * (p * ↑n / 2)
+wR : Fin n → ↑(Set.Icc 2 n) → ℝ := fun u k => ↑(w u k)
+hwR : ∀ (u : Fin n) (k : ↑(Set.Icc 2 n)), 0 ≤ wR u k
+hrow :
+  ∀ (v : Fin n) (k : ↑(Set.Icc 2 n)),
+    (∀ (u : Fin n), 0 ≤ FleetCreditPrefixes.rowAllowance D wR μ p v k u) ∧
+      FleetCreditPrefixes.creditPrefix (FleetCreditPrefixes.rowAllowance D wR μ p v k) 0 = 0 ∧
+        (∀ (t : ℕ),
+            0 ≤ FleetCreditPrefixes.creditPrefix (FleetCreditPrefixes.rowAllowance D wR μ p v k) t ∧
+              FleetCreditPrefixes.creditPrefix (FleetCreditPrefixes.rowAllowance D wR μ p v k) t ≤
+                8 * p ^ 2 * ↑n / μ ^ 2) ∧
+          (∀ (t : ℕ) (ht : t < n),
+              FleetCreditPrefixes.creditPrefix (FleetCreditPrefixes.rowAllowance D wR μ p v k) (t + 1) =
+                FleetCreditPrefixes.creditPrefix (FleetCreditPrefixes.rowAllowance D wR μ p v k) t +
+                  FleetCreditPrefixes.rowAllowance D wR μ p v k ⟨t, ht⟩) ∧
+            ∀ (t : ℕ),
+              ↑v ≤ t →
+                FleetCreditPrefixes.creditPrefix (FleetCreditPrefixes.rowAllowance D wR μ p v k) (t + 1) =
+                  FleetCreditPrefixes.creditPrefix (FleetCreditPrefixes.rowAllowance D wR μ p v k) t
+hcolumn :
+  ∀ (v y : Fin n),
+    (∀ (u : Fin n), 0 ≤ FleetCreditPrefixes.columnAllowance D A wR μ p v y u) ∧
+      FleetCreditPrefixes.creditPrefix (FleetCreditPrefixes.columnAllowance D A wR μ p v y) 0 = 0 ∧
+        (∀ (t : ℕ),
+            0 ≤ FleetCreditPrefixes.creditPrefix (FleetCreditPrefixes.columnAllowance D A wR μ p v y) t ∧
+              FleetCreditPrefixes.creditPrefix (FleetCreditPrefixes.columnAllowance D A wR μ p v y) t ≤
+                25 * p ^ 2 * ↑n / μ ^ 2) ∧
+          (∀ (t : ℕ) (ht : t < n),
+              FleetCreditPrefixes.creditPrefix (FleetCreditPrefixes.columnAllowance D A wR μ p v y) (t + 1) =
+                FleetCreditPrefixes.creditPrefix (FleetCreditPrefixes.columnAllowance D A wR μ p v y) t +
+                  FleetCreditPrefixes.columnAllowance D A wR μ p v y ⟨t, ht⟩) ∧
+            ∀ (t : ℕ),
+              ↑v ≤ t →
+                FleetCreditPrefixes.creditPrefix (FleetCreditPrefixes.columnAllowance D A wR μ p v y) (t + 1) =
+                  FleetCreditPrefixes.creditPrefix (FleetCreditPrefixes.columnAllowance D A wR μ p v y) t
+hnonneg : 0 ≤ p ^ 2 * ↑n / μ ^ 2
+a✝ : 25 * p ^ 2 * ↑n / μ ^ 2 < 8 * p ^ 2 * ↑n / μ ^ 2
+⊢ False
+failed
+/home/runner/work/open-math-agents/open-math-agents/helper-evidence/complete-h2-construction/assembled.lean:5143:54: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+/home/runner/work/open-math-agents/open-math-agents/helper-evidence/complete-h2-construction/assembled.lean:5167:4: error: Tactic `apply` failed: could not unify the conclusion of `Finset.sum_congr rfl`
+  Finset.sum ?m.224 ?m.221 = Finset.sum ?m.224 ?m.222
+with the goal
+  (∑ t, if ↑(f t) = y then weight (label ↑t) else 0) = ∑ x, if ↑(f x) = y then weight (label ↑x) else 0
+
+Note: The full type of `Finset.sum_congr rfl` is
+  (∀ x ∈ ?m.224, ?m.221 x = ?m.222 x) → Finset.sum ?m.224 ?m.221 = Finset.sum ?m.224 ?m.222
+
+case e'_3
+Token : Type u_1
+inst✝ : Fintype Token
+n : ℕ
+tokHost : Token → Fin n
+label : Token → ↑(Set.Icc 2 n)
+D : Fin n → Finset (Fin n)
+A : ↑(Set.Icc 2 n) → Finset (Fin n)
+u y : Fin n
+weight : ↑(Set.Icc 2 n) → ℝ
+f : { t // tokHost t = u } ≃ ↥(D u)
+hlegal : ∀ (t : { t // tokHost t = u }), ↑(f t) ∈ A (label ↑t)
+h :
+  (∑ k,
+      if
+          y ∈ A k ∧
+            y ∈
+              FleetHostHistory.chosenDestinations tokHost label u (FleetMatchingLift.liftChoice tokHost u (D u) f)
+                k then
+        weight k
+      else 0) =
+    ∑ x, if ↑(f x) = y then weight (label ↑x) else 0
+⊢ (∑ t, if ↑(f t) = y then weight (label ↑t) else 0) = ∑ x, if ↑(f x) = y then weight (label ↑x) else 0
+/home/runner/work/open-math-agents/open-math-agents/helper-evidence/complete-h2-construction/assembled.lean:5285:16: error: Type mismatch: After simplification, term
+  hy.left
+ has type
+  y ∈ D u
+but is expected to have type
+  y ∈ D (host t.fst t.snd)
+/home/runner/work/open-math-agents/open-math-agents/helper-evidence/complete-h2-construction/assembled.lean:5289:10: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  t'.fst
+in the target expression
+  y ∈ used (label t')
+
+case refine_1.refine_2
+n : ℕ
+μ p d : ℝ
+C : (k : ↑(Set.Icc 2 n)) → Set (Fin ↑k)
+host : (k : ↑(Set.Icc 2 n)) → { v // v ∉ C k } → Fin n
+D : Fin n → Finset (Fin n)
+A : ↑(Set.Icc 2 n) → Finset (Fin n)
+hμ : 0 < μ
+hμOne : μ ≤ 1
+hp : 0 < p
+hpSmall : p ≤ μ / 4096
+hW : 0 ≤ d * ↑n / Real.log ↑n
+hWsmall : d * ↑n / Real.log ↑n ≤ μ ^ 3 * (p * ↑n / 2) / 16384
+hsize : 16 ≤ μ * (p * ↑n / 2)
+hsource :
+  let w := fun u k => Nat.card { x // host k x = u };
+  let m := p * ↑n / 2;
+  let near := fun x y => |x - y| ≤ p * y;
+  (∀ (u : Fin n), ∑ k, w u k = (D u).card) ∧
+    (∀ (u : Fin n), near (↑(D u).card) m) ∧
+      (∀ (u : Fin n) (k : ↑(Set.Icc 2 n)), ↑(w u k) ≤ d * ↑n / Real.log ↑n) ∧
+        (∀ (u : Fin n) (k : ↑(Set.Icc 2 n)), 0 < w u k → near (↑(D u ∩ A k).card) (μ * m)) ∧
+          (∀ (u y : Fin n), y ∈ D u → near (∑ k, if y ∈ A k then ↑(w u k) else 0) (μ * m)) ∧
+            ∀ (u : Fin n) (k l : ↑(Set.Icc 2 n)),
+              k ≠ l → 0 < w u k → 0 < w u l → near (↑(D u ∩ A k ∩ A l).card) (μ ^ 2 * m)
+u : Fin n
+used : ↑(Set.Icc 2 n) → Finset (Fin n)
+old : (k : ↑(Set.Icc 2 n)) × { v // v ∉ C k } → Option (Fin n)
+holdused : ∀ (x : (k : ↑(Set.Icc 2 n)) × { v // v ∉ C k }) (y : Fin n), old x = some y → y ∈ used x.fst
+hrowLoss : ∀ (k : ↑(Set.Icc 2 n)), ↑(D u ∩ A k ∩ used k).card ≤ μ ^ 2 * (p * ↑n / 2) / 128
+hcolLoss :
+  ∀ y ∈ D u, (∑ k, if y ∈ A k ∧ y ∈ used k then ↑(Nat.card { x // host k x = u }) else 0) ≤ μ ^ 2 * (p * ↑n / 2) / 128
+Token : Type := (k : ↑(Set.Icc 2 n)) × { v // v ∉ C k }
+tokHost : Token → Fin n := fun t => host t.fst t.snd
+label : Token → ↑(Set.Icc 2 n) := fun t => t.fst
+X : Type := { t // tokHost t = u }
+Y : Type := ↥(D u)
+w : Fin n → ↑(Set.Icc 2 n) → ℕ := fun v k => Nat.card { x // host k x = v }
+W : ℝ := d * ↑n / Real.log ↑n
+hcap : ∀ (a : Fin n) (k : ↑(Set.Icc 2 n)), ↑(Nat.card { x // host k x = a }) ≤ W
+P : Finset ({ t // host t.fst t.snd = u } ≃ ↥(D u))
+hPcard : P.card = ⌈μ * (p * ↑n / 2) / 2⌉₊
+hPne : P.Nonempty
+hlegal : ∀ f ∈ P, ∀ (t : { t // host t.fst t.snd = u }), ↑(f t) ∈ A (↑t).fst ∧ ↑(f t) ∉ used (↑t).fst
+hsparse : ∀ (t : { t // host t.fst t.snd = u }) (y : ↥(D u)), {f ∈ P | f t = y}.card ≤ 1
+hfrequency :
+  ∀ (t : { t // host t.fst t.snd = u }) (y : ↥(D u)), ↑{f ∈ P | f t = y}.card / ↑P.card ≤ 1 / ↑⌈μ * (p * ↑n / 2) / 2⌉₊
+lift : X ≃ Y → Token → Option (Fin n) := FleetMatchingLift.liftChoice tokHost u (D u)
+Q : Finset (Token → Option (Fin n)) := Finset.image lift P
+hops :
+  (Finset.image (FleetMatchingLift.liftChoice (fun t => host t.fst t.snd) u (D u)) P).card = P.card ∧
+    ((Finset.image (FleetMatchingLift.liftChoice (fun t => host t.fst t.snd) u (D u)) P).Nonempty ↔ P.Nonempty) ∧
+      (∀ choice ∈ Finset.image (FleetMatchingLift.liftChoice (fun t => host t.fst t.snd) u (D u)) P,
+          (∀ (t : (k : ↑(Set.Icc 2 n)) × { v // v ∉ C k }), (∃ y, choice t = some y) ↔ host t.fst t.snd = u) ∧
+            (∀ (t : (k : ↑(Set.Icc 2 n)) × { v // v ∉ C k }), host t.fst t.snd ≠ u → choice t = none) ∧
+              (∀ (t : (k : ↑(Set.Icc 2 n)) × { v // v ∉ C k }) (y : Fin n),
+                  choice t = some y → y ∈ D u ∧ y ∈ A t.fst ∧ y ∉ used t.fst) ∧
+                ∀ (t t' : (k : ↑(Set.Icc 2 n)) × { v // v ∉ C k }) (y : Fin n),
+                  choice t = some y → choice t' = some y → t = t') ∧
+        ∀ (test : ((k : ↑(Set.Icc 2 n)) × { v // v ∉ C k } → Option (Fin n)) → ℝ),
+          ∑ choice ∈ Finset.image (FleetMatchingLift.liftChoice (fun t => host t.fst t.snd) u (D u)) P, test choice =
+            ∑ f ∈ P, test (FleetMatchingLift.liftChoice (fun t => host t.fst t.snd) u (D u) f)
+hQcard : Q.card = P.card
+hQne : Q.Nonempty
+hlegalOnly : ∀ f ∈ P, ∀ (t : { t // host t.fst t.snd = u }), ↑(f t) ∈ A (↑t).fst
+hrow :
+  ∀ (f : X ≃ Y) (v : Fin n) (k : ↑(Set.Icc 2 n)),
+    FleetH2Construction.increment D A w tokHost label u (lift f) (Sum.inl (v, k)) =
+      if u < v then ↑{t | label ↑t = k ∧ ↑(f t) ∈ D v ∩ A k}.card else 0
+hcolumn :
+  ∀ f ∈ P,
+    ∀ (v y : Fin n),
+      FleetH2Construction.increment D A w tokHost label u (lift f) (Sum.inr (v, y)) =
+        if u < v ∧ y ∈ D v then ∑ t, if ↑(f t) = y then ↑(w v (label ↑t)) else 0 else 0
+htransport :
+  ∀ (test : Fin n × ↑(Set.Icc 2 n) ⊕ Fin n × Fin n),
+    ∑ choice ∈ Q, FleetH2Construction.increment D A w tokHost label u choice test =
+      ∑ f ∈ P, FleetH2Construction.increment D A w tokHost label u (lift f) test
+choice : (k : ↑(Set.Icc 2 n)) × { v // v ∉ C k } → Option (Fin n)
+hchoice : choice ∈ Q
+hc :
+  (∀ (t : (k : ↑(Set.Icc 2 n)) × { v // v ∉ C k }), (∃ y, choice t = some y) ↔ host t.fst t.snd = u) ∧
+    (∀ (t : (k : ↑(Set.Icc 2 n)) × { v // v ∉ C k }), host t.fst t.snd ≠ u → choice t = none) ∧
+      (∀ (t : (k : ↑(Set.Icc 2 n)) × { v // v ∉ C k }) (y : Fin n),
+          choice t = some y → y ∈ D u ∧ y ∈ A t.fst ∧ y ∉ used t.fst) ∧
+        ∀ (t t' : (k : ↑(Set.Icc 2 n)) × { v // v ∉ C k }) (y : Fin n), choice t = some y → choice t' = some y → t = t'
+t t' : (k : ↑(Set.Icc 2 n)) × { v // v ∉ C k }
+y : Fin n
+htu : host t.fst t.snd = u
+hlabel : t.fst = t'.fst
+hty : choice t = some y
+hold : old t' = some y
+hnot : y ∉ used (label t)
+hyused : y ∈ used (label t')
+⊢ False
+/home/runner/work/open-math-agents/open-math-agents/helper-evidence/complete-h2-construction/assembled.lean:5299:8: error: Type mismatch: After simplification, term
+  hr.left f hf
+ has type
+  0 ≤ ↑{t | (↑t).fst = k ∧ ↑(f t) ∈ D v ∩ A k}.card ∧ ↑{t | (↑t).fst = k ∧ ↑(f t) ∈ D v ∩ A k}.card ≤ W
+but is expected to have type
+  0 ≤
+      FleetH2Construction.increment D A (fun v k => Nat.card { x // host k x = v }) (fun t => host t.fst t.snd)
+        (fun t => t.fst) u (lift f) (Sum.inl (v, k)) ∧
+    FleetH2Construction.increment D A (fun v k => Nat.card { x // host k x = v }) (fun t => host t.fst t.snd)
+        (fun t => t.fst) u (lift f) (Sum.inl (v, k)) ≤
+      d * ↑n / Real.log ↑n
+/home/runner/work/open-math-agents/open-math-agents/helper-evidence/complete-h2-construction/assembled.lean:5301:10: error: `simp` made no progress
+/home/runner/work/open-math-agents/open-math-agents/helper-evidence/complete-h2-construction/assembled.lean:5302:10: error: Type mismatch: After simplification, term
+  hW
+ has type
+  0 ≤ d * ↑n / Real.log ↑n
+but is expected to have type
+  FleetH2Construction.increment D A (fun v k => Nat.card { x // host k x = v }) (fun t => host t.fst t.snd)
+      (fun t => t.fst) u (lift f) (Sum.inl (v, k)) ≤
+    d * ↑n / Real.log ↑n
+/home/runner/work/open-math-agents/open-math-agents/helper-evidence/complete-h2-construction/assembled.lean:5308:8: error: Type mismatch: After simplification, term
+  hc.left f hf
+ has type
+  (0 ≤ ∑ x, if ↑(f x) = y then ↑(Nat.card { x_1 // host (↑x).fst x_1 = v }) else 0) ∧
+    (∑ x, if ↑(f x) = y then ↑(Nat.card { x_1 // host (↑x).fst x_1 = v }) else 0) ≤ W
+but is expected to have type
+  0 ≤
+      FleetH2Construction.increment D A (fun v k => Nat.card { x // host k x = v }) (fun t => host t.fst t.snd)
+        (fun t => t.fst) u (lift f) (Sum.inr (v, y)) ∧
+    FleetH2Construction.increment D A (fun v k => Nat.card { x // host k x = v }) (fun t => host t.fst t.snd)
+        (fun t => t.fst) u (lift f) (Sum.inr (v, y)) ≤
+      d * ↑n / Real.log ↑n
+/home/runner/work/open-math-agents/open-math-agents/helper-evidence/complete-h2-construction/assembled.lean:5310:10: error: `simp` made no progress
+/home/runner/work/open-math-agents/open-math-agents/helper-evidence/complete-h2-construction/assembled.lean:5311:10: error: Type mismatch: After simplification, term
+  hW
+ has type
+  0 ≤ d * ↑n / Real.log ↑n
+but is expected to have type
+  FleetH2Construction.increment D A (fun v k => Nat.card { x // host k x = v }) (fun t => host t.fst t.snd)
+      (fun t => t.fst) u (lift f) (Sum.inr (v, y)) ≤
+    d * ↑n / Real.log ↑n
+/home/runner/work/open-math-agents/open-math-agents/helper-evidence/complete-h2-construction/assembled.lean:5350:8: error: Type mismatch: After simplification, term
+  hc.right
+ has type
+  @LE.le ℝ Real.instLE (∑ x ∈ P, ∑ x_1, if ↑(x x_1) = y then ↑(Nat.card { x // host (↑x_1).fst x = v }) else 0)
+    (↑P.card *
+      if y ∈ D u then
+        4 / (μ * p * ↑n) *
+          ∑ x, if y ∈ A x then ↑(Nat.card { x_1 // host x x_1 = v }) * ↑(Nat.card { x_1 // host x x_1 = u }) else 0
+      else 0)
+but is expected to have type
+  @LE.le ℝ Real.instLE (∑ x ∈ P, if True then ∑ t, if ↑(x t) = y then ↑(w v (label ↑t)) else 0 else 0)
+    (↑P.card *
+      if y ∈ D u then
+        4 / (μ * p * ↑n) *
+          ∑ x, if y ∈ A x then ↑(Nat.card { x_1 // host x x_1 = v }) * ↑(Nat.card { x_1 // host x x_1 = u }) else 0
+      else 0)
+/home/runner/work/open-math-agents/open-math-agents/helper-evidence/complete-h2-construction/assembled.lean:5172:8: error: (kernel) unknown constant 'FleetMatchingLift.h2_lift_pool_operations'
+/home/runner/work/open-math-agents/open-math-agents/helper-evidence/complete-h2-construction/assembled.lean:5464:6: error: (deterministic) timeout at `whnf`, maximum number of heartbeats (200000) has been reached
+
+Note: Use `set_option maxHeartbeats <num>` to set the limit.
+
+Hint: Additional diagnostic information may be available using the `set_option diagnostics true` command.
+/home/runner/work/open-math-agents/open-math-agents/helper-evidence/complete-h2-construction/assembled.lean:5470:4: error: (deterministic) timeout at `«tactic execution»`, maximum number of heartbeats (200000) has been reached
+
+Note: Use `set_option maxHeartbeats <num>` to set the limit.
+
+Hint: Additional diagnostic information may be available using the `set_option diagnostics true` command.
+/home/runner/work/open-math-agents/open-math-agents/helper-evidence/complete-h2-construction/assembled.lean:5376:0: error: (deterministic) timeout at `whnf`, maximum number of heartbeats (200000) has been reached
+
+Note: Use `set_option maxHeartbeats <num>` to set the limit.
+
+Hint: Additional diagnostic information may be available using the `set_option diagnostics true` command.
+/home/runner/work/open-math-agents/open-math-agents/helper-evidence/complete-h2-construction/assembled.lean:5562:8: error: (kernel) unknown constant 'FleetH2Completion.finite_h2'
+/home/runner/work/open-math-agents/open-math-agents/helper-evidence/complete-h2-construction/assembled.lean:5703:2: error: Type mismatch: After simplification, term
+  h
+ has type
+  ∃ Q,
+    Q.card = ⌈μ * (p * ↑n / 2) / 2⌉₊ ∧
+      Q.Nonempty ∧
+        (∀ choice ∈ Q,
+            (∀ (t : (k : ↑(Set.Icc 2 n)) × { v // v ∉ C k }), (∃ y, choice t = some y) ↔ host t.fst t.snd = u) ∧
+              (∀ (t : (k : ↑(Set.Icc 2 n)) × { v // v ∉ C k }), host t.fst t.snd ≠ u → choice t = none) ∧
+                (∀ (t : (k : ↑(Set.Icc 2 n)) × { v // v ∉ C k }) (y : Fin n),
+                    choice t = some y → y ∈ D (host t.fst t.snd) ∩ A t.fst) ∧
+                  (∀ (t t' : (k : ↑(Set.Icc 2 n)) × { v // v ∉ C k }) (y : Fin n),
+                      choice t = some y → choice t' = some y → t = t') ∧
+                    ∀ (t t' : (k : ↑(Set.Icc 2 n)) × { v // v ∉ C k }) (y : Fin n),
+                      host t.fst t.snd = u → t.fst = t'.fst → choice t = some y → old t' = some y → False) ∧
+          (∀ choice ∈ Q,
+              ∀ (test : Fin n × ↑(Set.Icc 2 n) ⊕ Fin n × Fin n),
+                (0 ≤
+                    match test with
+                    | Sum.inl (v, k) =>
+                      if u < v then
+                        ↑(D v ∩ A k ∩ {x | ∃ x_1, x_1.fst = k ∧ host x_1.fst x_1.snd = u ∧ choice x_1 = some x}).card
+                      else 0
+                    | Sum.inr (v, y) =>
+                      if u < v ∧ y ∈ D v then
+                        ∑ x,
+                          if
+                              y ∈ A x ∧
+                                y ∈ {x_1 | ∃ x_2, x_2.fst = x ∧ host x_2.fst x_2.snd = u ∧ choice x_2 = some x_1} then
+                            ↑(Nat.card { x_1 // host x x_1 = v })
+                          else 0
+                      else 0) ∧
+                  (match test with
+                    | Sum.inl (v, k) =>
+                      if u < v then
+                        ↑(D v ∩ A k ∩ {x | ∃ x_1, x_1.fst = k ∧ host x_1.fst x_1.snd = u ∧ choice x_1 = some x}).card
+                      else 0
+                    | Sum.inr (v, y) =>
+                      if u < v ∧ y ∈ D v then
+                        ∑ x,
+                          if
+                              y ∈ A x ∧
+                                y ∈ {x_1 | ∃ x_2, x_2.fst = x ∧ host x_2.fst x_2.snd = u ∧ choice x_2 = some x_1} then
+                            ↑(Nat.card { x_1 // host x x_1 = v })
+                          else 0
+                      else 0) ≤
+                    d * ↑n / Real.log ↑n) ∧
+            ∀ (test : Fin n × ↑(Set.Icc 2 n) ⊕ Fin n × Fin n),
+              (∑ choice ∈ Q,
+                  match test with
+                  | Sum.inl (v, k) =>
+                    if u < v then
+                      ↑(D v ∩ A k ∩ {x | ∃ x_1, x_1.fst = k ∧ host x_1.fst x_1.snd = u ∧ choice x_1 = some x}).card
+                    else 0
+                  | Sum.inr (v, y) =>
+                    if u < v ∧ y ∈ D v then
+                      ∑ x,
+                        if
+                            y ∈ A x ∧
+                              y ∈ {x_1 | ∃ x_2, x_2.fst = x ∧ host x_2.fst x_2.snd = u ∧ choice x_2 = some x_1} then
+                          ↑(Nat.card { x_1 // host x x_1 = v })
+                        else 0
+                    else 0) ≤
+                ↑Q.card *
+                  match test with
+                  | Sum.inl (v, k) =>
+                    if u < v then 4 / (μ * p * ↑n) * ↑(Nat.card { x // host k x = u }) * ↑(D u ∩ D v).card else 0
+                  | Sum.inr (v, y) =>
+                    if u < v ∧ y ∈ D v ∧ y ∈ D u then
+                      4 / (μ * p * ↑n) *
+                        ∑ x,
+                          if y ∈ A x then ↑(Nat.card { x_1 // host x x_1 = v }) * ↑(Nat.card { x_1 // host x x_1 = u })
+                          else 0
+                    else 0
+but is expected to have type
+  ∃ Q,
+    Q.card = ⌈μ * (p * ↑n / 2) / 2⌉₊ ∧
+      Q.Nonempty ∧
+        (∀ choice ∈ Q,
+            (∀ (t : (k : ↑(Set.Icc 2 n)) × { v // v ∉ C k }), (∃ y, choice t = some y) ↔ host t.fst t.snd = u) ∧
+              (∀ (t : (k : ↑(Set.Icc 2 n)) × { v // v ∉ C k }), host t.fst t.snd ≠ u → choice t = none) ∧
+                (∀ (t : (k : ↑(Set.Icc 2 n)) × { v // v ∉ C k }) (y : Fin n),
+                    choice t = some y → y ∈ D (host t.fst t.snd) ∩ A t.fst) ∧
+                  (∀ (t t' : (k : ↑(Set.Icc 2 n)) × { v // v ∉ C k }) (y : Fin n),
+                      choice t = some y → choice t' = some y → t = t') ∧
+                    ∀ (t t' : (k : ↑(Set.Icc 2 n)) × { v // v ∉ C k }) (y : Fin n),
+                      host t.fst t.snd = u → t.fst = t'.fst → choice t = some y → old t' = some y → False) ∧
+          (∀ choice ∈ Q,
+              ∀ (test : Fin n × ↑(Set.Icc 2 n) ⊕ Fin n × Fin n),
+                (0 ≤
+                    match test with
+                    | Sum.inl (v, k) =>
+                      if u < v then
+                        ↑(D v ∩ A k ∩ {x | ∃ x_1, x_1.fst = k ∧ host x_1.fst x_1.snd = u ∧ choice x_1 = some x}).card
+                      else 0
+                    | Sum.inr (v, y) =>
+                      if u < v ∧ y ∈ D v then
+                        ∑ x,
+                          if
+                              y ∈ A x ∧
+                                y ∈ {x_1 | ∃ x_2, x_2.fst = x ∧ host x_2.fst x_2.snd = u ∧ choice x_2 = some x_1} then
+                            ↑(Nat.card { x_1 // host x x_1 = v })
+                          else 0
+                      else 0) ∧
+                  (match test with
+                    | Sum.inl (v, k) =>
+                      if u < v then
+                        ↑(D v ∩ A k ∩ {x | ∃ x_1, x_1.fst = k ∧ host x_1.fst x_1.snd = u ∧ choice x_1 = some x}).card
+                      else 0
+                    | Sum.inr (v, y) =>
+                      if u < v ∧ y ∈ D v then
+                        ∑ x,
+                          if
+                              y ∈ A x ∧
+                                y ∈ {x_1 | ∃ x_2, x_2.fst = x ∧ host x_2.fst x_2.snd = u ∧ choice x_2 = some x_1} then
+                            ↑(Nat.card { x_1 // host x x_1 = v })
+                          else 0
+                      else 0) ≤
+                    d * ↑n / Real.log ↑n) ∧
+            ∀ (test : Fin n × ↑(Set.Icc 2 n) ⊕ Fin n × Fin n),
+              (∑ x ∈ Q,
+                  match test with
+                  | Sum.inl (v, k) =>
+                    if u < v then
+                      ↑(D v ∩ A k ∩ {x_1 | ∃ x_2, x_2.fst = k ∧ host x_2.fst x_2.snd = u ∧ x x_2 = some x_1}).card
+                    else 0
+                  | Sum.inr (v, y) =>
+                    if u < v ∧ y ∈ D v then
+                      ∑ x_1,
+                        if
+                            y ∈ A x_1 ∧
+                              y ∈ {x_2 | ∃ x_3, x_3.fst = x_1 ∧ host x_3.fst x_3.snd = u ∧ x x_3 = some x_2} then
+                          ↑(Nat.card { x // host x_1 x = v })
+                        else 0
+                    else 0) ≤
+                ↑Q.card *
+                  match test with
+                  | Sum.inl (v, k) =>
+                    if u < v then 4 / (μ * p * ↑n) * ↑(Nat.card { x // host k x = u }) * ↑(D u ∩ D v).card else 0
+                  | Sum.inr (v, y) =>
+                    if u < v ∧ y ∈ D v ∧ y ∈ D u then
+                      4 / (μ * p * ↑n) *
+                        ∑ x,
+                          if y ∈ A x then ↑(Nat.card { x_1 // host x x_1 = v }) * ↑(Nat.card { x_1 // host x x_1 = u })
+                          else 0
+                    else 0
+/home/runner/work/open-math-agents/open-math-agents/helper-evidence/complete-h2-construction/assembled.lean:5718:8: error: (kernel) unknown constant 'FleetH2Completion.finite_h2'
+'FleetH2OptionalPool.exists_optional_pool' depends on axioms: [propext,
+ Classical.choice,
+ FleetH2OptionalPool.exists_optional_pool,
+ Quot.sound]
+'FleetH2OptionalPoolGuard.exists_optional_pool_guard' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ FleetH2OptionalPool.exists_optional_pool,
+ Quot.sound]
+'FleetH2Completion.finite_h2' does not depend on any axioms
+'FleetH2CompletionGuard.finite_h2_guard' depends on axioms: [propext,
+ Classical.choice,
+ FleetH2CompletionGuard.finite_h2_guard,
+ Quot.sound]
+'FleetH2Completion.h2_matching_exists' depends on axioms: [propext,
+ Classical.choice,
+ FleetH2Completion.h2_matching_exists,
+ Quot.sound]
+'FleetH2CompletionGuard.original_h2_guard' depends on axioms: [propext,
+ Classical.choice,
+ FleetH2Completion.h2_matching_exists,
+ Quot.sound]

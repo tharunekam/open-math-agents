@@ -1,0 +1,6 @@
+#print axioms _root_.FleetH2OptionalPool.exists_optional_pool
+#print axioms _root_.FleetH2OptionalPoolGuard.exists_optional_pool_guard
+#print axioms _root_.FleetH2Completion.finite_h2
+#print axioms _root_.FleetH2CompletionGuard.finite_h2_guard
+#print axioms _root_.FleetH2Completion.h2_matching_exists
+#print axioms _root_.FleetH2CompletionGuard.original_h2_guard

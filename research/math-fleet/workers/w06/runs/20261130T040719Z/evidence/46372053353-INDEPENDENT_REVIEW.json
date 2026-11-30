@@ -1,0 +1,274 @@
+{
+  "repository": "tharunekam/open-math-agents",
+  "reviewer": "/root/fleet_control",
+  "verdict": "PASS_actual_evidence_integrity_zero_new_acceptance",
+  "aggregate_run_status": "REJECTED",
+  "github_conclusion": "failure",
+  "run_id": 46372053353,
+  "run_attempt": 1,
+  "workflow_commit": "af055e57cdcc6d15b53069c95e0aacb1cafa262f",
+  "source_commit": "dc122d1a6882c7a4c4d1c526f702841b8ae983b6",
+  "artifact_id": 15354997443,
+  "zip": {
+    "bytes": 239920,
+    "sha256": "6820c5a322c8be7c5d75fd7fb2af330baccd2b1966ee15355c6b653d59e9ebc6",
+    "git_blob": "dc7726c07da39c52fc46ee3aee42edf79dbd9c27"
+  },
+  "files_checked": 34,
+  "sha256_manifest_entries_checked": 33,
+  "request": {
+    "bytes": 8518,
+    "sha256": "46596ab44d527a1f4148919e574e551a49eb3bfddce805855b3bde33f38a0ffb",
+    "git_blob": "425c0bae7715a9e4ed9ed0796eed1e123ad05b2a"
+  },
+  "verification_key": "6f357feefe9988b385c9748bf0e7a14aa9c339959d8188999ae3fc943080ed86",
+  "workflow_sha256": "1a50d92202e7d7307e99109721599cd185a38ea8efdb74d8b9666eac07cf6ac3",
+  "adapter_sha256": "84d9656a8efb25a34647e77b24eb9132ae7826640c70201dff588b430febb83f",
+  "inputs_previously_independently_fetched": 12,
+  "pre_run_binding_review_sha256": "6c252fd6216467fc0415bdab04b3aa8e7d3ee9cfecc4037ee92c62922026eba9",
+  "final_dependency_binding_review_sha256": "6877e9cb56a2334b85150b589851f109048b56ceda9eb3c395cc14953faec073",
+  "immutable_event_fence": "Actual trigger is the single child of the input checkpoint; exactly the request, two intake reviews and two dependency reviews changed. All five Git blobs match the reviewed files.",
+  "actual_compiler_invocation": "Pinned lake env lean, recorded hosted fc working directory, 600-second timeout per helper; no process-level timeout.",
+  "runtime_environment": {
+    "fc_manifest_sha256": "c8ffc0d59f492007162fe54c68396e4b9f2f305fcf69210a7fbaf0b18fcd8cd9",
+    "packages": {
+      "Cli": "6130a47896ce867c6a4a55373441e59e565bad0f",
+      "LeanSearchClient": "5f4d51b81cbd3f6b32b156bfad9056621a040404",
+      "Qq": "92c15be17b7caf78c2ad767ec40f89052d908d81",
+      "aesop": "3448c0bcc5ce01b2d1546e483ec3620e32df3d0e",
+      "batteries": "4488d40d070b9700d4d5a6aa342f0d40c31b2a2d",
+      "importGraph": "16f02aa7642864af59f1ff0e384a015994db9118",
+      "mathlib": "0df444a360eaa60ab8c11dca51a86af692955474",
+      "plausible": "b7eb3304aeae834b12dda98993a37f6a41f6f0bb",
+      "proofwidgets": "4be2e3d5087eeb272cf5a8853b8f9dd025ef5957"
+    },
+    "pins": {
+      "formal_conjectures_commit": "9097e2f90e66d2f6244209cb1c07f7120d17ec53",
+      "formal_conjectures_repository": "google-deepmind/formal-conjectures",
+      "lean_commit": "819816b2e0a3bf405af45ae5c7af2491d8f5bee6",
+      "lean_toolchain": "leanprover/lean4:v4.33.1",
+      "mathlib_commit": "0df444a360eaa60ab8c11dca51a86af692955474"
+    },
+    "versions": {
+      "elan": "elan 4.4.0 (3cc76985a 2026-11-18)",
+      "lake": "Lake version 5.0.0-src+819816b (Lean version 4.33.1)",
+      "lean": "Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)"
+    }
+  },
+  "environment_before_after_and_previous_run_equal": true,
+  "helpers": [
+    {
+      "id": "local-pool-statistics",
+      "status": "rejected",
+      "compiler_exit_code": 1,
+      "requested_source_declarations": 10,
+      "observed_report_count": 20,
+      "accepted_source_declarations": 0,
+      "accepted_paired_reports": 0,
+      "error_count": 9,
+      "error_headers": [
+        "local-pool-statistics/assembled.lean:2243:13: error: `simp` made no progress",
+        "local-pool-statistics/assembled.lean:2708:4: error: Tactic `simp` failed with a nested error:",
+        "local-pool-statistics/assembled.lean:2623:0: error: (deterministic) timeout at `whnf`, maximum number of heartbeats (200000) has been reached",
+        "local-pool-statistics/assembled.lean:2828:12: error: Type mismatch: After simplification, term",
+        "local-pool-statistics/assembled.lean:2851:13: error: Tactic `apply` failed: failed to assign synthesized instance",
+        "local-pool-statistics/assembled.lean:2864:20: error: Tactic `simp` failed with a nested error:",
+        "local-pool-statistics/assembled.lean:2724:0: error: (deterministic) timeout at `whnf`, maximum number of heartbeats (200000) has been reached",
+        "local-pool-statistics/assembled.lean:3069:8: error: (kernel) unknown constant 'FleetH2LocalStatistics.row_pool_statistics'",
+        "local-pool-statistics/assembled.lean:3101:8: error: (kernel) unknown constant 'FleetH2LocalStatistics.column_pool_statistics'"
+      ],
+      "unaccepted_axiom_reports_with_nonstandard_axioms": {
+        "FleetH2LocalPool.local_host_pool": [
+          "sorryAx"
+        ],
+        "FleetH2LocalPoolGuard.local_host_pool_guard": [
+          "sorryAx"
+        ],
+        "FleetH2LocalStatisticsGuard.row_pool_statistics_guard": [
+          "FleetH2LocalStatisticsGuard.row_pool_statistics_guard"
+        ],
+        "FleetH2LocalStatisticsGuard.column_pool_statistics_guard": [
+          "FleetH2LocalStatisticsGuard.column_pool_statistics_guard"
+        ]
+      },
+      "compile_log": {
+        "bytes": 11129,
+        "sha256": "30301072cb8d3023129c3e23a761c84f7b18b6d6a9b7d02827cbd4b561796fd8",
+        "git_blob": "87bb6021e68862ca5e63281b5e3519d6b5aeaea9"
+      },
+      "assembled": {
+        "bytes": 142024,
+        "sha256": "9b55c550572d505c64e91ad9966c2880277186e959c73178845b8f9b01e78a1b",
+        "git_blob": "6924969d252aa0068edea706de460e7c031d2688"
+      }
+    },
+    {
+      "id": "history-loads-choice-lift",
+      "status": "rejected",
+      "compiler_exit_code": 1,
+      "requested_source_declarations": 13,
+      "observed_report_count": 26,
+      "accepted_source_declarations": 0,
+      "accepted_paired_reports": 0,
+      "error_count": 2,
+      "error_headers": [
+        "history-loads-choice-lift/assembled.lean:697:0: error: (deterministic) timeout at `whnf`, maximum number of heartbeats (800000) has been reached",
+        "history-loads-choice-lift/assembled.lean:902:8: error: (kernel) unknown constant 'FleetMatchingLift.h2_lift_pool_operations'"
+      ],
+      "unaccepted_axiom_reports_with_nonstandard_axioms": {
+        "FleetMatchingLiftGuard.h2_lift_pool_operations_guard": [
+          "FleetMatchingLiftGuard.h2_lift_pool_operations_guard"
+        ]
+      },
+      "compile_log": {
+        "bytes": 4985,
+        "sha256": "5457f22ed26babe3cc09a0300802d08ed042df1cb80f05e31aae3bdbeca326d6",
+        "git_blob": "6bea052be33fd1264ba86f703f677f40e8eb37fc"
+      },
+      "assembled": {
+        "bytes": 46211,
+        "sha256": "957cb8069b255241bf0ba66d501920433b5e4661ee6c28260a594b5d7fe0c0fa",
+        "git_blob": "736e6998771e58cd5001b342388c9a8f803c2038"
+      }
+    },
+    {
+      "id": "concrete-accounting",
+      "status": "rejected",
+      "compiler_exit_code": 1,
+      "requested_source_declarations": 4,
+      "observed_report_count": 8,
+      "accepted_source_declarations": 0,
+      "accepted_paired_reports": 0,
+      "error_count": 8,
+      "error_headers": [
+        "concrete-accounting/assembled.lean:1787:27: error(lean.unknownIdentifier): Unknown constant `Finset.not_mem_empty`",
+        "concrete-accounting/assembled.lean:1784:6: error: unsolved goals",
+        "concrete-accounting/assembled.lean:1829:4: error: Type mismatch: After simplification, term",
+        "concrete-accounting/assembled.lean:1899:4: error: linarith failed to find a contradiction",
+        "concrete-accounting/assembled.lean:1972:2: error: Type mismatch: After simplification, term",
+        "concrete-accounting/assembled.lean:2025:2: error: Type mismatch: After simplification, term",
+        "concrete-accounting/assembled.lean:2048:2: error: Type mismatch: After simplification, term",
+        "concrete-accounting/assembled.lean:2082:2: error: Type mismatch: After simplification, term"
+      ],
+      "unaccepted_axiom_reports_with_nonstandard_axioms": {
+        "FleetH2Construction.initial_accounting": [
+          "sorryAx"
+        ],
+        "FleetH2ConstructionGuard.initial_accounting_guard": [
+          "sorryAx"
+        ],
+        "FleetH2Construction.load_accounting_step": [
+          "sorryAx"
+        ],
+        "FleetH2ConstructionGuard.load_accounting_step_guard": [
+          "sorryAx"
+        ],
+        "FleetH2ConstructionGuard.credit_accounting_step_guard": [
+          "sorryAx"
+        ],
+        "FleetH2Construction.credit_allowance_bounds": [
+          "sorryAx"
+        ],
+        "FleetH2ConstructionGuard.credit_allowance_bounds_guard": [
+          "sorryAx"
+        ]
+      },
+      "compile_log": {
+        "bytes": 25375,
+        "sha256": "9723e9492d6104a012407e3ee20840e9f20fe2c41269f150e532ceb435fed885",
+        "git_blob": "01663626ea255250157829fac3954b173bb257ff"
+      },
+      "assembled": {
+        "bytes": 92217,
+        "sha256": "4495dd97d679412f2c1d9c7afe91001e31e3eb9a5df6c50b9d5bd8608cbccc66",
+        "git_blob": "5f5a52e2adabb94aed50cc8a43beea4772c62650"
+      }
+    },
+    {
+      "id": "complete-h2-construction",
+      "status": "rejected",
+      "compiler_exit_code": 1,
+      "requested_source_declarations": 3,
+      "observed_report_count": 6,
+      "accepted_source_declarations": 0,
+      "accepted_paired_reports": 0,
+      "error_count": 29,
+      "error_headers": [
+        "complete-h2-construction/assembled.lean:2242:13: error: `simp` made no progress",
+        "complete-h2-construction/assembled.lean:2707:4: error: Tactic `simp` failed with a nested error:",
+        "complete-h2-construction/assembled.lean:2622:0: error: (deterministic) timeout at `whnf`, maximum number of heartbeats (200000) has been reached",
+        "complete-h2-construction/assembled.lean:2827:12: error: Type mismatch: After simplification, term",
+        "complete-h2-construction/assembled.lean:2850:13: error: Tactic `apply` failed: failed to assign synthesized instance",
+        "complete-h2-construction/assembled.lean:2863:20: error: Tactic `simp` failed with a nested error:",
+        "complete-h2-construction/assembled.lean:2723:0: error: (deterministic) timeout at `whnf`, maximum number of heartbeats (200000) has been reached",
+        "complete-h2-construction/assembled.lean:4176:0: error: (deterministic) timeout at `whnf`, maximum number of heartbeats (800000) has been reached",
+        "complete-h2-construction/assembled.lean:4962:27: error(lean.unknownIdentifier): Unknown constant `Finset.not_mem_empty`",
+        "complete-h2-construction/assembled.lean:4959:6: error: unsolved goals",
+        "complete-h2-construction/assembled.lean:5004:4: error: Type mismatch: After simplification, term",
+        "complete-h2-construction/assembled.lean:5074:4: error: linarith failed to find a contradiction",
+        "complete-h2-construction/assembled.lean:5167:4: error: Tactic `apply` failed: could not unify the conclusion of `Finset.sum_congr rfl`",
+        "complete-h2-construction/assembled.lean:5285:16: error: Type mismatch: After simplification, term",
+        "complete-h2-construction/assembled.lean:5289:10: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern",
+        "complete-h2-construction/assembled.lean:5299:8: error: Type mismatch: After simplification, term",
+        "complete-h2-construction/assembled.lean:5301:10: error: `simp` made no progress",
+        "complete-h2-construction/assembled.lean:5302:10: error: Type mismatch: After simplification, term",
+        "complete-h2-construction/assembled.lean:5308:8: error: Type mismatch: After simplification, term",
+        "complete-h2-construction/assembled.lean:5310:10: error: `simp` made no progress",
+        "complete-h2-construction/assembled.lean:5311:10: error: Type mismatch: After simplification, term",
+        "complete-h2-construction/assembled.lean:5350:8: error: Type mismatch: After simplification, term",
+        "complete-h2-construction/assembled.lean:5172:8: error: (kernel) unknown constant 'FleetMatchingLift.h2_lift_pool_operations'",
+        "complete-h2-construction/assembled.lean:5464:6: error: (deterministic) timeout at `whnf`, maximum number of heartbeats (200000) has been reached",
+        "complete-h2-construction/assembled.lean:5470:4: error: (deterministic) timeout at `«tactic execution»`, maximum number of heartbeats (200000) has been reached",
+        "complete-h2-construction/assembled.lean:5376:0: error: (deterministic) timeout at `whnf`, maximum number of heartbeats (200000) has been reached",
+        "complete-h2-construction/assembled.lean:5562:8: error: (kernel) unknown constant 'FleetH2Completion.finite_h2'",
+        "complete-h2-construction/assembled.lean:5703:2: error: Type mismatch: After simplification, term",
+        "complete-h2-construction/assembled.lean:5718:8: error: (kernel) unknown constant 'FleetH2Completion.finite_h2'"
+      ],
+      "unaccepted_axiom_reports_with_nonstandard_axioms": {
+        "FleetH2OptionalPool.exists_optional_pool": [
+          "FleetH2OptionalPool.exists_optional_pool"
+        ],
+        "FleetH2OptionalPoolGuard.exists_optional_pool_guard": [
+          "FleetH2OptionalPool.exists_optional_pool",
+          "sorryAx"
+        ],
+        "FleetH2CompletionGuard.finite_h2_guard": [
+          "FleetH2CompletionGuard.finite_h2_guard"
+        ],
+        "FleetH2Completion.h2_matching_exists": [
+          "FleetH2Completion.h2_matching_exists"
+        ],
+        "FleetH2CompletionGuard.original_h2_guard": [
+          "FleetH2Completion.h2_matching_exists"
+        ]
+      },
+      "compile_log": {
+        "bytes": 41612,
+        "sha256": "51032370466a8c1b23cf424d838826bd10192876da3fa2fe47d829125aa0a222",
+        "git_blob": "e31d1519fa2dfc2c14d9366ad7ee214d5e1dddf3"
+      },
+      "assembled": {
+        "bytes": 260253,
+        "sha256": "7e4da9df99808b9cf4ba499c2f12aed932b46710051de83b3235fcfe173b252c",
+        "git_blob": "b5fb134302436801c4c7d4c970a792978ffb5485"
+      }
+    }
+  ],
+  "requested_source_declarations": 30,
+  "observed_requested_reports": 60,
+  "new_accepted_source_declarations": 0,
+  "new_accepted_paired_reports": 0,
+  "accepted_source_names": [],
+  "prior_accepted_unique_source_declarations": 73,
+  "cumulative_accepted_unique_source_declarations": 73,
+  "cumulative_accepted_paired_reports": 146,
+  "failed_module_credit": 0,
+  "failed_report_handling": "All four complete modules exit nonzero and receive zero credit. Clean reports, recovery sorryAx, nominal empty reports for missing constants, and self-dependent guard axioms in rejected modules are all retained without acceptance.",
+  "scope_limits": [
+    "Independent evidence and exact-byte integrity audit only; no new mathematical theorem is accepted by this run.",
+    "The reviewer authored the statistics candidates; they remain rejected, with their separate mathematical review retained.",
+    "Original H2 closure and catalog acceptance are not established. The original-statement guard remains part of rejected evidence.",
+    "No local Lean invocation, repeated test suite, rerun, remote mutation, upstream repository access, or private-source access was performed."
+  ],
+  "remote_binding_snapshot": "RUN_46372053353_REMOTE_BINDINGS.json"
+}
