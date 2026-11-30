@@ -11,14 +11,6 @@
   },
   "events": [
     {
-      "at": "2026-11-30T05:37:12Z",
-      "op": "release_target",
-      "revision": 241,
-      "run_id": "w01-exact-finite-20261130T0520Z",
-      "target": "oeis-a108069.R1.H1",
-      "worker": "w01"
-    },
-    {
       "at": "2026-11-30T05:37:17Z",
       "op": "take",
       "revision": 242,
@@ -809,9 +801,17 @@
       "run_id": "w03-continuation-20261130T035409194Z-l2nj6ijz7t",
       "target": null,
       "worker": "w03"
+    },
+    {
+      "at": "2026-11-30T06:53:56.361127Z",
+      "op": "record",
+      "revision": 341,
+      "run_id": "w01-scheduled-20261130T0645Z",
+      "target": "Erdos386.erdos_386.variants.forall.R1.H1",
+      "worker": "w01"
     }
   ],
-  "revision": 340,
+  "revision": 341,
   "schema_version": 1,
   "targets": {
     "Erdos1013.erdos_1013.parts.ii.R2.H1": {
@@ -1054,7 +1054,25 @@
         "worker_generation": 8
       },
       "publish_intent": null,
-      "record": null
+      "record": {
+        "evidence": {
+          "artifact": {
+            "head_sha": "6241d16736a11fba205175f4c8fc59e253c7c576",
+            "kind": "exact_target_proof",
+            "path": "proofs/Erdos386.erdos_386.variants.forall.R1.H1.lean",
+            "proof_sha256": "d7f0fb23af15cf3c80dc03de661054856a62d6e9caeac1b96514f9e1b8f894b2",
+            "target_id": "Erdos386.erdos_386.variants.forall.R1.H1"
+          },
+          "hosted_run": "https://github.com/tharunekam/open-math-agents/actions/runs/46369437107",
+          "independent_review_pending": true,
+          "parent_closed": false,
+          "report_ref": "https://github.com/tharunekam/open-math-agents/blob/6241d16736a11fba205175f4c8fc59e253c7c576/research/math-fleet/workers/w01/runs/20261130T0645Z/ARGUMENT.md",
+          "verification_pending": true
+        },
+        "owner": "w01",
+        "stage": "research",
+        "updated_at": "2026-11-30T06:53:56.361127Z"
+      }
     },
     "Erdos743.erdos_743.variants.almost_linear_degree.R2.H1.R1.H2": {
       "generation": 2,
@@ -2141,7 +2159,7 @@
       }
     }
   },
-  "updated_at": "2026-11-30T06:50:28.242000Z",
+  "updated_at": "2026-11-30T06:53:56.361127Z",
   "upstream_repository": "lefttosolve2/open-math-agents",
   "workers": {
     "w01": {
