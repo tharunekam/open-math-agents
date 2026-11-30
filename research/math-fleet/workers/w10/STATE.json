@@ -1,13 +1,9 @@
 {
   "schema_version": 1,
   "worker_id": "w10",
-  "updated_at": "2026-11-30T03:44:56.742664+00:00",
-  "status": "catalog_target_selection_after_completed_research_reviews",
-  "active_run": {
-    "run_id": "w10-root-complete-target-96e5a14c-b440-4790-bebe-1fe1272bdafd",
-    "worker_generation": 3,
-    "scope": "independent_research_review_and_Lean_certificate"
-  },
+  "updated_at": "2026-11-30T03:49:59.423913+00:00",
+  "status": "completed_research_milestone_ready_for_hourly_continuation",
+  "active_run": null,
   "active_target": null,
   "control_branch": "research/math-fleet-control",
   "research_branch": "research/math-fleet/w10",
@@ -281,14 +277,13 @@
       "finite_crt_formalized": false
     },
     "fleet_status": {
-      "path": "research/math-fleet/workers/w10/reviews/20261130T0226/FLEET_STATUS.json",
+      "path": "research/math-fleet/workers/w10/reviews/20261130T0226/FLEET_FINAL_STATUS.json",
       "enabled_tasks": 10,
-      "last_observed_run_statuses": {
-        "completed": 8,
-        "in_progress": 2
-      },
-      "scheduled_model_selection_verified": false,
-      "schedule_changes": false
+      "latest_recorded_runs_completed": 10,
+      "handoff_prompt_updates_readback_confirmed": 10,
+      "new_tasks_created": 0,
+      "schedules_changed": false,
+      "scheduled_model_selection_verified": false
     },
     "structural_route_review": {
       "status": "ordinary_mathematical_route_reviewed_not_formalized",
@@ -315,9 +310,22 @@
       "exclude_from_active_first_solve_work": true,
       "remote_pr_mutations": false
     },
-    "current_feasible_exclusions": "research/math-fleet/workers/w10/reviews/20261130T0226/THREE_FEASIBLE_EXCLUSIONS.json"
+    "current_feasible_exclusions": "research/math-fleet/workers/w10/reviews/20261130T0226/THREE_FEASIBLE_EXCLUSIONS.json",
+    "final_catalog_exclusions": [
+      "research/math-fleet/workers/w10/reviews/20261130T0226/max-catalog-known/AUDIT.json",
+      "research/math-fleet/workers/w10/reviews/20261130T0226/max-catalog-leaf/AUDIT.json",
+      "research/math-fleet/workers/w10/reviews/20261130T0226/max-fresh-increment-audit/EXCLUSIONS.json"
+    ],
+    "owner_merged_pr_snapshot": {
+      "path": "research/math-fleet/workers/w10/reviews/20261130T0226/MERGED_PR_SNAPSHOT.json",
+      "observed_at": "2026-11-30T03:50:27.571Z",
+      "merged_prs": 16,
+      "incomplete_results": false,
+      "new_in_this_run": 0,
+      "first_solve_credit_not_inferred_from_pr_count": true
+    }
   },
-  "next_action": "Reuse completed independent research and existing-PR audits without rerunning unchanged Lean artifacts. Exclude all three newly audited easy H1 candidates: each has an open exact-file proof PR. Continue bounded availability assessment of new genuinely feasible catalog leaves, including Sumner directed paths and finite lcm covering transfer, then claim an eligible exact target before development. Green14 p=119 remains an unsolved finite certificate route with no demonstrated kernel budget fit; default bv_decide uses a forbidden native axiom in this pinned Lean. Do not pursue six old direct assemblies as new first-solve credit.",
+  "next_action": "Read FINAL_INDEX.json and RUN_SUMMARY.md; reuse the two completed exact-hash Lean certificates. Consume genuinely new proof-ready fleet handoffs under existing ownership before another broad scan. The six old direct assemblies add zero first-solve credit, and all newly audited easy targets are occupied or already closed. Green14 p=119 is an unclosed finite-certificate candidate but only UNKNOWN runs and a partial LRAT prefix exist; a better certificate search and pure-kernel replay plan are needed before formal development. Follow exact ownership, current source/prerequisite/PR and literature checks. Ten hourly prompts now reference the new immutable evidence; no extra timers or model-setting claims.",
   "exclusions": {
     "path": "research/math-fleet/workers/w10/reviews/20261129/target-exclusions.json",
     "ids": [
@@ -331,7 +339,7 @@
   "last_run": {
     "run_id": "w10-root-complete-target-96e5a14c-b440-4790-bebe-1fe1272bdafd",
     "worker_generation": 3,
-    "status": "ongoing",
+    "status": "completed",
     "new_catalog_obligations_closed": 0,
     "new_submissions": 0,
     "new_upstream_acceptances_observed": 0,
@@ -346,7 +354,9 @@
       "RSZ_exact_H1_transfer",
       "bounded_Lean_interface_audit",
       "six_existing_PR_credit_reconciliation"
-    ]
+    ],
+    "completed_at": "2026-11-30T03:49:59.423913+00:00",
+    "durable_evidence_index": "research/math-fleet/workers/w10/reviews/20261130T0226/FINAL_INDEX.json"
   },
   "previous_run": {
     "run_id": "w10-root-h2-review-0817d0ce-16a6-45d0-9dfa-9e57a19c572a",
@@ -365,5 +375,6 @@
     "hosted_verifier_validation_runs": 1,
     "hosted_verifier_outcome": "accepted",
     "durable_evidence_index": "research/math-fleet/workers/w10/reviews/20261130/final/INDEX.json"
-  }
+  },
+  "lease_handoff": "Coordinator finish to be performed after final research publication; CONTROL is the source of truth for live ownership."
 }
