@@ -1,0 +1,139 @@
+{
+  "observed_at_utc": "2026-11-30T00:47:02Z",
+  "existing_prs": [
+    {
+      "target": "oeis-a117547",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/121408",
+      "head": "b7dd384dc2ada3357a948105dd8a31c2975735a6",
+      "proof_blob": "457ab28600f8b8555ff48af966885ffbe0261775",
+      "state": "open",
+      "merged": false
+    },
+    {
+      "target": "Hilbert5.hilbert_fifth_problem.R1.H1.R1.H2.R1.H1",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/121832",
+      "head": "9b2a964ee6577ac749fce6e15e84c6a47ab5180f",
+      "proof_blob": "a3d76a5f98015a8642f9c72be6a1871c492f5800",
+      "state": "open",
+      "merged": false
+    },
+    {
+      "target": "Hilbert5.hilbert_fifth_problem.R1.H1.R1.H2.R1.H2",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/121933",
+      "head": "c79370c2407cec440352227131f0b5e03d25d96f",
+      "proof_blob": "bd1538995f403dde556d7858ab0ce44a84070e74",
+      "state": "open",
+      "merged": false
+    }
+  ],
+  "a117547": {
+    "classification": "full catalog target; formalization of known mathematics",
+    "verification": "Prior independent official local check accepted; existing evidence reused because exact proof blob, target, checker/linter and required data pins are unchanged.",
+    "verified_head": "b7dd384dc2ada3357a948105dd8a31c2975735a6",
+    "proof_sha256": "d1292c195c37e779f6664bdf7abf606aee5fc7795e75ddb44815039856affc6d",
+    "official_check_finished_utc": "2026-11-29T23:23:48Z",
+    "upstream_ci_observed": false,
+    "upstream_merged": false,
+    "prior_report_url": "https://github.com/tharunekam/open-math-agents/blob/48c9a872c6ae257ac221dc5ff87a87557dfbe67c/research/math-fleet/workers/w10/reviews/20261129/a117547/VERIFICATION.json",
+    "unchanged_policy_pins": [
+      {
+        "path": "data/catalog.json",
+        "expected": "dfdf3b5d704e110e83e6559721093cfcd7b338d3",
+        "actual": "dfdf3b5d704e110e83e6559721093cfcd7b338d3",
+        "unchanged": true
+      },
+      {
+        "path": "data/extra.json",
+        "expected": "59b2553869490d189666e27e2829ef474745ade8",
+        "actual": "59b2553869490d189666e27e2829ef474745ade8",
+        "unchanged": true
+      },
+      {
+        "path": "data/extra2.json",
+        "expected": "a33e4e9b343c96ce37932644722ab4da95956c77",
+        "actual": "a33e4e9b343c96ce37932644722ab4da95956c77",
+        "unchanged": true
+      },
+      {
+        "path": "data/extra3.json.gz",
+        "expected": "7668ef6da2e272c866a4a99fba4a81da7de9c635",
+        "actual": "7668ef6da2e272c866a4a99fba4a81da7de9c635",
+        "unchanged": true
+      },
+      {
+        "path": "data/placeholders.json",
+        "expected": "c7e3a90b0b2fa2534c58799709dbd2416c98ab3a",
+        "actual": "c7e3a90b0b2fa2534c58799709dbd2416c98ab3a",
+        "unchanged": true
+      },
+      {
+        "path": "tools/check.sh",
+        "expected": "0863c4994bab16c572c45e96c10ce850144e9a47",
+        "actual": "0863c4994bab16c572c45e96c10ce850144e9a47",
+        "unchanged": true
+      },
+      {
+        "path": "tools/lint.py",
+        "expected": "914bb07844255fbc60d56444be5cb9542ddf0823",
+        "actual": "914bb07844255fbc60d56444be5cb9542ddf0823",
+        "unchanged": true
+      },
+      {
+        "path": "statements/oeis-a117547.lean",
+        "expected": "0cceed1128815d6c07c197dd8e87c888cdde35ef",
+        "actual": "0cceed1128815d6c07c197dd8e87c888cdde35ef",
+        "unchanged": true
+      }
+    ],
+    "formal_conjectures_pin": "9097e2f90e66d2f6244209cb1c07f7120d17ec53",
+    "runtime_pin_reason": "Current check-proof workflow reads data/catalog.json meta.upstreamCommit; catalog blob is identical to independently verified snapshot. Lean and Mathlib pins are fixed by that upstream commit.",
+    "action": "Follow existing PR processing; no Lean repair, redundant recompile, duplicate PR or no-op commit justified by observed evidence."
+  },
+  "hilbert_h1": {
+    "classification": "Complete catalog step H1; dimension monotonicity, not full Hilbert fifth problem",
+    "upstream_kernel_accepted": true,
+    "upstream_merged": false,
+    "job_id": 141514457101,
+    "run_id": 46316493877,
+    "run_url": "https://github.com/lefttosolve2/open-math-agents/actions/runs/46316493877",
+    "job_url": "https://github.com/lefttosolve2/open-math-agents/actions/runs/46316493877/job/141514457101",
+    "accepted_at_utc": "2026-11-29T22:16:01.0615509Z",
+    "verdict_line": "accepted - kernel accepted; axioms within propext, Classical.choice, Quot.sound",
+    "tested_merge_commit": "d162c86e3cf74ec6267b2711bb100877540dc43a",
+    "tested_pr_head": "9b2a964ee6577ac749fce6e15e84c6a47ab5180f",
+    "tested_merge_base": "6d645255efea009695fab1d368ce88d28fc1f51b",
+    "verdict_artifact": {
+      "id": 15331828157,
+      "name": "verdict",
+      "size_in_bytes": 551,
+      "url": "https://api.github.com/repos/lefttosolve2/open-math-agents/actions/artifacts/15331828157",
+      "archive_download_url": "https://api.github.com/repos/lefttosolve2/open-math-agents/actions/artifacts/15331828157/zip",
+      "expired": false,
+      "created_at": "2026-11-29T22:16:02Z",
+      "expires_at": "2027-02-27T22:12:40Z",
+      "updated_at": "2026-11-29T22:16:02Z",
+      "digest": "sha256:88481ffb6f4d8d7a39e50b71e4c23b7e6eceb4452b67d734193a0da5d2fb5352",
+      "workflow_run": {
+        "id": 46316493877,
+        "repository_id": 1471973920,
+        "head_repository_id": 1476488944,
+        "head_branch": "oma/Hilbert5.hilbert_fifth_problem.R1.H1.R1.H2.R1.H1",
+        "head_sha": "9b2a964ee6577ac749fce6e15e84c6a47ab5180f"
+      }
+    },
+    "action": "Preserve exact-head accepted verdict; follow existing upstream merge queue. A green check is not a merge."
+  },
+  "hilbert_h2": {
+    "target": "OMA.R_Hilbert5_hilbert_fifth_problem_R1_H1_R1_H2_R1.H2",
+    "scope": "For connected Hausdorff topological groups and compact nested normal subgroups K2 <= K1 whose quotients admit Lie-group presentations, equal quotient dimensions imply that K1 / K2.subgroupOf K1 is finite.",
+    "head": "c79370c2407cec440352227131f0b5e03d25d96f",
+    "proof_sha256": "92402afbb3df0f1a50a28b4c7b4722c73e0e85e556d92efd7c54a6eb4c9b3c0e",
+    "official_local_verdict": "accepted",
+    "source_review": "passed",
+    "upstream_ci_observed": false,
+    "upstream_merged": false
+  },
+  "new_submissions": 0,
+  "new_upstream_merges_observed": 0,
+  "no_whole_hilbert5_claim": true
+}

@@ -1,0 +1,168 @@
+{
+  "schema_version": 1,
+  "reviewed_at_utc": "2026-11-30T00:42:36.552240Z",
+  "reviewer": "independent source-review subagent /root/next_complete_target",
+  "target_id": "Hilbert5.hilbert_fifth_problem.R1.H1.R1.H2.R1.H2",
+  "artifact_kind": "existing complete catalog reduction-step proof",
+  "verdict": "source_review_pass_no_semantic_blocker_found_pending_independent_kernel_gate",
+  "whole_hilbert_fifth_problem_solved": false,
+  "proof_modified": false,
+  "compiled_by_this_reviewer": false,
+  "official_checker_run_by_this_reviewer": false,
+  "official_checker_acceptance_observed_by_this_reviewer": false,
+  "transitive_axiom_audit_observed_by_this_reviewer": false,
+  "new_submission_created": false,
+  "remote_mutations": false,
+  "inputs": [
+    {
+      "path": "/workspace/scratch/4b675341ef51/proof-work/submission-progress-20261130/proofs/Hilbert5.hilbert_fifth_problem.R1.H1.R1.H2.R1.H2.lean",
+      "bytes": 91214,
+      "sha256": "92402afbb3df0f1a50a28b4c7b4722c73e0e85e556d92efd7c54a6eb4c9b3c0e"
+    },
+    {
+      "path": "/workspace/scratch/4b675341ef51/proof-work/submission-progress-20261130/reductions/Hilbert5.hilbert_fifth_problem.R1.H1.R1.H2.R1.lean",
+      "bytes": 10876,
+      "sha256": "2be1082af553bc8d6398647f9c2805a8f15fef38f4a5b6e5ebda93c5260ee709"
+    },
+    {
+      "path": "/workspace/scratch/4b675341ef51/lean-runtime/open-math-agents/reductions/Hilbert5.hilbert_fifth_problem.R1.H1.R1.H2.R1.H2.R1.lean",
+      "bytes": 8553,
+      "sha256": "3927cb5f813f2f139be6f69febe6622454c6800a1b88d201a5deaa6067ed0a5a"
+    },
+    {
+      "path": "/workspace/scratch/4b675341ef51/lean-runtime/open-math-agents/reductions/Hilbert5.hilbert_fifth_problem.R1.H1.R1.lean",
+      "bytes": 14241,
+      "sha256": "35058a933828fea7e32eb777dc483004528d4671b4b3652a312982651ada4754"
+    },
+    {
+      "path": "/workspace/scratch/4b675341ef51/lean-runtime/open-math-agents/reductions/Hilbert5.hilbert_fifth_problem.R1.lean",
+      "bytes": 31463,
+      "sha256": "95e4233134c5887c9a9e0de99915c4a9b2035d09611ae2f32dd7f6d2f974f356"
+    },
+    {
+      "path": "/workspace/scratch/4b675341ef51/lean-runtime/formal-conjectures/FormalConjectures/HilbertProblems/5.lean",
+      "bytes": 7275,
+      "sha256": "28776aa06bbb68fc12f4f1ceb353c9c2ffb66813c4b7326952c9b6a4ed935623"
+    },
+    {
+      "path": "/workspace/scratch/4b675341ef51/lean-runtime/formal-conjectures/FormalConjecturesForMathlib/Geometry/Manifold/LieGroupPresentation.lean",
+      "bytes": 3968,
+      "sha256": "4bf0b6a579c6eacc8af4ebeec1c927eccf4a5358ce069f8f1d465b8ed60c1426"
+    },
+    {
+      "path": "/workspace/scratch/4b675341ef51/lean-runtime/formal-conjectures/.lake/packages/mathlib/Mathlib/MeasureTheory/Function/Jacobian.lean",
+      "bytes": 70594,
+      "sha256": "56c0b9342e7a3c2d09cab936c8502a1144175b08e6f960f828154f1efef9ba68"
+    },
+    {
+      "path": "/workspace/scratch/4b675341ef51/lean-runtime/formal-conjectures/.lake/packages/mathlib/Mathlib/Analysis/Calculus/ParametricIntegral.lean",
+      "bytes": 18646,
+      "sha256": "495f1a89774b147de1528e0213f519817d50fc3602724c9cbea633e9617c3375"
+    },
+    {
+      "path": "/workspace/scratch/4b675341ef51/lean-runtime/formal-conjectures/.lake/packages/mathlib/Mathlib/Analysis/Calculus/InverseFunctionTheorem/ContDiff.lean",
+      "bytes": 3136,
+      "sha256": "0f0f0f5bcd6784785ebf9798e772a73b544ef910ca31d221701bbd4729968518"
+    }
+  ],
+  "source_pins": {
+    "formal_conjectures": "9097e2f90e66d2f6244209cb1c07f7120d17ec53",
+    "mathlib": "0df444a360eaa60ab8c11dca51a86af692955474"
+  },
+  "exact_target": {
+    "definition": "def H2 : Prop :=\n  ∀ (H : Type) [Group H] [TopologicalSpace H] [IsTopologicalGroup H] [T2Space H]\n    [ConnectedSpace H] (K₁ K₂ : Subgroup H) [K₁.Normal] [K₂.Normal],\n    IsCompact (K₁ : Set H) → IsCompact (K₂ : Set H) → K₂ ≤ K₁ →\n    ∀ (d₁ d₂ : ℕ), Nonempty (LieGroupPresentation (H ⧸ K₁) d₁) →\n      Nonempty (LieGroupPresentation (H ⧸ K₂) d₂) →\n      d₁ = d₂ → Finite (K₁ ⧸ K₂.subgroupOf K₁)",
+    "final_declaration": "theorem OMA.solution : OMA.R_Hilbert5_hilbert_fifth_problem_R1_H1_R1_H2_R1.H2 := OMA.R_Hilbert5_hilbert_fifth_problem_R1_H1_R1_H2_R1_H2_R1.main sol_h1 sol_h2 sol_h3",
+    "binding": "Explicitly bound to imported exact parent H2; no shadowing redefinition of that target namespace was found.",
+    "scope": "For a connected Hausdorff topological group H, compact normal K2 <= K1, and same-dimensional real-analytic Lie group presentations of H/K1 and H/K2, prove Finite (K1 / K2.subgroupOf K1).",
+    "universe": "Type, as in the exact catalog step; not a claim about the whole universe-polymorphic root theorem.",
+    "hypothesis_changes": "None. K2 compactness is accepted by the theorem but not needed by this particular argument."
+  },
+  "internal_reduction": {
+    "namespace": "OMA.R_Hilbert5_hilbert_fifth_problem_R1_H1_R1_H2_R1_H2_R1",
+    "matches_existing_local_reduction_modulo_comments_and_whitespace": true,
+    "normalized_code_sha256": "8cd0c2e22d2e7fa0db68187bb45ccb659f96c8168f6b33680b942cf1b329b331",
+    "H1": "Continuous homomorphisms between finite-dimensional real-analytic Lie groups are C1; discharged by sol_h1.",
+    "H2": "A surjective C1 homomorphism between equal-dimensional Lie groups with sigma-compact source is locally injective at the identity; discharged by sol_h2.",
+    "H3": "Connected locally compact topological groups are sigma-compact; discharged by sol_h3.",
+    "undischarged_assumptions_found": []
+  },
+  "static_scan": {
+    "method": "Read the 1448-line proof, inspect declarations, and scan with nested block comments and line comments removed. This is source inspection, not a transitive proof-term axiom audit.",
+    "proof_sorry_count": 0,
+    "proof_admit_count": 0,
+    "new_axiom_declarations": 0,
+    "unsafe_uses": 0,
+    "native_decide_uses": 0,
+    "ofReduceBool_uses": 0,
+    "implemented_by_uses": 0,
+    "extern_uses": 0,
+    "run_elab_uses": 0,
+    "run_tac_uses": 0,
+    "opaque_declarations": 0,
+    "custom_syntax_macro_elaborator_declarations": 0,
+    "section_variable_commands": 0,
+    "set_options": [
+      "maxHeartbeats 800000 in",
+      "maxHeartbeats 400000 in"
+    ],
+    "trust_settings_changed": false,
+    "imports": [
+      "OMAReductions.R_Hilbert5_hilbert_fifth_problem_R1_H1_R1_H2_R1",
+      "Mathlib"
+    ]
+  },
+  "findings": [
+    {
+      "id": "binding",
+      "status": "pass",
+      "detail": "The final solution has the exact imported H2 type. All three internal reduction premises are proved in this same file and supplied to main. The internal reduction block agrees with its existing local source modulo comments/whitespace."
+    },
+    {
+      "id": "presentation_fidelity",
+      "status": "pass",
+      "detail": "LieGroupPresentation includes a carrier, topology, group, Hausdorff and analytic manifold/LieGroup instances, plus a continuous multiplicative equivalence. The proof transports the actual quotient group topology through those equivalences; it does not merely choose an unrelated Lie group or assume a smooth structure on H."
+    },
+    {
+      "id": "cartan_averaging",
+      "status": "pass",
+      "detail": "The Cartan argument constructs a normalized compactly supported bump, proves change-of-variables identity Psi(f(x))=H(x), proves H differentiable by dominated differentiation with explicit integrability/bounds, proves Psi has a strict derivative within norm 1/2 of the identity, and applies the inverse function theorem. Local homomorphism identities then supply a continuous derivative. The unequal-dimension case is embedded into the product local group through F(x,y)=(1,f(x)). No open conjecture is used in these source terms."
+    },
+    {
+      "id": "local_injectivity",
+      "status": "pass",
+      "detail": "The source has a countable chart cover from sigma-compactness. If every chart-coordinate derivative were singular, the pinned Mathlib equal-dimensional Sard lemma makes each image null; their countable union cannot cover a nonempty open target chart. A regular point gives local injectivity by the inverse function theorem, and the homomorphism property translates it to the identity. Equal dimensions are essential and present. No unassumed second-countability hypothesis is smuggled in."
+    },
+    {
+      "id": "sigma_compactness",
+      "status": "pass",
+      "detail": "A compact symmetric identity neighborhood V generates an open and closed union of powers. Connectedness forces that union to be all of G. The countably many powers are compact. Connectedness of the source Lie group is supplied as a continuous surjective image of H, and local compactness comes from its Euclidean charts."
+    },
+    {
+      "id": "compact_finite_kernel",
+      "status": "pass",
+      "detail": "The natural continuous surjection H/K2 -> H/K1 is transported to the two presentations. The compact image of K1 lies in its kernel. Each translate of the interior of a locally injective identity neighborhood meets that image in at most one point; a finite subcover proves finiteness. The algebraic kernel of K1 -> H/K2 is exactly K2.subgroupOf K1, and quotientKerEquivRange transfers the finite range to the required quotient."
+    },
+    {
+      "id": "boundaries",
+      "status": "pass",
+      "detail": "No d>0 or nontrivial-group premise is inserted. Dimension zero and trivial groups remain included in the exact statement. Compactness of K2 is unused, which strengthens the argument rather than weakening the requested result."
+    },
+    {
+      "id": "transitive_axioms",
+      "status": "pending_kernel_gate",
+      "detail": "The imported FormalConjectures HilbertProblems/5.lean has five sorry-based statement declarations, including the root. The reviewed proof does not explicitly invoke them; ancestor main declarations mention root types via type_of%. Absence of transitive sorryAx must still be established by the official checker/axiom audit. This reviewer did not run or observe that gate."
+    },
+    {
+      "id": "bibliography",
+      "status": "minor_documentation_issue",
+      "detail": "The introductory commentary explicitly gives Lee and Hewitt-Ross theorem numbers from memory. Those precise numbers were not verified here and should not be repeated as authenticated citations. They do not supply proof assumptions; the relevant analytic steps are proved in Lean from pinned Mathlib lemmas."
+    }
+  ],
+  "recommended_next_action": "Combine this source review only with the exact-source official checker and transitive axiom results from submission_progress. If accepted, describe it as verification of the existing finite-kernel reduction step. Do not report whole Hilbert5 solved, create a duplicate submission, or infer acceptance/merge from this review.",
+  "limitations": [
+    "No independent Lean compilation or runtime mutation was performed.",
+    "No exhaustive audit of every theorem in the transitive Mathlib import closure was attempted.",
+    "No source theorem-number or priority/novelty claim is certified.",
+    "Parent/ancestor files were read from the supplied workspace; current remote source/blob matching is handled by the submission-progress audit."
+  ]
+}

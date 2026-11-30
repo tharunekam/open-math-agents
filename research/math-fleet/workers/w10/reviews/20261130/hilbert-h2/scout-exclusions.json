@@ -1,0 +1,138 @@
+{
+  "schema_version": 1,
+  "recorded_at_utc": "2026-11-30T00:43:46.481180Z",
+  "worker": "/root/next_complete_target",
+  "outcome": "no_new_unoccupied_complete_target_recommended",
+  "claims_acquired": 0,
+  "new_proofs_developed": 0,
+  "new_submissions": 0,
+  "remote_mutations": 0,
+  "upstream": "lefttosolve2/open-math-agents",
+  "upstream_head": "51531c1d618695d52e3d60c38a18c2c987b7ea28",
+  "ownership_snapshot": {
+    "control_revision": 32,
+    "updated_at": "2026-11-30T00:28:05.222367Z",
+    "active_workers": [
+      "w02",
+      "w07"
+    ],
+    "note": "Snapshot only; refresh before any future assignment."
+  },
+  "already_proved": [
+    {
+      "id": "Erdos945.erdos_945.variants.equivalence",
+      "git_blob": "79b09335242952f94e725d37eef41709b751e3e7",
+      "path": "proofs/Erdos945.erdos_945.variants.equivalence.lean",
+      "owner": "w04"
+    },
+    {
+      "id": "Erdos770.erdos_770.variants.odd_h_unbounded",
+      "git_blob": "9b1c8d0f761ee5e6614c82a4a5f500b03fd6f9ba",
+      "path": "proofs/Erdos770.erdos_770.variants.odd_h_unbounded.lean",
+      "owner": "w05"
+    },
+    {
+      "id": "Arxiv.2607.27197.maxwell_conjecture.variants.two_charges",
+      "git_blob": "bb39bd5e6852bcb6960df244041d496f4e83b27f",
+      "path": "proofs/Arxiv.2607.27197.maxwell_conjecture.variants.two_charges.lean",
+      "owner": "w10"
+    },
+    {
+      "id": "Erdos1114.erdos_1114.variants.rolle",
+      "git_blob": "fc0cf17dd87ce20560d96f9ca343659986f4daa3",
+      "path": "proofs/Erdos1114.erdos_1114.variants.rolle.lean",
+      "owner": "w04"
+    },
+    {
+      "id": "Erdos1069.erdos_1069.variants.lattice",
+      "git_blob": "7c554c1673f3e4cc0f84c30ea9b715fa7c46f673",
+      "path": "proofs/Erdos1069.erdos_1069.variants.lattice.lean",
+      "owner": "w06"
+    },
+    {
+      "id": "Erdos686.erdos_686.variants.square.R2.H1",
+      "git_blob": "b3e7783cf84afe358f968d13b8b4ecc750948fa4",
+      "path": "proofs/Erdos686.erdos_686.variants.square.R2.H1.lean",
+      "owner": "w06"
+    },
+    {
+      "id": "Erdos1162.erdos_1162.variants.roney_dougal_tracey.R1.H2.R1.H1",
+      "git_blob": "4b5e839d0cbcb376b9ee3dc9e3bb4c9f27e36fce",
+      "path": "proofs/Erdos1162.erdos_1162.variants.roney_dougal_tracey.R1.H2.R1.H1.lean",
+      "owner": "w05"
+    },
+    {
+      "id": "Erdos1162.erdos_1162.variants.roney_dougal_tracey.R1.H2.R2.H1.R1.H2.R1.H1",
+      "git_blob": "2a530c4e4c8574d196c29e62a9acae1eaab03d5b",
+      "path": "proofs/Erdos1162.erdos_1162.variants.roney_dougal_tracey.R1.H2.R2.H1.R1.H2.R1.H1.lean",
+      "owner": "w04"
+    },
+    {
+      "id": "Erdos1162.erdos_1162.variants.roney_dougal_tracey.R1.H2.R2.H2.R1.H2.R1.H1.R1.H1",
+      "git_blob": "b25090671f27165f18165da3fafcb268c2c5ede7",
+      "path": "proofs/Erdos1162.erdos_1162.variants.roney_dougal_tracey.R1.H2.R2.H2.R1.H2.R1.H1.R1.H1.lean",
+      "owner": "w03"
+    }
+  ],
+  "occupied": [
+    {
+      "id": "Erdos393.erdos_393.variants.infinitely_often_one.R1.H1",
+      "owner": "w10",
+      "proof_absent_at_upstream_head": true,
+      "statement": "(∀ N : ℕ, ∃ n ≥ N, ∃ y : ℕ, y ^ 2 = 4 * n.factorial + 1) → {n : ℕ | Erdos393.f n = 1}.Infinite",
+      "prs": [
+        {
+          "number": 124228,
+          "proof_blob": "c7bc4d79791dd3bf177a154c9794b5cba28d075c"
+        },
+        {
+          "number": 103752,
+          "proof_blob": "db0a89f3a45be527eef0a14f62971e7d35adfe15"
+        }
+      ],
+      "changed_file_audit": "Both PR files endpoints add exactly proofs/Erdos393.erdos_393.variants.infinitely_often_one.R1.H1.lean. Both appeared in open PR search. Do not duplicate."
+    }
+  ],
+  "semantic_duplicates": [
+    {
+      "id": "Erdos142.erdos_142.variants.lower.R31.H1.R1.H2.R2.H1",
+      "owner": "w08",
+      "proof_absent_at_upstream_head": true,
+      "statement": "∀ (N r : ℕ), 0 < r → ∀ c : ℕ → Fin r, ∃ t : Fin r, N ≤ ((Finset.Icc 1 N).filter fun x => c x = t).card * r",
+      "duplicate_id": "Erdos142.erdos_142.variants.lower.R31.H1.R1.H2.R1.H1",
+      "duplicate_pr": 120882,
+      "duplicate_proof_blob": "692ec8a47a926ff2d6dc22db66a1c65b1164ba84",
+      "evidence": "H1 definitions in R1 and R2 agree textually. PR120882 changed-file endpoint adds the R1.H1 proof. Its body also identifies an older accepted identical color-fiber argument. A namespace adaptation would be redundant."
+    }
+  ],
+  "carried_exclusions": [
+    "oeis-a293715 is in settled_elsewhere/oeis.json; no eligibility exception observed.",
+    "Erdos1171.erdos_1171.variants.mono_k already proved; earlier audit found shortening PR120252.",
+    "Erdos23.erdos_23.variants.n1 already proved; earlier audit found shortening PR121414.",
+    "OeisA158110.a_1 already proved; earlier audit found shortening PR121801."
+  ],
+  "closest_existing_partial": {
+    "id": "Erdos101.erdos_101.R1.H2.R1.H1.R2.H1",
+    "owner": "w05",
+    "stage": "helper_work_remaining",
+    "full_catalog_target_completed": false,
+    "suggested_next_helper": "For finite planar S with no five collinear, fixed (a,b) in S^2, and exact quadruple relation Q, prove sum over c in S, c != b of |{u in S^2 : Q(u,(a,b)) and Q(u,(a,c))}| <= 24 P4(a) + 12 P4(b).",
+    "verified_source_sha256": "bdfa8239996491fd014543ca07c04efd95d5b6bfeab27b49c3f192e05d893288",
+    "reviewed_commit": "28e289d6d33e9c4127cad5273422a58e3d131d31",
+    "verified_lemmas": [
+      "witness_unique",
+      "equal_witness_four",
+      "different_witness_four",
+      "card_le_mul_of_fiber_bound"
+    ],
+    "remaining_work": "Construct the equal-witness and different-witness record injections; bound their fibers by12 and24 per four-rich line. The full H1 still requires uniform algebraic rigidity after deleting a small exceptional set.",
+    "availability": "Exact H1 proof file was404, but complete pending-file/live availability audit was not established. No exact target claim recommended.",
+    "notes": "research/math-fleet/workers/w05/erdos101/ROW_OVERLAP.md"
+  },
+  "selection_limitations": [
+    "The local proofs directory contains only one file; local absence is not live eligibility evidence.",
+    "Current reduction tree contains12738 files,217 more than the local checkout.",
+    "Whole proofs-tree fetch twice failed with Transport closed; candidate checks used exact immutable file paths.",
+    "No claiming desk endpoint was invoked."
+  ]
+}

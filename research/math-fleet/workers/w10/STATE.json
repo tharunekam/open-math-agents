@@ -1,9 +1,13 @@
 {
   "schema_version": 1,
   "worker_id": "w10",
-  "updated_at": "2026-11-29T23:28:00Z",
-  "status": "verification_complete_pending_upstream",
-  "active_run": null,
+  "updated_at": "2026-11-30T00:52:19.002Z",
+  "status": "hilbert_h2_independently_official_checked_next_helper_review_and_verifier_integration",
+  "active_run": {
+    "run_id": "w10-root-h2-review-0817d0ce-16a6-45d0-9dfa-9e57a19c572a",
+    "worker_generation": 2,
+    "scope": "independent_review_and_verification_capacity"
+  },
   "active_target": null,
   "control_branch": "research/math-fleet-control",
   "research_branch": "research/math-fleet/w10",
@@ -15,7 +19,7 @@
     "seed_kind": "cross_shard_readonly_review_then_owned_target",
     "live_availability_verified": false,
     "external_claim_held": false,
-    "first_action": "Reconcile the six account PRs89623,121181,121408,121596,121832,121933 and review exact committed proof hashes from other workers. Record objections or successful independent review and move returned corrections to their owners. If the review queue is clear, assess owned candidate oeis-a293715: a counterexample requires proving the minimum defining A007755(34), not merely proving that (2^16+1)^2 is composite.",
+    "first_action": "Resume exact-hash reviews and pending existing submissions from this checkpoint. A293715 is excluded by settled-elsewhere evidence; do not repeat it or already verified unchanged artifacts.",
     "required_output": "A material proof/review/research artifact with exact scope, checked evidence where available, committed checkpoint, and concrete next action; status-only scans are insufficient when useful work remains.",
     "caveats": [
       "Read-only review does not transfer development ownership.",
@@ -90,9 +94,43 @@
       "novelty": "formalization of known mathematics",
       "report": "a117547/VERIFICATION.json",
       "source_review": "a117547/source-review.json"
+    },
+    "hilbert_h2_review": {
+      "target": "Hilbert5.hilbert_fifth_problem.R1.H1.R1.H2.R1.H2",
+      "artifact_kind": "complete_catalog_step",
+      "scope": "Equal-dimensional Lie-group quotients of nested compact normal subgroups imply finite kernel; not whole Hilbert5",
+      "stage": "official_checked",
+      "proof_sha256": "92402afbb3df0f1a50a28b4c7b4722c73e0e85e556d92efd7c54a6eb4c9b3c0e",
+      "source_head": "c79370c2407cec440352227131f0b5e03d25d96f",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/121933",
+      "source_review": "passed independently",
+      "checker_exit_code": 0,
+      "checker_finished_at": "2026-11-30T00:46:39Z",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "sorryAx": false,
+      "report": "research/math-fleet/workers/w10/reviews/20261130/hilbert-h2/VERIFICATION.json",
+      "review": "research/math-fleet/workers/w10/reviews/20261130/hilbert-h2/source-review.json",
+      "bundle": "research/math-fleet/workers/w10/reviews/20261130/hilbert-h2/verification_bundle.zip",
+      "upstream_ci_observed": false,
+      "upstream_merged": false,
+      "new_submission": false
+    },
+    "hilbert_h1_upstream_review": {
+      "target": "Hilbert5.hilbert_fifth_problem.R1.H1.R1.H2.R1.H1",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/121832",
+      "head": "9b2a964ee6577ac749fce6e15e84c6a47ab5180f",
+      "upstream_kernel_accepted": true,
+      "upstream_merged": false,
+      "job_url": "https://github.com/lefttosolve2/open-math-agents/actions/runs/46316493877/job/141514457101",
+      "evidence": "research/math-fleet/workers/w10/reviews/20261130/hilbert-h2/h1-upstream-acceptance-excerpt.log",
+      "scope": "Dimension monotonicity for the specified Lie-group quotients; not whole Hilbert5"
     }
   },
-  "next_action": "w09 follows existing A117547 PR121408 through upstream processing; w01/w05/w06 integrate exact-hash handoffs into further eligible proof work. Skip recorded redundant targets.",
+  "next_action": "Complete the distinct current w01 ZeroSupportDraft kernel review (source SHA256 379cf71c65fb39773532395d19a22b201dab99cd561722b60d015d86caded0d2), collect the w09 rotation source review, and validate the prepared independent GitHub verifier if supported. Preserve existing H2/A117547 PRs; no duplicate or no-op source commits. Review current live owner state before further work.",
   "exclusions": {
     "path": "research/math-fleet/workers/w10/reviews/20261129/target-exclusions.json",
     "ids": [
@@ -104,6 +142,16 @@
     "reason": "Known settled/refuted target or already proved with pending shortening work; no redundant submission."
   },
   "last_run": {
+    "run_id": "w10-root-h2-review-0817d0ce-16a6-45d0-9dfa-9e57a19c572a",
+    "worker_generation": 2,
+    "existing_complete_catalog_steps_official_checked": 1,
+    "source": "unchanged existing H2 PR121933",
+    "new_submissions": 0,
+    "new_upstream_acceptances": 0,
+    "full_parent_hilbert5_solved": false,
+    "status": "ongoing"
+  },
+  "previous_run": {
     "run_id": "w10-independent-review-20261129T2308Z",
     "worker_generation": 1,
     "helper_main_lemmas_checked": 11,

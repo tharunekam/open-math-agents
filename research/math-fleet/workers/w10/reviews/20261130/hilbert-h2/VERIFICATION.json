@@ -1,0 +1,413 @@
+{
+  "schema_version": 1,
+  "reviewer": "Independent exact-head H2 verification by submission_progress",
+  "review_completed_at_utc": "2026-11-30T00:47:51.530768+00:00",
+  "classification": {
+    "artifact_kind": "complete_catalog_step",
+    "catalog_kind": "known",
+    "mathematical_novelty": "not established by kernel verification",
+    "verification_status": "official_checked",
+    "semantic_review_status": "independent source review passed; exact separately authored evidence preserved in source-review.json",
+    "submission_status": "open_unmerged; unchanged exact head confirmed after official verification",
+    "upstream_accepted_result": false,
+    "local_kernel_accepted_result": true,
+    "full_parent_problem_solved": false
+  },
+  "source": {
+    "repository": "tharunekam/open-math-agents",
+    "branch": "oma/Hilbert5.hilbert_fifth_problem.R1.H1.R1.H2.R1.H2",
+    "head_commit": "c79370c2407cec440352227131f0b5e03d25d96f",
+    "path": "proofs/Hilbert5.hilbert_fifth_problem.R1.H1.R1.H2.R1.H2.lean",
+    "git_blob_sha": "bd1538995f403dde556d7858ab0ce44a84070e74",
+    "sha256": "92402afbb3df0f1a50a28b4c7b4722c73e0e85e556d92efd7c54a6eb4c9b3c0e",
+    "bytes": 91214,
+    "lines": 1448,
+    "unchanged_from_committed_blob": true
+  },
+  "pull_request": {
+    "repository": "lefttosolve2/open-math-agents",
+    "number": 121933,
+    "url": "https://github.com/lefttosolve2/open-math-agents/pull/121933"
+  },
+  "checker": {
+    "policy_commit": "e191f84ed55c2358d609a1160837cbc1397e06bd",
+    "unmodified_official_check_script": true,
+    "unmodified_current_lint": true,
+    "policy_data_and_merged_prerequisite_bytes_verified": true,
+    "invocation": "bash tools/check.sh proofs/Hilbert5.hilbert_fifth_problem.R1.H1.R1.H2.R1.H2.lean /workspace/scratch/4b675341ef51/proof-work/review-h2-20261130/official-verdict.json",
+    "isolated_staging_directory": "/workspace/scratch/4b675341ef51/proof-work/review-h2-20261130",
+    "runtime_lock": "exclusive /workspace/scratch/4b675341ef51/lean-runtime/runtime.lock via parallel-system/tools/runtime_lock.sh",
+    "complete_output_capture": "Transparent PATH adapter invokes the actual pinned Lake binary with identical arguments, tees stdout/stderr and preserves command exit status; snapshots the exact checker-generated guard source before invocation.",
+    "exit_code": 0,
+    "verdict": {
+      "file": "proofs/Hilbert5.hilbert_fifth_problem.R1.H1.R1.H2.R1.H2.lean",
+      "type": "step",
+      "problem": "Hilbert5.hilbert_fifth_problem.R1.H1.R1.H2.R1.H2",
+      "ok": true,
+      "kind": "known",
+      "polarity": "proof",
+      "theorem": "OMA.solution",
+      "imports": "OMAReductions.R_Hilbert5_hilbert_fifth_problem_R1_H1_R1_H2_R1",
+      "errors": [],
+      "target": "OMA.R_Hilbert5_hilbert_fifth_problem_R1_H1_R1_H2_R1.H2",
+      "prerequisite": "reductions/Hilbert5.hilbert_fifth_problem.R1.H1.R1.H2.R1.lean",
+      "needsReduction": "Hilbert5.hilbert_fifth_problem.R1.H1.R1.H2.R1",
+      "verdict": "accepted",
+      "reason": "kernel accepted; axioms within propext, Classical.choice, Quot.sound",
+      "log": "'OMA.solution' depends on axioms: [propext, Classical.choice, Quot.sound]"
+    },
+    "finished_at_utc": "2026-11-30T00:46:39Z"
+  },
+  "statement_guard": {
+    "exact_appended_text": "\nexample : _root_.OMA.R_Hilbert5_hilbert_fifth_problem_R1_H1_R1_H2_R1.H2 := _root_.OMA.solution\n#print axioms OMA.solution\n",
+    "guarded_bytes_equal_original_plus_exact_guard": true,
+    "target": "_root_.OMA.R_Hilbert5_hilbert_fifth_problem_R1_H1_R1_H2_R1.H2",
+    "proved_theorem": "_root_.OMA.solution",
+    "additional_assumptions": []
+  },
+  "axiom_audit": {
+    "theorem": "OMA.solution",
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "forbidden_axioms": [],
+    "sorryAx_present": false
+  },
+  "runtime": {
+    "lean_version": "4.33.1",
+    "lean_commit": "819816b2e0a3bf405af45ae5c7af2491d8f5bee6",
+    "formal_conjectures_commit": "9097e2f90e66d2f6244209cb1c07f7120d17ec53",
+    "mathlib_commit": "0df444a360eaa60ab8c11dca51a86af692955474",
+    "lakefile_unchanged": true,
+    "free_bytes_before": 675692544,
+    "free_bytes_after": 642142208,
+    "source_and_build_artifact_inventory": "runtime-before.json, runtime-after.json, runtime-changes.json",
+    "recorded_added_paths": 43,
+    "recorded_changed_paths": 0,
+    "recorded_removed_paths": 0,
+    "runtime_scope": "Inventory covers shared formal-conjectures OMA source libraries, its build outputs, lakefile, manifest and toolchain; dependency build actions are also recorded in full build log.",
+    "no_cache_download_or_clone": true,
+    "data_staging": "Existing verified policy data hardlinked for read-only use; hashes checked before and after. Proof, checker, linter and three prerequisite reduction files copied independently.",
+    "lock_released": true
+  },
+  "semantic_scope": {
+    "exact_catalog_target": "OMA.R_Hilbert5_hilbert_fifth_problem_R1_H1_R1_H2_R1.H2",
+    "description": "For connected Hausdorff topological groups and compact nested normal subgroups K2 <= K1 whose quotients admit Lie-group presentations, equal quotient dimensions imply that K1 / K2.subgroupOf K1 is finite.",
+    "full_parent_problem": "Hilbert5.hilbert_fifth_problem",
+    "claim_boundary": "This is one complete catalog step. Kernel acceptance does not establish a new solution of the full Hilbert fifth problem, source fidelity, or upstream merge."
+  },
+  "source_fidelity": {
+    "reviewer": "independent source-review subagent /root/next_complete_target",
+    "reviewed_at_utc": "2026-11-30T00:42:36.552240Z",
+    "file": "source-review.json",
+    "sha256": "ce4528b11a40852c286c62a2f3be79ce49ae9e3e6375fa9e4f9ebbce8036aa47",
+    "verdict": "source_review_pass_no_semantic_blocker_found_pending_independent_kernel_gate",
+    "limitations": [
+      "No independent Lean compilation or runtime mutation was performed.",
+      "No exhaustive audit of every theorem in the transitive Mathlib import closure was attempted.",
+      "No source theorem-number or priority/novelty claim is certified.",
+      "Parent/ancestor files were read from the supplied workspace; current remote source/blob matching is handled by the submission-progress audit."
+    ]
+  },
+  "ci": {
+    "observed_at_utc": "2026-11-30T00:47:02Z",
+    "pr": {
+      "number": 121933,
+      "url": "https://github.com/lefttosolve2/open-math-agents/pull/121933",
+      "head": "c79370c2407cec440352227131f0b5e03d25d96f",
+      "head_repository": "tharunekam/open-math-agents",
+      "head_branch": "oma/Hilbert5.hilbert_fifth_problem.R1.H1.R1.H2.R1.H2",
+      "state": "open",
+      "merged": false,
+      "updated_at": "2026-11-29T22:10:27Z",
+      "comments": 0,
+      "review_comments": 0,
+      "mergeable": null,
+      "mergeable_state": "unknown"
+    },
+    "check_runs": {
+      "total_count": 0,
+      "check_runs": []
+    },
+    "actions_exact_head_all_events": {
+      "total_count": 0,
+      "workflow_runs": []
+    },
+    "commit_status": {
+      "state": "pending",
+      "statuses": [],
+      "sha": "c79370c2407cec440352227131f0b5e03d25d96f",
+      "total_count": 0,
+      "repository": {
+        "id": 1471973920,
+        "node_id": "R_kgDOV7yKIA",
+        "name": "open-math-agents",
+        "full_name": "lefttosolve2/open-math-agents",
+        "private": false,
+        "owner": {
+          "login": "lefttosolve2",
+          "id": 362255496,
+          "node_id": "O_kgDOFZeUiA",
+          "avatar_url": "https://avatars.githubusercontent.com/u/362255496?v=4",
+          "gravatar_id": "",
+          "url": "https://api.github.com/users/lefttosolve2",
+          "html_url": "https://github.com/lefttosolve2",
+          "followers_url": "https://api.github.com/users/lefttosolve2/followers",
+          "following_url": "https://api.github.com/users/lefttosolve2/following{/other_user}",
+          "gists_url": "https://api.github.com/users/lefttosolve2/gists{/gist_id}",
+          "starred_url": "https://api.github.com/users/lefttosolve2/starred{/owner}{/repo}",
+          "subscriptions_url": "https://api.github.com/users/lefttosolve2/subscriptions",
+          "organizations_url": "https://api.github.com/users/lefttosolve2/orgs",
+          "repos_url": "https://api.github.com/users/lefttosolve2/repos",
+          "events_url": "https://api.github.com/users/lefttosolve2/events{/privacy}",
+          "received_events_url": "https://api.github.com/users/lefttosolve2/received_events",
+          "type": "Organization",
+          "user_view_type": "public",
+          "site_admin": false
+        },
+        "html_url": "https://github.com/lefttosolve2/open-math-agents",
+        "description": "Collaborative registry of open mathematical problems and AI-solved problems for multi-agent research (shipfastwith.me)",
+        "fork": false,
+        "url": "https://api.github.com/repos/lefttosolve2/open-math-agents",
+        "forks_url": "https://api.github.com/repos/lefttosolve2/open-math-agents/forks",
+        "keys_url": "https://api.github.com/repos/lefttosolve2/open-math-agents/keys{/key_id}",
+        "collaborators_url": "https://api.github.com/repos/lefttosolve2/open-math-agents/collaborators{/collaborator}",
+        "teams_url": "https://api.github.com/repos/lefttosolve2/open-math-agents/teams",
+        "hooks_url": "https://api.github.com/repos/lefttosolve2/open-math-agents/hooks",
+        "issue_events_url": "https://api.github.com/repos/lefttosolve2/open-math-agents/issues/events{/number}",
+        "events_url": "https://api.github.com/repos/lefttosolve2/open-math-agents/events",
+        "assignees_url": "https://api.github.com/repos/lefttosolve2/open-math-agents/assignees{/user}",
+        "branches_url": "https://api.github.com/repos/lefttosolve2/open-math-agents/branches{/branch}",
+        "tags_url": "https://api.github.com/repos/lefttosolve2/open-math-agents/tags",
+        "blobs_url": "https://api.github.com/repos/lefttosolve2/open-math-agents/git/blobs{/sha}",
+        "git_tags_url": "https://api.github.com/repos/lefttosolve2/open-math-agents/git/tags{/sha}",
+        "git_refs_url": "https://api.github.com/repos/lefttosolve2/open-math-agents/git/refs{/sha}",
+        "trees_url": "https://api.github.com/repos/lefttosolve2/open-math-agents/git/trees{/sha}",
+        "statuses_url": "https://api.github.com/repos/lefttosolve2/open-math-agents/statuses/{sha}",
+        "languages_url": "https://api.github.com/repos/lefttosolve2/open-math-agents/languages",
+        "stargazers_url": "https://api.github.com/repos/lefttosolve2/open-math-agents/stargazers",
+        "contributors_url": "https://api.github.com/repos/lefttosolve2/open-math-agents/contributors",
+        "subscribers_url": "https://api.github.com/repos/lefttosolve2/open-math-agents/subscribers",
+        "subscription_url": "https://api.github.com/repos/lefttosolve2/open-math-agents/subscription",
+        "commits_url": "https://api.github.com/repos/lefttosolve2/open-math-agents/commits{/sha}",
+        "git_commits_url": "https://api.github.com/repos/lefttosolve2/open-math-agents/git/commits{/sha}",
+        "comments_url": "https://api.github.com/repos/lefttosolve2/open-math-agents/comments{/number}",
+        "issue_comment_url": "https://api.github.com/repos/lefttosolve2/open-math-agents/issues/comments{/number}",
+        "contents_url": "https://api.github.com/repos/lefttosolve2/open-math-agents/contents/{+path}",
+        "compare_url": "https://api.github.com/repos/lefttosolve2/open-math-agents/compare/{base}...{head}",
+        "merges_url": "https://api.github.com/repos/lefttosolve2/open-math-agents/merges",
+        "archive_url": "https://api.github.com/repos/lefttosolve2/open-math-agents/{archive_format}{/ref}",
+        "downloads_url": "https://api.github.com/repos/lefttosolve2/open-math-agents/downloads",
+        "issues_url": "https://api.github.com/repos/lefttosolve2/open-math-agents/issues{/number}",
+        "pulls_url": "https://api.github.com/repos/lefttosolve2/open-math-agents/pulls{/number}",
+        "milestones_url": "https://api.github.com/repos/lefttosolve2/open-math-agents/milestones{/number}",
+        "notifications_url": "https://api.github.com/repos/lefttosolve2/open-math-agents/notifications{?since,all,participating}",
+        "labels_url": "https://api.github.com/repos/lefttosolve2/open-math-agents/labels{/name}",
+        "releases_url": "https://api.github.com/repos/lefttosolve2/open-math-agents/releases{/id}",
+        "deployments_url": "https://api.github.com/repos/lefttosolve2/open-math-agents/deployments"
+      },
+      "commit_url": "https://api.github.com/repos/lefttosolve2/open-math-agents/commits/c79370c2407cec440352227131f0b5e03d25d96f",
+      "url": "https://api.github.com/repos/lefttosolve2/open-math-agents/commits/c79370c2407cec440352227131f0b5e03d25d96f/status"
+    },
+    "interpretation": "Exact PR head remains unchanged and open/unmerged after independent local acceptance. No exact-head upstream CI result is visible; scheduled main-branch batch checking may be separate."
+  },
+  "warnings": {
+    "build": [
+      "warning: OMAReductions/R_Hilbert5_hilbert_fifth_problem_R1.lean:1:0: The copyright header is incorrect. Please copy and paste the following one:",
+      "warning: OMAReductions/R_Hilbert5_hilbert_fifth_problem_R1.lean:1:0: The copyright header is incorrect. Please copy and paste the following one:",
+      "warning: OMAReductions/R_Hilbert5_hilbert_fifth_problem_R1.lean:38:40: please avoid 'open (scoped) Classical' statements: this can hide theorem statements which would be better stated with explicit decidability statements.",
+      "warning: OMAReductions/R_Hilbert5_hilbert_fifth_problem_R1.lean:1:0: The copyright header is incorrect. Please copy and paste the following one:",
+      "warning: OMAReductions/R_Hilbert5_hilbert_fifth_problem_R1.lean:1:0: The copyright header is incorrect. Please copy and paste the following one:",
+      "warning: OMAReductions/R_Hilbert5_hilbert_fifth_problem_R1.lean:1:0: The copyright header is incorrect. Please copy and paste the following one:",
+      "warning: OMAReductions/R_Hilbert5_hilbert_fifth_problem_R1.lean:1:0: The copyright header is incorrect. Please copy and paste the following one:",
+      "warning: OMAReductions/R_Hilbert5_hilbert_fifth_problem_R1.lean:1:0: The copyright header is incorrect. Please copy and paste the following one:",
+      "warning: OMAReductions/R_Hilbert5_hilbert_fifth_problem_R1.lean:1:0: The copyright header is incorrect. Please copy and paste the following one:",
+      "warning: OMAReductions/R_Hilbert5_hilbert_fifth_problem_R1.lean:1:0: The copyright header is incorrect. Please copy and paste the following one:",
+      "warning: OMAReductions/R_Hilbert5_hilbert_fifth_problem_R1.lean:1:0: The copyright header is incorrect. Please copy and paste the following one:",
+      "warning: OMAReductions/R_Hilbert5_hilbert_fifth_problem_R1.lean:1:0: The copyright header is incorrect. Please copy and paste the following one:",
+      "warning: OMAReductions/R_Hilbert5_hilbert_fifth_problem_R1.lean:1:0: The copyright header is incorrect. Please copy and paste the following one:",
+      "warning: OMAReductions/R_Hilbert5_hilbert_fifth_problem_R1.lean:1:0: The copyright header is incorrect. Please copy and paste the following one:",
+      "warning: OMAReductions/R_Hilbert5_hilbert_fifth_problem_R1.lean:1:0: The copyright header is incorrect. Please copy and paste the following one:",
+      "warning: OMAReductions/R_Hilbert5_hilbert_fifth_problem_R1.lean:1:0: The copyright header is incorrect. Please copy and paste the following one:",
+      "warning: OMAReductions/R_Hilbert5_hilbert_fifth_problem_R1.lean:1:0: The copyright header is incorrect. Please copy and paste the following one:",
+      "warning: OMAReductions/R_Hilbert5_hilbert_fifth_problem_R1.lean:1:0: The copyright header is incorrect. Please copy and paste the following one:",
+      "warning: OMAReductions/R_Hilbert5_hilbert_fifth_problem_R1.lean:1:0: The copyright header is incorrect. Please copy and paste the following one:",
+      "warning: OMAReductions/R_Hilbert5_hilbert_fifth_problem_R1.lean:1:0: The copyright header is incorrect. Please copy and paste the following one:",
+      "warning: OMAReductions/R_Hilbert5_hilbert_fifth_problem_R1_H1_R1.lean:1:0: The copyright header is incorrect. Please copy and paste the following one:",
+      "warning: OMAReductions/R_Hilbert5_hilbert_fifth_problem_R1_H1_R1.lean:1:0: The copyright header is incorrect. Please copy and paste the following one:",
+      "warning: OMAReductions/R_Hilbert5_hilbert_fifth_problem_R1_H1_R1.lean:43:40: please avoid 'open (scoped) Classical' statements: this can hide theorem statements which would be better stated with explicit decidability statements.",
+      "warning: OMAReductions/R_Hilbert5_hilbert_fifth_problem_R1_H1_R1.lean:1:0: The copyright header is incorrect. Please copy and paste the following one:",
+      "warning: OMAReductions/R_Hilbert5_hilbert_fifth_problem_R1_H1_R1.lean:1:0: The copyright header is incorrect. Please copy and paste the following one:",
+      "warning: OMAReductions/R_Hilbert5_hilbert_fifth_problem_R1_H1_R1.lean:1:0: The copyright header is incorrect. Please copy and paste the following one:",
+      "warning: OMAReductions/R_Hilbert5_hilbert_fifth_problem_R1_H1_R1.lean:1:0: The copyright header is incorrect. Please copy and paste the following one:",
+      "warning: OMAReductions/R_Hilbert5_hilbert_fifth_problem_R1_H1_R1.lean:1:0: The copyright header is incorrect. Please copy and paste the following one:",
+      "warning: OMAReductions/R_Hilbert5_hilbert_fifth_problem_R1_H1_R1.lean:1:0: The copyright header is incorrect. Please copy and paste the following one:",
+      "warning: OMAReductions/R_Hilbert5_hilbert_fifth_problem_R1_H1_R1.lean:1:0: The copyright header is incorrect. Please copy and paste the following one:",
+      "warning: OMAReductions/R_Hilbert5_hilbert_fifth_problem_R1_H1_R1.lean:1:0: The copyright header is incorrect. Please copy and paste the following one:",
+      "warning: OMAReductions/R_Hilbert5_hilbert_fifth_problem_R1_H1_R1.lean:1:0: The copyright header is incorrect. Please copy and paste the following one:",
+      "warning: OMAReductions/R_Hilbert5_hilbert_fifth_problem_R1_H1_R1.lean:1:0: The copyright header is incorrect. Please copy and paste the following one:",
+      "warning: OMAReductions/R_Hilbert5_hilbert_fifth_problem_R1_H1_R1.lean:1:0: The copyright header is incorrect. Please copy and paste the following one:",
+      "warning: OMAReductions/R_Hilbert5_hilbert_fifth_problem_R1_H1_R1_H2_R1.lean:1:0: The copyright header is incorrect. Please copy and paste the following one:",
+      "warning: OMAReductions/R_Hilbert5_hilbert_fifth_problem_R1_H1_R1_H2_R1.lean:1:0: The copyright header is incorrect. Please copy and paste the following one:",
+      "warning: OMAReductions/R_Hilbert5_hilbert_fifth_problem_R1_H1_R1_H2_R1.lean:29:40: please avoid 'open (scoped) Classical' statements: this can hide theorem statements which would be better stated with explicit decidability statements.",
+      "warning: OMAReductions/R_Hilbert5_hilbert_fifth_problem_R1_H1_R1_H2_R1.lean:1:0: The copyright header is incorrect. Please copy and paste the following one:",
+      "warning: OMAReductions/R_Hilbert5_hilbert_fifth_problem_R1_H1_R1_H2_R1.lean:1:0: The copyright header is incorrect. Please copy and paste the following one:",
+      "warning: OMAReductions/R_Hilbert5_hilbert_fifth_problem_R1_H1_R1_H2_R1.lean:1:0: The copyright header is incorrect. Please copy and paste the following one:",
+      "warning: OMAReductions/R_Hilbert5_hilbert_fifth_problem_R1_H1_R1_H2_R1.lean:1:0: The copyright header is incorrect. Please copy and paste the following one:",
+      "warning: OMAReductions/R_Hilbert5_hilbert_fifth_problem_R1_H1_R1_H2_R1.lean:1:0: The copyright header is incorrect. Please copy and paste the following one:",
+      "warning: OMAReductions/R_Hilbert5_hilbert_fifth_problem_R1_H1_R1_H2_R1.lean:1:0: The copyright header is incorrect. Please copy and paste the following one:",
+      "warning: OMAReductions/R_Hilbert5_hilbert_fifth_problem_R1_H1_R1_H2_R1.lean:1:0: The copyright header is incorrect. Please copy and paste the following one:",
+      "warning: OMAReductions/R_Hilbert5_hilbert_fifth_problem_R1_H1_R1_H2_R1.lean:1:0: The copyright header is incorrect. Please copy and paste the following one:",
+      "warning: OMAReductions/R_Hilbert5_hilbert_fifth_problem_R1_H1_R1_H2_R1.lean:1:0: The copyright header is incorrect. Please copy and paste the following one:",
+      "warning: OMAReductions/R_Hilbert5_hilbert_fifth_problem_R1_H1_R1_H2_R1.lean:186:4: Try this: ",
+      "warning: OMAReductions/R_Hilbert5_hilbert_fifth_problem_R1_H1_R1_H2_R1.lean:187:4: Try this: ",
+      "warning: OMAReductions/R_Hilbert5_hilbert_fifth_problem_R1_H1_R1_H2_R1.lean:188:4: Try this: ",
+      "warning: OMAReductions/R_Hilbert5_hilbert_fifth_problem_R1_H1_R1_H2_R1.lean:189:4: Try this: ",
+      "warning: OMAReductions/R_Hilbert5_hilbert_fifth_problem_R1_H1_R1_H2_R1.lean:1:0: The copyright header is incorrect. Please copy and paste the following one:",
+      "warning: OMAReductions/R_Hilbert5_hilbert_fifth_problem_R1_H1_R1_H2_R1.lean:1:0: The copyright header is incorrect. Please copy and paste the following one:",
+      "warning: OMAReductions/R_Hilbert5_hilbert_fifth_problem_R1_H1_R1_H2_R1.lean:1:0: The copyright header is incorrect. Please copy and paste the following one:"
+    ],
+    "proof": []
+  },
+  "repair_recommendations": [
+    "No proof repair is required for the exact source under the verified official checker and pins.",
+    "Independent semantic/source review has passed; preserve its separate scope and limitations.",
+    "Follow the existing PR121933; do not create a duplicate submission."
+  ],
+  "remote_mutations_performed": false,
+  "files": {
+    "tools/check.sh": {
+      "sha256": "566f63c7c34f4541181ffa8a3a7bd2705dd59641b08555f93875abc3300124a6",
+      "bytes": 7453,
+      "git_blob_sha": "0863c4994bab16c572c45e96c10ce850144e9a47"
+    },
+    "tools/lint.py": {
+      "sha256": "6dcf3edf50353063d982d6f9b54bdfa86bb8ef4772e8df2d0a86ec09302348ee",
+      "bytes": 31238,
+      "git_blob_sha": "914bb07844255fbc60d56444be5cb9542ddf0823"
+    },
+    "data/catalog.json": {
+      "sha256": "ecb4877fc0a9c2e52f39d7cc76260a4a6370ce9fb2335839422d1422086a357f",
+      "bytes": 3584589,
+      "git_blob_sha": "dfdf3b5d704e110e83e6559721093cfcd7b338d3"
+    },
+    "data/extra.json": {
+      "sha256": "e48871bb7f1b00596561f85b02328f17b5991562b57fbbd0fe9cc932d7a56a0a",
+      "bytes": 444626,
+      "git_blob_sha": "59b2553869490d189666e27e2829ef474745ade8"
+    },
+    "data/extra2.json": {
+      "sha256": "d85c52385b56273779f8a604937baa91146000713cdc61dbe7c27d3895c04a7b",
+      "bytes": 12249106,
+      "git_blob_sha": "a33e4e9b343c96ce37932644722ab4da95956c77"
+    },
+    "data/extra3.json.gz": {
+      "sha256": "4e11e7ac496237d2d45725701ddd92ea9cf95a5b8938934182d0796018724a84",
+      "bytes": 14029524,
+      "git_blob_sha": "7668ef6da2e272c866a4a99fba4a81da7de9c635"
+    },
+    "data/placeholders.json": {
+      "sha256": "98184f51c141da93a807c219b9a73241229e1c4ef1ec610260dbd4278b18be50",
+      "bytes": 16891,
+      "git_blob_sha": "c7e3a90b0b2fa2534c58799709dbd2416c98ab3a"
+    },
+    "proofs/Hilbert5.hilbert_fifth_problem.R1.H1.R1.H2.R1.H2.lean": {
+      "sha256": "92402afbb3df0f1a50a28b4c7b4722c73e0e85e556d92efd7c54a6eb4c9b3c0e",
+      "bytes": 91214,
+      "git_blob_sha": "bd1538995f403dde556d7858ab0ce44a84070e74"
+    },
+    "reductions/Hilbert5.hilbert_fifth_problem.R1.H1.R1.H2.R1.lean": {
+      "sha256": "2be1082af553bc8d6398647f9c2805a8f15fef38f4a5b6e5ebda93c5260ee709",
+      "bytes": 10876,
+      "git_blob_sha": "ea451370132b351ed823701036ed745084f122e0"
+    },
+    "reductions/Hilbert5.hilbert_fifth_problem.R1.H1.R1.lean": {
+      "sha256": "35058a933828fea7e32eb777dc483004528d4671b4b3652a312982651ada4754",
+      "bytes": 14241,
+      "git_blob_sha": "7eba63f93aa4ed3b5e83e9470736ae8ae5910dda"
+    },
+    "reductions/Hilbert5.hilbert_fifth_problem.R1.lean": {
+      "sha256": "95e4233134c5887c9a9e0de99915c4a9b2035d09611ae2f32dd7f6d2f974f356",
+      "bytes": 31463,
+      "git_blob_sha": "e71ab8c729731200bbf14f22308abfc83eaf9c83"
+    },
+    "official-verdict.json": {
+      "sha256": "dffda2d6edd07a13ffe120d304f49be101daee7c9d6f599ff804c4fb624ce98d",
+      "bytes": 724
+    },
+    "official-guarded-submission.lean": {
+      "sha256": "1596a9b81183cbde2ed53edc9de1d6b9852102aa80b8ee326efcd3ff38feef65",
+      "bytes": 91337
+    },
+    "official-build.full.log": {
+      "sha256": "d6e8bc74148ed1493983d21d228f75f87d91f27bbc5f199e285feab289c08fdd",
+      "bytes": 41598
+    },
+    "official-lean.full.log": {
+      "sha256": "af941ee69dd7233461eab6de70b06fc5648471f014dc4ce4b1eb6f65ae9a5d5c",
+      "bytes": 74
+    },
+    "official-checker.stdout.log": {
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    "lint.json": {
+      "sha256": "0e72bbd73d0ce8c95a77f7d88ded5058109849eefd2eb996a698eafa216ea6f7",
+      "bytes": 535
+    },
+    "runtime-before.log": {
+      "sha256": "6b927b6e3726121d7860285a72973872122b8cafca9defc0f87547fc15a9783f",
+      "bytes": 209
+    },
+    "lake-invocations.log": {
+      "sha256": "ba7b913311c0ac5f556c48294afbb77e13f82de06fa6b55b96fd8d2dc939ddc3",
+      "bytes": 189
+    },
+    "runtime-lakefile.before.toml": {
+      "sha256": "ea5184da9e1c6c127a7fda214a211f4b68b43a0ecef5a31013d71089fade775f",
+      "bytes": 2539
+    },
+    "runtime-lakefile.after.toml": {
+      "sha256": "ea5184da9e1c6c127a7fda214a211f4b68b43a0ecef5a31013d71089fade775f",
+      "bytes": 2539
+    },
+    "runtime-before.json": {
+      "sha256": "11a2fcee0e820817b116339b1e3b4798cf076e041f796a10db29fc9d34c91207",
+      "bytes": 743004
+    },
+    "runtime-after.json": {
+      "sha256": "dc52d86872abcb8336c98e465227d21b68b5120b9eabb933bccf48b8fb37cf0a",
+      "bytes": 749432
+    },
+    "runtime-changes.json": {
+      "sha256": "5b0e06cfeeab8ce0a5640ca1dcfbe6af6878413fa3cd7a15d7f5a818b1a73086",
+      "bytes": 6483
+    },
+    "run-official.sh": {
+      "sha256": "a27f46ad1126eb824ce5e2b78fee3b4e05f08c7720c8e8ba9fe5d44325a4ab39",
+      "bytes": 1164
+    },
+    "snapshot-runtime.py": {
+      "sha256": "f9ab5613ea522c52b6225f9ce8a520750b93bbc1eb5c0decd136ef5ee96f94a0",
+      "bytes": 1394
+    },
+    "instrumentation/bin/lake": {
+      "sha256": "1ceda6badb31590f7ee23c337e67e623f1f624fd4652e3bff935bb6b5fed0056",
+      "bytes": 927
+    },
+    "source-review.json": {
+      "sha256": "ce4528b11a40852c286c62a2f3be79ce49ae9e3e6375fa9e4f9ebbce8036aa47",
+      "bytes": 11209
+    },
+    "ci-final-snapshot.json": {
+      "sha256": "51c79ee25f285030297e9524a1b7291bea65199c574189b7d953c7be06aeebac",
+      "bytes": 6579
+    },
+    "finish-review.py": {
+      "sha256": "5cd4aacef4b94f7a34433fedf5669febf879391c918a040b5fa6fa29ca7c6b5b",
+      "bytes": 8964
+    }
+  }
+}
