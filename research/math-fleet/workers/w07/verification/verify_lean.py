@@ -29,7 +29,9 @@ MODULES = ("ParityPairing", "PartitionAlgebra", "WeightedNormalization", "Cyclot
            "PrimeAvoidance", "PrimorialArithmetic", "TruncatedCyclotomicPair", "DivisorPairing",
            "CyclotomicNumerator", "SmallIndexTwo", "EvenIntegrality", "EvenGuards",
            "FinitePartitionExpansion", "PrimeSupportToggle", "EulerPartitionParity",
-           "SmallIndexThree", "PartitionGuards")
+           "SmallIndexThree", "PartitionGuards",
+           "SeriesPrefix", "NormalizedCyclotomicUnits", "SeriesEulerFactor",
+           "CyclotomicPartitionBridge", "AllIndexIntegrality", "AllIndexGuards")
 IMPORTS = {
     "ParityPairing": ["Mathlib"],
     "PartitionAlgebra": ["ParityPairing"],
@@ -55,20 +57,32 @@ IMPORTS = {
     "SmallIndexThree": ["CyclotomicBridge", "TruncatedCyclotomicPair", "PrimorialArithmetic"],
     "PartitionGuards": ["EvenGuards", "FinitePartitionExpansion", "PrimeSupportToggle",
                         "EulerPartitionParity", "SmallIndexThree"],
+    "SeriesPrefix": ["TruncatedCyclotomicPair"],
+    "NormalizedCyclotomicUnits": ["SeriesPrefix"],
+    "SeriesEulerFactor": ["SeriesPrefix", "FinitePartitionExpansion"],
+    "CyclotomicPartitionBridge": ["NormalizedCyclotomicUnits", "SeriesEulerFactor",
+                                   "PrimeSupportToggle", "CyclotomicBridge"],
+    "AllIndexIntegrality": ["CyclotomicPartitionBridge", "EulerPartitionParity",
+                            "EvenIntegrality", "SmallIndexThree"],
+    "AllIndexGuards": ["PartitionGuards", "AllIndexIntegrality"],
 }
-GUARD_MODULES = {"DeclarationGuards", "ExtensionGuards", "EvenGuards", "PartitionGuards"}
+GUARD_MODULES = {"DeclarationGuards", "ExtensionGuards", "EvenGuards", "PartitionGuards", "AllIndexGuards"}
 ABBREVIATIONS = {"FinitePartitionExpansion": {"MultiplicityVector"}}
 NAMESPACE_BLOCKS = {module: ([] if module in GUARD_MODULES else [NAMESPACE]) for module in MODULES}
 NAMESPACE_BLOCKS.update({
     "TruncatedCyclotomicPair": [NAMESPACE + ".Truncated", "CoeffEqThrough"],
     "DivisorPairing": [NAMESPACE + ".DivisorPairing"],
     "CyclotomicNumerator": [NAMESPACE + ".NumeratorParity"],
+    "SeriesPrefix": [NAMESPACE, "SeriesCoeffEqThrough", "SeriesCoeffEqThrough"],
 })
 SECTION_BLOCKS = {module: [] for module in MODULES}
 SECTION_BLOCKS.update({"CyclotomicBridge": [""], "OddWeightSlice": [""],
                        "TruncatedCyclotomicPair": ["Semiring", "CommSemiring", "Expansion", "Cyclotomic"],
                        "FinitePartitionExpansion": [""], "PrimeSupportToggle": [""],
-                       "EulerPartitionParity": [""]})
+                       "EulerPartitionParity": [""],
+                       "SeriesPrefix": ["SeriesBridge"],
+                       "NormalizedCyclotomicUnits": ["NormalizedUnits"],
+                       "CyclotomicPartitionBridge": ["CyclotomicPartition"]})
 ALLOWED_AXIOMS = {"propext", "Classical.choice", "Quot.sound"}
 EXIT = {"invalid_bundle": 2, "runtime_not_ready": 10, "source_changed": 11,
         "compile_failed": 12, "axiom_rejected": 13, "audit_incomplete": 14,
@@ -466,7 +480,7 @@ def verify(args: argparse.Namespace, manifest: dict, sources: dict[str, bytes]) 
                 fail("timeout" if code == EXIT["timeout"] else "interrupted", "Helper compilation did not finish; partial diagnostics are retained.")
             if code != 0 or re.search(r"(^|\n).*:\d+:\d+: error", log):
                 fail("compile_failed", "An allowlisted helper or declaration guard did not compile; see its log.")
-        audit = "import PartitionGuards\n\n" + "\n".join(
+        audit = "import AllIndexGuards\n\n" + "\n".join(
             "#print axioms _root_." + target for target in manifest["targets"]) + "\n"
         (source_dir / "AxiomAudit.lean").write_text(audit, encoding="utf-8")
         report["generated_axiom_audit_sha256"] = digest(audit.encode())

@@ -1,8 +1,8 @@
 {
   "schema_version": 1,
   "worker_id": "w07",
-  "updated_at": "2026-11-30T05:27:14.290058+00:00",
-  "status": "all_even_integrality_checked_partition_compiler_repair",
+  "updated_at": "2026-11-30T05:34:03.004335+00:00",
+  "status": "partition_parity_kernel_checked_verifying_complete_integrality",
   "active_run": {
     "run_id": "w07-persistent-4437243b-3045-445a-87da-2913911ab8f8",
     "worker_generation": 4,
@@ -56,22 +56,23 @@
       "new_catalog_closures": 0
     },
     "kernel_checked_helpers": {
-      "run_id": 46357410448,
-      "head_sha": "e4a884b2acd629840d40532801c87c9a497bd891",
+      "run_id": 46359691452,
+      "job_id": 141651820741,
+      "head_sha": "e58d580d4b9968762a997f25470607a1a381349c",
       "conclusion": "success",
       "status": "kernel_checked_helpers",
-      "declaration_count": 114,
-      "source_count": 17,
-      "compiler_checks": 18,
+      "declaration_count": 154,
+      "source_count": 22,
+      "compiler_checks": 23,
       "full_axiom_audit_completed": true,
       "unexpected_axioms": [],
-      "manifest_sha256": "24379472803db0b6fb1e3318a855fa241b1912128c87e6c294ef58da44f59635",
-      "evidence": "research/math-fleet/workers/w07/runs/20261130T035513Z/ci/46357410448",
-      "independent_review": "research/math-fleet/workers/w07/runs/20261130T035513Z/review/ci-114-success-review.json"
+      "manifest_sha256": "23daa53a7b3fecedba4acb2cbd523ac0c2af79f2fb26f22cdfe2f561a7624ad0",
+      "evidence": "research/math-fleet/workers/w07/runs/20261130T035513Z/ci/46359691452",
+      "independent_review": "research/math-fleet/workers/w07/runs/20261130T035513Z/review/ci-154-success-review.json"
     },
-    "kernel_checked_scope": "The literal A086811 integrality formula is kernel checked for every even n>=2 and every prime q>n. The n=2 value is exactly3. General odd-index integrality and general nonnegativity remain outside that verified result."
+    "kernel_checked_scope": "Literal integrality for all even n>=2, exact n=2 value 3 and n=3 value 6, and unconditional finite Euler-model parity for every n>=5. The full all-index cyclotomic integrality bridge is source reviewed and awaits its native run."
   },
-  "next_action": "Re-run the exact repaired candidate through native Lean, literal formula guards and complete axiom audit; preserve every failure and make only compiler-directed repairs. Continue the exact all-index cyclotomic integration.",
+  "next_action": "Run all 28 modules and the complete 198-declaration audit at the exact published head; make only evidence-directed compiler repairs. Then preserve the actual all-index integrality verdict and continue the separate unresolved-by-this-work nonnegativity argument.",
   "candidate": {
     "id": "oeis-a086811",
     "shard": 6,
@@ -108,10 +109,10 @@
     "run_path": "research/math-fleet/workers/w07/runs/20261130T035513Z",
     "previous_research_head": "24dfbc2c6ccd0b981e1ac29f03575915a5fe4991",
     "verification_bundle": "research/math-fleet/workers/w07/verification",
-    "manifest_sha256": "23daa53a7b3fecedba4acb2cbd523ac0c2af79f2fb26f22cdfe2f561a7624ad0",
-    "declaration_count": 154,
+    "manifest_sha256": "c16c62dca937a24884aa372e8b7163d102d49ddb674fafbb6e61b8493adc7bd6",
+    "declaration_count": 198,
     "ci_workflow": ".github/workflows/w07-research-lean.yml",
-    "ci_status": "small_index_three_primorial_computation_repair_awaiting_native_run",
+    "ci_status": "complete_integrality198_candidate_awaiting_exact_head_native_run",
     "kernel_checked": false,
     "device_request": "research/math-fleet/workers/w07/runs/20261130T035513Z/DEVICE_REQUEST.json",
     "device_run_observed": false,
@@ -121,38 +122,21 @@
     "new_catalog_closures": 0,
     "new_submissions": 0,
     "repository_scope": "All project reads and writes only in tharunekam/open-math-agents; pinned public Lean library dependencies are standard compilation inputs.",
-    "publication_review": "research/math-fleet/workers/w07/runs/20261130T035513Z/review/partition-154-bundle-review.json",
+    "publication_review": "research/math-fleet/workers/w07/runs/20261130T035513Z/review/integrality-198-bundle-review.json",
     "last_observed_ci": {
-      "run_id": 46358960342,
-      "head_sha": "d0827b0d3e59b28e98a31c5b8f4caff438c43ebf",
-      "conclusion": "failure",
-      "status": "compile_failed",
-      "successful_modules": [
-        "ParityPairing",
-        "PartitionAlgebra",
-        "WeightedNormalization",
-        "CyclotomicBridge",
-        "DeclarationGuards",
-        "FiniteInvolution",
-        "OddWeightSlice",
-        "OddPrimeSupply",
-        "ExtensionGuards",
-        "PrimeAvoidance",
-        "PrimorialArithmetic",
-        "TruncatedCyclotomicPair",
-        "DivisorPairing",
-        "CyclotomicNumerator",
-        "SmallIndexTwo",
-        "EvenIntegrality",
-        "EvenGuards",
-        "FinitePartitionExpansion",
-        "PrimeSupportToggle",
-        "EulerPartitionParity"
-      ],
-      "failed_module": "SmallIndexThree",
-      "reason": "Two endpoint proofs require explicit kernel computation of 3 * primorial 3 = 18; norm_num left the primorial value unreduced. The actual finite partition, divisor toggle and Euler parity modules compiled successfully.",
-      "full_axiom_audit_completed": false,
-      "evidence": "research/math-fleet/workers/w07/runs/20261130T035513Z/ci/46358960342"
+      "run_id": 46359691452,
+      "job_id": 141651820741,
+      "head_sha": "e58d580d4b9968762a997f25470607a1a381349c",
+      "conclusion": "success",
+      "status": "kernel_checked_helpers",
+      "declaration_count": 154,
+      "source_count": 22,
+      "compiler_checks": 23,
+      "full_axiom_audit_completed": true,
+      "unexpected_axioms": [],
+      "manifest_sha256": "23daa53a7b3fecedba4acb2cbd523ac0c2af79f2fb26f22cdfe2f561a7624ad0",
+      "evidence": "research/math-fleet/workers/w07/runs/20261130T035513Z/ci/46359691452",
+      "independent_review": "research/math-fleet/workers/w07/runs/20261130T035513Z/review/ci-154-success-review.json"
     },
     "repair_review": "research/math-fleet/workers/w07/runs/20261130T035513Z/review/small-index-three-repair-review.json",
     "device_status": "research/math-fleet/workers/w07/runs/20261130T035513Z/DEVICE_STATUS.json",
@@ -344,21 +328,37 @@
         "reason": "Two endpoint proofs require explicit kernel computation of 3 * primorial 3 = 18; norm_num left the primorial value unreduced. The actual finite partition, divisor toggle and Euler parity modules compiled successfully.",
         "full_axiom_audit_completed": false,
         "evidence": "research/math-fleet/workers/w07/runs/20261130T035513Z/ci/46358960342"
+      },
+      {
+        "run_id": 46359691452,
+        "job_id": 141651820741,
+        "head_sha": "e58d580d4b9968762a997f25470607a1a381349c",
+        "conclusion": "success",
+        "status": "kernel_checked_helpers",
+        "declaration_count": 154,
+        "source_count": 22,
+        "compiler_checks": 23,
+        "full_axiom_audit_completed": true,
+        "unexpected_axioms": [],
+        "manifest_sha256": "23daa53a7b3fecedba4acb2cbd523ac0c2af79f2fb26f22cdfe2f561a7624ad0",
+        "evidence": "research/math-fleet/workers/w07/runs/20261130T035513Z/ci/46359691452",
+        "independent_review": "research/math-fleet/workers/w07/runs/20261130T035513Z/review/ci-154-success-review.json"
       }
     ],
     "verified_baseline": {
-      "run_id": 46357410448,
-      "head_sha": "e4a884b2acd629840d40532801c87c9a497bd891",
+      "run_id": 46359691452,
+      "job_id": 141651820741,
+      "head_sha": "e58d580d4b9968762a997f25470607a1a381349c",
       "conclusion": "success",
       "status": "kernel_checked_helpers",
-      "declaration_count": 114,
-      "source_count": 17,
-      "compiler_checks": 18,
+      "declaration_count": 154,
+      "source_count": 22,
+      "compiler_checks": 23,
       "full_axiom_audit_completed": true,
       "unexpected_axioms": [],
-      "manifest_sha256": "24379472803db0b6fb1e3318a855fa241b1912128c87e6c294ef58da44f59635",
-      "evidence": "research/math-fleet/workers/w07/runs/20261130T035513Z/ci/46357410448",
-      "independent_review": "research/math-fleet/workers/w07/runs/20261130T035513Z/review/ci-114-success-review.json"
+      "manifest_sha256": "23daa53a7b3fecedba4acb2cbd523ac0c2af79f2fb26f22cdfe2f561a7624ad0",
+      "evidence": "research/math-fleet/workers/w07/runs/20261130T035513Z/ci/46359691452",
+      "independent_review": "research/math-fleet/workers/w07/runs/20261130T035513Z/review/ci-154-success-review.json"
     },
     "current_bundle_kernel_checked": false,
     "nonnegativity_reductions": {
@@ -374,10 +374,15 @@
         "sha256": "8058c017f1176f1ac63f5509ea60d4a6be57ac9d1e2ef65ca0b47d96452f5e53",
         "review": "research/math-fleet/workers/w07/runs/20261130T035513Z/review/repeated-ones-barriers-root-review.json",
         "full_nonnegativity_proved": false
+      },
+      "literature_status_clarification": {
+        "note": "research/math-fleet/workers/w07/runs/20261130T035513Z/math/SIGN_SOURCE_AMBIGUITY.md",
+        "sha256": "85ff98e4f0eb2f4aa498284a8917c29ac5207b892385733d81c85d69061921f3",
+        "status": "Unproved by this work. Retrieved primary sources do not decisively settle the separate historical status of the lower bound; an open conjunction does not by itself prove that both components remain open."
       }
     },
     "same_repository_reuse_review": "research/math-fleet/workers/w07/runs/20261130T035513Z/review/w10-numerator-native-review.json",
-    "source_count": 22,
+    "source_count": 28,
     "even_integrality_checkpoint": "research/math-fleet/workers/w07/runs/20261130T035513Z/EVEN_CHECKPOINT.md",
     "even_integrality": {
       "intended_scope": "Every even n>=2 and every prime q>n, for the literal catalogue formula; exact n=2 value 3.",
@@ -394,7 +399,7 @@
     },
     "partition_extension": {
       "checkpoint": "research/math-fleet/workers/w07/runs/20261130T035513Z/PARTITION_CHECKPOINT.md",
-      "native_checked": false,
+      "native_checked": true,
       "declarations": 154,
       "new_scope": [
         "Exact finite polynomial coefficient expansion over bounded multiplicity vectors.",
@@ -402,8 +407,26 @@
         "Unconditional finite Euler-model parity for every n>=5.",
         "Literal n=3 value6 for every prime q>3."
       ],
-      "remaining_integrality_obligation": "Prove the actual cyclotomic coefficient pair equals the finite Euler model; this hypothesis remains explicit in the current theorem and guard.",
-      "general_nonnegativity_proved": false
+      "remaining_integrality_obligation": "The actual coefficient identity has complete independently reviewed source in the new 198-declaration bundle; native checking of that extension is pending.",
+      "general_nonnegativity_proved": false,
+      "run_id": 46359691452,
+      "job_id": 141651820741,
+      "verified_commit": "e58d580d4b9968762a997f25470607a1a381349c",
+      "manifest_sha256": "23daa53a7b3fecedba4acb2cbd523ac0c2af79f2fb26f22cdfe2f561a7624ad0",
+      "complete_axiom_audit": true,
+      "literal_target_guards_passed": true
+    },
+    "all_index_integrality": {
+      "checkpoint": "research/math-fleet/workers/w07/runs/20261130T035513Z/INTEGRALITY_CHECKPOINT.md",
+      "source": "research/math-fleet/workers/w07/verification/AllIndexIntegrality.lean",
+      "guard": "research/math-fleet/workers/w07/verification/AllIndexGuards.lean",
+      "scope": "Every natural n>=2 and every prime q>n, for the literal catalogue rational formula.",
+      "source_complete": true,
+      "independently_source_reviewed": true,
+      "native_checked": false,
+      "coefficient_identity_premise_discharged_in_source": true,
+      "general_nonnegativity_proved": false,
+      "official_catalogue_checker_run": false
     }
   }
 }

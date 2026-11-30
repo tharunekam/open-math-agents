@@ -1,0 +1,186 @@
+{
+  "claim_limits": [
+    "This is a complete ordinary mathematical/source review, not native acceptance of the new scripts.",
+    "New Mathlib API references, coercions and elaboration steps still require the pinned compiler.",
+    "The proposed result proves integrality only. General nonnegativity and the full catalogue conjunction remain separate.",
+    "No official checker, submission, acceptance or originality claim is made."
+  ],
+  "critical_boundaries_reviewed": [
+    "Degree n=0 in the intermediate formal-series prefixes.",
+    "Index j=0 only as an explicitly harmless Euler-unit totalization.",
+    "Strictly positive d in Mobius inversion and both polynomial-prefix uses.",
+    "C_1 versus Phi_1 transferred only at degrees n>=2.",
+    "The common max(d,n)+1 range and exact positive Fin n reindexing.",
+    "Both q>n and q not dividing d in the low-index Mobius sign flip.",
+    "Original catalogue indices n=2,3,4 and all n>=5."
+  ],
+  "declarations": 44,
+  "guard_source_review": {
+    "file": "AllIndexGuards.lean",
+    "scope": "Root-qualified guards expose the exact normalized prefix and actual coefficient identity; the final guard states the literal catalogue rational formula with only n>=2 and prime q>n as premises. No nonnegativity conclusion is present.",
+    "sha256": "62327b8ce0c4dd08072d083d8690d81ad34a88db7d10ef3e5f24cf6fe375dcd0",
+    "verdict": "pass"
+  },
+  "main_candidate_statement": {
+    "conclusion": "There exists an integer z equal, after rational coercion, to the literal scaledCyclotomic expression.",
+    "hypotheses": [
+      "n,q are natural numbers",
+      "2<=n",
+      "q.Prime",
+      "n<q"
+    ],
+    "name": "OMA.Research.A086811.scaledCyclotomic_is_int",
+    "sign_of_z_required": false
+  },
+  "module_reviews": {
+    "AllIndexIntegrality": {
+      "reasoning": [
+        "For n>=5, all actual odd-weight divisors are positive. A prime q>n divides neither n nor primorial(n), hence none of those divisors.",
+        "The new exact coefficient-pair identity discharges every hexpand instance in the finite-Euler-model integrality interface.",
+        "For 2<=n<5 the cases are exactly 2,3,4. The two exact endpoints and the existing even theorem cover them.",
+        "The final statement quantifies over every n>=2 and every prime q>n, with no coefficient, pairing, auxiliary-prime or expansion assumption."
+      ],
+      "verdict": "pass"
+    },
+    "CyclotomicPartitionBridge": {
+      "reasoning": [
+        "The common finite range is 0 through max(d,n), so it includes both all divisors of positive d and all coefficient indices needed through n.",
+        "A nondivisor has exponent 0 and contributes exactly 1. The zero-index unit is also 1 and is removed before passing to positive Fin n parts.",
+        "Every factor indexed by j>n, including inverse factors, equals 1 through degree n. Finite-product prefix stability justifies removing those factors.",
+        "The remaining range 1 through n is exactly the i.val+1 indexing of Fin n. For n=0 it is empty and the constant-coefficient statement still holds.",
+        "Each actual Mobius exponent lies in {0,1,-1}, so the finite-factor theorem applies to every factor; coercion back to polynomials gives the normalized coefficient-prefix identity.",
+        "For prime q>n and q not dividing d, every positive part i.val+1<=n is coprime to q. Adjoining q therefore negates each relevant Mobius exponent, including zero-exponent cases.",
+        "Both d and d*q are positive. The n>=2 hypothesis permits transferring normalized coefficients to the true cyclotomic coefficients, including d=1.",
+        "The resulting coefficient-pair and partition identities discharge rather than assume the previously missing coefficient bridge."
+      ],
+      "verdict": "pass"
+    },
+    "NormalizedCyclotomicUnits": {
+      "boundary_note": "The d=0 convention only totalizes an auxiliary function. Every product/inversion theorem consumed by the bridge assumes d>0; the convention-specific d=0 Lean simplification remains for native verification.",
+      "reasoning": [
+        "C_1=1-X is the negative of Phi_1, and C_d=Phi_d for d!=1. Their coefficients agree in every degree n>=2.",
+        "For positive d the divisor 1 occurs exactly once. Replacing that one cyclotomic factor negates X^d-1, giving the normalized product 1-X^d.",
+        "All positive-index normalized factors have constant coefficient 1. Multiplicative Mobius inversion is therefore valid in the commutative group of formal-series units, giving precisely the exponent mu(d/j).",
+        "The divisor-antidiagonal reindexing retains that quotient orientation."
+      ],
+      "verdict": "pass_for_positive_indices_consumed_by_the_bridge"
+    },
+    "SeriesEulerFactor": {
+      "reasoning": [
+        "The explicit coefficient table gives factor 1 for exponent 0, 1-X^j for exponent 1 when n>0, and the finite geometric sum for exponent -1.",
+        "For j>0, multiplying the geometric factor by 1-X^j leaves only the remainder X^(j*(n+1)), whose degree exceeds n, even when n=0.",
+        "Inverse-prefix uniqueness converts that identity into agreement with the inverse Euler unit.",
+        "The exponent+1 case treats n=0 separately by constant coefficients, avoiding a false global polynomial equality.",
+        "The unit-power interface explicitly restricts z to 0,1,-1; it does not identify the finite table with arbitrary integer powers."
+      ],
+      "verdict": "pass"
+    },
+    "SeriesPrefix": {
+      "reasoning": [
+        "Coefficient-prefix equality is preserved by addition and multiplication because each antidiagonal index contributing to degree k<=n is at most n.",
+        "Associativity proves inverse-prefix uniqueness from b*a=1 and a*c=1 through n. No analytic convergence or field division is used.",
+        "Polynomial coercion preserves coefficients, finite products preserve prefix equality, and a constant-one integer power series is a unit.",
+        "The Euler unit represents 1-X^j only for j>0. At j=0 it is explicitly totalized by 1."
+      ],
+      "verdict": "pass"
+    }
+  },
+  "native_verification": {
+    "complete_198_axiom_audit_pending": true,
+    "existing_114_all_even_result_verified_separately": true,
+    "new_44_declarations_compiled": false,
+    "new_literal_all_index_guard_compiled": false
+  },
+  "remote_mutations_by_this_review": false,
+  "repository_scope": "tharunekam/open-math-agents",
+  "review_type": "independent_complete_ordinary_math_and_Lean_source_chain_review",
+  "reviewed_at": "2026-11-30T05:27:47.146488+00:00",
+  "schema_version": 1,
+  "sources": [
+    {
+      "bytes": 4985,
+      "declaration_count": 16,
+      "local_declaration_names": [
+        "SeriesCoeffEqThrough",
+        "refl",
+        "of_eq",
+        "symm",
+        "trans",
+        "mono",
+        "add",
+        "mul",
+        "inverse_unique",
+        "of_polynomial",
+        "to_polynomial",
+        "prod",
+        "unitOfConstantCoeffOne",
+        "coe_unitOfConstantCoeffOne",
+        "oneSubPowSeriesUnit",
+        "coe_oneSubPowSeriesUnit"
+      ],
+      "module": "SeriesPrefix",
+      "sha256": "c79d5406cd41ef4d7e41c3b787cc8c12a10c73ce24cc59f34bfcb44db11e03f2"
+    },
+    {
+      "bytes": 5416,
+      "declaration_count": 9,
+      "local_declaration_names": [
+        "normalizedCyclotomic",
+        "normalizedCyclotomic_coeff_zero",
+        "normalizedCyclotomic_coeff_eq",
+        "normalizedCyclotomic_prod",
+        "normalizedCyclotomicUnit",
+        "coe_normalizedCyclotomicUnit",
+        "polynomial_coe_finset_prod",
+        "normalizedCyclotomicUnit_prod",
+        "normalizedCyclotomicUnit_moebius"
+      ],
+      "module": "NormalizedCyclotomicUnits",
+      "sha256": "b7f7eb5d16db63e6439bd15bde0ab2787a5e208d2d8c300caaa3adf440b1a4fb"
+    },
+    {
+      "bytes": 6061,
+      "declaration_count": 8,
+      "local_declaration_names": [
+        "finiteEulerFactor_eq_sum_range",
+        "finiteEulerFactor_at_degree_zero",
+        "finiteEulerFactor_zero_exponent",
+        "finiteEulerFactor_one_exponent",
+        "finiteEulerFactor_neg_one_exponent",
+        "finiteEulerFactor_geometric_prefix",
+        "oneSubPowSeriesUnit_inv_coeffEqThrough_finiteEulerFactor",
+        "oneSubPowSeriesUnit_pow_coeffEqThrough_finiteEulerFactor"
+      ],
+      "module": "SeriesEulerFactor",
+      "sha256": "3ec84e84bbf4136dbcd6d16bcc5ed8092fcaaed46af3d4882de47dcd6f7fd919"
+    },
+    {
+      "bytes": 9619,
+      "declaration_count": 9,
+      "local_declaration_names": [
+        "moebiusExponent_eq_or",
+        "seriesPrefix_prod_subset",
+        "oneSubPowSeriesUnit_large_prefix",
+        "normalizedCyclotomicUnit_eq_range_product",
+        "prod_range_succ_eq_prod_positive",
+        "normalizedCyclotomic_seriesPrefix_unit_product",
+        "normalizedCyclotomic_coeffEqThrough_finiteEuler",
+        "cyclotomicPair_eq_finiteEulerPair",
+        "cyclotomicPair_eq_partition_sum"
+      ],
+      "module": "CyclotomicPartitionBridge",
+      "sha256": "0d1a17f6fccfcf62f8adc33c8ef31ea7c8e7479b3e7e55888a0d7d0c716d3ab5"
+    },
+    {
+      "bytes": 2274,
+      "declaration_count": 2,
+      "local_declaration_names": [
+        "scaledCyclotomic_is_int_ge_five",
+        "scaledCyclotomic_is_int"
+      ],
+      "module": "AllIndexIntegrality",
+      "sha256": "0ce82703fee4d1b03d2a9ba91db8667514be1d87e82220a52280ecbd0bd8758f"
+    }
+  ],
+  "verdict": "ordinary_all_index_integrality_argument_complete_Lean_candidate_native_unverified"
+}
