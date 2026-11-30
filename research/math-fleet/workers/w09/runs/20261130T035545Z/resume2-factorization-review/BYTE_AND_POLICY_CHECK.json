@@ -1,0 +1,59 @@
+{
+  "status": "pass_exact_source_arithmetic_body_equivalence_manifest_and_static_policy_only",
+  "source_sha256": "a4277d148c8384f2e61b97e1c3dafc0ff329ca730666f3ecbe756e9322f5830f",
+  "source_git_blob": "a74c6c7956698e470de34a2bc403c48897c42c13",
+  "source_bytes": 9121,
+  "public_theorems": [
+    "mem_endpoints_cons",
+    "head_mem_endpoints",
+    "head_le_of_mem_endpoints",
+    "endpoint_pos",
+    "endpoint_le_sum",
+    "tail_endpoint_mem_of_cons_eq",
+    "endpoints_injective_on_positive",
+    "endpoint_mem_of_code_eq",
+    "endpointCode_injective_on_bounded_positive_lists",
+    "finite_bounded_positive_lists",
+    "card_bounded_positive_lists_le",
+    "sum_le_prod_of_two_le",
+    "card_factorization_chains_le"
+  ],
+  "private_theorems": [
+    "add_le_mul_of_two_le"
+  ],
+  "definitions": [
+    "endpoints",
+    "endpointCode"
+  ],
+  "total_proof_bodies": 14,
+  "copied_arithmetic_proof_body_checks": [
+    {
+      "candidate_theorem": "add_le_mul_of_two_le",
+      "arithmetic_source_theorem": "add_le_mul_of_two_le",
+      "proof_body_exact_after_trimming_boundary_whitespace": true,
+      "proof_body_identical_after_only_whitespace_normalization": true,
+      "candidate_body_sha256": "a46ca9027ce415649ace9bee394d39b2dff60049ed23be1ebf4ea21696c9b2ed",
+      "normalization_note": "No interior difference."
+    },
+    {
+      "candidate_theorem": "sum_le_prod_of_two_le",
+      "arithmetic_source_theorem": "list_sum_le_prod_of_two_le",
+      "proof_body_exact_after_trimming_boundary_whitespace": false,
+      "proof_body_identical_after_only_whitespace_normalization": true,
+      "candidate_body_sha256": "6c3d7322a4994a30a86cc68bf83472c0a9d58bbbf96449442fb8ba216f6a7855",
+      "normalization_note": "Only final by/simp line wrapping differs."
+    }
+  ],
+  "arithmetic_source_sha256": "bace6dc2d66c8eb36c1092710da7f474c377baa53625ea05b6ad4864ac116652",
+  "manifest_file_entries_checked": 2,
+  "source_policy": "pass",
+  "source_policy_adapter_sha256": "e56a51a15f49fe7b4b234144450a0b0733100d151a8c20820f0b756f2af2afcf",
+  "frozen_artifacts_sha256": {
+    "resume2-counting/KernelLiftCounting.lean": "9e98d91b0311de3e3573fc33d8e0f74109069c2f9321257e79bfa64e14148974",
+    "resume2-counting/CoarseContainerArithmetic.lean": "bace6dc2d66c8eb36c1092710da7f474c377baa53625ea05b6ad4864ac116652",
+    "resume2-counting/FiniteGroupGeneratorBound.lean": "35a58cdb63aa80097e303d8be9b15040f04f087726b33d0b00b8653d05b2936e",
+    "resume2-helper-request/request.json": "93529c7f379e81bcd2b8947e37e8bf1d29de30b97a2255aa719efc35752c9303",
+    "resume2-generator-request/request.json": "2a2ee50a839ab0b5fd4288bf0727480b42473c0ea905527ef2cbd7e390d6625f"
+  },
+  "lean_invoked": false
+}

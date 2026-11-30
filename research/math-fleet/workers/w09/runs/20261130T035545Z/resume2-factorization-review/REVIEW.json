@@ -1,0 +1,113 @@
+{
+  "schema_version": 1,
+  "reviewer_id": "/root/live_proof_review",
+  "reviewed_at": "2026-11-30T05:07:32.697897+00:00",
+  "new_component_author": "/root/counting_formalization",
+  "independent_of_new_component_author": true,
+  "independent_of_all_copied_dependency_authors": false,
+  "dependency_review_scope": "Two arithmetic proof bodies follow the reviewer-authored earlier helper, which has its own independent review by repository_scope_audit. All twelve new public endpoint/counting theorems are independently reviewed here.",
+  "repository_scope": "tharunekam/open-math-agents",
+  "source": {
+    "path": "resume2-counting/FactorizationChainCount.lean",
+    "sha256": "a4277d148c8384f2e61b97e1c3dafc0ff329ca730666f3ecbe756e9322f5830f",
+    "git_blob": "a74c6c7956698e470de34a2bc403c48897c42c13",
+    "bytes": 9121,
+    "lines": 237
+  },
+  "verdict": "pass_ordinary_mathematics_and_source_review_only",
+  "blocking_mathematical_objections": [],
+  "concrete_source_corrections_requested": [],
+  "public_theorem_names": [
+    "FactorizationChainCount.mem_endpoints_cons",
+    "FactorizationChainCount.head_mem_endpoints",
+    "FactorizationChainCount.head_le_of_mem_endpoints",
+    "FactorizationChainCount.endpoint_pos",
+    "FactorizationChainCount.endpoint_le_sum",
+    "FactorizationChainCount.tail_endpoint_mem_of_cons_eq",
+    "FactorizationChainCount.endpoints_injective_on_positive",
+    "FactorizationChainCount.endpoint_mem_of_code_eq",
+    "FactorizationChainCount.endpointCode_injective_on_bounded_positive_lists",
+    "FactorizationChainCount.finite_bounded_positive_lists",
+    "FactorizationChainCount.card_bounded_positive_lists_le",
+    "FactorizationChainCount.sum_le_prod_of_two_le",
+    "FactorizationChainCount.card_factorization_chains_le"
+  ],
+  "private_support_theorems": [
+    "add_le_mul_of_two_le"
+  ],
+  "definitions": [
+    "FactorizationChainCount.endpoints",
+    "FactorizationChainCount.endpointCode"
+  ],
+  "total_proof_bodies_reviewed": 14,
+  "new_public_theorems": 12,
+  "checks_passed": [
+    "both_definitions_and_all_fourteen_proof_bodies_read",
+    "endpoint_membership_orientation_and_bounds",
+    "positive_tail_translation_cancellation",
+    "empty_nonempty_and_equal_head_list_reconstruction",
+    "order_and_multiplicity_preserved",
+    "strict_positivity_retained_where_needed",
+    "exact_one_to_n_endpoint_coordinates",
+    "k_minus_one_bound_and_successor_identity",
+    "code_equality_to_membership_in_both_directions",
+    "Fin_two_values_separated_by_val",
+    "proved_finiteness_of_positive_and_factorization_subtypes",
+    "binary_function_cardinality_and_injection_direction",
+    "sum_product_empty_singleton_and_nonempty_tail_cases",
+    "same_underlying_list_injection_of_factorizations",
+    "empty_chain_at_one_and_zero_degree_case",
+    "copied_arithmetic_bodies_identical_except_final_line_wrapping",
+    "source_and_original_manifest_hashes",
+    "unchanged_adapter_static_source_policy",
+    "prior_helpers_and_requests_unchanged"
+  ],
+  "arithmetic_dependency": {
+    "path": "resume2-counting/CoarseContainerArithmetic.lean",
+    "sha256": "bace6dc2d66c8eb36c1092710da7f474c377baa53625ea05b6ad4864ac116652",
+    "independent_review_path": "resume2-arithmetic-review/REVIEW.json",
+    "independent_review_sha256": "0d83088655524c291d12621c9808686a9fb86515213b2f5dd4929b7b5ffba7cd"
+  },
+  "api_provenance": {
+    "repository": "tharunekam/open-math-agents",
+    "commit": "528f38f78a24a16b211dc1bb4b27fe3e1b376221",
+    "source_blobs": [
+      "6794c43a04cce6cfdead924756ed42efa19fc949",
+      "e37b5d863aa95c31b54984c8e6b60349c2e40626"
+    ],
+    "patterns": [
+      "Nat.card_le_card_of_injective",
+      "Nat.card_fun",
+      "Nat.card_fin",
+      "Finite.of_injective"
+    ],
+    "evidence_scope": "Previously read same-repository source patterns, not compiler evidence for this candidate."
+  },
+  "unverified_compiler_obligations": [
+    "Finset_membership_simp_interfaces",
+    "implicit_endpoint_arguments_in_extensionality",
+    "endpointCode_simplification_at_local_Fin_index",
+    "Fin_val_numeral_reduction",
+    "finite_function_and_subtype_instance_inference",
+    "omega_and_ring_tactic_elaboration",
+    "actual_transitive_axiom_reports"
+  ],
+  "byte_and_policy_checks": {
+    "path": "BYTE_AND_POLICY_CHECK.json",
+    "sha256": "6d1ab20cbbe024de72ec8525362dfd96c692a28f30c8abda11351842ef4e25ba"
+  },
+  "detailed_review": {
+    "path": "REVIEW.md",
+    "sha256": "31c5d84349cb1fc8361a6a65ad627e3283fd08f6168976b78f186df441cffd02"
+  },
+  "compilation_run": false,
+  "kernel_verification_run": false,
+  "actual_axiom_dependency_audit_run": false,
+  "claims_formal_acceptance": false,
+  "claims_full_container_construction": false,
+  "claims_full_H2_target": false,
+  "new_remote_fetches": 0,
+  "other_repository_access": false,
+  "github_mutations": 0,
+  "runtime_installed": false
+}

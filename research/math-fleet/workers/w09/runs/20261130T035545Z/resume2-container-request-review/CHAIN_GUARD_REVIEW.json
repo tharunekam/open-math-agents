@@ -1,0 +1,74 @@
+{
+  "reviewer_id": "/root",
+  "independent_of_source_and_guard_authors": true,
+  "reviewed_at": "2026-11-30T05:11:18.491614+00:00",
+  "repository": "tharunekam/open-math-agents",
+  "source_sha256": "a4277d148c8384f2e61b97e1c3dafc0ff329ca730666f3ecbe756e9322f5830f",
+  "guard_sha256": "f53e7fe7c319a1711e3616d7e7182dc4552d8aa8932ba6d402cdd1f0a3bc0c0f",
+  "verdict": "pass_all_explicit_types_and_immutable_local_bytes",
+  "checks": [
+    {
+      "theorem": "mem_endpoints_cons",
+      "full_type_matches": true
+    },
+    {
+      "theorem": "head_mem_endpoints",
+      "full_type_matches": true
+    },
+    {
+      "theorem": "head_le_of_mem_endpoints",
+      "full_type_matches": true
+    },
+    {
+      "theorem": "endpoint_pos",
+      "full_type_matches": true
+    },
+    {
+      "theorem": "endpoint_le_sum",
+      "full_type_matches": true
+    },
+    {
+      "theorem": "tail_endpoint_mem_of_cons_eq",
+      "full_type_matches": true
+    },
+    {
+      "theorem": "endpoints_injective_on_positive",
+      "full_type_matches": true
+    },
+    {
+      "theorem": "endpoint_mem_of_code_eq",
+      "full_type_matches": true
+    },
+    {
+      "theorem": "endpointCode_injective_on_bounded_positive_lists",
+      "full_type_matches": true
+    },
+    {
+      "theorem": "finite_bounded_positive_lists",
+      "full_type_matches": true
+    },
+    {
+      "theorem": "card_bounded_positive_lists_le",
+      "full_type_matches": true
+    },
+    {
+      "theorem": "sum_le_prod_of_two_le",
+      "full_type_matches": true
+    },
+    {
+      "theorem": "card_factorization_chains_le",
+      "full_type_matches": true
+    }
+  ],
+  "source_public_theorems": 13,
+  "private_arithmetic_support_theorems": 1,
+  "required_actual_axiom_reports": 26,
+  "custom_type_references_root_qualified": true,
+  "adapter_policy_and_assembly": "pass_unchanged_adapter",
+  "assembled_sha256": "78c70d432fc6f8c9075e4a8a556479d276724a7652d2a378a4c9f59fece29adf",
+  "manual_findings": "Full hypotheses and conclusions preserve positive-list injectivity, finite instances, empty chain, sum/product comparison, and actual factorization-list cardinality. Private support lemma is covered transitively, not presented as an extra public theorem.",
+  "corrections_requested": [],
+  "compiled": false,
+  "kernel_checked": false,
+  "actual_axiom_reports": false
+}
