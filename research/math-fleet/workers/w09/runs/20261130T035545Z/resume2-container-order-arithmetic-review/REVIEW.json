@@ -1,0 +1,67 @@
+{
+  "schema_version": 1,
+  "repository": "tharunekam/open-math-agents",
+  "reviewer": "/root/counting_formalization",
+  "source_authors": [
+    "/root",
+    "/root/repository_scope_audit"
+  ],
+  "independent_of_final_source_changes": true,
+  "reviewed_at_utc": "2026-11-30T07:23:36.358850+00:00",
+  "verdict": "pass_ordinary_mathematics_and_source_review_only",
+  "source": {
+    "path": "resume2-container-order/AffineOrderArithmetic.lean",
+    "sha256": "b24b96ed83a9bf709cd8c8930a3506093910401f2b3c61d1912a912a4b1e38b1",
+    "git_blob": "6e4a5c7f833c9baa579f49c767fbca6601b842ad",
+    "bytes": 2698,
+    "lines": 73
+  },
+  "public_theorems": [
+    "succ_le_two_pow",
+    "le_two_pow_pred",
+    "geometric_identity",
+    "quadratic_le_two_geometric",
+    "affine_exponent_le",
+    "affine_parameter_bound"
+  ],
+  "all_six_statements_and_bodies_read": true,
+  "mathematical_checks": {
+    "successor_doubling": "pass",
+    "natural_pred_identity_under_positive_base": "pass",
+    "geometric_sum_identity_explicit_ring_chain": "pass",
+    "quadratic_increment_exactly_two_times_successor": "pass",
+    "power_positivity_derived_from_geometric_identity": "pass",
+    "truncated_subtraction_guarded": "pass",
+    "nested_power_and_exponent_monotonicity_directions": "pass",
+    "d_zero": "pass",
+    "prime_base_assumed": false
+  },
+  "corrections_requested": [],
+  "change_record": {
+    "path": "resume2-container-order/ARITHMETIC_CHANGE.json",
+    "sha256": "dc01557fa5a7d84644cf7fd2fbb172318437cd90123d40385a9358cea5286e0c",
+    "independent_old_new_byte_diff_claimed": false
+  },
+  "narrative_review": {
+    "path": "resume2-container-order-arithmetic-review/REVIEW.md",
+    "sha256": "ffac6d632137838150e2be62d232492f818209790bb759dd4b9fff7887b3a7b6",
+    "bytes": 4696
+  },
+  "source_modified": false,
+  "existing_requests_modified": false,
+  "compiler_executed": false,
+  "kernel_checked": false,
+  "actual_axiom_reports_observed": false,
+  "official_checker_executed": false,
+  "external_reads": false,
+  "other_project_repository_accessed": false,
+  "remote_mutations": false,
+  "scope_boundary": "Six arithmetic lemmas only; actual affine, wreath, labelled-container and arbitrary soluble-group order composition are not claimed reviewed here.",
+  "remaining_runtime_checks": [
+    "Natural power monotonicity API applications",
+    "Finite sum successor rewrite",
+    "Ring normalization",
+    "omega handling of guarded natural subtraction",
+    "nlinarith polynomial inequality acceptance"
+  ]
+}

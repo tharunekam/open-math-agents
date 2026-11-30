@@ -4,7 +4,7 @@
 
 NormalSeriesTransport.lean is frozen at SHA-256 05923484271c56a24dbdb9dd300349a87453a0ea3dd8635df961c81a3425ea79 (30,959 bytes). It consists of the exact independently reviewed NormalSeriesTupleCertificate.lean followed by NormalSeriesTransport.inc, SHA-256 817f7e4d956197f02815d4b4a2c97bbda1cebc0d3c04e397bc9a13534ca81f0d (16,190 bytes).
 
-The extension supplies nineteen public theorems and twelve definitions. The complete source contains thirty-nine public theorem bodies. No old source was modified. The base has root's independent source/math review c7e6c3605da2718f5e0a7a1bccba014c2b84cc1e33834dd3bd064da207b89e12; review of this extension is pending.
+The extension supplies nineteen public theorems and twelve definitions. The complete source contains thirty-nine public theorem bodies. No old source was modified. The base has root's independent source/math review c7e6c3605da2718f5e0a7a1bccba014c2b84cc1e33834dd3bd064da207b89e12; review of this extension passed without corrections and is bound in MANIFEST.json.
 
 The unchanged helper adapter's source policy passes. This is not a compiler, kernel, or axiom-report result. No verifier, workflow, request packet, target proof, or remote branch was changed.
 

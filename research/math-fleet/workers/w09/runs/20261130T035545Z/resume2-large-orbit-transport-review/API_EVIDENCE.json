@@ -1,0 +1,52 @@
+{
+  "scope": "Same-repository cached source and frozen reviewed helper interfaces; no new external reads.",
+  "source": {
+    "repository": "tharunekam/open-math-agents",
+    "commit": "528f38f78a24a16b211dc1bb4b27fe3e1b376221",
+    "path": "proofs/Erdos1162.erdos_1162.variants.roney_dougal_tracey.R1.H2.R2.H2.R1.H1.R1.H3.lean",
+    "local_path": "resume2-affine/inputs/PrimitiveSolubleH3.lean",
+    "git_blob": "e37b5d863aa95c31b54984c8e6b60349c2e40626",
+    "sha256": "c93eaba51600544589ef550a38e3b3638f8289cb2869dc216d0f30bfda0d8d31",
+    "observed_patterns": [
+      {
+        "name": "Subgroup.Normal.conj_mem",
+        "lines": [
+          144,
+          145,
+          361,
+          473,
+          485
+        ],
+        "argument_order": "subgroup element, membership proof, full ambient conjugator"
+      },
+      {
+        "name": "MonoidHom.rangeRestrict_surjective",
+        "lines": [
+          271,
+          307,
+          622,
+          624
+        ]
+      }
+    ]
+  },
+  "reviewed_local_base": {
+    "path": "resume2-large-orbit-series/NormalSeriesTupleCertificate.lean",
+    "sha256": "a27b570c4ae822691772e3733d61291d74f0fe256ac285315c4112e34571c240",
+    "interfaces_read": [
+      "LargeOrbitResearch.conjugateRange",
+      "LargeOrbitSeries.AbelianLayer",
+      "LargeOrbitSeries.Certificate",
+      "LargeOrbitSeries.Certificate.concat",
+      "LargeOrbitSeries.Certificate.exists_generating_tuple"
+    ]
+  },
+  "local_identities_proved_in_new_source": [
+    "subgroup map of a join",
+    "map of ambient-conjugate closure under a surjective homomorphism",
+    "kernel of rangeRestrict",
+    "restricted comap-map identity",
+    "restricted bottom comap under injectivity"
+  ],
+  "pinned_compiler_or_axiom_evidence": false
+}

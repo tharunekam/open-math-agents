@@ -1,0 +1,86 @@
+{
+  "repository": "tharunekam/open-math-agents",
+  "status": "frozen arithmetic and group-order sources; arithmetic independently reviewed; group-order review and compilation pending",
+  "files": [
+    {
+      "path": "resume2-container-order/AffineOrderArithmetic.lean",
+      "sha256": "b24b96ed83a9bf709cd8c8930a3506093910401f2b3c61d1912a912a4b1e38b1",
+      "bytes": 2698
+    },
+    {
+      "path": "resume2-container-order/ContainerOrder.inc",
+      "sha256": "8f93696e317d898b3e548f9ddae90c0e7c867de71b9d316f13ffc6745340544f",
+      "bytes": 12309
+    },
+    {
+      "path": "resume2-container-order/ContainerOrder.lean",
+      "sha256": "4349807139c40fa744a7fa34eba4d6c1f7dab095a2827a531e3f6329d2c163ae",
+      "bytes": 199233
+    },
+    {
+      "path": "resume2-container-order/ARITHMETIC_CHANGE.json",
+      "sha256": "dc01557fa5a7d84644cf7fd2fbb172318437cd90123d40385a9358cea5286e0c",
+      "bytes": 719
+    },
+    {
+      "path": "resume2-container-order/INPUTS.json",
+      "sha256": "149724e846461a77077751dbfba3027229bb03b2327bea8fb4fddc7cdebb9e7e",
+      "bytes": 964
+    },
+    {
+      "path": "resume2-container-order/SOURCE_CHECK.json",
+      "sha256": "2bfdceb74237264e2ff0686eb6eb6ebd27527bf3407b2c022aaeed314373a6ba",
+      "bytes": 2184
+    },
+    {
+      "path": "resume2-container-order/DEVELOPMENT.md",
+      "sha256": "339586cd7e65c334bed6ab0cb553c3b055e3d9aa58f0c968e822927a52fc4634",
+      "bytes": 8202
+    }
+  ],
+  "inputs": [
+    {
+      "role": "labelled_family",
+      "path": "resume2-labelled-orbit-containers/LabelledOrbitContainers.lean",
+      "sha256": "7eacdf8cb79441ead7d62f02d950bd86ab5f39074ee97ed4bb045d0a45caaafd",
+      "bytes": 184240,
+      "normalized_body_sha256": "8eb7980b3c9a469b63d892008dcf6da8efe6bde88bb0afa64d7ee05eb5c28190",
+      "normalized_body_occurrences": 1
+    },
+    {
+      "role": "affine_arithmetic",
+      "path": "resume2-container-order/AffineOrderArithmetic.lean",
+      "sha256": "b24b96ed83a9bf709cd8c8930a3506093910401f2b3c61d1912a912a4b1e38b1",
+      "bytes": 2698,
+      "normalized_body_sha256": "c9a96f3bd873cb35f29ee444ce82ee037dc3f31c0b04b0071943877727ccdaaa",
+      "normalized_body_occurrences": 1
+    }
+  ],
+  "new_arithmetic_public_theorems": 6,
+  "new_group_public_theorems": 12,
+  "new_group_private_theorems": 2,
+  "arithmetic_review": {
+    "path": "resume2-container-order-arithmetic-review/REVIEW.json",
+    "sha256": "68615fe32fc1eca61118601b4d002c164ee0a9fb8f8cd84a9d3895218a7bee9a",
+    "reviewer": "counting_formalization",
+    "verdict": "pass mathematics/source only; no correction"
+  },
+  "group_order_review": {
+    "status": "requested from root"
+  },
+  "final_interface": "ContainerOrder.soluble_perm_order_bound: forall n D, Group.IsSolvable D -> (Nat.card D : Real) <= 2^(2*n)",
+  "global_order_theorem_assumed": false,
+  "large_orbit_generator_proved": false,
+  "source_byte_limit": 262144,
+  "source_bytes": 199233,
+  "compiler_executed": false,
+  "actual_axiom_reports": false,
+  "remote_actions": [],
+  "request_changes": [],
+  "independent_group_order_review": {
+    "path": "resume2-container-order-review/REVIEW.json",
+    "sha256": "7fa1188cdec261fc857cb1d7a8859f7dbfbb753655c1da309d7f3dc8fdff18eb",
+    "verdict": "pass_mathematics_and_source_only",
+    "kernel_checked": false
+  }
+}

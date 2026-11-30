@@ -1,0 +1,179 @@
+{
+  "schema_version": 1,
+  "repository": "tharunekam/open-math-agents",
+  "reviewer": "/root/live_proof_review",
+  "source_author": "/root/counting_formalization",
+  "independent": true,
+  "verdict": "pass_ordinary_mathematics_and_lean_source_review_only",
+  "source": {
+    "path": "resume2-global-count-transfer/GlobalSolubleCountTransfer.lean",
+    "bytes": 202228,
+    "sha256": "4762ecfdd6199b03dbdd1d1c8a4e2adf58259b509f77ae574acc3d69958af351",
+    "git_blob": "b7069d900f29ee16e369df96ae6b45d4ca8a82e3"
+  },
+  "extension": {
+    "path": "resume2-global-count-transfer/GlobalSolubleCountTransfer.inc",
+    "bytes": 10113,
+    "sha256": "d0bf669eaeccfe7eb8460cda9868215540e7f8fff5732ba59894d942b8d0b611",
+    "git_blob": "9284a4e66d05a601887211068a310bae573fc72d"
+  },
+  "arithmetic": {
+    "path": "resume2-global-count-transfer/ElementaryContainerOverhead.lean",
+    "bytes": 3548,
+    "sha256": "220972c5d8d61e55624fbe4a3df87559c294fd591bed14ecc3de389edd4f5ab9",
+    "git_blob": "2155fd4504485cccc1e5dcf9de8e610bedb45f11"
+  },
+  "new_global_theorems": [
+    "GlobalSolubleCountTransfer.exists_injective_container_code",
+    "GlobalSolubleCountTransfer.card_soluble_le_same_orbit_sigma",
+    "GlobalSolubleCountTransfer.card_sigma_real_le_const",
+    "GlobalSolubleCountTransfer.card_soluble_le_index_mul",
+    "GlobalSolubleCountTransfer.count_of_per_container_positive",
+    "GlobalSolubleCountTransfer.subgroup_fin_zero_eq_top",
+    "GlobalSolubleCountTransfer.card_soluble_zero_le_one",
+    "GlobalSolubleCountTransfer.one_le_two_rpow_zero_of_small",
+    "GlobalSolubleCountTransfer.count_zero_of_small",
+    "GlobalSolubleCountTransfer.transfer_with_constant_73",
+    "GlobalSolubleCountTransfer.conditional_target_H2"
+  ],
+  "new_arithmetic_theorems": [
+    "ElementaryContainerOverhead.factorial_le_self_pow",
+    "ElementaryContainerOverhead.logb_two_le_four_sqrt",
+    "ElementaryContainerOverhead.nat_power_eq_two_rpow_logb",
+    "ElementaryContainerOverhead.labelled_overhead_nat_le",
+    "ElementaryContainerOverhead.labelled_overhead_le_two_rpow"
+  ],
+  "new_instance_proofs": [
+    "GlobalSolubleCountTransfer.same_orbit_subgroups_finite",
+    "GlobalSolubleCountTransfer.soluble_subgroups_finite"
+  ],
+  "definitions_reviewed": [
+    "GlobalSolubleCountTransfer.SmallOrbitBound",
+    "GlobalSolubleCountTransfer.PerContainerTransfer"
+  ],
+  "abbreviations_reviewed": [
+    "GlobalSolubleCountTransfer.SameOrbitSubgroups",
+    "GlobalSolubleCountTransfer.SolubleSubgroups"
+  ],
+  "exact_assembly": {
+    "normalized_only": "remove initial shared imports; strip outer body whitespace; join with two newlines",
+    "body_occurrences": [
+      1,
+      1,
+      1,
+      1
+    ],
+    "single_import": true,
+    "matches_exactly": true
+  },
+  "preserved_dependencies": {
+    "containers": {
+      "path": "resume2-labelled-orbit-containers/LabelledOrbitContainers.lean",
+      "bytes": 184240,
+      "sha256": "7eacdf8cb79441ead7d62f02d950bd86ab5f39074ee97ed4bb045d0a45caaafd",
+      "git_blob": "790191c4a7a05df2b8139ace5706f913c36b86d8"
+    },
+    "exponent": {
+      "path": "resume2-counting/BoundedOrbitExponent.lean",
+      "bytes": 4356,
+      "sha256": "13042841c7038cbb93e0c9095e00b519bd7ac0e0360092fda5a036ba40d0dbb9",
+      "git_blob": "cbb48dd0011c99fc9f4a65ea8512cfdaaa138f47"
+    },
+    "container_review": {
+      "path": "resume2-labelled-orbit-containers-review/REVIEW.json",
+      "bytes": 5587,
+      "sha256": "40c3446089ffc570317c801240e3372f57d57352c2a183699a783268307a7c59",
+      "git_blob": "0470772b614fcf255156cb9fb1d73dd9e2c67a59"
+    },
+    "exponent_review": {
+      "path": "resume2-exponent-review/REVIEW.json",
+      "bytes": 4711,
+      "sha256": "ed3bdffef24784ff802b8a9eb2509b909514799cf000ef9b23a90877f850cd85",
+      "git_blob": "49426016cd5aa1599fa85dd5bef4e98e5d0fda4e"
+    }
+  },
+  "target": {
+    "path": "resume2-global-count-transfer/inputs/target-reduction.lean",
+    "bytes": 4948,
+    "sha256": "a1dd496150dc4c80083fef30c8eacaaf2383a80ffc4997f309982b26d237e6c5",
+    "git_blob": "6794c43a04cce6cfdead924756ed42efa19fc949"
+  },
+  "exact_conditional_H2_conclusion_matches_pinned_target_modulo_whitespace": true,
+  "remaining_explicit_premise": "GlobalSolubleCountTransfer.PerContainerTransfer C",
+  "unconditional_H2_proved_or_claimed": false,
+  "mathematical_checks": [
+    "Dependent code retains the constant ambient subgroup; unique container choice is unnecessary.",
+    "The selected fiber is exactly containment plus equality of actual orbit relations.",
+    "Finite Sigma cardinality gives a real sum; no integrality or sign premise on M is required until multiplying the index upper bound.",
+    "The index-bound multiplication explicitly requires nonnegative M; every relevant real exponential satisfies it.",
+    "The complete factorial/logarithm overhead is proved, using nonnegative arguments and a strictly positive log(2) denominator.",
+    "Real-power rewrite directions and natural-exponent casts match the same-repository target pattern.",
+    "All error offsets remain arbitrary real inputs; no new nonnegative-error assumption appears.",
+    "At zero degree, the global count is at most one and the small-orbit premise forces one<=2^(g 0).",
+    "Existential threshold C is chosen before g and n; K=73 is nonnegative and fixed.",
+    "PerContainerTransfer remains an explicit positive-degree premise; no short-large-orbit tuple theorem is silently assumed proved."
+  ],
+  "corrections_requested": [],
+  "source_modified": false,
+  "api_evidence": {
+    "kind": "current_official_mathlib_documentation_and_same_repository_source",
+    "pages": [
+      {
+        "url": "https://leanprover-community.github.io/mathlib4_docs/Mathlib/Data/Nat/Factorial/Basic.html",
+        "names": [
+          "Nat.factorial_le_pow"
+        ],
+        "retrieval_refs": [
+          "turn903808792view0"
+        ]
+      },
+      {
+        "url": "https://leanprover-community.github.io/mathlib4_docs/Mathlib/Analysis/SpecialFunctions/Log/Basic.html",
+        "names": [
+          "Real.log_sqrt",
+          "Real.log_le_self",
+          "Real.one_sub_inv_le_log_of_pos"
+        ],
+        "retrieval_refs": [
+          "turn670838871view1"
+        ]
+      },
+      {
+        "url": "https://leanprover-community.github.io/mathlib4_docs/Mathlib/Analysis/SpecialFunctions/Log/Base.html",
+        "names": [
+          "Real.rpow_logb"
+        ],
+        "retrieval_refs": [
+          "turn670838871view2"
+        ]
+      }
+    ],
+    "pinned_runtime_acceptance": false,
+    "other_repository_source_access": false
+  },
+  "source_policy": "pass",
+  "standalone_arithmetic_policy": "pass",
+  "artifacts": [
+    {
+      "path": "resume2-global-count-transfer-review/REVIEW.md",
+      "bytes": 11136,
+      "sha256": "a8086241c03009ca06ae2b8e9acfb57347b088daf9de912aa18eeef83eb69548"
+    },
+    {
+      "path": "resume2-global-count-transfer-review/check_review_inputs.py",
+      "bytes": 5133,
+      "sha256": "73dfef5cbe8fec81f6b0380dff29d6d23790570f5240770cb8d0929c83a67e7b"
+    },
+    {
+      "path": "resume2-global-count-transfer-review/BYTE_AND_INTERFACE_CHECKS.json",
+      "bytes": 4445,
+      "sha256": "d200609c603235998a739f5a5ed7e9b0eb44270e8368726ad74981665442bcc9"
+    }
+  ],
+  "compiler_executed": false,
+  "kernel_checked": false,
+  "actual_axiom_reports_observed": false,
+  "official_checker_executed": false,
+  "remote_mutations": false,
+  "existing_requests_modified": false
+}

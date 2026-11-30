@@ -1,0 +1,119 @@
+{
+  "schema_version": 1,
+  "repository": "tharunekam/open-math-agents",
+  "reviewer": "/root/counting_formalization",
+  "source_author": "/root",
+  "independent_for_new_extension": true,
+  "reviewed_at_utc": "2026-11-30T07:30:22.018903+00:00",
+  "verdict": "pass_ordinary_mathematics_and_source_review_only",
+  "source": {
+    "path": "resume2-structural-transfer/StructuralTransfer.lean",
+    "sha256": "5bfb79c5b4e737aa7c2f8a3522fc99903a89280eddcd606eab451ccb1b184955",
+    "git_blob": "95aeac11416ecab4fbf76d4476c986b15f95dccd",
+    "bytes": 249302,
+    "lines": 5991
+  },
+  "extension": {
+    "path": "resume2-structural-transfer/StructuralTransfer.inc",
+    "sha256": "ee94c54eb0f9bec1bc311608bff2cc1ce77b683ce1fa6f27faebce6f9baf6817",
+    "git_blob": "68bd6919ea9e00c49e6842672be1fa86753060a5",
+    "bytes": 5775,
+    "lines": 119
+  },
+  "all_five_new_theorem_bodies_read": true,
+  "new_public_theorems": [
+    "ker_eq_bot_of_injective",
+    "actual_large_image_tuple",
+    "actual_large_image_uniform_budget",
+    "per_container_transfer_of_order_and_large",
+    "target_H2_of_order_and_large"
+  ],
+  "new_definition": "BoundedOrbitStructuralTransfer.FinLargeOrbitTupleBound",
+  "independence_boundary": "Reviewer authored inherited global-transfer and overhead bodies, which were independently reviewed by live_proof_review. This independent review covers the five new root-authored structural theorems and their integration, not a fresh review of all inherited declarations.",
+  "corrections_requested": [],
+  "findings": {
+    "large_orbit_input_is_actual_ordinary_generating_tuple": "pass",
+    "injective_hom_kernel_bottom_elementwise": "pass",
+    "large_support_coordinate_direction": "pass",
+    "actual_J_permutation_image_not_full_container_used_for_orbit_bound": "pass",
+    "nested_subgroup_map_witnesses": "pass",
+    "actual_image_solubility": "pass",
+    "finite_label_orbit_card_transport": "pass",
+    "actual_generator_lifts_and_trivial_kernel_recover_J": "pass",
+    "uniform_floor_budget_and_32_multiplier": "pass",
+    "only_same_orbit_local_family_counted": "pass",
+    "empty_large_or_small_support": "pass",
+    "arbitrary_error_sign_preserved": "pass",
+    "fixed_threshold_and_target_quantifier_order": "pass",
+    "literal_H2_conclusion_up_to_local_binder_alpha_renaming": "pass",
+    "order_and_large_tuple_inputs_discharged_here": false
+  },
+  "dependency_reviews": [
+    {
+      "path": "resume2-support-relabelling-review/REVIEW.json",
+      "sha256": "96481c5b5ac20b142be518d66a486b495bcb5e8ca0eb0026548e03f7bc4b0d7d",
+      "git_blob": "735cfb7fb4c77584bb83268a02d8dbf302fca47c",
+      "bytes": 1973,
+      "lines": 40
+    },
+    {
+      "path": "resume2-global-count-transfer-review/REVIEW.json",
+      "sha256": "52d34793e47bd169a44a9678a61bf74e139178721c25f2cc08cd727fdf05348b",
+      "git_blob": "4618dfb9e1365c896f345c0d998b3a64239470c8",
+      "bytes": 7452,
+      "lines": 179
+    }
+  ],
+  "target": {
+    "path": "fleet-resume/target-reduction.lean",
+    "sha256": "a1dd496150dc4c80083fef30c8eacaaf2383a80ffc4997f309982b26d237e6c5",
+    "git_blob": "6794c43a04cce6cfdead924756ed42efa19fc949",
+    "bytes": 4948,
+    "lines": 97
+  },
+  "byte_and_interface_evidence": {
+    "path": "resume2-structural-transfer-review/BYTE_AND_INTERFACE_CHECKS.json",
+    "sha256": "90328ec24801ed0e3d678f54f04be8c5da10e694fb53339e91d64c137cfedb34",
+    "git_blob": "5d939b488afb381e9b48d4ff82f3ecd65fa25ab1",
+    "bytes": 3570,
+    "lines": 95
+  },
+  "narrative_review": {
+    "path": "resume2-structural-transfer-review/REVIEW.md",
+    "sha256": "e7cf4742ee3c8c774fd4c70e479e74fc09f553a48ed7b0dba27ffc55a67962c9",
+    "git_blob": "16c74a5801dbf69071fa7fb06bfeca5d45929adf",
+    "bytes": 11289,
+    "lines": 109
+  },
+  "independent_verifier_script": {
+    "path": "resume2-structural-transfer-review/verify_sources.py",
+    "sha256": "2e6b2e086b170b7d519acf1ea1f891c711cc7553dca61ea1734ee16d9cf2c5ec",
+    "git_blob": "96fb4357c634532ff2b0d0dca706de9874b5e9f9",
+    "bytes": 6080,
+    "lines": 108
+  },
+  "source_modified": false,
+  "existing_requests_modified": false,
+  "compiler_executed": false,
+  "kernel_checked": false,
+  "actual_axiom_reports_observed": false,
+  "official_checker_executed": false,
+  "external_reads": false,
+  "other_project_repository_accessed": false,
+  "remote_mutations": false,
+  "remaining_runtime_checks": [
+    "Local composite-hom and subtype coercions",
+    "Nested Subgroup.map witness elaboration",
+    "Coordinate-orbit rewrite",
+    "Finite and soluble instance inference",
+    "Definitional largeDegree reduction",
+    "Kernel reconstruction simplification",
+    "Natural division goals for omega",
+    "Actual transitive axiom reports"
+  ],
+  "remaining_mathematical_inputs": [
+    "Instantiate the separately proved soluble permutation-order theorem",
+    "Prove existence of C with FinLargeOrbitTupleBound C"
+  ],
+  "unconditional_target_H2_claimed": false
+}

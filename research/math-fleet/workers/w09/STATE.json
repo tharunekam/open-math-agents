@@ -1,8 +1,8 @@
 {
   "schema_version": 1,
   "worker_id": "w09",
-  "updated_at": "2026-11-30T07:13:33.737160Z",
-  "status": "support_split_reviewed_global_transfer_written_own_verification_ready",
+  "updated_at": "2026-11-30T07:34:53.299485Z",
+  "status": "five_exponent_helpers_kernel_checked_foundational_repairs_in_progress",
   "active_run": {
     "run_id": "w09-resume-proof-1796010856475",
     "worker_generation": 3
@@ -123,7 +123,7 @@
       ],
       "complete_evidence": "research/math-fleet/workers/w09/runs/20261130T035545Z/resume2-a350860/verification/COMPLETE.json"
     },
-    "resume2_latest_milestone": "research/math-fleet/workers/w09/runs/20261130T035545Z/MILESTONE_12.json",
+    "resume2_latest_milestone": "research/math-fleet/workers/w09/runs/20261130T035545Z/MILESTONE_13.json",
     "resume2_helper_queue": {
       "created_at": "2026-11-30T04:41:21Z",
       "repository": "tharunekam/open-math-agents",
@@ -371,9 +371,69 @@
       "source_sha256": "fa8478a47e3fdafb8120adcb457bb9dce97fed7bb5d48a9ecd2be98142cfe185",
       "review_sha256": "3239a853819b5c8ca3bc972bcb11996156629010e9a5ef75a85ef875a775d5d8",
       "result": "Faithful small/large support split, exact projected large orbits, and conditional kernel-lift count preserving the quadratic coefficient."
+    },
+    "resume2_actual_helper_run": {
+      "repository": "tharunekam/open-math-agents",
+      "checked_at": "2026-11-30T07:34:00.176111+00:00",
+      "run_id": 46372248995,
+      "job_id": 141695605922,
+      "artifact_id": 15355566876,
+      "workflow_commit": "5e6782fc2a9a1011c7581cba4fd7d1a98eafa0a2",
+      "verification_key": "95af2b667e252a69f2a12294c4fb9b934e823ffbc889c22ef349fe32e75d2dc3",
+      "artifact_sha256": "efae8a77dab515fddcb60cdde1041db25eed2da2d007bb2f6bdffb287aba1839",
+      "artifact_member_checksums_verified": 34,
+      "compiler_and_dependencies_unchanged": true,
+      "batch_status": "rejected",
+      "accepted_helpers": [
+        {
+          "id": "bounded-orbit-exponent",
+          "pairs": 5,
+          "source_sha256": "13042841c7038cbb93e0c9095e00b519bd7ac0e0360092fda5a036ba40d0dbb9",
+          "guard_sha256": "a416410b646136d4305948635b29866bbbda33739df23b2ba86064e4f6fe0115",
+          "actual_axiom_reports": 10
+        }
+      ],
+      "rejected_helpers": [
+        {
+          "id": "bounded-orbit-kernel-lift-counting",
+          "pairs": 12,
+          "log_sha256": "0f28bc3c5e9189db19fcc541eddc2e1b7f904fd1b2b3984e85e4a7168c0389a8"
+        },
+        {
+          "id": "linear-automorphism-subgroup-bound",
+          "pairs": 26,
+          "log_sha256": "365441108a541647c7af5b9b5c0d87ec4e53278bf7c7c3e45cd3f3f540743911"
+        },
+        {
+          "id": "factorization-chain-count",
+          "pairs": 13,
+          "log_sha256": "3334939760e4b741231b1e0568a03fab4178c5438b42dee40d75cc713446637b"
+        }
+      ],
+      "catalog_acceptance": false,
+      "parent_H2_closed": false,
+      "next_action": "Repair rejected sources without weakening their theorem types or guards, publish new immutable bytes, then submit the repaired bounded batch."
+    },
+    "resume2_reviewed_order_and_transfer": {
+      "support_relabelling": {
+        "source_sha256": "5935e1e81df3a5a344bb5bbd8170cbd9080a6319dabba63405bacb59bd2558c9",
+        "review_sha256": "96481c5b5ac20b142be518d66a486b495bcb5e8ca0eb0026548e03f7bc4b0d7d"
+      },
+      "global_count_transfer_review": "52d34793e47bd169a44a9678a61bf74e139178721c25f2cc08cd727fdf05348b",
+      "normal_series_transport_review": "9756535300093bf5d328351bc75cffc7e774bceed13220f5248becd2c842f086",
+      "actual_container_order": {
+        "source_sha256": "4349807139c40fa744a7fa34eba4d6c1f7dab095a2827a531e3f6329d2c163ae",
+        "review_sha256": "7fa1188cdec261fc857cb1d7a8859f7dbfbb753655c1da309d7f3dc8fdff18eb",
+        "result": "Actual affine and wreath cardinality estimates give |D| <= 4^n, with no global order assumption."
+      },
+      "exact_structural_transfer": {
+        "source_sha256": "5bfb79c5b4e737aa7c2f8a3522fc99903a89280eddcd606eab451ccb1b184955",
+        "review_sha256": "94c00607534ca1b10c80e7dfee632d0dbef2d8d20b77553869b46073866c1928",
+        "result": "Exact conditional H2 from the explicit soluble order and large-orbit ordinary tuple inputs."
+      }
     }
   },
-  "next_action": "Activate the independently reviewed w09-owned helper entrypoint in one five-file commit, retaining the existing shared queue and every proof-checking function/pin/limit, then inspect real compiler diagnostics. PR17 and PR26 remain queued until their exact bytes have actual evidence; do not duplicate successful work. Continue order-bound and small-support bridges, review global transfer/normal-series transport, and prove the deep induced-module certificate cost. Full H2 is unresolved.",
+  "next_action": "Repair and independently review the actual compiler failures in the kernel-lift, linear-cardinality and factorization-chain helpers, then publish and submit a new immutable bounded batch. The five exponent helpers have actual clean kernel/axiom evidence and do not need a duplicate run. Continue the ordinary-generator theorem; full H2 remains unresolved.",
   "previous_next_action": "Check existing PR121408 only for changed exact-head CI/disposition; both reduction hypotheses already merged. Share review of pending PR116397 H1 with w01, without exact claim or competing submission. Check live catalog and current proof files before choosing a distinct eligible w09-owned sequence obligation. Restore pinned Lean under runtime lock when network/runtime becomes available. Do not repeat finite audit or Shiu reduction.",
   "last_run": {
     "run_id": "w09-independent-counting-review-1796009082671",

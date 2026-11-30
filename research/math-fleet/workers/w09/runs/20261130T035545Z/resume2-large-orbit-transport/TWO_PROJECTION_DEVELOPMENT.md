@@ -37,6 +37,6 @@ Repeated application adds the actual finite costs. This extension supplies the t
 
 ## Verification boundary
 
-The source uses explicit subtype equalities and actual homomorphism kernels, with no finite-cardinality or surjectivity shortcut. Independent source/math review is pending. Actual pinned Lean elaboration remains necessary for the subtype coercions and certificate applications.
+The source uses explicit subtype equalities and actual homomorphism kernels, with no finite-cardinality or surjectivity shortcut. Independent source/math review passed without corrections and is bound in TWO_PROJECTION_MANIFEST.json. Actual pinned Lean elaboration remains necessary for the subtype coercions and certificate applications.
 
 Future exact-type guards should include the constructive certificate-returning definitions as well as the Prop-valued theorems; those definitions carry the endpoint and exact-cost interfaces.

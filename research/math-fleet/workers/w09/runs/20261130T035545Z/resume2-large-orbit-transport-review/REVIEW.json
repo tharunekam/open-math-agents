@@ -1,0 +1,174 @@
+{
+  "schema_version": 1,
+  "repository": "tharunekam/open-math-agents",
+  "reviewer": "/root/counting_formalization",
+  "source_author": "/root/live_proof_review",
+  "independent": true,
+  "reviewed_at_utc": "2026-11-30T07:20:23.242974+00:00",
+  "verdict": "pass_ordinary_mathematics_and_source_review_only",
+  "core_source": {
+    "path": "resume2-large-orbit-transport/NormalSeriesTransport.lean",
+    "sha256": "05923484271c56a24dbdb9dd300349a87453a0ea3dd8635df961c81a3425ea79",
+    "git_blob": "57b079f1eeb15a55a4e695748a42e761f011f2f9",
+    "bytes": 30959,
+    "lines": 724
+  },
+  "core_extension": {
+    "path": "resume2-large-orbit-transport/NormalSeriesTransport.inc",
+    "sha256": "817f7e4d956197f02815d4b4a2c97bbda1cebc0d3c04e397bc9a13534ca81f0d",
+    "git_blob": "9d926eef590e03731bc49fe385caaf02d2a53dff",
+    "bytes": 16190,
+    "lines": 377
+  },
+  "integration_source": {
+    "path": "resume2-large-orbit-transport/TwoProjectionCertificate.lean",
+    "sha256": "8e8bbf59dda4e8cd9f31f658e88e27550ebea55ef7fe1c1ae55b8ae53f75c45b",
+    "git_blob": "57fcef75f617711a3d29b92b0cc4ec9b8f1b293b",
+    "bytes": 33915,
+    "lines": 792
+  },
+  "integration_extension": {
+    "path": "resume2-large-orbit-transport/TwoProjectionCertificate.inc",
+    "sha256": "9d1a6da196fd088e7711d4bb567d1e2e98ebcb7e33ee0a5219882298037f3d47",
+    "git_blob": "89e6b395b1e214fb1202c319ab52bd3b6eedc443",
+    "bytes": 2956,
+    "lines": 68
+  },
+  "base_source": {
+    "path": "resume2-large-orbit-series/NormalSeriesTupleCertificate.lean",
+    "sha256": "a27b570c4ae822691772e3733d61291d74f0fe256ac285315c4112e34571c240",
+    "git_blob": "9223e7f45ac3e01d82cf9aa26eb32fd51c20417d",
+    "bytes": 14769,
+    "lines": 347
+  },
+  "base_independent_review": {
+    "path": "resume2-large-orbit-series-review/REVIEW.json",
+    "sha256": "c7e6c3605da2718f5e0a7a1bccba014c2b84cc1e33834dd3bd064da207b89e12",
+    "git_blob": "2d4534306bfafdcc25be802dcf4f398dccc43bd2",
+    "bytes": 3881,
+    "lines": 70
+  },
+  "all_19_core_and_3_integration_theorem_bodies_read": true,
+  "all_12_core_and_1_integration_definitions_read": true,
+  "core_new_declarations": {
+    "public_theorems": [
+      "normal_comap_explicit",
+      "normal_inf_explicit",
+      "normal_map_explicit",
+      "map_sup_explicit",
+      "map_closure_conjugates_explicit",
+      "pullback_generation_within",
+      "liftTupleWithin_mem",
+      "liftTupleWithin_map",
+      "pullbackLayerWithin_length",
+      "pullbackLayerWithin_tuple_map",
+      "comap_bot_eq_kernel",
+      "comap_top_eq_top",
+      "generating_tuple_of_kernel_and_quotient_certificates",
+      "rangeRestrict_kernel_eq",
+      "generating_tuple_of_kernel_and_range_certificates",
+      "inf_comap_map_self",
+      "inf_comap_bot_of_injective_on",
+      "mapLayerSurjective_length",
+      "mapLayerSurjective_tuple"
+    ],
+    "definitions": [
+      "liftTupleWithin",
+      "pullbackLayerWithin",
+      "pullbackCertificateWithin",
+      "pullbackCertificate",
+      "certificateOfKernelAndQuotient",
+      "certificateOfKernelAndRange",
+      "certificateOfInjectiveNormalImage",
+      "mapLayerSurjective",
+      "mapCertificateSurjective",
+      "mapCertificateRange",
+      "mapLayerEquiv",
+      "mapCertificateEquiv"
+    ]
+  },
+  "integration_new_declarations": {
+    "public_theorems": [
+      "kernel_normal_explicit",
+      "second_projection_injective_on_first_kernel",
+      "generating_tuple_of_two_projection_certificates"
+    ],
+    "definitions": [
+      "certificateOfTwoProjectionImages"
+    ]
+  },
+  "corrections_requested": [],
+  "findings": {
+    "normal_comap_intersection_and_surjective_image": "pass",
+    "join_image_identity_proved_with_actual_witnesses": "pass",
+    "ambient_conjugator_surjectivity_retained": "pass",
+    "restricted_tuple_lifts_inside_normal_T": "pass",
+    "generation_within_T_uses_h_inverse_times_g_kernel_difference": "pass",
+    "kernel_absorbed_in_restricted_lower_comap": "pass",
+    "abelian_layer_fields_constructed_not_assumed": "pass",
+    "pullback_certificate_exact_cost_c": "pass",
+    "kernel_and_quotient_cost_b_plus_a": "pass",
+    "actual_range_restriction_and_kernel_equality": "pass",
+    "injective_normal_image_endpoint_reductions": "pass",
+    "image_and_equivalence_transport_actual_entries_exact_cost": "pass",
+    "joint_faithfulness_implies_second_projection_injective_on_first_kernel": "pass",
+    "two_actual_range_certificates_combine_with_exact_cost_a_plus_b": "pass",
+    "ordinary_tuple_only_after_bottom_to_top_assembly": "pass",
+    "zero_cost_empty_tuple_collapsed_image_cases": "pass",
+    "hidden_finite_or_soluble_hypotheses": false,
+    "ordinary_generator_bound_for_arbitrary_proper_normal_subgroups_claimed": false,
+    "quantitative_large_orbit_bound_claimed": false
+  },
+  "byte_and_policy_evidence": {
+    "path": "resume2-large-orbit-transport-review/BYTE_AND_POLICY_CHECK.json",
+    "sha256": "c7861e9b72feb9a1c6201ff0cdb85009b7028c09f2895f2dd7a955a42ec3799e",
+    "git_blob": "120b8054b569f56be85a9f3567ececd948286bc2",
+    "bytes": 9064,
+    "lines": 255
+  },
+  "api_evidence": {
+    "path": "resume2-large-orbit-transport-review/API_EVIDENCE.json",
+    "sha256": "a748cd8c5285c6eaf2e000b6333e5a19e0ad8e69c3c8b44634f30670d89cbfd8",
+    "git_blob": "a7c0a1c8f169d9561b91224802072272b75211c1",
+    "bytes": 1750,
+    "lines": 52
+  },
+  "narrative_review": {
+    "path": "resume2-large-orbit-transport-review/REVIEW.md",
+    "sha256": "9d6997b462ab908dd7c695a5089c0d453ac7329c40ad098f8cfe60fefb8a607a",
+    "git_blob": "bff273f039c658ccccb717934a562121a337be66",
+    "bytes": 18096,
+    "lines": 126
+  },
+  "independent_verifier_script": {
+    "path": "resume2-large-orbit-transport-review/verify_sources.py",
+    "sha256": "cb72ad6c21233daf82a940f86617afad66770940259e490cbcbc091ce4cb7256",
+    "git_blob": "622395736338072bd464ac99527a14c08c32cad7",
+    "bytes": 5798,
+    "lines": 116
+  },
+  "source_modified": false,
+  "existing_requests_modified": false,
+  "compiler_executed": false,
+  "kernel_checked": false,
+  "actual_axiom_reports_observed": false,
+  "official_checker_executed": false,
+  "external_reads": false,
+  "other_project_repository_accessed": false,
+  "remote_mutations": false,
+  "remaining_runtime_checks": [
+    "Dependent indexed certificate induction",
+    "Definitional reduction of transported length and tuple",
+    "Choice witness proof and local let reductions",
+    "Bottom/comap/kernel reductions",
+    "Range subtype and equivalence coercions",
+    "Explicit simplifier and group tactic acceptance",
+    "Actual transitive axiom reports"
+  ],
+  "guard_recommendation": "Guard the thirteen constructive definitions as well as the twenty-two new theorems; endpoint and cost types are part of the critical interface.",
+  "remaining_mathematical_inputs": [
+    "Actual bounded certificates for the image groups and normal-image subgroups",
+    "Quantitative induced-module/layer cost bound",
+    "Faithfulness of actual orbit-recursion projection pairs where instantiated"
+  ]
+}
