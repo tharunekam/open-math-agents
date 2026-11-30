@@ -318,11 +318,25 @@ lemma neighborPairs_card (V : Finset α) (R : α → α → Prop)
       exact hm ⟨uw.1, (mem_product.mp huw).1, uw.2, (mem_product.mp huw).2, hp⟩
     rw [empty, card_empty]
 
+private lemma ordered_paths_by_first (V : Finset α) (R : α → α → Prop) :
+    (orderedLengthTwoPaths V R).card =
+      ∑ v ∈ V, ((V ×ˢ V).filter (fun uw =>
+        R v uw.1 ∧ R v uw.2 ∧ uw.1 ≠ uw.2 ∧ ¬ R uw.1 uw.2)).card := by
+  unfold orderedLengthTwoPaths
+  simp only [card_filter, sum_product]
+
+private lemma ordered_paths_by_pair (V : Finset α) (R : α → α → Prop) :
+    (orderedLengthTwoPaths V R).card =
+      ∑ uw ∈ V ×ˢ V, (V.filter (fun v =>
+        R v uw.1 ∧ R v uw.2 ∧ uw.1 ≠ uw.2 ∧ ¬ R uw.1 uw.2)).card := by
+  rw [ordered_paths_by_first]
+  simp only [card_filter]
+  exact sum_comm
+
 theorem paths_by_middle (V : Finset α) (R : α → α → Prop)
     (symm : (∀ ⦃u v⦄, R u v → R v u)) (cap : ∀ v ∈ V, (neighbors V R v).card ≤ 2) :
     (orderedLengthTwoPaths V R).card = 2 * (middleVertices V R).card := by
-  unfold orderedLengthTwoPaths
-  rw [card_filter_product]
+  rw [ordered_paths_by_first]
   calc
     _ = ∑ v ∈ V, (neighborPairs V R v).card := by
       apply sum_congr rfl
@@ -366,8 +380,14 @@ theorem paths_by_endpoints (V : Finset α) (R : α → α → Prop)
           exact ⟨hv, symm huv, symm hwv, guard.1, guard.2⟩
       rw [hfilter]
       have hw : uw ∈ twoStepPairs V R ↔ 0 < (commonNeighbors V R uw.1 uw.2).card := by
-        simp only [twoStepPairs, mem_filter, TwoStep, huw, guard.1, guard.2, true_and]
-        exact (common_pos_iff V R uw.1 uw.2).symm
+        have hm : uw ∈ twoStepPairs V R ↔
+            uw ∈ V ×ˢ V ∧ TwoStep V R uw.1 uw.2 := mem_filter
+        rw [hm]
+        constructor
+        · intro h
+          exact (common_pos_iff V R uw.1 uw.2).mpr h.2.2.2
+        · intro h
+          exact ⟨huw, guard.1, guard.2, (common_pos_iff V R uw.1 uw.2).mp h⟩
       have hb : uw ∈ doubleCommonPairs V R ↔
           (commonNeighbors V R uw.1 uw.2).card = 2 := by
         simp only [doubleCommonPairs, mem_filter, hw]
@@ -387,8 +407,7 @@ theorem paths_by_endpoints (V : Finset α) (R : α → α → Prop)
         exact guard ⟨h'.1, h'.2.1⟩
       have hb : uw ∉ doubleCommonPairs V R := fun h => hw (mem_filter.mp h).1
       rw [empty, card_empty, if_neg hw, if_neg hb]
-  unfold orderedLengthTwoPaths
-  rw [card_filter_product, exchange V (V ×ˢ V)]
+  rw [ordered_paths_by_pair]
   calc
     _ = ∑ uw ∈ V ×ˢ V, ((if uw ∈ twoStepPairs V R then 1 else 0) +
         (if uw ∈ doubleCommonPairs V R then 1 else 0)) := sum_congr rfl per
@@ -1158,7 +1177,8 @@ theorem vertex_bound_with_graph_slack (X : Finset α) (c : Finset α → ℝ) (h
   rw [sum_congr rfl hN] at s1
   have row_agrees (g : Finset α) : W g = WRow X c a g := by
     ext z
-    simp only [W, N, WRow, hG, vertexTriangles, mem_filter, mem_erase, Adj]
+    constructor <;> intro hz <;>
+      exact mem_filter.mpr ⟨(mem_filter.mp hz).1, (mem_filter.mp hz).2⟩
   have partners : (∑ g ∈ G, (Eg g).card) +
       (∑ g ∈ vertexTriangles X a, (WRow X c a g).card) +
       adjacencyMass X c a ≤ vertexNeighborMass X c a := by
@@ -2655,31 +2675,28 @@ theorem pairCount_eq_source_fiber (X Q : Finset α) (col : Finset α → ℝ)
   simpa only [W08CollisionFibers.facePairs] using
     equalPairs_card_transport (Q.powersetCard 3) col (faceEquiv Q hQ4)
 
-/- The actual erasure enumeration satisfies geometric three-face closure.
-Reverse the four chosen vertices to match the existing faceColors order. -/
-set_option maxHeartbeats 800000 in
-theorem fourColors_noThreeOne (X : Finset ℝ²)
-    (gp : InGeneralPosition (X : Set ℝ²))
-    (col : Finset ℝ² → ℝ)
+private theorem fourColors_eq_omissions (Q : Finset α) (col : Finset α → ℝ)
+    (hQ : Q.card = 4) : fourColors Q col =
+      fun i => col (Q.erase (vertexEquiv Q hQ i).val) := by
+  funext i
+  rw [fourColors, dif_pos hQ, faceEquiv_val]
+
+/- An abstract enumeration keeps the geometric proof independent of the
+implementation of the equivalence that chose the four vertices. -/
+private theorem noThreeOne_omissions (X Q : Finset ℝ²)
+    (gp : InGeneralPosition (X : Set ℝ²)) (col : Finset ℝ² → ℝ)
     (track : ∀ T ⊆ X, T.card = 3 → ∀ r,
       col T = r ↔ OnCircleOfRadius T r)
-    (Q : Finset ℝ²) (hQ : Q ∈ X.powersetCard 4) :
-    W08FourFaces.NoThreeOne (fourColors Q col) := by
+    (hQX : Q ⊆ X) (v : Fin 4 → ℝ²) (vinj : Function.Injective v)
+    (henum : Q = {v 0, v 1, v 2, v 3}) :
+    W08FourFaces.NoThreeOne (fun i => col (Q.erase (v i))) := by
   classical
-  obtain ⟨hQX, hQ4⟩ := mem_powersetCard.mp hQ
-  let v : Fin 4 → ℝ² := fun i => (vertexEquiv Q hQ4 i).val
-  have vinj : Function.Injective v := by
-    intro i j hij
-    apply (vertexEquiv Q hQ4).injective
-    exact Subtype.ext hij
   have n01 : v 0 ≠ v 1 := fun h => (by decide : (0 : Fin 4) ≠ 1) (vinj h)
   have n02 : v 0 ≠ v 2 := fun h => (by decide : (0 : Fin 4) ≠ 2) (vinj h)
   have n03 : v 0 ≠ v 3 := fun h => (by decide : (0 : Fin 4) ≠ 3) (vinj h)
   have n12 : v 1 ≠ v 2 := fun h => (by decide : (1 : Fin 4) ≠ 2) (vinj h)
   have n13 : v 1 ≠ v 3 := fun h => (by decide : (1 : Fin 4) ≠ 3) (vinj h)
   have n23 : v 2 ≠ v 3 := fun h => (by decide : (2 : Fin 4) ≠ 3) (vinj h)
-  have henum : Q = {v 0, v 1, v 2, v 3} := by
-    simpa only [v] using vertex_enumeration Q hQ4
   have hrev : ({v 3, v 2, v 1, v 0} : Finset ℝ²) = Q := by
     rw [henum]
     ext x
@@ -2716,19 +2733,30 @@ theorem fourColors_noThreeOne (X : Finset ℝ²)
     (fun x => by rw [hpoint]; tauto)
   have e3 := erase_spec (v 3) (v 2) (v 1) (v 0) n23.symm n13.symm n03.symm
     (fun x => by rw [hpoint]; tauto)
-  have hcolors : fourColors Q col =
+  have hcolors : (fun i => col (Q.erase (v i))) =
       W08GeometricFaces.faceColors col (v 3) (v 2) (v 1) (v 0) := by
     funext i
-    rw [fourColors, dif_pos hQ4]
-    change col (Q.erase (v i)) =
-      W08GeometricFaces.faceColors col (v 3) (v 2) (v 1) (v 0) i
     fin_cases i
     · exact congrArg col e0
     · exact congrArg col e1
     · exact congrArg col e2
     · exact congrArg col e3
-  rw [hcolors]
-  exact hclosed
+  exact Eq.mpr (congrArg (fun f : Fin 4 → ℝ => W08FourFaces.NoThreeOne f) hcolors) hclosed
+
+theorem fourColors_noThreeOne (X : Finset ℝ²)
+    (gp : InGeneralPosition (X : Set ℝ²))
+    (col : Finset ℝ² → ℝ)
+    (track : ∀ T ⊆ X, T.card = 3 → ∀ r,
+      col T = r ↔ OnCircleOfRadius T r)
+    (Q : Finset ℝ²) (hQ : Q ∈ X.powersetCard 4) :
+    W08FourFaces.NoThreeOne (fourColors Q col) := by
+  classical
+  obtain ⟨hQX, hQ4⟩ := mem_powersetCard.mp hQ
+  have vinj : Function.Injective (fun i : Fin 4 => (vertexEquiv Q hQ4 i).val) :=
+    Subtype.val_injective.comp (vertexEquiv Q hQ4).injective
+  exact Eq.mpr (congrArg (fun f : Fin 4 → ℝ => W08FourFaces.NoThreeOne f)
+    (fourColors_eq_omissions Q col hQ4))
+    (noThreeOne_omissions X Q gp col track hQX _ vinj (vertex_enumeration Q hQ4))
 
 /-- The exact global geometric collision identity and the source d3=d4 set equality.
 
