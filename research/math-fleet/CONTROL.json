@@ -11,14 +11,6 @@
   },
   "events": [
     {
-      "at": "2026-11-30T03:27:07.079000Z",
-      "op": "heartbeat",
-      "revision": 70,
-      "run_id": "w03-controller-recovery-b73ab03b-0cbc-46c8-8971-75ac4001f005",
-      "target": null,
-      "worker": "w03"
-    },
-    {
       "at": "2026-11-30T03:27:45.781381Z",
       "op": "take",
       "revision": 71,
@@ -809,9 +801,17 @@
       "run_id": "w08-continue-solve-e6371607-9797-40fa-9bd8-c73fe52e2b8c",
       "target": "Erdos850.erdos_850.R1.H1",
       "worker": "w08"
+    },
+    {
+      "at": "2026-11-30T04:46:21.339959Z",
+      "op": "take",
+      "revision": 170,
+      "run_id": "w08-continue-solve-e6371607-9797-40fa-9bd8-c73fe52e2b8c",
+      "target": "oeis-a279931.R1.H1",
+      "worker": "w08"
     }
   ],
-  "revision": 169,
+  "revision": 170,
   "schema_version": 1,
   "targets": {
     "Erdos1013.erdos_1013.parts.ii.R2.H1": {
@@ -1377,6 +1377,21 @@
         "updated_at": "2026-11-30T03:59:08.563557Z"
       }
     },
+    "oeis-a279931.R1.H1": {
+      "generation": 1,
+      "lease": {
+        "expires_at": "2026-11-30T06:16:21.339959Z",
+        "heartbeat_at": "2026-11-30T04:46:21.339959Z",
+        "run_id": "w08-continue-solve-e6371607-9797-40fa-9bd8-c73fe52e2b8c",
+        "started_at": "2026-11-30T04:22:24.484345Z",
+        "target": "oeis-a279931.R1.H1",
+        "target_generation": 1,
+        "worker": "w08",
+        "worker_generation": 3
+      },
+      "publish_intent": null,
+      "record": null
+    },
     "oeis-a349661.R1.H1": {
       "generation": 2,
       "lease": null,
@@ -1541,7 +1556,7 @@
       }
     }
   },
-  "updated_at": "2026-11-30T04:45:56.898933Z",
+  "updated_at": "2026-11-30T04:46:21.339959Z",
   "upstream_repository": "lefttosolve2/open-math-agents",
   "workers": {
     "w01": {
@@ -1624,11 +1639,11 @@
     "w08": {
       "generation": 3,
       "lease": {
-        "expires_at": "2026-11-30T06:15:43.779437Z",
-        "heartbeat_at": "2026-11-30T04:45:43.779437Z",
+        "expires_at": "2026-11-30T06:16:21.339959Z",
+        "heartbeat_at": "2026-11-30T04:46:21.339959Z",
         "run_id": "w08-continue-solve-e6371607-9797-40fa-9bd8-c73fe52e2b8c",
         "started_at": "2026-11-30T04:22:24.484345Z",
-        "target": null,
+        "target": "oeis-a279931.R1.H1",
         "worker_generation": 3
       }
     },
