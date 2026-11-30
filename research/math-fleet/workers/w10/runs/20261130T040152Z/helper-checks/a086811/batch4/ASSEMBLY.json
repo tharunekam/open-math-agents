@@ -1,0 +1,76 @@
+{
+  "format_version": 1,
+  "status": "candidate_pending_hosted_compilation",
+  "repository_scope": "tharunekam/open-math-agents",
+  "lean_toolchain": "leanprover/lean4:v4.33.1",
+  "mathlib_commit": "0df444a360eaa60ab8c11dca51a86af692955474",
+  "assembly_rule": "exact component bodies, removing only the recorded initial import lines; inert boundary comments and exact new integration tail",
+  "components": [
+    {
+      "path": "components/NumeratorParity.lean",
+      "sha256": "44306482ba58d14bfb3bcf8a6d486d31a05724aa29431513c5ce49a4a5f96099",
+      "removed_prefix": "import Mathlib\n",
+      "provenance": {
+        "repository": "tharunekam/open-math-agents",
+        "commit": "76832232e27253ea54cd995d2ff755c3cce954f0",
+        "path": "research/math-fleet/workers/w10/runs/20261130T040152Z/helper-checks/a086811/batch3/NumeratorParity.lean",
+        "git_blob": "db94eb82fecd4efbc9f8f89ce383ff6318775cff",
+        "component": "frozen generic numerator parity assembly",
+        "hosted_run": "46353869883",
+        "verified_declarations": 2,
+        "verified_guards": 2
+      },
+      "original_bytes": 32431,
+      "original_git_blob": "db94eb82fecd4efbc9f8f89ce383ff6318775cff",
+      "removed_prefix_bytes": 15,
+      "body_sha256": "8bfe47d0fca59c0e9b94faff3e1454625dc5bbf305978aa69b9dd68a0b38b3b0",
+      "body_bytes": 32416,
+      "assembled_byte_start": 274,
+      "assembled_byte_end_exclusive": 32690,
+      "assembled_first_line": 8
+    },
+    {
+      "path": "components/WeightedNormalization.lean",
+      "sha256": "62a40cba9f5d79e0a378d2a3d2d0832dbdd0054a9ded977d9f8a7947f2035344",
+      "removed_prefix": "import ParityPairing\n",
+      "provenance": {
+        "repository": "tharunekam/open-math-agents",
+        "commit": "2583a5cb595a4aa72bcc63b60e528b33b7771fe8",
+        "path": "research/math-fleet/workers/w07/verification/WeightedNormalization.lean",
+        "git_blob": "1b027e6c4c3b5e5211b68415592bf1b8413f1df2",
+        "reuse": "all bytes after the single local import line"
+      },
+      "original_bytes": 3779,
+      "original_git_blob": "1b027e6c4c3b5e5211b68415592bf1b8413f1df2",
+      "removed_prefix_bytes": 21,
+      "body_sha256": "4e2687e16a2688d8cd5041d443b57ec363cc89b7e352429084f6e8237d4be14e",
+      "body_bytes": 3758,
+      "assembled_byte_start": 32808,
+      "assembled_byte_end_exclusive": 36566,
+      "assembled_first_line": 753
+    }
+  ],
+  "tail": {
+    "path": "RationalIntegrationTail.lean",
+    "sha256": "4a0ccb72942339cc34bd676a05a542877cee6f2bc3734aa3605fde9b5cf7664e",
+    "bytes": 2832,
+    "assembled_byte_start": 36670,
+    "assembled_byte_end_exclusive": 39502,
+    "assembled_first_line": 852
+  },
+  "source": {
+    "path": "RationalIntegrality.lean",
+    "sha256": "5a9509f526f5110e602be360a1869a9980063724f6129a5b03b624bf4d708cb9",
+    "bytes": 39543,
+    "lines": 911
+  },
+  "guards": {
+    "path": "RationalIntegrality.guard.lean",
+    "sha256": "5fc3819f0557893d013b246f2851d306fddd1ee6a6ca8e485b427da423fcab85"
+  },
+  "declarations": {
+    "path": "RationalIntegrality.declarations.json",
+    "sha256": "dff88b3662456d82a39fb01557e6fc89db2b61919a6e1ba34ef1e1765b335bad",
+    "count": 3
+  }
+}

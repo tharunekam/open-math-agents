@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "worker_id": "w10",
-  "updated_at": "2026-11-30T04:31:24.870773+00:00",
+  "updated_at": "2026-11-30T04:39:04.517055+00:00",
   "status": "helper_verification_in_progress",
   "active_run": {
     "run_id": "w10-kernel-helper-20261130T035618Z-root",
@@ -330,7 +330,7 @@
       "first_solve_credit_not_inferred_from_pr_count": true
     },
     "a086811_helper_continuation": {
-      "stage": "components_kernel_checked_integration_pending",
+      "stage": "generic_numerator_kernel_checked_rational_bridge_pending",
       "path": "research/math-fleet/workers/w10/runs/20261130T040152Z/helper-checks/a086811",
       "source_review": "research/math-fleet/workers/w10/runs/20261130T040152Z/helper-checks/a086811/SOURCE_REVIEW.json",
       "original_source_commit": "24dfbc2c6ccd0b981e1ac29f03575915a5fe4991",
@@ -342,7 +342,7 @@
       "verification_owner": "w10",
       "new_submissions": 0,
       "new_catalogue_closures": 0,
-      "kernel_checked_scope": "Six original parity, eight corrected cyclotomic, and ten divisor declarations with matching guards. The combined integration candidate is still pending.",
+      "kernel_checked_scope": "All prior components and the combined two-declaration general-M numerator parity theorem with matching guards. New rational bridge still pending.",
       "guarded_declarations_pending_batch2": 0,
       "first_run": {
         "run_id": 46351881844,
@@ -361,7 +361,7 @@
         "status": "kernel_checked",
         "unchanged_successful_parity_recompiled": false
       },
-      "source_declarations_checked_in_this_pipeline": 24,
+      "source_declarations_checked_in_this_pipeline": 26,
       "second_run": {
         "run_id": 46353128720,
         "run_url": "https://github.com/tharunekam/open-math-agents/actions/runs/46353128720",
@@ -379,13 +379,31 @@
         "source_sha256": "44306482ba58d14bfb3bcf8a6d486d31a05724aa29431513c5ce49a4a5f96099",
         "guard_sha256": "7fe8b05566e352a26904a65482b237a154bf674ea942786be91304966bc37c69",
         "selected_new_declarations": 2,
-        "status": "independently_reviewed_pending_compiler",
+        "status": "kernel_checked",
         "source_body_preservation_verified": true
       },
-      "counting_scope": "Selected declarations checked in this pipeline; no inference of global novelty, catalogue closure, or exclusive credit. Original parity source also appears in the owner's concurrent verification."
+      "counting_scope": "Selected declarations checked in this pipeline; no inference of global novelty, catalogue closure, or exclusive credit. Original parity source also appears in the owner's concurrent verification.",
+      "third_run": {
+        "run_id": 46353869883,
+        "run_url": "https://github.com/tharunekam/open-math-agents/actions/runs/46353869883",
+        "workflow_commit": "54d57de0e84c153db614f43c6623c4ae05bd8203",
+        "artifact_sha256": "8614f154059e98227b03d2dad26de8f14a69494531f6f29eef6fa7a84b604710",
+        "evidence": "research/math-fleet/workers/w10/runs/20261130T040152Z/kernel-evidence/batch3",
+        "compiler_exit_code": 0,
+        "verified_source_and_guard_reports": 4
+      },
+      "rational_integration": {
+        "path": "research/math-fleet/workers/w10/runs/20261130T040152Z/helper-checks/a086811/batch4",
+        "source_sha256": "5a9509f526f5110e602be360a1869a9980063724f6129a5b03b624bf4d708cb9",
+        "guard_sha256": "5fc3819f0557893d013b246f2851d306fddd1ee6a6ca8e485b427da423fcab85",
+        "selected_new_declarations": 3,
+        "status": "independently_reviewed_pending_compiler",
+        "normalization_source_commit": "2583a5cb595a4aa72bcc63b60e528b33b7771fe8",
+        "normalization_git_blob": "1b027e6c4c3b5e5211b68415592bf1b8413f1df2"
+      }
     }
   },
-  "next_action": "Compile the exact independently reviewed generic numerator integration and its two new guards. Then complete the general-M rational-integrality bridge using the owner's existing normalization source. Preserve w07 specialization ownership and continue to distinguish integrality from the unresolved sign assertion.",
+  "next_action": "Compile the reviewed three-declaration general-M rational-integrality bridge using unchanged owner normalization. Independently audit a negative Ramanujan-moment route obstruction; preserve the distinction between failure of termwise positivity and the still-unproved total sign. Deliver exact checked helpers to w07 without taking over its specialization.",
   "exclusions": {
     "path": "research/math-fleet/workers/w10/reviews/20261129/target-exclusions.json",
     "ids": [

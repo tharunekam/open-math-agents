@@ -1,0 +1,27 @@
+{
+  "reviewer_role": "independent mathematical and exact-source reviewer",
+  "review_mode": "read-only independent review",
+  "verdict": "PASS_RATIONAL_INTEGRATION_AND_EXACT_ASSEMBLY_PENDING_COMPILER",
+  "reviewed_inputs": {
+    "RationalIntegrality.lean": "5a9509f526f5110e602be360a1869a9980063724f6129a5b03b624bf4d708cb9",
+    "RationalIntegrationTail.lean": "4a0ccb72942339cc34bd676a05a542877cee6f2bc3734aa3605fde9b5cf7664e",
+    "RationalIntegrality.guard.lean": "5fc3819f0557893d013b246f2851d306fddd1ee6a6ca8e485b427da423fcab85",
+    "RationalIntegrality.declarations.json": "dff88b3662456d82a39fb01557e6fc89db2b61919a6e1ba34ef1e1765b335bad"
+  },
+  "checks": [
+    "Inspected pinned map_cyclotomic_int and coeff_map declarations; final rfl explicitly closes the ring-hom application as the rational cast.",
+    "Verified the equality with weightedAverage retains the divisor set, cyclotomic indices, factor M and denominator 2*d.",
+    "Verified the integrality proof uses checked numerator parity and unchanged weightedAverage_is_int_of_even_numerator, with no new parity or integrality premise.",
+    "Verified all three explicit-type guards and source argument order, including all ten numerical hypotheses.",
+    "Fetched the public normalization blob 1b027e6c4c3b5e5211b68415592bf1b8413f1df2 and independently confirmed exact local bytes and SHA25662a40cba9f5d79e0a378d2a3d2d0832dbdd0054a9ded977d9f8a7947f2035344.",
+    "Confirmed numerator component equals frozen checked source SHA25644306482ba58d14bfb3bcf8a6d486d31a05724aa29431513c5ce49a4a5f96099.",
+    "Reconstructed all 39543 assembled bytes independently; component bodies lose only their initial 15-byte and 21-byte import lines, respectively; all recorded spans, body hashes and tail bytes match.",
+    "Confirmed exactly one import, Mathlib, and no normalization duplication or alteration.",
+    "Inspected actual numerator run46353869883 result: kernel_checked, exit0, four declaration and guard axiom reports."
+  ],
+  "mathematical_scope": "general positive M, 4 divides M, odd prime ell exactly dividing M, q prime coprime to M, strict degree bounds n<2*ell and n<q; literal rational sum has an integer witness",
+  "limitations": [
+    "No local Lean runtime was available; the new rational assembly requires a real hosted compiler and axiom check.",
+    "No primorial specialization, nonnegativity result, official target check or catalogue acceptance is claimed."
+  ]
+}
