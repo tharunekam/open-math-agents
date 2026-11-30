@@ -1,8 +1,8 @@
 {
   "schema_version": 1,
   "worker_id": "w09",
-  "updated_at": "2026-11-30T06:30:20.168006Z",
-  "status": "canonical_affine_family_and_minimal_block_reviewed_structural_request_ready",
+  "updated_at": "2026-11-30T06:56:39.050275Z",
+  "status": "actual_orbit_family_written_relative_generator_certificates_in_review",
   "active_run": {
     "run_id": "w09-resume-proof-1796010856475",
     "worker_generation": 3
@@ -123,7 +123,7 @@
       ],
       "complete_evidence": "research/math-fleet/workers/w09/runs/20261130T035545Z/resume2-a350860/verification/COMPLETE.json"
     },
-    "resume2_latest_milestone": "research/math-fleet/workers/w09/runs/20261130T035545Z/MILESTONE_10.json",
+    "resume2_latest_milestone": "research/math-fleet/workers/w09/runs/20261130T035545Z/MILESTONE_11.json",
     "resume2_helper_queue": {
       "created_at": "2026-11-30T04:41:21Z",
       "repository": "tharunekam/open-math-agents",
@@ -312,9 +312,44 @@
       "new_public_theorems": 18,
       "result": "Existence of a minimal non-diagonal invariant relation, actual primitive nontrivial soluble base, transitive soluble quotient, positive quotient of strictly smaller degree, exact degree product.",
       "kernel_checked": false
+    },
+    "resume2_verification_requests": [
+      {
+        "pr": 17,
+        "head": "1f9c4568cba8baeca7624f380063a4822137dc40",
+        "sha256": "4ac503295b4aa3c91bc66b24b78b1046ff3cb69acd6f55a161ae50a0b6e43999",
+        "pairs": 56,
+        "required_reports": 112
+      },
+      {
+        "pr": 26,
+        "head": "95c123c171c01a23a9c2e81ce28a920187d44e58",
+        "sha256": "c7460606bc59377efcd0c474114095d6262da53cf8c68ebf142b1f0f65e9be2e",
+        "pairs": 58,
+        "required_reports": 116
+      }
+    ],
+    "resume2_labelled_index": {
+      "source_sha256": "84511bd355807e963c058342fc5517efd757ededdb12f1700cf8774a78a4b3d3",
+      "review_sha256": "3850c4e684734d01d45c77193c9e9e3429c0616127996fd046cab1df9328244d",
+      "result": "Concrete partition/fiber-container/fiber-permutation index bounded by n^n*n!*2^(65*n), with index cardinal one at degree zero.",
+      "independently_source_reviewed": true,
+      "kernel_checked": false
+    },
+    "resume2_actual_labelled_family": {
+      "source_sha256": "7eacdf8cb79441ead7d62f02d950bd86ab5f39074ee97ed4bb045d0a45caaafd",
+      "result": "Actual universal soluble container family with the counted index and exact preservation of each covered subgroup actual orbit relation.",
+      "review": "independent_review_in_progress",
+      "kernel_checked": false
+    },
+    "resume2_large_orbit_normal_series": {
+      "source_sha256": "a27b570c4ae822691772e3733d61291d74f0fe256ac285315c4112e34571c240",
+      "result": "Finite normal-series certificates and exact ordinary Fin-tuple concatenation/augmentation, including kernel plus image tuple assembly.",
+      "review": "pending",
+      "kernel_checked": false
     }
   },
-  "next_action": "Queue the independently reviewed 58-pair structural request as a request-only proposal to the refreshed live w10 base and continue PR17 through the unchanged verifier. Finish actual recursive transitive coverage; independently review the iterative builder and actual orbit-product construction. Assemble labelled orbit counts and the small/large support transfer. Resolve the precise large-orbit ordinary generating-tuple theorem, including its relative-generation issue. New structural sources remain uncompiled and the full H2 is open.",
+  "next_action": "Continue the independently reviewed actual-container/counting chain through the unchanged pinned verifier via PR17 and PR26; neither request has an observed run. Independently review the frozen actual labelled-family and finite normal-series sources, finish small/large support splitting and counting, and resolve the deep induced-module certificate cost bound. Preserve ordinary-generation versus normal-generation distinctions and exact actual orbit conditions. Full target H2 remains open; source review is not kernel validation.",
   "previous_next_action": "Check existing PR121408 only for changed exact-head CI/disposition; both reduction hypotheses already merged. Share review of pending PR116397 H1 with w01, without exact claim or competing submission. Check live catalog and current proof files before choosing a distinct eligible w09-owned sequence obligation. Restore pinned Lean under runtime lock when network/runtime becomes available. Do not repeat finite audit or Shiu reduction.",
   "last_run": {
     "run_id": "w09-independent-counting-review-1796009082671",

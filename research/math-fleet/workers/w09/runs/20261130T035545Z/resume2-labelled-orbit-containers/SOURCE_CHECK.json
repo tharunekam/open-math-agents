@@ -1,0 +1,84 @@
+{
+  "status": "candidate written; no Lean runtime used",
+  "adapter_sha256": "e56a51a15f49fe7b4b234144450a0b0733100d151a8c20820f0b756f2af2afcf",
+  "sources": [
+    {
+      "role": "new_extension",
+      "path": "resume2-labelled-orbit-containers/LabelledOrbitContainers.inc",
+      "sha256": "d6e479b8bd4c02bb45a9d50dd0db0cb38a8dc471d499e2d3e8c0109d77e6c181",
+      "bytes": 12407,
+      "lines": 267,
+      "policy": "pass lexical policy; extension checked with import Mathlib prefix",
+      "counts": {
+        "public_theorems": 18,
+        "private_theorems": 0,
+        "definitions": 4,
+        "abbreviations": 1,
+        "instances": 1
+      }
+    },
+    {
+      "role": "complete_bundle",
+      "path": "resume2-labelled-orbit-containers/LabelledOrbitContainers.lean",
+      "sha256": "7eacdf8cb79441ead7d62f02d950bd86ab5f39074ee97ed4bb045d0a45caaafd",
+      "bytes": 184240,
+      "lines": 4536,
+      "policy": "pass lexical source policy",
+      "counts": {
+        "public_theorems": 252,
+        "private_theorems": 6,
+        "definitions": 88,
+        "abbreviations": 16,
+        "instances": 20
+      }
+    }
+  ],
+  "exact_inputs": [
+    {
+      "role": "count_bundle",
+      "path": "resume2-labelled-orbit-count/LabelledOrbitFamilyCount.lean",
+      "sha256": "84511bd355807e963c058342fc5517efd757ededdb12f1700cf8774a78a4b3d3",
+      "bytes": 161229,
+      "normalized_body_sha256": "aab64ef25c0e0be66ef2a299883a380b7ae31ff97b0ab20a2610ecbea984cfc0",
+      "normalized_body_occurrences_in_bundle": 1
+    },
+    {
+      "role": "orbit_product_extension",
+      "path": "resume2-orbit-assembly/OrbitProductExtension.lean",
+      "sha256": "5c61433d52f952ae3eb0e03ccfa5e6eb9870d1b0ba162d3ecdce63af32786977",
+      "bytes": 5473,
+      "normalized_body_sha256": "72a43437ef9a9de4f34865c0bd6233f8b522dd35b1b49a9a4154d53f91221dc2",
+      "normalized_body_occurrences_in_bundle": 1
+    },
+    {
+      "role": "actual_orbit_coordinates_extension",
+      "path": "resume2-orbit-assembly/ActualOrbitCoordinatesExtension.lean",
+      "sha256": "242c6585311b968f9c7f1a397a8ed9d38230900c95192bd7e33c54f9aa2fd79a",
+      "bytes": 5131,
+      "normalized_body_sha256": "f03ffe40c941bcb2c6fab4bf0d288f295efbe43e1c954e652344cb8e62181668",
+      "normalized_body_occurrences_in_bundle": 1
+    }
+  ],
+  "frozen_current_requests": [
+    {
+      "path": "resume2-container-request/request.json",
+      "sha256": "4ac503295b4aa3c91bc66b24b78b1046ff3cb69acd6f55a161ae50a0b6e43999",
+      "unchanged": true
+    },
+    {
+      "path": "resume2-structural-request/request.json",
+      "sha256": "c7460606bc59377efcd0c474114095d6262da53cf8c68ebf142b1f0f65e9be2e",
+      "unchanged": true
+    }
+  ],
+  "limits": {
+    "source_bytes_limit": 262144,
+    "complete_bundle_within_byte_limit": true,
+    "no_request_created": true
+  },
+  "limitations": [
+    "No compiler, kernel, or actual axiom reports.",
+    "The concrete counting dependency is separately under independent review.",
+    "This source is a constructed family and coverage candidate, not an accepted target solution."
+  ]
+}

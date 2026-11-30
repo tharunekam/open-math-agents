@@ -1,0 +1,62 @@
+{
+  "schema_version": 1,
+  "repository": "tharunekam/open-math-agents",
+  "reviewer": "/root",
+  "author": "/root/counting_formalization",
+  "independent_for_new_extension": true,
+  "reviewed_at": "2026-11-30T06:49:13.357675+00:00",
+  "verdict": "pass_mathematical_and_source_review_only",
+  "source": {
+    "path": "resume2-labelled-orbit-count/LabelledOrbitFamilyCount.lean",
+    "sha256": "84511bd355807e963c058342fc5517efd757ededdb12f1700cf8774a78a4b3d3",
+    "bytes": 161229
+  },
+  "extension": {
+    "path": "resume2-labelled-orbit-count/LabelledOrbitFamilyCount.inc",
+    "sha256": "de0695e4ed565834273d9490020e7e8240df83324696b677604d56e8bf5f5d94",
+    "new_public_theorems": [
+      "totalEquiv_apply",
+      "totalEquiv_symm_apply",
+      "total_card",
+      "fiber_card_pos",
+      "sum_fiber_cards",
+      "prod_le_two_pow_weighted_sum",
+      "card_container_choices_le",
+      "card_permutation_choices_le",
+      "card_local_index_le",
+      "card_index_le",
+      "singleton_fiber_choice",
+      "card_index_zero",
+      "card_constructed_family_le"
+    ]
+  },
+  "all_new_bodies_and_instance_proofs_read": true,
+  "corrections_requested": [],
+  "checks": {
+    "actual_quotient_fibers": "pass",
+    "finite_and_nonempty_fiber_instances": "pass",
+    "totalEquiv_and_degree_sum": "pass_including_degree_zero",
+    "fixed_fiber_labels_not_counted_as_choices": "pass",
+    "product_count_induction": "pass",
+    "actual_finite_dependent_container_index": "pass",
+    "singleton_fibers_use_proved_degree_one_index": "pass",
+    "independent_fiber_permutations_bound_by_factorial": "pass",
+    "Sigma_over_actual_setoids_count": "pass",
+    "degree_zero_index_and_exact_card_one": "pass",
+    "range_image_count": "pass"
+  },
+  "exact_independent_assembly": true,
+  "inherited_source_bodies_once": true,
+  "source_policy": "pass_unchanged_adapter",
+  "compiler_executed": false,
+  "kernel_checked": false,
+  "actual_axiom_reports_observed": false,
+  "scope_boundary": "This proves the size of a concrete index and an arbitrary builder image; the actual soluble containing groups and exact-orbit coverage are a separate construction.",
+  "remaining_elaboration": [
+    "dependent Pi card rewrite with chosen Fintype instances",
+    "Finset product and sum normalization",
+    "quotient finite and instance inference",
+    "empty dependent-function construction"
+  ],
+  "independence_boundary": "Root authored an inherited canonical-affine component; the new thirteen-theorem labelled-count extension is authored by counting_formalization and independently reviewed here."
+}

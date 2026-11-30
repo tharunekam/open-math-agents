@@ -1,0 +1,125 @@
+{
+  "verdict": "pass_ordinary_mathematics_and_source_review_only",
+  "reviewer": "/root/repository_scope_audit",
+  "new_source_author": "/root",
+  "scope": "All 17 new theorem bodies, 9 new definitions, 2 abbreviations, exact dependency-interface use, and complete bundle assembly; inherited 32 theorem bodies are hash checked rather than claimed freshly reviewed in full.",
+  "bundle": {
+    "path": "resume2-orbit-assembly/ActualOrbitProduct.lean",
+    "sha256": "aad997a7183eeb10858b8b5fad0e027c31a07e8bd180030588444a88fe9f5f26",
+    "git_blob": "2ab981dbeaaec8afa86f11c0ae61455a695e7b66",
+    "bytes": 30686,
+    "lines": 826
+  },
+  "extensions": [
+    {
+      "path": "resume2-orbit-assembly/OrbitProductExtension.lean",
+      "sha256": "5c61433d52f952ae3eb0e03ccfa5e6eb9870d1b0ba162d3ecdce63af32786977",
+      "git_blob": "7150e0a65a68075ac143fa84f0ad4de0b811fdf3",
+      "bytes": 5473,
+      "lines": 161,
+      "counts": {
+        "public_theorems": 7,
+        "private_theorems": 0,
+        "definitions": 3,
+        "abbreviations": 0
+      },
+      "public_names": [
+        "fin_pi_isSolvable",
+        "finite_pi_isSolvable",
+        "fiberHom_injective",
+        "mem_productContainer",
+        "productOnto_surjective",
+        "productContainer_isSolvable",
+        "productContainer_orbit_iff"
+      ]
+    },
+    {
+      "path": "resume2-orbit-assembly/ActualOrbitCoordinatesExtension.lean",
+      "sha256": "242c6585311b968f9c7f1a397a8ed9d38230900c95192bd7e33c54f9aa2fd79a",
+      "git_blob": "d4b4a231540c6465f6e583b88fa7c098c944c532",
+      "bytes": 5131,
+      "lines": 138,
+      "counts": {
+        "public_theorems": 10,
+        "private_theorems": 0,
+        "definitions": 6,
+        "abbreviations": 2
+      },
+      "public_names": [
+        "orbitFiber_nonempty",
+        "card_orbit_fibers",
+        "orbitImageOnto_surjective",
+        "orbitImage_isSolvable",
+        "orbitImage_transitive",
+        "orbitCoordinates_intertwines",
+        "covered_by_orbit_product",
+        "covered_by_actual_orbit_images",
+        "actual_orbit_product_isSolvable",
+        "actual_orbit_product_orbit_iff"
+      ]
+    }
+  ],
+  "inputs_json": {
+    "path": "resume2-orbit-assembly/INPUTS.json",
+    "sha256": "2e29d79c22443dc5136294554147dbad5922e81f150e96fa99bd86cbab8e89fe",
+    "git_blob": "80687155fdd03ba50564eb839f733484720712f2",
+    "bytes": 859,
+    "lines": 25
+  },
+  "source_bytes_modified": false,
+  "corrections_requested": [],
+  "superseded_hashes": [],
+  "findings": {
+    "dependent_finite_product_solvability_derived": true,
+    "head_tail_kernel_range_orientation_correct": true,
+    "faithful_fiber_product_homomorphism": true,
+    "product_membership_exact_and_correctly_oriented": true,
+    "actual_product_orbits_equal_fibers_given_local_transitivity": true,
+    "actual_original_orbit_relation_and_coordinates_constructed": true,
+    "actual_orbit_fibers_nonempty": true,
+    "restricted_images_soluble_from_original_group": true,
+    "restricted_images_transitive_from_actual_orbit_relation": true,
+    "global_coverage_derived_from_local_subgroup_overgroups": true,
+    "actual_orbit_image_product_soluble_for_finite_original_domain": true,
+    "empty_original_domain_supported": true,
+    "bounded_universal_orbit_family_claimed": false
+  },
+  "api_evidence": {
+    "path": "resume2-orbit-assembly-review/API_EVIDENCE.json",
+    "sha256": "d26711e6b128e1e91bac5d4662361d4ac98ceceeb8c03fb0a5b91ad8a80f1a29",
+    "bytes": 1003
+  },
+  "byte_and_policy_evidence": {
+    "path": "resume2-orbit-assembly-review/BYTE_AND_POLICY_CHECK.json",
+    "sha256": "1e5071283751170bd4d61d4bf0b0d09aae4a3d5d2150d1ecf17eac13527af2ed",
+    "bytes": 4379
+  },
+  "narrative_review": {
+    "path": "resume2-orbit-assembly-review/REVIEW.md",
+    "sha256": "48c4aef4ea2176d8ccf9a38d4168e719c9afeb0f0665f313b2a034f12b98d9f6",
+    "bytes": 14072
+  },
+  "current_official_quotient_finite_instance_checked": true,
+  "pinned_api_compilation_checked": false,
+  "lean_execution": false,
+  "kernel_validation": false,
+  "actual_axiom_audit": false,
+  "project_repository_remote_reads": false,
+  "other_project_repository_reads": false,
+  "official_dependency_documentation_read": true,
+  "remote_mutations": false,
+  "current_verification_requests_modified": false,
+  "remaining_runtime_checks": [
+    "Dependent Fin.cases elaboration",
+    "Dependent index-equivalence simplification",
+    "Quotient finite instance in pinned runtime",
+    "Subgroup range/subtype reductions",
+    "Dependent Function.update simplification",
+    "Imported solvability API signatures"
+  ],
+  "remaining_integration": [
+    "Choose and transport bounded transitive containers on actual orbit fibers",
+    "Universal family over labelled partitions and local choices",
+    "Global cardinal/order estimates and final quantitative H2 composition"
+  ]
+}

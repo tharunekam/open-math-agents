@@ -1,0 +1,125 @@
+{
+  "status": "exact_body_assembly_and_source_policy_pass_no_lean_execution",
+  "bundle": {
+    "path": "resume2-orbit-assembly/ActualOrbitProduct.lean",
+    "sha256": "aad997a7183eeb10858b8b5fad0e027c31a07e8bd180030588444a88fe9f5f26",
+    "git_blob": "2ab981dbeaaec8afa86f11c0ae61455a695e7b66",
+    "bytes": 30686,
+    "lines": 826
+  },
+  "extensions": [
+    {
+      "path": "resume2-orbit-assembly/OrbitProductExtension.lean",
+      "sha256": "5c61433d52f952ae3eb0e03ccfa5e6eb9870d1b0ba162d3ecdce63af32786977",
+      "git_blob": "7150e0a65a68075ac143fa84f0ad4de0b811fdf3",
+      "bytes": 5473,
+      "lines": 161,
+      "counts": {
+        "public_theorems": 7,
+        "private_theorems": 0,
+        "definitions": 3,
+        "abbreviations": 0
+      },
+      "public_names": [
+        "fin_pi_isSolvable",
+        "finite_pi_isSolvable",
+        "fiberHom_injective",
+        "mem_productContainer",
+        "productOnto_surjective",
+        "productContainer_isSolvable",
+        "productContainer_orbit_iff"
+      ]
+    },
+    {
+      "path": "resume2-orbit-assembly/ActualOrbitCoordinatesExtension.lean",
+      "sha256": "242c6585311b968f9c7f1a397a8ed9d38230900c95192bd7e33c54f9aa2fd79a",
+      "git_blob": "d4b4a231540c6465f6e583b88fa7c098c944c532",
+      "bytes": 5131,
+      "lines": 138,
+      "counts": {
+        "public_theorems": 10,
+        "private_theorems": 0,
+        "definitions": 6,
+        "abbreviations": 2
+      },
+      "public_names": [
+        "orbitFiber_nonempty",
+        "card_orbit_fibers",
+        "orbitImageOnto_surjective",
+        "orbitImage_isSolvable",
+        "orbitImage_transitive",
+        "orbitCoordinates_intertwines",
+        "covered_by_orbit_product",
+        "covered_by_actual_orbit_images",
+        "actual_orbit_product_isSolvable",
+        "actual_orbit_product_orbit_iff"
+      ]
+    }
+  ],
+  "inputs_json": {
+    "path": "resume2-orbit-assembly/INPUTS.json",
+    "sha256": "2e29d79c22443dc5136294554147dbad5922e81f150e96fa99bd86cbab8e89fe",
+    "git_blob": "80687155fdd03ba50564eb839f733484720712f2",
+    "bytes": 859,
+    "lines": 25
+  },
+  "inputs": [
+    {
+      "path": "resume2-affine/TranslationNormalizerAffine.lean",
+      "sha256": "5cca41d5871d5747b736d88c438ba663fe787b06e56a03b13c33b308c1787bc4",
+      "git_blob": "c83dc152031c0cf3dc2c82e4ab07e4d591ebbb93",
+      "bytes": 15828,
+      "lines": 417,
+      "body_occurrences": 1,
+      "transform": "remove initial import Mathlib when present and normalize outer whitespace"
+    },
+    {
+      "path": "resume2-counting/LabelledPartitionCount.lean",
+      "sha256": "23fe60aef00f829c01d5b495ce550e08f495e70aeced28cd595e0db1323db2c4",
+      "git_blob": "1720ed280aef87a462a87f8b0627ef734d831260",
+      "bytes": 4266,
+      "lines": 108,
+      "body_occurrences": 1,
+      "transform": "remove initial import Mathlib when present and normalize outer whitespace"
+    },
+    {
+      "path": "resume2-orbit-assembly/OrbitProductExtension.lean",
+      "sha256": "5c61433d52f952ae3eb0e03ccfa5e6eb9870d1b0ba162d3ecdce63af32786977",
+      "git_blob": "7150e0a65a68075ac143fa84f0ad4de0b811fdf3",
+      "bytes": 5473,
+      "lines": 161,
+      "body_occurrences": 1,
+      "transform": "remove initial import Mathlib when present and normalize outer whitespace"
+    },
+    {
+      "path": "resume2-orbit-assembly/ActualOrbitCoordinatesExtension.lean",
+      "sha256": "242c6585311b968f9c7f1a397a8ed9d38230900c95192bd7e33c54f9aa2fd79a",
+      "git_blob": "d4b4a231540c6465f6e583b88fa7c098c944c532",
+      "bytes": 5131,
+      "lines": 138,
+      "body_occurrences": 1,
+      "transform": "remove initial import Mathlib when present and normalize outer whitespace"
+    }
+  ],
+  "entire_bundle_reconstructed_equal": true,
+  "assembly_boundary": "One import Mathlib, two LF between normalized bodies, two LF at file end.",
+  "bundle_counts": {
+    "public_theorems": 49,
+    "private_theorems": 0,
+    "definitions": 25,
+    "abbreviations": 2
+  },
+  "imports": [
+    "Mathlib"
+  ],
+  "adapter_sha256": "e56a51a15f49fe7b4b234144450a0b0733100d151a8c20820f0b756f2af2afcf",
+  "source_policy_pass": true,
+  "source_bytes_changed": false,
+  "superseded_hashes": [],
+  "lean_execution": false,
+  "kernel_validation": false,
+  "actual_axiom_audit": false,
+  "source_repository_remote_reads": false,
+  "official_dependency_documentation_read": true,
+  "remote_mutations": false
+}

@@ -1,0 +1,35 @@
+{
+  "scope": "Only local generated sources for tharunekam/open-math-agents",
+  "inputs": [
+    {
+      "role": "count_bundle",
+      "path": "resume2-labelled-orbit-count/LabelledOrbitFamilyCount.lean",
+      "sha256": "84511bd355807e963c058342fc5517efd757ededdb12f1700cf8774a78a4b3d3",
+      "bytes": 161229,
+      "normalized_body_sha256": "aab64ef25c0e0be66ef2a299883a380b7ae31ff97b0ab20a2610ecbea984cfc0",
+      "normalized_body_occurrences_in_bundle": 1
+    },
+    {
+      "role": "orbit_product_extension",
+      "path": "resume2-orbit-assembly/OrbitProductExtension.lean",
+      "sha256": "5c61433d52f952ae3eb0e03ccfa5e6eb9870d1b0ba162d3ecdce63af32786977",
+      "bytes": 5473,
+      "normalized_body_sha256": "72a43437ef9a9de4f34865c0bd6233f8b522dd35b1b49a9a4154d53f91221dc2",
+      "normalized_body_occurrences_in_bundle": 1
+    },
+    {
+      "role": "actual_orbit_coordinates_extension",
+      "path": "resume2-orbit-assembly/ActualOrbitCoordinatesExtension.lean",
+      "sha256": "242c6585311b968f9c7f1a397a8ed9d38230900c95192bd7e33c54f9aa2fd79a",
+      "bytes": 5131,
+      "normalized_body_sha256": "f03ffe40c941bcb2c6fab4bf0d288f295efbe43e1c954e652344cb8e62181668",
+      "normalized_body_occurrences_in_bundle": 1
+    }
+  ],
+  "new_extension": {
+    "path": "resume2-labelled-orbit-containers/LabelledOrbitContainers.inc",
+    "sha256": "d6e479b8bd4c02bb45a9d50dd0db0cb38a8dc471d499e2d3e8c0109d77e6c181",
+    "bytes": 12407
+  },
+  "assembly": "One import Mathlib, input bodies in listed order then new extension; remove only the count bundle leading import, strip each body outer whitespace, two LF separators, one final LF."
+}

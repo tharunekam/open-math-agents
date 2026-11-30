@@ -1,0 +1,38 @@
+{
+  "schema_version": 1,
+  "repository": "tharunekam/open-math-agents",
+  "reviewer": "/root",
+  "source_author": "/root/live_proof_review",
+  "independent": true,
+  "reviewed_at": "2026-11-30T06:43:36.037674+00:00",
+  "verdict": "pass_two_lemma_mathematical_and_source_review_only",
+  "source": {
+    "path": "resume2-large-orbit-research/AbelianLayerAugmentation.lean",
+    "sha256": "d217a2cf2ece1f4f36cb9a40c48a3e540c09d4fc75748ec0d75b9eabe00b9a07",
+    "bytes": 3119
+  },
+  "theorems": [
+    "LargeOrbitResearch.conjugateRange_subset_of_commutator",
+    "LargeOrbitResearch.abelian_layer_augmentation"
+  ],
+  "all_theorem_bodies_read": true,
+  "mathematical_checks": [
+    "ConjugateRange consists of actual G conjugates of indexed elements.",
+    "Factorization g=h*k and the supplied K commutator bound imply conjugates lie in J via subgroup multiplication and inverse closure.",
+    "Both simplifications preserve noncommutative multiplication order.",
+    "The closure/order argument yields actual ordinary adjunction (H join closure X) join L = top.",
+    "Normality and L<=K are not assumed in the generic lemma; only the precise factorization and commutator consequences needed by the proof are used.",
+    "No finite-generation rank or normal-closure count is substituted for ordinary tuple length."
+  ],
+  "corrections_requested": [],
+  "policy": "pass_unchanged_adapter",
+  "compiler_executed": false,
+  "kernel_checked": false,
+  "actual_axiom_reports_observed": false,
+  "next_required_bridges": [
+    "derive product factorization from normality and H join K = top",
+    "iterate an explicit finite normal-series certificate",
+    "form a finite ordinary tuple with exact total length",
+    "prove required induced-submodule bound and quantitative filtration"
+  ]
+}

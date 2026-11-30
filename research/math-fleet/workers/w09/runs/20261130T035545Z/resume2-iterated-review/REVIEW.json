@@ -1,0 +1,88 @@
+{
+  "verdict": "pass_ordinary_mathematics_and_source_review_only",
+  "reviewer": "/root/repository_scope_audit",
+  "new_extension_author": "/root/counting_formalization",
+  "scope": "All ten new theorems, five instance proofs, seven definitions, three abbreviations, pinned interface use, and exact complete bundle assembly; not a fresh independent review of all inherited declarations.",
+  "bundle": {
+    "path": "resume2-iterated-containers/IteratedAffineContainers.lean",
+    "sha256": "d450c676c8bb1aba3a90932e93ec6bd2aef5895bde07459da2ded5474a0c343d",
+    "git_blob": "d117b6f37820efe09feeaf6b079f39bda520d123",
+    "bytes": 109419,
+    "lines": 2774
+  },
+  "extension": {
+    "path": "resume2-iterated-containers/IteratedAffineContainers.inc",
+    "sha256": "27d0e01f052541741fe17aedf7a474f28eab72f234f69e91ed3df6ded2db78a7",
+    "git_blob": "6dfec7f609ee9c38365ce81a0438063c6b85db5d",
+    "bytes": 6978,
+    "lines": 178
+  },
+  "input_refs": [
+    {
+      "path": "resume2-canonical-affine/CanonicalAffineFamily.lean",
+      "sha256": "8e1d3b6fc9b770792bfe7ee8b13b91dd8f176ad38b5f614cd2fcb4361a9eb82f",
+      "git_blob": "13e805d9f9a0ca9db4c725fcf0135fce2a06e1fd",
+      "bytes": 78030,
+      "lines": 1941,
+      "body_occurrences": 1,
+      "transform": "remove initial import Mathlib newline only"
+    },
+    {
+      "path": "resume2-wreath/ConcreteWreathAction.lean",
+      "sha256": "291eb746fce100586830388f0313394fd85f80675b3f8112f4c6e8c6ca8c65d2",
+      "git_blob": "bd57ee6d5e7b3a13feaaa77069922e4758f89bb3",
+      "bytes": 15316,
+      "lines": 416,
+      "body_occurrences": 1,
+      "transform": "remove initial import Mathlib newline only"
+    },
+    {
+      "path": "resume2-counting/FactorizationChainCount.lean",
+      "sha256": "a4277d148c8384f2e61b97e1c3dafc0ff329ca730666f3ecbe756e9322f5830f",
+      "git_blob": "a74c6c7956698e470de34a2bc403c48897c42c13",
+      "bytes": 9121,
+      "lines": 237,
+      "body_occurrences": 1,
+      "transform": "remove initial import Mathlib newline only"
+    }
+  ],
+  "source_bytes_modified": false,
+  "corrections_requested": [],
+  "superseded_hashes": [],
+  "findings": {
+    "actual_right_associated_wreath_builder": true,
+    "actual_solvable_containers": true,
+    "actual_transitive_containers": true,
+    "finite_concrete_chain_and_choice_index": true,
+    "fixed_chain_label_adds_no_choice_factor": true,
+    "actual_family_card_le_two_pow_65n": true,
+    "explicit_degree_one_index": true,
+    "degree_zero_index_empty": true,
+    "universal_transitive_coverage_claimed": false
+  },
+  "coverage_boundary": "A future coverage theorem must assume a nonempty domain/positive degree or add a zero-degree container, since pointwise transitivity on an empty domain is vacuous but this Index 0 is empty. Author notified.",
+  "independence_limit": "Reviewer authored copied wreath and earlier linear-cardinality dependencies; independence applies to the new counting-author extension and its composition.",
+  "byte_and_policy_check": {
+    "path": "resume2-iterated-review/BYTE_AND_POLICY_CHECK.json",
+    "sha256": "534b96c8aca0945a0db07d999bbf19b7cd1848fe4a9417064d513a251b63743a",
+    "bytes": 3134
+  },
+  "narrative_review": {
+    "path": "resume2-iterated-review/REVIEW.md",
+    "sha256": "0f8c429686e4c6f43ed601c9b2f2fcdc39e867b06ac4cdfa8c84fe6deaffb306",
+    "bytes": 10846
+  },
+  "policy_pass": true,
+  "lean_execution_performed": false,
+  "kernel_validation_performed": false,
+  "actual_axiom_audit_performed": false,
+  "remote_reads": false,
+  "remote_writes": false,
+  "verification_requests_changed": false,
+  "remaining": [
+    "Pinned Lean elaboration of dependent recursion and instances",
+    "Constructive arbitrary transitive coverage induction at positive degree",
+    "Canonical transport and wreath inclusion in that induction",
+    "Orbit-product and final quantitative composition"
+  ]
+}

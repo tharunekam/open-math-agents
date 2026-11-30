@@ -1,0 +1,105 @@
+{
+  "schema_version": 1,
+  "repository": "tharunekam/open-math-agents",
+  "target": "internal large-orbit ordinary tuple input for the exact H2 transfer",
+  "no_axioms_or_target_solution_added": true,
+  "obligations": [
+    {
+      "id": "safe_one_layer_augmentation",
+      "status": "source_candidate_frozen_uncompiled_independent_review_pending",
+      "candidate": "AbelianLayerAugmentation.lean",
+      "statement": "Given subgroups L,K,H; X in K; every K-commutator in L; every g=h*k with h in H,k in K; and K <= L join closure(G-conjugates(X)), prove (H join closure(X)) join L = top.",
+      "later_hypothesis_derivations": [
+        "From K normal and H join K=top, derive the explicit H*K factorization.",
+        "From K/L abelian, derive the stated commutator membership.",
+        "From prime-field module generation in K/L, derive the conjugate-closure hypothesis."
+      ]
+    },
+    {
+      "id": "normal_series_certificate_algebra",
+      "status": "ordinary_proof_given_lean_development_needed",
+      "statement": "An ambient-group-normal elementary-abelian series with layer tuples of total length c augments every supplement to an ordinary generating family of length c; concatenate kernel/image series and transport them equivariantly.",
+      "must_not_assume": [
+        "normal-generator count equals ordinary group rank",
+        "unproved rank subadditivity for arbitrary nonabelian kernels"
+      ]
+    },
+    {
+      "id": "elementary_abelian_normal_series_budget",
+      "status": "ordinary_proof_route_given_lean_development_needed",
+      "statement": "For finite soluble R and normal N<=R, construct an R-normal elementary-abelian series of N whose factor dimensions sum to at most e whenever |N|<=2^e.",
+      "inputs": [
+        "Finite minimal normal subgroups in soluble quotients are elementary abelian.",
+        "Group-order multiplication along a normal series.",
+        "Prime-field vector-space cardinality."
+      ],
+      "existing_same_repo_support": [
+        "PrimitiveSolubleH3 normal elementary-abelian construction",
+        "PrimitiveSolubleRegular source helper",
+        "Finite-cardinality and ZMod module patterns already reviewed"
+      ]
+    },
+    {
+      "id": "primitive_dyadic_order_budget",
+      "status": "uses_existing_reviewed_sources_assembly_needed",
+      "statement": "For primitive soluble degree r>=2 and 2^(m-1)<=r<=2^m, prove |R|<=2^(m*(m+1)).",
+      "reason": "Faithful affine parameters, |GL(d,p)|<=p^(d*d), p^d=r, and d<=m.",
+      "source_candidates": [
+        "resume2-primitive/PrimitiveSolubleAffine.lean",
+        "resume2-linear-cardinality/LinearAutomorphismSubgroupBound.lean"
+      ]
+    },
+    {
+      "id": "wreath_kernel_layer_embedding",
+      "status": "explicit_construction_given_lean_development_needed",
+      "statement": "For G in R wr T and normal N<=G, intersect N with powers of an R-normal elementary-abelian series; each factor embeds G-equivariantly in an induced module from a block stabilizer, inducing dimension equal to the corresponding R-factor dimension.",
+      "required_hypotheses": [
+        "actual top action is transitive of degree s>=2",
+        "actual local R action and common-base coordinates",
+        "each R-series term is normal in R",
+        "N is normal in G"
+      ],
+      "primary_reference": "Tracey arXiv:1504.07506v3 Lemma 5.8(i), with the restricted intersection construction spelled out independently"
+    },
+    {
+      "id": "soluble_induced_submodule_generator_bound",
+      "status": "major_remaining_theorem_no_lean_declaration_located_in_bounded_search",
+      "statement": "For finite G, H<=G of index s>=2 with soluble coset image, prime p, finite-dimensional Fp[H]-module U of dimension a, and any G-submodule M of Ind_H^G U, obtain k vectors whose G-translates span M and k<=a*s/sqrt(log_2(s)).",
+      "primary_references": [
+        "Tracey arXiv:1504.07506v3 Theorem 1.6",
+        "Tracey arXiv:1504.07506v3 Theorem 1.3"
+      ],
+      "formalization_parts": [
+        "ordered coset transversal for a soluble transitive action",
+        "leading-coordinate reduction of module generating families",
+        "antichain bound for products of arbitrary finite chains",
+        "central-binomial estimate"
+      ],
+      "not_sufficient": [
+        "dimension bound dim M<=a*s",
+        "Boolean Sperner alone",
+        "a transitive group ordinary-generator bound alone"
+      ]
+    },
+    {
+      "id": "explicit_256_recurrence",
+      "status": "ordinary_derivation_complete_lean_proof_needed",
+      "statement": "For r,s>=2, a=m*(m+1), 2^(m-1)<=r<=2^m, (a+256)*s/sqrt(log_2(s))<=256*r*s/sqrt(log_2(r*s)).",
+      "elementary_inputs": [
+        "m^4<=64*2^(m-1), already reviewed source",
+        "(m+1)^3<=64*2^(m-1)",
+        "log_2(r)<=r-1",
+        "sqrt(r)<=3*r/4"
+      ],
+      "independent_checks": "Exact cubic polynomial coefficients and m=1,2 bases in CHECKS.json; full infinite inequality is the written derivation, not a sampling claim."
+    },
+    {
+      "id": "transitive_and_actual_orbit_inductions",
+      "status": "ordinary_proof_route_given_lean_development_needed",
+      "statement": "First construct the certificate bound 256*n/sqrt(log_2(n)) for every normal N in transitive soluble G; then transport actual orbit-projection kernel certificates and concatenate to obtain ordinary tuples for intransitive G.",
+      "critical_transport": "The kernel supported on one orbit is isomorphic to a normal subgroup of that orbit image, and conjugation factors through the orbit image.",
+      "threshold": "C=2^67108864",
+      "result": "For every actual orbit size >=C, obtain tuple length k with 32*k<=n, including k=0 when n=0."
+    }
+  ]
+}

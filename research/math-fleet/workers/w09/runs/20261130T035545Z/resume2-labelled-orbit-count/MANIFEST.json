@@ -1,0 +1,124 @@
+{
+  "schema_version": 1,
+  "repository": "tharunekam/open-math-agents",
+  "created_at_utc": "2026-11-30T06:51:01.999345+00:00",
+  "status": "frozen_independently_source_reviewed_pending_compilation",
+  "files": [
+    {
+      "path": "LabelledOrbitFamilyCount.lean",
+      "sha256": "84511bd355807e963c058342fc5517efd757ededdb12f1700cf8774a78a4b3d3",
+      "git_blob": "d7397140899e70d31ba179959e09bcf28b3be04a",
+      "bytes": 161229,
+      "lines": 3970
+    },
+    {
+      "path": "LabelledOrbitFamilyCount.inc",
+      "sha256": "de0695e4ed565834273d9490020e7e8240df83324696b677604d56e8bf5f5d94",
+      "git_blob": "e95b3baa83624dc9922983e61243b6c4a136611c",
+      "bytes": 8832,
+      "lines": 199
+    },
+    {
+      "path": "build_bundle.py",
+      "sha256": "88410c21c692a7747f969745c725d60a5c7fc093569f14b5adfa1276a06778d2",
+      "git_blob": "df051cc1f30511ac9bfe4af80ba06e623f5d12f6",
+      "bytes": 1075,
+      "lines": 23
+    },
+    {
+      "path": "check_sources.py",
+      "sha256": "d2c97e2919df94ca0b3e4c08a2c512c1d7b7e5e0b6a13764515079741df310b3",
+      "git_blob": "9bb5f84766d251313b3ffb17f9bb29962ca8a39f",
+      "bytes": 4804,
+      "lines": 118
+    },
+    {
+      "path": "SOURCE_CHECK.json",
+      "sha256": "ead120069cbd1260ec45eb14023f34fbdab7fad57b951cee3291672ab5c19621",
+      "git_blob": "22d9374e2fb8c3c1ccffd2ff5c708f0496de19aa",
+      "bytes": 13158,
+      "lines": 435
+    },
+    {
+      "path": "API_EVIDENCE.json",
+      "sha256": "2d72dfe6be789be58fb8c4e0b52988aa230ef2ffbff72db5acc51d01aa863d51",
+      "git_blob": "4f41279e5d32fa72ab6ca7b37c7a0fb9dc887491",
+      "bytes": 1924,
+      "lines": 37
+    },
+    {
+      "path": "DEVELOPMENT.md",
+      "sha256": "9069f0699822ddf5f1e897334eaa769fbad06b9896c7f46767ae48d00984f255",
+      "git_blob": "caea60054276a86805c97c3499a3b252a81b4766",
+      "bytes": 11251,
+      "lines": 113
+    }
+  ],
+  "namespace": "LabelledOrbitFamilyCount",
+  "new_theorems": 13,
+  "new_instance_proofs": 8,
+  "new_definitions": 4,
+  "new_abbreviations": 4,
+  "main_declarations": [
+    "LabelledOrbitFamilyCount.totalEquiv",
+    "LabelledOrbitFamilyCount.fiberLabel",
+    "LabelledOrbitFamilyCount.sum_fiber_cards",
+    "LabelledOrbitFamilyCount.Index",
+    "LabelledOrbitFamilyCount.card_index_le",
+    "LabelledOrbitFamilyCount.card_index_zero",
+    "LabelledOrbitFamilyCount.card_constructed_family_le"
+  ],
+  "actual_index_bound": "n^n * Nat.factorial n * 2^(65*n)",
+  "fiber_minimum_two_assumed": false,
+  "singleton_fiber_handled": true,
+  "degree_zero_index_constructed": true,
+  "degree_zero_index_cardinality_proved": 1,
+  "stable_index_projections": {
+    "i.1": "actual Setoid (Fin n)",
+    "i.2.1 q": "IteratedAffineContainers.Index (Nat.card (Fiber i.1 q))",
+    "i.2.2 q": "Equiv.Perm (Fiber i.1 q)"
+  },
+  "dependencies": [
+    {
+      "path": "../resume2-iterated-containers/TransitiveContainerCoverage.lean",
+      "sha256": "d89905b8fe3d0baa9c559ab47c1ac6e1e9f1f46611c8f894d37d9d88ee23a41c",
+      "body_occurrences": 1,
+      "review_path": "../resume2-coverage-review/REVIEW.json",
+      "review_sha256": "e90dc82608be072347d6e90b6d5fc98da60dc243208cfc042d9cfba7b748dc7d"
+    },
+    {
+      "path": "../resume2-counting/LabelledPartitionCount.lean",
+      "sha256": "23fe60aef00f829c01d5b495ce550e08f495e70aeced28cd595e0db1323db2c4",
+      "body_occurrences": 1,
+      "review_path": "../resume2-labelled-review/REVIEW.json",
+      "review_sha256": "199c7724a3c347447f60c7b42e9717de93e0c3f8b5fb31025241026add7179de"
+    }
+  ],
+  "independent_review": {
+    "status": "pass_mathematical_and_source_review_only",
+    "reviewer": "/root",
+    "path": "../resume2-labelled-orbit-count-review/REVIEW.json",
+    "sha256": "3850c4e684734d01d45c77193c9e9e3429c0616127996fd046cab1df9328244d",
+    "source_sha256": "84511bd355807e963c058342fc5517efd757ededdb12f1700cf8774a78a4b3d3",
+    "extension_sha256": "de0695e4ed565834273d9490020e7e8240df83324696b677604d56e8bf5f5d94",
+    "corrections_requested": [],
+    "compiler_executed": false,
+    "kernel_checked": false,
+    "actual_axiom_reports_observed": false,
+    "independence_boundary": "Root authored an inherited canonical-affine component; the thirteen-theorem new labelled-count extension is independently reviewed."
+  },
+  "verification": {
+    "lexical_and_exact_assembly_checks_passed": true,
+    "compiler_executed": false,
+    "kernel_checked": false,
+    "actual_axiom_reports_observed": false,
+    "official_checker_executed": false,
+    "current_documentation_is_pinned_runtime_validation": false
+  },
+  "orbit_action_extensions_included": false,
+  "existing_helper_request_changed": false,
+  "earlier_frozen_sources_changed": false,
+  "remote_mutations": false,
+  "other_project_repository_accessed": false,
+  "full_H2_target_claimed": false
+}

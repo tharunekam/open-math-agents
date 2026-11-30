@@ -1,0 +1,128 @@
+{
+  "schema_version": 1,
+  "repository": "tharunekam/open-math-agents",
+  "created_at_utc": "2026-11-30T06:39:48.916104+00:00",
+  "status": "frozen_complete_sources_independently_reviewed_pending_compilation",
+  "files": [
+    {
+      "path": "IteratedAffineContainers.lean",
+      "sha256": "d450c676c8bb1aba3a90932e93ec6bd2aef5895bde07459da2ded5474a0c343d",
+      "git_blob": "d117b6f37820efe09feeaf6b079f39bda520d123",
+      "bytes": 109419,
+      "lines": 2774
+    },
+    {
+      "path": "IteratedAffineContainers.inc",
+      "sha256": "27d0e01f052541741fe17aedf7a474f28eab72f234f69e91ed3df6ded2db78a7",
+      "git_blob": "6dfec7f609ee9c38365ce81a0438063c6b85db5d",
+      "bytes": 6978,
+      "lines": 178
+    },
+    {
+      "path": "TransitiveContainerCoverage.lean",
+      "sha256": "d89905b8fe3d0baa9c559ab47c1ac6e1e9f1f46611c8f894d37d9d88ee23a41c",
+      "git_blob": "c4f5887de27a8715e9cf62cfe61a144f129d1724",
+      "bytes": 148143,
+      "lines": 3661
+    },
+    {
+      "path": "TransitiveContainerCoverage.inc",
+      "sha256": "72630ca39c99866c2ab057d396c1750c3b3b60e08faaaaacba83d1b04ee58c41",
+      "git_blob": "35b6ba75a71ce7b41df73632fe2cd1b478403f2e",
+      "bytes": 11395,
+      "lines": 244
+    },
+    {
+      "path": "build_builder.py",
+      "sha256": "4b7a9e393f61d6abdeac1d0d112cc83cbfe907caa5c19e5bfc2acaf4b768e9f6",
+      "git_blob": "6c83d1b335095de4244cd5c18ff5729401118990",
+      "bytes": 1192,
+      "lines": 24
+    },
+    {
+      "path": "build_coverage.py",
+      "sha256": "1f98b1be8fd13022bd402c7df17e59719c1eeda01260ee7b93ee4a6356190300",
+      "git_blob": "8fd95f0a43a1cedc9d02623b9c2c0e5d2b5c08b5",
+      "bytes": 1430,
+      "lines": 28
+    },
+    {
+      "path": "check_sources.py",
+      "sha256": "315d9502284c725028ae6dab0cb52de99eadce02dcef544395049f4adff42405",
+      "git_blob": "3f02d70be113dd87e656e9c1e0b9a583c0c79845",
+      "bytes": 6410,
+      "lines": 128
+    },
+    {
+      "path": "SOURCE_CHECK.json",
+      "sha256": "741a10312750b8e566f60c3193f5b6916bd4261d5e914d20a3c75389ff7b8ead",
+      "git_blob": "1048d588280579ff09db724379c60030d249a4f4",
+      "bytes": 22242,
+      "lines": 720
+    },
+    {
+      "path": "DEVELOPMENT.md",
+      "sha256": "1f3a9df2f69bab1118f1e96b43f5416b86167b9233a00473968d5469d13266ea",
+      "git_blob": "b3badc38e7b34e331cbc45744d53c669976f48e4",
+      "bytes": 12697,
+      "lines": 105
+    }
+  ],
+  "builder_main_declarations": [
+    "IteratedAffineContainers.iterated",
+    "IteratedAffineContainers.container",
+    "IteratedAffineContainers.card_index_le",
+    "IteratedAffineContainers.card_family_le",
+    "IteratedAffineContainers.family_properties"
+  ],
+  "coverage_main_declarations": [
+    "IteratedAffineContainers.product_coordinates_mem",
+    "IteratedAffineContainers.covers_transitive_of_card",
+    "IteratedAffineContainers.covers_transitive_natCard",
+    "IteratedAffineContainers.coarse_container_family"
+  ],
+  "new_builder_theorems": 10,
+  "new_builder_instance_proofs": 5,
+  "new_coverage_theorems": 11,
+  "actual_family_constructed": true,
+  "actual_index_bound": "2^(65*n)",
+  "actual_family_bound": "2^(65*n)",
+  "coverage_hypotheses": [
+    "finite action domain",
+    "nonempty action domain",
+    "concrete permutation subgroup",
+    "Group.IsSolvable D",
+    "explicit transitivity",
+    "specified original degree equality"
+  ],
+  "degree_one_case": "empty chain and actual identity containment",
+  "degree_zero_case": "Index 0 empty; cardinal bound valid; coverage excludes empty domains",
+  "review": {
+    "builder": {
+      "path": "../resume2-iterated-review/REVIEW.json",
+      "sha256": "e0f63a55a958153a048bf4821fedb9625e84df8f114d79264c2b48460ea34229",
+      "verdict": "pass_ordinary_mathematics_and_source_review_only",
+      "compiler_checked": false,
+      "kernel_checked": false
+    },
+    "coverage": {
+      "path": "../resume2-coverage-review/REVIEW.json",
+      "sha256": "e90dc82608be072347d6e90b6d5fc98da60dc243208cfc042d9cfba7b748dc7d",
+      "verdict": "pass_ordinary_mathematics_and_source_review_only",
+      "compiler_checked": false,
+      "kernel_checked": false
+    }
+  },
+  "verification": {
+    "lexical_and_exact_assembly_checks_passed": true,
+    "compiler_executed": false,
+    "kernel_checked": false,
+    "actual_axiom_reports_observed": false,
+    "official_checker_executed": false
+  },
+  "current_helper_request_changed": false,
+  "earlier_frozen_sources_changed": false,
+  "remote_mutations": false,
+  "other_project_repository_accessed": false,
+  "full_H2_target_claimed": false
+}
