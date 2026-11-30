@@ -37,6 +37,7 @@ theorem cyclotomic_coeff_int_cast (n d : ℕ) :
     ((Polynomial.cyclotomic d ℤ).coeff n : ℚ) =
         ((Polynomial.cyclotomic d ℤ).map (Int.castRingHom ℚ)).coeff n := by
       rw [Polynomial.coeff_map]
+      rfl
     _ = (Polynomial.cyclotomic d ℚ).coeff n := by
       rw [Polynomial.map_cyclotomic_int]
 

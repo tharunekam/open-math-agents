@@ -1,0 +1,23 @@
+{
+  "exact_diff_verified": "The sole source edit adds rfl immediately after rw [Polynomial.coeff_map]. Removing this one line reproduces the exact prior bridge hash; reversing its sole manifest source-hash update reproduces the exact prior manifest hash.",
+  "kernel_status": "The modified bridge has not yet been compiled in this review; next exact-head run is required.",
+  "new_manifest_sha256": "166439c03cf10cf2afae87f9fd5113db67099cf9ab7521d5ae5b6d7b30d75624",
+  "new_proof_assumptions_or_bypass": false,
+  "new_sha256": "df01d0110329b82044d4202b6949ae3d02e185f9acda1c658559a80c27ec44a0",
+  "ordinary_statement_review": "The earlier ordinary bridge review remains applicable because only a proof-completion tactic was added.",
+  "previous_sha256": "cf92732e34111470ae3b5832874bbf69f66c186f4563db1d34bc6579680f3ee8",
+  "prior_run": {
+    "head_sha": "2583a5cb595a4aa72bcc63b60e528b33b7771fe8",
+    "parent_report": "WeightedNormalization now exit0; CyclotomicBridge has this remaining definitional cast equality. Independent full log review is separate.",
+    "run_id": 46353088121,
+    "url": "https://github.com/tharunekam/open-math-agents/actions/runs/46353088121"
+  },
+  "reason": "After rewriting coefficient-of-map, the goal identifies the canonical integer cast into Q with application of Int.castRingHom Q to the same integer. This is definitional equality, so reflexivity completes precisely that remaining goal. No theorem statement, hypothesis or mathematical argument changes.",
+  "remote_mutations_by_this_review": false,
+  "repository_scope": "tharunekam/open-math-agents",
+  "reviewed_at": "2026-11-30T04:27:56.989643+00:00",
+  "schema_version": 1,
+  "source": "lean/CyclotomicBridge.lean",
+  "unchanged_runner_sha256": "8b5de84c800ef551d81c202d2e7d7f6bdf93421ad04442f1163613ae41f61ddf",
+  "verdict": "pass_definitional_tactic_completion_pending_next_ci"
+}
