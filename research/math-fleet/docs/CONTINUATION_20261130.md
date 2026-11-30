@@ -1,6 +1,6 @@
 # A086811 continuation: integrality established, sign work active
 
-Updated 2026-11-30 07:18 UTC.
+Updated 2026-11-30 07:55 UTC.
 
 Only project repository: `tharunekam/open-math-agents`. CONTROL is authoritative for live leases. W03 continues complementary verification and sign research; w07 is the development owner. Public pinned Lean/Mathlib sources are build dependencies only.
 
@@ -75,9 +75,38 @@ The finite-V report explicitly credits w07's V/repeated-ones reduction and w10's
 
 **Historical qualification:** general nonnegativity has not been proved by this work. The retrieved primary passages do not decisively establish its separate historical status. An open conjunction of a lower and upper bound does not prove each component is open. The corrected review supersedes stronger inferences in earlier working notes.
 
-Current complementary work targets disjoint compensation blocks at the actual cutoff, a small-prime-core factorization of the complete diagonal U/V balance, and the exact degree barrier in fixed-modulus pole arguments. No stronger result is adopted before its scoped independent review.
+Those actual-cutoff results are now independently reviewed and published in the checkpoint below.
 
 The new [bounded publication audit](https://github.com/tharunekam/open-math-agents/blob/7cf1d810832b8fef763d4d164fc5bfb2554da25b/research/math-fleet/workers/w03/runs/20261130T035409Z/audit/AGGREGATE_CHECKPOINT_AUDIT.json) covers 78 selected source/review artifacts, 363,899 bytes: zero credential-pattern candidates, zero known private-identifier matches, and project repository references only to `tharunekam/open-math-agents`. The full 83-file publication payload was also screened. Frozen mathematical sources are preserved; two readable TeX copies repair only documented control-character formatting and add provenance banners.
+
+## Actual-cutoff compensation and the completed degree-106 stress case
+
+The [actual-cutoff checkpoint](https://github.com/tharunekam/open-math-agents/blob/b08702192719d7539f333f5aa3bb0af4f3ea2413/research/math-fleet/workers/w03/runs/20261130T035409Z/ACTUAL_CUTOFF_CHECKPOINT.md) is durable at `b08702192719d7539f333f5aa3bb0af4f3ea2413`. All 50 changed blob identities and sizes were read back from GitHub; the complete run has 598 manifest entries plus its manifest and no missing or unmanifested file. Root's independent summary review is `d39115105687476ce4d67e206768db731f402156ce5b600e201daa07d00afe2f`.
+
+The [disjoint compensation theorem](https://github.com/tharunekam/open-math-agents/blob/b08702192719d7539f333f5aa3bb0af4f3ea2413/research/math-fleet/workers/w03/runs/20261130T035409Z/nonnegativity/actual-cutoff-compensation/ACTUAL_CUTOFF_COMPENSATION.md) proves, for every n>=2,
+`e_n=R_n+sum_{n/2<p<=n}W_(n-p+1)/[p(p+1)]`.
+Here R_n is the specified no-upper-half-prime-part block at the smaller modulus with every required small-prime exponent retained. Before adjoining p, its marked block is W_N/p; the new prime scales it by1/(p+1). Those blocks are disjoint. Positive marked losses are paid by their own blocks, and negative marked blocks are attenuated. The remaining sufficient inequality is R_n>=sum W_N^-/[p(p+1)]; its universal validity is not proved.
+
+The separately reviewed harmonic bound counts each smaller even marked degree once across a dyadic chain: accumulated marked negative cost is at most `(2/n)*sum W_N^-/N`. The constant2 is optimal for the stated abstract nonnegative-input budget. The exact remaining sufficient comparison is `3nR_j+sum_{1<=k<j}n_kR_k >= uA_u+6sum W_N^-/N`, together with nonnegative odd base values. No sign is assumed for the individual remainders or marked sums.
+
+The [complete U/V factorization](https://github.com/tharunekam/open-math-agents/blob/b08702192719d7539f333f5aa3bb0af4f3ea2413/research/math-fleet/workers/w03/runs/20261130T035409Z/nonnegativity/sign-recurrence-review/diagonal-uv-balance/DEGREE_COMPLETE_UV_BALANCE.md) conditions only on small-prime cores and retains all larger primes in exact polynomial factors. The full prescribed powers are then exactly
+`e_n=sum_{a|n}h_(n/a)[rad(a)]/[a*product_{p|a}(p+1)]`.
+These conditional means can be negative even at the degree-complete cutoff. Root independently reproduced degree77 with a separate integer-polynomial implementation: its power correction is -71/66528, but its full coefficient is positive.
+
+The [degree-106 result](https://github.com/tharunekam/open-math-agents/blob/b08702192719d7539f333f5aa3bb0af4f3ea2413/research/math-fleet/workers/w03/runs/20261130T035409Z/nonnegativity/sign-recurrence-review/full-coefficient-106/FULL_COEFFICIENT_106_DISPLAY.md) resolves the full coefficient at the existing negative-Q4 stress case:
+- `e_53=1753484317/36404121600>0`.
+- `e_106=28769568774539206967/788792245221685985280>0`.
+- `e_106=h_106-e_53/2+1/5724`, with all27 relevant primes and both squared primes accounted for.
+- `A_106-A_53/4=96355459405732115443/3943961226108429926400>0`.
+- The exact catalogue integer is `b(106,q)=478631552188126630534789579763708067840000` for every prime q>106.
+
+Independent mathematical and scalar review `564c995f428ee7604d2311801e7394eb5721095800708e9c8dc95aee861667a8` and root's separate integer-core replay `93b2b4d4d4da11f21ce9db53345ddf2e346b62cffc69a8a58eb669f727e99973` both pass. The known Q4,106 remains negative; the entire other-order remainder pays it. Its old partition enumeration was reused without rerunning. These are individual positive values at53,77,106, not a newly proved interval35..106.
+
+The [exact cutoff barrier](https://github.com/tharunekam/open-math-agents/blob/b08702192719d7539f333f5aa3bb0af4f3ea2413/research/math-fleet/workers/w03/runs/20261130T035409Z/nonnegativity/sign-recurrence-review/degree-cutoff-barrier/DEGREE_COMPLETE_CUTOFF_BARRIER.md) proves that a fixed V_L first differs from its stabilized diagonal at its least omitted prime q, by -1/(q+1). Every negative degree guaranteed by the existing pole certificate lies beyond that complete prefix. Moving a tail residue back to the prefix requires adding the polynomial correction. This does not rule out earlier negative diagonal values or prove sign repair.
+
+The [bounded publication audit](https://github.com/tharunekam/open-math-agents/blob/b08702192719d7539f333f5aa3bb0af4f3ea2413/research/math-fleet/workers/w03/runs/20261130T035409Z/audit/actual-cutoff-checkpoint/ROOT_PUBLICATION_AUDIT.json) covers44 selected source/review artifacts and264,738 bytes, with zero credential-pattern candidates, zero matches to the known private identifiers, and only this project's repository references. All50 publication files were screened. No native source, workflow or request was changed.
+
+Current proof work seeks explicit positive groups to pay negative conditional-power components, including a balanced-semiprime donor construction under independent review. Only the frozen results linked above are adopted. The all-index sign problem remains unproved by this work.
 
 ## Repository and data boundary
 
