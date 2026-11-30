@@ -1,0 +1,200 @@
+{
+  "schema_version": 1,
+  "repository": "tharunekam/open-math-agents",
+  "verdict": "approved_for_exact_w06_helper_execution",
+  "blocking_findings_remaining": 0,
+  "kernel_status": "not_run_by_this_review",
+  "deployment_branch": "research/math-fleet/w06",
+  "expected_parent_reported_by_coordinator": "7fbf319ddb1f736f3714b6f46a7b13578f4f40f3",
+  "baseline_commit": "23d1ce8a6dbfe829ad749cb226b05e92c54b0160",
+  "baseline_byte_identical_at": "a868b1b36b8a454cede7e0b803dce14e944a251a",
+  "files": {
+    ".github/workflows/math-fleet-w06-helper.yml": {
+      "sha256": "1a50d92202e7d7307e99109721599cd185a38ea8efdb74d8b9666eac07cf6ac3",
+      "git_blob": "16e9f7245c16d3c655c1ba8d00be633aa45792a5",
+      "bytes": 5597
+    },
+    "research/math-fleet/workers/w06/helper-verifier/verify.py": {
+      "sha256": "84d9656a8efb25a34647e77b24eb9132ae7826640c70201dff588b430febb83f",
+      "git_blob": "d8e66c5a791204346b8b0a7fa4c904b920bab15f",
+      "bytes": 24620
+    },
+    "research/math-fleet/workers/w06/helper-verifier/test_verify.py": {
+      "sha256": "d3b0e971f35c1cde6336dcc216e14d63dc3d5caec4e630476e3e88fdb4b25634",
+      "git_blob": "fef790a9914816b6142ce5d97730f7931cc1afc9",
+      "bytes": 17016
+    },
+    "research/math-fleet/workers/w06/helper-verifier/runtime-pin-evidence.json": {
+      "sha256": "02e0420a160f024dd628e494b0e32b1f06ad26bed03041befd4f9ef5a73a311c",
+      "git_blob": "f5b2cec2f3a04393ff785e43eaa08f724849ee2a",
+      "bytes": 759
+    },
+    "research/math-fleet/workers/w06/helper-verifier/request.json": {
+      "sha256": "a5e9ab64610315208e7bac91f102bab134d177d6183bb78db24c925ae01665cd",
+      "git_blob": "255185482b8797c13d746d1a7f63b4624ff6f40a",
+      "bytes": 6791
+    }
+  },
+  "exact_delta": {
+    "adapter": "Only BRANCH, PREFIX and WORKFLOW_PATH constants change from the independently reviewed adapter.",
+    "workflow": "Only workflow/run display names, event branch, workflow path and adapter paths change. All permission/runtime/cache/compiler/evidence/concurrency behavior is byte-preserved.",
+    "tests": "Only repository-root depth changes from parents[3] to parents[5].",
+    "runtime_pin_evidence": "Exact owned-repository baseline file; Git blob f5b2cec2f3a04393ff785e43eaa08f724849ee2a."
+  },
+  "resolved_findings": [
+    {
+      "id": "W06-1",
+      "finding": "Copied test root remained parents[3] despite deeper worker prefix.",
+      "resolution": "Changed to parents[5], the exact new repository-root depth; independent tests pass."
+    },
+    {
+      "id": "W06-2",
+      "finding": "Required sibling runtime-pin-evidence.json was missing.",
+      "resolution": "Exact baseline file copied and SHA256/Git identity verified; independent test passes."
+    }
+  ],
+  "independent_tests": {
+    "command": "python -I -B -m unittest discover -s research/math-fleet/workers/w06/helper-verifier -p test_verify.py -v",
+    "methods": 28,
+    "passed": 28,
+    "failed": 0,
+    "exit_code": 0,
+    "log": "W06_RUNNER_INDEPENDENT_TESTS.log",
+    "log_sha256": "fdf9227fa7a4c52da5b0ce5f49c44c7c217bcd25b7012a88900fe8a635ef0747",
+    "lean_invocations": 0,
+    "network_subprocesses": 0
+  },
+  "request": {
+    "sha256": "a5e9ab64610315208e7bac91f102bab134d177d6183bb78db24c925ae01665cd",
+    "verification_key": "42b18467d7afa17b01a2c23da19546a262335825ab06f41f08d25a7ec718f1d0",
+    "helpers": 4,
+    "source_declarations": 19,
+    "named_guards": 19,
+    "expected_axiom_reports": 38,
+    "inputs": [
+      {
+        "id": "uniform-payable-residue",
+        "source": {
+          "commit": "b8df61e89d697685a3bcd8e0ffdc637039433280",
+          "path": "research/math-fleet/workers/w06/runs/20261130T040719Z/uniform-payable-residue/verifier-input/source.lean",
+          "git_blob": "bd69e86ce691d2d8aad3518a4188033da6ac501e",
+          "sha256": "ffe0e60bbe0d773432fdbeda8eeac827fbb9932ec149eca68c33f400c9e2614f"
+        },
+        "guard": {
+          "commit": "b8df61e89d697685a3bcd8e0ffdc637039433280",
+          "path": "research/math-fleet/workers/w06/runs/20261130T040719Z/uniform-payable-residue/verifier-input/guard.lean",
+          "git_blob": "e19a9dc4bda81c4428539760704668230e742c03",
+          "sha256": "a635b85ef1f7c3ea0d88e0d3466432ca12e17a60e6dd193699e9b43dca8392bc"
+        },
+        "source_guard_tree": "20cfdbf13af2cccf4ef59aa9b7eb90d1e9b5034f",
+        "regular_modes": "100644",
+        "declaration_count": 4,
+        "expected_axiom_reports": 8,
+        "assembled_sha256": "14be7b36224e5ea25632a6be96ceb3fb03b5cd86f7afb1cd041738dd8641db53",
+        "audit_suffix_sha256": "5358b480ab800d89ba217d8ee2d2c0661104dd2ad626169ac548e6eabee763ec"
+      },
+      {
+        "id": "finite-crt",
+        "source": {
+          "commit": "977acec1dcbb84b1b9bd4efa2582611349e83232",
+          "path": "research/math-fleet/workers/w06/runs/20261130T040719Z/finite-crt/verifier-input/source.lean",
+          "git_blob": "08bb6d793ca2800a3e42fafe79f03014ad8d2dd7",
+          "sha256": "2b8a0599ecb154e7d8cc880cbce803a88b51bbbc680cef814567339af77cba45"
+        },
+        "guard": {
+          "commit": "977acec1dcbb84b1b9bd4efa2582611349e83232",
+          "path": "research/math-fleet/workers/w06/runs/20261130T040719Z/finite-crt/verifier-input/guard.lean",
+          "git_blob": "05f8dd3ffdc5acb3e45776b1ba9f38a70268c90a",
+          "sha256": "ddf32abaae0958f39f136fa1611efa483bbe29e62fd7a913b4cfba09bb316d74"
+        },
+        "source_guard_tree": "5472add372aebe6550cfbe87aee68ffa839a0108",
+        "regular_modes": "100644",
+        "declaration_count": 5,
+        "expected_axiom_reports": 10,
+        "assembled_sha256": "ffc07ad5fb6e7c8eedda716f15eaab243593b40438efb138aff2e76c1641e06c",
+        "audit_suffix_sha256": "5048a620f6ecac9460ba2afceae58396c87089861f6265fcac96a45e619da43f"
+      },
+      {
+        "id": "potential-schedule",
+        "source": {
+          "commit": "977acec1dcbb84b1b9bd4efa2582611349e83232",
+          "path": "research/math-fleet/workers/w06/runs/20261130T040719Z/potential-schedule/verifier-input/source.lean",
+          "git_blob": "3b994063dd32da14d5568955041ba5747c759a53",
+          "sha256": "c6ea54a6a76fd084418f6502b062f75bb760e6f4dd41e79a93fc538e17cddfc9"
+        },
+        "guard": {
+          "commit": "977acec1dcbb84b1b9bd4efa2582611349e83232",
+          "path": "research/math-fleet/workers/w06/runs/20261130T040719Z/potential-schedule/verifier-input/guard.lean",
+          "git_blob": "6261f53e3f8bbe50c9892921d6ce195e4e291b8f",
+          "sha256": "0bce013edd421c6da30e3581ca2a15f4fade7f1efe5e73c97658395829343915"
+        },
+        "source_guard_tree": "270be183ae5f7cd8c534d2b5f33d837d43c5a4b2",
+        "regular_modes": "100644",
+        "declaration_count": 6,
+        "expected_axiom_reports": 12,
+        "assembled_sha256": "cf1481e90401996a29dfac9e19cb61a6ab569636b4e1bcc035937a8214f1f644",
+        "audit_suffix_sha256": "761425684095066949346e386be13df0fa7f639b01cf08b6fcf2e56876d27b5a"
+      },
+      {
+        "id": "incidence-second-moment",
+        "source": {
+          "commit": "977acec1dcbb84b1b9bd4efa2582611349e83232",
+          "path": "research/math-fleet/workers/w06/runs/20261130T040719Z/incidence-second-moment/verifier-input/source.lean",
+          "git_blob": "8520643f8e7a032d68bb8a9dc1318d861d15ae02",
+          "sha256": "03636edb331d0edacd79aa536ab81455b1b3a383e2207e156eb64ba2d2d937dd"
+        },
+        "guard": {
+          "commit": "977acec1dcbb84b1b9bd4efa2582611349e83232",
+          "path": "research/math-fleet/workers/w06/runs/20261130T040719Z/incidence-second-moment/verifier-input/guard.lean",
+          "git_blob": "ab71050179a8c5700f60ef94d8d078074d83ce70",
+          "sha256": "4d831e427a800183a2f31e01dc1b65ffb36d7b9b280897a15bdc93b94f7d6101"
+        },
+        "source_guard_tree": "cbfc23dd31bb291c99f7393198eea8a11ec82310",
+        "regular_modes": "100644",
+        "declaration_count": 4,
+        "expected_axiom_reports": 8,
+        "assembled_sha256": "694923adf40a49d647462261a1453ab3b708abe8540aa39ca84ee6b98c25afcc",
+        "audit_suffix_sha256": "7d89193dd3daacea2705a60b14fb481b6124559f0d32666aba9425ce6924ef89"
+      }
+    ],
+    "all_eight_remote_inputs_independently_fetched": true,
+    "all_content_git_sha256_and_regular_tree_modes_match": true,
+    "all_exact_assemblies_pass_pure_policy_check": true
+  },
+  "inherited_controls": [
+    "Exact owner repository and w06 event/branch/commit binding; one nonmerge commit and allowed changed paths.",
+    "Fixed source Git URL, immutable commits, canonical worker paths, regular blob and hash checks; request has no shell/URL/environment/flag/hook fields.",
+    "Fixed real lake env lean invocation, bounded process-group timeout, complete compiler logs and actual exits.",
+    "Explicit named guards plus complete source/guard axiom reports; only propext,Classical.choice,Quot.sound allowed.",
+    "Exact request/provenance/assembled-byte binding; before/after runtime identity checks.",
+    "contents:read, both checkouts persist-credentials:false, no secrets context, exact trusted cache restore and no cache save.",
+    "Shared math-fleet-verify concurrency group; no w10 request/workflow change; no official checker or catalog promotion."
+  ],
+  "current_scope_evidence": {
+    "control_branch": "research/math-fleet-control",
+    "commit": "c30ce9ec477b84eedc262b58be48d0cc4097c724",
+    "files": [
+      {
+        "path": "research/math-fleet/docs/CURRENT_USER_SCOPE.md",
+        "git_blob": "36eb6f4b2fd37c4338bcb342da639b9cbe18ba67"
+      },
+      {
+        "path": "research/math-fleet/docs/CONTINUATION_20261130.md",
+        "git_blob": "f608e4dbf1ef2cb9c733cc10e890d55f5aa2531d"
+      }
+    ]
+  },
+  "limits": [
+    "Approves only these exact reviewed implementation/request bytes for the currently coordinated owner-scoped run. A later executable/request change needs renewed review.",
+    "Trusted public compiler/dependencies/cache and reviewed input assumptions remain; lexical filtering is not a hostile-code sandbox.",
+    "A successful deployment or contract suite does not establish Lean verification. Actual source/guard/compiler/axiom artifact evidence is still required.",
+    "The new large-cut candidate is not part of this four-helper request.",
+    "No full mathematical target, catalog closure, novelty claim, or acceptance is established by this deployment review."
+  ],
+  "reviewer_actions": {
+    "remote_mutations": 0,
+    "lease_changes": 0,
+    "workflow_dispatches_or_reruns": 0,
+    "lean_invocations": 0
+  }
+}

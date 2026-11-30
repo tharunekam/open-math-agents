@@ -1,0 +1,64 @@
+{
+  "repository": "tharunekam/open-math-agents",
+  "files": [
+    {
+      "source_repository": "tharunekam/open-math-agents",
+      "source_commit": "23d1ce8a6dbfe829ad749cb226b05e92c54b0160",
+      "source_path": ".github/workflows/math-fleet-helper.yml",
+      "source_blob": "4bc9b37dcad76f7f7b7222e01c9d847cc67b28a2",
+      "adapted_path": ".github/workflows/math-fleet-w06-helper.yml",
+      "original_sha256": "1119fcb0d5ad50b13c6bba44db934475b13ef75126750b830930223e2584072f",
+      "adapted_sha256": "1a50d92202e7d7307e99109721599cd185a38ea8efdb74d8b9666eac07cf6ac3",
+      "adapted_blob": "16e9f7245c16d3c655c1ba8d00be633aa45792a5"
+    },
+    {
+      "source_repository": "tharunekam/open-math-agents",
+      "source_commit": "23d1ce8a6dbfe829ad749cb226b05e92c54b0160",
+      "source_path": "research/math-fleet/helper-verifier/verify.py",
+      "source_blob": "d53a17bf75a46212c8b9df658bfbea31e96bc28f",
+      "adapted_path": "research/math-fleet/workers/w06/helper-verifier/verify.py",
+      "original_sha256": "e56a51a15f49fe7b4b234144450a0b0733100d151a8c20820f0b756f2af2afcf",
+      "adapted_sha256": "84d9656a8efb25a34647e77b24eb9132ae7826640c70201dff588b430febb83f",
+      "adapted_blob": "d8e66c5a791204346b8b0a7fa4c904b920bab15f"
+    },
+    {
+      "source_repository": "tharunekam/open-math-agents",
+      "source_commit": "23d1ce8a6dbfe829ad749cb226b05e92c54b0160",
+      "source_path": "research/math-fleet/helper-verifier/test_verify.py",
+      "source_blob": "f247d9fd9ccc6ecf05a005f74cd517e6b69cc3de",
+      "adapted_path": "research/math-fleet/workers/w06/helper-verifier/test_verify.py",
+      "original_sha256": "f77823957c22b7d8c1f57eec22d1c5969c78e18ab57c89c55c632eb2af4b640f",
+      "adapted_sha256": "d3b0e971f35c1cde6336dcc216e14d63dc3d5caec4e630476e3e88fdb4b25634",
+      "adapted_blob": "fef790a9914816b6142ce5d97730f7931cc1afc9"
+    }
+  ],
+  "replacements": [
+    [
+      ".github/workflows/math-fleet-helper.yml",
+      ".github/workflows/math-fleet-w06-helper.yml"
+    ],
+    [
+      "research/math-fleet/helper-verifier",
+      "research/math-fleet/workers/w06/helper-verifier"
+    ],
+    [
+      "research/math-fleet/w10",
+      "research/math-fleet/w06"
+    ]
+  ],
+  "concurrency_group_unchanged": "math-fleet-verify",
+  "purpose": "kernel_helper",
+  "official_checker_modified": false,
+  "w10_paths_modified": false,
+  "test_path_depth_adaptation": "TEST_ROOT parents[3] to parents[5] for workers/w06 prefix",
+  "offline_tests": {
+    "count": 28,
+    "result": "passed",
+    "real_lean_run": false
+  },
+  "runtime_evidence": {
+    "source_commit": "23d1ce8a6dbfe829ad749cb226b05e92c54b0160",
+    "source_path": "research/math-fleet/helper-verifier/runtime-pin-evidence.json",
+    "git_blob": "f5b2cec2f3a04393ff785e43eaa08f724849ee2a"
+  }
+}
