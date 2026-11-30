@@ -11,14 +11,6 @@
   },
   "events": [
     {
-      "at": "2026-11-30T03:54:09.195000Z",
-      "op": "acquire",
-      "revision": 96,
-      "run_id": "w03-continuation-20261130T035409194Z-l2nj6ijz7t",
-      "target": null,
-      "worker": "w03"
-    },
-    {
       "at": "2026-11-30T03:55:13.600855Z",
       "op": "acquire",
       "revision": 97,
@@ -809,9 +801,17 @@
       "run_id": "w09-resume-proof-1796010856475",
       "target": "oeis-a117547",
       "worker": "w09"
+    },
+    {
+      "at": "2026-11-30T05:06:02.723915Z",
+      "op": "record",
+      "revision": 196,
+      "run_id": "w08-continue-solve-e6371607-9797-40fa-9bd8-c73fe52e2b8c",
+      "target": "opg-stable-set-meeting-all-longest-directed-paths.R2.H1",
+      "worker": "w08"
     }
   ],
-  "revision": 195,
+  "revision": 196,
   "schema_version": 1,
   "targets": {
     "Erdos1013.erdos_1013.parts.ii.R2.H1": {
@@ -1657,10 +1657,47 @@
         "worker_generation": 3
       },
       "publish_intent": null,
-      "record": null
+      "record": {
+        "evidence": {
+          "artifact": {
+            "head_sha": "5e5637c352921dfb63eaadef227e458b6d9f4f18",
+            "kind": "exact_target_proof",
+            "path": "proofs/opg-stable-set-meeting-all-longest-directed-paths.R2.H1.lean",
+            "proof_sha256": "a07a04595ad7d90baffa7452efcdd4e9b4d965e63b66cae4f2d2d12d8b822ff5",
+            "target_id": "opg-stable-set-meeting-all-longest-directed-paths.R2.H1"
+          },
+          "kernel": {
+            "axioms": [
+              "propext",
+              "Quot.sound"
+            ],
+            "exit_code": 0,
+            "proof_sha256": "a07a04595ad7d90baffa7452efcdd4e9b4d965e63b66cae4f2d2d12d8b822ff5",
+            "report_ref": "https://github.com/tharunekam/open-math-agents/actions/runs/46356929652",
+            "sorry_ax": false,
+            "statement_guard": true
+          },
+          "same_repository_acceptance": {
+            "artifact_id": 15348613744,
+            "artifact_sha256": "500d4deac8f4be8fa464ffac9e258b8bb8af48f85ec1d721e4da958a817989d3",
+            "head_sha": "5e5637c352921dfb63eaadef227e458b6d9f4f18",
+            "job_id": 141643082371,
+            "main_proof_blob": "0d29731bd102f37ae5aedc6ef9f0cac3522b6bf0",
+            "merge_commit": "127ba4d24a4e46b35eb664a7ee10a3d6579cf554",
+            "pr": 13,
+            "repository": "tharunekam/open-math-agents",
+            "run_id": 46356929652,
+            "verdict": "accepted"
+          },
+          "scope": "Exact finite acyclic graph special case accepted in selected repository; cyclic case and parent open. No registry upstream acceptance asserted."
+        },
+        "owner": "w08",
+        "stage": "kernel_checked",
+        "updated_at": "2026-11-30T05:06:02.723915Z"
+      }
     }
   },
-  "updated_at": "2026-11-30T05:04:43.741000Z",
+  "updated_at": "2026-11-30T05:06:02.723915Z",
   "upstream_repository": "lefttosolve2/open-math-agents",
   "workers": {
     "w01": {
