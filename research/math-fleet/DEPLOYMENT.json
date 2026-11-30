@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-11-30T03:37:43.739Z",
+  "updated_at": "2026-11-30T05:42:43.996Z",
   "status": "active_ten_owner_fleet_with_observed_hosted_lean_verification",
   "requested_workers": 10,
   "configured_workers": 10,
@@ -428,6 +428,57 @@
       "enabled_states_unchanged": true,
       "evidence_commit": "906b090c1d767fdd8638397166f8c55dc52511a7",
       "evidence_path": "research/math-fleet/workers/w03/runs/20261130T035409Z/isolation/CONFIGURATION_READBACK.json"
+    }
+  },
+  "hosted_full_coordinator": {
+    "status": "verified_read_only_planning",
+    "observed_at": "2026-11-30T05:42:43.996Z",
+    "repository": "tharunekam/open-math-agents",
+    "branch": "research/math-fleet-coordinator-host",
+    "source_commit": "c1632c4b8c679f8c5740d188f2d837b4e226cd63",
+    "pull_request": "https://github.com/tharunekam/open-math-agents/pull/19",
+    "pull_request_state": "open",
+    "handoff_path": "research/math-fleet/docs/HOSTED_COORDINATOR_HANDOFF.md",
+    "guide_path": "research/math-fleet/hosted-coordinator/README.md",
+    "request_path": "research/math-fleet/hosted-coordinator/request.json",
+    "workflow": ".github/workflows/math-fleet-coordinator-plan.yml",
+    "original_coordinator": {
+      "commit": "95e0cd5dde9320d65cb3f833b3f76531f3d1c4ff",
+      "path": "research/math-fleet/tools/coordination.py",
+      "git_blob": "065eb9ba371c29a2939d478e430c22b78ea36a1b",
+      "sha256": "d21d46667e89f98fc6fae5f2087e22f2c9a054f23297db30f096148efe0a1af0",
+      "modified": false
+    },
+    "verification": {
+      "run_url": "https://github.com/tharunekam/open-math-agents/actions/runs/46361169247",
+      "job_id": 141656420933,
+      "conclusion": "success",
+      "python_tests_passed": 10,
+      "javascript_tests_passed": 68,
+      "original_plan_exit_code": 0,
+      "original_verify_proposal_exit_code": 0,
+      "actual_receipt_interoperability": "passed_with_freshness",
+      "receipt_sha256": "db460c4c20dfe200e3da44a658e870f4e2054babf31f5852335306f0293e5a0c",
+      "captured_control_head": "66b25a0f6357b57a5771c7d4d82811beea5705a6",
+      "captured_control_blob": "e90221ed8e27af92b35b526e6af1696215e51d09",
+      "captured_control_revision": 246,
+      "captured_control_independently_read_back": true,
+      "smoke_outcome": "busy",
+      "smoke_changed": false,
+      "registry_mutation_performed": false,
+      "independent_review": "source_and_actual_execution_pass",
+      "initial_successful_run": "https://github.com/tharunekam/open-math-agents/actions/runs/46360494387"
+    },
+    "adoption": {
+      "automatic_apply": false,
+      "maximum_plan_age_seconds": 60,
+      "unchanged_control_snapshot_required": true,
+      "live_worker_and_target_fences_required": true,
+      "expected_head_compare_and_swap_required": true,
+      "exact_ref_control_and_ownership_readback_required": true,
+      "original_admission_rules_unchanged": true,
+      "worker_branches_modified": false,
+      "schedules_modified": false
     }
   }
 }

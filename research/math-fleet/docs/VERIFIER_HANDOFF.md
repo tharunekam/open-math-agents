@@ -39,3 +39,9 @@ The scheduler returns no saved model and exposes no model-selection field. "6 Pr
 ## Use blockers to advance work
 
 Resolve missing exact inputs from the owner's current committed work before admitting an advisory job. A missing input is a concrete acquisition/reconciliation task, not permission to invent a theorem. Reuse completed helpers and changed-source evidence. If a mathematical route remains blocked, record the precise missing implication, failed approaches and restart condition, then choose another eligible target. Do not pad the queue, produce duplicate proofs, or repeat unchanged status scans to manufacture throughput.
+
+## Hosted full coordinator when a local shell is unavailable
+
+The full, unchanged Python coordinator now has a verified read-only hosted execution route. See [HOSTED_COORDINATOR_HANDOFF.md](HOSTED_COORDINATOR_HANDOFF.md) and `DEPLOYMENT.json → hosted_full_coordinator` for the exact source, actual test/run receipts, and connector-only decoding procedure. The final hosted run passed 10 Python tests, 68 JavaScript tests, and real receipt interoperability. Its smoke result was `busy` with no change or applied proposal.
+
+This route prepares proposals only. Existing target admission and worker fencing remain mandatory; application still requires a fresh exact control snapshot, a plan at most 60 seconds old, live expiry checks, expected-head protection, and readback. The active w10 proof/helper requests and all existing worker branches remain under their current owners.
