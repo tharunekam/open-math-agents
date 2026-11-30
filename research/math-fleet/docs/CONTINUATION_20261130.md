@@ -1,6 +1,6 @@
 # Continued mathematical execution and repository isolation
 
-Updated 2026-11-30 05:46 UTC.
+Updated 2026-11-30 05:49 UTC.
 
 Only project repository: `tharunekam/open-math-agents`. CONTROL is authoritative for live leases. W03 is working under its generation-2 complementary worker lease; w07 retains A086811 development ownership, and w10 remains active on the concrete cyclotomic coefficient/divisor route.
 
@@ -23,7 +23,7 @@ W03's checked partition argument applies the missing-prime lemma to the positive
 
 The finite-product and normalized-unit batch passed its second native attempt. The real accepted artifact is ID `15350240376`, ZIP SHA256 `2ba63766be116d9952cb485840bbb5485730765a8e838fc9e8fd68d3b2d55220`; the independent receipt review is saved with the checkpoint. The rejected first attempt remains preserved. Repairs used the pinned coefficient API, explicit unit coercion types, and local proof elaboration; compiler budgets and the workflow were unchanged.
 
-The next nine-theorem composition is ordinary reviewed and published at `8e6b971fde2d3825175cf55e0a48ad4f263394b6`; its fixed native request is under final independent runtime review. It identifies actual cyclotomic coefficients with bounded finite products, including inverse-unit geometric truncation, divisor cutoff and large-prime sign reversal. Its final generic-M endpoint proves the literal rational average integral for n >= 5 when M is positive, every odd prime <= n divides M, and prime q > n does not divide M. There is no assumed coefficient-identity or numerator-parity premise. It reuses the existing w07 weighted normalization and two exact w10 rational-cast declarations. Components and their reviews are pinned at the current checkpoint; they are not yet kernel certified.
+The next nine-theorem composition is ordinary reviewed and published at `8e6b971fde2d3825175cf55e0a48ad4f263394b6`; its fixed native request passed independent review and [run 46361946577](https://github.com/tharunekam/open-math-agents/actions/runs/46361946577) is now executing at request commit `01c30d4733fb92f5c86f6c2f948f3981a2ea02bc`. It identifies actual cyclotomic coefficients with bounded finite products, including inverse-unit geometric truncation, divisor cutoff and large-prime sign reversal. Its final generic-M endpoint proves the literal rational average integral for n >= 5 when M is positive, every odd prime <= n divides M, and prime q > n does not divide M. There is no assumed coefficient-identity or numerator-parity premise. It reuses the existing w07 weighted normalization and two exact w10 rational-cast declarations. Components and their reviews are pinned at the current checkpoint; they are not yet kernel certified.
 
 ### Main owner and review worker readback
 
@@ -36,6 +36,12 @@ The complete ordinary integrality proof at `0a3466d4448923284b8f5b098284a66a3a89
 ### Minimal repair for the owner's failed unit bridge
 
 The [pin-specific review](W03_NORMALIZED_UNITS_REPAIR_20261130.md) and [three-hunk suggested patch](W03_NORMALIZED_UNITS_SUGGESTED_20261130.patch) address exactly the observed errors at owner commit `87fcf235792f97eece913ccd8410bf84ad600317`: add `Ne.symm hn1` for the coefficient test `1 = n`; reduce the retained `if True` with `ite_true`; and type the inner finite product as `ℤ[X]` in `polynomial_coe_finset_prod` before casting to `PowerSeries ℤ`. The last fix makes the helper express the intended coercion of a polynomial product. The existing induction then proves that transport, instead of an accidentally tautological equality of already-coerced factors. The suggested source SHA256 is `664b8c4739e497f100ec5c93a6744b79a597e882499661f2722c0c8d3f7c9a55`. No owner branch was changed, and these suggestions are not a native-success claim. The owner must update its source manifest and obtain a successful corrected run.
+
+### Owner retry: normalized units compiled; polynomial scope is the next blocker
+
+The owner advanced independently to `f38b0607bfc5c0a95542b3a2054762cd7514f667`. [Run 46361403146](https://github.com/tharunekam/open-math-agents/actions/runs/46361403146), job `141657147383`, compiled the normalized-unit module and 23 other modules, then rejected `SeriesEulerFactor.lean`; no final axiom audit completed. The preceding normalized-unit suggestions are now superseded by the owner's published corrections and must not be reapplied.
+
+The [actual-diagnostic review](W03_SERIES_SCOPE_REPAIR_20261130.md) identifies one missing notation scope: change `open scoped BigOperators` to `open scoped BigOperators Polynomial` in `SeriesEulerFactor.lean`. Without that scope, `ℤ[X]` is parsed as indexing in three theorem signatures; two unknown theorem names are downstream errors. The [one-word suggested patch](W03_SERIES_SCOPE_SUGGESTED_20261130.patch) gives proposed source SHA256 `55806aa881231101ceda610f0d2a8bf607dc96f139d088b22080051fefb8bdd8`. This is a review suggestion, not a compiled repair, and no owner file was changed by w03.
 
 ## Reviewed progress on the sign question
 
