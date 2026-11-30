@@ -1,0 +1,144 @@
+{
+  "schema_version": 1,
+  "repository": "tharunekam/open-math-agents",
+  "verdict": "pass_source_mathematics_and_exact_derived_intake",
+  "kernel_status": "uncompiled",
+  "new_lean_checks": 0,
+  "catalog_completion": false,
+  "files": {
+    "FinitePotentialChoice.lean": {
+      "sha256": "993f20101df28956f8b00bdc0266075b58c1d589c867ea2b9d1b3be4a7e34773",
+      "git_blob": "856ee5c426c53ca4ce6762204847cb333295f7ef",
+      "bytes": 7732
+    },
+    "FinitePotentialChoiceGuard.lean": {
+      "sha256": "61163ed044b568e25f3a9b8ebdece34ca788180b53791d8dda0f6eb88c39f6cb",
+      "git_blob": "03f4c579f8b5d0fcf2851cf576cec0cdd6bf000d",
+      "bytes": 2718
+    },
+    "FinitePotentialSchedule.lean": {
+      "sha256": "926189ba874d22b2f39ec3aa6a99e41d8ff0cad7033290d619e7cf5886dc7bca",
+      "git_blob": "30d40a33f8987917aec5b3133c134ca733f44185",
+      "bytes": 3987
+    },
+    "PotentialLoadBound.lean": {
+      "sha256": "ee117283740e0420fb9ae289216feab67087a6b2f29503ff8fa5e21cf82c5afc",
+      "git_blob": "34f84f764e5f01fd0c41539c4979b5f03f294ca3",
+      "bytes": 1962
+    },
+    "AdaptivePotentialComposition.append.lean": {
+      "sha256": "ed8fccf17e67d53da7b95ed7eeb0fb55aa05b70fdc0014734efd5cc4bd06f0a3",
+      "git_blob": "d4373127ce82eac6b9bb065dc4628690b135bdb0",
+      "bytes": 5719
+    },
+    "verifier-input/source.lean": {
+      "sha256": "c6ea54a6a76fd084418f6502b062f75bb760e6f4dd41e79a93fc538e17cddfc9",
+      "git_blob": "3b994063dd32da14d5568955041ba5747c759a53",
+      "bytes": 15225
+    },
+    "verifier-input/guard.lean": {
+      "sha256": "0bce013edd421c6da30e3581ca2a15f4fade7f1efe5e73c97658395829343915",
+      "git_blob": "6261f53e3f8bbe50c9892921d6ce195e4e291b8f",
+      "bytes": 6081
+    },
+    "verifier-input/declarations.json": {
+      "sha256": "ccd3aa8822ecf594daa1d9bb2ef6bf0c52db31a6db76921edfc05f1ca7cd0a4d",
+      "git_blob": "0ae8825fcd9f7a5b4805dfbafdd46bda8766e55e",
+      "bytes": 891
+    }
+  },
+  "source_commit": null,
+  "commit_note": "Content-addressed local publication preparation; a later commit must contain these exact bytes.",
+  "checks": [
+    {
+      "declaration": "FleetPotential.sum_exp_centered_le_card",
+      "verdict": "pass_source_mathematics",
+      "reason": "For 0<=c/W<=1 convexity gives exp(c/W)<=1+2c/W; summing and the mean bound, then (1+x)*exp(-x)<=1, gives the result. Empty pools are allowed."
+    },
+    {
+      "declaration": "FleetPotential.sum_potential_updates_le",
+      "verdict": "pass_source_mathematics",
+      "reason": "Each updated exponential factors as a positive present weight times a centered increment exponential. Exchange finite sums and apply the one-test bound. No independence or nonnegative current load/credit is needed."
+    },
+    {
+      "declaration": "FleetPotential.exists_nonincreasing_choice",
+      "verdict": "pass_source_mathematics",
+      "reason": "For a nonempty finite pool, if all updates increased the potential then the strict finite sum inequality would contradict its average bound. Empty test sets remain valid."
+    },
+    {
+      "declaration": "FleetPotentialSchedule.exists_adaptive_schedule",
+      "verdict": "pass_source_mathematics",
+      "reason": "Dependent induction on Good(t) retains both the initial potential bound and stage validity for t<=horizon. The step hypothesis applies before the horizon; the tail stays fixed. Horizon zero and empty State/Choice ambient types cause no missing premise."
+    },
+    {
+      "declaration": "FleetPotentialSchedule.load_le_of_potential_bound",
+      "verdict": "pass_source_mathematics",
+      "reason": "The selected positive exponential is bounded by the total, then by C. Positivity of C and W justifies exp(log C), monotonicity and division, giving load<=2credit+W log C."
+    },
+    {
+      "declaration": "FleetPotentialSchedule.exists_adaptive_potential_schedule",
+      "verdict": "pass_source_mathematics",
+      "reason": "Available pools and bounded-mean increments yield the analytic choice at every stage-valid bounded state. Every selected update preserves legality and exactly realizes the load/credit changes on tested coordinates, so the generic induction applies."
+    }
+  ],
+  "guards": {
+    "count": 6,
+    "named": true,
+    "root_qualified": true,
+    "explicit_types_independently_reviewed": true,
+    "potential_definition_guard": "choice existence guard expands the exponential sums",
+    "expected_actual_axiom_reports": 12
+  },
+  "derivation": {
+    "nonblank_source_and_guard_lines_equal_frozen_component_extraction": true,
+    "only_one_initial_import": true,
+    "no_proof_or_statement_line_changed": true,
+    "allowed_operations": [
+      "retain first Mathlib import; remove later duplicate imports",
+      "move exact guard sections into separate input",
+      "remove only audit-print commands",
+      "concatenate dependency-ordered fragments with whitespace separators"
+    ]
+  },
+  "adapter_compatibility": {
+    "commit": "23d1ce8a6dbfe829ad749cb226b05e92c54b0160",
+    "blob": "d53a17bf75a46212c8b9df658bfbea31e96bc28f",
+    "pure_assembled_bytes": "pass",
+    "assembled_sha256": "cf1481e90401996a29dfac9e19cb61a6ab569636b4e1bcc035937a8214f1f644",
+    "audit_suffix_sha256": "761425684095066949346e386be13df0fa7f639b01cf08b6fcf2e56876d27b5a",
+    "current_implementation_commit": "a868b1b36b8a454cede7e0b803dce14e944a251a",
+    "implementation_unchanged": true
+  },
+  "limitations": [
+    "No actual Lean invocation or axiom output; tactic/API elaboration remains pending.",
+    "This proves generic helpers conditional on pool existence, increment/mean bounds and legality; it is not the exact Erdos743 H2 theorem.",
+    "Formal graph cuts, token/fiber identities, matching pool instantiation, row/column credit bounds, parameter eventuality, and guest reconstruction remain application work.",
+    "Compatibility with any later verifier revision requires checking its changed intake contract."
+  ],
+  "prior_review_change": "The schedule now includes explicit stage validity and its preservation, avoiding any inference of legal histories from the potential bound alone.",
+  "scope": "Only specified project files and the owned-repository verifier were inspected; pure local input checks only, no network subprocess or Lean invocation.",
+  "source_revision": 2,
+  "namespace_repair": {
+    "change": "Real.convexOn_exp.2 -> _root_.convexOn_exp.2",
+    "only_one_identifier_occurrence_changed": true,
+    "statements_and_guards_unchanged": true,
+    "previous_component_sha256": "b1813135f0c9bd4c730d7ccac2a902b9590f9ee2e89d939ca7aa9ca28a0fb9d3",
+    "previous_derived_source_sha256": "4e832b2e7b9904fda653c18cd911b418c057d62f3e2f7509d335756786e68053",
+    "previous_assembled_sha256": "343dffe964393333fc9234ce036f90b75c57a7fcb69253d254fe1756556496ff",
+    "same_repository_api_commit": "3203d50bc2849586d20b24686804382926d0bab6",
+    "independently_read_sources": [
+      {
+        "path": "proofs/mo-201889.lean",
+        "git_blob": "32b16d73e758cfb6fdb773942b54fcee443936cb"
+      },
+      {
+        "path": "proofs/mo-311755.lean",
+        "git_blob": "f5bbeaf9b4f32b6a19be9dfec94080eb9a016022"
+      },
+      {
+        "path": "proofs/mse-3290080.lean",
+        "git_blob": "b91024402922de3b71bb6da46e4824eefb319448"
+      }
+    ]
+  }
+}

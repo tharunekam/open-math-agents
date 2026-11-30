@@ -1,0 +1,119 @@
+{
+  "schema": 1,
+  "repository": "tharunekam/open-math-agents",
+  "kind": "complementary_finite_incidence_second_moment_helper",
+  "status": "source_review_pass_kernel_verdict_pending",
+  "compiled": false,
+  "kernel_verdict": null,
+  "exact_target_closed": false,
+  "remote_write_performed_by_author": false,
+  "new_verification_run_started_by_author": false,
+  "parent_coordinated_run": {
+    "worker": "w06",
+    "run_id": "w06-complementary-lean-7cf1dcf2-f795-4b3e-bd68-1c5966f2a8e2",
+    "generation": 4,
+    "target_claim": null
+  },
+  "source_file": "FiniteIncidenceSecondMoment.lean",
+  "guard_file": "FiniteIncidenceSecondMomentGuard.lean",
+  "guard_mode": "append_after_source",
+  "declaration_list": "declarations.json",
+  "named_statement_guards": [
+    {
+      "name": "FleetIncidence.same_label_ordered_pairs_le",
+      "guard_name": "FleetIncidenceGuard.same_label_ordered_pairs_le_guard"
+    },
+    {
+      "name": "FleetIncidence.sum_column_sq_eq_sum_codegrees",
+      "guard_name": "FleetIncidenceGuard.sum_column_sq_eq_sum_codegrees_guard"
+    },
+    {
+      "name": "FleetIncidence.matrix_second_moment_bound",
+      "guard_name": "FleetIncidenceGuard.matrix_second_moment_bound_guard"
+    },
+    {
+      "name": "FleetIncidence.incidence_second_moment_bound",
+      "guard_name": "FleetIncidenceGuard.incidence_second_moment_bound_guard"
+    }
+  ],
+  "axiom_print_count": 8,
+  "ordered_pairs_include_diagonal": true,
+  "ordered_pairs_include_all_same_label_pairs": true,
+  "parameter_sign_hypotheses": [
+    "0 <= mu",
+    "0 <= p",
+    "0 <= m"
+  ],
+  "extra_parameter_upper_bounds": [],
+  "independence_assumptions": [],
+  "degree_hypotheses_only_for_members_of_S": true,
+  "provenance": [
+    {
+      "role": "ordinary_mathematical_argument_section_3",
+      "commit": "1b3d03c391b7b7231d7669f2396f86eb45263115",
+      "path": "research/math-fleet/workers/w05/reviews/20261130T0331Z/erdos743/H2_MATH_PROOF_AUDIT.md",
+      "git_blob": "91b166d50ae35565e3d1092d8209152d33d0e555",
+      "sha256": "49d3edfeadbe28f804ccd61bafd694c6335ed9d816bfc56ebdf0c5ad73c13a17"
+    },
+    {
+      "role": "exact_target_application_source",
+      "commit": "528f38f78a24a16b211dc1bb4b27fe3e1b376221",
+      "path": "reductions/Erdos743.erdos_743.variants.almost_linear_degree.R2.H1.R1.lean",
+      "git_blob": "66668b714da69477fcc672afcba8906d04f32be6",
+      "sha256": "c48dd0360c7c6aa379fc0ce1ba091437ce5b97e0afbf563721346a3229f00328"
+    },
+    {
+      "role": "bounded_overlap_inventory",
+      "ref": "research/math-fleet/w02",
+      "path": "research/math-fleet/workers/w02/STATE.json",
+      "git_blob": "262d5822575ea39ace08cd8d0adf077bc031cc0a",
+      "source_updated_at": "2026-11-30T04:06:07Z",
+      "scope": "Recorded Hall/factor/matching-pool helpers inspected; no exhaustive novelty claim."
+    }
+  ],
+  "compiler_checks_pending": [
+    "all finite sum and product identities",
+    "filter indicators and natural-cardinality casts",
+    "matrix-to-incidence rewrite elaboration",
+    "all four explicit named statement guards",
+    "all eight paired axiom outputs"
+  ],
+  "remaining_application_obligations": [
+    "token-label fiber identification and subset cardinal bound",
+    "positive guest weight from an actual token",
+    "conditional source degree and codegree instantiations",
+    "Cauchy-Schwarz and large-cut density estimate",
+    "deletion resilience and factor-pool instantiation",
+    "remaining H2 scheduling and embedding reconstruction"
+  ],
+  "files": {
+    "FiniteIncidenceSecondMoment.lean": {
+      "sha256": "03636edb331d0edacd79aa536ab81455b1b3a383e2207e156eb64ba2d2d937dd",
+      "bytes": 10301
+    },
+    "FiniteIncidenceSecondMomentGuard.lean": {
+      "sha256": "6c77b3d5f26657748fa1911483be2a75c2fe6bb1dceb7c26f0162bd84b8bb51d",
+      "bytes": 3301
+    },
+    "declarations.json": {
+      "sha256": "3672612cca1215da26ba364a268196ef3be0fbe580c2c34b3ae1f5fbe1cbf483",
+      "bytes": 575
+    },
+    "HANDOFF.md": {
+      "sha256": "5b6acb217c9c35abe23f3d631743d743a8c31f5a62854d7172bce531577d9d27",
+      "bytes": 9039
+    }
+  },
+  "independent_review": {
+    "reviewer": "/root/fleet_w06_w10",
+    "mathematical_review": "PASS",
+    "statement_guard_review": "PASS",
+    "source_review": "PASS_NO_DEFINITE_ELABORATION_DEFECT_FOUND",
+    "kernel_verification": "UNCOMPILED",
+    "json_path": "/workspace/scratch/0e6db77b5388/fleet_w06_w10/continuation/incidence_review/INDEPENDENT_REVIEW.json",
+    "json_sha256": "718b8620b6f06782025db621bc293562846b872befabb839c75a08403141ff82",
+    "markdown_path": "/workspace/scratch/0e6db77b5388/fleet_w06_w10/continuation/incidence_review/INDEPENDENT_REVIEW.md",
+    "markdown_sha256": "f1f2f15701d53aa96dfb00861cecb90432afc244aa1b127bb1664a493bd2aac7",
+    "concrete_fixes_requested": []
+  }
+}

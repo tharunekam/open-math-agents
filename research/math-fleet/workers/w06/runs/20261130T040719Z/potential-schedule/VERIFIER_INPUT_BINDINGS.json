@@ -1,0 +1,121 @@
+{
+  "schema_version": 1,
+  "repository": "tharunekam/open-math-agents",
+  "status": "source_review_pass_report_pending_exact_derived_binding",
+  "kernel_status": "not_run",
+  "declarations": [
+    {
+      "name": "FleetPotential.sum_exp_centered_le_card",
+      "guard_name": "FleetPotentialGuard.sum_exp_centered_le_card_guard"
+    },
+    {
+      "name": "FleetPotential.sum_potential_updates_le",
+      "guard_name": "FleetPotentialGuard.sum_potential_updates_le_guard"
+    },
+    {
+      "name": "FleetPotential.exists_nonincreasing_choice",
+      "guard_name": "FleetPotentialGuard.exists_nonincreasing_choice_guard"
+    },
+    {
+      "name": "FleetPotentialSchedule.exists_adaptive_schedule",
+      "guard_name": "FleetPotentialScheduleGuard.exists_adaptive_schedule_guard"
+    },
+    {
+      "name": "FleetPotentialSchedule.load_le_of_potential_bound",
+      "guard_name": "FleetPotentialScheduleGuard.load_le_of_potential_bound_guard"
+    },
+    {
+      "name": "FleetPotentialSchedule.exists_adaptive_potential_schedule",
+      "guard_name": "FleetPotentialScheduleGuard.exists_adaptive_potential_schedule_guard"
+    }
+  ],
+  "assembly": {
+    "source_parts": [
+      "FinitePotentialChoice.lean",
+      "FinitePotentialSchedule.lean",
+      "PotentialLoadBound.lean",
+      "AdaptivePotentialComposition.append.lean"
+    ],
+    "guard_parts": [
+      "FinitePotentialChoiceGuard.lean",
+      "FinitePotentialSchedule.lean",
+      "PotentialLoadBound.lean",
+      "AdaptivePotentialComposition.append.lean"
+    ],
+    "transformations": [
+      "retain the first Mathlib import; remove duplicate later import lines",
+      "split explicit original-statement guard sections into separate guard input",
+      "remove only #print axioms lines; verifier generates its own exact audit suffix",
+      "concatenate retained sections in recorded dependency order"
+    ]
+  },
+  "files": {
+    "API_SEAM_EVIDENCE.json": {
+      "bytes": 1185,
+      "sha256": "256addbcac18641fd495882d50934c7ec5e6c3661aff8199745f3e0abf4e3568",
+      "git_blob": "1e6e55f46b1c85447efe7f41d2a616e4b4e0f36f"
+    },
+    "AdaptivePotentialComposition.append.lean": {
+      "bytes": 5719,
+      "sha256": "ed8fccf17e67d53da7b95ed7eeb0fb55aa05b70fdc0014734efd5cc4bd06f0a3",
+      "git_blob": "d4373127ce82eac6b9bb065dc4628690b135bdb0"
+    },
+    "CANDIDATE_MANIFEST.json": {
+      "bytes": 4415,
+      "sha256": "7b656becadb6d2c44f2c1beabae29f08d1fe9d4f3c41a1c2f1d097a51f9321e6",
+      "git_blob": "8fa5101c39453676fcfd70d4081c12b3371b6fce"
+    },
+    "FinitePotentialChoice.lean": {
+      "bytes": 7732,
+      "sha256": "993f20101df28956f8b00bdc0266075b58c1d589c867ea2b9d1b3be4a7e34773",
+      "git_blob": "856ee5c426c53ca4ce6762204847cb333295f7ef"
+    },
+    "FinitePotentialChoiceGuard.lean": {
+      "bytes": 2718,
+      "sha256": "61163ed044b568e25f3a9b8ebdece34ca788180b53791d8dda0f6eb88c39f6cb",
+      "git_blob": "03f4c579f8b5d0fcf2851cf576cec0cdd6bf000d"
+    },
+    "FinitePotentialSchedule.lean": {
+      "bytes": 3987,
+      "sha256": "926189ba874d22b2f39ec3aa6a99e41d8ff0cad7033290d619e7cf5886dc7bca",
+      "git_blob": "30d40a33f8987917aec5b3133c134ca733f44185"
+    },
+    "HANDOFF.md": {
+      "bytes": 9788,
+      "sha256": "fcc2c78a4e673085e03e1407852e437677e007666ce29a23357638148ca0a596",
+      "git_blob": "b08a8f4624d9e0768b2ac656c91a4f29d70e8231"
+    },
+    "PotentialLoadBound.lean": {
+      "bytes": 1962,
+      "sha256": "ee117283740e0420fb9ae289216feab67087a6b2f29503ff8fa5e21cf82c5afc",
+      "git_blob": "34f84f764e5f01fd0c41539c4979b5f03f294ca3"
+    },
+    "declarations.json": {
+      "bytes": 414,
+      "sha256": "8255d60a686a400c4f41b8a247e3fc37e05dd30c6cdaa9093d9a69fccbd13fe4",
+      "git_blob": "8ed4dea32a0af6c62e30a2c3a3529f5906e7fd5b"
+    },
+    "declarations.txt": {
+      "bytes": 123,
+      "sha256": "e2c65043a2fa28206586da1f37e621074d37d97edf67fdcefd97e1c765438974",
+      "git_blob": "0b0272c6fa8305d63af1d1eeafa0c240ee641a59"
+    }
+  },
+  "verifier_inputs": {
+    "source": {
+      "bytes": 15225,
+      "sha256": "c6ea54a6a76fd084418f6502b062f75bb760e6f4dd41e79a93fc538e17cddfc9",
+      "git_blob": "3b994063dd32da14d5568955041ba5747c759a53"
+    },
+    "guard": {
+      "bytes": 6081,
+      "sha256": "0bce013edd421c6da30e3581ca2a15f4fade7f1efe5e73c97658395829343915",
+      "git_blob": "6261f53e3f8bbe50c9892921d6ce195e4e291b8f"
+    },
+    "declarations": {
+      "bytes": 891,
+      "sha256": "ccd3aa8822ecf594daa1d9bb2ef6bf0c52db31a6db76921edfc05f1ca7cd0a4d",
+      "git_blob": "0ae8825fcd9f7a5b4805dfbafdd46bda8766e55e"
+    }
+  }
+}

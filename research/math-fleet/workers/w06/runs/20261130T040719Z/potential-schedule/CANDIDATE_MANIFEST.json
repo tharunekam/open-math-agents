@@ -1,0 +1,112 @@
+{
+  "schema": 1,
+  "repository": "tharunekam/open-math-agents",
+  "kind": "complementary_finite_potential_choice_helper",
+  "status": "source_review_pass_kernel_pending",
+  "compiled": false,
+  "kernel_verdict": null,
+  "exact_target_closed": false,
+  "remote_write_performed_by_author": false,
+  "new_verification_run_started": false,
+  "namespace": "FleetPotential",
+  "public_theorems": [
+    "FleetPotential.sum_exp_centered_le_card",
+    "FleetPotential.sum_potential_updates_le",
+    "FleetPotential.exists_nonincreasing_choice"
+  ],
+  "source_file": "FinitePotentialChoice.lean",
+  "guard_file": "FinitePotentialChoiceGuard.lean",
+  "guard_mode": "append_after_source",
+  "guard_expands_potential_definition": true,
+  "declaration_list": "declarations.json",
+  "parent_coordinated_run": {
+    "worker": "w06",
+    "run_id": "w06-complementary-lean-7cf1dcf2-f795-4b3e-bd68-1c5966f2a8e2",
+    "generation": 4,
+    "target_claim": null
+  },
+  "provenance": [
+    {
+      "role": "ordinary_mathematical_argument_section_6",
+      "commit": "1b3d03c391b7b7231d7669f2396f86eb45263115",
+      "path": "research/math-fleet/workers/w05/reviews/20261130T0331Z/erdos743/H2_MATH_PROOF_AUDIT.md",
+      "git_blob": "91b166d50ae35565e3d1092d8209152d33d0e555",
+      "sha256": "49d3edfeadbe28f804ccd61bafd694c6335ed9d816bfc56ebdf0c5ad73c13a17"
+    },
+    {
+      "role": "exact_target_application_source",
+      "commit": "528f38f78a24a16b211dc1bb4b27fe3e1b376221",
+      "path": "reductions/Erdos743.erdos_743.variants.almost_linear_degree.R2.H1.R1.lean",
+      "git_blob": "66668b714da69477fcc672afcba8906d04f32be6",
+      "sha256": "c48dd0360c7c6aa379fc0ce1ba091437ce5b97e0afbf563721346a3229f00328"
+    },
+    {
+      "role": "checked_matching_pool_api_separate_dependency",
+      "commit": "5819fbacc7926a631dbf771c80e0a55a69333c45",
+      "path": "research/math-fleet/workers/w02/runs/20261130T002805Z/verification/FactorRelationBridgeCheck.lean",
+      "git_blob": "8e0bb295a8eaffa2b6330f5c8b555d0427422a0b",
+      "sha256": "f5a5241901ed106146ae4593b237428bb80ed0c15ea683effc9e7a0b4172b7bf"
+    }
+  ],
+  "compiler_api_checks_pending": [
+    "_root_.convexOn_exp.2 implicit coefficient arguments and scalar simplification",
+    "Real.exp_one_lt_d9 namespace and available numeric upper bound",
+    "Real.add_one_le_exp statement orientation",
+    "div_le_one argument order",
+    "nsmul_eq_mul and finite sum normalization",
+    "Finset.sum_lt_sum strict witness arguments",
+    "all proof scripts and exact expanded guard",
+    "axiom closure of all three public theorems"
+  ],
+  "remaining_H2_application_obligations": [
+    "exact token and fiber identities",
+    "second moment and robust cut estimates",
+    "legal matching pool existence at every valid bounded state",
+    "row and column increment and mean credit estimates",
+    "frozen test semantics and valid history preservation",
+    "logarithmic load bound and eventual parameter inequalities",
+    "guest embedding reconstruction"
+  ],
+  "files": {
+    "FinitePotentialChoice.lean": {
+      "sha256": "993f20101df28956f8b00bdc0266075b58c1d589c867ea2b9d1b3be4a7e34773",
+      "bytes": 7732
+    },
+    "FinitePotentialChoiceGuard.lean": {
+      "sha256": "61163ed044b568e25f3a9b8ebdece34ca788180b53791d8dda0f6eb88c39f6cb",
+      "bytes": 2718
+    },
+    "declarations.json": {
+      "sha256": "8255d60a686a400c4f41b8a247e3fc37e05dd30c6cdaa9093d9a69fccbd13fe4",
+      "bytes": 414
+    },
+    "declarations.txt": {
+      "sha256": "e2c65043a2fa28206586da1f37e621074d37d97edf67fdcefd97e1c765438974",
+      "bytes": 123
+    },
+    "HANDOFF.md": {
+      "sha256": "fcc2c78a4e673085e03e1407852e437677e007666ce29a23357638148ca0a596",
+      "bytes": 9788
+    },
+    "API_SEAM_EVIDENCE.json": {
+      "sha256": "256addbcac18641fd495882d50934c7ec5e6c3661aff8199745f3e0abf4e3568",
+      "bytes": 1185
+    }
+  },
+  "named_statement_guards": [
+    {
+      "name": "FleetPotential.sum_exp_centered_le_card",
+      "guard_name": "FleetPotentialGuard.sum_exp_centered_le_card_guard"
+    },
+    {
+      "name": "FleetPotential.sum_potential_updates_le",
+      "guard_name": "FleetPotentialGuard.sum_potential_updates_le_guard"
+    },
+    {
+      "name": "FleetPotential.exists_nonincreasing_choice",
+      "guard_name": "FleetPotentialGuard.exists_nonincreasing_choice_guard"
+    }
+  ],
+  "axiom_print_count": 6,
+  "namespace_repair_evidence": "API_SEAM_EVIDENCE.json"
+}

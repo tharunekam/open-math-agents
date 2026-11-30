@@ -1,0 +1,362 @@
+{
+  "schema_version": 1,
+  "repository": "tharunekam/open-math-agents",
+  "parent_head": "f4fafd5c8f2142a359c59a684180b83d3a439a2c",
+  "families": {
+    "potential-schedule": {
+      "source_path": "research/math-fleet/workers/w06/runs/20261130T040719Z/potential-schedule/verifier-input/source.lean",
+      "guard_path": "research/math-fleet/workers/w06/runs/20261130T040719Z/potential-schedule/verifier-input/guard.lean",
+      "declaration_path": "research/math-fleet/workers/w06/runs/20261130T040719Z/potential-schedule/verifier-input/declarations.json",
+      "source": {
+        "bytes": 15225,
+        "sha256": "c6ea54a6a76fd084418f6502b062f75bb760e6f4dd41e79a93fc538e17cddfc9",
+        "git_blob": "3b994063dd32da14d5568955041ba5747c759a53"
+      },
+      "guard": {
+        "bytes": 6081,
+        "sha256": "0bce013edd421c6da30e3581ca2a15f4fade7f1efe5e73c97658395829343915",
+        "git_blob": "6261f53e3f8bbe50c9892921d6ce195e4e291b8f"
+      },
+      "declarations": [
+        {
+          "name": "FleetPotential.sum_exp_centered_le_card",
+          "guard_name": "FleetPotentialGuard.sum_exp_centered_le_card_guard"
+        },
+        {
+          "name": "FleetPotential.sum_potential_updates_le",
+          "guard_name": "FleetPotentialGuard.sum_potential_updates_le_guard"
+        },
+        {
+          "name": "FleetPotential.exists_nonincreasing_choice",
+          "guard_name": "FleetPotentialGuard.exists_nonincreasing_choice_guard"
+        },
+        {
+          "name": "FleetPotentialSchedule.exists_adaptive_schedule",
+          "guard_name": "FleetPotentialScheduleGuard.exists_adaptive_schedule_guard"
+        },
+        {
+          "name": "FleetPotentialSchedule.load_le_of_potential_bound",
+          "guard_name": "FleetPotentialScheduleGuard.load_le_of_potential_bound_guard"
+        },
+        {
+          "name": "FleetPotentialSchedule.exists_adaptive_potential_schedule",
+          "guard_name": "FleetPotentialScheduleGuard.exists_adaptive_potential_schedule_guard"
+        }
+      ],
+      "source_review": "pass",
+      "kernel_status": "not_run"
+    },
+    "finite-crt": {
+      "source_path": "research/math-fleet/workers/w06/runs/20261130T040719Z/finite-crt/verifier-input/source.lean",
+      "guard_path": "research/math-fleet/workers/w06/runs/20261130T040719Z/finite-crt/verifier-input/guard.lean",
+      "declaration_path": "research/math-fleet/workers/w06/runs/20261130T040719Z/finite-crt/verifier-input/declarations.json",
+      "source": {
+        "bytes": 22030,
+        "sha256": "2b8a0599ecb154e7d8cc880cbce803a88b51bbbc680cef814567339af77cba45",
+        "git_blob": "08bb6d793ca2800a3e42fafe79f03014ad8d2dd7"
+      },
+      "guard": {
+        "bytes": 3123,
+        "sha256": "ddf32abaae0958f39f136fa1611efa483bbe29e62fd7a913b4cfba09bb316d74",
+        "git_blob": "05f8dd3ffdc5acb3e45776b1ba9f38a70268c90a"
+      },
+      "declarations": [
+        {
+          "name": "Research.Erdos396.FinitePrimeCRT.prime_power_residue_class",
+          "guard_name": "FinitePrimeCRTStatementGuard.prime_power_residue_class_guard"
+        },
+        {
+          "name": "Research.Erdos396.FinitePrimeCRT.window_payment_of_modEq",
+          "guard_name": "FinitePrimeCRTStatementGuard.window_payment_of_modEq_guard"
+        },
+        {
+          "name": "Research.Erdos396.FinitePrimeCRT.window_avoidance_of_modEq",
+          "guard_name": "FinitePrimeCRTStatementGuard.window_avoidance_of_modEq_guard"
+        },
+        {
+          "name": "Research.Erdos396.FinitePrimeCRT.finite_prime_payment_class",
+          "guard_name": "FinitePrimeCRTStatementGuard.finite_prime_payment_class_guard"
+        },
+        {
+          "name": "Research.Erdos396.FinitePrimeCRT.finite_prime_payments_above",
+          "guard_name": "FinitePrimeCRTStatementGuard.finite_prime_payments_above_guard"
+        }
+      ],
+      "source_review": "pass",
+      "kernel_status": "not_run"
+    },
+    "incidence-second-moment": {
+      "source_path": "research/math-fleet/workers/w06/runs/20261130T040719Z/incidence-second-moment/verifier-input/source.lean",
+      "guard_path": "research/math-fleet/workers/w06/runs/20261130T040719Z/incidence-second-moment/verifier-input/guard.lean",
+      "declaration_path": "research/math-fleet/workers/w06/runs/20261130T040719Z/incidence-second-moment/verifier-input/declarations.json",
+      "source": {
+        "bytes": 10301,
+        "sha256": "03636edb331d0edacd79aa536ab81455b1b3a383e2207e156eb64ba2d2d937dd",
+        "git_blob": "8520643f8e7a032d68bb8a9dc1318d861d15ae02"
+      },
+      "guard": {
+        "bytes": 2793,
+        "sha256": "4d831e427a800183a2f31e01dc1b65ffb36d7b9b280897a15bdc93b94f7d6101",
+        "git_blob": "ab71050179a8c5700f60ef94d8d078074d83ce70"
+      },
+      "declarations": [
+        {
+          "name": "FleetIncidence.same_label_ordered_pairs_le",
+          "guard_name": "FleetIncidenceGuard.same_label_ordered_pairs_le_guard"
+        },
+        {
+          "name": "FleetIncidence.sum_column_sq_eq_sum_codegrees",
+          "guard_name": "FleetIncidenceGuard.sum_column_sq_eq_sum_codegrees_guard"
+        },
+        {
+          "name": "FleetIncidence.matrix_second_moment_bound",
+          "guard_name": "FleetIncidenceGuard.matrix_second_moment_bound_guard"
+        },
+        {
+          "name": "FleetIncidence.incidence_second_moment_bound",
+          "guard_name": "FleetIncidenceGuard.incidence_second_moment_bound_guard"
+        }
+      ],
+      "source_review": "pass",
+      "kernel_status": "not_run"
+    }
+  },
+  "kernel_status": "not_run",
+  "files": {
+    "isolation-audit/HELPER_VERIFIER_INDEPENDENT_REVIEW.md": {
+      "bytes": 5934,
+      "sha256": "e3a961d7dd653fcadab192b770c1b178c95daa04d5f59e2cf3d29fbc7650b24f",
+      "git_blob": "6a93a6a5cd1a3d8dcbf0ccb422ddb8ba360828f7"
+    },
+    "isolation-audit/HELPER_VERIFIER_INDEPENDENT_REVIEW.json": {
+      "bytes": 4514,
+      "sha256": "fa44178a4abb8c3a4c3daf70efd8864d0d17ab62f78d63648b7394225cd4c6e1",
+      "git_blob": "c2ddecc694cf883eb5bb920c74a1f1bf6ccf875f"
+    },
+    "isolation-audit/HELPER_VERIFIER_CURRENT_BINDING.md": {
+      "bytes": 1615,
+      "sha256": "fb486b0f5b633fda817bc7c65e69e0ad4eb4c34d8126a81c2c8a26f558382ab8",
+      "git_blob": "1263b914e20578a282f272d89f5f65a9822b825f"
+    },
+    "isolation-audit/HELPER_VERIFIER_CURRENT_BINDING.json": {
+      "bytes": 2108,
+      "sha256": "5536f4d8dd10e7372e81df049edb429fca227413491408b91407200a1effd0b1",
+      "git_blob": "e1a082284ac5f29b381128b4499b48cd77d682cd"
+    },
+    "isolation-audit/ACTIVE_WORKER_SCOPE_RECHECK.json": {
+      "bytes": 3754,
+      "sha256": "3005c6e03da36f68dd8ff2a4a8968cc36159064469012d22b09a50f52176b364",
+      "git_blob": "2f087282a34f1318c9cbcc728c167dd60ef5f302"
+    },
+    "potential-schedule/API_SEAM_EVIDENCE.json": {
+      "bytes": 1185,
+      "sha256": "256addbcac18641fd495882d50934c7ec5e6c3661aff8199745f3e0abf4e3568",
+      "git_blob": "1e6e55f46b1c85447efe7f41d2a616e4b4e0f36f"
+    },
+    "potential-schedule/AdaptivePotentialComposition.append.lean": {
+      "bytes": 5719,
+      "sha256": "ed8fccf17e67d53da7b95ed7eeb0fb55aa05b70fdc0014734efd5cc4bd06f0a3",
+      "git_blob": "d4373127ce82eac6b9bb065dc4628690b135bdb0"
+    },
+    "potential-schedule/CANDIDATE_MANIFEST.json": {
+      "bytes": 4415,
+      "sha256": "7b656becadb6d2c44f2c1beabae29f08d1fe9d4f3c41a1c2f1d097a51f9321e6",
+      "git_blob": "8fa5101c39453676fcfd70d4081c12b3371b6fce"
+    },
+    "potential-schedule/FinitePotentialChoice.lean": {
+      "bytes": 7732,
+      "sha256": "993f20101df28956f8b00bdc0266075b58c1d589c867ea2b9d1b3be4a7e34773",
+      "git_blob": "856ee5c426c53ca4ce6762204847cb333295f7ef"
+    },
+    "potential-schedule/FinitePotentialChoiceGuard.lean": {
+      "bytes": 2718,
+      "sha256": "61163ed044b568e25f3a9b8ebdece34ca788180b53791d8dda0f6eb88c39f6cb",
+      "git_blob": "03f4c579f8b5d0fcf2851cf576cec0cdd6bf000d"
+    },
+    "potential-schedule/FinitePotentialSchedule.lean": {
+      "bytes": 3987,
+      "sha256": "926189ba874d22b2f39ec3aa6a99e41d8ff0cad7033290d619e7cf5886dc7bca",
+      "git_blob": "30d40a33f8987917aec5b3133c134ca733f44185"
+    },
+    "potential-schedule/HANDOFF.md": {
+      "bytes": 9788,
+      "sha256": "fcc2c78a4e673085e03e1407852e437677e007666ce29a23357638148ca0a596",
+      "git_blob": "b08a8f4624d9e0768b2ac656c91a4f29d70e8231"
+    },
+    "potential-schedule/POTENTIAL_SCHEDULE_INDEPENDENT_REVIEW.json": {
+      "bytes": 7263,
+      "sha256": "b55fa90dfb65b3efc389126134f6dc9285fc7fca021c9510560948da2c77ea62",
+      "git_blob": "2f1028a19994f4dd42151e8596bfb071f86ac536"
+    },
+    "potential-schedule/POTENTIAL_SCHEDULE_INDEPENDENT_REVIEW.md": {
+      "bytes": 8245,
+      "sha256": "2dcb04bd10683c44327bc7a1fd81dced9ada8381d2b1ed27f314f13a3875a9e6",
+      "git_blob": "30952e40b547cf602d44d10c79473df99d19cb6c"
+    },
+    "potential-schedule/PotentialLoadBound.lean": {
+      "bytes": 1962,
+      "sha256": "ee117283740e0420fb9ae289216feab67087a6b2f29503ff8fa5e21cf82c5afc",
+      "git_blob": "34f84f764e5f01fd0c41539c4979b5f03f294ca3"
+    },
+    "potential-schedule/VERIFIER_INPUT_BINDINGS.json": {
+      "bytes": 4557,
+      "sha256": "987d68bb3676600cde174ccb2420420d74089b1934cba55c8426d5c81fa3292f",
+      "git_blob": "0e0e94ea8c4e62c838d80f416434b5479f56ce72"
+    },
+    "potential-schedule/declarations.json": {
+      "bytes": 414,
+      "sha256": "8255d60a686a400c4f41b8a247e3fc37e05dd30c6cdaa9093d9a69fccbd13fe4",
+      "git_blob": "8ed4dea32a0af6c62e30a2c3a3529f5906e7fd5b"
+    },
+    "potential-schedule/declarations.txt": {
+      "bytes": 123,
+      "sha256": "e2c65043a2fa28206586da1f37e621074d37d97edf67fdcefd97e1c765438974",
+      "git_blob": "0b0272c6fa8305d63af1d1eeafa0c240ee641a59"
+    },
+    "potential-schedule/verifier-input/declarations.json": {
+      "bytes": 891,
+      "sha256": "ccd3aa8822ecf594daa1d9bb2ef6bf0c52db31a6db76921edfc05f1ca7cd0a4d",
+      "git_blob": "0ae8825fcd9f7a5b4805dfbafdd46bda8766e55e"
+    },
+    "potential-schedule/verifier-input/guard.lean": {
+      "bytes": 6081,
+      "sha256": "0bce013edd421c6da30e3581ca2a15f4fade7f1efe5e73c97658395829343915",
+      "git_blob": "6261f53e3f8bbe50c9892921d6ce195e4e291b8f"
+    },
+    "potential-schedule/verifier-input/source.lean": {
+      "bytes": 15225,
+      "sha256": "c6ea54a6a76fd084418f6502b062f75bb760e6f4dd41e79a93fc538e17cddfc9",
+      "git_blob": "3b994063dd32da14d5568955041ba5747c759a53"
+    },
+    "finite-crt/API_SOURCES.json": {
+      "bytes": 2927,
+      "sha256": "edee51fc68c5e1cc517f43dbd2dadaee0ce4ef9a49655e853e4e49e761acca3d",
+      "git_blob": "3f50457c2dd855fa724be671c73a7ff68358872a"
+    },
+    "finite-crt/FINITE_CRT_INDEPENDENT_REVIEW.json": {
+      "bytes": 6211,
+      "sha256": "df9b0f8414e92ec8eb6335481a57e669637cf777541359ca67f2405bf79eb916",
+      "git_blob": "e21b96867a61f4779924675e983fc6c1290bd0f8"
+    },
+    "finite-crt/FINITE_CRT_INDEPENDENT_REVIEW.md": {
+      "bytes": 7064,
+      "sha256": "48cb6ed9e8a32108612c410178e4a2d2cd8a0b6cc381b6b5ac79a2aaf196d818",
+      "git_blob": "4765908fc4481b5a132eb935c25b2e5620e3c0a0"
+    },
+    "finite-crt/FinitePrimeCRT.append.lean": {
+      "bytes": 10041,
+      "sha256": "092160acda65c5dda71d713f29190f980374287fcfe5619d5c7ba9cfca92c770",
+      "git_blob": "34641089c2e6e702a6f2aa104c5d146f0fff66bc"
+    },
+    "finite-crt/FinitePrimeCRT.declarations.json": {
+      "bytes": 825,
+      "sha256": "b6a5694863786bcf2afdf906ba294ac9f7c6b8f08f76382615503f68dfb8cfe0",
+      "git_blob": "e43c3e8f9cf89407a17923828134b40c28d19f65"
+    },
+    "finite-crt/FinitePrimeCRT.guard.lean": {
+      "bytes": 3865,
+      "sha256": "bf0a58198f49190475265b5f7d50f5a5d0a625372fced7cac5636e20abd18c06",
+      "git_blob": "e2d01c54cd4401092f4524d85b2161882b9b5330"
+    },
+    "finite-crt/FinitePrimeCRT.lean": {
+      "bytes": 22030,
+      "sha256": "2b8a0599ecb154e7d8cc880cbce803a88b51bbbc680cef814567339af77cba45",
+      "git_blob": "08bb6d793ca2800a3e42fafe79f03014ad8d2dd7"
+    },
+    "finite-crt/FinitePrimeCRTAudit.lean": {
+      "bytes": 25895,
+      "sha256": "4d0bd8f73d85b184e5b4aeaa02f2718e88ee3ef78334fa9c8eb7807f175de7ce",
+      "git_blob": "fcd41db3cec862ea52472902e2df6fdc8777b3ee"
+    },
+    "finite-crt/README.md": {
+      "bytes": 5546,
+      "sha256": "e08bbfa0d4e572b0724755f9d7f7ca892d84e5930ad9f92effe86afcfc458061",
+      "git_blob": "08c222e6ef5fbb9485c307f13f33f0394a2c7bef"
+    },
+    "finite-crt/SOURCE_FREEZE.json": {
+      "bytes": 1573,
+      "sha256": "bedcfc297a1d612a44efec9a193470531916881819ca09f7b039ef6076c343b4",
+      "git_blob": "bfe1f90aa8b9c8add01748a21f447ae28b135181"
+    },
+    "finite-crt/VERIFIER_INPUT_BINDINGS.json": {
+      "bytes": 1103,
+      "sha256": "70206a1ba206e7dc24a4620d9ba593870c0127d95fd6496dba5b2d5dc476b80b",
+      "git_blob": "c4e79d46bd06276b5aeec62bebce4f2e3126a630"
+    },
+    "finite-crt/verifier-input/declarations.json": {
+      "bytes": 825,
+      "sha256": "b6a5694863786bcf2afdf906ba294ac9f7c6b8f08f76382615503f68dfb8cfe0",
+      "git_blob": "e43c3e8f9cf89407a17923828134b40c28d19f65"
+    },
+    "finite-crt/verifier-input/guard.lean": {
+      "bytes": 3123,
+      "sha256": "ddf32abaae0958f39f136fa1611efa483bbe29e62fd7a913b4cfba09bb316d74",
+      "git_blob": "05f8dd3ffdc5acb3e45776b1ba9f38a70268c90a"
+    },
+    "finite-crt/verifier-input/source.lean": {
+      "bytes": 22030,
+      "sha256": "2b8a0599ecb154e7d8cc880cbce803a88b51bbbc680cef814567339af77cba45",
+      "git_blob": "08bb6d793ca2800a3e42fafe79f03014ad8d2dd7"
+    },
+    "incidence-second-moment/CANDIDATE_MANIFEST.json": {
+      "bytes": 4787,
+      "sha256": "a37f8cac50df144db453ff51557359de2c4203eb4471fdf2d95037e04fde0042",
+      "git_blob": "c9957e6f3c8650a2dd7dc02a18d2d7a2fa9bfaac"
+    },
+    "incidence-second-moment/FiniteIncidenceSecondMoment.lean": {
+      "bytes": 10301,
+      "sha256": "03636edb331d0edacd79aa536ab81455b1b3a383e2207e156eb64ba2d2d937dd",
+      "git_blob": "8520643f8e7a032d68bb8a9dc1318d861d15ae02"
+    },
+    "incidence-second-moment/FiniteIncidenceSecondMomentGuard.lean": {
+      "bytes": 3301,
+      "sha256": "6c77b3d5f26657748fa1911483be2a75c2fe6bb1dceb7c26f0162bd84b8bb51d",
+      "git_blob": "c9ac6c0d0164c758ac7f4a4ede1b6117e1c83727"
+    },
+    "incidence-second-moment/HANDOFF.md": {
+      "bytes": 9039,
+      "sha256": "5b6acb217c9c35abe23f3d631743d743a8c31f5a62854d7172bce531577d9d27",
+      "git_blob": "4eba7c08438fad63cbdc006141e7af848ec8f5d0"
+    },
+    "incidence-second-moment/INDEPENDENT_REVIEW.json": {
+      "bytes": 3259,
+      "sha256": "718b8620b6f06782025db621bc293562846b872befabb839c75a08403141ff82",
+      "git_blob": "ea67dba35a794564fa30561c04d6e9f18b85ccbd"
+    },
+    "incidence-second-moment/INDEPENDENT_REVIEW.md": {
+      "bytes": 8783,
+      "sha256": "f1f2f15701d53aa96dfb00861cecb90432afc244aa1b127bb1664a493bd2aac7",
+      "git_blob": "8ff7d1fee8fafda97e0a5588ee4659ce324cb54c"
+    },
+    "incidence-second-moment/VERIFIER_INPUT_BINDINGS.json": {
+      "bytes": 1128,
+      "sha256": "82e3156b3bdfbbebd3b70b04f8bb9ed83a5a27d3591ea49c442340da9abf47d3",
+      "git_blob": "fd0be5b7113a9eff0be5cf05189ad4edf2e3914a"
+    },
+    "incidence-second-moment/declarations.json": {
+      "bytes": 575,
+      "sha256": "3672612cca1215da26ba364a268196ef3be0fbe580c2c34b3ae1f5fbe1cbf483",
+      "git_blob": "d715ce9b20b461d3dc9180e386eefffee362a1a5"
+    },
+    "incidence-second-moment/verifier-input/declarations.json": {
+      "bytes": 575,
+      "sha256": "3672612cca1215da26ba364a268196ef3be0fbe580c2c34b3ae1f5fbe1cbf483",
+      "git_blob": "d715ce9b20b461d3dc9180e386eefffee362a1a5"
+    },
+    "incidence-second-moment/verifier-input/guard.lean": {
+      "bytes": 2793,
+      "sha256": "4d831e427a800183a2f31e01dc1b65ffb36d7b9b280897a15bdc93b94f7d6101",
+      "git_blob": "ab71050179a8c5700f60ef94d8d078074d83ce70"
+    },
+    "incidence-second-moment/verifier-input/source.lean": {
+      "bytes": 10301,
+      "sha256": "03636edb331d0edacd79aa536ab81455b1b3a383e2207e156eb64ba2d2d937dd",
+      "git_blob": "8520643f8e7a032d68bb8a9dc1318d861d15ae02"
+    },
+    "MILESTONE_02.md": {
+      "bytes": 2233,
+      "sha256": "82692377b5fecefa7efd1abfef069c39ee229f87ad2794a149502357c76d97c2",
+      "git_blob": "6a2d84f46e47c1d0c35b1e96f232b732fccc5e90"
+    }
+  }
+}

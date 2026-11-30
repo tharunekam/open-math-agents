@@ -1,8 +1,8 @@
 {
   "schema_version": 1,
   "worker_id": "w06",
-  "updated_at": "2026-11-30T04:24:56.526283+00:00",
-  "status": "complementary_lean_helpers_source_reviewed_verification_pending",
+  "updated_at": "2026-11-30T04:39:02.043327+00:00",
+  "status": "nineteen_reviewed_helper_declarations_ready_for_kernel_pipeline",
   "active_run": "w06-complementary-lean-7cf1dcf2-f795-4b3e-bd68-1c5966f2a8e2",
   "active_target": null,
   "control_branch": "research/math-fleet-control",
@@ -52,7 +52,7 @@
       "finite_crt_not_global_witness": true
     }
   },
-  "next_action": "Active w06 continues potential-schedule and finite-CRT formalization. The exact uniform-payable-residue request is now ready for the existing live w10 owner; consume actual compiler diagnostics and refresh exact input review after any repair. Keep independent source review distinct from kernel checking.",
+  "next_action": "Pin the new three-family request after exact source readback, combine with or follow the existing ready uniform residue request in the current w10 serial verification lane, repair actual compiler diagnostics against unchanged reviewed guards, and continue the distinct Cauchy/deletion, numerical budget and token-reconstruction interfaces.",
   "last_run": {
     "run_id": "w06-review-221cf78b-b4dc-4810-8f88-155ef6185a83",
     "worker_generation": 2,
@@ -177,7 +177,8 @@
     "new_lean_checks": 0,
     "new_catalog_acceptances": 0,
     "new_parent_conjectures_solved": 0,
-    "source_review": "uniform payable residue mathematical/source pass; compiler pending"
+    "source_review": "uniform residue4, finiteCRT5, potential/schedule6, incidence4: independent mathematical/source review pass; kernel pending",
+    "new_helper_declaration_candidates": 19
   },
   "pending_verification": {
     "crt_progression_obstruction": {
@@ -207,6 +208,39 @@
       "intake_review": "research/math-fleet/workers/w06/runs/20261130T040719Z/uniform-payable-residue/UNIFORM_PAYABLE_RESIDUE_INTAKE_REVIEW.json",
       "assembled_sha256": "14be7b36224e5ea25632a6be96ceb3fb03b5cd86f7afb1cd041738dd8641db53",
       "new_lean_checks": 0
+    },
+    "potential-schedule": {
+      "source": "research/math-fleet/workers/w06/runs/20261130T040719Z/potential-schedule/verifier-input/source.lean",
+      "guard": "research/math-fleet/workers/w06/runs/20261130T040719Z/potential-schedule/verifier-input/guard.lean",
+      "declarations": "research/math-fleet/workers/w06/runs/20261130T040719Z/potential-schedule/verifier-input/declarations.json",
+      "source_sha256": "c6ea54a6a76fd084418f6502b062f75bb760e6f4dd41e79a93fc538e17cddfc9",
+      "guard_sha256": "0bce013edd421c6da30e3581ca2a15f4fade7f1efe5e73c97658395829343915",
+      "source_commit": "pin_after_source_commit_readback",
+      "source_review": "pass",
+      "kernel_status": "not_run",
+      "parent_closed": false
+    },
+    "finite-crt": {
+      "source": "research/math-fleet/workers/w06/runs/20261130T040719Z/finite-crt/verifier-input/source.lean",
+      "guard": "research/math-fleet/workers/w06/runs/20261130T040719Z/finite-crt/verifier-input/guard.lean",
+      "declarations": "research/math-fleet/workers/w06/runs/20261130T040719Z/finite-crt/verifier-input/declarations.json",
+      "source_sha256": "2b8a0599ecb154e7d8cc880cbce803a88b51bbbc680cef814567339af77cba45",
+      "guard_sha256": "ddf32abaae0958f39f136fa1611efa483bbe29e62fd7a913b4cfba09bb316d74",
+      "source_commit": "pin_after_source_commit_readback",
+      "source_review": "pass",
+      "kernel_status": "not_run",
+      "parent_closed": false
+    },
+    "incidence-second-moment": {
+      "source": "research/math-fleet/workers/w06/runs/20261130T040719Z/incidence-second-moment/verifier-input/source.lean",
+      "guard": "research/math-fleet/workers/w06/runs/20261130T040719Z/incidence-second-moment/verifier-input/guard.lean",
+      "declarations": "research/math-fleet/workers/w06/runs/20261130T040719Z/incidence-second-moment/verifier-input/declarations.json",
+      "source_sha256": "03636edb331d0edacd79aa536ab81455b1b3a383e2207e156eb64ba2d2d937dd",
+      "guard_sha256": "4d831e427a800183a2f31e01dc1b65ffb36d7b9b280897a15bdc93b94f7d6101",
+      "source_commit": "pin_after_source_commit_readback",
+      "source_review": "pass",
+      "kernel_status": "not_run",
+      "parent_closed": false
     }
   },
   "main_subchat_handoff": "research/math-fleet/workers/w06/runs/20261130T040719Z/REQUEST_TO_W10.md",
