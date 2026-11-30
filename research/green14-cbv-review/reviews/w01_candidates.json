@@ -1,0 +1,277 @@
+{
+  "schema_version": 1,
+  "packet_type": "independent_candidate_source_and_eligibility_review",
+  "created_at": "2026-11-30T05:21:45Z",
+  "repository": "tharunekam/open-math-agents",
+  "base_commit": "bd52a2fbaba43da1b990159816cfa1637ca36f15",
+  "reviewer": "separately prompted audit subagent",
+  "scope": "Read-only scouting and source review of three existing finite reduction leaves. This packet is not a proof, claim, submission, acceptance, or assertion of current availability.",
+  "proof_counts": {
+    "new_kernel_checks": 0,
+    "new_official_checks": 0,
+    "new_submissions": 0,
+    "new_acceptances": 0
+  },
+  "ownership_rule": "w%02d, index=1+int(SHA256(exact_case_sensitive_id.encode('utf-8')).hexdigest(),16)%10",
+  "exact_source_snapshot": {
+    "reductions_tree_sha": "19b8f7e97ff198a9a3fb3da57e0e41aa74047885",
+    "reduction_entries": 12659,
+    "truncated": false,
+    "status_overrides_blob": "41be8c8dbcb8954f83ae1a36462ad249d0b4c0af",
+    "worker_state_blob": "7415f8774c830535da75c9047cd297ba011a529b",
+    "prior_control": {
+      "revision": 211,
+      "updated_at": "2026-11-30T05:15:10.899000Z",
+      "blob": "f3fa1e00c51231db9d628273b7a157f648e14b06"
+    },
+    "legacy_ledger": {
+      "branch": "research/math-fleet/w01",
+      "path": "research/hourly-lean/interactive-20261129T2150Z/verified-ledger.json",
+      "blob": "f21aeb05a7cbcdcfa54216be6b2b53b3408a4cfc"
+    }
+  },
+  "open_pr_snapshot": [
+    {
+      "number": 3,
+      "base": "proof-validation/base-1802130f1dd8-0c881b18c478",
+      "files": [
+        "proofs/Green14.W_3_15.R1.H1.R1.H2.R1.H2.R1.H1.lean"
+      ]
+    },
+    {
+      "number": 9,
+      "base": "research/math-fleet/w10",
+      "files": [
+        "research/math-fleet/helper-verifier/request.json"
+      ]
+    },
+    {
+      "number": 12,
+      "base": "research/math-fleet/w10",
+      "files": [
+        "research/math-fleet/helper-verifier/request.json"
+      ]
+    },
+    {
+      "number": 14,
+      "base": "research/math-fleet/w10",
+      "files": [
+        "research/math-fleet/helper-verifier/request.json"
+      ]
+    }
+  ],
+  "latest_coordination_snapshot": {
+    "control_commit": "c46343dc50e28b5290c238ca5e83772952cc5170",
+    "control_blob": "95076c609f4d63dc23474556e48973c571dec892",
+    "revision": 216,
+    "updated_at": "2026-11-30T05:20:51Z",
+    "observed_at": "2026-11-30T05:21:45Z",
+    "w01": {
+      "generation": 7,
+      "run_id": "w01-exact-finite-20261130T0520Z",
+      "started_at": "2026-11-30T05:18:24Z",
+      "target": "oeis-a350012.R1.H1",
+      "heartbeat_at": "2026-11-30T05:20:35Z",
+      "expires_at": "2026-11-30T06:50:35Z",
+      "target_generation": 1
+    },
+    "w02": {
+      "generation": 7,
+      "run_id": "w02-color-cover-20261130T051825Z",
+      "started_at": "2026-11-30T05:18:56Z",
+      "target": null
+    },
+    "notice": "w01 generation 7 is live and already owns oeis-a350012.R1.H1. No lease was acquired by this reviewer or the requesting root. Do not use earlier absence checks as current authorization. Future action requires fresh worker/target ownership, proof/closure/PR/ledger checks, and normal verifier gates."
+  },
+  "candidates": [
+    {
+      "id": "oeis-a338686.R1.H1",
+      "priority": 1,
+      "parent": "oeis-a338686",
+      "method": "For each n=1..200, supply an explicit natural triple and prove its lower bounds and arithmetic with ordinary norm_num; n=0 is discharged from 0<n.",
+      "bounds": {
+        "x": [
+          0,
+          2
+        ],
+        "y": [
+          1,
+          14
+        ],
+        "z": [
+          2,
+          37
+        ]
+      },
+      "candidate_tuple_bound": 1512,
+      "source_url": "https://oeis.org/A338686",
+      "source_status": "Official OEIS search result retrieved; domains, floor convention, and positivity match.",
+      "source_prior_computation": "OEIS records numerical verification through 2*10^9, attributed to Giovanni Resta on 2021-04-28.",
+      "remaining": "H2 for n>200 and the unbounded parent conjecture remain outside this candidate.",
+      "stage": "research",
+      "exact_definition": "def H1 : Prop :=\n  ∀ n : ℕ, n ≤ 200 →\n    (0 < n → ∃ x y z : ℕ, 1 ≤ y ∧ 2 ≤ z ∧ x ^ 5 + y ^ 2 + z ^ 2 / 7 = n)",
+      "owner": "w01",
+      "ownership_sha256": "f7dc52e064e7fa67484a60dce97f3f1227904d8e85215f6fe3a3734986a9799a",
+      "ownership_modulo_10": 0,
+      "sources": [
+        {
+          "path": "reductions/oeis-a338686.R1.lean",
+          "git_blob_sha": "54a2796d66575e4f0744bc6e41a3844321eb8850",
+          "url": "https://github.com/tharunekam/open-math-agents/blob/bd52a2fbaba43da1b990159816cfa1637ca36f15/reductions/oeis-a338686.R1.lean"
+        },
+        {
+          "path": "statements/oeis-a338686.lean",
+          "git_blob_sha": "218856d4087550b5615b4f3b034e5e771f9966cd",
+          "url": "https://github.com/tharunekam/open-math-agents/blob/bd52a2fbaba43da1b990159816cfa1637ca36f15/statements/oeis-a338686.lean"
+        }
+      ],
+      "snapshot_proof_audit": {
+        "exact_proof": "404_NOT_FOUND",
+        "parent_proof": "404_NOT_FOUND",
+        "parent_reductions": [
+          "oeis-a338686.R1.lean"
+        ],
+        "child_reductions_of_exact_target": [],
+        "automatic_child_closure": false,
+        "competing_exact_file_prs": [],
+        "mentioned_in_prior_control": false,
+        "mentioned_in_legacy_ledger": false,
+        "mentioned_in_status_overrides": false
+      },
+      "current_admission_status": "not_admitted_w01_worker_busy_fresh_recheck_required",
+      "witness_search_performed": false,
+      "lean_proof_developed": false,
+      "compiler_run": false,
+      "official_check": false
+    },
+    {
+      "id": "oeis-a350012.R1.H1",
+      "priority": 2,
+      "parent": "oeis-a350012",
+      "method": "For each n=1..200, supply an explicit natural quadruple and prove the multiplied-by-two equation with ordinary norm_num; no division or primality is needed.",
+      "bounds": {
+        "x": [
+          0,
+          2
+        ],
+        "y": [
+          0,
+          14
+        ],
+        "z": [
+          0,
+          19
+        ],
+        "w": [
+          0,
+          4
+        ]
+      },
+      "candidate_tuple_bound": 4500,
+      "source_url": "https://oeis.org/A350012/internal",
+      "source_status": "Official OEIS internal-entry search result retrieved; nonnegative variables match. The Lean equation correctly clears the exact rational denominator by multiplying by two.",
+      "source_prior_computation": "OEIS records numerical verification through 10^6.",
+      "remaining": "H2 for n>200 and the unbounded parent conjecture remain outside this candidate.",
+      "stage": "research",
+      "exact_definition": "def H1 : Prop :=\n  ∀ n : ℕ, n ≤ 200 →\n    (0 < n →\n    ∃ x y z w : ℕ, 8 * x ^ 4 + 2 * y ^ 2 + z ^ 2 + 4 ^ w = 2 * n)",
+      "owner": "w01",
+      "ownership_sha256": "06fc65c7367a3feb46ee49daee5f14a98050274ca5bf3c58adb9335b5a38f6bc",
+      "ownership_modulo_10": 0,
+      "sources": [
+        {
+          "path": "reductions/oeis-a350012.R1.lean",
+          "git_blob_sha": "2b23eed404b0b044eb8a894913222234756aa213",
+          "url": "https://github.com/tharunekam/open-math-agents/blob/bd52a2fbaba43da1b990159816cfa1637ca36f15/reductions/oeis-a350012.R1.lean"
+        },
+        {
+          "path": "statements/oeis-a350012.lean",
+          "git_blob_sha": "590d9b6a04b338a8ef7193478fedad1b17e6ee4c",
+          "url": "https://github.com/tharunekam/open-math-agents/blob/bd52a2fbaba43da1b990159816cfa1637ca36f15/statements/oeis-a350012.lean"
+        }
+      ],
+      "snapshot_proof_audit": {
+        "exact_proof": "404_NOT_FOUND",
+        "parent_proof": "404_NOT_FOUND",
+        "parent_reductions": [
+          "oeis-a350012.R1.lean"
+        ],
+        "child_reductions_of_exact_target": [],
+        "automatic_child_closure": false,
+        "competing_exact_file_prs": [],
+        "mentioned_in_prior_control": false,
+        "mentioned_in_legacy_ledger": false,
+        "mentioned_in_status_overrides": false
+      },
+      "current_admission_status": "occupied_by_live_w01_run_do_not_claim",
+      "witness_search_performed": false,
+      "lean_proof_developed": false,
+      "compiler_run": false,
+      "official_check": false
+    },
+    {
+      "id": "oeis-a072341.R1.H1",
+      "priority": 3,
+      "parent": "oeis-a072341",
+      "method": "For each n=1..60, supply k<=n and prove the concrete divisor sum and primality using kernel-producing arithmetic. This needs more unfolding than the first two candidates.",
+      "bounds": {
+        "n": [
+          1,
+          60
+        ],
+        "k": "0..n"
+      },
+      "candidate_tuple_bound": null,
+      "source_url": "https://oeis.org/A072341",
+      "source_status": "Exact repository definitions read. Direct OEIS entry was inaccessible; full external source-fidelity review is still required if selected.",
+      "source_prior_computation": null,
+      "remaining": "H2 for n>60 and the unbounded parent conjecture remain outside this candidate.",
+      "stage": "research",
+      "exact_definition": "def H1 : Prop :=\n  ∀ n : ℕ, n ≤ 60 →\n    1 ≤ n → ∃ k : ℕ, k ≤ n ∧ Nat.Prime (k * sigma n + 1)",
+      "owner": "w01",
+      "ownership_sha256": "2ad3e8de26bfa647cb598583c071cf6cd72dd9a593738ba900d0eb731a909688",
+      "ownership_modulo_10": 0,
+      "sources": [
+        {
+          "path": "reductions/oeis-a072341.R1.lean",
+          "git_blob_sha": "ee95b837b8d31fbc363606c55f02a65a4f916c79",
+          "url": "https://github.com/tharunekam/open-math-agents/blob/bd52a2fbaba43da1b990159816cfa1637ca36f15/reductions/oeis-a072341.R1.lean"
+        },
+        {
+          "path": "statements/oeis-a072341.lean",
+          "git_blob_sha": "9e30a788a970309129c4067e5f1bd1f3e4ead592",
+          "url": "https://github.com/tharunekam/open-math-agents/blob/bd52a2fbaba43da1b990159816cfa1637ca36f15/statements/oeis-a072341.lean"
+        }
+      ],
+      "snapshot_proof_audit": {
+        "exact_proof": "404_NOT_FOUND",
+        "parent_proof": "404_NOT_FOUND",
+        "parent_reductions": [
+          "oeis-a072341.R1.lean"
+        ],
+        "child_reductions_of_exact_target": [],
+        "automatic_child_closure": false,
+        "competing_exact_file_prs": [],
+        "mentioned_in_prior_control": false,
+        "mentioned_in_legacy_ledger": false,
+        "mentioned_in_status_overrides": false
+      },
+      "current_admission_status": "not_admitted_w01_worker_busy_fresh_recheck_required",
+      "witness_search_performed": false,
+      "lean_proof_developed": false,
+      "compiler_run": false,
+      "official_check": false
+    }
+  ],
+  "newly_observed_duplicate_exclusions": [
+    "oeis-a219966.R1.H1",
+    "oeis-a224030.R1.H1",
+    "oeis-a001013.R1.H1"
+  ],
+  "limits": [
+    "The first two source matches support faithful bounded formalization, not mathematical novelty or full conjecture closure.",
+    "No full witness search, proof implementation, compiler execution, or official checker execution was performed for these candidates.",
+    "The local repository expansion exhausted disk; subsequent work used GitHub read tools and in-memory analysis. No alternative cleanup or privileged operation was performed by this reviewer.",
+    "No GitHub writes, Library uploads, external messages, or leases were performed."
+  ],
+  "next_action": "Preserve this independent review on a separate review branch. The current w01 owner may reuse source evidence for its existing A350012 target. Any later worker must refresh admission evidence before developing another target."
+}
