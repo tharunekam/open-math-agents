@@ -11,14 +11,6 @@
   },
   "events": [
     {
-      "at": "2026-11-29T23:07:48.461000Z",
-      "op": "acquire",
-      "revision": 12,
-      "run_id": "w10-independent-review-20261129T2308Z",
-      "target": null,
-      "worker": "w10"
-    },
-    {
       "at": "2026-11-29T23:20:23.195000Z",
       "op": "heartbeat",
       "revision": 13,
@@ -809,9 +801,17 @@
       "run_id": "w09-resume-proof-1796010856475",
       "target": "oeis-a060035.R1.H1",
       "worker": "w09"
+    },
+    {
+      "at": "2026-11-30T04:01:52Z",
+      "op": "acquire",
+      "revision": 112,
+      "run_id": "w10-kernel-helper-20261130T035618Z-root",
+      "target": null,
+      "worker": "w10"
     }
   ],
-  "revision": 111,
+  "revision": 112,
   "schema_version": 1,
   "targets": {
     "Erdos1013.erdos_1013.parts.ii.R2.H1": {
@@ -1250,7 +1250,7 @@
       }
     }
   },
-  "updated_at": "2026-11-30T04:00:32.363000Z",
+  "updated_at": "2026-11-30T04:01:52Z",
   "upstream_repository": "lefttosolve2/open-math-agents",
   "workers": {
     "w01": {
@@ -1346,8 +1346,15 @@
       }
     },
     "w10": {
-      "generation": 3,
-      "lease": null
+      "generation": 4,
+      "lease": {
+        "expires_at": "2026-11-30T05:31:52Z",
+        "heartbeat_at": "2026-11-30T04:01:52Z",
+        "run_id": "w10-kernel-helper-20261130T035618Z-root",
+        "started_at": "2026-11-30T04:01:52Z",
+        "target": null,
+        "worker_generation": 4
+      }
     }
   }
 }
