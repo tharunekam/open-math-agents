@@ -1,0 +1,3123 @@
+import Mathlib
+
+
+
+
+/-!
+An isolated, UNCOMPILED research candidate for the finite incidence second
+moment used in section 3 of the reviewed Erdos743 H2 argument.
+
+Every pair sum is over all ordered pairs, including the diagonal and every
+same-label pair. No independence, distinct-vertex omission, or graph-specific
+embedding premise is used. This file is not an exact H2 catalog proof.
+-/
+
+noncomputable section
+open scoped BigOperators Classical
+
+namespace FleetIncidence
+
+private theorem sum_indicator_eq_card {X : Type*}
+    (S : Finset X) (predicate : X → Prop) [DecidablePred predicate] :
+    (∑ x ∈ S, if predicate x then (1 : ℝ) else 0) =
+      ((S.filter predicate).card : ℝ) := by
+  classical
+  rw [← Finset.sum_filter]
+  simp
+
+private theorem same_label_pair_mass_le {X K : Type*}
+    (S : Finset X) (label : X → K) (W : ℝ)
+    (hcap : ∀ k, ((S.filter fun x => label x = k).card : ℝ) ≤ W) :
+    (∑ x ∈ S, ∑ x' ∈ S, if label x' = label x then (1 : ℝ) else 0) ≤
+      W * (S.card : ℝ) := by
+  classical
+  calc
+    (∑ x ∈ S, ∑ x' ∈ S, if label x' = label x then (1 : ℝ) else 0) ≤
+        ∑ _x ∈ S, W := by
+      apply Finset.sum_le_sum
+      intro x hx
+      rw [sum_indicator_eq_card]
+      exact hcap (label x)
+    _ = W * (S.card : ℝ) := by
+      simp only [Finset.sum_const, nsmul_eq_mul]
+      exact mul_comm _ _
+
+/-- All ordered same-label pairs, including the diagonal, have mass at most
+the fiber cap times the number of vertices. -/
+theorem same_label_ordered_pairs_le {X K : Type*}
+    (S : Finset X) (label : X → K) (W : ℝ)
+    (hcap : ∀ k, ((S.filter fun x => label x = k).card : ℝ) ≤ W) :
+    (((S.product S).filter fun pair => label pair.2 = label pair.1).card : ℝ) ≤
+      W * (S.card : ℝ) := by
+  classical
+  calc
+    (((S.product S).filter fun pair => label pair.2 = label pair.1).card : ℝ) =
+        ∑ pair ∈ S.product S,
+          if label pair.2 = label pair.1 then (1 : ℝ) else 0 :=
+      (sum_indicator_eq_card (S.product S)
+        (fun pair => label pair.2 = label pair.1)).symm
+    _ = ∑ x ∈ S, ∑ x' ∈ S,
+        if label x' = label x then (1 : ℝ) else 0 := by
+      rw [Finset.product_eq_sprod, Finset.sum_product]
+    _ ≤ W * (S.card : ℝ) := same_label_pair_mass_le S label W hcap
+
+/-- The squared column sums equal the sum of all ordered row inner products. -/
+theorem sum_column_sq_eq_sum_codegrees {X Y : Type*}
+    (S : Finset X) (T : Finset Y) (a : X → Y → ℝ) :
+    (∑ y ∈ T, (∑ x ∈ S, a x y) ^ 2) =
+      ∑ x ∈ S, ∑ x' ∈ S, ∑ y ∈ T, a x y * a x' y := by
+  classical
+  simp_rw [pow_two, Finset.sum_mul, Finset.mul_sum]
+  rw [Finset.sum_comm]
+  apply Finset.sum_congr rfl
+  intro x hx
+  rw [Finset.sum_comm]
+
+/-- A finite matrix version of the incidence variance bound. It requires only
+the displayed row-sum and inner-product inequalities; no sign or independence
+premise is needed on the individual matrix entries. -/
+theorem matrix_second_moment_bound {X Y K : Type*}
+    (S : Finset X) (T : Finset Y) (label : X → K) (a : X → Y → ℝ)
+    (μ p m W : ℝ) (hμ : 0 ≤ μ) (hp : 0 ≤ p) (hm : 0 ≤ m)
+    (hcap : ∀ k, ((S.filter fun x => label x = k).card : ℝ) ≤ W)
+    (hsize : (T.card : ℝ) ≤ (1 + p) * m)
+    (hrow : ∀ x ∈ S, (1 - p) * μ * m ≤ ∑ y ∈ T, a x y)
+    (hdiff : ∀ x ∈ S, ∀ x' ∈ S, label x ≠ label x' →
+      (∑ y ∈ T, a x y * a x' y) ≤ (1 + p) * μ ^ 2 * m)
+    (hall : ∀ x ∈ S, ∀ x' ∈ S,
+      (∑ y ∈ T, a x y * a x' y) ≤ (1 + p) * μ * m) :
+    (∑ y ∈ T, ((∑ x ∈ S, a x y) - μ * (S.card : ℝ)) ^ 2) ≤
+      4 * p * μ ^ 2 * m * (S.card : ℝ) ^ 2 +
+        (1 + p) * μ * m * W * (S.card : ℝ) := by
+  classical
+  let s : ℝ := (S.card : ℝ)
+  let goodBound : ℝ := (1 + p) * μ ^ 2 * m
+  let badBound : ℝ := (1 + p) * μ * m
+  have hs : 0 ≤ s := by dsimp [s]; positivity
+  have hgood : 0 ≤ goodBound := by dsimp [goodBound]; positivity
+  have hbad : 0 ≤ badBound := by dsimp [badBound]; positivity
+  have hbadpairs :
+      (∑ x ∈ S, ∑ x' ∈ S, if label x' = label x then (1 : ℝ) else 0) ≤
+        W * s := by
+    simpa only [s] using same_label_pair_mass_le S label W hcap
+  have hpair (x : X) (hx : x ∈ S) (x' : X) (hx' : x' ∈ S) :
+      (∑ y ∈ T, a x y * a x' y) ≤
+        goodBound + badBound * (if label x' = label x then (1 : ℝ) else 0) := by
+    by_cases heq : label x' = label x
+    · simp only [if_pos heq, mul_one]
+      exact (hall x hx x' hx').trans (le_add_of_nonneg_left hgood)
+    · simpa only [if_neg heq, mul_zero, add_zero] using
+        hdiff x hx x' hx' (Ne.symm heq)
+  have hinner (x : X) :
+      (∑ x' ∈ S,
+        (goodBound + badBound * (if label x' = label x then (1 : ℝ) else 0))) =
+      s * goodBound + badBound *
+        (∑ x' ∈ S, if label x' = label x then (1 : ℝ) else 0) := by
+    rw [Finset.sum_add_distrib, Finset.sum_const, ← Finset.mul_sum]
+    simp only [nsmul_eq_mul, s]
+  have hdouble :
+      (∑ x ∈ S, ∑ x' ∈ S,
+        (goodBound + badBound * (if label x' = label x then (1 : ℝ) else 0))) =
+      goodBound * s ^ 2 + badBound *
+        (∑ x ∈ S, ∑ x' ∈ S, if label x' = label x then (1 : ℝ) else 0) := by
+    simp_rw [hinner]
+    rw [Finset.sum_add_distrib, Finset.sum_const, ← Finset.mul_sum]
+    simp only [nsmul_eq_mul]
+    dsimp [s]
+    ring
+  have hsecond : (∑ y ∈ T, (∑ x ∈ S, a x y) ^ 2) ≤
+      goodBound * s ^ 2 + badBound * W * s := by
+    calc
+      (∑ y ∈ T, (∑ x ∈ S, a x y) ^ 2) =
+          ∑ x ∈ S, ∑ x' ∈ S, ∑ y ∈ T, a x y * a x' y :=
+        sum_column_sq_eq_sum_codegrees S T a
+      _ ≤ ∑ x ∈ S, ∑ x' ∈ S,
+          (goodBound + badBound * (if label x' = label x then (1 : ℝ) else 0)) := by
+        apply Finset.sum_le_sum
+        intro x hx
+        apply Finset.sum_le_sum
+        intro x' hx'
+        exact hpair x hx x' hx'
+      _ = goodBound * s ^ 2 + badBound *
+          (∑ x ∈ S, ∑ x' ∈ S, if label x' = label x then (1 : ℝ) else 0) := hdouble
+      _ ≤ goodBound * s ^ 2 + badBound * (W * s) :=
+        add_le_add le_rfl (mul_le_mul_of_nonneg_left hbadpairs hbad)
+      _ = goodBound * s ^ 2 + badBound * W * s := by ring
+  have hmass : s * ((1 - p) * μ * m) ≤
+      ∑ y ∈ T, ∑ x ∈ S, a x y := by
+    calc
+      s * ((1 - p) * μ * m) = ∑ _x ∈ S, (1 - p) * μ * m := by
+        simp only [Finset.sum_const, nsmul_eq_mul, s]
+      _ ≤ ∑ x ∈ S, ∑ y ∈ T, a x y := Finset.sum_le_sum hrow
+      _ = ∑ y ∈ T, ∑ x ∈ S, a x y := Finset.sum_comm
+  have hscale : 0 ≤ 2 * μ * s := by positivity
+  have hmassScaled := mul_le_mul_of_nonneg_left hmass hscale
+  have hsizeScaled : (T.card : ℝ) * μ ^ 2 * s ^ 2 ≤
+      ((1 + p) * m) * μ ^ 2 * s ^ 2 :=
+    mul_le_mul_of_nonneg_right
+      (mul_le_mul_of_nonneg_right hsize (sq_nonneg μ)) (sq_nonneg s)
+  have hexpand (y : Y) :
+      ((∑ x ∈ S, a x y) - μ * s) ^ 2 =
+        (∑ x ∈ S, a x y) ^ 2 -
+          (2 * μ * s) * (∑ x ∈ S, a x y) + (μ * s) ^ 2 := by ring
+  have hvariance :
+      (∑ y ∈ T, ((∑ x ∈ S, a x y) - μ * s) ^ 2) =
+        (∑ y ∈ T, (∑ x ∈ S, a x y) ^ 2) -
+          (2 * μ * s) * (∑ y ∈ T, ∑ x ∈ S, a x y) +
+            (T.card : ℝ) * μ ^ 2 * s ^ 2 := by
+    simp_rw [hexpand]
+    rw [Finset.sum_add_distrib, Finset.sum_sub_distrib, ← Finset.mul_sum]
+    simp only [Finset.sum_const, nsmul_eq_mul]
+    ring
+  change (∑ y ∈ T, ((∑ x ∈ S, a x y) - μ * s) ^ 2) ≤
+    4 * p * μ ^ 2 * m * s ^ 2 + (1 + p) * μ * m * W * s
+  calc
+    (∑ y ∈ T, ((∑ x ∈ S, a x y) - μ * s) ^ 2) =
+        (∑ y ∈ T, (∑ x ∈ S, a x y) ^ 2) -
+          (2 * μ * s) * (∑ y ∈ T, ∑ x ∈ S, a x y) +
+            (T.card : ℝ) * μ ^ 2 * s ^ 2 := hvariance
+    _ ≤ (goodBound * s ^ 2 + badBound * W * s) -
+        (2 * μ * s) * (s * ((1 - p) * μ * m)) +
+          ((1 + p) * m) * μ ^ 2 * s ^ 2 :=
+      add_le_add (sub_le_sub hsecond hmassScaled) hsizeScaled
+    _ = 4 * p * μ ^ 2 * m * s ^ 2 + (1 + p) * μ * m * W * s := by
+      dsimp [goodBound, badBound]
+      ring
+
+/-- Incidence-cardinality form of the exact second-moment estimate used by H2.
+The hypotheses cover every ordered pair, including x = x'. Row and codegree
+conditions are required only at actual members of S. -/
+theorem incidence_second_moment_bound {X Y K : Type*}
+    (S : Finset X) (T : Finset Y) (label : X → K) (R : X → Y → Prop)
+    (μ p m W : ℝ) (hμ : 0 ≤ μ) (hp : 0 ≤ p) (hm : 0 ≤ m)
+    (hcap : ∀ k, ((S.filter fun x => label x = k).card : ℝ) ≤ W)
+    (hsize : (T.card : ℝ) ≤ (1 + p) * m)
+    (hrow : ∀ x ∈ S,
+      (1 - p) * μ * m ≤ ((T.filter fun y => R x y).card : ℝ))
+    (hdiff : ∀ x ∈ S, ∀ x' ∈ S, label x ≠ label x' →
+      ((T.filter fun y => R x y ∧ R x' y).card : ℝ) ≤
+        (1 + p) * μ ^ 2 * m)
+    (hall : ∀ x ∈ S, ∀ x' ∈ S,
+      ((T.filter fun y => R x y ∧ R x' y).card : ℝ) ≤
+        (1 + p) * μ * m) :
+    (∑ y ∈ T,
+      (((S.filter fun x => R x y).card : ℝ) - μ * (S.card : ℝ)) ^ 2) ≤
+      4 * p * μ ^ 2 * m * (S.card : ℝ) ^ 2 +
+        (1 + p) * μ * m * W * (S.card : ℝ) := by
+  classical
+  let a : X → Y → ℝ := fun x y => if R x y then 1 else 0
+  have row_eq (x : X) : (∑ y ∈ T, a x y) =
+      ((T.filter fun y => R x y).card : ℝ) :=
+    sum_indicator_eq_card T (fun y => R x y)
+  have column_eq (y : Y) : (∑ x ∈ S, a x y) =
+      ((S.filter fun x => R x y).card : ℝ) :=
+    sum_indicator_eq_card S (fun x => R x y)
+  have codegree_eq (x x' : X) : (∑ y ∈ T, a x y * a x' y) =
+      ((T.filter fun y => R x y ∧ R x' y).card : ℝ) := by
+    have hmul (y : Y) : a x y * a x' y =
+        if R x y ∧ R x' y then (1 : ℝ) else 0 := by
+      by_cases hx : R x y <;> by_cases hx' : R x' y <;> simp [a, hx, hx']
+    simp_rw [hmul]
+    exact sum_indicator_eq_card T (fun y => R x y ∧ R x' y)
+  have h := matrix_second_moment_bound S T label a μ p m W hμ hp hm hcap hsize
+    (fun x hx => by simpa only [row_eq] using hrow x hx)
+    (fun x hx x' hx' hne => by simpa only [codegree_eq] using hdiff x hx x' hx' hne)
+    (fun x hx x' hx' => by simpa only [codegree_eq] using hall x hx x' hx')
+  simpa only [column_eq] using h
+
+end FleetIncidence
+
+end
+
+
+
+/-!
+UNCOMPILED complementary helpers for the large-cut step of the Erdos743 H2
+argument. A finite variance bound gives a cut lower bound; the numerical
+second-moment budget and bounded deletions give the constants 7/8 and 13/16.
+No graph construction, matching pool, or complete H2 proof is asserted here.
+-/
+
+noncomputable section
+open scoped BigOperators
+
+namespace FleetVarianceCuts
+
+/-- A finite variance budget controls the sum on any selected column set.
+The center may be any real number; the error radius is nonnegative. -/
+theorem sum_ge_center_sub_error {Y : Type*}
+    (T B : Finset Y) (hBT : B ⊆ T) (f : Y → ℝ)
+    (center error : ℝ) (herror : 0 ≤ error)
+    (hvariance : (∑ y ∈ T, (f y - center) ^ 2) ≤
+      error ^ 2 * (B.card : ℝ)) :
+    (center - error) * (B.card : ℝ) ≤ ∑ y ∈ B, f y := by
+  classical
+  let b : ℝ := (B.card : ℝ)
+  let discrepancy : ℝ := ∑ y ∈ B, (f y - center)
+  let radius : ℝ := error * b
+  have hb : 0 ≤ b := by dsimp [b]; positivity
+  have hradius : 0 ≤ radius := mul_nonneg herror hb
+  have hpartial : (∑ y ∈ B, (f y - center) ^ 2) ≤
+      ∑ y ∈ T, (f y - center) ^ 2 :=
+    Finset.sum_le_sum_of_subset_of_nonneg hBT (fun _ _ _ => sq_nonneg _)
+  have hcs : discrepancy ^ 2 ≤ b * (∑ y ∈ B, (f y - center) ^ 2) := by
+    have h := Finset.sum_mul_sq_le_sq_mul_sq B (fun _ => (1 : ℝ))
+      (fun y => f y - center)
+    simpa only [discrepancy, b, one_mul, one_pow, Finset.sum_const,
+      nsmul_eq_mul, mul_one] using h
+  have hsquare : discrepancy ^ 2 ≤ radius ^ 2 := by
+    calc
+      discrepancy ^ 2 ≤ b * (∑ y ∈ B, (f y - center) ^ 2) := hcs
+      _ ≤ b * (error ^ 2 * (B.card : ℝ)) :=
+        mul_le_mul_of_nonneg_left (hpartial.trans hvariance) hb
+      _ = radius ^ 2 := by dsimp [radius, b]; ring
+  have hlower : -radius ≤ discrepancy := by
+    by_contra h
+    have hlt : discrepancy < -radius := lt_of_not_ge h
+    have hleft : discrepancy + radius < 0 := by linarith only [hlt]
+    have hright : 0 < radius - discrepancy := by linarith only [hradius, hlt]
+    have hproduct := mul_neg_of_neg_of_pos hleft hright
+    nlinarith only [hsquare, hproduct]
+  have hdiscrepancy : discrepancy = (∑ y ∈ B, f y) - b * center := by
+    dsimp only [discrepancy, b]
+    rw [Finset.sum_sub_distrib, Finset.sum_const]
+    simp only [nsmul_eq_mul]
+  rw [hdiscrepancy] at hlower
+  dsimp only [radius, b] at hlower
+  nlinarith only [hlower]
+
+/-- A bound on losses at each selected column transfers any initial sum
+lower bound. No sign assumption on the values or deletion budget is needed. -/
+theorem lower_sum_after_deletions {Y : Type*}
+    (B : Finset Y) (before after : Y → ℝ) (density deletion : ℝ)
+    (hbefore : density * (B.card : ℝ) ≤ ∑ y ∈ B, before y)
+    (hdeletion : ∀ y ∈ B, before y - deletion ≤ after y) :
+    (density - deletion) * (B.card : ℝ) ≤ ∑ y ∈ B, after y := by
+  classical
+  have hsum : (∑ y ∈ B, before y) - (B.card : ℝ) * deletion ≤
+      ∑ y ∈ B, after y := by
+    simpa only [Finset.sum_sub_distrib, Finset.sum_const, nsmul_eq_mul] using
+      (Finset.sum_le_sum hdeletion)
+  nlinarith only [hbefore, hsum]
+
+/-- A convenient sufficient parameter budget for the H2 second moment.
+These conditions are weaker than the ordinary proof's eventual parameters. -/
+theorem moment_bound_le_cut_budget
+    (μ p m W s t : ℝ) (hμ : 0 ≤ μ) (hp : 0 ≤ p)
+    (hm : 0 ≤ m) (hW : 0 ≤ W)
+    (hpSmall : p ≤ μ / 4096) (hpOne : p ≤ 1)
+    (hWsmall : W ≤ μ ^ 3 * m / 16384)
+    (hs : μ * m / 8 ≤ s) (ht : μ * m / 8 ≤ t) :
+    4 * p * μ ^ 2 * m * s ^ 2 + (1 + p) * μ * m * W * s ≤
+      (μ * s / 8) ^ 2 * t := by
+  have hs0 : 0 ≤ s := le_trans (by positivity : 0 ≤ μ * m / 8) hs
+  have hfirstCoefficient : 4 * p * m ≤ t / 128 := by
+    have hpM := mul_le_mul_of_nonneg_right hpSmall hm
+    nlinarith only [hpM, ht]
+  have hfirst : 4 * p * μ ^ 2 * m * s ^ 2 ≤ μ ^ 2 * s ^ 2 * t / 128 := by
+    calc
+      4 * p * μ ^ 2 * m * s ^ 2 = (4 * p * m) * (μ ^ 2 * s ^ 2) := by ring
+      _ ≤ (t / 128) * (μ ^ 2 * s ^ 2) :=
+        mul_le_mul_of_nonneg_right hfirstCoefficient
+          (mul_nonneg (sq_nonneg μ) (sq_nonneg s))
+      _ = μ ^ 2 * s ^ 2 * t / 128 := by ring
+  have hst : (μ * m / 8) * (μ * m / 8) ≤ s * t :=
+    mul_le_mul hs ht (by positivity) hs0
+  have hbudget : 256 * m * W ≤ μ * s * t := by
+    have hWm := mul_le_mul_of_nonneg_left hWsmall (by positivity : 0 ≤ 256 * m)
+    have hμst := mul_le_mul_of_nonneg_left hst hμ
+    nlinarith only [hWm, hμst]
+  have hbudgetScaled := mul_le_mul_of_nonneg_left hbudget (mul_nonneg hμ hs0)
+  have hpFactor : (1 + p) * (μ * m * W * s) ≤ 2 * (μ * m * W * s) :=
+    mul_le_mul_of_nonneg_right (by linarith : 1 + p ≤ 2) (by positivity)
+  have hsecond : (1 + p) * μ * m * W * s ≤ μ ^ 2 * s ^ 2 * t / 128 := by
+    nlinarith only [hpFactor, hbudgetScaled]
+  calc
+    4 * p * μ ^ 2 * m * s ^ 2 + (1 + p) * μ * m * W * s ≤
+        μ ^ 2 * s ^ 2 * t / 128 + μ ^ 2 * s ^ 2 * t / 128 :=
+      add_le_add hfirst hsecond
+    _ = (μ * s / 8) ^ 2 * t := by ring
+
+/-- The incidence second-moment estimate gives density at least 7μ/8 on
+every selected column set once both cut sides exceed the threshold μm/8. -/
+theorem large_cut_lower_bound {Y : Type*}
+    (T B : Finset Y) (hBT : B ⊆ T) (before : Y → ℝ)
+    (μ p m W s : ℝ) (hμ : 0 ≤ μ) (hp : 0 ≤ p)
+    (hm : 0 ≤ m) (hW : 0 ≤ W)
+    (hpSmall : p ≤ μ / 4096) (hpOne : p ≤ 1)
+    (hWsmall : W ≤ μ ^ 3 * m / 16384)
+    (hs : μ * m / 8 ≤ s) (hB : μ * m / 8 ≤ (B.card : ℝ))
+    (hvariance : (∑ y ∈ T, (before y - μ * s) ^ 2) ≤
+      4 * p * μ ^ 2 * m * s ^ 2 + (1 + p) * μ * m * W * s) :
+    (7 * μ / 8) * s * (B.card : ℝ) ≤ ∑ y ∈ B, before y := by
+  have hs0 : 0 ≤ s := le_trans (by positivity : 0 ≤ μ * m / 8) hs
+  have hbudget := moment_bound_le_cut_budget μ p m W s (B.card : ℝ)
+    hμ hp hm hW hpSmall hpOne hWsmall hs hB
+  have h := sum_ge_center_sub_error T B hBT before (μ * s) (μ * s / 8)
+    (by positivity) (hvariance.trans hbudget)
+  calc
+    (7 * μ / 8) * s * (B.card : ℝ) =
+        (μ * s - μ * s / 8) * (B.card : ℝ) := by ring
+    _ ≤ ∑ y ∈ B, before y := h
+
+/-- After a loss of at most μ²m/128 at every selected column, the cut
+retains density at least 13μ/16. The row side's threshold pays that loss. -/
+theorem large_cut_after_bounded_deletion {Y : Type*}
+    (T B : Finset Y) (hBT : B ⊆ T) (before after : Y → ℝ)
+    (μ p m W s : ℝ) (hμ : 0 ≤ μ) (hp : 0 ≤ p)
+    (hm : 0 ≤ m) (hW : 0 ≤ W)
+    (hpSmall : p ≤ μ / 4096) (hpOne : p ≤ 1)
+    (hWsmall : W ≤ μ ^ 3 * m / 16384)
+    (hs : μ * m / 8 ≤ s) (hB : μ * m / 8 ≤ (B.card : ℝ))
+    (hvariance : (∑ y ∈ T, (before y - μ * s) ^ 2) ≤
+      4 * p * μ ^ 2 * m * s ^ 2 + (1 + p) * μ * m * W * s)
+    (hdeletion : ∀ y ∈ B, before y - μ ^ 2 * m / 128 ≤ after y) :
+    (13 * μ / 16) * s * (B.card : ℝ) ≤ ∑ y ∈ B, after y := by
+  have hbefore := large_cut_lower_bound T B hBT before μ p m W s
+    hμ hp hm hW hpSmall hpOne hWsmall hs hB hvariance
+  have hafter := lower_sum_after_deletions B before after
+    ((7 * μ / 8) * s) (μ ^ 2 * m / 128) hbefore hdeletion
+  have hdeletionBudget : μ ^ 2 * m / 128 ≤ μ * s / 16 := by
+    have h := mul_le_mul_of_nonneg_left hs (by positivity : 0 ≤ μ / 16)
+    nlinarith only [h]
+  have hcoefficient : (13 * μ / 16) * s ≤
+      (7 * μ / 8) * s - μ ^ 2 * m / 128 := by
+    nlinarith only [hdeletionBudget]
+  exact (mul_le_mul_of_nonneg_right hcoefficient (by positivity)).trans hafter
+
+end FleetVarianceCuts
+
+end
+
+
+
+/-!
+UNCOMPILED explicit numerical parameter instantiation for the H2 helpers.
+
+This supplies q, d, eventual natural-size/logarithm thresholds, the increment
+scale bound, and the natural ceiling pool size. It does not construct a
+matching schedule or discharge the graph-specific H2 hypotheses.
+-/
+
+open Filter
+
+namespace FleetH2Parameters
+
+/-- The exact probability and increment constants, with the small-p bounds
+used by the cut, minimum-degree, and column-credit arguments. -/
+theorem parameter_choices (μ : ℝ) (hμ : 0 < μ) (hμ1 : μ ≤ 1) :
+    0 < μ^4 / 65536 ∧
+      ∀ p ∈ Set.Ioo 0 (μ^4 / 65536),
+        0 < μ^2 * p / 4096 ∧ p ≤ μ / 4096 ∧
+          p ≤ (1 / 8 : ℝ) ∧ p ≤ (1 / 4 : ℝ) := by
+  have hμ2 : μ^2 ≤ μ := by
+    have h := mul_le_mul_of_nonneg_left hμ1 hμ.le
+    nlinarith only [h]
+  have hμ2one : μ^2 ≤ 1 := hμ2.trans hμ1
+  have hμ4two : μ^4 ≤ μ^2 := by
+    have h := mul_le_mul_of_nonneg_left hμ2one (sq_nonneg μ)
+    nlinarith only [h]
+  have hμ4 : μ^4 ≤ μ := hμ4two.trans hμ2
+  refine ⟨by positivity, ?_⟩
+  intro p hp
+  have hp0 : 0 < p := hp.1
+  have hpraw : p * 65536 < μ^4 :=
+    (lt_div_iff₀ (show (0 : ℝ) < 65536 by norm_num)).mp hp.2
+  have hpmu : p ≤ μ / 4096 := by
+    nlinarith only [hp0, hpraw, hμ4]
+  have hpeight : p ≤ (1 / 8 : ℝ) := by
+    nlinarith only [hpraw, hμ4, hμ1]
+  have hpfour : p ≤ (1 / 4 : ℝ) := by linarith only [hpeight]
+  exact ⟨by positivity, hpmu, hpeight, hpfour⟩
+
+/-- One threshold works for size, positive-degree slack, and the logarithm.
+The proof takes a natural integer above the explicit real maximum. -/
+theorem eventually_size_and_log_bounds (μ p : ℝ) (hμ : 0 < μ) (hp : 0 < p) :
+    ∀ᶠ n : ℕ in atTop,
+      2 ≤ n ∧ 16 ≤ μ * p * (n : ℝ) / 2 ∧
+        8 / μ ≤ Real.log (n : ℝ) := by
+  obtain ⟨N, hN⟩ := exists_nat_gt
+    (max (2 : ℝ) (max (32 / (μ * p)) (Real.exp (8 / μ))))
+  refine eventually_atTop.mpr ⟨N, ?_⟩
+  intro n hn
+  have hNn : (N : ℝ) ≤ (n : ℝ) := by exact_mod_cast hn
+  have hmax : max (2 : ℝ) (max (32 / (μ * p)) (Real.exp (8 / μ))) ≤
+      (n : ℝ) := (le_of_lt hN).trans hNn
+  have hn2 : (2 : ℝ) ≤ (n : ℝ) := (le_max_left _ _).trans hmax
+  have htail : max (32 / (μ * p)) (Real.exp (8 / μ)) ≤ (n : ℝ) :=
+    (le_max_right _ _).trans hmax
+  have hlinear : 32 / (μ * p) ≤ (n : ℝ) := (le_max_left _ _).trans htail
+  have hexp : Real.exp (8 / μ) ≤ (n : ℝ) := (le_max_right _ _).trans htail
+  have hsize : 16 ≤ μ * p * (n : ℝ) / 2 := by
+    have hprod := (div_le_iff₀ (show 0 < μ * p by positivity)).mp hlinear
+    nlinarith only [hprod]
+  have hlog : 8 / μ ≤ Real.log (n : ℝ) := by
+    have h := Real.log_le_log (Real.exp_pos (8 / μ)) hexp
+    simpa only [Real.log_exp] using h
+  exact ⟨by exact_mod_cast hn2, hsize, hlog⟩
+
+/-- The logarithmic threshold makes the actual H2 increment scale positive
+and bounds it by the exact small-fiber allowance used in the cut estimate. -/
+theorem increment_scale_bounds (μ p n : ℝ)
+    (hμ : 0 < μ) (hp : 0 < p) (hn : 0 < n)
+    (hlog : 8 / μ ≤ Real.log n) :
+    0 < (μ^2 * p / 4096) * n / Real.log n ∧
+      (μ^2 * p / 4096) * n / Real.log n ≤
+        μ^3 * (p * n / 2) / 16384 := by
+  have hlogpos : 0 < Real.log n :=
+    lt_of_lt_of_le (by positivity : (0 : ℝ) < 8 / μ) hlog
+  have hW : 0 < (μ^2 * p / 4096) * n / Real.log n := by positivity
+  have hprod : 8 ≤ Real.log n * μ := (div_le_iff₀ hμ).mp hlog
+  have hscaled := mul_le_mul_of_nonneg_right hprod
+    (show 0 ≤ μ^2 * p * n by positivity)
+  refine ⟨hW, ?_⟩
+  apply (div_le_iff₀ hlogpos).2
+  nlinarith only [hscaled]
+
+/-- The pool degree is a positive natural number with the exact rounded
+bounds. Only the displayed product lower bound is needed. -/
+theorem natural_ceil_pool_bounds (μ m : ℝ) (hsize : 16 ≤ μ * m) :
+    0 < ⌈μ * m / 2⌉₊ ∧
+      μ * m / 2 ≤ (⌈μ * m / 2⌉₊ : ℝ) ∧
+        (⌈μ * m / 2⌉₊ : ℝ) ≤ 9 * μ * m / 16 := by
+  have harg : 0 ≤ μ * m / 2 := by nlinarith only [hsize]
+  have hlo := Nat.le_ceil (μ * m / 2)
+  have hup := Nat.ceil_lt_add_one harg
+  have hpos : (0 : ℝ) < (⌈μ * m / 2⌉₊ : ℝ) := by
+    nlinarith only [hsize, hlo]
+  refine ⟨by exact_mod_cast hpos, hlo, ?_⟩
+  nlinarith only [hsize, hup]
+
+/-- The explicit numerical existential prefix needed to instantiate the H2
+helper chain. The equalities pin q and d to the displayed constants. -/
+theorem explicit_h2_parameter_prefix (μ : ℝ) (hμ : 0 < μ) (hμ1 : μ ≤ 1) :
+    ∃ q : ℝ, 0 < q ∧ q = μ^4 / 65536 ∧
+      ∀ p ∈ Set.Ioo 0 q,
+        ∃ d : ℝ, 0 < d ∧ d = μ^2 * p / 4096 ∧
+          p ≤ μ / 4096 ∧ p ≤ (1 / 8 : ℝ) ∧ p ≤ (1 / 4 : ℝ) ∧
+          ∀ᶠ n : ℕ in atTop,
+            2 ≤ n ∧ 16 ≤ μ * (p * (n : ℝ) / 2) ∧
+              8 / μ ≤ Real.log (n : ℝ) ∧
+              0 < d * (n : ℝ) / Real.log (n : ℝ) ∧
+              d * (n : ℝ) / Real.log (n : ℝ) ≤
+                μ^3 * (p * (n : ℝ) / 2) / 16384 ∧
+              0 < ⌈μ * (p * (n : ℝ) / 2) / 2⌉₊ ∧
+              μ * (p * (n : ℝ) / 2) / 2 ≤
+                (⌈μ * (p * (n : ℝ) / 2) / 2⌉₊ : ℝ) ∧
+              (⌈μ * (p * (n : ℝ) / 2) / 2⌉₊ : ℝ) ≤
+                9 * μ * (p * (n : ℝ) / 2) / 16 := by
+  have hchoices := parameter_choices μ hμ hμ1
+  refine ⟨μ^4 / 65536, hchoices.1, rfl, ?_⟩
+  intro p hp
+  obtain ⟨hd, hpmu, hpeight, hpfour⟩ := hchoices.2 p hp
+  refine ⟨μ^2 * p / 4096, hd, rfl, hpmu, hpeight, hpfour, ?_⟩
+  filter_upwards [eventually_size_and_log_bounds μ p hμ hp.1] with n hn
+  obtain ⟨hn2, hsize, hlog⟩ := hn
+  have hnpos : 0 < (n : ℝ) := by
+    exact_mod_cast (show 0 < n by omega)
+  have hsize' : 16 ≤ μ * (p * (n : ℝ) / 2) := by
+    nlinarith only [hsize]
+  obtain ⟨hW, hWupper⟩ := increment_scale_bounds μ p (n : ℝ) hμ hp.1 hnpos hlog
+  obtain ⟨hK, hKlower, hKupper⟩ :=
+    natural_ceil_pool_bounds μ (p * (n : ℝ) / 2) hsize'
+  exact ⟨hn2, hsize', hlog, hW, hWupper, hK, hKlower, hKupper⟩
+
+end FleetH2Parameters
+
+
+
+/-! Research helper, not an OMA submission. Uncompiled. The arithmetic of
+Ore's bipartite factor condition follows from minimum degree and cut density.
+The edge-count inequalities are hypotheses to be discharged by double counting.
+-/
+namespace HourlyFactorResearch
+
+theorem cut_arithmetic {n r h s t e : ℝ}
+    (hn : 0 < n) (hr : 0 ≤ r) (he : 0 ≤ e)
+    (hs : 0 ≤ s) (ht : 0 ≤ t) (hsn : s ≤ n) (htn : t ≤ n)
+    (row : s * (r + h - (n - t)) ≤ e)
+    (col : t * (r + h - (n - s)) ≤ e)
+    (large : h < s → h < t → r * s * t ≤ n * e) :
+    r * (s + t - n) ≤ e := by
+  by_cases hsum : s + t ≤ n
+  · exact (mul_nonpos_of_nonneg_of_nonpos hr (sub_nonpos.mpr hsum)).trans he
+  by_cases hsmall : s ≤ h
+  · have h₁ : r ≤ r + h - (n - t) := by linarith
+    have h₂ := mul_le_mul_of_nonneg_left h₁ hs
+    have h₃ : r * (s + t - n) ≤ r * s :=
+      mul_le_mul_of_nonneg_left (by linarith) hr
+    exact h₃.trans (by simpa only [mul_comm s r] using h₂.trans row)
+  by_cases hsmall' : t ≤ h
+  · have h₁ : r ≤ r + h - (n - s) := by linarith
+    have h₂ := mul_le_mul_of_nonneg_left h₁ ht
+    have h₃ : r * (s + t - n) ≤ r * t :=
+      mul_le_mul_of_nonneg_left (by linarith) hr
+    exact h₃.trans (by simpa only [mul_comm t r] using h₂.trans col)
+  · have hprod := mul_nonneg (sub_nonneg.mpr hsn) (sub_nonneg.mpr htn)
+    have hcross : n * (s + t - n) ≤ s * t := by nlinarith only [hprod]
+    have hbound' : n * (r * (s + t - n)) ≤ n * e := by
+      calc
+        _ = r * (n * (s + t - n)) := by ring
+        _ ≤ r * (s * t) := mul_le_mul_of_nonneg_left hcross hr
+        _ = r * s * t := by ring
+        _ ≤ n * e := large (lt_of_not_ge hsmall) (lt_of_not_ge hsmall')
+    exact le_of_mul_le_mul_left hbound' hn
+
+end HourlyFactorResearch
+
+/-!
+Complementary finite-relation bridge for the reviewed Erdos743 H2 argument.
+The preceding HourlyFactorResearch.cut_arithmetic is an existing, previously
+uncompiled owned-repository helper with two explicit multiplication-commutation
+repairs. The exact original and narrow derived-copy diff are recorded separately. The new work below discharges its row and column edge-count premises and
+produces the literal natural-number cut required by the checked factor bridge.
+This source is UNCOMPILED until an exact hosted verification records otherwise.
+-/
+
+noncomputable section
+open scoped BigOperators Classical
+
+namespace FleetFactorCuts
+
+private theorem sum_indicator_eq_card {X : Type*}
+    (S : Finset X) (predicate : X → Prop) [DecidablePred predicate] :
+    (∑ x ∈ S, if predicate x then (1 : ℝ) else 0) =
+      ((S.filter predicate).card : ℝ) := by
+  classical
+  rw [← Finset.sum_filter]
+  simp
+
+private theorem restricted_sum_lower_bound {Y : Type*} [Fintype Y]
+    (a : Y → ℝ) (c : ℝ) (hupper : ∀ y, a y ≤ 1)
+    (hdegree : c ≤ ∑ y, a y) (T : Finset Y) :
+    c - ((Fintype.card Y : ℝ) - (T.card : ℝ)) ≤ ∑ y ∈ T, a y := by
+  classical
+  have hrest : (∑ y ∈ (Finset.univ : Finset Y) \ T, a y) ≤
+      (((Finset.univ : Finset Y) \ T).card : ℝ) := by
+    calc
+      (∑ y ∈ (Finset.univ : Finset Y) \ T, a y) ≤
+          ∑ _y ∈ (Finset.univ : Finset Y) \ T, (1 : ℝ) :=
+        Finset.sum_le_sum (fun y _ => hupper y)
+      _ = (((Finset.univ : Finset Y) \ T).card : ℝ) := by simp
+  have hcardNat : ((Finset.univ : Finset Y) \ T).card + T.card =
+      Fintype.card Y := by
+    simpa only [Finset.card_univ] using
+      Finset.card_sdiff_add_card_eq_card (Finset.subset_univ T)
+  have hcard : (((Finset.univ : Finset Y) \ T).card : ℝ) +
+      (T.card : ℝ) = (Fintype.card Y : ℝ) := by
+    exact_mod_cast hcardNat
+  have hsplit := Finset.sum_sdiff (Finset.subset_univ T) (f := a)
+  linarith only [hdegree, hrest, hcard, hsplit]
+
+/-- Unit-capacity finite matrices: minimum row/column mass and the displayed
+large-rectangle inequality imply every real factor cut. Nonempty X supplies
+the positive common side size used by the existing scalar lemma. -/
+theorem matrix_cut_bound {X Y : Type*} [Fintype X] [Fintype Y] [Nonempty X]
+    (a : X → Y → ℝ) (r h : ℝ) (hr : 0 ≤ r)
+    (bal : Fintype.card X = Fintype.card Y)
+    (hentry : ∀ x y, 0 ≤ a x y ∧ a x y ≤ 1)
+    (hrow : ∀ x, r + h ≤ ∑ y, a x y)
+    (hcol : ∀ y, r + h ≤ ∑ x, a x y)
+    (hlarge : ∀ S : Finset X, ∀ T : Finset Y,
+      h < (S.card : ℝ) → h < (T.card : ℝ) →
+      r * (S.card : ℝ) * (T.card : ℝ) ≤
+        (Fintype.card X : ℝ) * (∑ x ∈ S, ∑ y ∈ T, a x y)) :
+    ∀ S : Finset X, ∀ T : Finset Y,
+      r * ((S.card : ℝ) + (T.card : ℝ) - (Fintype.card X : ℝ)) ≤
+        ∑ x ∈ S, ∑ y ∈ T, a x y := by
+  classical
+  intro S T
+  have hn : 0 < (Fintype.card X : ℝ) := by
+    have hnNat : 0 < Fintype.card X := Fintype.card_pos
+    exact_mod_cast hnNat
+  have hs : 0 ≤ (S.card : ℝ) := by positivity
+  have ht : 0 ≤ (T.card : ℝ) := by positivity
+  have hsn : (S.card : ℝ) ≤ (Fintype.card X : ℝ) := by
+    exact_mod_cast Finset.card_le_univ S
+  have htn : (T.card : ℝ) ≤ (Fintype.card X : ℝ) := by
+    rw [bal]
+    exact_mod_cast Finset.card_le_univ T
+  have he : 0 ≤ ∑ x ∈ S, ∑ y ∈ T, a x y := by
+    apply Finset.sum_nonneg
+    intro x hx
+    exact Finset.sum_nonneg (fun y _ => (hentry x y).1)
+  have lower_row (x : X) :
+      r + h - ((Fintype.card X : ℝ) - (T.card : ℝ)) ≤
+        ∑ y ∈ T, a x y := by
+    simpa only [bal] using
+      restricted_sum_lower_bound (a x) (r + h) (fun y => (hentry x y).2)
+        (hrow x) T
+  have lower_col (y : Y) :
+      r + h - ((Fintype.card X : ℝ) - (S.card : ℝ)) ≤
+        ∑ x ∈ S, a x y :=
+    restricted_sum_lower_bound (fun x => a x y) (r + h)
+      (fun x => (hentry x y).2) (hcol y) S
+  have row : (S.card : ℝ) *
+      (r + h - ((Fintype.card X : ℝ) - (T.card : ℝ))) ≤
+        ∑ x ∈ S, ∑ y ∈ T, a x y := by
+    calc
+      (S.card : ℝ) * (r + h - ((Fintype.card X : ℝ) - (T.card : ℝ))) =
+          ∑ _x ∈ S, (r + h - ((Fintype.card X : ℝ) - (T.card : ℝ))) := by
+        simp only [Finset.sum_const, nsmul_eq_mul]
+      _ ≤ ∑ x ∈ S, ∑ y ∈ T, a x y :=
+        Finset.sum_le_sum (fun x _ => lower_row x)
+  have col : (T.card : ℝ) *
+      (r + h - ((Fintype.card X : ℝ) - (S.card : ℝ))) ≤
+        ∑ x ∈ S, ∑ y ∈ T, a x y := by
+    calc
+      (T.card : ℝ) * (r + h - ((Fintype.card X : ℝ) - (S.card : ℝ))) =
+          ∑ _y ∈ T, (r + h - ((Fintype.card X : ℝ) - (S.card : ℝ))) := by
+        simp only [Finset.sum_const, nsmul_eq_mul]
+      _ ≤ ∑ y ∈ T, ∑ x ∈ S, a x y :=
+        Finset.sum_le_sum (fun y _ => lower_col y)
+      _ = ∑ x ∈ S, ∑ y ∈ T, a x y := Finset.sum_comm
+  exact HourlyFactorResearch.cut_arithmetic hn hr he hs ht hsn htn row col
+    (fun hS hT => hlarge S T hS hT)
+
+private theorem rectangle_indicator_sum_eq_card {X Y : Type*}
+    (S : Finset X) (T : Finset Y) (R : X → Y → Prop) :
+    (∑ x ∈ S, ∑ y ∈ T, if R x y then (1 : ℝ) else 0) =
+      (((S.product T).filter fun pair => R pair.1 pair.2).card : ℝ) := by
+  classical
+  calc
+    (∑ x ∈ S, ∑ y ∈ T, if R x y then (1 : ℝ) else 0) =
+        ∑ pair ∈ S.product T, if R pair.1 pair.2 then (1 : ℝ) else 0 := by
+      rw [Finset.product_eq_sprod, Finset.sum_product]
+    _ = (((S.product T).filter fun pair => R pair.1 pair.2).card : ℝ) :=
+      sum_indicator_eq_card (S.product T) (fun pair => R pair.1 pair.2)
+
+/-- Relation form with literal rectangle cardinalities. No cut hypothesis is
+assumed for small sets, and k = 0 and empty S or V are permitted. -/
+theorem relation_all_cut_of_min_degree_and_large_cut
+    {X Y : Type*} [Fintype X] [Fintype Y] [Nonempty X]
+    (R : X → Y → Prop) (k : ℕ) (h : ℝ)
+    (bal : Fintype.card X = Fintype.card Y)
+    (hrow : ∀ x, (k : ℝ) + h ≤
+      (((Finset.univ : Finset Y).filter fun y => R x y).card : ℝ))
+    (hcol : ∀ y, (k : ℝ) + h ≤
+      (((Finset.univ : Finset X).filter fun x => R x y).card : ℝ))
+    (hlarge : ∀ S : Finset X, ∀ T : Finset Y,
+      h < (S.card : ℝ) → h < (T.card : ℝ) →
+      (k : ℝ) * (S.card : ℝ) * (T.card : ℝ) ≤
+        (Fintype.card X : ℝ) *
+          (((S.product T).filter fun pair => R pair.1 pair.2).card : ℝ)) :
+    ∀ S : Finset X, ∀ V : Finset Y,
+      k * S.card ≤ k * V.card +
+        ((S.product ((Finset.univ : Finset Y) \ V)).filter
+          fun pair => R pair.1 pair.2).card := by
+  classical
+  let a : X → Y → ℝ := fun x y => if R x y then 1 else 0
+  have row_eq (x : X) : (∑ y, a x y) =
+      (((Finset.univ : Finset Y).filter fun y => R x y).card : ℝ) :=
+    sum_indicator_eq_card Finset.univ (fun y => R x y)
+  have col_eq (y : Y) : (∑ x, a x y) =
+      (((Finset.univ : Finset X).filter fun x => R x y).card : ℝ) :=
+    sum_indicator_eq_card Finset.univ (fun x => R x y)
+  have rectangle_eq (S : Finset X) (T : Finset Y) :
+      (∑ x ∈ S, ∑ y ∈ T, a x y) =
+        (((S.product T).filter fun pair => R pair.1 pair.2).card : ℝ) :=
+    rectangle_indicator_sum_eq_card S T R
+  have hentry : ∀ x y, 0 ≤ a x y ∧ a x y ≤ 1 := by
+    intro x y
+    by_cases hR : R x y <;> simp [a, hR]
+  have rowA (x : X) : (k : ℝ) + h ≤ ∑ y, a x y := by
+    rw [row_eq]
+    exact hrow x
+  have colA (y : Y) : (k : ℝ) + h ≤ ∑ x, a x y := by
+    rw [col_eq]
+    exact hcol y
+  have largeA : ∀ S : Finset X, ∀ T : Finset Y,
+      h < (S.card : ℝ) → h < (T.card : ℝ) →
+      (k : ℝ) * (S.card : ℝ) * (T.card : ℝ) ≤
+        (Fintype.card X : ℝ) * (∑ x ∈ S, ∑ y ∈ T, a x y) := by
+    intro S T hS hT
+    rw [rectangle_eq]
+    exact hlarge S T hS hT
+  intro S V
+  have hbound := matrix_cut_bound a (k : ℝ) h (by positivity) bal hentry
+    rowA colA largeA S ((Finset.univ : Finset Y) \ V)
+  rw [rectangle_eq] at hbound
+  have hcardNat : ((Finset.univ : Finset Y) \ V).card + V.card =
+      Fintype.card Y := by
+    simpa only [Finset.card_univ] using
+      Finset.card_sdiff_add_card_eq_card (Finset.subset_univ V)
+  have hcard : (((Finset.univ : Finset Y) \ V).card : ℝ) +
+      (V.card : ℝ) = (Fintype.card X : ℝ) := by
+    rw [bal]
+    exact_mod_cast hcardNat
+  have hsize : (S.card : ℝ) + (((Finset.univ : Finset Y) \ V).card : ℝ) -
+      (Fintype.card X : ℝ) = (S.card : ℝ) - (V.card : ℝ) := by
+    linarith only [hcard]
+  rw [hsize] at hbound
+  have hreal : (k : ℝ) * (S.card : ℝ) ≤ (k : ℝ) * (V.card : ℝ) +
+      (((S.product ((Finset.univ : Finset Y) \ V)).filter
+        fun pair => R pair.1 pair.2).card : ℝ) := by
+    nlinarith only [hbound]
+  exact_mod_cast hreal
+
+/-- The same conclusion written literally for the finite subtype of relation
+edges. With left e = e.val.1 and right e = e.val.2, this is the exact all-cut
+premise of FleetFactorBridge.exists_matching_pool_of_cut. Endpoint-pair
+injectivity follows from Subtype.ext; no parallel edge multiplicity occurs. -/
+theorem subtype_edge_all_cut_of_min_degree_and_large_cut
+    {X Y : Type*} [Fintype X] [Fintype Y] [Nonempty X]
+    (R : X → Y → Prop) (k : ℕ) (h : ℝ)
+    (bal : Fintype.card X = Fintype.card Y)
+    (hrow : ∀ x, (k : ℝ) + h ≤
+      (((Finset.univ : Finset Y).filter fun y => R x y).card : ℝ))
+    (hcol : ∀ y, (k : ℝ) + h ≤
+      (((Finset.univ : Finset X).filter fun x => R x y).card : ℝ))
+    (hlarge : ∀ S : Finset X, ∀ T : Finset Y,
+      h < (S.card : ℝ) → h < (T.card : ℝ) →
+      (k : ℝ) * (S.card : ℝ) * (T.card : ℝ) ≤
+        (Fintype.card X : ℝ) *
+          (((S.product T).filter fun pair => R pair.1 pair.2).card : ℝ)) :
+    ∀ S : Finset X, ∀ V : Finset Y,
+      k * S.card ≤ k * V.card +
+        ((Finset.univ : Finset {pair : X × Y // R pair.1 pair.2}).filter
+          fun e => e.val.1 ∈ S ∧ e.val.2 ∉ V).card := by
+  classical
+  intro S V
+  have hcard :
+      ((Finset.univ : Finset {pair : X × Y // R pair.1 pair.2}).filter
+        fun e => e.val.1 ∈ S ∧ e.val.2 ∉ V).card =
+      ((S.product ((Finset.univ : Finset Y) \ V)).filter
+        fun pair => R pair.1 pair.2).card := by
+    apply Finset.card_bij (fun e _ => e.val)
+    · intro e he
+      have hedge := (Finset.mem_filter.mp he).2
+      exact Finset.mem_filter.mpr
+        ⟨Finset.mem_product.mpr
+          ⟨hedge.1, Finset.mem_sdiff.mpr ⟨Finset.mem_univ _, hedge.2⟩⟩,
+          e.property⟩
+    · intro e he e' he' heq
+      exact Subtype.ext heq
+    · intro pair hpair
+      obtain ⟨hprod, hR⟩ := Finset.mem_filter.mp hpair
+      obtain ⟨hS, hT⟩ := Finset.mem_product.mp hprod
+      refine ⟨⟨pair, hR⟩, ?_, rfl⟩
+      exact Finset.mem_filter.mpr
+        ⟨Finset.mem_univ _, hS, (Finset.mem_sdiff.mp hT).2⟩
+  rw [hcard]
+  exact relation_all_cut_of_min_degree_and_large_cut R k h bal hrow hcol hlarge S V
+
+end FleetFactorCuts
+
+end
+
+
+
+
+/-! Research helper. A finite capacity-one bipartite factor via Hall.
+The edge type E can also index parallel edges; for a simple graph take E to be
+ the subtype of allowed pairs. This is not a catalog proof. -/
+namespace FleetFactor
+open Finset
+open scoped Classical
+variable {X Y E : Type*} [Fintype X] [Fintype Y] [Fintype E]
+
+noncomputable def neighbors (left : E → X) (right : E → Y) (k : ℕ) :
+    (X × Fin k ⊕ E) → Finset (Y × Fin k ⊕ E)
+  | .inl a => (∅ : Finset (Y × Fin k)).disjSum
+      (univ.filter fun e => left e = a.1)
+  | .inr e => (({right e} : Finset Y) ×ˢ (univ : Finset (Fin k))).disjSum {e}
+
+/-- The natural-number cut form avoids truncated subtraction. V is the set
+of right vertices whose slots are already neighbors of private left nodes. -/
+theorem gadget_hall (left : E → X) (right : E → Y) (k : ℕ)
+    (cut : ∀ S : Finset X, ∀ V : Finset Y,
+      k * S.card ≤ k * V.card +
+        (univ.filter fun e : E => left e ∈ S ∧ right e ∉ V).card)
+    (U : Finset (X × Fin k ⊕ E)) :
+    U.card ≤ (U.biUnion (neighbors left right k)).card := by
+  classical
+  let S := U.toLeft.image Prod.fst
+  let P := U.toRight
+  let V := P.image right
+  let Z := (univ : Finset E).filter fun e => left e ∈ S ∧ right e ∉ V
+  let N := U.biUnion (neighbors left right k)
+  have slots : U.toLeft ⊆ S ×ˢ (univ : Finset (Fin k)) := by
+    intro a ha
+    exact mem_product.mpr ⟨mem_image.mpr ⟨a,ha,rfl⟩, mem_univ _⟩
+  have rightSlots : V ×ˢ (univ : Finset (Fin k)) ⊆ N.toLeft := by
+    rintro ⟨y,i⟩ hy
+    obtain ⟨e,he,hey⟩ := mem_image.mp (mem_product.mp hy).1
+    apply mem_toLeft.mpr
+    refine mem_biUnion.mpr ⟨Sum.inr e, mem_toRight.mp he, ?_⟩
+    simp [neighbors,hey]
+  have privateNodes : P ⊆ N.toRight := by
+    intro e he
+    exact mem_toRight.mpr (mem_biUnion.mpr
+      ⟨Sum.inr e, mem_toRight.mp he, by simp [neighbors]⟩)
+  have crossNodes : Z ⊆ N.toRight := by
+    intro e he
+    obtain ⟨a,ha,hae⟩ := mem_image.mp (mem_filter.mp he).2.1
+    apply mem_toRight.mpr
+    refine mem_biUnion.mpr ⟨Sum.inl a, mem_toLeft.mp ha, ?_⟩
+    simpa [neighbors] using hae.symm
+  have disj : Disjoint P Z := by
+    apply Finset.disjoint_left.mpr
+    intro e he hz
+    exact (mem_filter.mp hz).2.2 (mem_image.mpr ⟨e,he,rfl⟩)
+  have c1 : U.toLeft.card ≤ k * S.card := by
+    simpa [mul_comm] using card_le_card slots
+  have c2 : k * V.card ≤ N.toLeft.card := by
+    simpa [mul_comm] using card_le_card rightSlots
+  have c3 : P.card + Z.card ≤ N.toRight.card := by
+    rw [← card_union_of_disjoint disj]
+    exact card_le_card (union_subset privateNodes crossNodes)
+  have cu : U.toLeft.card + P.card = U.card := card_toLeft_add_card_toRight
+  have cn : N.toLeft.card + N.toRight.card = N.card := card_toLeft_add_card_toRight
+  have hcut : k * S.card ≤ k * V.card + Z.card := cut S V
+  change U.card ≤ N.card
+  omega
+
+/-- Equal side sizes turn the Hall injection into a bijection, including k=0. -/
+theorem exists_auxiliary_equiv (left : E → X) (right : E → Y) (k : ℕ)
+    (bal : Fintype.card X = Fintype.card Y)
+    (cut : ∀ S : Finset X, ∀ V : Finset Y,
+      k * S.card ≤ k * V.card +
+        (univ.filter fun e : E => left e ∈ S ∧ right e ∉ V).card) :
+    ∃ f : (X × Fin k ⊕ E) ≃ (Y × Fin k ⊕ E),
+      ∀ a, f a ∈ neighbors left right k a := by
+  classical
+  obtain ⟨f,hi,hf⟩ := (all_card_le_biUnion_card_iff_existsInjective'
+    (neighbors left right k)).mp (gadget_hall left right k cut)
+  have cards : Fintype.card (X × Fin k ⊕ E) = Fintype.card (Y × Fin k ⊕ E) := by
+    simp [bal]
+  exact ⟨Equiv.ofBijective f ((Fintype.bijective_iff_injective_and_card f).mpr
+    ⟨hi,cards⟩),hf⟩
+
+/-- Extract a capacity-one factor from an auxiliary perfect matching. -/
+theorem factor_of_auxiliary (left : E → X) (right : E → Y) (k : ℕ)
+    (f : (X × Fin k ⊕ E) ≃ (Y × Fin k ⊕ E))
+    (legal : ∀ a, f a ∈ neighbors left right k a) :
+    ∃ F : Finset E,
+      (∀ x, (F.filter fun e => left e = x).card = k) ∧
+      (∀ y, (F.filter fun e => right e = y).card = k) := by
+  classical
+  have leftShape (a : X × Fin k) :
+      ∃ e : E, f (.inl a) = .inr e ∧ left e = a.1 := by
+    have h := legal (.inl a)
+    cases he : f (.inl a) with
+    | inl b => simp [he,neighbors] at h
+    | inr e => exact ⟨e,by first | exact he | rfl,by simpa [he,neighbors] using h⟩
+  have rightShape (b : Y × Fin k) :
+      ∃ e : E, f (.inr e) = .inl b ∧ right e = b.1 := by
+    obtain ⟨a,ha⟩ := f.surjective (.inl b)
+    have h := legal a
+    rcases a with a | e
+    · simp [ha,neighbors] at h
+    · refine ⟨e, ha, ?_⟩
+      have hb : ∃ i : Fin k, (right e, i) = b := by
+        simpa [ha, neighbors] using h
+      obtain ⟨i, hi⟩ := hb
+      exact congrArg Prod.fst hi
+  let selected (e : E) : Prop := ∃ a : X × Fin k, f (.inl a) = .inr e
+  have selected_iff (e : E) : selected e ↔ ∃ b : Y × Fin k, f (.inr e) = .inl b := by
+    constructor
+    · rintro ⟨a,ha⟩
+      cases he : f (.inr e) with
+      | inl b => exact ⟨b,by first | exact he | rfl⟩
+      | inr e' =>
+        have ee : e' = e := by simpa [he,neighbors] using legal (.inr e)
+        have bad : Sum.inl a = Sum.inr e := f.injective (ha.trans (by simpa [ee] using he.symm))
+        cases bad
+    · rintro ⟨b,hb⟩
+      obtain ⟨a,ha⟩ := f.surjective (.inr e)
+      rcases a with a | e'
+      · exact ⟨a,ha⟩
+      · have ee : e = e' := by simpa [ha,neighbors] using legal (.inr e')
+        subst e'
+        rw [hb] at ha
+        cases ha
+  let F := (univ : Finset E).filter selected
+  let pickL (x : X) (i : Fin k) := Classical.choose (leftShape (x,i))
+  let pickR (y : Y) (i : Fin k) := Classical.choose (rightShape (y,i))
+  have leftSpec (x : X) (i : Fin k) :
+      f (.inl (x,i)) = .inr (pickL x i) ∧ left (pickL x i) = x :=
+    Classical.choose_spec (leftShape (x,i))
+  have rightSpec (y : Y) (i : Fin k) :
+      f (.inr (pickR y i)) = .inl (y,i) ∧ right (pickR y i) = y :=
+    Classical.choose_spec (rightShape (y,i))
+  refine ⟨F,?_,?_⟩
+  · intro x
+    have inj : Function.Injective (pickL x) := by
+      intro i j h
+      have eq : Sum.inl (x,i) = Sum.inl (x,j) := f.injective
+        (calc
+          f (.inl (x,i)) = .inr (pickL x i) := (leftSpec x i).1
+          _ = .inr (pickL x j) := by rw [h]
+          _ = f (.inl (x,j)) := (leftSpec x j).1.symm)
+      simpa using eq
+    have same : (univ : Finset (Fin k)).image (pickL x) = F.filter (fun e => left e = x) := by
+      ext e
+      constructor
+      · intro he
+        obtain ⟨i,_,rfl⟩ := mem_image.mp he
+        exact mem_filter.mpr ⟨mem_filter.mpr ⟨mem_univ _,⟨(x,i),(leftSpec x i).1⟩⟩,(leftSpec x i).2⟩
+      · intro he
+        obtain ⟨hf,hx⟩ := mem_filter.mp he
+        obtain ⟨⟨z,i⟩,hzi⟩ := (mem_filter.mp hf).2
+        have hz : left e = z := by simpa [hzi,neighbors] using legal (.inl (z,i))
+        have zx : z = x := hz.symm.trans hx
+        have hxi : f (.inl (x, i)) = .inr e := by
+          simpa only [zx] using hzi
+        exact mem_image.mpr ⟨i, mem_univ _,
+          Sum.inr.inj ((leftSpec x i).1.symm.trans hxi)⟩
+    rw [← same,card_image_of_injective _ inj,card_univ,Fintype.card_fin]
+  · intro y
+    have inj : Function.Injective (pickR y) := by
+      intro i j h
+      have eq : Sum.inl (y,i) = Sum.inl (y,j) :=
+        calc
+          Sum.inl (y,i) = f (.inr (pickR y i)) := (rightSpec y i).1.symm
+          _ = f (.inr (pickR y j)) := by rw [h]
+          _ = Sum.inl (y,j) := (rightSpec y j).1
+      simpa using eq
+    have same : (univ : Finset (Fin k)).image (pickR y) = F.filter (fun e => right e = y) := by
+      ext e
+      constructor
+      · intro he
+        obtain ⟨i,_,rfl⟩ := mem_image.mp he
+        exact mem_filter.mpr ⟨mem_filter.mpr ⟨mem_univ _,(selected_iff _).2 ⟨(y,i),(rightSpec y i).1⟩⟩,(rightSpec y i).2⟩
+      · intro he
+        obtain ⟨hf,hy⟩ := mem_filter.mp he
+        obtain ⟨⟨z,i⟩,hzi⟩ := (selected_iff e).1 (mem_filter.mp hf).2
+        have hz : right e = z := by simpa [hzi,neighbors,eq_comm] using legal (.inr e)
+        have zy : z = y := hz.symm.trans hy
+        have hyi : f (.inr e) = .inl (y, i) := by
+          simpa only [zy] using hzi
+        have eq : Sum.inr (pickR y i) = Sum.inr e := f.injective ((rightSpec y i).1.trans hyi.symm)
+        exact mem_image.mpr ⟨i,mem_univ _,by simpa using eq⟩
+    rw [← same,card_image_of_injective _ inj,card_univ,Fintype.card_fin]
+
+/-- The sufficient direction of the finite capacity-one factor criterion. -/
+theorem exists_factor (left : E → X) (right : E → Y) (k : ℕ)
+    (bal : Fintype.card X = Fintype.card Y)
+    (cut : ∀ S : Finset X, ∀ V : Finset Y,
+      k * S.card ≤ k * V.card +
+        (univ.filter fun e : E => left e ∈ S ∧ right e ∉ V).card) :
+    ∃ F : Finset E,
+      (∀ x, (F.filter fun e => left e = x).card = k) ∧
+      (∀ y, (F.filter fun e => right e = y).card = k) := by
+  obtain ⟨f,hf⟩ := exists_auxiliary_equiv left right k bal cut
+  exact factor_of_auxiliary left right k f hf
+
+end FleetFactor
+
+
+
+
+/-! Complementary research helper. A finite regular bipartite relation
+decomposes into edge-disjoint perfect matchings. This is not the H2 schedule
+or a catalog submission. -/
+
+namespace FleetRegular
+
+open Finset
+open scoped Classical
+
+variable {X Y : Type*} [Fintype X] [Fintype Y]
+
+/-- Positive equal degrees imply the full Hall condition. -/
+theorem regular_hall (R : X → Y → Prop) (k : ℕ) (hk : 0 < k)
+    (row : ∀ x, ((univ : Finset Y).filter (R x)).card = k)
+    (col : ∀ y, ((univ : Finset X).filter fun x => R x y).card = k)
+    (S : Finset X) :
+    S.card ≤ (S.biUnion fun x => (univ : Finset Y).filter (R x)).card := by
+  classical
+  let T := S.biUnion fun x => (univ : Finset Y).filter (R x)
+  have rowT (x : X) (hx : x ∈ S) :
+      T.bipartiteAbove R x = (univ : Finset Y).filter (R x) := by
+    ext y
+    simp only [mem_bipartiteAbove, mem_filter, mem_univ, true_and]
+    constructor
+    · exact fun h => h.2
+    · intro h
+      exact ⟨mem_biUnion.mpr ⟨x, hx, mem_filter.mpr ⟨mem_univ _, h⟩⟩, h⟩
+  have count : S.card * k ≤ T.card * k :=
+    card_mul_le_card_mul R
+      (fun x hx => by rw [rowT x hx, row x])
+      (fun y _ => by
+        calc
+          (S.bipartiteBelow R y).card ≤
+              ((univ : Finset X).filter fun x => R x y).card := by
+            apply card_le_card
+            intro x hx
+            exact mem_filter.mpr ⟨mem_univ _, ((mem_bipartiteBelow R).mp hx).2⟩
+          _ = k := col y)
+  exact Nat.le_of_mul_le_mul_right count hk
+
+/-- A positive regular relation on equal finite sides has a legal equivalence. -/
+theorem exists_perfect_matching (R : X → Y → Prop) (k : ℕ)
+    (bal : Fintype.card X = Fintype.card Y) (hk : 0 < k)
+    (row : ∀ x, ((univ : Finset Y).filter (R x)).card = k)
+    (col : ∀ y, ((univ : Finset X).filter fun x => R x y).card = k) :
+    ∃ f : X ≃ Y, ∀ x, R x (f x) := by
+  classical
+  obtain ⟨f, hi, hf⟩ := (all_card_le_biUnion_card_iff_existsInjective'
+    (fun x => (univ : Finset Y).filter (R x))).mp
+      (regular_hall R k hk row col)
+  refine ⟨Equiv.ofBijective f ((Fintype.bijective_iff_injective_and_card f).mpr
+    ⟨hi, bal⟩), ?_⟩
+  intro x
+  exact (mem_filter.mp (hf x)).2
+
+/-- Every finite regular balanced bipartite relation is a union of k
+pointwise edge-disjoint legal perfect matchings. No nonempty-side hypothesis
+is needed for this indexed-family statement. -/
+theorem exists_decomposition (R : X → Y → Prop) (k : ℕ)
+    (bal : Fintype.card X = Fintype.card Y)
+    (row : ∀ x, ((univ : Finset Y).filter (R x)).card = k)
+    (col : ∀ y, ((univ : Finset X).filter fun x => R x y).card = k) :
+    ∃ σ : Fin k → (X ≃ Y),
+      (∀ i x, R x (σ i x)) ∧
+      (∀ i j x, σ i x = σ j x → i = j) := by
+  classical
+  induction k generalizing R with
+  | zero =>
+      refine ⟨fun i => Fin.elim0 i, ?_, ?_⟩
+      · intro i
+        exact Fin.elim0 i
+      · intro i
+        exact Fin.elim0 i
+  | succ k ih =>
+      obtain ⟨f, hf⟩ := exists_perfect_matching R (k + 1) bal (Nat.succ_pos _) row col
+      let R' : X → Y → Prop := fun x y => R x y ∧ y ≠ f x
+      letI : DecidableRel R' := fun _ _ => Classical.propDecidable _
+      have row' (x : X) : ((univ : Finset Y).filter (R' x)).card = k := by
+        have erase_eq : (univ : Finset Y).filter (R' x) =
+            ((univ : Finset Y).filter (R x)).erase (f x) := by
+          ext y
+          simp [R', and_comm]
+        rw [erase_eq, card_erase_of_mem (mem_filter.mpr ⟨mem_univ _, hf x⟩), row x]
+        exact Nat.add_sub_cancel k 1
+      have col' (y : Y) : ((univ : Finset X).filter fun x => R' x y).card = k := by
+        have erase_eq : (univ : Finset X).filter (fun x => R' x y) =
+            ((univ : Finset X).filter fun x => R x y).erase (f.symm y) := by
+          ext x
+          simp only [mem_filter, mem_univ, true_and, mem_erase]
+          change (R x y ∧ y ≠ f x) ↔ (x ≠ f.symm y ∧ R x y)
+          constructor
+          · rintro ⟨hxy, hne⟩
+            refine ⟨?_, hxy⟩
+            intro hx
+            apply hne
+            simp [hx]
+          · rintro ⟨hne, hxy⟩
+            refine ⟨hxy, ?_⟩
+            intro hy
+            exact hne (f.eq_symm_apply.mpr hy.symm)
+        have hmem : f.symm y ∈ (univ : Finset X).filter fun x => R x y := by
+          exact mem_filter.mpr ⟨mem_univ _, by simpa using hf (f.symm y)⟩
+        rw [erase_eq, card_erase_of_mem hmem, col y]
+        exact Nat.add_sub_cancel k 1
+      obtain ⟨σ, hlegal, hdisjoint⟩ := ih R' row' col'
+      refine ⟨Fin.cases f σ, ?_, ?_⟩
+      · intro i
+        refine Fin.cases ?_ (fun j => ?_) i
+        · exact hf
+        · intro x
+          exact (hlegal j x).1
+      · intro i j x
+        refine Fin.cases ?_ (fun a => ?_) i
+        · refine Fin.cases ?_ (fun b => ?_) j
+          · exact fun _ => rfl
+          · intro h
+            exact False.elim ((hlegal b x).2 h.symm)
+        · refine Fin.cases ?_ (fun b => ?_) j
+          · intro h
+            exact False.elim ((hlegal a x).2 h)
+          · intro h
+            exact congrArg Fin.succ (hdisjoint a b x h)
+
+/-- A pointwise edge-disjoint legal family of k matchings covers every edge
+when every row of the relation has exactly k elements. -/
+theorem decomposition_covers (R : X → Y → Prop) (k : ℕ)
+    (row : ∀ x, ((univ : Finset Y).filter (R x)).card = k)
+    (σ : Fin k → (X ≃ Y))
+    (legal : ∀ i x, R x (σ i x))
+    (disjoint : ∀ i j x, σ i x = σ j x → i = j) :
+    ∀ x y, R x y ↔ ∃ i, σ i x = y := by
+  classical
+  intro x y
+  have inj : Function.Injective (fun i => σ i x) := fun i j h => disjoint i j x h
+  have image_eq : (univ : Finset (Fin k)).image (fun i => σ i x) =
+      (univ : Finset Y).filter (R x) := by
+    apply eq_of_subset_of_card_le
+    · intro z hz
+      obtain ⟨i, _, rfl⟩ := mem_image.mp hz
+      exact mem_filter.mpr ⟨mem_univ _, legal i x⟩
+    · rw [card_image_of_injective _ inj, card_univ, Fintype.card_fin, row x]
+  constructor
+  · intro h
+    have hy : y ∈ (univ : Finset (Fin k)).image (fun i => σ i x) := by
+      rw [image_eq]
+      exact mem_filter.mpr ⟨mem_univ _, h⟩
+    obtain ⟨i, _, hi⟩ := mem_image.mp hy
+    exact ⟨i, hi⟩
+  · rintro ⟨i, rfl⟩
+    exact legal i x
+
+end FleetRegular
+
+
+
+
+/-! Research helper: a nonempty finite pool from an edge-disjoint family.
+This does not establish the global guest-colored matching schedule. -/
+namespace FleetMatchingPool
+open Finset
+open scoped Classical
+
+theorem matching_pool {X Y : Type*} [Fintype X] [Fintype Y] [Nonempty X]
+    (R : X → Y → Prop) (k : ℕ) (hk : 0 < k)
+    (σ : Fin k → X ≃ Y)
+    (legal : ∀ i x, R x (σ i x))
+    (edge_disjoint : ∀ i j x, σ i x = σ j x → i = j) :
+    ∃ P : Finset (X ≃ Y),
+      P.card = k ∧ P.Nonempty ∧
+      (∀ f ∈ P, ∀ x, R x (f x)) ∧
+      (∀ x y, (P.filter fun f => f x = y).card ≤ 1) ∧
+      ∀ x y, ((P.filter fun f => f x = y).card : ℝ) / (P.card : ℝ) ≤
+        1 / (k : ℝ) := by
+  classical
+  let P := (univ : Finset (Fin k)).image σ
+  have inj : Function.Injective σ := by
+    intro i j hij
+    exact edge_disjoint i j (Classical.arbitrary X)
+      (congrArg (fun f : X ≃ Y => f (Classical.arbitrary X)) hij)
+  have count : P.card = k := by
+    simpa [P] using card_image_of_injective (univ : Finset (Fin k)) inj
+  have sparse (x : X) (y : Y) : (P.filter fun f => f x = y).card ≤ 1 := by
+    apply card_le_one.mpr
+    intro f hf g hg
+    obtain ⟨hf, hfy⟩ := mem_filter.mp hf
+    obtain ⟨hg, hgy⟩ := mem_filter.mp hg
+    obtain ⟨i, _, rfl⟩ := mem_image.mp hf
+    obtain ⟨j, _, rfl⟩ := mem_image.mp hg
+    exact congrArg σ (edge_disjoint i j x (hfy.trans hgy.symm))
+  refine ⟨P, count, card_pos.mp (count ▸ hk), ?_, sparse, ?_⟩
+  · intro f hf x
+    obtain ⟨i, _, rfl⟩ := mem_image.mp hf
+    exact legal i x
+  · intro x y
+    rw [count]
+    exact div_le_div_of_nonneg_right
+      (by exact_mod_cast sparse x y) (Nat.cast_nonneg k)
+
+end FleetMatchingPool
+
+
+namespace FleetRegular
+open scoped Classical
+
+/-- A positive regular balanced bipartite relation has a uniform finite pool
+of legal perfect matchings with edge marginals bounded by the reciprocal degree.
+Nonempty X is needed for the pool to have k distinct elements. -/
+theorem exists_matching_pool {X Y : Type*} [Fintype X] [Fintype Y] [Nonempty X]
+    (R : X → Y → Prop) (k : ℕ) (hk : 0 < k)
+    (bal : Fintype.card X = Fintype.card Y)
+    (row : ∀ x, ((Finset.univ : Finset Y).filter (R x)).card = k)
+    (col : ∀ y, ((Finset.univ : Finset X).filter (fun x => R x y)).card = k) :
+    ∃ P : Finset (X ≃ Y),
+      P.card = k ∧ P.Nonempty ∧
+      (∀ f ∈ P, ∀ x, R x (f x)) ∧
+      (∀ x y, (P.filter fun f => f x = y).card ≤ 1) ∧
+      ∀ x y, ((P.filter fun f => f x = y).card : ℝ) / (P.card : ℝ) ≤
+        1 / (k : ℝ) := by
+  obtain ⟨σ, legal, disjoint⟩ := exists_decomposition R k bal row col
+  exact FleetMatchingPool.matching_pool R k hk σ legal disjoint
+
+end FleetRegular
+
+
+/-! Complementary research component. Combine the finite indexed-edge factor
+criterion with the regular-relation matching pool. Endpoint-pair injectivity
+is essential: parallel edge indices cannot be collapsed into a simple relation
+while preserving degree. This component does not prove the global H2 schedule.
+Dependencies: the checked HallFactor and RegularMatchingPool components. -/
+
+namespace FleetFactorBridge
+
+open Finset
+open scoped Classical
+
+/-- A simple finite bipartite edge system satisfying every k-factor cut
+inequality has a k-element pool of legal perfect matchings, with no original
+endpoint pair occurring in more than one member of the pool. -/
+theorem exists_matching_pool_of_cut
+    {X Y E : Type*} [Fintype X] [Fintype Y] [Fintype E] [Nonempty X]
+    (left : E → X) (right : E → Y)
+    (simple : Function.Injective fun e => (left e, right e))
+    (k : ℕ) (hk : 0 < k)
+    (bal : Fintype.card X = Fintype.card Y)
+    (cut : ∀ S : Finset X, ∀ V : Finset Y,
+      k * S.card ≤ k * V.card +
+        ((univ : Finset E).filter fun e => left e ∈ S ∧ right e ∉ V).card) :
+    ∃ P : Finset (X ≃ Y),
+      P.card = k ∧ P.Nonempty ∧
+      (∀ f ∈ P, ∀ x, ∃ e : E, left e = x ∧ right e = f x) ∧
+      (∀ x y, (P.filter fun f => f x = y).card ≤ 1) ∧
+      ∀ x y, ((P.filter fun f => f x = y).card : ℝ) / (P.card : ℝ) ≤
+        1 / (k : ℝ) := by
+  classical
+  obtain ⟨F, rowF, colF⟩ := FleetFactor.exists_factor left right k bal cut
+  let R : X → Y → Prop := fun x y => ∃ e ∈ F, left e = x ∧ right e = y
+  letI : DecidableRel R := fun _ _ => Classical.propDecidable _
+  have rowR (x : X) : ((univ : Finset Y).filter (R x)).card = k := by
+    have image_eq : (F.filter fun e => left e = x).image right =
+        (univ : Finset Y).filter (R x) := by
+      ext y
+      constructor
+      · intro hy
+        obtain ⟨e, he, rfl⟩ := mem_image.mp hy
+        obtain ⟨he, hx⟩ := mem_filter.mp he
+        exact mem_filter.mpr ⟨mem_univ _, ⟨e, he, hx, rfl⟩⟩
+      · intro hy
+        obtain ⟨e, he, hx, hy⟩ := (mem_filter.mp hy).2
+        exact mem_image.mpr ⟨e, mem_filter.mpr ⟨he, hx⟩, hy⟩
+    have inj : Set.InjOn right (F.filter fun e => left e = x) := by
+      intro e he e' he' hright
+      apply simple
+      apply Prod.ext
+      · exact (mem_filter.mp he).2.trans (mem_filter.mp he').2.symm
+      · exact hright
+    rw [← image_eq, card_image_of_injOn inj, rowF x]
+  have colR (y : Y) : ((univ : Finset X).filter fun x => R x y).card = k := by
+    have image_eq : (F.filter fun e => right e = y).image left =
+        (univ : Finset X).filter (fun x => R x y) := by
+      ext x
+      constructor
+      · intro hx
+        obtain ⟨e, he, rfl⟩ := mem_image.mp hx
+        obtain ⟨he, hy⟩ := mem_filter.mp he
+        exact mem_filter.mpr ⟨mem_univ _, ⟨e, he, rfl, hy⟩⟩
+      · intro hx
+        obtain ⟨e, he, hx, hy⟩ := (mem_filter.mp hx).2
+        exact mem_image.mpr ⟨e, mem_filter.mpr ⟨he, hy⟩, hx⟩
+    have inj : Set.InjOn left (F.filter fun e => right e = y) := by
+      intro e he e' he' hleft
+      apply simple
+      apply Prod.ext
+      · exact hleft
+      · exact (mem_filter.mp he).2.trans (mem_filter.mp he').2.symm
+    rw [← image_eq, card_image_of_injOn inj, colF y]
+  obtain ⟨P, hcard, hne, hlegal, hsingle, hfreq⟩ :=
+    FleetRegular.exists_matching_pool R k hk bal rowR colR
+  refine ⟨P, hcard, hne, ?_, hsingle, hfreq⟩
+  intro f hf x
+  obtain ⟨e, _, hx, hy⟩ := hlegal f hf x
+  exact ⟨e, hx, hy⟩
+
+end FleetFactorBridge
+
+
+
+/-! Compose the finite degree/density cut bridge with the unchanged checked
+factor-to-pool proof. The hypotheses are expanded relation degree and rectangle
+counts, not an assumed all-cut condition. This additional statement is
+UNCOMPILED until exact hosted evidence records its acceptance. -/
+
+noncomputable section
+open scoped BigOperators Classical
+
+namespace FleetFactorCuts
+
+/-- A finite balanced relation with the displayed minimum degrees and large
+rectangle bounds has a nonempty pool of k legal, edge-disjoint bijections.
+The edge marginal is at most the reciprocal pool size. -/
+theorem exists_matching_pool_of_min_degree_and_large_cut
+    {X Y : Type*} [Fintype X] [Fintype Y] [Nonempty X]
+    (R : X → Y → Prop) (k : ℕ) (hk : 0 < k) (h : ℝ)
+    (bal : Fintype.card X = Fintype.card Y)
+    (hrow : ∀ x, (k : ℝ) + h ≤
+      (((Finset.univ : Finset Y).filter fun y => R x y).card : ℝ))
+    (hcol : ∀ y, (k : ℝ) + h ≤
+      (((Finset.univ : Finset X).filter fun x => R x y).card : ℝ))
+    (hlarge : ∀ S : Finset X, ∀ T : Finset Y,
+      h < (S.card : ℝ) → h < (T.card : ℝ) →
+      (k : ℝ) * (S.card : ℝ) * (T.card : ℝ) ≤
+        (Fintype.card X : ℝ) *
+          (((S.product T).filter fun pair => R pair.1 pair.2).card : ℝ)) :
+    ∃ P : Finset (X ≃ Y),
+      P.card = k ∧ P.Nonempty ∧
+      (∀ f ∈ P, ∀ x, R x (f x)) ∧
+      (∀ x y, (P.filter fun f => f x = y).card ≤ 1) ∧
+      ∀ x y, ((P.filter fun f => f x = y).card : ℝ) / (P.card : ℝ) ≤
+        1 / (k : ℝ) := by
+  classical
+  let E := {pair : X × Y // R pair.1 pair.2}
+  let left : E → X := fun e => e.val.1
+  let right : E → Y := fun e => e.val.2
+  have simple : Function.Injective fun e : E => (left e, right e) := by
+    intro e e' heq
+    apply Subtype.ext
+    apply Prod.ext
+    · exact congrArg Prod.fst heq
+    · exact congrArg Prod.snd heq
+  obtain ⟨P, hcard, hne, hlegal, hsingle, hfreq⟩ :=
+    _root_.FleetFactorBridge.exists_matching_pool_of_cut left right simple k hk bal
+      (subtype_edge_all_cut_of_min_degree_and_large_cut R k h bal hrow hcol hlarge)
+  refine ⟨P, hcard, hne, ?_, hsingle, hfreq⟩
+  intro f hf x
+  obtain ⟨e, hx, hy⟩ := hlegal f hf x
+  have he : R (left e) (right e) := e.property
+  simpa only [hx, hy] using he
+
+end FleetFactorCuts
+
+end
+
+
+/-!
+UNCOMPILED composition from a labelled initial relation and bounded residual
+deletions to an actual matching pool. Append after FleetIncidence,
+FleetVarianceCuts, FleetH2Parameters, and FleetFactorCuts dependencies.
+The original relation R is fixed; all second moments are computed in R.
+Only the explicit lost-edge bounds depend on the residual relation R'.
+This is not an instantiation of the full H2 leaf/history statement.
+-/
+
+noncomputable section
+open scoped BigOperators Classical
+
+namespace FleetResidualPool
+
+private theorem sum_indicator_eq_card {X : Type*}
+    (S : Finset X) (P : X → Prop) [DecidablePred P] :
+    (∑ x ∈ S, if P x then (1 : ℝ) else 0) =
+      ((S.filter P).card : ℝ) := by
+  classical
+  rw [← Finset.sum_filter]
+  simp
+
+private theorem filter_card_split_loss {X : Type*}
+    (S : Finset X) (P Q : X → Prop) [DecidablePred P] [DecidablePred Q]
+    (hsub : ∀ x, Q x → P x) :
+    ((S.filter P).card : ℝ) = ((S.filter Q).card : ℝ) +
+      ((S.filter fun x => P x ∧ ¬ Q x).card : ℝ) := by
+  classical
+  calc
+    ((S.filter P).card : ℝ) =
+        ∑ x ∈ S, if P x then (1 : ℝ) else 0 :=
+      (sum_indicator_eq_card S P).symm
+    _ = ∑ x ∈ S, ((if Q x then (1 : ℝ) else 0) +
+        (if P x ∧ ¬ Q x then (1 : ℝ) else 0)) := by
+      apply Finset.sum_congr rfl
+      intro x hx
+      by_cases hQ : Q x
+      · simp [hQ, hsub x hQ]
+      · by_cases hP : P x <;> simp [hP, hQ]
+    _ = ((S.filter Q).card : ℝ) +
+        ((S.filter fun x => P x ∧ ¬ Q x).card : ℝ) := by
+      rw [Finset.sum_add_distrib, sum_indicator_eq_card, sum_indicator_eq_card]
+
+private theorem restricted_loss_bound {X : Type*} [Fintype X]
+    (S : Finset X) (P Q : X → Prop) [DecidablePred P] [DecidablePred Q]
+    (hsub : ∀ x, Q x → P x) (B : ℝ)
+    (hloss : (((Finset.univ : Finset X).filter
+      fun x => P x ∧ ¬ Q x).card : ℝ) ≤ B) :
+    ((S.filter P).card : ℝ) - B ≤ ((S.filter Q).card : ℝ) := by
+  classical
+  have hsubset : (S.filter fun x => P x ∧ ¬ Q x) ⊆
+      ((Finset.univ : Finset X).filter fun x => P x ∧ ¬ Q x) := by
+    intro x hx
+    exact Finset.mem_filter.mpr ⟨Finset.mem_univ _, (Finset.mem_filter.mp hx).2⟩
+  have hmono : ((S.filter fun x => P x ∧ ¬ Q x).card : ℝ) ≤
+      (((Finset.univ : Finset X).filter fun x => P x ∧ ¬ Q x).card : ℝ) := by
+    exact_mod_cast Finset.card_le_card hsubset
+  have hsplit := filter_card_split_loss S P Q hsub
+  linarith only [hsplit, hmono, hloss]
+
+private theorem rectangle_column_sum_eq_card {X Y : Type*}
+    (S : Finset X) (T : Finset Y) (R : X → Y → Prop) [DecidableRel R] :
+    (∑ y ∈ T, ((S.filter fun x => R x y).card : ℝ)) =
+      (((S.product T).filter fun pair => R pair.1 pair.2).card : ℝ) := by
+  classical
+  calc
+    (∑ y ∈ T, ((S.filter fun x => R x y).card : ℝ)) =
+        ∑ y ∈ T, ∑ x ∈ S, if R x y then (1 : ℝ) else 0 := by
+      apply Finset.sum_congr rfl
+      intro y hy
+      exact (sum_indicator_eq_card S (fun x => R x y)).symm
+    _ = ∑ x ∈ S, ∑ y ∈ T, if R x y then (1 : ℝ) else 0 :=
+      Finset.sum_comm
+    _ = ∑ pair ∈ S.product T,
+        if R pair.1 pair.2 then (1 : ℝ) else 0 := by
+      rw [Finset.product_eq_sprod, Finset.sum_product]
+    _ = (((S.product T).filter fun pair => R pair.1 pair.2).card : ℝ) :=
+      sum_indicator_eq_card (S.product T) (fun pair => R pair.1 pair.2)
+
+/-- A labelled initial relation with the H2 degree/codegree bounds retains
+a uniform finite matching pool after row and column losses at most mu^2*m/128.
+All assumptions and the natural ceiling pool size are written literally. -/
+theorem exists_matching_pool_of_labelled_residual_bounds
+    {X Y Label : Type*} [Fintype X] [Fintype Y]
+    (label : X → Label) (R R' : X → Y → Prop)
+    (μ p m W : ℝ) (hμ : 0 < μ) (hμOne : μ ≤ 1)
+    (hp : 0 ≤ p) (hm : 0 < m) (hW : 0 ≤ W)
+    (hpSmall : p ≤ μ / 4096)
+    (hWsmall : W ≤ μ ^ 3 * m / 16384) (hsize : 16 ≤ μ * m)
+    (bal : Fintype.card X = Fintype.card Y)
+    (hcard : (1 - p) * m ≤ (Fintype.card Y : ℝ) ∧
+      (Fintype.card Y : ℝ) ≤ (1 + p) * m)
+    (hcap : ∀ k, (((Finset.univ : Finset X).filter
+      fun x => label x = k).card : ℝ) ≤ W)
+    (hrow : ∀ x, (1 - p) * μ * m ≤
+      (((Finset.univ : Finset Y).filter fun y => R x y).card : ℝ) ∧
+      (((Finset.univ : Finset Y).filter fun y => R x y).card : ℝ) ≤
+        (1 + p) * μ * m)
+    (hcol : ∀ y, (1 - p) * μ * m ≤
+      (((Finset.univ : Finset X).filter fun x => R x y).card : ℝ))
+    (hdiff : ∀ x x', label x ≠ label x' →
+      (((Finset.univ : Finset Y).filter fun y => R x y ∧ R x' y).card : ℝ) ≤
+        (1 + p) * μ ^ 2 * m)
+    (hsub : ∀ x y, R' x y → R x y)
+    (hrowLoss : ∀ x, (((Finset.univ : Finset Y).filter
+      fun y => R x y ∧ ¬ R' x y).card : ℝ) ≤ μ ^ 2 * m / 128)
+    (hcolLoss : ∀ y, (((Finset.univ : Finset X).filter
+      fun x => R x y ∧ ¬ R' x y).card : ℝ) ≤ μ ^ 2 * m / 128) :
+    ∃ P : Finset (X ≃ Y),
+      P.card = ⌈μ * m / 2⌉₊ ∧ P.Nonempty ∧
+      (∀ f ∈ P, ∀ x, R' x (f x)) ∧
+      (∀ x y, (P.filter fun f => f x = y).card ≤ 1) ∧
+      ∀ x y, ((P.filter fun f => f x = y).card : ℝ) / (P.card : ℝ) ≤
+        1 / (⌈μ * m / 2⌉₊ : ℝ) := by
+  classical
+  let degree : ℕ := ⌈μ * m / 2⌉₊
+  obtain ⟨hdegreePos, hdegreeLower, hdegreeUpper⟩ :=
+    FleetH2Parameters.natural_ceil_pool_bounds μ m hsize
+  have hk : 0 < degree := hdegreePos
+  have hkUpper : (degree : ℝ) ≤ 9 * μ * m / 16 := hdegreeUpper
+  have hpEighth : p ≤ (1 / 8 : ℝ) := by nlinarith only [hpSmall, hμOne]
+  have hpOne : p ≤ 1 := by linarith only [hpEighth]
+  have hμm : 0 ≤ μ * m := by positivity
+  have hNlower : (1 - p) * m ≤ (Fintype.card X : ℝ) := by
+    simpa only [bal] using hcard.1
+  have hNseven : (7 / 8 : ℝ) * m ≤ (Fintype.card X : ℝ) := by
+    have h := mul_le_mul_of_nonneg_right hpEighth hm.le
+    nlinarith only [h, hNlower]
+  have hNpos : 0 < (Fintype.card X : ℝ) :=
+    lt_of_lt_of_le (by positivity) hNseven
+  have hNnat : 0 < Fintype.card X := by exact_mod_cast hNpos
+  have hUniv : 0 < (Finset.univ : Finset X).card := by
+    simpa only [Finset.card_univ] using hNnat
+  obtain ⟨x0, hx0⟩ := Finset.card_pos.mp hUniv
+  letI : Nonempty X := ⟨x0⟩
+
+  -- Numerical capacity bounds are kept inside this substantive composition.
+  have hpTerm : p * μ * m ≤ μ * m / 8 := by
+    have h := mul_le_mul_of_nonneg_right hpEighth hμm
+    nlinarith only [h]
+  have hmuTerm : μ ^ 2 * m / 128 ≤ μ * m / 128 := by
+    have h := mul_le_mul_of_nonneg_right hμOne hμm
+    nlinarith only [h]
+  have hresidualMargin : 111 * μ * m / 128 ≤
+      (1 - p) * μ * m - μ ^ 2 * m / 128 := by
+    nlinarith only [hpTerm, hmuTerm]
+  have hdegreeMargin : (degree : ℝ) + μ * m / 8 ≤ 111 * μ * m / 128 := by
+    nlinarith only [hkUpper, hμm]
+  have hdegreeAllowance : (degree : ℝ) + μ * m / 8 ≤
+      (1 - p) * μ * m - μ ^ 2 * m / 128 :=
+    hdegreeMargin.trans hresidualMargin
+  have hdegreeDensity : (degree : ℝ) ≤
+      (13 * μ / 16) * (Fintype.card X : ℝ) := by
+    have h := mul_le_mul_of_nonneg_left hNseven
+      (show 0 ≤ 13 * μ / 16 by positivity)
+    nlinarith only [hkUpper, h, hμm]
+
+  have rowAfter (x : X) : (degree : ℝ) + μ * m / 8 ≤
+      (((Finset.univ : Finset Y).filter fun y => R' x y).card : ℝ) := by
+    have hkeep := restricted_loss_bound (Finset.univ : Finset Y)
+      (R x) (R' x) (hsub x) (μ ^ 2 * m / 128) (hrowLoss x)
+    nlinarith only [hdegreeAllowance, (hrow x).1, hkeep]
+  have colAfter (y : Y) : (degree : ℝ) + μ * m / 8 ≤
+      (((Finset.univ : Finset X).filter fun x => R' x y).card : ℝ) := by
+    have hkeep := restricted_loss_bound (Finset.univ : Finset X)
+      (fun x => R x y) (fun x => R' x y) (fun x => hsub x y)
+      (μ ^ 2 * m / 128) (hcolLoss y)
+    nlinarith only [hdegreeAllowance, hcol y, hkeep]
+
+  have allCodegree (x x' : X) :
+      (((Finset.univ : Finset Y).filter fun y => R x y ∧ R x' y).card : ℝ) ≤
+        (1 + p) * μ * m := by
+    have hsubset : ((Finset.univ : Finset Y).filter fun y => R x y ∧ R x' y) ⊆
+        ((Finset.univ : Finset Y).filter fun y => R x y) := by
+      intro y hy
+      exact Finset.mem_filter.mpr
+        ⟨Finset.mem_univ _, (Finset.mem_filter.mp hy).2.1⟩
+    have hmono :
+        (((Finset.univ : Finset Y).filter fun y => R x y ∧ R x' y).card : ℝ) ≤
+        (((Finset.univ : Finset Y).filter fun y => R x y).card : ℝ) := by
+      exact_mod_cast Finset.card_le_card hsubset
+    exact hmono.trans (hrow x).2
+  have subsetFiber (S : Finset X) (k : Label) :
+      ((S.filter fun x => label x = k).card : ℝ) ≤ W := by
+    have hsubset : (S.filter fun x => label x = k) ⊆
+        ((Finset.univ : Finset X).filter fun x => label x = k) := by
+      intro x hx
+      exact Finset.mem_filter.mpr
+        ⟨Finset.mem_univ _, (Finset.mem_filter.mp hx).2⟩
+    have hmono : ((S.filter fun x => label x = k).card : ℝ) ≤
+        (((Finset.univ : Finset X).filter fun x => label x = k).card : ℝ) := by
+      exact_mod_cast Finset.card_le_card hsubset
+    exact hmono.trans (hcap k)
+
+  have largeAfter : ∀ S : Finset X, ∀ T : Finset Y,
+      μ * m / 8 < (S.card : ℝ) → μ * m / 8 < (T.card : ℝ) →
+      (degree : ℝ) * (S.card : ℝ) * (T.card : ℝ) ≤
+        (Fintype.card X : ℝ) *
+          (((S.product T).filter fun pair => R' pair.1 pair.2).card : ℝ) := by
+    intro S T hS hT
+    have hvariance := FleetIncidence.incidence_second_moment_bound
+      S (Finset.univ : Finset Y) label R μ p m W hμ.le hp hm.le
+      (subsetFiber S)
+      (by simpa only [Finset.card_univ] using hcard.2)
+      (fun x _ => (hrow x).1)
+      (fun x _ x' _ hne => hdiff x x' hne)
+      (fun x _ x' _ => allCodegree x x')
+    have hkeep (y : Y) :
+        ((S.filter fun x => R x y).card : ℝ) - μ ^ 2 * m / 128 ≤
+          ((S.filter fun x => R' x y).card : ℝ) :=
+      restricted_loss_bound S (fun x => R x y) (fun x => R' x y)
+        (fun x => hsub x y) (μ ^ 2 * m / 128) (hcolLoss y)
+    have hcutSum := FleetVarianceCuts.large_cut_after_bounded_deletion
+      (Finset.univ : Finset Y) T (Finset.subset_univ T)
+      (fun y => ((S.filter fun x => R x y).card : ℝ))
+      (fun y => ((S.filter fun x => R' x y).card : ℝ))
+      μ p m W (S.card : ℝ) hμ.le hp hm.le hW hpSmall hpOne hWsmall
+      hS.le hT.le hvariance (fun y _ => hkeep y)
+    have hrectangle :
+        (13 * μ / 16) * (S.card : ℝ) * (T.card : ℝ) ≤
+          (((S.product T).filter fun pair => R' pair.1 pair.2).card : ℝ) := by
+      calc
+        (13 * μ / 16) * (S.card : ℝ) * (T.card : ℝ) ≤
+            ∑ y ∈ T, ((S.filter fun x => R' x y).card : ℝ) := hcutSum
+        _ = (((S.product T).filter fun pair => R' pair.1 pair.2).card : ℝ) :=
+          rectangle_column_sum_eq_card S T R'
+    calc
+      (degree : ℝ) * (S.card : ℝ) * (T.card : ℝ) =
+          (degree : ℝ) * ((S.card : ℝ) * (T.card : ℝ)) := by ring
+      _ ≤ ((13 * μ / 16) * (Fintype.card X : ℝ)) *
+          ((S.card : ℝ) * (T.card : ℝ)) :=
+        mul_le_mul_of_nonneg_right hdegreeDensity (by positivity)
+      _ = (Fintype.card X : ℝ) *
+          ((13 * μ / 16) * (S.card : ℝ) * (T.card : ℝ)) := by ring
+      _ ≤ (Fintype.card X : ℝ) *
+          (((S.product T).filter fun pair => R' pair.1 pair.2).card : ℝ) :=
+        mul_le_mul_of_nonneg_left hrectangle (by positivity)
+
+  simpa only [degree] using
+    (FleetFactorCuts.exists_matching_pool_of_min_degree_and_large_cut
+      R' degree hk (μ * m / 8) bal rowAfter colAfter largeAfter)
+
+end FleetResidualPool
+
+end
+
+
+
+/-!
+UNCOMPILED complementary helpers for the actual omitted-leaf domain in
+Erdos743.erdos_743.variants.almost_linear_degree.R2.H1.R1.H2.
+
+The cardinality bridge identifies the source's Nat.card weights. The
+reconstruction bridge starts from explicit completed-schedule outputs;
+it does not assert that such a schedule exists or that H2 is proved.
+-/
+
+noncomputable section
+open scoped BigOperators Classical
+
+namespace FleetLeafTokens
+
+abbrev AtHost {K H : Type*} (Leaf : K → Type*)
+    (host : (k : K) → Leaf k → H) (u : H) :=
+  {t : Sigma Leaf // host t.1 t.2 = u}
+
+/-- Host-local tokens are exactly the dependent sum of the original leaf
+fibers at that host. No replacement or copying of the leaf domain occurs. -/
+def host_fiber_equiv {K H : Type*} (Leaf : K → Type*)
+    (host : (k : K) → Leaf k → H) (u : H) :
+    AtHost Leaf host u ≃ (Σ k : K, {x : Leaf k // host k x = u}) where
+  toFun t := ⟨t.val.1, ⟨t.val.2, t.property⟩⟩
+  invFun t := ⟨⟨t.1, t.2.val⟩, t.2.property⟩
+  left_inv := by
+    rintro ⟨⟨k, x⟩, hx⟩
+    rfl
+  right_inv := by
+    rintro ⟨k, ⟨x, hx⟩⟩
+    rfl
+
+/-- Restricting host-local tokens to one guest recovers that guest's exact
+original omitted-leaf host fiber. -/
+def guest_fiber_equiv {K H : Type*} (Leaf : K → Type*)
+    (host : (k : K) → Leaf k → H) (u : H) (k : K) :
+    {t : AtHost Leaf host u // t.val.1 = k} ≃
+      {x : Leaf k // host k x = u} where
+  toFun := by
+    rintro ⟨⟨⟨l, x⟩, hx⟩, hl⟩
+    change l = k at hl
+    subst l
+    exact ⟨x, hx⟩
+  invFun x := ⟨⟨⟨k, x.val⟩, x.property⟩, rfl⟩
+  left_inv := by
+    rintro ⟨⟨⟨l, x⟩, hx⟩, hl⟩
+    change l = k at hl
+    subst l
+    rfl
+  right_inv := by
+    rintro ⟨x, hx⟩
+    rfl
+
+/-- Total token counts, exact guest fibers, subset fiber bounds, and positive
+weight from an actual token. These are the four source-facing count facts. -/
+theorem token_fiber_card_data {K H : Type*} [Fintype K]
+    (Leaf : K → Type*) [∀ k, Fintype (Leaf k)]
+    (host : (k : K) → Leaf k → H) :
+    (∀ u, Nat.card (AtHost Leaf host u) =
+      ∑ k, Nat.card {x : Leaf k // host k x = u}) ∧
+    (∀ u k, Nat.card {t : AtHost Leaf host u // t.val.1 = k} =
+      Nat.card {x : Leaf k // host k x = u}) ∧
+    (∀ u (Q : Finset (AtHost Leaf host u)) k,
+      (Q.filter fun t => t.val.1 = k).card ≤
+        Nat.card {x : Leaf k // host k x = u}) ∧
+    (∀ k (x : Leaf k), 0 < Nat.card {y : Leaf k // host k y = host k x}) := by
+  classical
+  have htotal (u : H) : Nat.card (AtHost Leaf host u) =
+      ∑ k, Nat.card {x : Leaf k // host k x = u} := by
+    rw [Nat.card_congr (host_fiber_equiv Leaf host u)]
+    simp only [Nat.card_eq_fintype_card, Fintype.card_sigma]
+  have hguest (u : H) (k : K) :
+      Nat.card {t : AtHost Leaf host u // t.val.1 = k} =
+        Nat.card {x : Leaf k // host k x = u} :=
+    Nat.card_congr (guest_fiber_equiv Leaf host u k)
+  have hsubset (u : H) (Q : Finset (AtHost Leaf host u)) (k : K) :
+      (Q.filter fun t => t.val.1 = k).card ≤
+        Nat.card {x : Leaf k // host k x = u} := by
+    have hsub : Q.filter (fun t => t.val.1 = k) ⊆
+        (Finset.univ : Finset (AtHost Leaf host u)).filter (fun t => t.val.1 = k) := by
+      intro t ht
+      exact Finset.mem_filter.mpr
+        ⟨Finset.mem_univ t, (Finset.mem_filter.mp ht).2⟩
+    have hc := Finset.card_le_card hsub
+    have hfull :
+        ((Finset.univ : Finset (AtHost Leaf host u)).filter
+          (fun t => t.val.1 = k)).card =
+        Nat.card {t : AtHost Leaf host u // t.val.1 = k} := by
+      simp only [Nat.card_eq_fintype_card, Fintype.card_subtype]
+    rw [hfull, hguest u k] at hc
+    exact hc
+  have hpositive (k : K) (x : Leaf k) :
+      0 < Nat.card {y : Leaf k // host k y = host k x} := by
+    letI : Nonempty {y : Leaf k // host k y = host k x} := ⟨⟨x, rfl⟩⟩
+    rw [Nat.card_eq_fintype_card]
+    exact Fintype.card_pos
+  exact ⟨htotal, hguest, hsubset, hpositive⟩
+
+/-- Reconstruct guest embeddings from a completed legal schedule. Local
+injectivity handles equal hosts; chronological freshness handles unequal
+hosts. The same local injectivity gives the required guest-label implication. -/
+theorem reconstruct_embeddings {K H V : Type*} [LinearOrder H]
+    (Leaf : K → Type*) (host : (k : K) → Leaf k → H)
+    (dest : Sigma Leaf → V) (D : H → Finset V) (A : K → Finset V)
+    (hlocal : ∀ u,
+      Function.Injective (fun t : AtHost Leaf host u => dest t.val))
+    (hallowed : ∀ t : Sigma Leaf, dest t ∈ D (host t.1 t.2) ∩ A t.1)
+    (hfresh : ∀ k (x y : Leaf k), host k x < host k y →
+      dest ⟨k, x⟩ ≠ dest ⟨k, y⟩) :
+    ∃ g : (k : K) → Leaf k ↪ V,
+      (∀ k x, g k x ∈ D (host k x) ∩ A k) ∧
+      ∀ k l x y, host k x = host l y → g k x = g l y → k = l := by
+  classical
+  have equal_of_host_and_dest (t t' : Sigma Leaf)
+      (hh : host t.1 t.2 = host t'.1 t'.2) (hd : dest t = dest t') : t = t' := by
+    have he : (⟨t, rfl⟩ : AtHost Leaf host (host t.1 t.2)) =
+        ⟨t', hh.symm⟩ := hlocal (host t.1 t.2) hd
+    exact congrArg Subtype.val he
+  have hinjective (k : K) : Function.Injective (fun x : Leaf k => dest ⟨k, x⟩) := by
+    intro x y he
+    by_cases hh : host k x = host k y
+    · have ht := equal_of_host_and_dest ⟨k, x⟩ ⟨k, y⟩ hh he
+      exact eq_of_heq (Sigma.mk.inj ht).2
+    · rcases lt_or_gt_of_ne hh with hlt | hgt
+      · exact False.elim (hfresh k x y hlt he)
+      · exact False.elim (hfresh k y x hgt he.symm)
+  let g (k : K) : Leaf k ↪ V := ⟨fun x => dest ⟨k, x⟩, hinjective k⟩
+  refine ⟨g, ?_, ?_⟩
+  · intro k x
+    exact hallowed ⟨k, x⟩
+  · intro k l x y hh hd
+    exact congrArg (fun t : Sigma Leaf => t.1)
+      (equal_of_host_and_dest ⟨k, x⟩ ⟨l, y⟩ hh hd)
+
+/-- The counting bridge instantiated on exactly the source's omitted leaves
+and Nat.card weight definition. In particular, an actual token establishes
+the positive-weight premise of the source's conditional degree estimates. -/
+theorem h2_token_fibers (n : ℕ)
+    (C : (k : Set.Icc 2 n) → Set (Fin k))
+    (host : (k : Set.Icc 2 n) → {v : Fin k // v ∉ C k} → Fin n) :
+    let w (u : Fin n) (k : Set.Icc 2 n) :=
+      Nat.card {x : {v : Fin k // v ∉ C k} // host k x = u}
+    (∀ u, Nat.card
+      {t : (Σ k : Set.Icc 2 n, {v : Fin k // v ∉ C k}) // host t.1 t.2 = u} =
+      ∑ k, w u k) ∧
+    (∀ u k, Nat.card
+      {t : {token : (Σ l : Set.Icc 2 n, {v : Fin l // v ∉ C l}) //
+        host token.1 token.2 = u} // t.val.1 = k} = w u k) ∧
+    (∀ u (Q : Finset
+      {t : (Σ k : Set.Icc 2 n, {v : Fin k // v ∉ C k}) // host t.1 t.2 = u}) k,
+      (Q.filter fun t => t.val.1 = k).card ≤ w u k) ∧
+    (∀ (k : Set.Icc 2 n) (x : {v : Fin k // v ∉ C k}), 0 < w (host k x) k) := by
+  classical
+  obtain ⟨htotal, hguest, hsubset, hpositive⟩ :=
+    token_fiber_card_data (fun k : Set.Icc 2 n => {v : Fin k // v ∉ C k}) host
+  refine ⟨htotal, hguest, ?_, hpositive⟩
+  intro u Q k
+  have hsub : Q.filter (fun t => t.val.1 = k) ⊆
+      (Finset.univ : Finset
+        {t : (Σ l : Set.Icc 2 n, {v : Fin l // v ∉ C l}) //
+          host t.1 t.2 = u}).filter (fun t => t.val.1 = k) := by
+    intro t ht
+    exact Finset.mem_filter.mpr
+      ⟨Finset.mem_univ _, (Finset.mem_filter.mp ht).2⟩
+  have hbound := Finset.card_le_card hsub
+  have hfull :
+      ((Finset.univ : Finset
+        {t : (Σ l : Set.Icc 2 n, {v : Fin l // v ∉ C l}) //
+          host t.1 t.2 = u}).filter (fun t => t.val.1 = k)).card =
+      Nat.card
+        {t : {token : (Σ l : Set.Icc 2 n, {v : Fin l // v ∉ C l}) //
+          host token.1 token.2 = u} // t.val.1 = k} := by
+    simp only [Nat.card_eq_fintype_card, Fintype.card_subtype]
+  rw [hfull, hguest u k] at hbound
+  exact hbound
+
+/-- Exactly the concluding existential of H2, reconstructed on its original
+dependent omitted-leaf domain from explicit completed-schedule outputs. -/
+theorem h2_output_of_legal_schedule (n : ℕ)
+    (C : (k : Set.Icc 2 n) → Set (Fin k))
+    (host : (k : Set.Icc 2 n) → {v : Fin k // v ∉ C k} → Fin n)
+    (D : Fin n → Finset (Fin n)) (A : Set.Icc 2 n → Finset (Fin n))
+    (dest : (Σ k : Set.Icc 2 n, {v : Fin k // v ∉ C k}) → Fin n)
+    (hlocal : ∀ u, Function.Injective
+      (fun t : {token : (Σ k : Set.Icc 2 n, {v : Fin k // v ∉ C k}) //
+        host token.1 token.2 = u} => dest t.val))
+    (hallowed : ∀ (k : Set.Icc 2 n) (x : {v : Fin k // v ∉ C k}),
+      dest ⟨k, x⟩ ∈ D (host k x) ∩ A k)
+    (hfresh : ∀ (k : Set.Icc 2 n) (x y : {v : Fin k // v ∉ C k}), host k x < host k y →
+      dest ⟨k, x⟩ ≠ dest ⟨k, y⟩) :
+    ∃ g : (k : Set.Icc 2 n) → {v : Fin k // v ∉ C k} ↪ Fin n,
+      (∀ k x, g k x ∈ D (host k x) ∩ A k) ∧
+      ∀ k l x y, host k x = host l y → g k x = g l y → k = l := by
+  classical
+  obtain ⟨g, hg, hseparate⟩ :=
+    reconstruct_embeddings (fun k : Set.Icc 2 n => {v : Fin k // v ∉ C k})
+      host dest D A hlocal
+      (by
+        rintro ⟨k, x⟩
+        simpa only [Finset.mem_inter] using hallowed k x)
+      hfresh
+  refine ⟨g, ?_, hseparate⟩
+  intro k x
+  simpa only [Finset.mem_inter] using hg k x
+
+end FleetLeafTokens
+
+end
+
+
+/-!
+UNCOMPILED exact counts for the source-specific allowed and residual relations.
+The right side is the actual subtype of D. The H2 wrapper retains the original
+dependent omitted-leaf domain and derives positivity from an actual token.
+Append after FleetLeafTokens; no averaged-count or independence assumption is used.
+-/
+
+noncomputable section
+open scoped BigOperators Classical
+
+namespace FleetAllowedIncidence
+
+private theorem indicator_sum_nat {X : Type*}
+    (S : Finset X) (P : X → Prop) [DecidablePred P] :
+    (∑ x ∈ S, if P x then (1 : ℕ) else 0) = (S.filter P).card := by
+  classical
+  rw [← Finset.sum_filter]
+  simp
+
+private theorem subtype_filter_card {V : Type*} [Fintype V]
+    (D : Finset V) (P : V → Prop) [DecidablePred P] :
+    ((Finset.univ : Finset {y : V // y ∈ D}).filter fun y => P y.val).card =
+      (D.filter P).card := by
+  classical
+  apply Finset.card_bij (fun y _ => y.val)
+  · intro y hy
+    exact Finset.mem_filter.mpr ⟨y.property, (Finset.mem_filter.mp hy).2⟩
+  · intro y hy y' hy' heq
+    exact Subtype.ext heq
+  · intro y hy
+    refine ⟨⟨y, (Finset.mem_filter.mp hy).1⟩, ?_, rfl⟩
+    exact Finset.mem_filter.mpr ⟨Finset.mem_univ _, (Finset.mem_filter.mp hy).2⟩
+
+private theorem card_label_filter {X K : Type*} [Fintype X] [Fintype K]
+    (label : X → K) (P : K → Prop) [DecidablePred P] :
+    ((Finset.univ : Finset X).filter fun x => P (label x)).card =
+      ∑ k, if P k then
+        ((Finset.univ : Finset X).filter fun x => label x = k).card else 0 := by
+  classical
+  symm
+  calc
+    (∑ k, if P k then
+        ((Finset.univ : Finset X).filter fun x => label x = k).card else 0) =
+        ∑ k, ∑ x, if label x = k then (if P k then (1 : ℕ) else 0) else 0 := by
+      apply Finset.sum_congr rfl
+      intro k hk
+      by_cases hP : P k
+      · simp only [if_pos hP]
+        exact (indicator_sum_nat Finset.univ (fun x => label x = k)).symm
+      · simp only [if_neg hP, ite_self, Finset.sum_const_zero]
+    _ = ∑ x, ∑ k, if label x = k then (if P k then (1 : ℕ) else 0) else 0 :=
+      Finset.sum_comm
+    _ = ∑ x, if P (label x) then (1 : ℕ) else 0 := by
+      apply Finset.sum_congr rfl
+      intro x hx
+      calc
+        (∑ k, if label x = k then (if P k then (1 : ℕ) else 0) else 0) =
+            (if label x = label x then (if P (label x) then (1 : ℕ) else 0)
+              else 0) := by
+          apply Finset.sum_eq_single_of_mem (label x) (Finset.mem_univ _)
+          intro k hk hne
+          simp only [if_neg (Ne.symm hne)]
+        _ = (if P (label x) then (1 : ℕ) else 0) := by simp
+    _ = ((Finset.univ : Finset X).filter fun x => P (label x)).card :=
+      indicator_sum_nat Finset.univ (fun x => P (label x))
+
+/-- A row of the actual destination-subtype relation is the literal allowed
+intersection from H2. No bijection to an unrelated destination domain is used. -/
+theorem row_card_eq_intersection {X K V : Type*} [Fintype V]
+    (label : X → K) (D : Finset V) (A : K → Finset V) (x : X) :
+    ((Finset.univ : Finset {y : V // y ∈ D}).filter
+      fun y => y.val ∈ A (label x)).card = (D ∩ A (label x)).card := by
+  classical
+  apply Finset.card_bij (fun y _ => y.val)
+  · intro y hy
+    exact Finset.mem_inter.mpr ⟨y.property, (Finset.mem_filter.mp hy).2⟩
+  · intro y hy y' hy' heq
+    exact Subtype.ext heq
+  · intro y hy
+    obtain ⟨hyD, hyA⟩ := Finset.mem_inter.mp hy
+    exact ⟨⟨y, hyD⟩, Finset.mem_filter.mpr ⟨Finset.mem_univ _, hyA⟩, rfl⟩
+
+/-- Ordered codegrees, including same-label and diagonal pairs, are counted
+by the actual triple intersection. The identity itself needs no inequality. -/
+theorem codegree_card_eq_intersection {X K V : Type*} [Fintype V]
+    (label : X → K) (D : Finset V) (A : K → Finset V) (x x' : X) :
+    ((Finset.univ : Finset {y : V // y ∈ D}).filter
+      fun y => y.val ∈ A (label x) ∧ y.val ∈ A (label x')).card =
+        (D ∩ A (label x) ∩ A (label x')).card := by
+  classical
+  apply Finset.card_bij (fun y _ => y.val)
+  · intro y hy
+    obtain ⟨hyA, hyA'⟩ := (Finset.mem_filter.mp hy).2
+    exact Finset.mem_inter.mpr ⟨Finset.mem_inter.mpr ⟨y.property, hyA⟩, hyA'⟩
+  · intro y hy y' hy' heq
+    exact Subtype.ext heq
+  · intro y hy
+    obtain ⟨hyDA, hyA'⟩ := Finset.mem_inter.mp hy
+    obtain ⟨hyD, hyA⟩ := Finset.mem_inter.mp hyDA
+    exact ⟨⟨y, hyD⟩, Finset.mem_filter.mpr ⟨Finset.mem_univ _, hyA, hyA'⟩, rfl⟩
+
+/-- A column count is the eligibility-masked sum of the exact label fibers.
+The real casts match the weighted right-degree premise of H2. -/
+theorem column_card_eq_sum_label_fibers {X K V : Type*}
+    [Fintype X] [Fintype K]
+    (label : X → K) (D : Finset V) (A : K → Finset V)
+    (y : {y : V // y ∈ D}) :
+    (((Finset.univ : Finset X).filter fun x => y.val ∈ A (label x)).card : ℝ) =
+      ∑ k, if y.val ∈ A k then
+        (((Finset.univ : Finset X).filter fun x => label x = k).card : ℝ) else 0 := by
+  classical
+  exact_mod_cast card_label_filter label (fun k => y.val ∈ A k)
+
+/-- The lost row edges of R' = allowed AND unused are exactly the allowed
+destinations already used by that label. -/
+theorem lost_row_card_eq_intersection {X K V : Type*} [Fintype V]
+    (label : X → K) (D : Finset V) (A used : K → Finset V) (x : X) :
+    ((Finset.univ : Finset {y : V // y ∈ D}).filter
+      fun y => y.val ∈ A (label x) ∧
+        ¬ (y.val ∈ A (label x) ∧ y.val ∉ used (label x))).card =
+      (D ∩ A (label x) ∩ used (label x)).card := by
+  classical
+  apply Finset.card_bij (fun y _ => y.val)
+  · intro y hy
+    obtain ⟨hyA, hnot⟩ := (Finset.mem_filter.mp hy).2
+    have hyU : y.val ∈ used (label x) := by
+      by_contra hyU
+      exact hnot ⟨hyA, hyU⟩
+    exact Finset.mem_inter.mpr ⟨Finset.mem_inter.mpr ⟨y.property, hyA⟩, hyU⟩
+  · intro y hy y' hy' heq
+    exact Subtype.ext heq
+  · intro y hy
+    obtain ⟨hyDA, hyU⟩ := Finset.mem_inter.mp hy
+    obtain ⟨hyD, hyA⟩ := Finset.mem_inter.mp hyDA
+    refine ⟨⟨y, hyD⟩, Finset.mem_filter.mpr ⟨Finset.mem_univ _, hyA, ?_⟩, rfl⟩
+    intro hnot
+    exact hnot.2 hyU
+
+/-- Lost column edges retain eligibility. A previously used destination
+contributes its label fiber only when it is also in that label's allowed set. -/
+theorem lost_column_card_eq_sum_label_fibers {X K V : Type*}
+    [Fintype X] [Fintype K]
+    (label : X → K) (D : Finset V) (A used : K → Finset V)
+    (y : {y : V // y ∈ D}) :
+    (((Finset.univ : Finset X).filter
+      fun x => y.val ∈ A (label x) ∧
+        ¬ (y.val ∈ A (label x) ∧ y.val ∉ used (label x))).card : ℝ) =
+      ∑ k, if y.val ∈ A k ∧ y.val ∈ used k then
+        (((Finset.univ : Finset X).filter fun x => label x = k).card : ℝ) else 0 := by
+  classical
+  have hfilter : ((Finset.univ : Finset X).filter
+      fun x => y.val ∈ A (label x) ∧
+        ¬ (y.val ∈ A (label x) ∧ y.val ∉ used (label x))) =
+      ((Finset.univ : Finset X).filter
+        fun x => y.val ∈ A (label x) ∧ y.val ∈ used (label x)) := by
+    ext x
+    by_cases hA : y.val ∈ A (label x) <;>
+      by_cases hU : y.val ∈ used (label x) <;> simp [hA, hU]
+  rw [hfilter]
+  exact_mod_cast card_label_filter label (fun k => y.val ∈ A k ∧ y.val ∈ used k)
+
+/-- The generic label-fiber counts above are exactly the source Nat.card
+weights on the original omitted leaves. Each actual host token supplies the
+positive-weight premise needed by the source's conditional H4 and H6. -/
+theorem h2_host_fiber_counts_and_positive (n : ℕ)
+    (C : (k : Set.Icc 2 n) → Set (Fin k))
+    (host : (k : Set.Icc 2 n) → {v : Fin k // v ∉ C k} → Fin n) :
+    (∀ (u : Fin n) (k : Set.Icc 2 n),
+      ((Finset.univ : Finset
+        {t : (Σ l : Set.Icc 2 n, {v : Fin l // v ∉ C l}) //
+          host t.1 t.2 = u}).filter fun t => t.val.1 = k).card =
+        Nat.card {x : {v : Fin k // v ∉ C k} // host k x = u}) ∧
+    (∀ (u : Fin n)
+      (t : {token : (Σ k : Set.Icc 2 n, {v : Fin k // v ∉ C k}) //
+        host token.1 token.2 = u}),
+      0 < Nat.card
+        {x : {v : Fin t.val.1 // v ∉ C t.val.1} // host t.val.1 x = u}) := by
+  classical
+  have hdata := FleetLeafTokens.h2_token_fibers n C host
+  constructor
+  · intro u k
+    calc
+      ((Finset.univ : Finset
+        {t : (Σ l : Set.Icc 2 n, {v : Fin l // v ∉ C l}) //
+          host t.1 t.2 = u}).filter fun t => t.val.1 = k).card =
+          Nat.card
+            {t : {token : (Σ l : Set.Icc 2 n, {v : Fin l // v ∉ C l}) //
+              host token.1 token.2 = u} // t.val.1 = k} := by
+        simp only [Nat.card_eq_fintype_card, Fintype.card_subtype]
+      _ = Nat.card {x : {v : Fin k // v ∉ C k} // host k x = u} := hdata.2.1 u k
+  · intro u t
+    have hpos := hdata.2.2.2 t.val.1 t.val.2
+    simpa only [t.property] using hpos
+
+end FleetAllowedIncidence
+
+end
+
+
+/-!
+UNCOMPILED direct local-availability wrapper for the original H2 domains.
+Append after FleetAllowedIncidence and FleetResidualPool dependencies.
+The first six structural premises are the original source assumptions.
+Only the two displayed loss bounds depend on the used-destination history.
+No complete schedule, embedding, or parent H2 conclusion is assumed.
+-/
+
+noncomputable section
+open scoped BigOperators Classical
+
+namespace FleetH2LocalPool
+
+/-- The actual omitted-leaf token relation at a host has a nonempty sparse
+matching pool once the exact row and column losses are bounded. -/
+theorem local_host_pool (n : ℕ) (μ p d : ℝ)
+    (C : (k : Set.Icc 2 n) → Set (Fin k))
+    (host : (k : Set.Icc 2 n) → {v : Fin k // v ∉ C k} → Fin n)
+    (D : Fin n → Finset (Fin n)) (A : Set.Icc 2 n → Finset (Fin n))
+    (hμ : 0 < μ) (hμOne : μ ≤ 1) (hp : 0 < p)
+    (hpSmall : p ≤ μ / 4096)
+    (hWsmall : d * (n : ℝ) / Real.log (n : ℝ) ≤
+      μ ^ 3 * (p * (n : ℝ) / 2) / 16384)
+    (hsize : 16 ≤ μ * (p * (n : ℝ) / 2))
+    (hsource :
+      let w (u : Fin n) (k : Set.Icc 2 n) :=
+        Nat.card {x : {v : Fin k // v ∉ C k} // host k x = u}
+      let m := p * (n : ℝ) / 2
+      let near (x y : ℝ) := |x - y| ≤ p * y
+      (∀ u, ∑ k, w u k = (D u).card) ∧
+      (∀ u, near (D u).card m) ∧
+      (∀ u k, (w u k : ℝ) ≤ d * (n : ℝ) / Real.log (n : ℝ)) ∧
+      (∀ u k, 0 < w u k → near ((D u ∩ A k).card) (μ * m)) ∧
+      (∀ u, ∀ y ∈ D u,
+        near (∑ k, if y ∈ A k then (w u k : ℝ) else 0) (μ * m)) ∧
+      (∀ u k l, k ≠ l → 0 < w u k → 0 < w u l →
+        near ((D u ∩ A k ∩ A l).card) (μ ^ 2 * m)))
+    (u : Fin n) (used : Set.Icc 2 n → Finset (Fin n))
+    (hrowLoss : ∀ k, ((D u ∩ A k ∩ used k).card : ℝ) ≤
+      μ ^ 2 * (p * (n : ℝ) / 2) / 128)
+    (hcolLoss : ∀ y ∈ D u,
+      (∑ k : Set.Icc 2 n, if y ∈ A k ∧ y ∈ used k then
+        (Nat.card {x : {v : Fin k // v ∉ C k} // host k x = u} : ℝ) else 0) ≤
+      μ ^ 2 * (p * (n : ℝ) / 2) / 128) :
+    ∃ P : Finset
+      ({t : (Σ k : Set.Icc 2 n, {v : Fin k // v ∉ C k}) //
+          host t.1 t.2 = u} ≃ {y : Fin n // y ∈ D u}),
+      P.card = ⌈μ * (p * (n : ℝ) / 2) / 2⌉₊ ∧ P.Nonempty ∧
+      (∀ f ∈ P, ∀ t,
+        (f t).val ∈ A t.val.1 ∧ (f t).val ∉ used t.val.1) ∧
+      (∀ t y, (P.filter fun f => f t = y).card ≤ 1) ∧
+      ∀ t y, ((P.filter fun f => f t = y).card : ℝ) / (P.card : ℝ) ≤
+        1 / (⌈μ * (p * (n : ℝ) / 2) / 2⌉₊ : ℝ) := by
+  classical
+  let Leaf (k : Set.Icc 2 n) := {v : Fin k // v ∉ C k}
+  let X := FleetLeafTokens.AtHost Leaf host u
+  let Y := {y : Fin n // y ∈ D u}
+  let label : X → Set.Icc 2 n := fun t => t.val.1
+  let R : X → Y → Prop := fun x y => y.val ∈ A (label x)
+  let R' : X → Y → Prop := fun x y =>
+    y.val ∈ A (label x) ∧ y.val ∉ used (label x)
+  let w (v : Fin n) (k : Set.Icc 2 n) :=
+    Nat.card {x : {a : Fin k // a ∉ C k} // host k x = v}
+  let m : ℝ := p * (n : ℝ) / 2
+  let W : ℝ := d * (n : ℝ) / Real.log (n : ℝ)
+  obtain ⟨balance, nearSize, fiberCap, nearRow, nearColumn, nearCodegree⟩ := hsource
+
+  have hnNat : 0 < n := lt_of_le_of_lt (Nat.zero_le u.val) u.isLt
+  have hn : 0 < (n : ℝ) := by exact_mod_cast hnNat
+  have hm : 0 < m := by dsimp [m]; positivity
+  have hpOne : p < 1 := by nlinarith only [hpSmall, hμOne]
+  have tokenData := FleetLeafTokens.h2_token_fibers n C host
+  have sourceFibers := FleetAllowedIncidence.h2_host_fiber_counts_and_positive n C host
+  have fiberCount (k : Set.Icc 2 n) :
+      ((Finset.univ : Finset X).filter fun x => label x = k).card = w u k :=
+    sourceFibers.1 u k
+  have tokenPositive (x : X) : 0 < w u (label x) := sourceFibers.2 u x
+
+  have hXcard : Fintype.card X = (D u).card := by
+    have htotal : Nat.card X = (D u).card := (tokenData.1 u).trans (balance u)
+    simpa only [Nat.card_eq_fintype_card] using htotal
+  have hYcard : Fintype.card Y = (D u).card := by
+    have hcard : (Finset.univ : Finset Y).card = (D u).card := by
+      apply Finset.card_bij (fun y _ => y.val)
+      · intro y hy
+        exact y.property
+      · intro y hy y' hy' heq
+        exact Subtype.ext heq
+      · intro y hy
+        exact ⟨⟨y, hy⟩, Finset.mem_univ _, rfl⟩
+    simpa only [Finset.card_univ] using hcard
+  have bal : Fintype.card X = Fintype.card Y := hXcard.trans hYcard.symm
+  have hcardBounds : (1 - p) * m ≤ (Fintype.card Y : ℝ) ∧
+      (Fintype.card Y : ℝ) ≤ (1 + p) * m := by
+    have hnear : |((D u).card : ℝ) - m| ≤ p * m := nearSize u
+    have hb := abs_le.mp hnear
+    rw [hYcard]
+    constructor <;> nlinarith only [hb.1, hb.2]
+
+  -- The nonnegative increment scale follows from the actual fiber cap.
+  -- No additional sign assumption on d or log n is introduced here.
+  have hYpos : 0 < (Fintype.card Y : ℝ) :=
+    lt_of_lt_of_le (mul_pos (sub_pos.mpr hpOne) hm) hcardBounds.1
+  have hXpos : 0 < Fintype.card X := by
+    rw [bal]
+    exact_mod_cast hYpos
+  have hUniv : 0 < (Finset.univ : Finset X).card := by
+    simpa only [Finset.card_univ] using hXpos
+  obtain ⟨x0, hx0⟩ := Finset.card_pos.mp hUniv
+  have hW : 0 ≤ W :=
+    (Nat.cast_nonneg (w u (label x0))).trans (fiberCap u (label x0))
+  have hcap : ∀ k, (((Finset.univ : Finset X).filter
+      fun x => label x = k).card : ℝ) ≤ W := by
+    intro k
+    rw [fiberCount k]
+    exact fiberCap u k
+
+  have rowBounds (x : X) : (1 - p) * μ * m ≤
+      (((Finset.univ : Finset Y).filter fun y => R x y).card : ℝ) ∧
+      (((Finset.univ : Finset Y).filter fun y => R x y).card : ℝ) ≤
+        (1 + p) * μ * m := by
+    have hnear : |((D u ∩ A (label x)).card : ℝ) - μ * m| ≤ p * (μ * m) :=
+      nearRow u (label x) (tokenPositive x)
+    have hb := abs_le.mp hnear
+    have heq : ((Finset.univ : Finset Y).filter fun y => R x y).card =
+        (D u ∩ A (label x)).card := by
+      convert FleetAllowedIncidence.row_card_eq_intersection label (D u) A x using 1 <;>
+        apply congrArg Finset.card <;>
+        ext z <;>
+        simp only [Finset.mem_filter, Finset.mem_univ, true_and, R, Finset.mem_inter]
+    rw [heq]
+    constructor <;> nlinarith only [hb.1, hb.2]
+
+  have columnCount (y : Y) :
+      (((Finset.univ : Finset X).filter fun x => R x y).card : ℝ) =
+        ∑ k, if y.val ∈ A k then (w u k : ℝ) else 0 := by
+    calc
+      (((Finset.univ : Finset X).filter fun x => R x y).card : ℝ) =
+          ∑ k, if y.val ∈ A k then
+            (((Finset.univ : Finset X).filter fun x => label x = k).card : ℝ) else 0 := by
+        convert FleetAllowedIncidence.column_card_eq_sum_label_fibers label (D u) A y using 1
+        all_goals
+          first
+          | (apply Finset.sum_congr rfl
+             intro k hk
+             by_cases hA : y.val ∈ A k <;>
+               simp only [hA, if_true, if_false] <;>
+               congr 2 <;>
+               ext z <;>
+               simp only [Finset.mem_filter, Finset.mem_univ, true_and])
+          | (congr 2 <;>
+             ext z <;>
+             simp only [Finset.mem_filter, Finset.mem_univ, true_and, R])
+      _ = ∑ k, if y.val ∈ A k then (w u k : ℝ) else 0 := by
+        apply Finset.sum_congr rfl
+        intro k hk
+        rw [fiberCount k]
+  have columnBound (y : Y) : (1 - p) * μ * m ≤
+      (((Finset.univ : Finset X).filter fun x => R x y).card : ℝ) := by
+    have hnear : |(∑ k, if y.val ∈ A k then (w u k : ℝ) else 0) - μ * m| ≤
+        p * (μ * m) := nearColumn u y.val y.property
+    have hb := abs_le.mp hnear
+    rw [columnCount y]
+    nlinarith only [hb.1]
+
+  have codegreeBound (x x' : X) (hne : label x ≠ label x') :
+      (((Finset.univ : Finset Y).filter fun y => R x y ∧ R x' y).card : ℝ) ≤
+        (1 + p) * μ ^ 2 * m := by
+    have hnear : |((D u ∩ A (label x) ∩ A (label x')).card : ℝ) - μ ^ 2 * m| ≤
+        p * (μ ^ 2 * m) :=
+      nearCodegree u (label x) (label x') hne (tokenPositive x) (tokenPositive x')
+    have hb := abs_le.mp hnear
+    have heq :
+        ((Finset.univ : Finset Y).filter fun y => R x y ∧ R x' y).card =
+          (D u ∩ A (label x) ∩ A (label x')).card := by
+      convert FleetAllowedIncidence.codegree_card_eq_intersection label (D u) A x x' using 1 <;>
+        apply congrArg Finset.card <;>
+        ext z <;>
+        simp only [Finset.mem_filter, Finset.mem_univ, true_and, R, Finset.mem_inter]
+    rw [heq]
+    nlinarith only [hb.2]
+
+  have rowLoss (x : X) : (((Finset.univ : Finset Y).filter
+      fun y => R x y ∧ ¬ R' x y).card : ℝ) ≤ μ ^ 2 * m / 128 := by
+    have heq : ((Finset.univ : Finset Y).filter
+        fun y => R x y ∧ ¬ R' x y).card =
+          (D u ∩ A (label x) ∩ used (label x)).card := by
+      convert FleetAllowedIncidence.lost_row_card_eq_intersection label (D u) A used x using 1 <;>
+        apply congrArg Finset.card <;>
+        ext z <;>
+        simp only [Finset.mem_filter, Finset.mem_univ, true_and, R, R', Finset.mem_inter]
+    rw [heq]
+    exact hrowLoss (label x)
+  have columnLoss (y : Y) : (((Finset.univ : Finset X).filter
+      fun x => R x y ∧ ¬ R' x y).card : ℝ) ≤ μ ^ 2 * m / 128 := by
+    calc
+      (((Finset.univ : Finset X).filter fun x => R x y ∧ ¬ R' x y).card : ℝ) =
+          ∑ k, if y.val ∈ A k ∧ y.val ∈ used k then
+            (((Finset.univ : Finset X).filter fun x => label x = k).card : ℝ) else 0 := by
+        convert FleetAllowedIncidence.lost_column_card_eq_sum_label_fibers
+          label (D u) A used y using 1
+        all_goals
+          first
+          | (apply Finset.sum_congr rfl
+             intro k hk
+             by_cases hmask : y.val ∈ A k ∧ y.val ∈ used k <;>
+               simp only [hmask, if_true, if_false] <;>
+               congr 2 <;>
+               ext z <;>
+               simp only [Finset.mem_filter, Finset.mem_univ, true_and])
+          | (congr 2 <;>
+             ext z <;>
+             simp only [Finset.mem_filter, Finset.mem_univ, true_and, R, R'])
+      _ = ∑ k, if y.val ∈ A k ∧ y.val ∈ used k then (w u k : ℝ) else 0 := by
+        apply Finset.sum_congr rfl
+        intro k hk
+        rw [fiberCount k]
+      _ ≤ μ ^ 2 * m / 128 := hcolLoss y.val y.property
+
+  obtain ⟨P, hPcard, hPne, hlegal, hsparse, hfrequency⟩ :=
+    FleetResidualPool.exists_matching_pool_of_labelled_residual_bounds
+      label R R' μ p m W hμ hμOne hp.le hm hW hpSmall hWsmall hsize
+      bal hcardBounds
+      (by intro k; simpa only [Finset.filter_congr_decidable] using hcap k)
+      (by intro x; simpa only [Finset.filter_congr_decidable] using rowBounds x)
+      (by intro y; simpa only [Finset.filter_congr_decidable] using columnBound y)
+      (by intro x x' hne; simpa only [Finset.filter_congr_decidable] using codegreeBound x x' hne)
+      (fun x y h => h.1)
+      (by intro x; simpa only [Finset.filter_congr_decidable] using rowLoss x)
+      (by intro y; simpa only [Finset.filter_congr_decidable] using columnLoss y)
+  refine ⟨P, hPcard, hPne, ?_, ?_, ?_⟩
+  · intro f hf t
+    exact hlegal f hf t
+  · intro t y
+    simpa only [Finset.filter_congr_decidable] using hsparse t y
+  · intro t y
+    simpa only [Finset.filter_congr_decidable] using hfrequency t y
+
+end FleetH2LocalPool
+
+end
+
+
+
+/-!
+UNCOMPILED aggregate damage bounds from a finite pool of bijections.
+
+The multiplicity hypothesis is exactly the endpoint-pair bound returned by
+FleetFactorBridge.exists_matching_pool_of_cut. No independence is assumed.
+Eligibility is retained in the grouped column bounds, for the H9 interface.
+This file supplies neither the pool nor a complete chronological schedule.
+-/
+
+noncomputable section
+open scoped BigOperators Classical
+
+namespace FleetMatchingDamage
+
+private theorem indicator_sum_nat {Z : Type*}
+    (S : Finset Z) (predicate : Z → Prop) [DecidablePred predicate] :
+    (∑ z ∈ S, if predicate z then (1 : ℕ) else 0) =
+      (S.filter predicate).card := by
+  classical
+  rw [← Finset.sum_filter]
+  simp
+
+private theorem weighted_indicator_sum {Z : Type*}
+    (S : Finset Z) (predicate : Z → Prop) (weight : ℝ) :
+    (∑ z ∈ S, if predicate z then weight else 0) =
+      ((S.filter predicate).card : ℝ) * weight := by
+  classical
+  rw [← Finset.sum_filter]
+  simp only [Finset.sum_const, nsmul_eq_mul]
+
+private theorem options_sending_into_le {X Y : Type*}
+    (P : Finset (X ≃ Y)) (R : Finset Y) (x : X)
+    (hsparse : ∀ x y, (P.filter fun f => f x = y).card ≤ 1) :
+    (P.filter fun f => f x ∈ R).card ≤ R.card := by
+  classical
+  let Q := P.filter fun f => f x ∈ R
+  have hinj : Set.InjOn (fun f : X ≃ Y => f x) Q := by
+    intro f hf g hg hfg
+    have hfP : f ∈ P := (Finset.mem_filter.mp hf).1
+    have hgP : g ∈ P := (Finset.mem_filter.mp hg).1
+    exact (Finset.card_le_one.mp (hsparse x (f x))) f
+      (Finset.mem_filter.mpr ⟨hfP, rfl⟩) g
+      (Finset.mem_filter.mpr ⟨hgP, hfg.symm⟩)
+  have hsubset : Q.image (fun f : X ≃ Y => f x) ⊆ R := by
+    intro y hy
+    obtain ⟨f, hf, rfl⟩ := Finset.mem_image.mp hy
+    exact (Finset.mem_filter.mp hf).2
+  change Q.card ≤ R.card
+  calc
+    Q.card = (Q.image (fun f : X ≃ Y => f x)).card :=
+      (Finset.card_image_of_injOn hinj).symm
+    _ ≤ R.card := Finset.card_le_card hsubset
+
+private theorem total_le_card_mul_credit {Option : Type*}
+    (P : Finset Option) (hP : P.Nonempty) (total bound β : ℝ)
+    (hbound : 0 ≤ bound) (htotal : total ≤ bound)
+    (hβ : 1 / (P.card : ℝ) ≤ β) :
+    total ≤ (P.card : ℝ) * (β * bound) := by
+  have hcard : 0 < (P.card : ℝ) := by
+    exact_mod_cast Finset.card_pos.mpr hP
+  have hscaled : 1 ≤ β * (P.card : ℝ) := (div_le_iff₀ hcard).mp hβ
+  calc
+    total ≤ bound := htotal
+    _ ≤ (β * (P.card : ℝ)) * bound := by
+      simpa only [one_mul] using mul_le_mul_of_nonneg_right hscaled hbound
+    _ = (P.card : ℝ) * (β * bound) := by ring
+
+/-- Sum the exact row-label damage over every pool member. Each fixed token
+can be sent to each destination by at most one member of the pool. -/
+theorem row_damage_sum_le {X Y K : Type*}
+    (P : Finset (X ≃ Y)) (S : Finset X) (label : X → K) (k : K)
+    (R : Finset Y)
+    (hsparse : ∀ x y, (P.filter fun f => f x = y).card ≤ 1) :
+    (∑ f ∈ P, (S.filter fun x => label x = k ∧ f x ∈ R).card) ≤
+      (S.filter fun x => label x = k).card * R.card := by
+  classical
+  let F := S.filter fun x => label x = k
+  have hfilter (f : X ≃ Y) :
+      (S.filter fun x => label x = k ∧ f x ∈ R) =
+        F.filter (fun x => f x ∈ R) := by
+    ext x
+    simp only [F, Finset.mem_filter, and_assoc]
+  calc
+    (∑ f ∈ P, (S.filter fun x => label x = k ∧ f x ∈ R).card) =
+        ∑ f ∈ P, ∑ x ∈ F, if f x ∈ R then (1 : ℕ) else 0 := by
+      apply Finset.sum_congr rfl
+      intro f hf
+      rw [hfilter]
+      exact (indicator_sum_nat F (fun x => f x ∈ R)).symm
+    _ = ∑ x ∈ F, ∑ f ∈ P, if f x ∈ R then (1 : ℕ) else 0 :=
+      Finset.sum_comm
+    _ ≤ ∑ _x ∈ F, R.card := by
+      apply Finset.sum_le_sum
+      intro x hx
+      rw [indicator_sum_nat]
+      exact options_sending_into_le P R x hsparse
+    _ = (S.filter fun x => label x = k).card * R.card := by
+      simp [Finset.sum_const, nsmul_eq_mul, F]
+
+/-- Row-damage form of the potential theorem's finite-average premise.
+The bound β can be any upper bound on the reciprocal pool cardinality. -/
+theorem row_damage_credit_bound {X Y K : Type*}
+    (P : Finset (X ≃ Y)) (hP : P.Nonempty)
+    (S : Finset X) (label : X → K) (k : K) (R : Finset Y) (β : ℝ)
+    (hsparse : ∀ x y, (P.filter fun f => f x = y).card ≤ 1)
+    (hβ : 1 / (P.card : ℝ) ≤ β) :
+    (∑ f ∈ P, ((S.filter fun x => label x = k ∧ f x ∈ R).card : ℝ)) ≤
+      (P.card : ℝ) *
+        (β * (((S.filter fun x => label x = k).card : ℝ) * (R.card : ℝ))) := by
+  have htotal :
+      (∑ f ∈ P, ((S.filter fun x => label x = k ∧ f x ∈ R).card : ℝ)) ≤
+        ((S.filter fun x => label x = k).card : ℝ) * (R.card : ℝ) := by
+    exact_mod_cast row_damage_sum_le P S label k R hsparse
+  exact total_le_card_mul_credit P hP _ _ β (by positivity) htotal hβ
+
+/-- Aggregate weighted column damage. Nonnegative label weights permit
+multiplying the endpoint-pair multiplicity bound by each token's weight. -/
+theorem weighted_column_damage_sum_le {X Y K : Type*}
+    (P : Finset (X ≃ Y)) (S : Finset X) (label : X → K)
+    (weight : K → ℝ) (y : Y)
+    (hsparse : ∀ x y, (P.filter fun f => f x = y).card ≤ 1)
+    (hweight : ∀ k, 0 ≤ weight k) :
+    (∑ f ∈ P, ∑ x ∈ S, if f x = y then weight (label x) else 0) ≤
+      ∑ x ∈ S, weight (label x) := by
+  classical
+  calc
+    (∑ f ∈ P, ∑ x ∈ S, if f x = y then weight (label x) else 0) =
+        ∑ x ∈ S, ∑ f ∈ P, if f x = y then weight (label x) else 0 :=
+      Finset.sum_comm
+    _ ≤ ∑ x ∈ S, weight (label x) := by
+      apply Finset.sum_le_sum
+      intro x hx
+      rw [weighted_indicator_sum]
+      have hcount : ((P.filter fun f => f x = y).card : ℝ) ≤ 1 := by
+        exact_mod_cast hsparse x y
+      simpa only [one_mul] using
+        mul_le_mul_of_nonneg_right hcount (hweight (label x))
+
+/-- For one bijection on the full token type, the column expression is
+exactly the weight of the unique token sent to y. -/
+theorem column_damage_eq_preimage_weight {X Y K : Type*} [Fintype X]
+    (f : X ≃ Y) (label : X → K) (weight : K → ℝ) (y : Y) :
+    (∑ x : X, if f x = y then weight (label x) else 0) =
+      weight (label (f.symm y)) := by
+  classical
+  calc
+    (∑ x : X, if f x = y then weight (label x) else 0) =
+        (if f (f.symm y) = y then weight (label (f.symm y)) else 0) := by
+      apply Finset.sum_eq_single_of_mem (f.symm y) (Finset.mem_univ _)
+      intro x hx hne
+      have hxy : f x ≠ y := by
+        intro h
+        exact hne (f.injective (h.trans (f.apply_symm_apply y).symm))
+      simp only [if_neg hxy]
+    _ = weight (label (f.symm y)) := by simp
+
+/-- Exact finite label grouping, with the label-cover hypothesis explicit.
+No sign assumption is needed for this identity. -/
+theorem sum_label_weights_eq_sum_fibers {X K : Type*}
+    (S : Finset X) (labels : Finset K) (label : X → K) (weight : K → ℝ)
+    (hcover : ∀ x ∈ S, label x ∈ labels) :
+    (∑ x ∈ S, weight (label x)) =
+      ∑ k ∈ labels, ((S.filter fun x => label x = k).card : ℝ) * weight k := by
+  classical
+  symm
+  calc
+    (∑ k ∈ labels, ((S.filter fun x => label x = k).card : ℝ) * weight k) =
+        ∑ k ∈ labels, ∑ x ∈ S, if label x = k then weight k else 0 := by
+      apply Finset.sum_congr rfl
+      intro k hk
+      exact (weighted_indicator_sum S (fun x => label x = k) (weight k)).symm
+    _ = ∑ x ∈ S, ∑ k ∈ labels, if label x = k then weight k else 0 :=
+      Finset.sum_comm
+    _ = ∑ x ∈ S, weight (label x) := by
+      apply Finset.sum_congr rfl
+      intro x hx
+      calc
+        (∑ k ∈ labels, if label x = k then weight k else 0) =
+            (if label x = label x then weight (label x) else 0) := by
+          apply Finset.sum_eq_single_of_mem (label x) (hcover x hx)
+          intro k hk hne
+          simp only [if_neg (Ne.symm hne)]
+        _ = weight (label x) := by simp
+
+/-- Eligibility-preserving column bound. In the H2 application eligibility
+is y in A_k, so only the label terms satisfying H9's premise remain. -/
+theorem eligible_weighted_column_damage_sum_le {X Y K : Type*}
+    (P : Finset (X ≃ Y)) (S : Finset X) (labels : Finset K)
+    (label : X → K) (weight : K → ℝ) (eligible : K → Prop) (y : Y)
+    (hsparse : ∀ x y, (P.filter fun f => f x = y).card ≤ 1)
+    (hweight : ∀ k, 0 ≤ weight k)
+    (hcover : ∀ x ∈ S, label x ∈ labels)
+    (hlegal : ∀ f ∈ P, ∀ x ∈ S, f x = y → eligible (label x)) :
+    (∑ f ∈ P, ∑ x ∈ S, if f x = y then weight (label x) else 0) ≤
+      ∑ k ∈ labels, if eligible k then
+        ((S.filter fun x => label x = k).card : ℝ) * weight k else 0 := by
+  classical
+  let masked : K → ℝ := fun k => if eligible k then weight k else 0
+  have hmasked (k : K) : 0 ≤ masked k := by
+    by_cases hk : eligible k
+    · simpa only [masked, if_pos hk] using hweight k
+    · simp only [masked, if_neg hk, le_refl]
+  have hreplace :
+      (∑ f ∈ P, ∑ x ∈ S, if f x = y then weight (label x) else 0) =
+        ∑ f ∈ P, ∑ x ∈ S, if f x = y then masked (label x) else 0 := by
+    apply Finset.sum_congr rfl
+    intro f hf
+    apply Finset.sum_congr rfl
+    intro x hx
+    by_cases hxy : f x = y
+    · simp only [if_pos hxy, masked, if_pos (hlegal f hf x hx hxy)]
+    · simp only [if_neg hxy]
+  calc
+    (∑ f ∈ P, ∑ x ∈ S, if f x = y then weight (label x) else 0) =
+        ∑ f ∈ P, ∑ x ∈ S, if f x = y then masked (label x) else 0 := hreplace
+    _ ≤ ∑ x ∈ S, masked (label x) :=
+      weighted_column_damage_sum_le P S label masked y hsparse hmasked
+    _ = ∑ k ∈ labels, ((S.filter fun x => label x = k).card : ℝ) * masked k :=
+      sum_label_weights_eq_sum_fibers S labels label masked hcover
+    _ = ∑ k ∈ labels, if eligible k then
+          ((S.filter fun x => label x = k).card : ℝ) * weight k else 0 := by
+      apply Finset.sum_congr rfl
+      intro k hk
+      by_cases helig : eligible k
+      · simp only [masked, if_pos helig]
+      · simp only [masked, if_neg helig, mul_zero]
+
+/-- The eligibility-preserving column premise for finite potential averaging.
+No probability space or independence assertion is introduced. -/
+theorem eligible_weighted_column_credit_bound {X Y K : Type*}
+    (P : Finset (X ≃ Y)) (hP : P.Nonempty)
+    (S : Finset X) (labels : Finset K) (label : X → K)
+    (weight : K → ℝ) (eligible : K → Prop) (y : Y) (β : ℝ)
+    (hsparse : ∀ x y, (P.filter fun f => f x = y).card ≤ 1)
+    (hweight : ∀ k, 0 ≤ weight k)
+    (hcover : ∀ x ∈ S, label x ∈ labels)
+    (hlegal : ∀ f ∈ P, ∀ x ∈ S, f x = y → eligible (label x))
+    (hβ : 1 / (P.card : ℝ) ≤ β) :
+    (∑ f ∈ P, ∑ x ∈ S, if f x = y then weight (label x) else 0) ≤
+      (P.card : ℝ) * (β *
+        (∑ k ∈ labels, if eligible k then
+          ((S.filter fun x => label x = k).card : ℝ) * weight k else 0)) := by
+  have hbound : 0 ≤
+      ∑ k ∈ labels, if eligible k then
+        ((S.filter fun x => label x = k).card : ℝ) * weight k else 0 := by
+    apply Finset.sum_nonneg
+    intro k hk
+    by_cases helig : eligible k
+    · simp only [if_pos helig]
+      exact mul_nonneg (Nat.cast_nonneg _) (hweight k)
+    · simp only [if_neg helig, le_refl]
+  have htotal := eligible_weighted_column_damage_sum_le
+    P S labels label weight eligible y hsparse hweight hcover hlegal
+  exact total_le_card_mul_credit P hP _ _ β hbound htotal hβ
+
+end FleetMatchingDamage
+
+end
+
+
+/-!
+UNCOMPILED actual-domain statistics for a local H2 bijection pool.
+The two public statements use the original omitted-leaf Sigma type and
+Nat.card weights. They do not assume a completed history or schedule.
+Chronological and prospective-host masks belong to the outer accounting.
+-/
+
+noncomputable section
+open scoped BigOperators Classical
+
+namespace FleetH2LocalStatistics
+
+private theorem pool_card_and_reciprocal {Z : Type*}
+    (P : Finset Z) (n : ℕ) (μ p : ℝ)
+    (hsize : 16 ≤ μ * (p * (n : ℝ) / 2))
+    (hcard : P.card = ⌈μ * (p * (n : ℝ) / 2) / 2⌉₊) :
+    P.Nonempty ∧ 0 ≤ 4 / (μ * p * (n : ℝ)) ∧
+      1 / (P.card : ℝ) ≤ 4 / (μ * p * (n : ℝ)) := by
+  have hb := FleetH2Parameters.natural_ceil_pool_bounds
+    μ (p * (n : ℝ) / 2) hsize
+  have hpos : 0 < P.card := by
+    rw [hcard]
+    exact hb.1
+  have hposReal : 0 < (P.card : ℝ) := by exact_mod_cast hpos
+  have hden : 0 < μ * p * (n : ℝ) := by nlinarith only [hsize]
+  have hlo : μ * (p * (n : ℝ) / 2) / 2 ≤ (P.card : ℝ) := by
+    rw [hcard]
+    exact hb.2.1
+  refine ⟨Finset.card_pos.mp hpos, div_nonneg (by norm_num) hden.le, ?_⟩
+  apply (div_le_div_iff₀ hposReal hden).2
+  nlinarith only [hlo]
+
+private theorem actual_label_fiber_card (n : ℕ)
+    (C : (k : Set.Icc 2 n) → Set (Fin k))
+    (host : (k : Set.Icc 2 n) → {v : Fin k // v ∉ C k} → Fin n)
+    (u : Fin n) (k : Set.Icc 2 n) :
+    ((Finset.univ : Finset
+      {t : (Σ l : Set.Icc 2 n, {v : Fin l // v ∉ C l}) //
+        host t.1 t.2 = u}).filter fun t => t.val.1 = k).card =
+      Nat.card {x : {v : Fin k // v ∉ C k} // host k x = u} := by
+  calc
+    _ = Nat.card
+        {t : {token : (Σ l : Set.Icc 2 n, {v : Fin l // v ∉ C l}) //
+          host token.1 token.2 = u} // t.val.1 = k} := by
+      simp only [Nat.card_eq_fintype_card, Fintype.card_subtype,
+        Finset.filter_congr_decidable]
+    _ = _ := (FleetLeafTokens.h2_token_fibers n C host).2.1 u k
+
+/-- Actual guest-row token damage is bounded by the original fiber cap;
+its pool average has exactly the overlap-credit coefficient used by H2. -/
+theorem row_pool_statistics (n : ℕ) (μ p W : ℝ)
+    (C : (k : Set.Icc 2 n) → Set (Fin k))
+    (host : (k : Set.Icc 2 n) → {v : Fin k // v ∉ C k} → Fin n)
+    (D : Fin n → Finset (Fin n)) (A : Set.Icc 2 n → Finset (Fin n))
+    (u v : Fin n) (k : Set.Icc 2 n)
+    (P : Finset
+      ({t : (Σ l : Set.Icc 2 n, {z : Fin l // z ∉ C l}) //
+          host t.1 t.2 = u} ≃ {y : Fin n // y ∈ D u}))
+    (hsize : 16 ≤ μ * (p * (n : ℝ) / 2))
+    (hcard : P.card = ⌈μ * (p * (n : ℝ) / 2) / 2⌉₊)
+    (hsparse : ∀ t y, (P.filter fun f => f t = y).card ≤ 1)
+    (hcap : ∀ (a : Fin n) (l : Set.Icc 2 n),
+      (Nat.card {x : {z : Fin l // z ∉ C l} // host l x = a} : ℝ) ≤ W) :
+    (∀ f ∈ P,
+      0 ≤ (((Finset.univ : Finset
+        {t : (Σ l : Set.Icc 2 n, {z : Fin l // z ∉ C l}) //
+          host t.1 t.2 = u}).filter
+            fun t => t.val.1 = k ∧ (f t).val ∈ D v ∩ A k).card : ℝ) ∧
+      (((Finset.univ : Finset
+        {t : (Σ l : Set.Icc 2 n, {z : Fin l // z ∉ C l}) //
+          host t.1 t.2 = u}).filter
+            fun t => t.val.1 = k ∧ (f t).val ∈ D v ∩ A k).card : ℝ) ≤ W) ∧
+    (∑ f ∈ P, (((Finset.univ : Finset
+      {t : (Σ l : Set.Icc 2 n, {z : Fin l // z ∉ C l}) //
+        host t.1 t.2 = u}).filter
+          fun t => t.val.1 = k ∧ (f t).val ∈ D v ∩ A k).card : ℝ)) ≤
+      (P.card : ℝ) * ((4 / (μ * p * (n : ℝ))) *
+        (Nat.card {x : {z : Fin k // z ∉ C k} // host k x = u} : ℝ) *
+        ((D u ∩ D v).card : ℝ)) := by
+  let X := {t : (Σ l : Set.Icc 2 n, {z : Fin l // z ∉ C l}) //
+    host t.1 t.2 = u}
+  let Y := {y : Fin n // y ∈ D u}
+  let label : X → Set.Icc 2 n := fun t => t.val.1
+  let R : Finset Y := Finset.univ.filter fun y => y.val ∈ D v
+  let w : ℕ := Nat.card {x : {z : Fin k // z ∉ C k} // host k x = u}
+  let β : ℝ := 4 / (μ * p * (n : ℝ))
+  obtain ⟨hP, hβnonneg, hβ⟩ := pool_card_and_reciprocal P n μ p hsize hcard
+  have hfiber : ((Finset.univ : Finset X).filter fun t => label t = k).card = w := by
+    simpa only [X, label, w, Finset.filter_congr_decidable] using
+      actual_label_fiber_card n C host u k
+  have hRcard : R.card = (D u ∩ D v).card := by
+    apply Finset.card_bij (fun y _ => y.val)
+    · intro y hy
+      exact Finset.mem_inter.mpr
+        ⟨y.property, (Finset.mem_filter.mp hy).2⟩
+    · intro y hy y' hy' heq
+      exact Subtype.ext heq
+    · intro y hy
+      obtain ⟨hyu, hyv⟩ := Finset.mem_inter.mp hy
+      exact ⟨⟨y, hyu⟩, Finset.mem_filter.mpr ⟨Finset.mem_univ _, hyv⟩, rfl⟩
+  have hpoint (f : X ≃ Y) :
+      (((Finset.univ : Finset X).filter
+        fun t => label t = k ∧ (f t).val ∈ D v ∩ A k).card : ℝ) ≤ W := by
+    have hsub :
+        (Finset.univ : Finset X).filter
+          (fun t => label t = k ∧ (f t).val ∈ D v ∩ A k) ⊆
+        (Finset.univ : Finset X).filter (fun t => label t = k) := by
+      intro t ht
+      exact Finset.mem_filter.mpr
+        ⟨Finset.mem_univ _, (Finset.mem_filter.mp ht).2.1⟩
+    have hc :
+        (((Finset.univ : Finset X).filter
+          fun t => label t = k ∧ (f t).val ∈ D v ∩ A k).card : ℝ) ≤
+          (((Finset.univ : Finset X).filter fun t => label t = k).card : ℝ) := by
+      exact_mod_cast Finset.card_le_card hsub
+    rw [hfiber] at hc
+    exact hc.trans (hcap u k)
+  have hrowCompare (f : X ≃ Y) :
+      (((Finset.univ : Finset X).filter
+        fun t => label t = k ∧ (f t).val ∈ D v ∩ A k).card : ℝ) ≤
+      (((Finset.univ : Finset X).filter
+        fun t => label t = k ∧ f t ∈ R).card : ℝ) := by
+    apply Nat.cast_le.mpr
+    apply Finset.card_le_card
+    intro t ht
+    obtain ⟨htU, hlabel, hmem⟩ := Finset.mem_filter.mp ht
+    exact Finset.mem_filter.mpr ⟨htU, hlabel,
+      Finset.mem_filter.mpr ⟨Finset.mem_univ _, (Finset.mem_inter.mp hmem).1⟩⟩
+  have hmean :
+      (∑ f ∈ P, (((Finset.univ : Finset X).filter
+        fun t => label t = k ∧ f t ∈ R).card : ℝ)) ≤
+        (P.card : ℝ) * (β *
+          ((((Finset.univ : Finset X).filter fun t => label t = k).card : ℝ) *
+            (R.card : ℝ))) := by
+    simpa only [Finset.filter_congr_decidable] using
+      FleetMatchingDamage.row_damage_credit_bound
+        P hP (Finset.univ : Finset X) label k R β
+        (by
+          intro t y
+          simpa only [Finset.filter_congr_decidable] using hsparse t y) hβ
+  rw [hfiber, hRcard] at hmean
+  refine ⟨?_, ?_⟩
+  · intro f hf
+    exact ⟨Nat.cast_nonneg _, hpoint f⟩
+  · calc
+      _ ≤ ∑ f ∈ P, (((Finset.univ : Finset X).filter
+          fun t => label t = k ∧ f t ∈ R).card : ℝ) :=
+        Finset.sum_le_sum (fun f hf => hrowCompare f)
+      _ ≤ _ := by simpa only [β, w, mul_assoc] using hmean
+
+/-- The actual weighted-column increment is the weight of at most one
+token. Legality preserves the A(k) mask in its finite-pool mean credit. -/
+theorem column_pool_statistics (n : ℕ) (μ p W : ℝ)
+    (C : (k : Set.Icc 2 n) → Set (Fin k))
+    (host : (k : Set.Icc 2 n) → {v : Fin k // v ∉ C k} → Fin n)
+    (D : Fin n → Finset (Fin n)) (A : Set.Icc 2 n → Finset (Fin n))
+    (u v : Fin n) (y : Fin n)
+    (P : Finset
+      ({t : (Σ l : Set.Icc 2 n, {z : Fin l // z ∉ C l}) //
+          host t.1 t.2 = u} ≃ {z : Fin n // z ∈ D u}))
+    (hsize : 16 ≤ μ * (p * (n : ℝ) / 2))
+    (hcard : P.card = ⌈μ * (p * (n : ℝ) / 2) / 2⌉₊)
+    (hsparse : ∀ t z, (P.filter fun f => f t = z).card ≤ 1)
+    (hlegal : ∀ f ∈ P, ∀ t, (f t).val ∈ A t.val.1)
+    (hW : 0 ≤ W)
+    (hcap : ∀ (a : Fin n) (l : Set.Icc 2 n),
+      (Nat.card {x : {z : Fin l // z ∉ C l} // host l x = a} : ℝ) ≤ W) :
+    let w (a : Fin n) (l : Set.Icc 2 n) :=
+      Nat.card {x : {z : Fin l // z ∉ C l} // host l x = a}
+    (∀ f ∈ P,
+      0 ≤ (∑ t : {token : (Σ l : Set.Icc 2 n, {z : Fin l // z ∉ C l}) //
+        host token.1 token.2 = u},
+          if (f t).val = y then (w v t.val.1 : ℝ) else 0) ∧
+      (∑ t : {token : (Σ l : Set.Icc 2 n, {z : Fin l // z ∉ C l}) //
+        host token.1 token.2 = u},
+          if (f t).val = y then (w v t.val.1 : ℝ) else 0) ≤ W) ∧
+    (∑ f ∈ P, ∑ t :
+      {token : (Σ l : Set.Icc 2 n, {z : Fin l // z ∉ C l}) //
+        host token.1 token.2 = u},
+          if (f t).val = y then (w v t.val.1 : ℝ) else 0) ≤
+      (P.card : ℝ) *
+        (if y ∈ D u then (4 / (μ * p * (n : ℝ))) *
+          (∑ k : Set.Icc 2 n, if y ∈ A k then (w v k : ℝ) * (w u k : ℝ) else 0)
+        else 0) := by
+  let X := {t : (Σ l : Set.Icc 2 n, {z : Fin l // z ∉ C l}) //
+    host t.1 t.2 = u}
+  let Y := {z : Fin n // z ∈ D u}
+  let label : X → Set.Icc 2 n := fun t => t.val.1
+  let w (a : Fin n) (l : Set.Icc 2 n) :=
+    Nat.card {x : {z : Fin l // z ∉ C l} // host l x = a}
+  let weight : Set.Icc 2 n → ℝ := fun k => (w v k : ℝ)
+  let β : ℝ := 4 / (μ * p * (n : ℝ))
+  change
+    (∀ f ∈ P,
+      0 ≤ (∑ t : X, if (f t).val = y then weight (label t) else 0) ∧
+      (∑ t : X, if (f t).val = y then weight (label t) else 0) ≤ W) ∧
+    (∑ f ∈ P, ∑ t : X, if (f t).val = y then weight (label t) else 0) ≤
+      (P.card : ℝ) * (if y ∈ D u then β *
+        (∑ k : Set.Icc 2 n, if y ∈ A k then (w v k : ℝ) * (w u k : ℝ) else 0)
+      else 0)
+  obtain ⟨hP, hβnonneg, hβ⟩ := pool_card_and_reciprocal P n μ p hsize hcard
+  have hfiber (k : Set.Icc 2 n) :
+      ((Finset.univ : Finset X).filter fun t => label t = k).card = w u k := by
+    simpa only [X, label, w, Finset.filter_congr_decidable] using
+      actual_label_fiber_card n C host u k
+  by_cases hy : y ∈ D u
+  · let z : Y := ⟨y, hy⟩
+    have hcolumn (f : X ≃ Y) :
+        (∑ t : X, if (f t).val = y then weight (label t) else 0) =
+        (∑ t : X, if f t = z then weight (label t) else 0) := by
+      apply Finset.sum_congr rfl
+      intro t ht
+      by_cases he : (f t).val = y
+      · have he' : f t = z := Subtype.ext he
+        simp only [if_pos he, if_pos he']
+      · have he' : f t ≠ z := fun h => he (congrArg Subtype.val h)
+        simp only [if_neg he, if_neg he']
+    have hpoint (f : X ≃ Y) :
+        (∑ t : X, if (f t).val = y then weight (label t) else 0) =
+          weight (label (f.symm z)) := by
+      rw [hcolumn]
+      convert FleetMatchingDamage.column_damage_eq_preimage_weight f label weight z using 1
+      all_goals
+        first
+        | rfl
+        | (apply Finset.sum_congr rfl
+           intro t ht
+           by_cases he : f t = z
+           · simp only [if_pos he]
+           · simp only [if_neg he])
+    have hgroup :
+        (∑ k : Set.Icc 2 n, if y ∈ A k then
+          (((Finset.univ : Finset X).filter fun t => label t = k).card : ℝ) *
+            weight k else 0) =
+        ∑ k : Set.Icc 2 n, if y ∈ A k then
+          (w v k : ℝ) * (w u k : ℝ) else 0 := by
+      apply Finset.sum_congr rfl
+      intro k hk
+      rw [hfiber k]
+      by_cases hkA : y ∈ A k
+      · simp only [if_pos hkA, weight]
+        exact mul_comm _ _
+      · simp only [if_neg hkA]
+    have hmean :
+        (∑ f ∈ P, ∑ t : X, if f t = z then weight (label t) else 0) ≤
+          (P.card : ℝ) * (β *
+            (∑ k : Set.Icc 2 n, if y ∈ A k then
+              (((Finset.univ : Finset X).filter fun t => label t = k).card : ℝ) *
+                weight k else 0)) := by
+      convert
+        FleetMatchingDamage.eligible_weighted_column_credit_bound
+          P hP (Finset.univ : Finset X) (Finset.univ : Finset (Set.Icc 2 n))
+          label weight (fun k => y ∈ A k) z β
+          (by
+            intro t a
+            simpa only [Finset.filter_congr_decidable] using hsparse t a)
+          (fun k => Nat.cast_nonneg _) (fun t ht => Finset.mem_univ _)
+          (by
+            intro f hf t ht he
+            have hval : (f t).val = y := congrArg Subtype.val he
+            exact hval ▸ hlegal f hf t) hβ using 1
+      all_goals
+        first
+        | rfl
+        | (apply Finset.sum_congr rfl
+           intro f hf
+           apply Finset.sum_congr rfl
+           intro t ht
+           by_cases he : f t = z
+           · simp only [if_pos he]
+           · simp only [if_neg he])
+        | (apply congrArg (fun a : ℝ => (P.card : ℝ) * (β * a))
+           apply Finset.sum_congr rfl
+           intro k hk
+           by_cases hkA : y ∈ A k
+           · simp only [if_pos hkA]
+             apply congrArg (fun a : ℕ => (a : ℝ) * weight k)
+             apply congrArg Finset.card
+             apply Finset.filter_congr_decidable
+           · simp only [if_neg hkA])
+    rw [hgroup] at hmean
+    refine ⟨?_, ?_⟩
+    · intro f hf
+      constructor
+      · rw [hpoint]
+        exact Nat.cast_nonneg _
+      · rw [hpoint]
+        exact hcap v (label (f.symm z))
+    · calc
+        _ = ∑ f ∈ P, ∑ t : X, if f t = z then weight (label t) else 0 :=
+          Finset.sum_congr rfl (fun f hf => hcolumn f)
+        _ ≤ _ := by simpa only [if_pos hy] using hmean
+  · have hzero (f : X ≃ Y) :
+        (∑ t : X, if (f t).val = y then weight (label t) else 0) = 0 := by
+      apply Finset.sum_eq_zero
+      intro t ht
+      have hne : (f t).val ≠ y := fun he => hy (he ▸ (f t).property)
+      exact if_neg hne
+    refine ⟨?_, ?_⟩
+    · intro f hf
+      constructor
+      · simpa only [hzero] using (le_refl (0 : ℝ))
+      · rw [hzero]
+        exact hW
+    · simp only [hzero, Finset.sum_const_zero, if_neg hy, mul_zero, le_refl]
+
+end FleetH2LocalStatistics
+
+end
+
+
+/-! UNCOMPILED literal original-statement guard for the residual relation composition. -/
+
+noncomputable section
+open scoped BigOperators Classical
+
+namespace FleetResidualPoolGuard
+
+theorem exists_matching_pool_of_labelled_residual_bounds_guard
+    {X Y Label : Type*} [Fintype X] [Fintype Y]
+    (label : X → Label) (R R' : X → Y → Prop)
+    (μ p m W : ℝ) (hμ : 0 < μ) (hμOne : μ ≤ 1)
+    (hp : 0 ≤ p) (hm : 0 < m) (hW : 0 ≤ W)
+    (hpSmall : p ≤ μ / 4096)
+    (hWsmall : W ≤ μ ^ 3 * m / 16384) (hsize : 16 ≤ μ * m)
+    (bal : Fintype.card X = Fintype.card Y)
+    (hcard : (1 - p) * m ≤ (Fintype.card Y : ℝ) ∧
+      (Fintype.card Y : ℝ) ≤ (1 + p) * m)
+    (hcap : ∀ k, (((Finset.univ : Finset X).filter
+      fun x => label x = k).card : ℝ) ≤ W)
+    (hrow : ∀ x, (1 - p) * μ * m ≤
+      (((Finset.univ : Finset Y).filter fun y => R x y).card : ℝ) ∧
+      (((Finset.univ : Finset Y).filter fun y => R x y).card : ℝ) ≤
+        (1 + p) * μ * m)
+    (hcol : ∀ y, (1 - p) * μ * m ≤
+      (((Finset.univ : Finset X).filter fun x => R x y).card : ℝ))
+    (hdiff : ∀ x x', label x ≠ label x' →
+      (((Finset.univ : Finset Y).filter fun y => R x y ∧ R x' y).card : ℝ) ≤
+        (1 + p) * μ ^ 2 * m)
+    (hsub : ∀ x y, R' x y → R x y)
+    (hrowLoss : ∀ x, (((Finset.univ : Finset Y).filter
+      fun y => R x y ∧ ¬ R' x y).card : ℝ) ≤ μ ^ 2 * m / 128)
+    (hcolLoss : ∀ y, (((Finset.univ : Finset X).filter
+      fun x => R x y ∧ ¬ R' x y).card : ℝ) ≤ μ ^ 2 * m / 128) :
+    ∃ P : Finset (X ≃ Y),
+      P.card = ⌈μ * m / 2⌉₊ ∧ P.Nonempty ∧
+      (∀ f ∈ P, ∀ x, R' x (f x)) ∧
+      (∀ x y, (P.filter fun f => f x = y).card ≤ 1) ∧
+      ∀ x y, ((P.filter fun f => f x = y).card : ℝ) / (P.card : ℝ) ≤
+        1 / (⌈μ * m / 2⌉₊ : ℝ) := by
+  exact _root_.FleetResidualPool.exists_matching_pool_of_labelled_residual_bounds
+    label R R' μ p m W hμ hμOne hp hm hW hpSmall hWsmall hsize
+    bal hcard hcap hrow hcol hdiff hsub hrowLoss hcolLoss
+
+end FleetResidualPoolGuard
+
+end
+
+
+
+/-! UNCOMPILED literal guards for source-specific allowed-incidence counts. -/
+
+noncomputable section
+open scoped BigOperators Classical
+
+namespace FleetAllowedIncidenceGuard
+
+theorem row_card_eq_intersection_guard {X K V : Type*} [Fintype V]
+    (label : X → K) (D : Finset V) (A : K → Finset V) (x : X) :
+    ((Finset.univ : Finset {y : V // y ∈ D}).filter
+      fun y => y.val ∈ A (label x)).card = (D ∩ A (label x)).card := by
+  exact _root_.FleetAllowedIncidence.row_card_eq_intersection label D A x
+
+theorem codegree_card_eq_intersection_guard {X K V : Type*} [Fintype V]
+    (label : X → K) (D : Finset V) (A : K → Finset V) (x x' : X) :
+    ((Finset.univ : Finset {y : V // y ∈ D}).filter
+      fun y => y.val ∈ A (label x) ∧ y.val ∈ A (label x')).card =
+        (D ∩ A (label x) ∩ A (label x')).card := by
+  exact _root_.FleetAllowedIncidence.codegree_card_eq_intersection label D A x x'
+
+theorem column_card_eq_sum_label_fibers_guard {X K V : Type*}
+    [Fintype X] [Fintype K]
+    (label : X → K) (D : Finset V) (A : K → Finset V)
+    (y : {y : V // y ∈ D}) :
+    (((Finset.univ : Finset X).filter fun x => y.val ∈ A (label x)).card : ℝ) =
+      ∑ k, if y.val ∈ A k then
+        (((Finset.univ : Finset X).filter fun x => label x = k).card : ℝ) else 0 := by
+  exact _root_.FleetAllowedIncidence.column_card_eq_sum_label_fibers label D A y
+
+theorem lost_row_card_eq_intersection_guard {X K V : Type*} [Fintype V]
+    (label : X → K) (D : Finset V) (A used : K → Finset V) (x : X) :
+    ((Finset.univ : Finset {y : V // y ∈ D}).filter
+      fun y => y.val ∈ A (label x) ∧
+        ¬ (y.val ∈ A (label x) ∧ y.val ∉ used (label x))).card =
+      (D ∩ A (label x) ∩ used (label x)).card := by
+  exact _root_.FleetAllowedIncidence.lost_row_card_eq_intersection label D A used x
+
+theorem lost_column_card_eq_sum_label_fibers_guard {X K V : Type*}
+    [Fintype X] [Fintype K]
+    (label : X → K) (D : Finset V) (A used : K → Finset V)
+    (y : {y : V // y ∈ D}) :
+    (((Finset.univ : Finset X).filter
+      fun x => y.val ∈ A (label x) ∧
+        ¬ (y.val ∈ A (label x) ∧ y.val ∉ used (label x))).card : ℝ) =
+      ∑ k, if y.val ∈ A k ∧ y.val ∈ used k then
+        (((Finset.univ : Finset X).filter fun x => label x = k).card : ℝ) else 0 := by
+  exact _root_.FleetAllowedIncidence.lost_column_card_eq_sum_label_fibers label D A used y
+
+theorem h2_host_fiber_counts_and_positive_guard (n : ℕ)
+    (C : (k : Set.Icc 2 n) → Set (Fin k))
+    (host : (k : Set.Icc 2 n) → {v : Fin k // v ∉ C k} → Fin n) :
+    (∀ (u : Fin n) (k : Set.Icc 2 n),
+      ((Finset.univ : Finset
+        {t : (Σ l : Set.Icc 2 n, {v : Fin l // v ∉ C l}) //
+          host t.1 t.2 = u}).filter fun t => t.val.1 = k).card =
+        Nat.card {x : {v : Fin k // v ∉ C k} // host k x = u}) ∧
+    (∀ (u : Fin n)
+      (t : {token : (Σ k : Set.Icc 2 n, {v : Fin k // v ∉ C k}) //
+        host token.1 token.2 = u}),
+      0 < Nat.card
+        {x : {v : Fin t.val.1 // v ∉ C t.val.1} // host t.val.1 x = u}) := by
+  exact _root_.FleetAllowedIncidence.h2_host_fiber_counts_and_positive n C host
+
+end FleetAllowedIncidenceGuard
+
+end
+
+
+
+
+
+
+
+
+/-! UNCOMPILED literal original-domain guard for the direct H2 local host pool. -/
+
+noncomputable section
+open scoped BigOperators Classical
+
+namespace FleetH2LocalPoolGuard
+
+theorem local_host_pool_guard (n : ℕ) (μ p d : ℝ)
+    (C : (k : Set.Icc 2 n) → Set (Fin k))
+    (host : (k : Set.Icc 2 n) → {v : Fin k // v ∉ C k} → Fin n)
+    (D : Fin n → Finset (Fin n)) (A : Set.Icc 2 n → Finset (Fin n))
+    (hμ : 0 < μ) (hμOne : μ ≤ 1) (hp : 0 < p)
+    (hpSmall : p ≤ μ / 4096)
+    (hWsmall : d * (n : ℝ) / Real.log (n : ℝ) ≤
+      μ ^ 3 * (p * (n : ℝ) / 2) / 16384)
+    (hsize : 16 ≤ μ * (p * (n : ℝ) / 2))
+    (hsource :
+      let w (u : Fin n) (k : Set.Icc 2 n) :=
+        Nat.card {x : {v : Fin k // v ∉ C k} // host k x = u}
+      let m := p * (n : ℝ) / 2
+      let near (x y : ℝ) := |x - y| ≤ p * y
+      (∀ u, ∑ k, w u k = (D u).card) ∧
+      (∀ u, near (D u).card m) ∧
+      (∀ u k, (w u k : ℝ) ≤ d * (n : ℝ) / Real.log (n : ℝ)) ∧
+      (∀ u k, 0 < w u k → near ((D u ∩ A k).card) (μ * m)) ∧
+      (∀ u, ∀ y ∈ D u,
+        near (∑ k, if y ∈ A k then (w u k : ℝ) else 0) (μ * m)) ∧
+      (∀ u k l, k ≠ l → 0 < w u k → 0 < w u l →
+        near ((D u ∩ A k ∩ A l).card) (μ ^ 2 * m)))
+    (u : Fin n) (used : Set.Icc 2 n → Finset (Fin n))
+    (hrowLoss : ∀ k, ((D u ∩ A k ∩ used k).card : ℝ) ≤
+      μ ^ 2 * (p * (n : ℝ) / 2) / 128)
+    (hcolLoss : ∀ y ∈ D u,
+      (∑ k : Set.Icc 2 n, if y ∈ A k ∧ y ∈ used k then
+        (Nat.card {x : {v : Fin k // v ∉ C k} // host k x = u} : ℝ) else 0) ≤
+      μ ^ 2 * (p * (n : ℝ) / 2) / 128) :
+    ∃ P : Finset
+      ({t : (Σ k : Set.Icc 2 n, {v : Fin k // v ∉ C k}) //
+          host t.1 t.2 = u} ≃ {y : Fin n // y ∈ D u}),
+      P.card = ⌈μ * (p * (n : ℝ) / 2) / 2⌉₊ ∧ P.Nonempty ∧
+      (∀ f ∈ P, ∀ t,
+        (f t).val ∈ A t.val.1 ∧ (f t).val ∉ used t.val.1) ∧
+      (∀ t y, (P.filter fun f => f t = y).card ≤ 1) ∧
+      ∀ t y, ((P.filter fun f => f t = y).card : ℝ) / (P.card : ℝ) ≤
+        1 / (⌈μ * (p * (n : ℝ) / 2) / 2⌉₊ : ℝ) := by
+  exact _root_.FleetH2LocalPool.local_host_pool
+    n μ p d C host D A hμ hμOne hp hpSmall hWsmall hsize
+    hsource u used hrowLoss hcolLoss
+
+end FleetH2LocalPoolGuard
+
+end
+
+
+
+/-! Literal original-domain guards for the two uncompiled H2 local pool statistics. -/
+
+noncomputable section
+open scoped BigOperators Classical
+
+namespace FleetH2LocalStatisticsGuard
+
+theorem row_pool_statistics_guard (n : ℕ) (μ p W : ℝ)
+    (C : (k : Set.Icc 2 n) → Set (Fin k))
+    (host : (k : Set.Icc 2 n) → {v : Fin k // v ∉ C k} → Fin n)
+    (D : Fin n → Finset (Fin n)) (A : Set.Icc 2 n → Finset (Fin n))
+    (u v : Fin n) (k : Set.Icc 2 n)
+    (P : Finset
+      ({t : (Σ l : Set.Icc 2 n, {z : Fin l // z ∉ C l}) //
+          host t.1 t.2 = u} ≃ {y : Fin n // y ∈ D u}))
+    (hsize : 16 ≤ μ * (p * (n : ℝ) / 2))
+    (hcard : P.card = ⌈μ * (p * (n : ℝ) / 2) / 2⌉₊)
+    (hsparse : ∀ t y, (P.filter fun f => f t = y).card ≤ 1)
+    (hcap : ∀ (a : Fin n) (l : Set.Icc 2 n),
+      (Nat.card {x : {z : Fin l // z ∉ C l} // host l x = a} : ℝ) ≤ W) :
+    (∀ f ∈ P,
+      0 ≤ (((Finset.univ : Finset
+        {t : (Σ l : Set.Icc 2 n, {z : Fin l // z ∉ C l}) //
+          host t.1 t.2 = u}).filter
+            fun t => t.val.1 = k ∧ (f t).val ∈ D v ∩ A k).card : ℝ) ∧
+      (((Finset.univ : Finset
+        {t : (Σ l : Set.Icc 2 n, {z : Fin l // z ∉ C l}) //
+          host t.1 t.2 = u}).filter
+            fun t => t.val.1 = k ∧ (f t).val ∈ D v ∩ A k).card : ℝ) ≤ W) ∧
+    (∑ f ∈ P, (((Finset.univ : Finset
+      {t : (Σ l : Set.Icc 2 n, {z : Fin l // z ∉ C l}) //
+        host t.1 t.2 = u}).filter
+          fun t => t.val.1 = k ∧ (f t).val ∈ D v ∩ A k).card : ℝ)) ≤
+      (P.card : ℝ) * ((4 / (μ * p * (n : ℝ))) *
+        (Nat.card {x : {z : Fin k // z ∉ C k} // host k x = u} : ℝ) *
+        ((D u ∩ D v).card : ℝ)) := by
+  exact _root_.FleetH2LocalStatistics.row_pool_statistics
+    n μ p W C host D A u v k P hsize hcard hsparse hcap
+
+theorem column_pool_statistics_guard (n : ℕ) (μ p W : ℝ)
+    (C : (k : Set.Icc 2 n) → Set (Fin k))
+    (host : (k : Set.Icc 2 n) → {v : Fin k // v ∉ C k} → Fin n)
+    (D : Fin n → Finset (Fin n)) (A : Set.Icc 2 n → Finset (Fin n))
+    (u v : Fin n) (y : Fin n)
+    (P : Finset
+      ({t : (Σ l : Set.Icc 2 n, {z : Fin l // z ∉ C l}) //
+          host t.1 t.2 = u} ≃ {z : Fin n // z ∈ D u}))
+    (hsize : 16 ≤ μ * (p * (n : ℝ) / 2))
+    (hcard : P.card = ⌈μ * (p * (n : ℝ) / 2) / 2⌉₊)
+    (hsparse : ∀ t z, (P.filter fun f => f t = z).card ≤ 1)
+    (hlegal : ∀ f ∈ P, ∀ t, (f t).val ∈ A t.val.1)
+    (hW : 0 ≤ W)
+    (hcap : ∀ (a : Fin n) (l : Set.Icc 2 n),
+      (Nat.card {x : {z : Fin l // z ∉ C l} // host l x = a} : ℝ) ≤ W) :
+    let w (a : Fin n) (l : Set.Icc 2 n) :=
+      Nat.card {x : {z : Fin l // z ∉ C l} // host l x = a}
+    (∀ f ∈ P,
+      0 ≤ (∑ t : {token : (Σ l : Set.Icc 2 n, {z : Fin l // z ∉ C l}) //
+        host token.1 token.2 = u},
+          if (f t).val = y then (w v t.val.1 : ℝ) else 0) ∧
+      (∑ t : {token : (Σ l : Set.Icc 2 n, {z : Fin l // z ∉ C l}) //
+        host token.1 token.2 = u},
+          if (f t).val = y then (w v t.val.1 : ℝ) else 0) ≤ W) ∧
+    (∑ f ∈ P, ∑ t :
+      {token : (Σ l : Set.Icc 2 n, {z : Fin l // z ∉ C l}) //
+        host token.1 token.2 = u},
+          if (f t).val = y then (w v t.val.1 : ℝ) else 0) ≤
+      (P.card : ℝ) *
+        (if y ∈ D u then (4 / (μ * p * (n : ℝ))) *
+          (∑ k : Set.Icc 2 n, if y ∈ A k then (w v k : ℝ) * (w u k : ℝ) else 0)
+        else 0) := by
+  exact _root_.FleetH2LocalStatistics.column_pool_statistics
+    n μ p W C host D A u v y P hsize hcard hsparse hlegal hW hcap
+
+end FleetH2LocalStatisticsGuard
+
+end
+
+
+
+#print axioms _root_.FleetResidualPool.exists_matching_pool_of_labelled_residual_bounds
+#print axioms _root_.FleetResidualPoolGuard.exists_matching_pool_of_labelled_residual_bounds_guard
+#print axioms _root_.FleetAllowedIncidence.row_card_eq_intersection
+#print axioms _root_.FleetAllowedIncidenceGuard.row_card_eq_intersection_guard
+#print axioms _root_.FleetAllowedIncidence.codegree_card_eq_intersection
+#print axioms _root_.FleetAllowedIncidenceGuard.codegree_card_eq_intersection_guard
+#print axioms _root_.FleetAllowedIncidence.column_card_eq_sum_label_fibers
+#print axioms _root_.FleetAllowedIncidenceGuard.column_card_eq_sum_label_fibers_guard
+#print axioms _root_.FleetAllowedIncidence.lost_row_card_eq_intersection
+#print axioms _root_.FleetAllowedIncidenceGuard.lost_row_card_eq_intersection_guard
+#print axioms _root_.FleetAllowedIncidence.lost_column_card_eq_sum_label_fibers
+#print axioms _root_.FleetAllowedIncidenceGuard.lost_column_card_eq_sum_label_fibers_guard
+#print axioms _root_.FleetAllowedIncidence.h2_host_fiber_counts_and_positive
+#print axioms _root_.FleetAllowedIncidenceGuard.h2_host_fiber_counts_and_positive_guard
+#print axioms _root_.FleetH2LocalPool.local_host_pool
+#print axioms _root_.FleetH2LocalPoolGuard.local_host_pool_guard
+#print axioms _root_.FleetH2LocalStatistics.row_pool_statistics
+#print axioms _root_.FleetH2LocalStatisticsGuard.row_pool_statistics_guard
+#print axioms _root_.FleetH2LocalStatistics.column_pool_statistics
+#print axioms _root_.FleetH2LocalStatisticsGuard.column_pool_statistics_guard

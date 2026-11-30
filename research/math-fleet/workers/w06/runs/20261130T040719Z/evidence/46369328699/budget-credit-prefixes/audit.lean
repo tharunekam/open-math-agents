@@ -1,0 +1,16 @@
+#print axioms _root_.FleetH2TestBudget.test_card_le
+#print axioms _root_.FleetH2TestBudgetGuard.test_card_le_guard
+#print axioms _root_.FleetH2TestBudget.loads_below_deletion_budget
+#print axioms _root_.FleetH2TestBudgetGuard.loads_below_deletion_budget_guard
+#print axioms _root_.FleetH2TestBudget.row_column_losses_below_budget
+#print axioms _root_.FleetH2TestBudgetGuard.row_column_losses_below_budget_guard
+#print axioms _root_.FleetCreditPrefixes.credit_prefix_zero
+#print axioms _root_.FleetCreditPrefixesGuard.credit_prefix_zero_guard
+#print axioms _root_.FleetCreditPrefixes.credit_prefix_step
+#print axioms _root_.FleetCreditPrefixesGuard.credit_prefix_step_guard
+#print axioms _root_.FleetCreditPrefixes.credit_prefix_bounds
+#print axioms _root_.FleetCreditPrefixesGuard.credit_prefix_bounds_guard
+#print axioms _root_.FleetCreditPrefixes.row_credit_prefix_bundle
+#print axioms _root_.FleetCreditPrefixesGuard.row_credit_prefix_bundle_guard
+#print axioms _root_.FleetCreditPrefixes.column_credit_prefix_bundle
+#print axioms _root_.FleetCreditPrefixesGuard.column_credit_prefix_bundle_guard

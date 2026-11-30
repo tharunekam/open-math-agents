@@ -1,0 +1,191 @@
+/home/runner/work/open-math-agents/open-math-agents/helper-evidence/local-pool-statistics/assembled.lean:306:36: warning: Variable name `hp` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hp
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+/home/runner/work/open-math-agents/open-math-agents/helper-evidence/local-pool-statistics/assembled.lean:827:0: warning: automatically included section variable(s) unused in theorem `FleetFactor.gadget_hall`:
+  [Fintype X]
+  [Fintype Y]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fintype X] [Fintype Y] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+/home/runner/work/open-math-agents/open-math-agents/helper-evidence/local-pool-statistics/assembled.lean:892:0: warning: automatically included section variable(s) unused in theorem `FleetFactor.factor_of_auxiliary`:
+  [Fintype Y]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fintype Y] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+/home/runner/work/open-math-agents/open-math-agents/helper-evidence/local-pool-statistics/assembled.lean:1088:6: warning: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+/home/runner/work/open-math-agents/open-math-agents/helper-evidence/local-pool-statistics/assembled.lean:1137:0: warning: automatically included section variable(s) unused in theorem `FleetRegular.decomposition_covers`:
+  [Fintype X]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fintype X] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+/home/runner/work/open-math-agents/open-math-agents/helper-evidence/local-pool-statistics/assembled.lean:1268:2: warning: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+/home/runner/work/open-math-agents/open-math-agents/helper-evidence/local-pool-statistics/assembled.lean:1508:2: warning: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+/home/runner/work/open-math-agents/open-math-agents/helper-evidence/local-pool-statistics/assembled.lean:1715:4: warning: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+/home/runner/work/open-math-agents/open-math-agents/helper-evidence/local-pool-statistics/assembled.lean:2243:13: error: `simp` made no progress
+/home/runner/work/open-math-agents/open-math-agents/helper-evidence/local-pool-statistics/assembled.lean:2254:19: error: Type mismatch: After simplification, term
+  hcap k
+ has type
+  ↑{x | label x = k}.card ≤ W
+but is expected to have type
+  ↑{x | label x = k}.card ≤ W
+/home/runner/work/open-math-agents/open-math-agents/helper-evidence/local-pool-statistics/assembled.lean:2255:19: error: Type mismatch: After simplification, term
+  rowBounds x
+ has type
+  (1 - p) * μ * m ≤ ↑{y | R x y}.card ∧ ↑{y | R x y}.card ≤ (1 + p) * μ * m
+but is expected to have type
+  (1 - p) * μ * m ≤ ↑{y | R x y}.card ∧ ↑{y | R x y}.card ≤ (1 + p) * μ * m
+/home/runner/work/open-math-agents/open-math-agents/helper-evidence/local-pool-statistics/assembled.lean:2256:19: error: Type mismatch: After simplification, term
+  columnBound y
+ has type
+  (1 - p) * μ * m ≤ ↑{x | R x y}.card
+but is expected to have type
+  (1 - p) * μ * m ≤ ↑{x | R x y}.card
+/home/runner/work/open-math-agents/open-math-agents/helper-evidence/local-pool-statistics/assembled.lean:2257:26: error: Type mismatch: After simplification, term
+  codegreeBound x x' hne
+ has type
+  ↑{y | R x y ∧ R x' y}.card ≤ (1 + p) * μ ^ 2 * m
+but is expected to have type
+  ↑{y | R x y ∧ R x' y}.card ≤ (1 + p) * μ ^ 2 * m
+/home/runner/work/open-math-agents/open-math-agents/helper-evidence/local-pool-statistics/assembled.lean:2259:19: error: Type mismatch: After simplification, term
+  rowLoss x
+ has type
+  ↑{y | R x y ∧ ¬R' x y}.card ≤ μ ^ 2 * m / 128
+but is expected to have type
+  ↑{y | R x y ∧ ¬R' x y}.card ≤ μ ^ 2 * m / 128
+/home/runner/work/open-math-agents/open-math-agents/helper-evidence/local-pool-statistics/assembled.lean:2260:19: error: Type mismatch: After simplification, term
+  columnLoss y
+ has type
+  ↑{x | R x y ∧ ¬R' x y}.card ≤ μ ^ 2 * m / 128
+but is expected to have type
+  ↑{x | R x y ∧ ¬R' x y}.card ≤ μ ^ 2 * m / 128
+/home/runner/work/open-math-agents/open-math-agents/helper-evidence/local-pool-statistics/assembled.lean:2265:4: error: Type mismatch: After simplification, term
+  hsparse t y
+ has type
+  {f ∈ P | f t = y}.card ≤ 1
+but is expected to have type
+  {f ∈ P | f t = y}.card ≤ 1
+/home/runner/work/open-math-agents/open-math-agents/helper-evidence/local-pool-statistics/assembled.lean:2267:4: error: Type mismatch: After simplification, term
+  hfrequency t y
+ has type
+  ↑{f ∈ P | f t = y}.card / ↑P.card ≤ 1 / ↑⌈μ * m / 2⌉₊
+but is expected to have type
+  ↑{f ∈ P | f t = y}.card / ↑P.card ≤ 1 / ↑⌈μ * (p * ↑n / 2) / 2⌉₊
+/home/runner/work/open-math-agents/open-math-agents/helper-evidence/local-pool-statistics/assembled.lean:2237:33: warning: This simp argument is unused:
+  if_true
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [hmask, if_false]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/home/runner/work/open-math-agents/open-math-agents/helper-evidence/local-pool-statistics/assembled.lean:2372:30: warning: This simp argument is unused:
+  nsmul_eq_mul
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [Finset.sum_const, F]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/home/runner/work/open-math-agents/open-math-agents/helper-evidence/local-pool-statistics/assembled.lean:2580:8: warning: This simp argument is unused:
+  Finset.filter_congr_decidable
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [Nat.card_eq_fintype_card, Fintype.card_subtype]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/home/runner/work/open-math-agents/open-math-agents/helper-evidence/local-pool-statistics/assembled.lean:2623:4: error: Tactic `simp` failed with a nested error:
+(deterministic) timeout at `«Lean.Meta.acLt»`, maximum number of heartbeats (200000) has been reached
+
+Note: Use `set_option maxHeartbeats <num>` to set the limit.
+
+Hint: Additional diagnostic information may be available using the `set_option diagnostics true` command.
+/home/runner/work/open-math-agents/open-math-agents/helper-evidence/local-pool-statistics/assembled.lean:2583:0: error: (deterministic) timeout at `whnf`, maximum number of heartbeats (200000) has been reached
+
+Note: Use `set_option maxHeartbeats <num>` to set the limit.
+
+Hint: Additional diagnostic information may be available using the `set_option diagnostics true` command.
+/home/runner/work/open-math-agents/open-math-agents/helper-evidence/local-pool-statistics/assembled.lean:2738:4: error: Tactic `simp` failed with a nested error:
+(deterministic) timeout at `«Lean.Meta.acLt»`, maximum number of heartbeats (200000) has been reached
+
+Note: Use `set_option maxHeartbeats <num>` to set the limit.
+
+Hint: Additional diagnostic information may be available using the `set_option diagnostics true` command.
+/home/runner/work/open-math-agents/open-math-agents/helper-evidence/local-pool-statistics/assembled.lean:2685:0: error: (deterministic) timeout at `whnf`, maximum number of heartbeats (200000) has been reached
+
+Note: Use `set_option maxHeartbeats <num>` to set the limit.
+
+Hint: Additional diagnostic information may be available using the `set_option diagnostics true` command.
+/home/runner/work/open-math-agents/open-math-agents/helper-evidence/local-pool-statistics/assembled.lean:3031:8: error: (kernel) unknown constant 'FleetH2LocalStatistics.row_pool_statistics'
+/home/runner/work/open-math-agents/open-math-agents/helper-evidence/local-pool-statistics/assembled.lean:3063:8: error: (kernel) unknown constant 'FleetH2LocalStatistics.column_pool_statistics'
+'FleetResidualPool.exists_matching_pool_of_labelled_residual_bounds' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'FleetResidualPoolGuard.exists_matching_pool_of_labelled_residual_bounds_guard' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'FleetAllowedIncidence.row_card_eq_intersection' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FleetAllowedIncidenceGuard.row_card_eq_intersection_guard' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FleetAllowedIncidence.codegree_card_eq_intersection' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FleetAllowedIncidenceGuard.codegree_card_eq_intersection_guard' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'FleetAllowedIncidence.column_card_eq_sum_label_fibers' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FleetAllowedIncidenceGuard.column_card_eq_sum_label_fibers_guard' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'FleetAllowedIncidence.lost_row_card_eq_intersection' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FleetAllowedIncidenceGuard.lost_row_card_eq_intersection_guard' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'FleetAllowedIncidence.lost_column_card_eq_sum_label_fibers' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FleetAllowedIncidenceGuard.lost_column_card_eq_sum_label_fibers_guard' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'FleetAllowedIncidence.h2_host_fiber_counts_and_positive' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FleetAllowedIncidenceGuard.h2_host_fiber_counts_and_positive_guard' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'FleetH2LocalPool.local_host_pool' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'FleetH2LocalPoolGuard.local_host_pool_guard' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'FleetH2LocalStatistics.row_pool_statistics' does not depend on any axioms
+'FleetH2LocalStatisticsGuard.row_pool_statistics_guard' depends on axioms: [propext,
+ Classical.choice,
+ FleetH2LocalStatisticsGuard.row_pool_statistics_guard,
+ Quot.sound]
+'FleetH2LocalStatistics.column_pool_statistics' does not depend on any axioms
+'FleetH2LocalStatisticsGuard.column_pool_statistics_guard' depends on axioms: [propext,
+ Classical.choice,
+ FleetH2LocalStatisticsGuard.column_pool_statistics_guard,
+ Quot.sound]

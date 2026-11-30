@@ -1,0 +1,260 @@
+{
+  "schema_version": 1,
+  "request_id": "w06-h2-statistics-history-composition-54ee1b7930a0",
+  "purpose": "kernel_helper",
+  "source_repository": "tharunekam/open-math-agents",
+  "helpers": [
+    {
+      "id": "leaf-history-schedule",
+      "source": {
+        "commit": "54ee1b7930a006b850f62cbd229dc5658bf144cf",
+        "path": "research/math-fleet/workers/w06/runs/20261130T040719Z/batch6/leaf-history-schedule/verifier-input/source.lean",
+        "git_blob": "857408371a2d02dd4fdc91db2dab8d862b4e735f",
+        "sha256": "a306a426bddc332e3fc32510b7e774f771d7f3625948c14e4279fe6c4b4f7366"
+      },
+      "guard": {
+        "commit": "54ee1b7930a006b850f62cbd229dc5658bf144cf",
+        "path": "research/math-fleet/workers/w06/runs/20261130T040719Z/batch6/leaf-history-schedule/verifier-input/guard.lean",
+        "git_blob": "adb309acd221b95832f5cb49be95c4f29c1a5245",
+        "sha256": "072fbdea9ea70180be9dde1db86e55b702da077d43442897096bbef2568bb62d"
+      },
+      "declarations": [
+        {
+          "name": "FleetLeafTokens.host_fiber_equiv",
+          "guard_name": "FleetLeafTokensGuard.host_fiber_equiv_guard"
+        },
+        {
+          "name": "FleetLeafTokens.guest_fiber_equiv",
+          "guard_name": "FleetLeafTokensGuard.guest_fiber_equiv_guard"
+        },
+        {
+          "name": "FleetLeafTokens.token_fiber_card_data",
+          "guard_name": "FleetLeafTokensGuard.token_fiber_card_data_guard"
+        },
+        {
+          "name": "FleetLeafTokens.reconstruct_embeddings",
+          "guard_name": "FleetLeafTokensGuard.reconstruct_embeddings_guard"
+        },
+        {
+          "name": "FleetLeafTokens.h2_token_fibers",
+          "guard_name": "FleetLeafTokensGuard.h2_token_fibers_guard"
+        },
+        {
+          "name": "FleetLeafTokens.h2_output_of_legal_schedule",
+          "guard_name": "FleetLeafTokensGuard.h2_output_of_legal_schedule_guard"
+        },
+        {
+          "name": "FleetHostHistory.assigned_domain_after_step",
+          "guard_name": "FleetHostHistoryGuard.assigned_domain_after_step_guard"
+        },
+        {
+          "name": "FleetHostHistory.legality_and_injectivity_after_step",
+          "guard_name": "FleetHostHistoryGuard.legality_and_injectivity_after_step_guard"
+        },
+        {
+          "name": "FleetHostHistory.used_destinations_after_step",
+          "guard_name": "FleetHostHistoryGuard.used_destinations_after_step_guard"
+        },
+        {
+          "name": "FleetHostHistory.used_and_chosen_disjoint",
+          "guard_name": "FleetHostHistoryGuard.used_and_chosen_disjoint_guard"
+        },
+        {
+          "name": "FleetHostHistory.restricted_card_increment",
+          "guard_name": "FleetHostHistoryGuard.restricted_card_increment_guard"
+        },
+        {
+          "name": "FleetConcreteHistorySchedule.valid_history_initial",
+          "guard_name": "FleetConcreteHistoryScheduleGuard.valid_history_initial_guard"
+        },
+        {
+          "name": "FleetConcreteHistorySchedule.valid_history_after_step",
+          "guard_name": "FleetConcreteHistoryScheduleGuard.valid_history_after_step_guard"
+        },
+        {
+          "name": "FleetConcreteHistorySchedule.total_destinations_of_valid_history",
+          "guard_name": "FleetConcreteHistoryScheduleGuard.total_destinations_of_valid_history_guard"
+        },
+        {
+          "name": "FleetConcreteHistorySchedule.exists_concrete_history_schedule",
+          "guard_name": "FleetConcreteHistoryScheduleGuard.exists_concrete_history_schedule_guard"
+        }
+      ]
+    },
+    {
+      "id": "local-pool-statistics",
+      "source": {
+        "commit": "54ee1b7930a006b850f62cbd229dc5658bf144cf",
+        "path": "research/math-fleet/workers/w06/runs/20261130T040719Z/batch6/local-pool-statistics/verifier-input/source.lean",
+        "git_blob": "fc07074b8371f0688292c07b22b43abe4a96e43c",
+        "sha256": "5dc8804443a6d6f71c962598c6f3aa4b2ff5358da117c7c8195ea961ace093ed"
+      },
+      "guard": {
+        "commit": "54ee1b7930a006b850f62cbd229dc5658bf144cf",
+        "path": "research/math-fleet/workers/w06/runs/20261130T040719Z/batch6/local-pool-statistics/verifier-input/guard.lean",
+        "git_blob": "aa195865da21f0ba9e8771d980343a9aa3278615",
+        "sha256": "d0f786a923999bc8f78b32ef7048e1194aa33d397bebac7bdc2bed9595e6ea7a"
+      },
+      "declarations": [
+        {
+          "name": "FleetResidualPool.exists_matching_pool_of_labelled_residual_bounds",
+          "guard_name": "FleetResidualPoolGuard.exists_matching_pool_of_labelled_residual_bounds_guard"
+        },
+        {
+          "name": "FleetAllowedIncidence.row_card_eq_intersection",
+          "guard_name": "FleetAllowedIncidenceGuard.row_card_eq_intersection_guard"
+        },
+        {
+          "name": "FleetAllowedIncidence.codegree_card_eq_intersection",
+          "guard_name": "FleetAllowedIncidenceGuard.codegree_card_eq_intersection_guard"
+        },
+        {
+          "name": "FleetAllowedIncidence.column_card_eq_sum_label_fibers",
+          "guard_name": "FleetAllowedIncidenceGuard.column_card_eq_sum_label_fibers_guard"
+        },
+        {
+          "name": "FleetAllowedIncidence.lost_row_card_eq_intersection",
+          "guard_name": "FleetAllowedIncidenceGuard.lost_row_card_eq_intersection_guard"
+        },
+        {
+          "name": "FleetAllowedIncidence.lost_column_card_eq_sum_label_fibers",
+          "guard_name": "FleetAllowedIncidenceGuard.lost_column_card_eq_sum_label_fibers_guard"
+        },
+        {
+          "name": "FleetAllowedIncidence.h2_host_fiber_counts_and_positive",
+          "guard_name": "FleetAllowedIncidenceGuard.h2_host_fiber_counts_and_positive_guard"
+        },
+        {
+          "name": "FleetH2LocalPool.local_host_pool",
+          "guard_name": "FleetH2LocalPoolGuard.local_host_pool_guard"
+        },
+        {
+          "name": "FleetH2LocalStatistics.row_pool_statistics",
+          "guard_name": "FleetH2LocalStatisticsGuard.row_pool_statistics_guard"
+        },
+        {
+          "name": "FleetH2LocalStatistics.column_pool_statistics",
+          "guard_name": "FleetH2LocalStatisticsGuard.column_pool_statistics_guard"
+        }
+      ]
+    },
+    {
+      "id": "budget-credit-prefixes",
+      "source": {
+        "commit": "54ee1b7930a006b850f62cbd229dc5658bf144cf",
+        "path": "research/math-fleet/workers/w06/runs/20261130T040719Z/batch6/budget-credit-prefixes/verifier-input/source.lean",
+        "git_blob": "382bcd9d4745cea63c9788cd9e770f9b2694b7f3",
+        "sha256": "3d6a92b03fe0ba14f1d005b43afaa926bef9822a41b8926ce2121df5b5cd0796"
+      },
+      "guard": {
+        "commit": "54ee1b7930a006b850f62cbd229dc5658bf144cf",
+        "path": "research/math-fleet/workers/w06/runs/20261130T040719Z/batch6/budget-credit-prefixes/verifier-input/guard.lean",
+        "git_blob": "cc34b6000e5efa5c20a47af9665c038f7fa31cea",
+        "sha256": "1b3694b65d358a1a2f176c87cb5821123a315b2bcb4579ef1b41c1e1297dc49a"
+      },
+      "declarations": [
+        {
+          "name": "FleetH2TestBudget.test_card_le",
+          "guard_name": "FleetH2TestBudgetGuard.test_card_le_guard"
+        },
+        {
+          "name": "FleetH2TestBudget.loads_below_deletion_budget",
+          "guard_name": "FleetH2TestBudgetGuard.loads_below_deletion_budget_guard"
+        },
+        {
+          "name": "FleetH2TestBudget.row_column_losses_below_budget",
+          "guard_name": "FleetH2TestBudgetGuard.row_column_losses_below_budget_guard"
+        },
+        {
+          "name": "FleetCreditPrefixes.credit_prefix_zero",
+          "guard_name": "FleetCreditPrefixesGuard.credit_prefix_zero_guard"
+        },
+        {
+          "name": "FleetCreditPrefixes.credit_prefix_step",
+          "guard_name": "FleetCreditPrefixesGuard.credit_prefix_step_guard"
+        },
+        {
+          "name": "FleetCreditPrefixes.credit_prefix_bounds",
+          "guard_name": "FleetCreditPrefixesGuard.credit_prefix_bounds_guard"
+        },
+        {
+          "name": "FleetCreditPrefixes.row_credit_prefix_bundle",
+          "guard_name": "FleetCreditPrefixesGuard.row_credit_prefix_bundle_guard"
+        },
+        {
+          "name": "FleetCreditPrefixes.column_credit_prefix_bundle",
+          "guard_name": "FleetCreditPrefixesGuard.column_credit_prefix_bundle_guard"
+        }
+      ]
+    },
+    {
+      "id": "history-loads-choice-lift",
+      "source": {
+        "commit": "54ee1b7930a006b850f62cbd229dc5658bf144cf",
+        "path": "research/math-fleet/workers/w06/runs/20261130T040719Z/batch6/history-loads-choice-lift/verifier-input/source.lean",
+        "git_blob": "15fe98c4de66f7e572546d18abe2136d9815eeff",
+        "sha256": "c8e834ba8de9b663aa9b11a2502b7aafaaffae1eb2b803e1376b6d4980041b59"
+      },
+      "guard": {
+        "commit": "54ee1b7930a006b850f62cbd229dc5658bf144cf",
+        "path": "research/math-fleet/workers/w06/runs/20261130T040719Z/batch6/history-loads-choice-lift/verifier-input/guard.lean",
+        "git_blob": "59331167a448391a57314cd97384f64971e73e02",
+        "sha256": "72d69bfb815faf8aeb2765b022d7b089a1b4b80b947992b4af6b62e01f42efc7"
+      },
+      "declarations": [
+        {
+          "name": "FleetH2HistoryLoads.current_history_is_frozen",
+          "guard_name": "FleetH2HistoryLoadsGuard.current_history_is_frozen_guard"
+        },
+        {
+          "name": "FleetH2HistoryLoads.empty_frozen_used",
+          "guard_name": "FleetH2HistoryLoadsGuard.empty_frozen_used_guard"
+        },
+        {
+          "name": "FleetH2HistoryLoads.row_loss_increment",
+          "guard_name": "FleetH2HistoryLoadsGuard.row_loss_increment_guard"
+        },
+        {
+          "name": "FleetH2HistoryLoads.column_loss_increment",
+          "guard_name": "FleetH2HistoryLoadsGuard.column_loss_increment_guard"
+        },
+        {
+          "name": "FleetMatchingLift.liftChoice_eq_some_iff",
+          "guard_name": "FleetMatchingLiftGuard.liftChoice_eq_some_iff_guard"
+        },
+        {
+          "name": "FleetMatchingLift.liftChoice_injective",
+          "guard_name": "FleetMatchingLiftGuard.liftChoice_injective_guard"
+        },
+        {
+          "name": "FleetMatchingLift.liftChoice_structure",
+          "guard_name": "FleetMatchingLiftGuard.liftChoice_structure_guard"
+        },
+        {
+          "name": "FleetMatchingLift.liftChoice_allowed_fresh",
+          "guard_name": "FleetMatchingLiftGuard.liftChoice_allowed_fresh_guard"
+        },
+        {
+          "name": "FleetMatchingLift.lift_pool_card_sum",
+          "guard_name": "FleetMatchingLiftGuard.lift_pool_card_sum_guard"
+        },
+        {
+          "name": "FleetMatchingLift.mem_chosen_destinations_iff",
+          "guard_name": "FleetMatchingLiftGuard.mem_chosen_destinations_iff_guard"
+        },
+        {
+          "name": "FleetMatchingLift.chosen_intersection_card_eq_local_count",
+          "guard_name": "FleetMatchingLiftGuard.chosen_intersection_card_eq_local_count_guard"
+        },
+        {
+          "name": "FleetMatchingLift.weighted_chosen_indicator_eq_local_sum",
+          "guard_name": "FleetMatchingLiftGuard.weighted_chosen_indicator_eq_local_sum_guard"
+        },
+        {
+          "name": "FleetMatchingLift.h2_lift_pool_operations",
+          "guard_name": "FleetMatchingLiftGuard.h2_lift_pool_operations_guard"
+        }
+      ]
+    }
+  ]
+}
