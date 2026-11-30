@@ -1,0 +1,70 @@
+{
+  "schema_version": 1,
+  "repository": "tharunekam/open-math-agents",
+  "purpose": "independent_helper_verifier_review",
+  "reviewer_role": "independent scope and verifier reviewer",
+  "verdict": "pass_for_initial_helper_deployment",
+  "reviewed_at": "2026-11-30T04:11:00Z",
+  "files": {
+    ".github/workflows/math-fleet-helper.yml": {
+      "sha256": "1119fcb0d5ad50b13c6bba44db934475b13ef75126750b830930223e2584072f",
+      "git_blob": "4bc9b37dcad76f7f7b7222e01c9d847cc67b28a2"
+    },
+    "research/math-fleet/helper-verifier/verify.py": {
+      "sha256": "e56a51a15f49fe7b4b234144450a0b0733100d151a8c20820f0b756f2af2afcf",
+      "git_blob": "d53a17bf75a46212c8b9df658bfbea31e96bc28f"
+    },
+    "research/math-fleet/helper-verifier/test_verify.py": {
+      "sha256": "f77823957c22b7d8c1f57eec22d1c5969c78e18ab57c89c55c632eb2af4b640f",
+      "git_blob": "f247d9fd9ccc6ecf05a005f74cd517e6b69cc3de"
+    },
+    "research/math-fleet/helper-verifier/request.json": {
+      "sha256": "4acb2aaa5be9b3636271c062bc8450219765334909076886e991ca37f6fd817c",
+      "git_blob": "ac8f5bf10caf16d5562a0b6286ea2f929f8c60e4"
+    },
+    "research/math-fleet/helper-verifier/README.md": {
+      "sha256": "8cbd560147003a43d55deca009d959f060a2ac3d8e89277857521ee5c04195da",
+      "git_blob": "7e22da90ec765727d5c55675c41aee2c560a1874"
+    },
+    "research/math-fleet/helper-verifier/runtime-pin-evidence.json": {
+      "sha256": "02e0420a160f024dd628e494b0e32b1f06ad26bed03041befd4f9ef5a73a311c",
+      "git_blob": "f5b2cec2f3a04393ff785e43eaa08f724849ee2a"
+    }
+  },
+  "tests": {
+    "methods": 28,
+    "failed": 0,
+    "author_run": true,
+    "independent_reproduction": true,
+    "root_reproduction": true,
+    "lean_executed": false
+  },
+  "input_review": {
+    "source_commit": "cbbaa0db7f2dbe0348617f1d7e875815fdf554ff",
+    "source_guard_files": 4,
+    "source_declarations": 14,
+    "named_type_guards": 14,
+    "expected_axiom_reports": 28,
+    "all_regular_git_blobs": true,
+    "remote_content_hashes_verified": true
+  },
+  "issues_resolved": [
+    "Finalization now requires the exact validated raw request SHA256, so changed commit metadata cannot reuse a semantic verification key.",
+    "The complete ordered provenance input list is reconstructed and compared; missing, duplicated, or changed entries fault."
+  ],
+  "confirmed": [
+    "Exact source repository allowlist and canonical worker Lean paths.",
+    "One-commit push event, branch and commit binding.",
+    "Regular input blobs, bounded sizes, exact Git and SHA256 identities.",
+    "Explicit root-qualified guard references and exact assembled source.",
+    "Actual compiler exit, signal/timeout distinction, complete allowed-axiom reports.",
+    "Pinned public compiler/dependencies, before/after identity checks, shared serial verification lane.",
+    "Read-only contents permissions, no secret references, no persisted checkout credentials, no cache writes.",
+    "Official checker unchanged; helper results cannot claim catalogue acceptance."
+  ],
+  "limits": [
+    "Approves reviewed helper execution, not mathematical acceptance or a completed Lean result.",
+    "Reviewed source and guards are trusted inputs; lexical screening is not a general hostile-code sandbox.",
+    "No guarantee about all repository history or unrelated workers' material."
+  ]
+}
