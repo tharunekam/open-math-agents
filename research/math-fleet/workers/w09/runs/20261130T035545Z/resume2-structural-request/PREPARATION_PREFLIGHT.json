@@ -1,0 +1,117 @@
+{
+  "status": "draft_only_pending_independent_guard_review_and_immutable_guard_commits",
+  "repository": "tharunekam/open-math-agents",
+  "created_at_utc": "2026-11-30T06:07:21.168965+00:00",
+  "request_template": {
+    "path": "request.template.json",
+    "sha256": "f05d8abe5cf33ef4079bbd8b239196717863744c599b75f2e306bccbd01e28a1",
+    "bytes": 14345,
+    "full_adapter_schema_validation": "rejected_as_expected",
+    "rejection": "invalid commit",
+    "reason": "All four guard commit references are null. No placeholder or fabricated SHA was substituted."
+  },
+  "all_four_source_refs_bound_and_independently_read_back": true,
+  "source_readback": {
+    "path": "IMMUTABLE_SOURCE_READBACK.json",
+    "sha256": "acd30fd6d8372ec5dabb962739f4928cca3e242436360fe1ad0a271ef0439107"
+  },
+  "unbound_guard_ref_fields": [
+    "helpers[0].guard.commit",
+    "helpers[1].guard.commit",
+    "helpers[2].guard.commit",
+    "helpers[3].guard.commit"
+  ],
+  "independent_guard_review": "pending",
+  "declaration_counts": [
+    31,
+    12,
+    5,
+    10
+  ],
+  "unique_selected_source_declarations": 58,
+  "required_unique_actual_axiom_reports": 116,
+  "adapter_constraints": {
+    "helper_count": 4,
+    "maximum_pairs_per_helper": 31,
+    "total_pairs": 58,
+    "request_limit_bytes": 32768,
+    "input_total_bytes": 92637,
+    "input_total_limit_bytes": 1048576,
+    "all_source_refs_pass_validate_ref": true,
+    "all_remaining_schema_fields_and_bounds_checked_without_replacing_nulls": true,
+    "full_validate_request_pass": false
+  },
+  "source_and_guard_policy": "all_four_pass_exact_unchanged_adapter",
+  "assembled_inputs_match_guard_preflight": true,
+  "adapter_sha256": "e56a51a15f49fe7b4b234144450a0b0733100d151a8c20820f0b756f2af2afcf",
+  "content_verification_key_preview": "20644fa65c9f3def55ad9ec1b3363be12af7f263db45ee680f229582f3761752",
+  "verification_key_note": "The unchanged adapter key omits commits; this is a content-identity preview, not a validated or executable request.",
+  "source_reviews": [
+    {
+      "key": "affine",
+      "path": "research/math-fleet/workers/w09/runs/20261130T035545Z/resume2-affine-container-review/REVIEW.json",
+      "local_path": "resume2-affine-container-review/REVIEW.json",
+      "sha256": "c37cbaef43037245683bcfd99492edd909e1f492342e3796f121fdedd0a4a62e",
+      "git_blob": "f35c160643de7c63f5ca5139d46bc16a45ce8edd",
+      "verdict": "pass_ordinary_mathematics_and_source_review_only_after_targeted_rewrite_correction",
+      "commit": null,
+      "commit_note": "Exact frozen local review identified; review-file remote commit is not reasserted by this preparatory record."
+    },
+    {
+      "key": "factor",
+      "path": "research/math-fleet/workers/w09/runs/20261130T035545Z/resume2-dependent-family-review/REVIEW.json",
+      "local_path": "resume2-dependent-family-review/REVIEW.json",
+      "sha256": "2075cbe2fef326e0d6903a5d10bb8036d8186e9735db066c56c664077ad3ad12",
+      "git_blob": "825e880041ba97528ac316079d246709b913d4c5",
+      "verdict": "pass_ordinary_mathematics_and_source_review_only",
+      "commit": null,
+      "commit_note": "Exact frozen local review identified; review-file remote commit is not reasserted by this preparatory record."
+    },
+    {
+      "key": "primitive",
+      "path": "research/math-fleet/workers/w09/runs/20261130T035545Z/resume2-primitive-review/REVIEW.json",
+      "local_path": "resume2-primitive-review/REVIEW.json",
+      "sha256": "e978cb8e953663d7e3216c01018b2244b99b44b29f99514f3af0d413603bae18",
+      "git_blob": "79732f85f6ab18897d41a16e9002854567d0013a",
+      "verdict": "pass_ordinary_mathematics_and_source_after_scope_restoration",
+      "commit": null,
+      "commit_note": "Exact frozen local review identified; review-file remote commit is not reasserted by this preparatory record."
+    },
+    {
+      "key": "label",
+      "path": "research/math-fleet/workers/w09/runs/20261130T035545Z/resume2-labelled-review/REVIEW.json",
+      "local_path": "resume2-labelled-review/REVIEW.json",
+      "sha256": "199c7724a3c347447f60c7b42e9717de93e0c3f8b5fb31025241026add7179de",
+      "git_blob": "883f02a09659f7b5688f0c5cbecf9e993619294a",
+      "verdict": "pass_ordinary_mathematics_and_source_review_only_after_simplifier_clarification",
+      "commit": null,
+      "commit_note": "Exact frozen local review identified; review-file remote commit is not reasserted by this preparatory record."
+    }
+  ],
+  "guard_preflight": {
+    "path": "GUARD_PREFLIGHT.json",
+    "sha256": "ba31dd7f1ebcb9157fef2f7621f77281d1186be4df0e1a2a31051a154687796c",
+    "note": "This prior guard-freeze snapshot predates binding of the newly supplied affine source commit. Source binding is now recorded by IMMUTABLE_SOURCE_READBACK and this preparation file; guard bytes are unchanged."
+  },
+  "universe_evidence": {
+    "url": "https://leanprover-community.github.io/mathlib4_docs/Mathlib/Tactic/TypeStar.html",
+    "independently_opened": true,
+    "observation": "Grouped Type* variables receive independent universe parameters, so the V/alpha coordinate guards explicitly use separate u and v.",
+    "pinned_runtime_checked": false
+  },
+  "selection_policy": {
+    "chain_13": "Selected in the unchanged current 56-pair request; that pending request is not claimed accepted. The complete chain source remains in the factor bundle and would be compiled with it.",
+    "affine_base_22": "Selected once in AffineContainer; the exact same preserved base remains a transitive source dependency inside PrimitiveSolubleAffine.",
+    "new_vs_current_selected_source_overlap": []
+  },
+  "protected_files": {
+    "current_56_request_sha256": "4ac503295b4aa3c91bc66b24b78b1046ff3cb69acd6f55a161ae50a0b6e43999",
+    "current_56_manifest_sha256": "9e6ef12c2ad470130e2cc6497517df576e80a8b99a5cabf1cc434a95cf4f677f",
+    "original_full_25_guard_sha256": "8d67e72b41827ca2be6096c78ec1ec4cc86e6fb1baea1e8d2151a37ed449e3b6"
+  },
+  "ready_for_request_submission": false,
+  "compiled": false,
+  "actual_axiom_reports_observed": false,
+  "github_mutations": 0,
+  "workflow_dispatches": 0
+}

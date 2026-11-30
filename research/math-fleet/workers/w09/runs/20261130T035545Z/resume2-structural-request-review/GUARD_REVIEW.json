@@ -1,0 +1,533 @@
+{
+  "schema_version": 1,
+  "repository": "tharunekam/open-math-agents",
+  "reviewer": "/root",
+  "guard_author": "/root/live_proof_review",
+  "independent": true,
+  "reviewed_at": "2026-11-30T06:16:48.654914+00:00",
+  "verdict": "pass_complete_types_and_direct_source_bindings_source_review_only",
+  "pairs": 58,
+  "required_actual_source_and_guard_reports": 116,
+  "helpers": [
+    {
+      "helper": "AffineContainer",
+      "pairs": 31,
+      "source": {
+        "path": "resume2-affine-container/AffineContainer.lean",
+        "bytes": 22685,
+        "sha256": "2e32a88b8546e87a214580c7263017dc5e36875e89cf807843f1adc9667eccdd",
+        "git_blob": "dab4eebf9e58738987a853240f1fc34e747b107b"
+      },
+      "guard": {
+        "path": "resume2-structural-request/guards/AffineContainer.guard.lean",
+        "bytes": 11748,
+        "sha256": "b692dc466e3c6f076d1c3b8d0ec4d0d70f0d62248b48ccc7a596d73dc3192857",
+        "git_blob": "a832bf2e68404a14370cae77958e52b3c097411a"
+      }
+    },
+    {
+      "helper": "FactorizationChoiceBound",
+      "pairs": 12,
+      "source": {
+        "path": "resume2-counting/FactorizationChoiceBound.lean",
+        "bytes": 18283,
+        "sha256": "6ce928426b1857ce74ad8fd88b9663e7e5bb67d39c1cd766d81135f4dc16870b",
+        "git_blob": "19df622b1c338c8faf08f2be9d90dc3cce98ff35"
+      },
+      "guard": {
+        "path": "resume2-structural-request/guards/FactorizationChoiceBound.guard.lean",
+        "bytes": 4163,
+        "sha256": "45992f2574d7517f762c2100eefcc971e5818102dc64ce5ee035fbdcdf6e3395",
+        "git_blob": "fee1482ae97d92fb1545773ef4eb5490b51bda39"
+      }
+    },
+    {
+      "helper": "PrimitiveSolubleAffine",
+      "pairs": 5,
+      "source": {
+        "path": "resume2-primitive/PrimitiveSolubleAffine.lean",
+        "bytes": 25968,
+        "sha256": "d81532194c8499f4b465180db840a9d2c404ba6564c1dec43db0a66ad2045205",
+        "git_blob": "96641212a009019810ca354a54d2dc8128ebcaeb"
+      },
+      "guard": {
+        "path": "resume2-structural-request/guards/PrimitiveSolubleAffine.guard.lean",
+        "bytes": 3083,
+        "sha256": "c78b52d105cdefe9318d8d16bb940e0e0db697ac2201055c83cf0039dfd1fb14",
+        "git_blob": "95b1664235152ab04efb3c6737362a47fc4a22d5"
+      }
+    },
+    {
+      "helper": "LabelledPartitionCount",
+      "pairs": 10,
+      "source": {
+        "path": "resume2-counting/LabelledPartitionCount.lean",
+        "bytes": 4266,
+        "sha256": "23fe60aef00f829c01d5b495ce550e08f495e70aeced28cd595e0db1323db2c4",
+        "git_blob": "1720ed280aef87a462a87f8b0627ef734d831260"
+      },
+      "guard": {
+        "path": "resume2-structural-request/guards/LabelledPartitionCount.guard.lean",
+        "bytes": 2441,
+        "sha256": "bfaacbfd0ad289a0b66074c32942d583378a447d432c482844810d96eec86f95",
+        "git_blob": "177a6f6d0fe9cbed9fb26a1a4a1622f319e5887b"
+      }
+    }
+  ],
+  "checks": [
+    {
+      "source_name": "TranslationNormalizerAffine.conjugation_translation_apply",
+      "guard_name": "OMA.Research.Structural.AffineContainer.Guards.conjugation_translation_apply",
+      "complete_expanded_header_matches": true,
+      "inherited_section_prefix": "{V : Type u} [AddGroup V]",
+      "direct_root_qualified_source_application": true
+    },
+    {
+      "source_name": "TranslationNormalizerAffine.normalizes_of_intertwines",
+      "guard_name": "OMA.Research.Structural.AffineContainer.Guards.normalizes_of_intertwines",
+      "complete_expanded_header_matches": true,
+      "inherited_section_prefix": "{V : Type u} [AddGroup V]",
+      "direct_root_qualified_source_application": true
+    },
+    {
+      "source_name": "TranslationNormalizerAffine.additivePart_apply",
+      "guard_name": "OMA.Research.Structural.AffineContainer.Guards.additivePart_apply",
+      "complete_expanded_header_matches": true,
+      "inherited_section_prefix": "{V : Type u} [AddGroup V]",
+      "direct_root_qualified_source_application": true
+    },
+    {
+      "source_name": "TranslationNormalizerAffine.affine_formula_right",
+      "guard_name": "OMA.Research.Structural.AffineContainer.Guards.affine_formula_right",
+      "complete_expanded_header_matches": true,
+      "inherited_section_prefix": "{V : Type u} [AddGroup V]",
+      "direct_root_qualified_source_application": true
+    },
+    {
+      "source_name": "TranslationNormalizerAffine.additivePart_intertwines",
+      "guard_name": "OMA.Research.Structural.AffineContainer.Guards.additivePart_intertwines",
+      "complete_expanded_header_matches": true,
+      "inherited_section_prefix": "{V : Type u} [AddGroup V]",
+      "direct_root_qualified_source_application": true
+    },
+    {
+      "source_name": "TranslationNormalizerAffine.normalizes_one",
+      "guard_name": "OMA.Research.Structural.AffineContainer.Guards.normalizes_one",
+      "complete_expanded_header_matches": true,
+      "inherited_section_prefix": "{V : Type u} [AddGroup V]",
+      "direct_root_qualified_source_application": true
+    },
+    {
+      "source_name": "TranslationNormalizerAffine.normalizes_mul",
+      "guard_name": "OMA.Research.Structural.AffineContainer.Guards.normalizes_mul",
+      "complete_expanded_header_matches": true,
+      "inherited_section_prefix": "{V : Type u} [AddGroup V]",
+      "direct_root_qualified_source_application": true
+    },
+    {
+      "source_name": "TranslationNormalizerAffine.normalizes_inv",
+      "guard_name": "OMA.Research.Structural.AffineContainer.Guards.normalizes_inv",
+      "complete_expanded_header_matches": true,
+      "inherited_section_prefix": "{V : Type u} [AddGroup V]",
+      "direct_root_qualified_source_application": true
+    },
+    {
+      "source_name": "TranslationNormalizerAffine.zmod_smul_eq_nsmul",
+      "guard_name": "OMA.Research.Structural.AffineContainer.Guards.zmod_smul_eq_nsmul",
+      "complete_expanded_header_matches": true,
+      "inherited_section_prefix": "{p : \u2115} [Fact p.Prime] {V : Type u} [AddCommGroup V] [Module (ZMod p) V]",
+      "direct_root_qualified_source_application": true
+    },
+    {
+      "source_name": "TranslationNormalizerAffine.linearPart_apply",
+      "guard_name": "OMA.Research.Structural.AffineContainer.Guards.linearPart_apply",
+      "complete_expanded_header_matches": true,
+      "inherited_section_prefix": "{p : \u2115} [Fact p.Prime] {V : Type u} [AddCommGroup V] [Module (ZMod p) V]",
+      "direct_root_qualified_source_application": true
+    },
+    {
+      "source_name": "TranslationNormalizerAffine.affine_formula",
+      "guard_name": "OMA.Research.Structural.AffineContainer.Guards.affine_formula",
+      "complete_expanded_header_matches": true,
+      "inherited_section_prefix": "{p : \u2115} [Fact p.Prime] {V : Type u} [AddCommGroup V] [Module (ZMod p) V]",
+      "direct_root_qualified_source_application": true
+    },
+    {
+      "source_name": "TranslationNormalizerAffine.existsUnique_linearPart",
+      "guard_name": "OMA.Research.Structural.AffineContainer.Guards.existsUnique_linearPart",
+      "complete_expanded_header_matches": true,
+      "inherited_section_prefix": "{p : \u2115} [Fact p.Prime] {V : Type u} [AddCommGroup V] [Module (ZMod p) V]",
+      "direct_root_qualified_source_application": true
+    },
+    {
+      "source_name": "TranslationNormalizerAffine.affine_parameters_injective",
+      "guard_name": "OMA.Research.Structural.AffineContainer.Guards.affine_parameters_injective",
+      "complete_expanded_header_matches": true,
+      "inherited_section_prefix": "{p : \u2115} [Fact p.Prime] {V : Type u} [AddCommGroup V] [Module (ZMod p) V]",
+      "direct_root_qualified_source_application": true
+    },
+    {
+      "source_name": "TranslationNormalizerAffine.inCoordinates_apply",
+      "guard_name": "OMA.Research.Structural.AffineContainer.Guards.inCoordinates_apply",
+      "complete_expanded_header_matches": true,
+      "inherited_section_prefix": "{V : Type u} {\u03b1 : Type v}",
+      "direct_root_qualified_source_application": true
+    },
+    {
+      "source_name": "TranslationNormalizerAffine.inCoordinates_intertwines",
+      "guard_name": "OMA.Research.Structural.AffineContainer.Guards.inCoordinates_intertwines",
+      "complete_expanded_header_matches": true,
+      "inherited_section_prefix": "{V : Type u} {\u03b1 : Type v}",
+      "direct_root_qualified_source_application": true
+    },
+    {
+      "source_name": "TranslationNormalizerAffine.inCoordinates_injective",
+      "guard_name": "OMA.Research.Structural.AffineContainer.Guards.inCoordinates_injective",
+      "complete_expanded_header_matches": true,
+      "inherited_section_prefix": "{V : Type u} {\u03b1 : Type v}",
+      "direct_root_qualified_source_application": true
+    },
+    {
+      "source_name": "TranslationNormalizerAffine.orbit_bijective",
+      "guard_name": "OMA.Research.Structural.AffineContainer.Guards.orbit_bijective",
+      "complete_expanded_header_matches": true,
+      "inherited_section_prefix": "{\u03b1 : Type u} (D : Subgroup (Equiv.Perm \u03b1)) (N : Subgroup D) (hcomm : \u2200 a b : N, a * b = b * a) (x\u2080 : \u03b1) (htrans : \u2200 y : \u03b1, \u2203 a : N, ((a : D) : Equiv.Perm \u03b1) x\u2080 = y)",
+      "direct_root_qualified_source_application": true
+    },
+    {
+      "source_name": "TranslationNormalizerAffine.regularCoordinates_apply",
+      "guard_name": "OMA.Research.Structural.AffineContainer.Guards.regularCoordinates_apply",
+      "complete_expanded_header_matches": true,
+      "inherited_section_prefix": "{\u03b1 : Type u} (D : Subgroup (Equiv.Perm \u03b1)) (N : Subgroup D) (hcomm : \u2200 a b : N, a * b = b * a) (x\u2080 : \u03b1) (htrans : \u2200 y : \u03b1, \u2203 a : N, ((a : D) : Equiv.Perm \u03b1) x\u2080 = y)",
+      "direct_root_qualified_source_application": true
+    },
+    {
+      "source_name": "TranslationNormalizerAffine.regularCoordinates_add",
+      "guard_name": "OMA.Research.Structural.AffineContainer.Guards.regularCoordinates_add",
+      "complete_expanded_header_matches": true,
+      "inherited_section_prefix": "{\u03b1 : Type u} (D : Subgroup (Equiv.Perm \u03b1)) (N : Subgroup D) (hcomm : \u2200 a b : N, a * b = b * a) (x\u2080 : \u03b1) (htrans : \u2200 y : \u03b1, \u2203 a : N, ((a : D) : Equiv.Perm \u03b1) x\u2080 = y)",
+      "direct_root_qualified_source_application": true
+    },
+    {
+      "source_name": "TranslationNormalizerAffine.regularCoordinates_normalizes",
+      "guard_name": "OMA.Research.Structural.AffineContainer.Guards.regularCoordinates_normalizes",
+      "complete_expanded_header_matches": true,
+      "inherited_section_prefix": "{\u03b1 : Type u} (D : Subgroup (Equiv.Perm \u03b1)) (N : Subgroup D) (hcomm : \u2200 a b : N, a * b = b * a) (x\u2080 : \u03b1) (htrans : \u2200 y : \u03b1, \u2203 a : N, ((a : D) : Equiv.Perm \u03b1) x\u2080 = y)",
+      "direct_root_qualified_source_application": true
+    },
+    {
+      "source_name": "TranslationNormalizerAffine.regularNormalizerHom_injective",
+      "guard_name": "OMA.Research.Structural.AffineContainer.Guards.regularNormalizerHom_injective",
+      "complete_expanded_header_matches": true,
+      "inherited_section_prefix": "{\u03b1 : Type u} (D : Subgroup (Equiv.Perm \u03b1)) (N : Subgroup D) (hcomm : \u2200 a b : N, a * b = b * a) (x\u2080 : \u03b1) (htrans : \u2200 y : \u03b1, \u2203 a : N, ((a : D) : Equiv.Perm \u03b1) x\u2080 = y)",
+      "direct_root_qualified_source_application": true
+    },
+    {
+      "source_name": "TranslationNormalizerAffine.exists_soluble_affine_coordinates",
+      "guard_name": "OMA.Research.Structural.AffineContainer.Guards.exists_soluble_affine_coordinates",
+      "complete_expanded_header_matches": true,
+      "inherited_section_prefix": "{\u03b1 : Type u} (D : Subgroup (Equiv.Perm \u03b1)) (N : Subgroup D)",
+      "direct_root_qualified_source_application": true
+    },
+    {
+      "source_name": "AffineContainer.mem_affineSubgroup_normalizer",
+      "guard_name": "OMA.Research.Structural.AffineContainer.Guards.mem_affineSubgroup_normalizer",
+      "complete_expanded_header_matches": true,
+      "inherited_section_prefix": "{p : \u2115} [Fact p.Prime] {V : Type u} [AddCommGroup V] [Module (ZMod p) V]",
+      "direct_root_qualified_source_application": true
+    },
+    {
+      "source_name": "AffineContainer.mem_affineSubgroup_iff",
+      "guard_name": "OMA.Research.Structural.AffineContainer.Guards.mem_affineSubgroup_iff",
+      "complete_expanded_header_matches": true,
+      "inherited_section_prefix": "{p : \u2115} [Fact p.Prime] {V : Type u} [AddCommGroup V] [Module (ZMod p) V]",
+      "direct_root_qualified_source_application": true
+    },
+    {
+      "source_name": "AffineContainer.translation_mem",
+      "guard_name": "OMA.Research.Structural.AffineContainer.Guards.translation_mem",
+      "complete_expanded_header_matches": true,
+      "inherited_section_prefix": "{p : \u2115} [Fact p.Prime] {V : Type u} [AddCommGroup V] [Module (ZMod p) V]",
+      "direct_root_qualified_source_application": true
+    },
+    {
+      "source_name": "AffineContainer.affineSubgroup_transitive",
+      "guard_name": "OMA.Research.Structural.AffineContainer.Guards.affineSubgroup_transitive",
+      "complete_expanded_header_matches": true,
+      "inherited_section_prefix": "{p : \u2115} [Fact p.Prime] {V : Type u} [AddCommGroup V] [Module (ZMod p) V]",
+      "direct_root_qualified_source_application": true
+    },
+    {
+      "source_name": "AffineContainer.linearProjection_kernel_comm",
+      "guard_name": "OMA.Research.Structural.AffineContainer.Guards.linearProjection_kernel_comm",
+      "complete_expanded_header_matches": true,
+      "inherited_section_prefix": "{p : \u2115} [Fact p.Prime] {V : Type u} [AddCommGroup V] [Module (ZMod p) V]",
+      "direct_root_qualified_source_application": true
+    },
+    {
+      "source_name": "AffineContainer.linearPreimage_isSolvable",
+      "guard_name": "OMA.Research.Structural.AffineContainer.Guards.linearPreimage_isSolvable",
+      "complete_expanded_header_matches": true,
+      "inherited_section_prefix": "{p : \u2115} [Fact p.Prime] {V : Type u} [AddCommGroup V] [Module (ZMod p) V]",
+      "direct_root_qualified_source_application": true
+    },
+    {
+      "source_name": "AffineContainer.toAffine_surjective",
+      "guard_name": "OMA.Research.Structural.AffineContainer.Guards.toAffine_surjective",
+      "complete_expanded_header_matches": true,
+      "inherited_section_prefix": "{p : \u2115} [Fact p.Prime] {V : Type u} [AddCommGroup V] [Module (ZMod p) V]",
+      "direct_root_qualified_source_application": true
+    },
+    {
+      "source_name": "AffineContainer.affineSubgroup_isSolvable",
+      "guard_name": "OMA.Research.Structural.AffineContainer.Guards.affineSubgroup_isSolvable",
+      "complete_expanded_header_matches": true,
+      "inherited_section_prefix": "{p : \u2115} [Fact p.Prime] {V : Type u} [AddCommGroup V] [Module (ZMod p) V]",
+      "direct_root_qualified_source_application": true
+    },
+    {
+      "source_name": "AffineContainer.card_soluble_affine_family_le",
+      "guard_name": "OMA.Research.Structural.AffineContainer.Guards.card_soluble_affine_family_le",
+      "complete_expanded_header_matches": true,
+      "inherited_section_prefix": "{p : \u2115} [Fact p.Prime] {V : Type u} [AddCommGroup V] [Module (ZMod p) V]",
+      "direct_root_qualified_source_application": true
+    },
+    {
+      "source_name": "FiniteDependentFamilyCount.choices_finite",
+      "guard_name": "OMA.Research.Structural.FactorizationChoiceBound.Guards.choices_finite",
+      "complete_expanded_header_matches": true,
+      "inherited_section_prefix": "",
+      "direct_root_qualified_source_application": true
+    },
+    {
+      "source_name": "FiniteDependentFamilyCount.card_choices_le",
+      "guard_name": "OMA.Research.Structural.FactorizationChoiceBound.Guards.card_choices_le",
+      "complete_expanded_header_matches": true,
+      "inherited_section_prefix": "",
+      "direct_root_qualified_source_application": true
+    },
+    {
+      "source_name": "FiniteDependentFamilyCount.card_sigma_le_const",
+      "guard_name": "OMA.Research.Structural.FactorizationChoiceBound.Guards.card_sigma_le_const",
+      "complete_expanded_header_matches": true,
+      "inherited_section_prefix": "",
+      "direct_root_qualified_source_application": true
+    },
+    {
+      "source_name": "FiniteDependentFamilyCount.card_indexed_choices_le",
+      "guard_name": "OMA.Research.Structural.FactorizationChoiceBound.Guards.card_indexed_choices_le",
+      "complete_expanded_header_matches": true,
+      "inherited_section_prefix": "",
+      "direct_root_qualified_source_application": true
+    },
+    {
+      "source_name": "FiniteDependentFamilyCount.card_range_le",
+      "guard_name": "OMA.Research.Structural.FactorizationChoiceBound.Guards.card_range_le",
+      "complete_expanded_header_matches": true,
+      "inherited_section_prefix": "",
+      "direct_root_qualified_source_application": true
+    },
+    {
+      "source_name": "FiniteDependentFamilyCount.card_constructed_family_le",
+      "guard_name": "OMA.Research.Structural.FactorizationChoiceBound.Guards.card_constructed_family_le",
+      "complete_expanded_header_matches": true,
+      "inherited_section_prefix": "",
+      "direct_root_qualified_source_application": true
+    },
+    {
+      "source_name": "FactorizationChoiceBound.degree_chain_sum_le",
+      "guard_name": "OMA.Research.Structural.FactorizationChoiceBound.Guards.degree_chain_sum_le",
+      "complete_expanded_header_matches": true,
+      "inherited_section_prefix": "",
+      "direct_root_qualified_source_application": true
+    },
+    {
+      "source_name": "FactorizationChoiceBound.finite_degree_chains",
+      "guard_name": "OMA.Research.Structural.FactorizationChoiceBound.Guards.finite_degree_chains",
+      "complete_expanded_header_matches": true,
+      "inherited_section_prefix": "",
+      "direct_root_qualified_source_application": true
+    },
+    {
+      "source_name": "FactorizationChoiceBound.card_degree_chains_le",
+      "guard_name": "OMA.Research.Structural.FactorizationChoiceBound.Guards.card_degree_chains_le",
+      "complete_expanded_header_matches": true,
+      "inherited_section_prefix": "",
+      "direct_root_qualified_source_application": true
+    },
+    {
+      "source_name": "FactorizationChoiceBound.card_chain_choices_le",
+      "guard_name": "OMA.Research.Structural.FactorizationChoiceBound.Guards.card_chain_choices_le",
+      "complete_expanded_header_matches": true,
+      "inherited_section_prefix": "",
+      "direct_root_qualified_source_application": true
+    },
+    {
+      "source_name": "FactorizationChoiceBound.card_chain_image_le",
+      "guard_name": "OMA.Research.Structural.FactorizationChoiceBound.Guards.card_chain_image_le",
+      "complete_expanded_header_matches": true,
+      "inherited_section_prefix": "",
+      "direct_root_qualified_source_application": true
+    },
+    {
+      "source_name": "FactorizationChoiceBound.card_chain_image_le_65",
+      "guard_name": "OMA.Research.Structural.FactorizationChoiceBound.Guards.card_chain_image_le_65",
+      "complete_expanded_header_matches": true,
+      "inherited_section_prefix": "",
+      "direct_root_qualified_source_application": true
+    },
+    {
+      "source_name": "PrimitiveSolubleAction.exists_normal_elem_abelian",
+      "guard_name": "OMA.Research.Structural.PrimitiveSolubleAffine.Guards.exists_normal_elem_abelian",
+      "complete_expanded_header_matches": true,
+      "inherited_section_prefix": "",
+      "direct_root_qualified_source_application": true
+    },
+    {
+      "source_name": "PrimitiveSolubleAction.nontrivial_of_transitive",
+      "guard_name": "OMA.Research.Structural.PrimitiveSolubleAffine.Guards.nontrivial_of_transitive",
+      "complete_expanded_header_matches": true,
+      "inherited_section_prefix": "{\u03b1 : Type u}",
+      "direct_root_qualified_source_application": true
+    },
+    {
+      "source_name": "PrimitiveSolubleAction.normal_subgroup_transitive",
+      "guard_name": "OMA.Research.Structural.PrimitiveSolubleAffine.Guards.normal_subgroup_transitive",
+      "complete_expanded_header_matches": true,
+      "inherited_section_prefix": "{\u03b1 : Type u}",
+      "direct_root_qualified_source_application": true
+    },
+    {
+      "source_name": "PrimitiveSolubleAction.exists_normal_elem_abelian_transitive",
+      "guard_name": "OMA.Research.Structural.PrimitiveSolubleAffine.Guards.exists_normal_elem_abelian_transitive",
+      "complete_expanded_header_matches": true,
+      "inherited_section_prefix": "{\u03b1 : Type u}",
+      "direct_root_qualified_source_application": true
+    },
+    {
+      "source_name": "PrimitiveSolubleAction.exists_primitive_soluble_affine_coordinates",
+      "guard_name": "OMA.Research.Structural.PrimitiveSolubleAffine.Guards.exists_primitive_soluble_affine_coordinates",
+      "complete_expanded_header_matches": true,
+      "inherited_section_prefix": "",
+      "direct_root_qualified_source_application": true
+    },
+    {
+      "source_name": "LabelledPartitionCount.exists_quotient_representative",
+      "guard_name": "OMA.Research.Structural.LabelledPartitionCount.Guards.exists_quotient_representative",
+      "complete_expanded_header_matches": true,
+      "inherited_section_prefix": "",
+      "direct_root_qualified_source_application": true
+    },
+    {
+      "source_name": "LabelledPartitionCount.representative_spec",
+      "guard_name": "OMA.Research.Structural.LabelledPartitionCount.Guards.representative_spec",
+      "complete_expanded_header_matches": true,
+      "inherited_section_prefix": "",
+      "direct_root_qualified_source_application": true
+    },
+    {
+      "source_name": "LabelledPartitionCount.partitionCode_eq_iff",
+      "guard_name": "OMA.Research.Structural.LabelledPartitionCount.Guards.partitionCode_eq_iff",
+      "complete_expanded_header_matches": true,
+      "inherited_section_prefix": "",
+      "direct_root_qualified_source_application": true
+    },
+    {
+      "source_name": "LabelledPartitionCount.partitionCode_injective",
+      "guard_name": "OMA.Research.Structural.LabelledPartitionCount.Guards.partitionCode_injective",
+      "complete_expanded_header_matches": true,
+      "inherited_section_prefix": "",
+      "direct_root_qualified_source_application": true
+    },
+    {
+      "source_name": "LabelledPartitionCount.finite_setoids",
+      "guard_name": "OMA.Research.Structural.LabelledPartitionCount.Guards.finite_setoids",
+      "complete_expanded_header_matches": true,
+      "inherited_section_prefix": "",
+      "direct_root_qualified_source_application": true
+    },
+    {
+      "source_name": "LabelledPartitionCount.card_setoids_le",
+      "guard_name": "OMA.Research.Structural.LabelledPartitionCount.Guards.card_setoids_le",
+      "complete_expanded_header_matches": true,
+      "inherited_section_prefix": "",
+      "direct_root_qualified_source_application": true
+    },
+    {
+      "source_name": "LabelledPartitionCount.card_partitions_fin_le",
+      "guard_name": "OMA.Research.Structural.LabelledPartitionCount.Guards.card_partitions_fin_le",
+      "complete_expanded_header_matches": true,
+      "inherited_section_prefix": "",
+      "direct_root_qualified_source_application": true
+    },
+    {
+      "source_name": "LabelledPartitionCount.fiberPermutation_injective",
+      "guard_name": "OMA.Research.Structural.LabelledPartitionCount.Guards.fiberPermutation_injective",
+      "complete_expanded_header_matches": true,
+      "inherited_section_prefix": "",
+      "direct_root_qualified_source_application": true
+    },
+    {
+      "source_name": "LabelledPartitionCount.card_fiber_permutations_le",
+      "guard_name": "OMA.Research.Structural.LabelledPartitionCount.Guards.card_fiber_permutations_le",
+      "complete_expanded_header_matches": true,
+      "inherited_section_prefix": "",
+      "direct_root_qualified_source_application": true
+    },
+    {
+      "source_name": "LabelledPartitionCount.card_fiber_permutations_le_factorial",
+      "guard_name": "OMA.Research.Structural.LabelledPartitionCount.Guards.card_fiber_permutations_le_factorial",
+      "complete_expanded_header_matches": true,
+      "inherited_section_prefix": "",
+      "direct_root_qualified_source_application": true
+    }
+  ],
+  "source_headers_read_independently": true,
+  "section_binders_and_universes_compared": true,
+  "custom_definition_uses_all_root_qualified": {
+    "TranslationNormalizerAffine.translation": 3,
+    "TranslationNormalizerAffine.NormalizesTranslations": 15,
+    "TranslationNormalizerAffine.additivePart": 3,
+    "TranslationNormalizerAffine.linearPart": 3,
+    "TranslationNormalizerAffine.normalizers": 1,
+    "TranslationNormalizerAffine.linearPartHom": 1,
+    "TranslationNormalizerAffine.inCoordinates": 4,
+    "TranslationNormalizerAffine.regularCoordinates": 4,
+    "TranslationNormalizerAffine.regularNormalizerHom": 1,
+    "TranslationNormalizerAffine.commGroupOfCommuting": 2,
+    "TranslationNormalizerAffine.primeTorsionModule": 2,
+    "AffineContainer.affineSubgroup": 6,
+    "AffineContainer.linearProjection": 1,
+    "AffineContainer.linearPreimage": 1,
+    "AffineContainer.toAffine": 1,
+    "FiniteDependentFamilyCount.Choices": 7,
+    "FactorizationChoiceBound.DegreeChains": 6,
+    "PrimitiveSolubleAction.IsTransitive": 1,
+    "PrimitiveSolubleAction.IsPrimitive": 3,
+    "LabelledPartitionCount.representative": 1,
+    "LabelledPartitionCount.partitionCode": 3,
+    "LabelledPartitionCount.fiberPermutation": 1
+  },
+  "proof_used_orbit_bijective_hypotheses_explicit": true,
+  "nested_letI_structures_preserved": true,
+  "selected_factor_types_also_match_previously_reviewed_full_guard": true,
+  "current_56_pair_request_overlap": [],
+  "current_56_pair_request": {
+    "path": "resume2-container-request/request.json",
+    "bytes": 14516,
+    "sha256": "4ac503295b4aa3c91bc66b24b78b1046ff3cb69acd6f55a161ae50a0b6e43999",
+    "git_blob": "fb73be46701d173321e7fa83b2fa36761e69f647"
+  },
+  "guard_commits_pending": true,
+  "compiler_executed": false,
+  "kernel_checked": false,
+  "actual_axiom_reports_observed": false,
+  "remaining": [
+    "commit guards",
+    "read back exact immutable bytes",
+    "bind real commits in final request",
+    "unchanged adapter full preflight",
+    "independent final binding review",
+    "owner-coordinated real compiler run"
+  ]
+}

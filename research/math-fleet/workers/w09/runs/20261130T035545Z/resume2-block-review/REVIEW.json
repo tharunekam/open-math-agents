@@ -1,0 +1,144 @@
+{
+  "repository": "tharunekam/open-math-agents",
+  "reviewer": "/root/live_proof_review",
+  "author": "/root/repository_scope_audit",
+  "independent": true,
+  "reviewed_at_utc": "2026-11-30T06:16:17.146666+00:00",
+  "verdict": "pass_ordinary_mathematics_and_source_review_only",
+  "source_correction_requested": false,
+  "sources": {
+    "block": {
+      "path": "resume2-block-coordinates/BlockSystemCoordinates.lean",
+      "sha256": "7c924eca620ef7ca59dfa755c4991f91c89c20d4d0feadfa4060f9a343fd4358",
+      "git_blob": "b27727535b9c7354d5f3ac3bbb730d78e5ffdf18",
+      "bytes": 12783
+    },
+    "bundle": {
+      "path": "resume2-block-coordinates/BlockSystemWreathEmbedding.lean",
+      "sha256": "80411b962998826215f272a96801f0e62c78fbf2440dce2eb57920b39e6eeb07",
+      "git_blob": "7a10714d80d9a4e95ae3188c66be43204eecf116",
+      "bytes": 32536
+    },
+    "composition": {
+      "path": "resume2-block-coordinates/COMPOSITION.lean.txt",
+      "sha256": "f25a9ba286660f3915dfdd14b5b3e62cd0e4c6c331e938480d0a803a7f82114e",
+      "git_blob": "0f925f0d257796463f3cb474826bbd7ed1e575d0",
+      "bytes": 4258
+    },
+    "wreath": {
+      "path": "resume2-wreath/ConcreteWreathAction.lean",
+      "sha256": "291eb746fce100586830388f0313394fd85f80675b3f8112f4c6e8c6ca8c65d2",
+      "git_blob": "bd57ee6d5e7b3a13feaaa77069922e4758f89bb3",
+      "bytes": 15316
+    }
+  },
+  "immutable_commit_status": "No source commit was supplied for the new block candidates; this review binds exact local bytes only.",
+  "scope": {
+    "new_block_public_theorems": 18,
+    "new_block_definitions": 12,
+    "composition_public_theorems": 5,
+    "composition_definitions": 1,
+    "preserved_wreath_public_theorems": 26,
+    "preserved_wreath_private_support_theorems": 3,
+    "bundle_public_theorems": 49,
+    "bundle_private_support_theorems": 3,
+    "bundle_definitions": 22,
+    "all_bundle_proof_bodies_read": true
+  },
+  "mathematical_findings": [
+    "D-invariance of the setoid for every group element, including inverse elements, makes the quotient maps inverse permutations; quotient-level multiplication is compatible with the original permutation convention.",
+    "The base stabilizer is an actual subgroup fixing the base block, and its restriction to the actual fiber is an honest permutation homomorphism.",
+    "Transitivity of D supplies quotient-image transitivity and base-fiber-image transitivity. An element taking one base-fiber point to another must fix that whole quotient block.",
+    "The chosen transporter t_b is an element of D mapping the base block to b. The inverse-fiber membership proof uses injectivity of the quotient permutation with the correct orientation.",
+    "The constructed equivalence baseFiber × blocks ≃ α has two-sided inverses. No normalization t_base=1 is required or assumed.",
+    "The local element t_(g.b)^(-1) * g * t_b fixes the base block. Its image in the one base-fiber group P gives all local components, with one quotient image q_g shared across blocks.",
+    "The transporter equation is derived from multiplication in D; uniform local data is not assumed as an input to the block construction.",
+    "The composition yields actual transported-subgroup inclusion and an injective homomorphism into the concrete wreath subgroup, with an explicit intertwining equation.",
+    "Solvability of P and Q follows from subgroup/image transfer from soluble D. The copied wreath proof derives solvability through its actual kernel embedding and a finite function-group proof.",
+    "Finite α gives a finite quotient and finite fibers, and the coordinate equivalence gives the exact natural degree product."
+  ],
+  "boundary_checks": [
+    "The coordinate construction requires x₀:α, making its nonempty domain hypothesis explicit; quotient/fiber finiteness results also cover empty α independently.",
+    "Singleton α, the equality setoid, and the universal setoid are valid. The degree product may have a factor equal to one.",
+    "No proper or nontrivial block-system assumption is present, so strict smaller-degree factors and factors at least two are not claimed here.",
+    "Coordinates and uniform equations require neither finite α nor soluble D. These hypotheses enter the separate finiteness and solvability statements.",
+    "The preserved general wreath solvability proof includes an explicit empty-local-domain case and finite-index zero/successor cases."
+  ],
+  "source_parameter_checks": {
+    "block_and_Fiber": "Use only the setoid and the point/block arguments; unused D and hInv section variables are not part of their interfaces.",
+    "baseFiber_nonempty": "Uses only s and x₀, not D, hInv, or htrans.",
+    "quotient_action_and_image_transitivity": "Use D, s, hInv, htrans, but not x₀.",
+    "quotientImage_isSolvable": "Uses D, s, hInv and [Group.IsSolvable D], without transitivity or a base point.",
+    "baseImage_isSolvable": "Uses D, s, hInv, x₀ and [Group.IsSolvable D], without htrans.",
+    "quotient_finite_and_fiber_finite": "Depend only on s, [Finite α], and the fiber block when applicable.",
+    "degree_product": "Although the result mentions only cardinalities, the source proof uses D, hInv, x₀, htrans and [Finite α] through coordinates.",
+    "container_isSolvable": "Uses D, s, hInv, x₀, [Finite α], [Group.IsSolvable D], but does not use htrans.",
+    "universes": "Generic Type* binders retain their independent universe parameters; the actual block fiber and quotient are formed from the same α."
+  },
+  "lean_source_checks": [
+    "blockAction explicitly installs the intended Setoid s for Quotient.map'; representative reductions give the inverse and homomorphism equations.",
+    "Nested subgroup and fiber subtype coercions align in fiberAction, fiberHom, localStabilizer, and the composition.",
+    "The base stabilizer inverse proof applies the inverse quotient permutation to the fixed-block equation and then uses its inverse law in the correct direction.",
+    "coordinates.left_inv first removes the fiber proof by Subtype.ext, rewrites the transported block index, and uses the same chosen transporter on both sides.",
+    "localStabilizer membership expands two multiplications and one inverse under blockHom before cancellation; the cocycle equality has the direction needed for the displayed transporter equation.",
+    "transporter_equation follows by evaluating the group identity at the fiber point; the use of symmetry matches the required g(e(x,b)) direction.",
+    "The final embedding and inclusion use the exact constructed coordinates and uniform equations, so their equality to transported actions is definitional.",
+    "Finite quotient and fiber instances are supplied where the natural-cardinality and finite-function solvability arguments use them."
+  ],
+  "provenance": {
+    "same_repository_H3": {
+      "path": "resume2-affine/inputs/PrimitiveSolubleH3.lean",
+      "git_blob": "e37b5d863aa95c31b54984c8e6b60349c2e40626",
+      "sha256": "c93eaba51600544589ef550a38e3b3638f8289cb2869dc216d0f30bfda0d8d31",
+      "observed_interfaces": [
+        "Quotient.fintype s",
+        "Quotient.map'",
+        "Quotient.inductionOn'",
+        "Nat.card_congr",
+        "Nat.card_prod",
+        "Group.isSolvable_of_surjective"
+      ]
+    },
+    "prior_independent_wreath_review": {
+      "path": "resume2-wreath-review/REVIEW.json",
+      "sha256": "d974a8fbf39dae8e0ca4bf899f4b8f60acc40de1550e2e1dd7e70783866678cf",
+      "verdict": "pass_ordinary_mathematics_and_source_review_only",
+      "reviewer": "/root/counting_formalization"
+    },
+    "current_dependency_docs": {
+      "url": "https://leanprover-community.github.io/mathlib4_docs/Mathlib/GroupTheory/Solvable.html",
+      "previously_independently_opened_in_this_session": true,
+      "interfaces": [
+        "Group.isSolvable_of_isSolvable_injective",
+        "Group.isSolvable_of_surjective",
+        "Group.isSolvable_of_ker_le_range"
+      ],
+      "qualification": "Current documentation and same-repository source observations are not pinned-runtime compilation."
+    }
+  },
+  "scope_limits": [
+    "The construction supplies an actual soluble transitive wreath container in base-fiber/quotient coordinates, not a fixed labelled finite catalog of all such containers.",
+    "No recursive smaller-degree decomposition, numerical container-family bound, or full target conjecture is claimed.",
+    "The 49-public-theorem bundle is not part of either current request packet; this review creates no new request."
+  ],
+  "remaining_runtime_obligations": [
+    "Elaborate exact frozen sources against the established pinned Lean/Mathlib runtime.",
+    "Check all inferred section parameters, Quotient induction/reduction interfaces, subtype coercions, choice definitions, and solvability API instances at that pin.",
+    "Observe real source/guard axiom reports only through a later separately authorized verifier request."
+  ],
+  "static_check_file": {
+    "path": "BYTE_AND_POLICY_CHECK.json",
+    "sha256": "8eb9a3018e7cf886d8aff7f4aafc342c46c719a2ff730f96862a0db627580485"
+  },
+  "current_requests_and_existing_full_guard_unchanged": true,
+  "compiled": false,
+  "kernel_checked": false,
+  "actual_axiom_reports_observed": false,
+  "source_edits_by_reviewer": 0,
+  "github_mutations": 0,
+  "workflow_dispatches": 0,
+  "detailed_report": {
+    "path": "REVIEW.md",
+    "sha256": "655a2c63f160443ff306e044907007e4ee845cff96c25b180194733cb35daff4"
+  }
+}

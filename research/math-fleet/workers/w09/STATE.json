@@ -1,8 +1,8 @@
 {
   "schema_version": 1,
   "worker_id": "w09",
-  "updated_at": "2026-11-30T06:01:25.307921Z",
-  "status": "affine_overgroups_standard_models_reviewed_block_transport_advancing",
+  "updated_at": "2026-11-30T06:18:30.378746Z",
+  "status": "block_embedding_reviewed_minimal_block_and_canonical_family_review_active",
   "active_run": {
     "run_id": "w09-resume-proof-1796010856475",
     "worker_generation": 3
@@ -123,7 +123,7 @@
       ],
       "complete_evidence": "research/math-fleet/workers/w09/runs/20261130T035545Z/resume2-a350860/verification/COMPLETE.json"
     },
-    "resume2_latest_milestone": "research/math-fleet/workers/w09/runs/20261130T035545Z/MILESTONE_8.json",
+    "resume2_latest_milestone": "research/math-fleet/workers/w09/runs/20261130T035545Z/MILESTONE_9.json",
     "resume2_helper_queue": {
       "created_at": "2026-11-30T04:41:21Z",
       "repository": "tharunekam/open-math-agents",
@@ -262,15 +262,31 @@
       "kernel_checked": false
     },
     "resume2_wreath_candidate": {
-      "source": "resume2-wreath/ConcreteWreathAction.lean",
-      "sha256": "291eb746fce100586830388f0313394fd85f80675b3f8112f4c6e8c6ca8c65d2",
-      "public_theorems": 26,
-      "source_review": "in_progress_by_independent_counting_formalization_agent",
-      "result": "Concrete wreath subgroup, faithful parameters and transporter inclusion, top projection/kernel embedding, finite-function solvability and actual wreath solvability.",
+      "source_sha256": "291eb746fce100586830388f0313394fd85f80675b3f8112f4c6e8c6ca8c65d2",
+      "independent_review_sha256": "d974a8fbf39dae8e0ca4bf899f4b8f60acc40de1550e2e1dd7e70783866678cf",
+      "review": "pass_mathematical_and_source_only",
+      "kernel_checked": false
+    },
+    "resume2_structural_guard_packet": {
+      "path": "resume2-structural-request",
+      "pairs": 58,
+      "actual_reports_required": 116,
+      "guards_reviewed": true,
+      "review": "resume2-structural-request-review/GUARD_REVIEW.json",
+      "guard_commit_fields": "pending_real_immutable_binding_after_this_checkpoint",
+      "request_ready": false,
+      "kernel_checked": false
+    },
+    "resume2_uniform_block_coordinates": {
+      "source_sha256": "7c924eca620ef7ca59dfa755c4991f91c89c20d4d0feadfa4060f9a343fd4358",
+      "bundle_sha256": "80411b962998826215f272a96801f0e62c78fbf2440dce2eb57920b39e6eeb07",
+      "independent_review_sha256": "bb64fd3bf039e99adea47b384b74d125fc862a84b59310502becc3803cbc7807",
+      "result": "Actual quotient and base-stabilizer images, chosen transports, uniform local factor, real faithful wreath embedding, actual soluble transitive container, exact degree product.",
+      "new_theorems": 23,
       "kernel_checked": false
     }
   },
-  "next_action": "Follow PR17 through live-owner-coordinated existing verification. Prepare the separate 58-pair structural packet only after full guard review and immutable binding. Integrate the reviewed actual affine overgroups with standard coordinates and per-degree counting; finish independent wreath review and actual block-coordinate embedding, then minimal-block recursion and orbit-family cover. Supply the large-orbit generator input. No new helper is yet claimed kernel checked and the full H2 remains open.",
+  "next_action": "Follow PR17 through the live-owner-coordinated unchanged verifier. Bind the independently reviewed 58-pair structural guards to this immutable checkpoint, read back exact bytes, run full unchanged-adapter preflight and independent final request review, and queue a request-only proposal. Finish minimal-block and canonical affine-family reviews, then actual recursive transitive-container coverage. Formalize the large-orbit generator input and orbit assembly. New structural sources are not yet kernel checked; full H2 remains open.",
   "previous_next_action": "Check existing PR121408 only for changed exact-head CI/disposition; both reduction hypotheses already merged. Share review of pending PR116397 H1 with w01, without exact claim or competing submission. Check live catalog and current proof files before choosing a distinct eligible w09-owned sequence obligation. Restore pinned Lean under runtime lock when network/runtime becomes available. Do not repeat finite audit or Shiu reduction.",
   "last_run": {
     "run_id": "w09-independent-counting-review-1796009082671",

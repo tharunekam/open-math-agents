@@ -10,7 +10,7 @@ This package completes the source-level coordinate bridge from the constructed e
 | `PrimePowerPresentation.lean` | `fec4bf0d94efbd0c29a801a35166a58b01246b083bb6bd34aa8c03be1718ce81` | 3 theorems and 2 definitions; 1,474 bytes, 42 lines. |
 | `PrimitiveStandardAffine.lean` | `f3616df9ca84023a7b22951303defff12d71cb16933917b74ee99e463a39a7d5` | Standalone composition bundle; 46 theorems and 22 definitions, 36,781 bytes, 931 lines. |
 
-All proof bodies are present. The candidates have not been elaborated, compiled, kernel-checked, or subjected to actual axiom reporting. Local checks verified lexical policy, balanced delimiters, and exact inclusion of the frozen dependencies. Independent source review and the existing unmodified helper-verifier remain separate gates. No existing frozen source or verification request was changed.
+All proof bodies are present. The candidates have not been elaborated, compiled, kernel-checked, or subjected to actual axiom reporting. Local checks verified lexical policy, balanced delimiters, and exact inclusion of the frozen dependencies. Independent exact-byte source review by `/root` passed without a requested correction; its record is `../resume2-standard-review/REVIEW.json`, SHA256 `8467902f3e874235ceb55ecdd4ff1fd6054449c69f9afa419c42b1ffb52f62c2`, with detailed report SHA256 `79bf14c44c77c52f25adc795ee80754d6e5f4ad2f86b6a7da0fa275fba973b12`. The existing unmodified helper-verifier remains the separate compilation gate. No existing frozen source or verification request was changed.
 
 ## Final standard-model theorem
 
@@ -137,4 +137,4 @@ The main new elaboration checks are the finite-basis API at the pinned revision,
 
 This package does not construct the full affine-container subgroup or the imprimitive wreath recursion. Other workers own those components. The final container-family and subgroup-counting assembly, including the retained large-orbit generator theorem and the applicable soluble-order input, remains separate. No exact H2 target acceptance or new theorem novelty is claimed.
 
-The next action for this package is independent exact-byte review and existing helper-verifier compilation with actual axiom reports. The author's next assigned task is independent review of the separately frozen wreath-action source; that review does not alter these candidates.
+The next action for this independently source-reviewed package is existing helper-verifier compilation with actual axiom reports. The author's next assigned task is independent review of the separately frozen wreath-action source; that review does not alter these candidates.

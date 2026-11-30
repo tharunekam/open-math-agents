@@ -1,0 +1,80 @@
+namespace BlockSystemWreathEmbedding
+
+variable {α : Type*}
+variable (D : Subgroup (Equiv.Perm α)) (s : Setoid α)
+variable (hInv : ∀ (g : D) (x y : α),
+  s.r x y → s.r ((g : Equiv.Perm α) x) ((g : Equiv.Perm α) y))
+variable (x₀ : α)
+variable (htrans : ∀ x y : α, ∃ g : D, (g : Equiv.Perm α) x = y)
+
+/-- The block coordinates produce a faithful homomorphism into one concrete wreath. -/
+noncomputable def embedding : D →*
+    ConcreteWreathAction.wreath
+      (BlockSystemCoordinates.baseImage D s hInv x₀)
+      (BlockSystemCoordinates.quotientImage D s hInv) :=
+  ConcreteWreathAction.transporterHom
+    (BlockSystemCoordinates.baseImage D s hInv x₀)
+    (BlockSystemCoordinates.quotientImage D s hInv) D
+    (BlockSystemCoordinates.coordinates D s hInv x₀ htrans)
+    (BlockSystemCoordinates.uniform_transporter_equations D s hInv x₀ htrans)
+
+theorem embedding_injective : Function.Injective (embedding D s hInv x₀ htrans) :=
+  ConcreteWreathAction.transporterHom_injective
+    (BlockSystemCoordinates.baseImage D s hInv x₀)
+    (BlockSystemCoordinates.quotientImage D s hInv) D
+    (BlockSystemCoordinates.coordinates D s hInv x₀ htrans)
+    (BlockSystemCoordinates.uniform_transporter_equations D s hInv x₀ htrans)
+
+/-- The embedding is the actual conjugated action under the constructed coordinates. -/
+theorem embedding_intertwines (g : D)
+    (z : BlockSystemCoordinates.Fiber s (BlockSystemCoordinates.block s x₀) × Quotient s) :
+    BlockSystemCoordinates.coordinates D s hInv x₀ htrans
+        ((embedding D s hInv x₀ htrans g : Equiv.Perm
+          (BlockSystemCoordinates.Fiber s (BlockSystemCoordinates.block s x₀) × Quotient s)) z) =
+      (g : Equiv.Perm α) (BlockSystemCoordinates.coordinates D s hInv x₀ htrans z) :=
+  ConcreteWreathAction.coordinate_intertwines
+    (BlockSystemCoordinates.coordinates D s hInv x₀ htrans) (g : Equiv.Perm α) z
+
+/-- Subgroup inclusion under the explicit relabelling, without assumed local data. -/
+theorem transported_group_le :
+    D.map (ConcreteWreathAction.coordinateHom
+        (BlockSystemCoordinates.coordinates D s hInv x₀ htrans)) ≤
+      ConcreteWreathAction.wreath
+        (BlockSystemCoordinates.baseImage D s hInv x₀)
+        (BlockSystemCoordinates.quotientImage D s hInv) :=
+  ConcreteWreathAction.coordinate_subgroup_le
+    (BlockSystemCoordinates.baseImage D s hInv x₀)
+    (BlockSystemCoordinates.quotientImage D s hInv) D
+    (BlockSystemCoordinates.coordinates D s hInv x₀ htrans)
+    (BlockSystemCoordinates.uniform_transporter_equations D s hInv x₀ htrans)
+
+/-- Transitivity of both constructed factors gives transitivity of the full container. -/
+theorem container_transitive :
+    ∀ u v : BlockSystemCoordinates.Fiber s (BlockSystemCoordinates.block s x₀) × Quotient s,
+      ∃ g : ConcreteWreathAction.wreath
+          (BlockSystemCoordinates.baseImage D s hInv x₀)
+          (BlockSystemCoordinates.quotientImage D s hInv),
+        (g : Equiv.Perm
+          (BlockSystemCoordinates.Fiber s (BlockSystemCoordinates.block s x₀) × Quotient s))
+          u = v :=
+  ConcreteWreathAction.wreath_transitive
+    (BlockSystemCoordinates.baseImage D s hInv x₀)
+    (BlockSystemCoordinates.quotientImage D s hInv)
+    (BlockSystemCoordinates.baseImage_transitive D s hInv x₀ htrans)
+    (BlockSystemCoordinates.quotientImage_transitive D s hInv htrans)
+
+/-- Actual solvability follows from D, finite block set, and the proved wreath extension. -/
+theorem container_isSolvable [Finite α] [Group.IsSolvable D] :
+    Group.IsSolvable (ConcreteWreathAction.wreath
+      (BlockSystemCoordinates.baseImage D s hInv x₀)
+      (BlockSystemCoordinates.quotientImage D s hInv)) := by
+  letI : Finite (Quotient s) := BlockSystemCoordinates.quotient_finite s
+  letI : Group.IsSolvable (BlockSystemCoordinates.baseImage D s hInv x₀) :=
+    BlockSystemCoordinates.baseImage_isSolvable D s hInv x₀
+  letI : Group.IsSolvable (BlockSystemCoordinates.quotientImage D s hInv) :=
+    BlockSystemCoordinates.quotientImage_isSolvable D s hInv
+  exact ConcreteWreathAction.wreath_isSolvable
+    (BlockSystemCoordinates.baseImage D s hInv x₀)
+    (BlockSystemCoordinates.quotientImage D s hInv)
+
+end BlockSystemWreathEmbedding
