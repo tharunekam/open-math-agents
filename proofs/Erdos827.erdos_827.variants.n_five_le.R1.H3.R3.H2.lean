@@ -4,8 +4,10 @@ import Mathlib
 /-!
 # Exact Erdős 827 R3.H2: local submission candidate
 
-PR16 diagnostic revision after the second kernel run.
-This revision has not been checked by Lean.
+Independent proof candidate. Compilation status is recorded against the exact
+commit in PR16. H2 already has a compositional proof on fork main. The
+independent lower bound on dense vertex–radius pairs is the mathematical
+interest of this proof.
 The original ordinary proof and modular source were independently reviewed.
 This diagnostic revises the source in response to the compiler. The SHA256
 labels on module boundaries identify inputs to the original assembly.
@@ -278,7 +280,7 @@ lemma middle_degree_two (V : Finset α) (R : α → α → Prop) (v : α)
   omega
 
 lemma neighborPairs_card (V : Finset α) (R : α → α → Prop)
-    (symm : Symmetric R) (v : α) (cap : (neighbors V R v).card ≤ 2) :
+    (symm : (∀ ⦃u v⦄, R u v → R v u)) (v : α) (cap : (neighbors V R v).card ≤ 2) :
     (neighborPairs V R v).card = if IsOpenMiddle V R v then 2 else 0 := by
   by_cases hm : IsOpenMiddle V R v
   · rw [if_pos hm]
@@ -317,7 +319,7 @@ lemma neighborPairs_card (V : Finset α) (R : α → α → Prop)
     rw [empty, card_empty]
 
 theorem paths_by_middle (V : Finset α) (R : α → α → Prop)
-    (symm : Symmetric R) (cap : ∀ v ∈ V, (neighbors V R v).card ≤ 2) :
+    (symm : (∀ ⦃u v⦄, R u v → R v u)) (cap : ∀ v ∈ V, (neighbors V R v).card ≤ 2) :
     (orderedLengthTwoPaths V R).card = 2 * (middleVertices V R).card := by
   unfold orderedLengthTwoPaths
   rw [card_filter_product]
@@ -341,7 +343,7 @@ theorem paths_by_middle (V : Finset α) (R : α → α → Prop)
       split_ifs <;> simp
 
 theorem paths_by_endpoints (V : Finset α) (R : α → α → Prop)
-    (symm : Symmetric R) (cap : ∀ v ∈ V, (neighbors V R v).card ≤ 2) :
+    (symm : (∀ ⦃u v⦄, R u v → R v u)) (cap : ∀ v ∈ V, (neighbors V R v).card ≤ 2) :
     (orderedLengthTwoPaths V R).card =
       (twoStepPairs V R).card + (doubleCommonPairs V R).card := by
   have per (uw : α × α) (huw : uw ∈ V ×ˢ V) :
@@ -398,13 +400,13 @@ theorem paths_by_endpoints (V : Finset α) (R : α → α → Prop)
 
 /-- Count actual ordered length-two paths by middles and by endpoints. -/
 theorem incidence_identity (V : Finset α) (R : α → α → Prop)
-    (symm : Symmetric R) (cap : ∀ v ∈ V, (neighbors V R v).card ≤ 2) :
+    (symm : (∀ ⦃u v⦄, R u v → R v u)) (cap : ∀ v ∈ V, (neighbors V R v).card ≤ 2) :
     2 * (middleVertices V R).card =
       (twoStepPairs V R).card + (doubleCommonPairs V R).card := by
   exact (paths_by_middle V R symm cap).symm.trans (paths_by_endpoints V R symm cap)
 
 theorem middle_le_pairs (V : Finset α) (R : α → α → Prop)
-    (symm : Symmetric R) (cap : ∀ v ∈ V, (neighbors V R v).card ≤ 2) :
+    (symm : (∀ ⦃u v⦄, R u v → R v u)) (cap : ∀ v ∈ V, (neighbors V R v).card ≤ 2) :
     (middleVertices V R).card ≤ (twoStepPairs V R).card := by
   have count := incidence_identity V R symm cap
   have sub : (doubleCommonPairs V R).card ≤ (twoStepPairs V R).card :=
@@ -444,7 +446,7 @@ theorem degree_identity (V : Finset α) (R : α → α → Prop)
     card_filter, sum_add_distrib, sum_const, smul_eq_mul, mul_one] using h
 
 theorem phi_add_middle (V : Finset α) (R : α → α → Prop)
-    (symm : Symmetric R) (cap : ∀ v ∈ V, (neighbors V R v).card ≤ 2) :
+    (symm : (∀ ⦃u v⦄, R u v → R v u)) (cap : ∀ v ∈ V, (neighbors V R v).card ≤ 2) :
     phi V R + (middleVertices V R).card =
       (twoStepPairs V R).card + (isolatedVertices V R).card := by
   have h := middle_le_pairs V R symm cap
@@ -453,7 +455,7 @@ theorem phi_add_middle (V : Finset α) (R : α → α → Prop)
 
 /-- The requested exact component-free slack identity. -/
 theorem phi_partition (V : Finset α) (R : α → α → Prop)
-    (symm : Symmetric R) (cap : ∀ v ∈ V, (neighbors V R v).card ≤ 2) :
+    (symm : (∀ ⦃u v⦄, R u v → R v u)) (cap : ∀ v ∈ V, (neighbors V R v).card ≤ 2) :
     phi V R + (degreeOneVertices V R).card + (triangleVertices V R).card +
       (doubleCommonPairs V R).card = V.card := by
   have paths := incidence_identity V R symm cap
@@ -463,7 +465,7 @@ theorem phi_partition (V : Finset α) (R : α → α → Prop)
 
 /-- This form substitutes directly into the original source's partner bound. -/
 theorem degreeMass_add_phi (V : Finset α) (R : α → α → Prop)
-    (symm : Symmetric R) (cap : ∀ v ∈ V, (neighbors V R v).card ≤ 2) :
+    (symm : (∀ ⦃u v⦄, R u v → R v u)) (cap : ∀ v ∈ V, (neighbors V R v).card ≤ 2) :
     degreeMass V R + phi V R =
       V.card + (triangleVertices V R).card + (twoStepPairs V R).card := by
   have degree := degree_identity V R cap
@@ -478,7 +480,7 @@ theorem twoStepPairs_card_eq_sum_rows (V : Finset α) (R : α → α → Prop) :
 The cyclic order is u,v,w,z; all six inequalities and both missing diagonals
 are supplied explicitly for the geometric triangle-labeling application. -/
 theorem doubleCommonPairs_cycle (V : Finset α) (R : α → α → Prop)
-    (symm : Symmetric R) (irr : Irreflexive R)
+    (symm : (∀ ⦃u v⦄, R u v → R v u)) (irr : (∀ u, ¬ R u u))
     (cap : ∀ v ∈ V, (neighbors V R v).card ≤ 2)
     {u w : α} (huw : (u, w) ∈ doubleCommonPairs V R) :
     ∃ v ∈ V, ∃ z ∈ V,
@@ -520,7 +522,7 @@ theorem doubleCommonPairs_cycle (V : Finset α) (R : α → α → Prop)
 Irreflexivity makes the relation a simple graph; the incidence proof itself
 uses only symmetry and the degree cap. -/
 theorem simple_graph_slack (V : Finset α) (R : α → α → Prop)
-    (symm : Symmetric R) (_irr : Irreflexive R)
+    (symm : (∀ ⦃u v⦄, R u v → R v u)) (_irr : (∀ u, ¬ R u u))
     (cap : ∀ v ∈ V, (neighbors V R v).card ≤ 2) :
     2 * (middleVertices V R).card =
       (twoStepPairs V R).card + (doubleCommonPairs V R).card ∧
@@ -1041,6 +1043,13 @@ noncomputable def adjacentTriangles (X : Finset α) (c : Finset α → ℝ)
     (a : α) (g : Finset α) : Finset (Finset α) :=
   (vertexTriangles X a).filter (Adj c a g)
 
+lemma adjacentTriangles_explicit (X : Finset α) (c : Finset α → ℝ) (a : α)
+    (g : Finset α) : adjacentTriangles X c a g =
+      ((X.powersetCard 3).filter (a ∈ ·)).filter
+        (fun h => a ∈ g ∧ a ∈ h ∧ g ≠ h ∧ c g = c h ∧ (g ∩ h).card = 2) := by
+  ext h
+  simp only [adjacentTriangles, vertexTriangles, Adj, mem_filter]
+
 /-- The exact existential middle predicate in original steps 4 and 5. -/
 def Middle (X : Finset α) (c : Finset α → ℝ) (a : α) (g : Finset α) : Prop :=
   ∃ u ∈ adjacentTriangles X c a g, ∃ v ∈ adjacentTriangles X c a g,
@@ -1074,11 +1083,11 @@ noncomputable def vertexNeighborMass (X : Finset α) (c : Finset α → ℝ) (a 
 noncomputable def Phi (X : Finset α) (c : Finset α → ℝ) (a : α) : ℕ :=
   W08GraphSlack.phi (vertexTriangles X a) (Adj c a)
 
-lemma adj_symmetric (c : Finset α → ℝ) (a : α) : Symmetric (Adj c a) := by
+lemma adj_symmetric (c : Finset α → ℝ) (a : α) : ∀ ⦃g h⦄, Adj c a g h → Adj c a h g := by
   intro g h hgh
   exact OMA.DenseMany.adjR_symm hgh
 
-lemma adj_irreflexive (c : Finset α → ℝ) (a : α) : Irreflexive (Adj c a) := by
+lemma adj_irreflexive (c : Finset α → ℝ) (a : α) : ∀ g, ¬ Adj c a g g := by
   intro g h
   exact h.2.2.1 rfl
 
@@ -1149,8 +1158,10 @@ lemma degree_cap (X : Finset α) (c : Finset α → ℝ)
     (a : α) (g : Finset α) (hg : g ∈ vertexTriangles X a) :
     (W08GraphSlack.neighbors (vertexTriangles X a) (Adj c a) g).card ≤ 2 := by
   obtain ⟨hg3, ag⟩ := mem_filter.mp hg
-  exact (card_le_card (filter_subset_filter _ (filter_subset _ _))).trans
-    (partner_le X c edges hg3 ag)
+  refine le_trans (card_le_card ?_) (partner_le X c edges hg3 ag)
+  intro h hh
+  simp only [W08GraphSlack.neighbors, vertexTriangles, mem_filter, Adj] at hh ⊢
+  exact ⟨hh.1.1, hh.2⟩
 
 theorem source_incidence_identity (X : Finset α) (c : Finset α → ℝ)
     (edges : ∀ B ⊆ X, B.card = 2 → ∀ r,
@@ -1191,8 +1202,9 @@ theorem source_degree_identity (X : Finset α) (c : Finset α → ℝ)
   rw [graph_triangleFlags_eq, twoStepPairs_card_eq_source_sum] at h
   exact h
 
-/-- The original vertex budget with its exact nonnegative graph slack retained.
+/- The original vertex budget with its exact nonnegative graph slack retained.
 The original configuration, witness and cleanliness hypotheses are unchanged. -/
+set_option maxHeartbeats 2400000 in
 theorem vertex_bound_with_graph_slack (X : Finset α) (c : Finset α → ℝ) (hX : X.card = 37)
     (edges : ∀ B⊆X, B.card=2 → ∀ r, ((X\B).filter (fun z => c (insert z B)=r)).card≤2)
     {a : α} (ha : a ∈ X) (Ea : Finset (Finset α)) (p q : Finset α → Finset α)
@@ -1353,8 +1365,8 @@ noncomputable def doublePairTotal (X : Finset α) (c : Finset α → ℝ) : ℕ 
 This is the exact original sumA proof, with its conclusion named. -/
 theorem adjacency_total_ge (X : Finset α) (c : Finset α → ℝ) :
     2 * (collisionPairs X c).card ≤ adjacencyTotal X c := by
-  dsimp only [collisionPairs, adjacencyTotal, adjacencyMass, adjacentTriangles,
-    vertexTriangles, Adj]
+  simp only [collisionPairs, adjacencyTotal, adjacencyMass, adjacentTriangles_explicit,
+    vertexTriangles]
   have step (a : α) : ∑ g ∈ ((X.powersetCard 3).filter (a ∈ ·)), (((((X.powersetCard 3).filter (a ∈ ·))).filter (fun w₀ => (a ∈ g ∧ a ∈ w₀ ∧ g ≠ w₀ ∧ c g = c w₀ ∧ (g ∩ w₀).card = 2)))).card =
       ((X.powersetCard 3 ×ˢ X.powersetCard 3).filter (fun x => (a ∈ x.1 ∧ a ∈ x.2 ∧ x.1 ≠ x.2 ∧ c x.1 = c x.2 ∧ (x.1 ∩ x.2).card = 2))).card := by
     rw [card_filter_prod (X.powersetCard 3) (X.powersetCard 3) ((fun v2ₑ v3ₑ => (a ∈ v2ₑ ∧ a ∈ v3ₑ ∧ v2ₑ ≠ v3ₑ ∧ c v2ₑ = c v3ₑ ∧ (v2ₑ ∩ v3ₑ).card = 2)))]
@@ -1401,14 +1413,16 @@ theorem triangle_total_le (X : Finset α) (c : Finset α → ℝ)
     (edges : ∀ B ⊆ X, B.card = 2 → ∀ r,
       ((X \ B).filter (fun z => c (insert z B) = r)).card ≤ 2) :
     triangleTotal X c ≤ 12 * (denseFourSets X c).card := by
-  dsimp only [triangleTotal, triangleFlags, Middle, adjacentTriangles,
-    vertexTriangles, Adj, denseFourSets, collisionFiber, collisionPairs]
+  simp only [triangleTotal, denseFourSets, collisionFiber, collisionPairs]
   refine le_trans (le_of_eq ?_) (tri_bound12 X c edges)
   rw [card_filter_prod X (X.powersetCard 3)
     (fun a g => a ∈ g ∧ 2 ≤ (((((X.powersetCard 3).filter (a ∈ ·))).filter (fun w₀ => (a ∈ g ∧ a ∈ w₀ ∧ g ≠ w₀ ∧ c g = c w₀ ∧ (g ∩ w₀).card = 2)))).card ∧ ¬ (∃ w₁ ∈ ((((X.powersetCard 3).filter (a ∈ ·))).filter (fun w₀ => (a ∈ g ∧ a ∈ w₀ ∧ g ≠ w₀ ∧ c g = c w₀ ∧ (g ∩ w₀).card = 2))), ∃ w₂ ∈ ((((X.powersetCard 3).filter (a ∈ ·))).filter (fun w₀ => (a ∈ g ∧ a ∈ w₀ ∧ g ≠ w₀ ∧ c g = c w₀ ∧ (g ∩ w₀).card = 2))), w₁ ≠ w₂ ∧ (w₁ ∩ w₂).card ≠ 2))]
   apply sum_congr rfl
   intro a _
-  rw [filter_filter]
+  congr 1
+  ext g
+  simp only [triangleFlags, vertexTriangles, Middle, adjacentTriangles_explicit, mem_filter]
+  tauto
 
 
 /-- Sum the exact component-free vertex partition over the actual triangles. -/
@@ -1609,6 +1623,7 @@ open Finset
 
 variable {α : Type*} [DecidableEq α]
 
+omit [DecidableEq α] in
 lemma separated_ne {S T : Finset α} (h : Disjoint S T)
     {x y : α} (hx : x ∈ S) (hy : y ∈ T) : x ≠ y := by
   rintro rfl
@@ -1800,7 +1815,7 @@ lemma complement_of_partition {Q B C : Finset α}
     intro x hxB hxC
     have hx : x ∈ B ∩ C := mem_inter.mpr ⟨hxB, hxC⟩
     rw [hdis] at hx
-    exact not_mem_empty x hx
+    simp at hx
   ext x
   constructor
   · intro hx
@@ -2379,7 +2394,7 @@ theorem allFour_iff_constant (f : Fin 4 → β) :
   · intro h
     exact ⟨(h 1).symm, (h 2).symm, (h 3).symm⟩
 
-/-- Exact classification of the four actual finite index colors.
+/- Exact classification of the four actual finite index colors.
 The forbidden (3,1) pattern is ruled out by NoThreeOne, not assumed away
 as an arithmetic bound. -/
 set_option maxHeartbeats 2400000 in
@@ -2400,14 +2415,26 @@ theorem four_color_classification (f : Fin 4 → β) (h : NoThreeOne f) :
     unfold pairCount equalPairs
     rw [card_filter, sum_product]
   simp only [count, huniv]
+  clear count huniv
+  have e10 : f 1 = f 0 ↔ f 0 = f 1 := eq_comm
+  have e20 : f 2 = f 0 ↔ f 0 = f 2 := eq_comm
+  have e30 : f 3 = f 0 ↔ f 0 = f 3 := eq_comm
+  have e21 : f 2 = f 1 ↔ f 1 = f 2 := eq_comm
+  have e31 : f 3 = f 1 ↔ f 1 = f 3 := eq_comm
+  have e32 : f 3 = f 2 ↔ f 2 = f 3 := eq_comm
   rcases h with ⟨h012, h013, h023, h123⟩
   by_cases h01 : f 0 = f 1 <;>
     by_cases h02 : f 0 = f 2 <;>
     by_cases h03 : f 0 = f 3 <;>
     by_cases h12 : f 1 = f 2 <;>
     by_cases h13 : f 1 = f 3 <;>
-    by_cases h23 : f 2 = f 3 <;>
-    simp_all [HasCollision, TwoPairs, AllFour, eq_comm]
+    by_cases h23 : f 2 = f 3
+  all_goals
+    first
+    | solve | simp [HasCollision, TwoPairs, AllFour, e10, e20, e30, e21, e31, e32,
+        h01, h02, h03, h12, h13, h23]
+    | exfalso
+      grind
 
 /-- Sum the exact local classification over any finite family of four-faces.
 All counts are defined by finite color predicates. -/
@@ -3583,7 +3610,7 @@ variable {α β : Type*} [DecidableEq α] [DecidableEq β]
 def colorFiber (s : Finset α) (c : α → β) (r : β) : Finset α :=
   s.filter (fun x => c x = r)
 
-/-- Regroup an actual sum over items by its actual color fibers. -/
+/- Regroup an actual sum over items by its actual color fibers. -/
 omit [DecidableEq α] in
 theorem sum_by_color_fibers (s : Finset α) (c : α → β) (w : β → ℕ) :
     (∑ x ∈ s, w (c x)) =
@@ -3609,7 +3636,8 @@ theorem sum_by_color_fibers (s : Finset α) (c : α → β) (w : β → ℕ) :
         _ = (colorFiber s c r).card * w r := by
           simp only [colorFiber, Finset.sum_const, smul_eq_mul]
 
-/-- Actual fiber sizes partition the item count. -/
+/- Actual fiber sizes partition the item count. -/
+omit [DecidableEq α] in
 theorem sum_colorFiber_card (s : Finset α) (c : α → β) :
     (∑ r ∈ s.image c, (colorFiber s c r).card) = s.card := by
   have h := sum_by_color_fibers s c (fun _ => 1)
