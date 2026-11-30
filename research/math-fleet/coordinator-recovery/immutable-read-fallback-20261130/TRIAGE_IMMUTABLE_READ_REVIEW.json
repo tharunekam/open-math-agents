@@ -1,0 +1,46 @@
+{
+  "status": "PASS_STATIC_RECIPE_REVIEW",
+  "repository": "tharunekam/open-math-agents",
+  "reviewed_at": "2026-11-30T10:36:33.295326+00:00",
+  "helper": {
+    "path": "read_selected_repo_file_at_tree.js",
+    "bytes": 1542,
+    "sha256": "31225aa59ca4c255bdc64b088131917a62a1ce831b279dc08ccd026fe0c09bb2",
+    "git_blob": "a81c7b0a1144d2fbd3a8a16e5b5b6b559e8d9db4"
+  },
+  "reviewer": "github_triage, independent of helper author",
+  "remote_operations": [
+    "Authenticated GET for immutable Git trees in fixed selected repository",
+    "Authenticated same-repository fetch_blob by exact SHA"
+  ],
+  "local_operation": "Immutable-tree cache read/update only",
+  "confirmed": [
+    "Fixed selected repository",
+    "Root tree SHA format and relative path traversal checks",
+    "Exact component selection without recursive subtree scan",
+    "Truncated/missing tree rejection",
+    "Directory-only intermediate entries",
+    "Final type blob and mode 100644; symlink/submodule rejection",
+    "No decoded-content normalization",
+    "No embedded write, lease, compiler, task, prompt, schedule or PR operation"
+  ],
+  "required_caller_contract": [
+    "Fresh selected-repository ref for coordination",
+    "Matching immutable commit and root tree",
+    "Helper-owned immutable-SHA cache only",
+    "Exact raw UTF-8 Git blob hash verification with trusted coordinator",
+    "Fixed approved adapter blob check before eval",
+    "Full original coordinator lease/fence/domain/action checks",
+    "Unchanged expected-head CAS, force=false, timeout reconciliation and exact ownership readback"
+  ],
+  "limitations": [
+    "Helper trusts authenticated connector Git metadata; it does not recompute Git tree objects.",
+    "Helper alone does not bind a root tree to the branch head or verify returned blob bytes; documented caller steps are required.",
+    "Successful fallback reads do not guarantee write API availability.",
+    "Mode 100755 is deliberately unsupported along with every mode other than 100644."
+  ],
+  "functional_tests_run": 0,
+  "remote_writes_performed": false,
+  "runtime_source_modified": false,
+  "private_task_records_or_registry_bodies_included": false
+}

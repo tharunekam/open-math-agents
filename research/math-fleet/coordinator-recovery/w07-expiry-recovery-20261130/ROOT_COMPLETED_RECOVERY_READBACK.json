@@ -1,0 +1,108 @@
+{
+  "repository": "tharunekam/open-math-agents",
+  "scope": "Historical completed expired-w07 recovery only; do not rerun these fenced actions",
+  "acquire": {
+    "repository": "tharunekam/open-math-agents",
+    "commit": "6adecb28e113b52e82823dbe05dac4c73b2bfed2",
+    "observed_head": "6adecb28e113b52e82823dbe05dac4c73b2bfed2",
+    "tree": "4a3ae0b785b26906253fa5a5d9e9f3c84018c405",
+    "blob": "d59df67d35009e88a05a380ce7b272ab68ab64fa",
+    "revision": 543,
+    "worker": {
+      "generation": 6,
+      "lease": {
+        "expires_at": "2026-11-30T12:26:42.765704Z",
+        "heartbeat_at": "2026-11-30T10:56:42.765704Z",
+        "run_id": "w07-expired-recovery-20261130T104300Z-root",
+        "started_at": "2026-11-30T10:56:42.765704Z",
+        "target": null,
+        "worker_generation": 6
+      }
+    },
+    "original_planner_sha256": "d21d46667e89f98fc6fae5f2087e22f2c9a054f23297db30f096148efe0a1af0",
+    "preservation_sha256": "238f393aa1e997262d13384a02fb0c7594a1435c0e684033ffbf64bb64a0547f",
+    "exact": true,
+    "matched_expired_target_lease_cleared": true,
+    "target_evidence_and_assignments_preserved": true
+  },
+  "finish": {
+    "repository": "tharunekam/open-math-agents",
+    "commit": "fff167462f63bd9a7054ad07b81b1e63c147420b",
+    "observed_head": "fff167462f63bd9a7054ad07b81b1e63c147420b",
+    "tree": "6ee39245fcba144a3bba8bf3c56beb54fe93bef9",
+    "blob": "f167afc21b32a2d48663e723a50bf04a853b6f34",
+    "revision": 544,
+    "worker": {
+      "generation": 6,
+      "lease": null
+    },
+    "original_planner_sha256": "d21d46667e89f98fc6fae5f2087e22f2c9a054f23297db30f096148efe0a1af0",
+    "preservation_sha256": "6b40349a9005d3d3022352afccb4ed9a6a6e577b28ea279ea4be1ad42c8cf5bf",
+    "exact": true,
+    "all_targets_unchanged_on_finish": true,
+    "ready_for_normal_next_acquisition": true
+  },
+  "transport": [
+    {
+      "phase": "acquire",
+      "old_sha256": "7e5aa899abc452d6c13de8b256064fd81cfc5c6a0074e5a22dfd6d2222f4da41",
+      "new_sha256": "0099f12550574d589f5dcc39e9110c62e1c99eb5aac05fa9c21de367e64b8402",
+      "edit_count": 7,
+      "encoded_characters": 1268,
+      "full_content_bytes": 154915,
+      "original_proposed_content_exact": true
+    },
+    {
+      "phase": "finish",
+      "old_sha256": "0099f12550574d589f5dcc39e9110c62e1c99eb5aac05fa9c21de367e64b8402",
+      "new_sha256": "a118bd562068d669ba8f6490b78bffd7d1a057aae35c582de0852855083ee563",
+      "edit_count": 5,
+      "encoded_characters": 844,
+      "full_content_bytes": 154617,
+      "original_proposed_content_exact": true
+    }
+  ],
+  "immediate_execution": {
+    "requested_at": "2026-11-30T10:58:51Z",
+    "execution_mode": "inline prompt returned by service; carry out within this active turn",
+    "worker": "w07",
+    "schedule_changed": false,
+    "new_automation_created": false,
+    "prior_expired_lease_recovered": true,
+    "recovery_acquire_commit": "6adecb28e113b52e82823dbe05dac4c73b2bfed2",
+    "recovery_finish_commit": "fff167462f63bd9a7054ad07b81b1e63c147420b",
+    "task_identifiers_not_published": true
+  },
+  "subsequent_live_owner": {
+    "observation_commit": "4096445ae2962781b006a0fb42cbbeaaf4e483d9",
+    "observed_at": "2026-11-30T11:15:15Z",
+    "worker": {
+      "generation": 7,
+      "lease": {
+        "expires_at": "2026-11-30T12:43:38.008000Z",
+        "heartbeat_at": "2026-11-30T11:13:38.008000Z",
+        "run_id": "w07-proof-continuation-20261130T110457242Z-opio7a4",
+        "started_at": "2026-11-30T11:04:57.242000Z",
+        "target": "Erdos1052.erdos_1052.R2.H2.R2.H1.R2.H1.R3.H2.R47.H1",
+        "worker_generation": 7
+      }
+    },
+    "target": "Erdos1052.erdos_1052.R2.H2.R2.H1.R2.H1.R3.H2.R47.H1",
+    "target_lease": {
+      "expires_at": "2026-11-30T12:43:38.008000Z",
+      "heartbeat_at": "2026-11-30T11:13:38.008000Z",
+      "run_id": "w07-proof-continuation-20261130T110457242Z-opio7a4",
+      "started_at": "2026-11-30T11:04:57.242000Z",
+      "target": "Erdos1052.erdos_1052.R2.H2.R2.H1.R2.H1.R3.H2.R47.H1",
+      "target_generation": 2,
+      "worker": "w07",
+      "worker_generation": 7
+    }
+  },
+  "limitations": [
+    "The self-test is explicitly stale/synthetic and is not a live result.",
+    "The immediate execution service returned an inline prompt; it is being executed in the active turn by the delegated w07 continuation, not asserted to be an independent background run.",
+    "The accepted replay receipt remains bound to source449ed3eb; a different clean publication head requires its own applicable exact-head check.",
+    "This recovery neither changes proof statements nor grants publication or mathematical acceptance."
+  ]
+}
