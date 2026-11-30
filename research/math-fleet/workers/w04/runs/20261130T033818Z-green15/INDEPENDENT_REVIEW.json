@@ -1,0 +1,103 @@
+{
+  "reviewer": "independent verifier subagent, separate from certificate and Lean author",
+  "snapshot": "1802130f1dd8e2b387fb77e9475d80218d2ddf04",
+  "repository": "tharunekam/open-math-agents",
+  "reduction_path": "reductions/Green14.W_3_15.R1.H1.R1.H2.R1.H2.R1.lean",
+  "reduction_git_blob": "3c13ae02855a990d0a05c3d0dac4b8d1aaae58c6",
+  "checker_source": "replay_green14.cpp",
+  "checker_sha256": "6318555c35e54de1d255100f5676e06eb28a3a6aa52f9dc84ed9b441b6ea6038",
+  "certificate_semantics": "A negating coloring extends with 217 red. Forbid every red triple (including a pair ending at 217), and every blue 15-progression. Every tree split considers both colors, units force the sole remaining red point in a 15-progression, and a conflict certifies a blue 15-progression. Third red completions are recomputed as integer AP arithmetic.",
+  "lean_source_assessment": "Independent source review found the induction, extended-board endpoint transfer, gap restrictions and target guard consistent. The compact Lean source evaluates a separate deterministic search; raw native trace replay does not prove elaboration or kernel evaluation of these source bytes.",
+  "packed_data_checks": {
+    "full_row_decode_cases": 1590,
+    "full_point_decode_cases": 218,
+    "pinned_blank_mask_checked": true,
+    "additional_packed_row_counts_per_candidate": 12720
+  },
+  "official_lint_script_git_blob": "914bb07844255fbc60d56444be5cb9542ddf0823",
+  "official_lint_catalog_git_blob": "dfdf3b5d704e110e83e6559721093cfcd7b338d3",
+  "local_lint_scope": "Unmodified base script with the primary catalog, parent reduction chain, extra.json and placeholders.json. Optional secondary and compressed MathOverflow ID indexes were unavailable. Green14.W_3_15 is in the primary catalog and the script reported kind known, type step and the expected target.",
+  "cases": [
+    {
+      "exact_target_id": "Green14.W_3_15.R1.H1.R1.H2.R1.H2.R1.H1",
+      "red_points": [
+        108,
+        112,
+        217
+      ],
+      "blue_points": [
+        109,
+        110,
+        111
+      ],
+      "trace_filename": "trace112.u16",
+      "trace_bytes": 21750822,
+      "trace_sha256": "57ba22b6d775d76e5573af80a37f7a1a8a510e9afa7baac5b1dc6234e82ccb16",
+      "independent_replay_exit": 0,
+      "splits": 2305014,
+      "forced": 6265382,
+      "conflicts": 2305015,
+      "max_depth": 56,
+      "candidate_bytes": 46008,
+      "candidate_git_blob": "0ea17abba4c4db2675dbf2caa16bd24662016ab4",
+      "candidate_sha256": "0c881b18c478a89fb2b340fa9f36695ba3f57f49a533d0137222337e6f976599",
+      "static_lint": {
+        "file": "proofs/Green14.W_3_15.R1.H1.R1.H2.R1.H2.R1.H1.lean",
+        "type": "step",
+        "problem": "Green14.W_3_15.R1.H1.R1.H2.R1.H2.R1.H1",
+        "ok": true,
+        "kind": "known",
+        "polarity": "proof",
+        "theorem": "OMA.solution",
+        "imports": "OMAReductions.R_Green14_W_3_15_R1_H1_R1_H2_R1_H2_R1",
+        "errors": [],
+        "target": "OMA.R_Green14_W_3_15_R1_H1_R1_H2_R1_H2_R1.H1",
+        "prerequisite": "reductions/Green14.W_3_15.R1.H1.R1.H2.R1.H2.R1.lean",
+        "needsReduction": "Green14.W_3_15.R1.H1.R1.H2.R1.H2.R1"
+      },
+      "static_lint_exit": 0
+    },
+    {
+      "exact_target_id": "Green14.W_3_15.R1.H1.R1.H2.R1.H2.R1.H3",
+      "red_points": [
+        108,
+        114,
+        217
+      ],
+      "blue_points": [
+        109,
+        110,
+        111,
+        112,
+        113
+      ],
+      "trace_filename": "trace.u16",
+      "trace_bytes": 13327092,
+      "trace_sha256": "a711def6ad0d27ad9f5c08639fd7a448a1e4f512ee8defdeee2b943606c00974",
+      "independent_replay_exit": 0,
+      "splits": 1459068,
+      "forced": 3745409,
+      "conflicts": 1459069,
+      "max_depth": 52,
+      "candidate_bytes": 46008,
+      "candidate_git_blob": "bfc1395f712b7a11cad29e82fe091e3fc68a91ef",
+      "candidate_sha256": "ae8ccf38ce4b4ad5af97ac3927068cdfb73555c3872d2caf4d514086e20137a9",
+      "static_lint": {
+        "file": "proofs/Green14.W_3_15.R1.H1.R1.H2.R1.H2.R1.H3.lean",
+        "type": "step",
+        "problem": "Green14.W_3_15.R1.H1.R1.H2.R1.H2.R1.H3",
+        "ok": true,
+        "kind": "known",
+        "polarity": "proof",
+        "theorem": "OMA.solution",
+        "imports": "OMAReductions.R_Green14_W_3_15_R1_H1_R1_H2_R1_H2_R1",
+        "errors": [],
+        "target": "OMA.R_Green14_W_3_15_R1_H1_R1_H2_R1_H2_R1.H3",
+        "prerequisite": "reductions/Green14.W_3_15.R1.H1.R1.H2.R1.H2.R1.lean",
+        "needsReduction": "Green14.W_3_15.R1.H1.R1.H2.R1.H2.R1"
+      },
+      "static_lint_exit": 0
+    }
+  ],
+  "hosted_lean_verdict_observed_by_reviewer": false
+}

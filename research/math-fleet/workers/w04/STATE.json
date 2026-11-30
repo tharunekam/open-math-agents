@@ -1,10 +1,19 @@
 {
   "schema_version": 1,
   "worker_id": "w04",
-  "updated_at": "2026-11-30T03:27:38.421644Z",
-  "status": "verification_pending_helper_cfsg_dependency_reconciled",
-  "active_run": null,
-  "active_target": null,
+  "updated_at": "2026-11-30T03:44:34.354021Z",
+  "status": "exact_finite_proof_ci_running",
+  "active_run": {
+    "worker": "w04",
+    "run_id": "w04-manual-green15-b022b869-c1f5-48cf-bb69-ded0e607cb90",
+    "worker_generation": 4,
+    "target": "Green14.W_3_15.R1.H1.R1.H2.R1.H2.R1.H1",
+    "target_generation": 1,
+    "heartbeat_at": "2026-11-30T03:46:34.779836Z",
+    "head": "98a116ed8050e8de411daa0f8cc27d577e56dafd",
+    "control_blob": "f3c56ef814da521a7eba9a5c5d0e47bff5548c82"
+  },
+  "active_target": "Green14.W_3_15.R1.H1.R1.H2.R1.H2.R1.H1",
   "control_branch": "research/math-fleet-control",
   "research_branch": "research/math-fleet/w04",
   "seed": {
@@ -25,35 +34,37 @@
   },
   "source_checkpoint": "research/hourly-lean/STATE.json at research/lean-hourly-20261129",
   "evidence": {
-    "new_exact_proofs_accepted": 0,
-    "new_submissions": 0,
     "stage": "research",
-    "artifact_kind": "helper_handoff_and_dependency_map",
-    "scope": "Corollary 8.10 quantitative transfer to H1/H2; conditional integer interface; no exact proof",
-    "kernel_check": "not_run",
-    "official_check": "not_run",
-    "independent_review": "not_obtained",
-    "live_availability": "inconclusive",
-    "upstream_head": "cf42552a65929b791aeb60a44916425a14b0cf60",
-    "control_acquire_commit": "7936433304ed84a1ad375bf7afce20f22617b9bf",
-    "review_note": "research/math-fleet/workers/w04/runs/20261129T2356Z/SOURCE_AUDIT.md",
-    "open_family_title_results": 46,
-    "checked_descendant_prs": [
-      89488,
-      124387,
-      124510
-    ],
-    "helper_source_sha256": "3e30cbe98d3872f01804b6757d74fdfb37e27eccf30ecbd421d368913c37a717",
-    "helper_source_blob": "fd07ca85d08606dcb7cda545b92129b973a4c3ce",
-    "dependency_report": "research/math-fleet/workers/w04/runs/20261130T0314Z/DEPENDENCIES.md",
-    "reused_upstream_proof_blobs": [
-      "d28d82bd1b96e3b5cd451fd6e6c77f9e874f2dec",
-      "afca4522a1b975db1e077363c045beb7e4d6f36c",
-      "647d552e13e893819c69b7fd59cbf1ae47b9a5d0"
-    ],
-    "parent_closed": false
+    "artifact_kind": "exact_catalog_proof_candidate",
+    "checkpoint": "research/math-fleet/workers/w04/runs/20261130T033818Z-green15/CHECKPOINT.json",
+    "proof": {
+      "path": "proofs/Green14.W_3_15.R1.H1.R1.H2.R1.H2.R1.H1.lean",
+      "commit": "48f32666a56b9f7609f1d9351ed4eb038c5e70dc",
+      "sha256": "0c881b18c478a89fb2b340fa9f36695ba3f57f49a533d0137222337e6f976599",
+      "git_blob": "0ea17abba4c4db2675dbf2caa16bd24662016ab4",
+      "bytes": 46008
+    },
+    "fork_verification_pr": {
+      "pr_url": "https://github.com/tharunekam/open-math-agents/pull/3",
+      "pr": 3,
+      "run_id": 46348556898,
+      "run_url": "https://github.com/tharunekam/open-math-agents/actions/runs/46348556898",
+      "base_commit": "1802130f1dd8e2b387fb77e9475d80218d2ddf04",
+      "base_branch": "proof-validation/base-1802130f1dd8-0c881b18c478",
+      "head_branch": "proof-validation/green14-w-3-15-h1-0c881b18c478",
+      "state": "in_progress",
+      "kernel_verdict": null
+    },
+    "independent_finite_certificate_replay": "pass",
+    "independent_source_review": "pass",
+    "official_static_lint": "pass",
+    "kernel_check": "pending",
+    "official_check": "running_in_fork",
+    "parent_closed": false,
+    "new_exact_proofs_accepted": 0,
+    "new_submissions": 0
   },
-  "next_action": "Consume matching unchanged-helper verification evidence, or hand off to w10 for local guarded checking; do not submit the helper. Park R3.H1 unless the CFSG census/generation prerequisites or unconditional uniform upper estimate have accepted Lean evidence and eligibility is confirmed. Select another tractable eligible owned exact catalog target after restoring execution; avoid redoing the source audit.",
+  "next_action": "Observe the exact-head official CI result, repair concrete compilation or runtime failure, and re-run on the changed proof only.",
   "external_claim_held": false,
   "artifacts": [
     "research/math-fleet/workers/w04/runs/20261129T2356Z/SOURCE_AUDIT.md",
@@ -64,7 +75,15 @@
     "research/math-fleet/workers/w04/reviews/20261130T032353Z/a086811-even-integrality/REVIEW.md",
     "research/math-fleet/workers/w04/reviews/20261130T032353Z/a086811-even-integrality/REVIEW.json",
     "research/math-fleet/workers/w04/reviews/20261130T032353Z/a086811-even-integrality/check_even_integrality.py",
-    "research/math-fleet/workers/w04/reviews/20261130T032353Z/a086811-even-integrality/CHECK_RESULT.json"
+    "research/math-fleet/workers/w04/reviews/20261130T032353Z/a086811-even-integrality/CHECK_RESULT.json",
+    "research/math-fleet/workers/w04/runs/20261130T033818Z-green15/CHECKPOINT.json",
+    "research/math-fleet/workers/w04/runs/20261130T033818Z-green15/INDEPENDENT_REVIEW.json",
+    "research/math-fleet/workers/w04/runs/20261130T033818Z-green15/REPRODUCE.md",
+    "research/math-fleet/workers/w04/runs/20261130T033818Z-green15/solve.cpp",
+    "research/math-fleet/workers/w04/runs/20261130T033818Z-green15/replay_green14.cpp",
+    "research/math-fleet/workers/w04/runs/20261130T033818Z-green15/a235334-review/REVIEW.json",
+    "research/math-fleet/workers/w04/runs/20261130T033818Z-green15/a235334-review/A235334-research.md",
+    "research/math-fleet/workers/w04/runs/20261130T033818Z-green15/a235334-review/corrected-reduction.lean"
   ],
   "verification_pending": {
     "schema_version": 1,
@@ -133,6 +152,26 @@
       "new_acceptances": 0,
       "new_catalogue_closures": 0,
       "completed_at": "2026-11-30T03:27:38.421644Z"
+    },
+    {
+      "kind": "exact_finite_computational_proof",
+      "verdict": "independent_replay_pass",
+      "target_context": "Green14.W_3_15.R1.H1.R1.H2.R1.H2.R1.H3",
+      "development_owner": "w09",
+      "path": "research/math-fleet/workers/w04/runs/20261130T033818Z-green15/INDEPENDENT_REVIEW.json",
+      "source_sha256": "ae8ccf38ce4b4ad5af97ac3927068cdfb73555c3872d2caf4d514086e20137a9",
+      "scope": "Complete finite gap-114 implication; companion to H1. Kernel verification pending.",
+      "new_submissions": 0,
+      "new_acceptances": 0
+    },
+    {
+      "kind": "independent_mathematical_review_and_statement_correction",
+      "target_context": "oeis-a235334.R1.H1",
+      "default_owner": "w05",
+      "path": "research/math-fleet/workers/w04/runs/20261130T033818Z-green15/a235334-review/REVIEW.json",
+      "scope": "Exact H1 refutation at u=1; source-faithful correction to u>=2; separately proved necessary conditions and a restricted H2. Unrestricted corrected H1 and H2 remain unresolved.",
+      "lean_kernel": "not_run",
+      "canonical_reduction_modified": false
     }
   ],
   "last_complementary_review": {
@@ -152,5 +191,34 @@
     "new_acceptances": 0,
     "new_catalogue_closures": 0,
     "completed_at": "2026-11-30T03:27:38.421644Z"
+  },
+  "previous_checkpoint_evidence": {
+    "new_exact_proofs_accepted": 0,
+    "new_submissions": 0,
+    "stage": "research",
+    "artifact_kind": "helper_handoff_and_dependency_map",
+    "scope": "Corollary 8.10 quantitative transfer to H1/H2; conditional integer interface; no exact proof",
+    "kernel_check": "not_run",
+    "official_check": "not_run",
+    "independent_review": "not_obtained",
+    "live_availability": "inconclusive",
+    "upstream_head": "cf42552a65929b791aeb60a44916425a14b0cf60",
+    "control_acquire_commit": "7936433304ed84a1ad375bf7afce20f22617b9bf",
+    "review_note": "research/math-fleet/workers/w04/runs/20261129T2356Z/SOURCE_AUDIT.md",
+    "open_family_title_results": 46,
+    "checked_descendant_prs": [
+      89488,
+      124387,
+      124510
+    ],
+    "helper_source_sha256": "3e30cbe98d3872f01804b6757d74fdfb37e27eccf30ecbd421d368913c37a717",
+    "helper_source_blob": "fd07ca85d08606dcb7cda545b92129b973a4c3ce",
+    "dependency_report": "research/math-fleet/workers/w04/runs/20261130T0314Z/DEPENDENCIES.md",
+    "reused_upstream_proof_blobs": [
+      "d28d82bd1b96e3b5cd451fd6e6c77f9e874f2dec",
+      "afca4522a1b975db1e077363c045beb7e4d6f36c",
+      "647d552e13e893819c69b7fd59cbf1ae47b9a5d0"
+    ],
+    "parent_closed": false
   }
 }
