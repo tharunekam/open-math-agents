@@ -1,0 +1,57 @@
+{
+  "status": "pass",
+  "checks_passed": 34,
+  "checks": [
+    "original_zip_matches_github_digest",
+    "original_zip_size",
+    "exact_artifact_members",
+    "extracted_verdict.json",
+    "extracted_pr.txt",
+    "artifact_pr_number",
+    "verdict_file",
+    "verdict_type",
+    "verdict_problem",
+    "verdict_ok",
+    "verdict_polarity",
+    "verdict_theorem",
+    "verdict_imports",
+    "verdict_errors",
+    "verdict_target",
+    "verdict_prerequisite",
+    "verdict_verdict",
+    "actual_single_axiom_report",
+    "proof_sha256",
+    "same_source_blob_at_head_and_runtime_merge",
+    "run_and_artifact_identify_same_head",
+    "run_and_artifact_identify_same_run",
+    "run_success",
+    "job_success",
+    "all_recorded_steps_succeeded",
+    "runtime_merge_changes_only_exact_proof",
+    "frozen_check.sh",
+    "frozen_lint.py",
+    "frozen_check-proof.yml",
+    "checker_appends_root_qualified_guard",
+    "proof_contains_no_forged_print_command",
+    "runtime_merge_logged",
+    "formal_conjectures_pin_logged",
+    "acceptance_logged"
+  ],
+  "target": "oeis-a303543.R1.H1",
+  "source_sha256": "d7ba19286c061a51e5ef22f2a5d39023e72de7ec9dd1810bfadb2e23435dead5",
+  "actual_axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "expected_guard_reconstructed_from_frozen_checker": "example : _root_.OMA.R_oeis_a303543_R1.H1 := _root_.OMA.solution",
+  "evidence_limits": {
+    "normal_artifact_contains": [
+      "verdict.json",
+      "pr.txt"
+    ],
+    "runtime_compiled_source_archived": false,
+    "guard_reconstructed_from_frozen_checker": true,
+    "full_parent_solved": false
+  }
+}

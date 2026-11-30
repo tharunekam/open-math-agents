@@ -1,0 +1,158 @@
+{
+  "repository": "tharunekam/open-math-agents",
+  "target": "oeis-a303543.R1.H1",
+  "proof_path": "proofs/oeis-a303543.R1.H1.lean",
+  "head_sha": "bc6e24c9da95c40cd1653fab57a2726c878b015e",
+  "base_sha": "9b070864d45f608dd5f3a25c4c9df7e217fbebbe",
+  "workflow_merge_sha": "e9a87cd67e4074576da355fd6156c66d70654c25",
+  "proof_sha256": "d7ba19286c061a51e5ef22f2a5d39023e72de7ec9dd1810bfadb2e23435dead5",
+  "proof_git_blob": "8cc64ba264829e65469624e8b5dd7094ba849a9f",
+  "merge_proof_git_blob": "8cc64ba264829e65469624e8b5dd7094ba849a9f",
+  "run": {
+    "id": 46373856024,
+    "head_sha": "bc6e24c9da95c40cd1653fab57a2726c878b015e",
+    "status": "completed",
+    "conclusion": "success",
+    "event": "pull_request",
+    "html_url": "https://github.com/tharunekam/open-math-agents/actions/runs/46373856024"
+  },
+  "job": {
+    "id": 141696689312,
+    "status": "completed",
+    "conclusion": "success",
+    "steps": [
+      {
+        "name": "Set up job",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 1
+      },
+      {
+        "name": "Run actions/checkout@v4",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 2
+      },
+      {
+        "name": "Exactly one new file under proofs/, reductions/ or statements/",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 3
+      },
+      {
+        "name": "Already on main? (a duplicate is turned away before minutes of compiling)",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 4
+      },
+      {
+        "name": "Lint (before anything compiles)",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 5
+      },
+      {
+        "name": "Pinned formal-conjectures",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 6
+      },
+      {
+        "name": "Run actions/cache/restore@v4",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 7
+      },
+      {
+        "name": "Lean toolchain and Mathlib cache",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 8
+      },
+      {
+        "name": "Compile and audit axioms",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 9
+      },
+      {
+        "name": "Record PR number",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 10
+      },
+      {
+        "name": "Run actions/upload-artifact@v4",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 11
+      },
+      {
+        "name": "Fail unless accepted",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 12
+      },
+      {
+        "name": "Post Run actions/checkout@v4",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 24
+      },
+      {
+        "name": "Complete job",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 25
+      }
+    ]
+  },
+  "artifact": {
+    "id": 15354954724,
+    "name": "verdict",
+    "size_in_bytes": 524,
+    "digest": "sha256:ff2d782c213c4ee0d58ff097b1a77a38e1f028fc0fb3f55c68d763d7d0999d99",
+    "head_sha": "bc6e24c9da95c40cd1653fab57a2726c878b015e",
+    "run_id": 46373856024
+  },
+  "comparison": {
+    "repository_full_name": "tharunekam/open-math-agents",
+    "base": "9b070864d45f608dd5f3a25c4c9df7e217fbebbe",
+    "head": "e9a87cd67e4074576da355fd6156c66d70654c25",
+    "status": "ahead",
+    "ahead_by": 2,
+    "behind_by": 0,
+    "total_commits": 2,
+    "too_large": null,
+    "base_commit": {
+      "sha": "9b070864d45f608dd5f3a25c4c9df7e217fbebbe",
+      "url": "https://api.github.com/repos/tharunekam/open-math-agents/commits/9b070864d45f608dd5f3a25c4c9df7e217fbebbe",
+      "html_url": "https://github.com/tharunekam/open-math-agents/commit/9b070864d45f608dd5f3a25c4c9df7e217fbebbe"
+    },
+    "merge_base_commit": {
+      "sha": "9b070864d45f608dd5f3a25c4c9df7e217fbebbe",
+      "url": "https://api.github.com/repos/tharunekam/open-math-agents/commits/9b070864d45f608dd5f3a25c4c9df7e217fbebbe",
+      "html_url": "https://github.com/tharunekam/open-math-agents/commit/9b070864d45f608dd5f3a25c4c9df7e217fbebbe"
+    },
+    "files": [
+      {
+        "filename": "proofs/oeis-a303543.R1.H1.lean",
+        "status": "added",
+        "additions": 317,
+        "deletions": 0,
+        "changes": 317,
+        "previous_filename": null
+      }
+    ]
+  },
+  "formal_conjectures_pin_from_job_log": "9097e2f90e66d2f6244209cb1c07f7120d17ec53",
+  "evidence_limits": {
+    "normal_artifact_contains": [
+      "verdict.json",
+      "pr.txt"
+    ],
+    "runtime_compiled_source_archived": false,
+    "guard_reconstructed_from_frozen_checker": true,
+    "full_parent_solved": false
+  }
+}
