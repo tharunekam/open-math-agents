@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "worker_id": "w06",
-  "updated_at": "2026-11-30T05:11:43.439598+00:00",
+  "updated_at": "2026-11-30T05:23:26.522274+00:00",
   "status": "nineteen_reviewed_helper_declarations_ready_for_kernel_pipeline",
   "active_run": "w06-complementary-lean-7cf1dcf2-f795-4b3e-bd68-1c5966f2a8e2",
   "active_target": null,
@@ -52,7 +52,7 @@
       "finite_crt_not_global_witness": true
     }
   },
-  "next_action": "Observe run46357744652 for the exact repaired potential/incidence and first cut/budget batch. Independent source reviews are complete; kernel results remain pending. Retain nine successful uniform/CRT declarations from the first run. Continue source-specific H2 credit and finite-relation bridges while preserving guards and the active worker fences.",
+  "next_action": "Continue the exact H2 assembly with independently reviewed leaf tokens, history updates, matching damage, across-host credits, finite factor cuts and eventual parameter choices. Pin bounded new source batches and inspect actual kernel evidence; preserve the28 checked declaration identities. Full H2, parent conjectures and catalog acceptance remain unproved by this run.",
   "last_run": {
     "run_id": "w06-review-221cf78b-b4dc-4810-8f88-155ef6185a83",
     "worker_generation": 2,
@@ -174,14 +174,16 @@
     "repository_scope": "tharunekam/open-math-agents only; public pinned compiler dependencies",
     "kind": "complementary_lean_helper_formalization",
     "subagent_effort": "ultra",
-    "new_lean_checks": 4,
+    "new_lean_checks": 8,
     "new_catalog_acceptances": 0,
     "new_parent_conjectures_solved": 0,
-    "source_review": "First-run uniform4/CRT5 kernel checked; potential6/incidence4 compiler-guided repairs independently reviewed; cuts5/budget4 independently reviewed and first compile pending.",
+    "source_review": "All28 requested declarations in the first six helper families now kernel checked; independent exact-artifact audits complete.",
     "new_helper_declaration_candidates": 28,
-    "actual_compiled_helper_modules": 4,
-    "new_kernel_checked_declarations": 9,
-    "last_verification_run_id": 46357744652
+    "actual_compiled_helper_modules": 8,
+    "new_kernel_checked_declarations": 28,
+    "last_verification_run_id": 46357744652,
+    "paired_clean_axiom_reports": 56,
+    "kernel_index": "research/math-fleet/workers/w06/runs/20261130T040719Z/KERNEL_INDEX.json"
   },
   "pending_verification": {
     "crt_progression_obstruction": {
@@ -226,10 +228,12 @@
       "kernel_status": "not_run",
       "parent_closed": false,
       "request": "research/math-fleet/workers/w06/runs/20261130T040719Z/VERIFIER_REQUEST_BATCH.json",
-      "status": "queued_for_actual_compiler",
+      "status": "kernel_checked",
       "rejected_run_id": 46356373035,
       "guards_unchanged": true,
-      "run_id": 46357744652
+      "run_id": 46357744652,
+      "evidence_directory": "research/math-fleet/workers/w06/runs/20261130T040719Z/evidence/46357744652",
+      "do_not_repeat_unchanged_source": true
     },
     "finite-crt": {
       "source": "research/math-fleet/workers/w06/runs/20261130T040719Z/finite-crt/verifier-input/source.lean",
@@ -258,10 +262,12 @@
       "kernel_status": "not_run",
       "parent_closed": false,
       "request": "research/math-fleet/workers/w06/runs/20261130T040719Z/VERIFIER_REQUEST_BATCH.json",
-      "status": "queued_for_actual_compiler",
+      "status": "kernel_checked",
       "rejected_run_id": 46356373035,
       "guards_unchanged": true,
-      "run_id": 46357744652
+      "run_id": 46357744652,
+      "evidence_directory": "research/math-fleet/workers/w06/runs/20261130T040719Z/evidence/46357744652",
+      "do_not_repeat_unchanged_source": true
     },
     "reviewed_helper_batch": {
       "request": "research/math-fleet/workers/w06/helper-verifier/request.json",
@@ -290,21 +296,25 @@
       "independent_artifact_audit": "passed_exact_nine_source_declarations_eighteen_axiom_reports_with_two_rejected_modules_preserved"
     },
     "variance-cuts": {
-      "status": "queued_for_actual_compiler",
+      "status": "kernel_checked",
       "directory": "research/math-fleet/workers/w06/runs/20261130T040719Z/variance-cuts",
       "named_declarations": 5,
       "run_id": 46357744652,
-      "source_commit": "c2ecb1d3aa578007613629f8b3155974963de942"
+      "source_commit": "c2ecb1d3aa578007613629f8b3155974963de942",
+      "evidence_directory": "research/math-fleet/workers/w06/runs/20261130T040719Z/evidence/46357744652",
+      "do_not_repeat_unchanged_source": true
     },
     "h2-budget": {
-      "status": "queued_for_actual_compiler",
+      "status": "kernel_checked",
       "directory": "research/math-fleet/workers/w06/runs/20261130T040719Z/h2-budget",
       "named_declarations": 4,
       "run_id": 46357744652,
-      "source_commit": "c2ecb1d3aa578007613629f8b3155974963de942"
+      "source_commit": "c2ecb1d3aa578007613629f8b3155974963de942",
+      "evidence_directory": "research/math-fleet/workers/w06/runs/20261130T040719Z/evidence/46357744652",
+      "do_not_repeat_unchanged_source": true
     },
     "round2": {
-      "status": "submitted_actual_verification_pending",
+      "status": "kernel_checked",
       "execution_owner": "w06 current lease",
       "request_id": "w06-repairs-and-h2-bridges-c2ecb1d3aa57",
       "execution_commit": "64edc176203c540b494756f3ac89ca6fbed96fe8",
@@ -339,7 +349,15 @@
         }
       ],
       "declarations": 19,
-      "do_not_duplicate": true
+      "do_not_duplicate": true,
+      "verdict": "kernel_checked",
+      "compiler_modules": 4,
+      "kernel_checked_declarations": 19,
+      "paired_axiom_reports": 38,
+      "evidence_directory": "research/math-fleet/workers/w06/runs/20261130T040719Z/evidence/46357744652",
+      "artifact_id": 15349591060,
+      "artifact_zip_sha256": "2d6377e412c20878bd3b49a18b1c5910b6b84b92922c6b0650daf783a82001ed",
+      "independent_artifact_audit": "passed_exact_inputs_assemblies_runtime_exits_and_all_reports"
     }
   },
   "main_subchat_handoff": "research/math-fleet/workers/w06/runs/20261130T040719Z/REQUEST_TO_W10.md",
