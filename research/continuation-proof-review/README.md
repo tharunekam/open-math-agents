@@ -1,6 +1,6 @@
 # Continuing exact proof work
 
-This isolated branch checks concrete next candidates and a Green14 optimization.
+This isolated branch records exact finite proofs and a completed Green14 optimization experiment.
 It does not create target claims, change fleet leases, submit normal proof PRs, or
 alter the official checker. Results must be read from the actual completed run.
 
@@ -16,16 +16,19 @@ The two files in `finite/` implement the registered H1 statements:
 The unbounded H2 statements and parent conjectures are separate obligations.
 `run_finite.py` binds exact source, reduction, statement, checker, linter and runtime
 identities, then runs the unchanged `tools/check.sh`. Acceptance requires its actual
-exact-target verdict and allowed-axiom report. The branch initially contains
-independently reviewed source; the workflow supplies the compiler result.
+exact-target verdict and allowed-axiom report. The original check is run [46373481396](https://github.com/tharunekam/open-math-agents/actions/runs/46373481396), at exact head `29295efc39dfda3a54f5508f48629fef2c1f7b51`. A276825 was accepted in 22.668 seconds with only the three standard permitted axioms. A387940 was rejected because the original semiprime `decide` terms had no synthesized `Decidable (Nat.IsSemiprime k)` instance.
 
-Reproduce the independent literal-witness review from a checkout with:
+The current A387940 source changes only those 300 semiprime fields. Each uses `Nat.Prime.mul_isAlmostPrime_two` with the existing two literal prime factors and two kernel-decided primality proofs. Its source SHA256 is `f0f1d74bd6ecb8f352fc8962c57ef871d36dd6e95881cc6230d73f76afb60bed`. All witnesses, Squarefree fields, square identities, theorem type and bounds remain unchanged. The repaired source requires its own actual checker result. The current workflow runs only this failed obligation; it does not rerun accepted A276825 or the completed cache comparison.
+
+Reproduce the independent narrow repair audit, including all 300 literal prime products and square identities, with:
 
 ```bash
-python3 research/continuation-proof-review/finite/review_proof_sources.py --proof-dir research/continuation-proof-review/finite
+python3 research/continuation-proof-review/finite/repair/audit.py
 ```
 
-## Green14 cached convolution pilot
+The original `review_proof_sources.py` and `PROOF_SOURCE_REVIEW.json` are historical records of the first source pair. Their exact original proof bytes remain available at commit `29295efc39dfda3a54f5508f48629fef2c1f7b51`. That original script is intentionally frozen to those hashes.
+
+## Completed Green14 cached convolution pilot
 
 The `cache/` pair compares the authenticated cut82 diagnostic with a 251-byte
 algorithm change. It caches the convolution used to select a candidate progression;
@@ -34,8 +37,8 @@ raw-action validity checks, closure proofs, endpoint, options and type guards ar
 unchanged. The independent source review gives the algebraic invariant and checks
 the original sources can be recovered exactly by reversing the edits.
 
-The job builds the original registered reduction chain after clearing only its
-generated object namespaces. It then compiles baseline and candidate in separate
+The completed job built the original registered reduction chain after clearing only its
+generated object namespaces. It then compiled baseline and candidate in separate
 processes on the same hosted machine, each with a 300-second cap and the same
 Lean flags. Each must produce four complete, correctly named allowed-axiom reports.
 Actual source, log, resource, runtime, and object fingerprints are retained.
@@ -45,4 +48,6 @@ cut82 fact. Its `CutEvidence` parameter remains explicit. The already completed
 215-cut modular certificate is separate. Runtime improvement, if observed in this
 pair, does not establish a whole-target speedup or ordinary publication acceptance.
 
-Both jobs use read-only tokens and do not save or overwrite the shared cache.
+The actual paired result was 23.871 seconds / 9,951,576 KiB for baseline and 23.467 seconds / 9,958,620 KiB for the cache candidate. Both exact checks passed. A single 0.404-second difference does not establish a repeatable performance benefit, and peak memory increased slightly. No larger cache benchmark is planned from this result; the original four-bit implementation remains the publication preference.
+
+All jobs use read-only tokens and do not save or overwrite the shared cache.

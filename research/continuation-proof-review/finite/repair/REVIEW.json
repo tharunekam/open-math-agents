@@ -1,0 +1,58 @@
+{
+  "schema": "independent-a387940-semiprime-repair-review-v1",
+  "decision": "PASS_SOURCE_AND_ALL_300_WITNESSES_FOR_HOSTED_RECHECK",
+  "exact_target": "OMA.R_oeis_a387940_R1.H1",
+  "original_rejected_run": 46373481396,
+  "original_rejected_head": "29295efc39dfda3a54f5508f48629fef2c1f7b51",
+  "original_sha256": "1650e9ca73822282b2dde5ec5428e9ad7aee28a52f4abfb814a5d53020b037fa",
+  "repaired_sha256": "f0f1d74bd6ecb8f352fc8962c57ef871d36dd6e95881cc6230d73f76afb60bed",
+  "repaired_bytes": 48482,
+  "independently_checked_cases": 300,
+  "range": {
+    "first": 1,
+    "last": 300,
+    "inclusive": true
+  },
+  "all_original_k_and_m_witnesses_unchanged": true,
+  "all_distinct_prime_pairs_trial_division_checked": true,
+  "all_product_equalities_checked": true,
+  "all_squarefree_properties_independently_checked": true,
+  "all_n_squared_plus_k_equals_m_squared_checked": true,
+  "only_semiprime_fields_changed": true,
+  "unchanged_header_import_target_options_domain_squarefree_and_square_fields": true,
+  "exact_repair_count": 300,
+  "first_case": {
+    "n": 1,
+    "k": 15,
+    "p": 3,
+    "q": 5,
+    "m": 4
+  },
+  "last_case": {
+    "n": 300,
+    "k": 4249,
+    "p": 7,
+    "q": 607,
+    "m": 307
+  },
+  "max_prime": 607,
+  "max_k": 17453,
+  "pinned_primary_source": {
+    "repository": "leanprover-community/mathlib4",
+    "commit": "0df444a360eaa60ab8c11dca51a86af692955474",
+    "path": "Mathlib/NumberTheory/AlmostPrime.lean",
+    "git_blob": "0d6e654eed48fb6481c4d60de1fa5c09bd4fea26",
+    "sha256": "f06b49c6326bb45f84ed1b00f3591c0300c6837eecfc918b9495278a918f7249",
+    "bytes": 3162,
+    "url": "https://github.com/leanprover-community/mathlib4/blob/0df444a360eaa60ab8c11dca51a86af692955474/Mathlib/NumberTheory/AlmostPrime.lean"
+  },
+  "lemma_semantics": "Nat.Prime.mul_isAlmostPrime_two takes the two actual prime proofs and proves IsAlmostPrime 2 (p*q). IsSemiprime is its definitional abbreviation; all literal p*q products equal the unchanged k. The separate Squarefree field still excludes repeated prime factors.",
+  "boundary_scope": "n=0 is vacuous because H1 includes 1 <= n. The introduced lower and upper bounds give exactly 1 through 300 to interval_cases. No existence for n>300 and no minimality of k is claimed.",
+  "a276825_unchanged_sha256": "ceed66c316ecdde85c3bee7f6c17236c50c9d8da95a5d2cce80dd411cb2c9541",
+  "lean_compilation_performed_by_this_review": false,
+  "repaired_source_kernel_accepted": false,
+  "normal_pr_acceptance": false,
+  "parent_proved": false,
+  "next_gate": "Run the unchanged official checker on exactly the repaired SHA256. The original rejection remains a rejection; this source/arithmetic review does not supersede a kernel verdict.",
+  "remote_mutations": false
+}
