@@ -1,0 +1,127 @@
+{
+  "status": "independently_verified_exact_finite_cover_gain",
+  "files": [
+    {
+      "filename": "repository_witness_22.json",
+      "bytes": 3099,
+      "sha256": "2847e56986c36f86cd714001d418fd760db60e472c6e9f04b678bddee306d22b",
+      "git_blob": "fd32c37c435b28f8ea52cbf240649e74e5f2f4bc"
+    },
+    {
+      "filename": "witness22_cover_optimum_certificate.json",
+      "bytes": 18909,
+      "sha256": "0e8b27be7b8bd4b3960395311de98143e55594a46e322a6346321ffe4b0cd46b",
+      "git_blob": "676482c41c57d1aab03a944f183096fb1a892d48"
+    },
+    {
+      "filename": "WITNESS23_EXACT_COVER_GAIN.md",
+      "bytes": 6832,
+      "sha256": "6b6f983fcc30909e2469c93101f94299cb322d10056ce3efc38e6d2f62d59e82",
+      "git_blob": "949f8bbce4ba7f0e615942e19574a0a18f1ea108"
+    },
+    {
+      "filename": "witness23_cover_optimum_certificate.json",
+      "bytes": 26771,
+      "sha256": "1bad371b3705f44b8d47377657bce83cdba865fd1b12d6ea841e7d8836c2bd4c",
+      "git_blob": "a2f8a68b748a4ecb6649abf6c2b74ad740d172bf"
+    },
+    {
+      "filename": "verify_witness23_cover_optimum.py",
+      "bytes": 5518,
+      "sha256": "52d76683b027e62b77b169986232842828f7be4e79ffb90fa5395007a6f8432a",
+      "git_blob": "91dd69d98ff13a323157a0dc4f26984593342ef6"
+    },
+    {
+      "filename": "verify_witness23_independent_review.py",
+      "bytes": 10119,
+      "sha256": "17f9bf5b7055badc733877908da253e9fc6345eaac46b89b599049ebcef18f38",
+      "git_blob": "471feb05ee28f1521464db5f210c35d9464efb7f"
+    },
+    {
+      "filename": "witness23_independent_coloring.cpp",
+      "bytes": 4521,
+      "sha256": "602c23fdfa5739368a95a8ddacedad97d2f5fdf84fe417d3e91e809285cec1fc",
+      "git_blob": "06a39cadbc219a84f7a8ccea330f107af41686ed"
+    }
+  ],
+  "baseline22": {
+    "vertices": 22,
+    "edges": 70,
+    "triangle_free": true,
+    "independent_subsets": 2995,
+    "maximal_independent_sets": 81,
+    "proper_requirement_rows": 22,
+    "supports_pairwise_disjoint": true,
+    "all_independent_subsets_checked_directly": true,
+    "maximum_requirements_met_by_one_independent_set": 1,
+    "cover_lower_bound": 22
+  },
+  "modified23": {
+    "vertices": 23,
+    "edges": 72,
+    "triangle_free": true,
+    "independent_subsets": 4953,
+    "maximal_independent_sets": 87,
+    "proper_requirement_rows": 20,
+    "supports_pairwise_disjoint": true,
+    "all_independent_subsets_checked_directly": true,
+    "maximum_requirements_met_by_one_independent_set": 1,
+    "cover_lower_bound": 20
+  },
+  "independent_searches": [
+    {
+      "vertices": 22,
+      "edges": 70,
+      "palette": 4,
+      "fixed_vertex": 21,
+      "colorable": false,
+      "nodes": 1390,
+      "contradictions": 702,
+      "complete": true,
+      "resource_cutoff": false,
+      "unused_color_symmetry_pruning": false,
+      "elapsed_seconds": 0.0038132990011945367
+    },
+    {
+      "vertices": 44,
+      "edges": 232,
+      "palette": 5,
+      "fixed_vertex": 43,
+      "colorable": false,
+      "nodes": 4353737,
+      "contradictions": 2184048,
+      "complete": true,
+      "resource_cutoff": false,
+      "unused_color_symmetry_pruning": false,
+      "elapsed_seconds": 1.7343378639998264
+    }
+  ],
+  "search_completeness_argument": [
+    "One specified vertex is fixed to color zero; any coloring can be permuted to satisfy this.",
+    "Singleton domains are forced. Removing that color from adjacent unassigned vertices preserves exactly all compatible extensions; an empty domain proves that branch impossible.",
+    "At every branching vertex, every remaining named color is tried. There is no unused-color symmetry pruning, solver import, numerical optimization, node cutoff, or time cutoff.",
+    "Each recursive branch assigns at least one previously unassigned vertex. Every branch is finite, and the search returned false only after every branch failed."
+  ],
+  "baseline_exact_chromatic_number": 5,
+  "modified_exact_chromatic_number": 5,
+  "baseline_exact_tau": 22,
+  "modified_exact_tau": 20,
+  "baseline_tau_upper_reason": "Every old vertex neighborhood is independent and forms the full-neighborhood cover by the accepted general theorem for exact chi=5.",
+  "modified_tau_upper_reason": "The literal twenty-set extension is not five-colorable by the independent complete search, so the accepted exact color-cover criterion makes this actual family a cover.",
+  "modified_tau_lower_reason": "Every one of the4953 independent subsets satisfies at most one of the20 actual proper-coloring/apex requirements; a cover must satisfy all20.",
+  "extension_vertices": 44,
+  "extension_edges": 232,
+  "extension_triangle_free": true,
+  "extension_exact_chromatic_number": 6,
+  "minimum_extension_order_over_baseline22": 45,
+  "minimum_extension_order_over_modified23": 44,
+  "base_vertices_added": 1,
+  "cover_members_saved": 2,
+  "total_vertices_saved": 1,
+  "ordinary_finite_verification_only": true,
+  "specific_instance_lean_verified": false,
+  "global_minimum_order_claimed": false,
+  "novelty_claimed": false,
+  "R2_H2_solved": false,
+  "scope": "Exact fixed-base minima and the specified base-change gain. No lower bound for arbitrary six-chromatic graphs or asymptotic conclusion."
+}

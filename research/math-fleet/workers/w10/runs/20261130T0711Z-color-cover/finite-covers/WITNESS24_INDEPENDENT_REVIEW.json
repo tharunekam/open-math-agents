@@ -1,0 +1,143 @@
+{
+  "status": "independently_verified_exact_two_addition_cover_gain",
+  "files": [
+    {
+      "filename": "repository_witness_22.json",
+      "bytes": 3099,
+      "sha256": "2847e56986c36f86cd714001d418fd760db60e472c6e9f04b678bddee306d22b",
+      "git_blob": "fd32c37c435b28f8ea52cbf240649e74e5f2f4bc"
+    },
+    {
+      "filename": "witness24_cover_optimum_certificate.json",
+      "bytes": 27218,
+      "sha256": "45e83e977a26fd1bc4a0f193211cd26a77f4dd10a533c89c58d6bea1367e28aa",
+      "git_blob": "8425070a1345928589c868487231db509ef3527c"
+    },
+    {
+      "filename": "WITNESS24_TWO_CLASS_COVER_GAIN.md",
+      "bytes": 5714,
+      "sha256": "abb09e0d24f85151db6fedf3ee8428f96c9fb9fb9810b0f87e39c18a44468928",
+      "git_blob": "51d49fbbe67b6ff42c14d01e29ca81f34508829f"
+    },
+    {
+      "filename": "verify_augmented_cover_optimum.py",
+      "bytes": 5696,
+      "sha256": "002677952ce960dff165b21a6420f5d8dd17b181e60780a59814953eab713ed6",
+      "git_blob": "5a59c1c3e2187b3318a5b30afd030d6c13e81bb2"
+    },
+    {
+      "filename": "verify_witness24_independent_review.py",
+      "bytes": 6532,
+      "sha256": "ac8e2399ddcc82fc22d1a0a46a662a332aa0f36882860d154f20f09505139f1d",
+      "git_blob": "4f6bbd82959a4a3747bd39d9b5916d78028a6c83"
+    },
+    {
+      "filename": "verify_witness23_independent_review.py",
+      "bytes": 10119,
+      "sha256": "17f9bf5b7055badc733877908da253e9fc6345eaac46b89b599049ebcef18f38",
+      "git_blob": "471feb05ee28f1521464db5f210c35d9464efb7f"
+    },
+    {
+      "filename": "witness23_independent_coloring.cpp",
+      "bytes": 4521,
+      "sha256": "602c23fdfa5739368a95a8ddacedad97d2f5fdf84fe417d3e91e809285cec1fc",
+      "git_blob": "06a39cadbc219a84f7a8ccea330f107af41686ed"
+    },
+    {
+      "filename": "WITNESS23_INDEPENDENT_REVIEW.json",
+      "bytes": 5158,
+      "sha256": "510bc8e0585e53e36e2b872c2d4e549814c3031a1ba617e8493b60454d278efa",
+      "git_blob": "5df0f492802f6210fef02f359f561c8faa8cb220"
+    }
+  ],
+  "constructor": [
+    {
+      "vertex": 22,
+      "neighbors": [
+        16,
+        17
+      ]
+    },
+    {
+      "vertex": 23,
+      "neighbors": [
+        10,
+        11
+      ]
+    }
+  ],
+  "lower_bound_check": {
+    "vertices": 24,
+    "edges": 74,
+    "triangle_free": true,
+    "independent_subsets": 8962,
+    "maximal_independent_sets": 92,
+    "proper_requirement_rows": 18,
+    "supports_pairwise_disjoint": true,
+    "all_independent_subsets_checked_directly": true,
+    "maximum_requirements_met_by_one_independent_set": 1,
+    "cover_lower_bound": 18
+  },
+  "deleted_classes": [
+    [
+      16,
+      17
+    ],
+    [
+      10,
+      11
+    ]
+  ],
+  "each_deleted_class_independent": true,
+  "deleted_union_independent": false,
+  "edges_within_deleted_union": [
+    [
+      11,
+      16
+    ],
+    [
+      11,
+      17
+    ]
+  ],
+  "upper_family_matches_literal_two_class_rule": true,
+  "upper_family_size": 18,
+  "complete_independent_coloring_search": {
+    "vertices": 43,
+    "edges": 226,
+    "palette": 5,
+    "fixed_vertex": 42,
+    "colorable": false,
+    "nodes": 3179737,
+    "contradictions": 1594344,
+    "complete": true,
+    "resource_cutoff": false,
+    "unused_color_symmetry_pruning": false,
+    "elapsed_seconds": 1.5408463669955381
+  },
+  "base_exact_chromatic_number": 5,
+  "base_chromatic_reason": "The explicit five-coloring extends the independently verified exact-five-chromatic frozen G22, which remains an induced subgraph.",
+  "exact_tau_at_palette5": 18,
+  "lower_reason": "Every one of the8962 independent sets meets at most one of18 actual proper-coloring/apex requirements; all18 must be met by a cover.",
+  "upper_reason": "The actual eighteen-set extension has no five-coloring, so the accepted exact cover criterion makes the family a cover.",
+  "extension_vertices": 43,
+  "extension_edges": 226,
+  "extension_triangle_free": true,
+  "extension_exact_chromatic_number": 6,
+  "explicit_six_coloring_checked_on_every_edge": true,
+  "fixed_base_extension_orders": {
+    "original22": 45,
+    "first_augmentation23": 44,
+    "second_augmentation24": 43
+  },
+  "additional_base_vertices_vs_previous": 1,
+  "cover_members_saved_vs_previous": 2,
+  "total_vertices_saved_vs_previous": 1,
+  "ordinary_finite_verification_only": true,
+  "specific_instance_lean_verified": false,
+  "global_six_chromatic_minimum_claimed": false,
+  "asymptotic_conclusion_claimed": false,
+  "novelty_claimed": false,
+  "R2_H2_solved": false,
+  "scope": "Exact unrestricted independent-cover minimum for this specified two-vertex augmentation. The removed union is not independent; no claim that the single-independent-set obstruction has been contradicted."
+}
