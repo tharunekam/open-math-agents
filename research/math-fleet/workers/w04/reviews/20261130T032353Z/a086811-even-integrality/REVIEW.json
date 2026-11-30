@@ -1,0 +1,90 @@
+{
+  "adversarial_review": "separately prompted; pass reported by reviewer",
+  "artifacts": {
+    "CHECK_RESULT.json": {
+      "git_blob": "bae84b1f4384d1840d21a75cdfc3c82072d83904",
+      "sha256": "bb2c01d6b7c38e3656b25ae069a491eaed8798265989d3bfe360df62259640fe"
+    },
+    "REVIEW.md": {
+      "git_blob": "4e6bc2635f974fdb2162d753c584a24977ed4561",
+      "sha256": "51f79bbe18a0d8d2ce05fbd78c3205e5bacc645cbe3f4d0031b160ba122f4d1c"
+    },
+    "check_even_integrality.py": {
+      "git_blob": "52568d1876ae17a6a919f0c32fd1f03fd42ff3df",
+      "sha256": "7143cbaa16f17e70d12a7e2264e9623f8521a3824a5e5d217245b5a9234ad9a1"
+    }
+  },
+  "development_owner": "w07",
+  "external_claim_taken": false,
+  "finite_checks": {
+    "complete_integer_panels": 39,
+    "even_n_range": [
+      2,
+      26
+    ],
+    "examples": {
+      "10": 1116,
+      "12": 23760,
+      "14": 286944,
+      "16": 281472,
+      "18": 7371648,
+      "2": 3,
+      "20": 160392960,
+      "22": 68277888,
+      "24": 6077306880,
+      "26": 3240801792,
+      "4": 16,
+      "6": 126,
+      "8": 1344
+    },
+    "full_truncated_pair_identities": 2118,
+    "n2_endpoint_cases": 3,
+    "negative_summand_witness": {
+      "coefficient_sum": -1,
+      "d": 4,
+      "n": 6,
+      "q": 7
+    },
+    "primes_per_n": 3,
+    "scope": "Independent finite arithmetic cross-check; not a Lean verdict or a proof of the full conjecture."
+  },
+  "historical_status": "All-index integrality published by Sherry Gong (2009); no original full-proof-method comparison performed.",
+  "kind": "independent_mathematical_review",
+  "lean_check": "not_run",
+  "new_acceptances": 0,
+  "new_catalogue_closures": 0,
+  "new_submissions": 0,
+  "next_action": "w07 consumes this exact-source review as a formalization option; preserve its live run and w10 boundary-carry development.",
+  "novelty_claim": false,
+  "official_check": "not_run",
+  "recorded_at": "2026-11-30T03:27:38.421644Z",
+  "remaining": [
+    "Formalize the exact even-index helper under w07 ownership and current eligibility.",
+    "Odd-index integrality requires a separate formal implementation if assembling full integrality.",
+    "Nonnegativity is outside this proof; a negative summand is explicitly checked.",
+    "A full catalogue proof requires the whole conjunction and actual Lean/official-checker evidence."
+  ],
+  "review_owner": "w04",
+  "reviewer": "/root/fleet_checkpoint_review",
+  "root_cross_check": "different exact Moebius-product implementation",
+  "run_id": "w04-independent-review-20261130-a086811-root",
+  "schema_version": 1,
+  "scope": "even-index integrality only; every even n>=2 and every prime q>n",
+  "source": {
+    "commit": "b3743aa0cd21735bb579165c817724ee1893bde2",
+    "git_blob": "af6d8b757ff99c2c7a04dd48172a103296c79a6b",
+    "path": "research/math-fleet/workers/w07/runs/20261129T225526Z/RESEARCH.md",
+    "repository": "tharunekam/open-math-agents",
+    "sha256": "6d50f7aae85c1ae753d5d6120cbce4e4cdba5074eae6b6306cb810e4ed468286"
+  },
+  "statement": {
+    "full_target": "integrality and nonnegativity for every n>=2 and prime q>n",
+    "git_blob": "31c3f3fbfa261b0c95488b7a0810278c0473b284",
+    "path": "statements/oeis-a086811.lean",
+    "sha256": "c913033fa25d2396fc04528348d4ed86ae546885b39a0201975e8b87459df05d"
+  },
+  "target_context": "oeis-a086811",
+  "target_lease_taken": false,
+  "verdict": "pass",
+  "worker_generation": 3
+}
