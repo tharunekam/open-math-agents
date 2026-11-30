@@ -1,0 +1,239 @@
+namespace MathFleetColorCoverAudit
+
+universe u_guard v_guard w_guard
+
+theorem coloring_exists_iff
+    {V : Type u_guard} {J : Type v_guard}
+    (G : _root_.SimpleGraph V) (I : J → _root_.Set V) (α : Type w_guard) :
+    _root_.Nonempty ((_root_.MathFleetColorCover.extension G I).Coloring α) ↔
+      ∃ c : G.Coloring α, ∃ a : α, ∀ j : J, ∃ b : α,
+        b ≠ a ∧ ∀ v : V, v ∈ I j → c v ≠ b :=
+  _root_.MathFleetColorCover.coloring_exists_iff G I α
+
+theorem not_coloring_exists_iff
+    {V : Type u_guard} {J : Type v_guard}
+    (G : _root_.SimpleGraph V) (I : J → _root_.Set V) (α : Type w_guard) :
+    ¬ _root_.Nonempty ((_root_.MathFleetColorCover.extension G I).Coloring α) ↔
+      ∀ c : G.Coloring α, ∀ a : α, ∃ j : J, ∀ b : α,
+        b ≠ a → ∃ v : V, v ∈ I j ∧ c v = b :=
+  _root_.MathFleetColorCover.not_coloring_exists_iff G I α
+
+theorem colorable_iff
+    {V : Type u_guard} {J : Type v_guard}
+    (G : _root_.SimpleGraph V) (I : J → _root_.Set V) (k : _root_.Nat) :
+    (_root_.MathFleetColorCover.extension G I).Colorable k ↔
+      ∃ c : G.Coloring (_root_.Fin k), ∃ a : _root_.Fin k,
+        ∀ j : J, ∃ b : _root_.Fin k,
+          b ≠ a ∧ ∀ v : V, v ∈ I j → c v ≠ b :=
+  _root_.MathFleetColorCover.colorable_iff G I k
+
+theorem not_colorable_iff
+    {V : Type u_guard} {J : Type v_guard}
+    (G : _root_.SimpleGraph V) (I : J → _root_.Set V) (k : _root_.Nat) :
+    ¬ (_root_.MathFleetColorCover.extension G I).Colorable k ↔
+      ∀ c : G.Coloring (_root_.Fin k), ∀ a : _root_.Fin k,
+        ∃ j : J, ∀ b : _root_.Fin k,
+          b ≠ a → ∃ v : V, v ∈ I j ∧ c v = b :=
+  _root_.MathFleetColorCover.not_colorable_iff G I k
+
+theorem colorable_succ
+    {V : Type u_guard} {J : Type v_guard}
+    (G : _root_.SimpleGraph V) (I : J → _root_.Set V)
+    {k : _root_.Nat} (hk : 0 < k) (hc : G.Colorable k) :
+    (_root_.MathFleetColorCover.extension G I).Colorable (k + 1) :=
+  _root_.MathFleetColorCover.colorable_succ G I hk hc
+
+theorem chromaticNumber_eq_succ_iff
+    {V : Type u_guard} {J : Type v_guard}
+    (G : _root_.SimpleGraph V) (I : J → _root_.Set V)
+    {k : _root_.Nat} (hk : 0 < k) (hc : G.Colorable k) :
+    (_root_.MathFleetColorCover.extension G I).chromaticNumber = (k : ℕ∞) + 1 ↔
+      ∀ c : G.Coloring (_root_.Fin k), ∀ a : _root_.Fin k,
+        ∃ j : J, ∀ b : _root_.Fin k,
+          b ≠ a → ∃ v : V, v ∈ I j ∧ c v = b :=
+  _root_.MathFleetColorCover.chromaticNumber_eq_succ_iff G I hk hc
+
+theorem cliqueFree_three
+    {V : Type u_guard} {J : Type v_guard}
+    (G : _root_.SimpleGraph V) (I : J → _root_.Set V)
+    (hG : G.CliqueFree 3) (hI : ∀ j : J, G.IsIndepSet (I j)) :
+    (_root_.MathFleetColorCover.extension G I).CliqueFree 3 :=
+  _root_.MathFleetColorCover.cliqueFree_three G I hG hI
+
+theorem cliqueFree_three_iff
+    {V : Type u_guard} {J : Type v_guard}
+    (G : _root_.SimpleGraph V) (I : J → _root_.Set V) :
+    (_root_.MathFleetColorCover.extension G I).CliqueFree 3 ↔
+      G.CliqueFree 3 ∧ ∀ j : J, G.IsIndepSet (I j) :=
+  _root_.MathFleetColorCover.cliqueFree_three_iff G I
+
+end MathFleetColorCoverAudit
+
+
+namespace MathFleetColorCoverAudit
+
+universe u_reverse_guard
+
+theorem decomposition_iso
+    {V : Type u_reverse_guard}
+    (G : _root_.SimpleGraph V) (a : V)
+    (hN : G.IsIndepSet (G.neighborSet a)) :
+    _root_.Nonempty (
+      _root_.SimpleGraph.Iso
+        (_root_.MathFleetColorCover.extension
+          (_root_.MathFleetColorCover.baseAt G a)
+          (_root_.MathFleetColorCover.neighborhoodsAt G a)) G) :=
+  _root_.MathFleetColorCover.decomposition_iso G a hN
+
+theorem colorable_at_iff
+    {V : Type u_reverse_guard}
+    (G : _root_.SimpleGraph V) (a : V)
+    (hN : G.IsIndepSet (G.neighborSet a)) (k : _root_.Nat) :
+    G.Colorable k ↔
+      ∃ c : (_root_.MathFleetColorCover.baseAt G a).Coloring (_root_.Fin k),
+        ∃ b : _root_.Fin k,
+          ∀ j : _root_.MathFleetColorCover.CloneAt G a, ∃ d : _root_.Fin k,
+            d ≠ b ∧ ∀ x : _root_.MathFleetColorCover.OriginalAt G a,
+              x ∈ _root_.MathFleetColorCover.neighborhoodsAt G a j → c x ≠ d :=
+  _root_.MathFleetColorCover.colorable_at_iff G a hN k
+
+theorem not_colorable_at_iff
+    {V : Type u_reverse_guard}
+    (G : _root_.SimpleGraph V) (a : V)
+    (hN : G.IsIndepSet (G.neighborSet a)) (k : _root_.Nat) :
+    ¬ G.Colorable k ↔
+      ∀ c : (_root_.MathFleetColorCover.baseAt G a).Coloring (_root_.Fin k),
+        ∀ b : _root_.Fin k,
+          ∃ j : _root_.MathFleetColorCover.CloneAt G a,
+            ∀ d : _root_.Fin k, d ≠ b →
+              ∃ x : _root_.MathFleetColorCover.OriginalAt G a,
+                x ∈ _root_.MathFleetColorCover.neighborhoodsAt G a j ∧ c x = d :=
+  _root_.MathFleetColorCover.not_colorable_at_iff G a hN k
+
+theorem card_decomposition
+    {V : Type u_reverse_guard}
+    (G : _root_.SimpleGraph V) (a : V)
+    [_root_.Fintype V]
+    [_root_.Fintype (_root_.MathFleetColorCover.OriginalAt G a)]
+    [_root_.Fintype (_root_.MathFleetColorCover.CloneAt G a)] :
+    _root_.Fintype.card V =
+      _root_.Fintype.card (_root_.MathFleetColorCover.OriginalAt G a) +
+      _root_.Fintype.card (_root_.MathFleetColorCover.CloneAt G a) + 1 :=
+  _root_.MathFleetColorCover.card_decomposition G a
+
+theorem base_chromaticNumber_eq_of_vertex_critical
+    {V : Type u_reverse_guard}
+    (G : _root_.SimpleGraph V) (a : V)
+    (hN : G.IsIndepSet (G.neighborSet a))
+    {k : _root_.Nat} (hk : 0 < k)
+    (hG : ¬ G.Colorable (k + 1))
+    (hdelete : (G.induce {x : V | x ≠ a}).Colorable (k + 1)) :
+    (_root_.MathFleetColorCover.baseAt G a).chromaticNumber = (k : ℕ∞) + 1 :=
+  _root_.MathFleetColorCover.base_chromaticNumber_eq_of_vertex_critical
+    G a hN hk hG hdelete
+
+end MathFleetColorCoverAudit
+
+
+namespace MathFleetColorCoverAudit
+
+universe u_minimal_guard
+
+theorem deletion_colorable_of_order_minimality
+    {V : Type u_minimal_guard}
+    (G : _root_.SimpleGraph V) (a : V)
+    [_root_.Fintype V]
+    (k : _root_.Nat)
+    (htriangle : G.CliqueFree 3)
+    (hsmall :
+      ∀ n : _root_.Nat, n < _root_.Fintype.card V →
+        ∀ H : _root_.SimpleGraph (_root_.Fin n),
+          H.CliqueFree 3 → H.Colorable k) :
+    (G.induce {x : V | x ≠ a}).Colorable k :=
+  _root_.MathFleetColorCover.deletion_colorable_of_order_minimality
+    G a k htriangle hsmall
+
+theorem base_chromaticNumber_eq_of_order_minimality
+    {V : Type u_minimal_guard}
+    (G : _root_.SimpleGraph V) (a : V)
+    [_root_.Fintype V]
+    {k : _root_.Nat} (hk : 0 < k)
+    (htriangle : G.CliqueFree 3)
+    (hnot : ¬ G.Colorable (k + 1))
+    (hsmall :
+      ∀ n : _root_.Nat, n < _root_.Fintype.card V →
+        ∀ H : _root_.SimpleGraph (_root_.Fin n),
+          H.CliqueFree 3 → H.Colorable (k + 1)) :
+    (_root_.MathFleetColorCover.baseAt G a).chromaticNumber = (k : ℕ∞) + 1 :=
+  _root_.MathFleetColorCover.base_chromaticNumber_eq_of_order_minimality
+    G a hk htriangle hnot hsmall
+
+end MathFleetColorCoverAudit
+
+
+namespace MathFleetColorCoverAudit
+
+universe u_exact_guard
+
+theorem exists_exact_successor_subgraph
+    {n : _root_.Nat}
+    (G : _root_.SimpleGraph (_root_.Fin n))
+    (k : _root_.Nat) (hk : 1 ≤ k)
+    (hnot : ¬ G.Colorable k) :
+    ∃ H : _root_.SimpleGraph (_root_.Fin n),
+      H ≤ G ∧ H.chromaticNumber = (k : ℕ∞) + 1 :=
+  _root_.MathFleetColorCover.exists_exact_successor_subgraph G k hk hnot
+
+theorem smaller_colorable_of_exact_order_bound
+    (k M : _root_.Nat) (hk : 1 ≤ k)
+    (hbound :
+      ∀ n : _root_.Nat, ∀ H : _root_.SimpleGraph (_root_.Fin n),
+        H.CliqueFree 3 →
+          H.chromaticNumber = (k : ℕ∞) + 1 → M ≤ n) :
+    ∀ n : _root_.Nat, n < M →
+      ∀ H : _root_.SimpleGraph (_root_.Fin n),
+        H.CliqueFree 3 → H.Colorable k :=
+  _root_.MathFleetColorCover.smaller_colorable_of_exact_order_bound
+    k M hk hbound
+
+theorem base_chromaticNumber_eq_of_exact_order_minimality
+    {V : Type u_exact_guard}
+    (G : _root_.SimpleGraph V) (a : V)
+    [_root_.Fintype V]
+    {k : _root_.Nat} (hk : 0 < k)
+    (htriangle : G.CliqueFree 3)
+    (hnot : ¬ G.Colorable (k + 1))
+    (hbound :
+      ∀ n : _root_.Nat, ∀ H : _root_.SimpleGraph (_root_.Fin n),
+        H.CliqueFree 3 →
+          H.chromaticNumber = ((k + 1 : _root_.Nat) : ℕ∞) + 1 →
+            _root_.Fintype.card V ≤ n) :
+    (_root_.MathFleetColorCover.baseAt G a).chromaticNumber = (k : ℕ∞) + 1 :=
+  _root_.MathFleetColorCover.base_chromaticNumber_eq_of_exact_order_minimality
+    G a hk htriangle hnot hbound
+
+end MathFleetColorCoverAudit
+
+
+namespace MathFleetColorCoverAudit
+
+universe u_literal_guard
+
+theorem base_chromaticNumber_eq_of_literal_minimum
+    {V : Type u_literal_guard}
+    (G : _root_.SimpleGraph V) (a : V)
+    [_root_.Fintype V]
+    {k : _root_.Nat} (hk : 0 < k)
+    (htriangle : G.CliqueFree 3)
+    (hnot : ¬ G.Colorable (k + 1))
+    (horder :
+      _root_.Fintype.card V =
+        _root_.InfSet.sInf {n : _root_.Nat |
+          ∃ H : _root_.SimpleGraph (_root_.Fin n),
+            H.CliqueFree 3 ∧
+              H.chromaticNumber = ((k + 1 : _root_.Nat) : ℕ∞) + 1}) :
+    (_root_.MathFleetColorCover.baseAt G a).chromaticNumber = (k : ℕ∞) + 1 :=
+  _root_.MathFleetColorCover.base_chromaticNumber_eq_of_literal_minimum
+    G a hk htriangle hnot horder
+
+end MathFleetColorCoverAudit
