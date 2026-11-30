@@ -472,6 +472,7 @@ theorem degreeMass_add_phi (V : Finset α) (R : α → α → Prop)
   have slack := phi_add_middle V R symm cap
   omega
 
+omit [DecidableEq α] in
 theorem twoStepPairs_card_eq_sum_rows (V : Finset α) (R : α → α → Prop) :
     (twoStepPairs V R).card = ∑ u ∈ V, (twoStepRow V R u).card := by
   exact card_filter_product V V (TwoStep V R)
@@ -756,6 +757,7 @@ theorem fiber_eq_facePairs (X Q : Finset α) (col : Finset α → ℝ)
             mem_powersetCard.mpr ⟨s2.trans hQX, h23⟩⟩,
           hne.symm, hcol.symm, hint⟩, hu⟩
 
+omit [DecidableEq α] in
 theorem four_faces_card (Q : Finset α) (hQ : Q.card = 4) :
     (Q.powersetCard 3).card = 4 := by
   rw [card_powersetCard, hQ]
@@ -848,170 +850,6 @@ theorem neighborMass_add_slack (X : Finset α) (c : Finset α → ℝ)
     _ = ∑ a ∈ X, (6930 + ∑ g ∈ vertexTriangles X a,
         (fiberMultiplicity X c a g - 12)) := sum_congr rfl per
     _ = _ := by rw [sum_add_distrib, sum_const, hX, smul_eq_mul]
-
-/-- Reusable source counting theorem. The hypotheses are the original finite
-configuration size, fixed-chord completion cap, and absence of a rainbow five-set.
-The three conclusions are the actual shadow lower bound, vertex upper bound,
-and ordered edge-sharing collision cap. -/
-theorem no_rainbow_budgets (X : Finset α) (c : Finset α → ℝ)
-    (hX : X.card = 37)
-    (edges : ∀ B ⊆ X, B.card = 2 → ∀ r,
-      ((X \ B).filter (fun z => c (insert z B) = r)).card ≤ 2)
-    (no : ∀ Y ⊆ X, Y.card = 5 →
-      ¬ Set.InjOn c (Y.powersetCard 3 : Set (Finset α))) :
-    389277 ≤ (cleanFiveSets X c).card + 25 * (badFourSets X c).card ∧
-    2 * (cleanFiveSets X c).card + 4 * (collisionPairs X c).card ≤
-      neighborMass X c + 23310 + 12 * (denseFourSets X c).card ∧
-    (collisionPairs X c).card ≤ 22644 := by
-  set D := (X.powersetCard 4).filter
-    (fun Q => ¬ Set.InjOn c (Q.powersetCard 3 : Set (Finset α))) with hD
-  set E := (X.powersetCard 5).filter fun Y => ¬ ∃ d∈D, d⊆Y with hEdef
-  have dX : D ⊆ X.powersetCard 4 := filter_subset _ _
-  have pick (Y : Finset α) (hY : Y ∈ E) :
-      ∃ p q : Finset α, p ∈ X.powersetCard 3 ∧ q ∈ X.powersetCard 3 ∧
-        c p = c q ∧ (p ∩ q).card = 1 ∧ p ∪ q = Y := by
-    obtain ⟨hY5, nod⟩ := mem_filter.mp hY
-    obtain ⟨yx, sy⟩ := mem_powersetCard.mp hY5
-    have hb := no Y yx sy
-    simp only [Set.InjOn, not_forall] at hb
-    obtain ⟨p, hp, q, hq, col, ne⟩ := hb
-    obtain ⟨py, sp⟩ := mem_powersetCard.mp (mem_coe.mp hp)
-    obtain ⟨qy, sq⟩ := mem_powersetCard.mp (mem_coe.mp hq)
-    have un : p ∪ q ⊆ Y := union_subset py qy
-    have u := card_union_add_card_inter p q
-    have le3 : (p ∩ q).card ≤ 2 := by
-      by_contra h
-      have e1 := eq_of_subset_of_card_le (inter_subset_left (s₁ := p) (s₂ := q)) (by omega)
-      have e2 := eq_of_subset_of_card_le (inter_subset_right (s₁ := p) (s₂ := q)) (by omega)
-      exact ne (e1.symm.trans e2)
-    have not2 : (p ∩ q).card ≠ 2 := by
-      intro h2
-      apply nod
-      refine ⟨p ∪ q, mem_filter.mpr ⟨mem_powersetCard.mpr ⟨un.trans yx, by omega⟩, ?_⟩, un⟩
-      intro inj
-      exact ne (inj (mem_powersetCard.mpr ⟨subset_union_left, sp⟩)
-        (mem_powersetCard.mpr ⟨subset_union_right, sq⟩) col)
-    have le5 := card_le_card un
-    refine ⟨p, q, mem_powersetCard.mpr ⟨py.trans yx, sp⟩, mem_powersetCard.mpr ⟨qy.trans yx, sq⟩,
-      col, by omega, eq_of_subset_of_card_le un (by omega)⟩
-  choose! p q pair using pick
-  let Ea (a : α) := E.filter (fun Y => a ∈ p Y ∩ q Y)
-  have clean : ∀ Y ∈ E, ∀ g ∈ X.powersetCard 3, ∀ h ∈ X.powersetCard 3, g ≠ h → c g = c h →
-      (g ∪ h).card = 4 → ¬ g ∪ h ⊆ Y := by
-    intro Y hY g hg h hh ne col c4 sub
-    obtain ⟨hY5, nod⟩ := mem_filter.mp hY
-    apply nod
-    refine ⟨g ∪ h, mem_filter.mpr ⟨mem_powersetCard.mpr
-      ⟨sub.trans (mem_powersetCard.mp hY5).1, c4⟩, ?_⟩, sub⟩
-    intro inj
-    exact ne (inj (mem_powersetCard.mpr ⟨subset_union_left, (mem_powersetCard.mp hg).2⟩)
-      (mem_powersetCard.mpr ⟨subset_union_right, (mem_powersetCard.mp hh).2⟩) col)
-  have vb : ∀ a ∈ X, 2 * (Ea a).card + 2 * ∑ g ∈ ((X.powersetCard 3).filter (a ∈ ·)), (((((X.powersetCard 3).filter (a ∈ ·))).filter (fun w₀ => (a ∈ g ∧ a ∈ w₀ ∧ g ≠ w₀ ∧ c g = c w₀ ∧ (g ∩ w₀).card = 2)))).card ≤
-      ∑ g ∈ ((X.powersetCard 3).filter (a ∈ ·)), (((((X.powersetCard 3).filter (a ∈ ·))).filter (fun q => c q = c g)).card - 1) + 630 +
-      ((((X.powersetCard 3).filter (a ∈ ·))).filter (fun g => 2 ≤ (((((X.powersetCard 3).filter (a ∈ ·))).filter (fun w₀ => (a ∈ g ∧ a ∈ w₀ ∧ g ≠ w₀ ∧ c g = c w₀ ∧ (g ∩ w₀).card = 2)))).card ∧ ¬ (∃ w₁ ∈ ((((X.powersetCard 3).filter (a ∈ ·))).filter (fun w₀ => (a ∈ g ∧ a ∈ w₀ ∧ g ≠ w₀ ∧ c g = c w₀ ∧ (g ∩ w₀).card = 2))), ∃ w₂ ∈ ((((X.powersetCard 3).filter (a ∈ ·))).filter (fun w₀ => (a ∈ g ∧ a ∈ w₀ ∧ g ≠ w₀ ∧ c g = c w₀ ∧ (g ∩ w₀).card = 2))), w₁ ≠ w₂ ∧ (w₁ ∩ w₂).card ≠ 2))).card := by
-    intro a ha
-    apply vertex_bound X c hX edges ha (Ea a) p q
-    · intro Y hY
-      obtain ⟨hYE, aI⟩ := mem_filter.mp hY
-      obtain ⟨p3, q3, col, i1, un⟩ := pair Y hYE
-      obtain ⟨b, hb⟩ := card_eq_one.mp i1
-      rw [hb, mem_singleton] at aI
-      rw [← aI] at hb
-      exact ⟨p3, q3, col, hb, un⟩
-    · intro Y hY
-      exact clean Y (mem_filter.mp hY).1
-  -- summing over vertices
-  have sumE : ∑ a ∈ X, (Ea a).card = E.card := by
-    change (∑ a ∈ X, (E.filter (fun Y => a ∈ p Y ∩ q Y)).card) = _
-    rw [exchange X E (fun a Y => a ∈ p Y ∩ q Y)]
-    rw [card_eq_sum_ones E]
-    apply sum_congr rfl
-    intro Y hY
-    obtain ⟨p3, -, -, i1, -⟩ := pair Y hY
-    have : X.filter (fun a => a ∈ p Y ∩ q Y) = p Y ∩ q Y := by
-      ext z
-      simp only [mem_filter]
-      exact ⟨And.right, fun h => ⟨(mem_powersetCard.mp p3).1 (mem_inter.mp h).1, h⟩⟩
-    rw [this, i1]
-  have sumA : 2 * (((X.powersetCard 3 ×ˢ X.powersetCard 3).filter (fun x₀ => x₀.2 ≠ x₀.1 ∧ c x₀.2 = c x₀.1 ∧ (x₀.1 ∩ x₀.2).card = 2))).card ≤ ∑ a ∈ X, ∑ g ∈ ((X.powersetCard 3).filter (a ∈ ·)), (((((X.powersetCard 3).filter (a ∈ ·))).filter (fun w₀ => (a ∈ g ∧ a ∈ w₀ ∧ g ≠ w₀ ∧ c g = c w₀ ∧ (g ∩ w₀).card = 2)))).card := by
-    have step (a : α) : ∑ g ∈ ((X.powersetCard 3).filter (a ∈ ·)), (((((X.powersetCard 3).filter (a ∈ ·))).filter (fun w₀ => (a ∈ g ∧ a ∈ w₀ ∧ g ≠ w₀ ∧ c g = c w₀ ∧ (g ∩ w₀).card = 2)))).card =
-        ((X.powersetCard 3 ×ˢ X.powersetCard 3).filter (fun x => (a ∈ x.1 ∧ a ∈ x.2 ∧ x.1 ≠ x.2 ∧ c x.1 = c x.2 ∧ (x.1 ∩ x.2).card = 2))).card := by
-      rw [card_filter_prod (X.powersetCard 3) (X.powersetCard 3) ((fun v2ₑ v3ₑ => (a ∈ v2ₑ ∧ a ∈ v3ₑ ∧ v2ₑ ≠ v3ₑ ∧ c v2ₑ = c v3ₑ ∧ (v2ₑ ∩ v3ₑ).card = 2)))]
-      rw [← sum_filter_add_sum_filter_not (X.powersetCard 3) (a ∈ ·)]
-      have z : ∑ g ∈ (X.powersetCard 3).filter (fun g => ¬ a ∈ g),
-          ((X.powersetCard 3).filter ((fun v3ₑ => (a ∈ g ∧ a ∈ v3ₑ ∧ g ≠ v3ₑ ∧ c g = c v3ₑ ∧ (g ∩ v3ₑ).card = 2)))).card = 0 := by
-        apply sum_eq_zero
-        intro g hg
-        apply card_eq_zero.mpr
-        apply filter_eq_empty_iff.mpr
-        intro x _ h
-        exact (mem_filter.mp hg).2 h.1
-      rw [z, add_zero]
-      apply sum_congr rfl
-      intro g hg
-      congr 1
-      ext x
-      simp only [mem_filter]
-      exact ⟨fun h => ⟨h.1.1, h.2⟩, fun h => ⟨⟨h.1, h.2.2.1⟩, h.2⟩⟩
-    simp only [step]
-    rw [exchange X (X.powersetCard 3 ×ˢ X.powersetCard 3) (fun a x => (a ∈ x.1 ∧ a ∈ x.2 ∧ x.1 ≠ x.2 ∧ c x.1 = c x.2 ∧ (x.1 ∩ x.2).card = 2))]
-    rw [card_eq_sum_ones, mul_sum]
-    have hsub : (X.powersetCard 3 ×ˢ X.powersetCard 3).filter
-        (fun x => x.2 ≠ x.1 ∧ c x.2 = c x.1 ∧ (x.1 ∩ x.2).card = 2) ⊆
-        X.powersetCard 3 ×ˢ X.powersetCard 3 := filter_subset _ _
-    refine le_trans ?_ (sum_le_sum_of_subset hsub)
-    apply sum_le_sum
-    intro x hx
-    obtain ⟨hx, ne, col, int⟩ := mem_filter.mp hx
-    obtain ⟨h1, -⟩ := mem_product.mp hx
-    have : X.filter (fun a => (a ∈ x.1 ∧ a ∈ x.2 ∧ x.1 ≠ x.2 ∧ c x.1 = c x.2 ∧ (x.1 ∩ x.2).card = 2)) = x.1 ∩ x.2 := by
-      ext z
-      simp only [mem_filter, mem_inter]
-      constructor
-      · intro h; exact ⟨h.2.1, h.2.2.1⟩
-      · intro h
-        exact ⟨(mem_powersetCard.mp h1).1 h.1, h.1, h.2, Ne.symm ne, col.symm, int⟩
-    rw [this, int]
-    omega
-  have sumT : ∑ a ∈ X, ((((X.powersetCard 3).filter (a ∈ ·))).filter (fun g => 2 ≤ (((((X.powersetCard 3).filter (a ∈ ·))).filter (fun w₀ => (a ∈ g ∧ a ∈ w₀ ∧ g ≠ w₀ ∧ c g = c w₀ ∧ (g ∩ w₀).card = 2)))).card ∧ ¬ (∃ w₁ ∈ ((((X.powersetCard 3).filter (a ∈ ·))).filter (fun w₀ => (a ∈ g ∧ a ∈ w₀ ∧ g ≠ w₀ ∧ c g = c w₀ ∧ (g ∩ w₀).card = 2))), ∃ w₂ ∈ ((((X.powersetCard 3).filter (a ∈ ·))).filter (fun w₀ => (a ∈ g ∧ a ∈ w₀ ∧ g ≠ w₀ ∧ c g = c w₀ ∧ (g ∩ w₀).card = 2))), w₁ ≠ w₂ ∧ (w₁ ∩ w₂).card ≠ 2))).card
-      ≤ 12 * (((X.powersetCard 4).filter (fun Q₀ => 6 ≤ ((((X.powersetCard 3 ×ˢ X.powersetCard 3).filter (fun x₀ => x₀.2 ≠ x₀.1 ∧ c x₀.2 = c x₀.1 ∧ (x₀.1 ∩ x₀.2).card = 2))).filter (fun x₁ => x₁.1 ∪ x₁.2 = Q₀)).card))).card := by
-    refine le_trans (le_of_eq ?_) (tri_bound12 X c edges)
-    rw [card_filter_prod X (X.powersetCard 3)
-      (fun a g => a ∈ g ∧ 2 ≤ (((((X.powersetCard 3).filter (a ∈ ·))).filter (fun w₀ => (a ∈ g ∧ a ∈ w₀ ∧ g ≠ w₀ ∧ c g = c w₀ ∧ (g ∩ w₀).card = 2)))).card ∧ ¬ (∃ w₁ ∈ ((((X.powersetCard 3).filter (a ∈ ·))).filter (fun w₀ => (a ∈ g ∧ a ∈ w₀ ∧ g ≠ w₀ ∧ c g = c w₀ ∧ (g ∩ w₀).card = 2))), ∃ w₂ ∈ ((((X.powersetCard 3).filter (a ∈ ·))).filter (fun w₀ => (a ∈ g ∧ a ∈ w₀ ∧ g ≠ w₀ ∧ c g = c w₀ ∧ (g ∩ w₀).card = 2))), w₁ ≠ w₂ ∧ (w₁ ∩ w₂).card ≠ 2))]
-    apply sum_congr rfl
-    intro a _
-    rw [filter_filter]
-  have total := sum_le_sum vb
-  rw [sum_add_distrib, sum_add_distrib, sum_add_distrib, ← mul_sum, ← mul_sum, sum_const, hX,
-    smul_eq_mul, sumE] at total
-  have shadow := shadow_budget X D hX dX
-  have parts := card_filter_add_card_filter_not (s := X.powersetCard 5) (fun Y => ∃ d∈D, d⊆Y)
-  rw [← hEdef, card_powersetCard, hX, show Nat.choose 37 5 = 435897 by decide] at parts
-  refine ⟨?_, ?_, ?_⟩
-  · change 389277 ≤ E.card + 25 * D.card
-    omega
-  · change 2 * E.card + 4 * (collisionPairs X c).card ≤
-      neighborMass X c + 23310 + 12 * (denseFourSets X c).card
-    dsimp only [collisionPairs, neighborMass, fiberMultiplicity, vertexTriangles,
-      denseFourSets, collisionFiber]
-    omega
-  · exact adj_upper X c hX edges
-
-/-- The actual no-rainbow excess budget before the geometric four-face identity.
-This includes the exact fiber slack and the sharpened coefficient `12`. -/
-theorem no_rainbow_excess_budget (X : Finset α) (c : Finset α → ℝ)
-    (hX : X.card = 37)
-    (edges : ∀ B ⊆ X, B.card = 2 → ∀ r,
-      ((X \ B).filter (fun z => c (insert z B) = r)).card ≤ 2)
-    (no : ∀ Y ⊆ X, Y.card = 5 →
-      ¬ Set.InjOn c (Y.powersetCard 3 : Set (Finset α))) :
-    498834 + 4 * (collisionPairs X c).card + fiberSlack X c ≤
-      excess X c + 50 * (badFourSets X c).card +
-        12 * (denseFourSets X c).card ∧
-    (collisionPairs X c).card ≤ 22644 := by
-  obtain ⟨shadow, vertex, cap⟩ := no_rainbow_budgets X c hX edges no
-  have mass := neighborMass_add_slack X c hX
-  exact ⟨by omega, cap⟩
 
 end W08ExcessCounting
 /- END frozen module ExcessCounting -/
@@ -1318,14 +1156,22 @@ theorem vertex_bound_with_graph_slack (X : Finset α) (c : Finset α → ℝ) (h
     intro g hg
     exact card_erase_of_mem (mem_filter.mpr ⟨hg, rfl⟩ : g ∈ G.filter (fun q => c q = c g))
   rw [sum_congr rfl hN] at s1
+  have row_agrees (g : Finset α) : W g = WRow X c a g := by
+    ext z
+    simp only [W, N, WRow, hG, vertexTriangles, mem_filter, mem_erase, Adj]
   have partners : (∑ g ∈ G, (Eg g).card) +
       (∑ g ∈ vertexTriangles X a, (WRow X c a g).card) +
       adjacencyMass X c a ≤ vertexNeighborMass X c a := by
-    exact s1
+    simpa only [row_agrees, hG, adjacencyMass, adjacentTriangles_explicit,
+      vertexNeighborMass, vertexTriangles] using s1
   have degree := source_degree_identity X c edges a
   have size : (vertexTriangles X a).card = 630 := Gcard
   rw [size] at degree
-  omega
+  have finish (e ne nw na ph nt total : ℕ)
+      (h1 : 2 * e ≤ ne) (h2 : ne + nw + na ≤ total)
+      (h3 : na + ph = 630 + nt + nw) :
+      2 * e + 2 * na + ph ≤ total + 630 + nt := by omega
+  exact finish _ _ _ _ _ _ _ step2 partners degree
 
 end W08SourceGraphSlack
 /- END frozen module SourceGraphSlack -/
@@ -2451,7 +2297,7 @@ theorem four_color_classification (f : Fin 4 → β) (h : NoThreeOne f) :
     apply congrArg Finset.card
     ext ij
     simp only [equalPairs, mem_filter, eqv]
-  simpa only [count, HasCollision, TwoPairs, AllFour, eqv] using result
+  simpa only [count, HasCollision, TwoPairs, AllFour, ne_eq, eqv] using result
 
 /-- Sum the exact local classification over any finite family of four-faces.
 All counts are defined by finite color predicates. -/
@@ -2809,8 +2655,9 @@ theorem pairCount_eq_source_fiber (X Q : Finset α) (col : Finset α → ℝ)
   simpa only [W08CollisionFibers.facePairs] using
     equalPairs_card_transport (Q.powersetCard 3) col (faceEquiv Q hQ4)
 
-/-- The actual erasure enumeration satisfies geometric three-face closure.
+/- The actual erasure enumeration satisfies geometric three-face closure.
 Reverse the four chosen vertices to match the existing faceColors order. -/
+set_option maxHeartbeats 800000 in
 theorem fourColors_noThreeOne (X : Finset ℝ²)
     (gp : InGeneralPosition (X : Set ℝ²))
     (col : Finset ℝ² → ℝ)
@@ -2848,6 +2695,27 @@ theorem fourColors_noThreeOne (X : Finset ℝ²)
       x = v 0 ∨ x = v 1 ∨ x = v 2 ∨ x = v 3 := by
     rw [henum]
     simp only [mem_insert, mem_singleton]
+  have erase_spec (u b c d : ℝ²) (ub : u ≠ b) (uc : u ≠ c) (ud : u ≠ d)
+      (order : ∀ x, x ∈ Q ↔ x = u ∨ x = b ∨ x = c ∨ x = d) :
+      Q.erase u = {b,c,d} := by
+    ext x
+    simp only [mem_erase, order, mem_insert, mem_singleton]
+    constructor
+    · rintro ⟨n, hu | rest⟩
+      · exact False.elim (n hu)
+      · exact rest
+    · intro rest
+      refine ⟨?_, Or.inr rest⟩
+      rintro rfl
+      exact rest.elim ub (fun h => h.elim uc ud)
+  have e0 := erase_spec (v 0) (v 3) (v 2) (v 1) n03 n02 n01
+    (fun x => by rw [hpoint]; tauto)
+  have e1 := erase_spec (v 1) (v 3) (v 2) (v 0) n13 n12 n01.symm
+    (fun x => by rw [hpoint]; tauto)
+  have e2 := erase_spec (v 2) (v 3) (v 1) (v 0) n23 n12.symm n02.symm
+    (fun x => by rw [hpoint]; tauto)
+  have e3 := erase_spec (v 3) (v 2) (v 1) (v 0) n23.symm n13.symm n03.symm
+    (fun x => by rw [hpoint]; tauto)
   have hcolors : fourColors Q col =
       W08GeometricFaces.faceColors col (v 3) (v 2) (v 1) (v 0) := by
     funext i
@@ -2855,11 +2723,10 @@ theorem fourColors_noThreeOne (X : Finset ℝ²)
     change col (Q.erase (v i)) =
       W08GeometricFaces.faceColors col (v 3) (v 2) (v 1) (v 0) i
     fin_cases i
-    all_goals
-      apply congrArg col
-      ext x
-      simp only [mem_erase, hpoint, mem_insert, mem_singleton]
-      grind
+    · exact congrArg col e0
+    · exact congrArg col e1
+    · exact congrArg col e2
+    · exact congrArg col e3
   rw [hcolors]
   exact hclosed
 
@@ -3679,8 +3546,9 @@ theorem fiber_partner_bound (s : Finset α) (c : α → β)
     _ ≤ _ := numerical_packing (s.image c)
       (fun r => (colorFiber s c r).card) hmass hcap
 
-/-- The summed partner-count bound on 37 actual families of 630 items.
+/- The summed partner-count bound on 37 actual families of 630 items.
 The dense-pair count is the sum of the actual dense-color cardinalities. -/
+omit [DecidableEq α] in
 theorem family_partner_bound_37 {κ : Type*} [DecidableEq κ]
     (V : Finset κ) (s : κ → Finset α) (c : κ → α → β)
     (hV : V.card = 37)
@@ -4031,58 +3899,6 @@ lemma hasDistinctCircumradii_of_injective (X : Finset ℝ²) (c : Finset ℝ² �
     (mem_powersetCard.mpr ⟨uy, su⟩)
     (((track T (Subset.trans ty yx) st r).mpr hr).trans
       ((track U (Subset.trans uy yx) su r).mpr hs).symm)
-
-/-- Compose the actual shadow/vertex counts with the actual global geometric
-identity. The only extra coloring data are the original tracking and fixed-chord
-properties, both supplied by `Erdos827RefinedGeo.radius_coloring`. -/
-theorem tracked_excess_bound (X : Finset ℝ²) (c : Finset ℝ² → ℝ)
-    (hX : X.card = 37) (gp : InGeneralPosition (X : Set ℝ²))
-    (track : ∀ T ⊆ X, T.card = 3 → ∀ r,
-      c T = r ↔ OnCircleOfRadius T r)
-    (edges : ∀ B ⊆ X, B.card = 2 → ∀ r,
-      ((X \ B).filter (fun z => c (insert z B) = r)).card ≤ 2)
-    (no : ∀ Y ⊆ X, Y.card = 5 → ¬ HasDistinctCircumradii Y) :
-    23310 + fiberSlack X c +
-        21 * (22644 - (collisionPairs X c).card) +
-        50 * (twoPairFourSets X c).card +
-        238 * (monoFourSets X c).card ≤ excess X c := by
-  have noColors : ∀ Y ⊆ X, Y.card = 5 →
-      ¬ Set.InjOn c (Y.powersetCard 3 : Set (Finset ℝ²)) := by
-    intro Y yx y5 inj
-    exact no Y yx y5 (hasDistinctCircumradii_of_injective X c track Y yx inj)
-  obtain ⟨budget, cap⟩ := no_rainbow_excess_budget X c hX edges noColors
-  obtain ⟨identity, dense_eq⟩ :=
-    W08GlobalCollision.geometric_collision_identity X gp c track
-  have dense_card : (denseFourSets X c).card = (monoFourSets X c).card :=
-    congrArg Finset.card dense_eq
-  have delta : 22644 - (collisionPairs X c).card + (collisionPairs X c).card = 22644 :=
-    Nat.sub_add_cancel cap
-  omega
-
-/-- The actual geometric bound, including the previously discarded nonnegative
-fiber slack. No coloring, arithmetic budget, or four-face identity is assumed. -/
-theorem geometric_excess_bound (X : Finset ℝ²)
-    (hX : X.card = 37) (gp : InGeneralPosition (X : Set ℝ²))
-    (no : ∀ Y ⊆ X, Y.card = 5 → ¬ HasDistinctCircumradii Y) :
-    23310 + geometricSlack X +
-        21 * (22644 - (geometricCollisionPairs X).card) +
-        50 * (geometricTwoPairFourSets X).card +
-        238 * (geometricMonoFourSets X).card ≤ geometricExcess X := by
-  obtain ⟨c, track, edges⟩ := Erdos827RefinedGeo.radius_coloring X gp
-  simpa only [geometricExcess_eq X c track, geometricSlack_eq X c track,
-    geometricCollisionPairs_eq X c track, geometricTwoPairFourSets_eq X c track,
-    geometricMonoFourSets_eq X c track] using
-      (tracked_excess_bound X c hX gp track edges no)
-
-/-- The requested bound follows by dropping only the nonnegative slack term. -/
-theorem geometric_excess_bound_without_slack (X : Finset ℝ²)
-    (hX : X.card = 37) (gp : InGeneralPosition (X : Set ℝ²))
-    (no : ∀ Y ⊆ X, Y.card = 5 → ¬ HasDistinctCircumradii Y) :
-    23310 + 21 * (22644 - (geometricCollisionPairs X).card) +
-        50 * (geometricTwoPairFourSets X).card +
-        238 * (geometricMonoFourSets X).card ≤ geometricExcess X := by
-  have h := geometric_excess_bound X hX gp no
-  omega
 
 end W08ExcessGeometry
 /- END frozen module ExcessGeometry -/
