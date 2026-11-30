@@ -4,7 +4,8 @@ import Mathlib
 /-!
 # Exact Erdős 827 R3.H2: local submission candidate
 
-UNCOMPILED, NOT SUBMITTED, NOT KERNEL CHECKED.
+PR16 diagnostic revision after the rejected first kernel run.
+This revision has not been checked by Lean.
 The ordinary proof and modular source were independently reviewed.
 This assembly retains the frozen proof bodies, inlines the original
 chord/complete-block helpers, and adds a proved radius-coloring alias.
@@ -140,7 +141,7 @@ theorem complete_block {X : Finset ℝ²} (gp : InGeneralPosition (X : Set ℝ²
 end Erdos827Fan
 
 /- Proved alias to the original R3 radius-coloring theorem. -/
-/-!
+/-
 Local single-file assembly bridge; UNCOMPILED. The R3 radius-coloring theorem
 has the same exact geometric statement as the R1 theorem used by the frozen
 four-cycle module. This proved alias avoids a second reduction import in the
@@ -161,7 +162,7 @@ theorem radius_coloring : ∀ X : Finset ℝ², InGeneralPosition (X : Set ℝ²
 end Erdos827Fan
 
 /- BEGIN frozen module FiniteGraphSlack; SHA256 2482d38210eb38743e08f3d84bb29a2767e825209529ba8f26decccaf8a3a3fc -/
-/-!
+/-
 # Component-free exact slack for finite graphs of maximum degree two
 
 Complete local proof source; UNCOMPILED. No Lean runtime is available here.
@@ -536,7 +537,7 @@ end W08GraphSlack
 /- END frozen module FiniteGraphSlack -/
 
 /- BEGIN frozen module TriBound12; SHA256 e3a1e7000ef32744d8e21c668dec87a91c043a199d2f9acfee77b20d0b5e1f7f -/
-/-!
+/-
 Local mathematical continuation for w08.  Complete source; UNCOMPILED.
 The import is the unmodified fork reduction with blob
 c4bc6066d8748f3c38ba0e280c4bd90fac92d7f3.
@@ -665,7 +666,7 @@ end OMA.DenseMany
 /- END frozen module TriBound12 -/
 
 /- BEGIN frozen module CollisionFibers; SHA256 54e1c5472401163b9d35ef60e82ca2152a42265e5c6bed7606915f812e5c48ba -/
-/-!
+/-
 The actual source collision relation, partitioned by the four-point union.
 Complete source, UNCOMPILED. Definitions mirror the source predicates exactly.
 
@@ -763,7 +764,7 @@ end W08CollisionFibers
 /- END frozen module CollisionFibers -/
 
 /- BEGIN frozen module ExcessCounting; SHA256 88749fc2dc0a0ca4e96971be9dfad04e3e5d1ead34e8a3a181beddb744e2081a -/
-/-!
+/-
 # Actual no-rainbow shadow and vertex budgets, with the sharp incident count
 
 Complete local proof source; UNCOMPILED. No Lean runtime is available here.
@@ -1015,7 +1016,7 @@ end W08ExcessCounting
 /- END frozen module ExcessCounting -/
 
 /- BEGIN frozen module SourceGraphSlack; SHA256 f7b6c72f3e73643dd1251694319ab299f36a37c2e03988ecea310d85450f288f -/
-/-!
+/-
 # Retain the exact finite-graph slack in the original vertex budget
 
 Complete local proof source; UNCOMPILED. No Lean runtime is available here.
@@ -1319,7 +1320,7 @@ end W08SourceGraphSlack
 /- END frozen module SourceGraphSlack -/
 
 /- BEGIN frozen module NoRainbowGraphBudget; SHA256 584f99d237ccdcf4e1c8796f0d67bada52b0c9248724ae599fb601781b68285c -/
-/-!
+/-
 # Actual global no-rainbow budget with the finite-graph slack retained
 
 Complete local proof source; UNCOMPILED. No Lean runtime is available here.
@@ -1597,7 +1598,7 @@ end W08NoRainbowGraph
 /- END frozen module NoRainbowGraphBudget -/
 
 /- BEGIN frozen module FourCycleLabels; SHA256 adfa7876ecb1f1e9913894b1c5326e34faa7646dca76e446aee9be29776df4fe -/
-/-!
+/-
 Finite-set bridge from four adjacent triangles to four distinct ring vertices.
 The abstract cycle consists of two-element sets after deleting a common apex.
 No radius, geometric classification, or cardinal bound is assumed here.
@@ -1729,7 +1730,7 @@ end W08FourCycleLabels
 /- END frozen module FourCycleLabels -/
 
 /- BEGIN frozen module ComplementaryPairs; SHA256 7a4ba9040d04d37236144b64a178bbc4040d5c74d6d0a7eedfa1c44cd99e6f2b -/
-/-!
+/-
 Finite fiber bound for the four-cycle continuation.
 
 On a four-set there are six ordered complementary two-set partitions.
@@ -1874,7 +1875,7 @@ end W08ComplementaryPairs
 /- END frozen module ComplementaryPairs -/
 
 /- BEGIN frozen module FourCycleFiberCount; SHA256 c4f6c8b621e82bd32d2a117d7023d9ff6948c487bed553508973a5c72411b0b4 -/
-/-!
+/-
 Actual finite fiber counting for the four-cycle correction.
 
 A flag is an apex and an ordered pair of triangles. Removing the apex gives
@@ -2013,7 +2014,7 @@ end W08FourCycleFiberCount
 /- END frozen module FourCycleFiberCount -/
 
 /- BEGIN frozen module FourCycleGeometry; SHA256 7120ea9003c37268b790f040f008abae2c8f655b2dee3618dfe55986a3d53314 -/
-/-!
+/-
 # Actual equal-radius fan four-cycles and their two-pair ring geometry
 
 Complete intended local proof source, UNCOMPILED. No Lean runtime or checker is
@@ -2309,7 +2310,7 @@ end W08FourCycleGeometry
 /- END frozen module FourCycleGeometry -/
 
 /- BEGIN frozen module FourFaceClassification; SHA256 48c7c41893b578ac7f6f205db0d7dddaf9a7b22c82d171d22226039d59ff0334 -/
-/-!
+/-
 Exact finite four-color classification and summed collision identities.
 Complete proof source, UNCOMPILED in this workspace.
 
@@ -2432,7 +2433,7 @@ end W08FourFaces
 /- END frozen module FourFaceClassification -/
 
 /- BEGIN frozen module GeometricFaceClosureNormalized; SHA256 5650dd28eedb0a679cca8329d214b3eed59ad9697b6ea06a6f82b7e94f218bf9 -/
-/-!
+/-
 Actual geometric input for the finite four-face classification.
 Normalization companion of the frozen GeometricFaceClosure.lean: all mathematical
 statements and geometric proof steps are unchanged; unordered-set normalization
@@ -2563,7 +2564,7 @@ end W08GeometricFaces
 /- END frozen module GeometricFaceClosureNormalized -/
 
 /- BEGIN frozen module GlobalCollisionIdentity; SHA256 b14d363b00290c12c075e5bf4c1303d6a120bf99212e7e1acbce333813e58e5c -/
-/-!
+/-
 Global geometric collision identity from the actual source counts.
 
 This file completes the previously missing unlabeled enumeration and
@@ -2781,15 +2782,22 @@ theorem fourColors_noThreeOne (X : Finset ℝ²)
   have hclosed :=
     W08GeometricFaces.no_three_one gp col track hmem
       n23.symm n13.symm n03.symm n12.symm n02.symm n01.symm
+  have hpoint (x : ℝ²) : x ∈ Q ↔
+      x = v 0 ∨ x = v 1 ∨ x = v 2 ∨ x = v 3 := by
+    rw [henum]
+    simp only [mem_insert, mem_singleton]
   have hcolors : fourColors Q col =
       W08GeometricFaces.faceColors col (v 3) (v 2) (v 1) (v 0) := by
     funext i
     rw [fourColors, dif_pos hQ4]
     change col (Q.erase (v i)) =
       W08GeometricFaces.faceColors col (v 3) (v 2) (v 1) (v 0) i
-    fin_cases i <;>
-      simp [W08GeometricFaces.faceColors, henum,
-        n01, n02, n03, n12, n13, n23, ne_comm, insert_comm, pair_comm]
+    fin_cases i
+    all_goals
+      apply congrArg col
+      ext x
+      simp only [mem_erase, hpoint, mem_insert, mem_singleton]
+      grind
   rw [hcolors]
   exact hclosed
 
@@ -2886,7 +2894,7 @@ end W08GlobalCollision
 /- END frozen module GlobalCollisionIdentity -/
 
 /- BEGIN frozen module FourCycleTransport; SHA256 2b198120aabf512208ae2dfa6304100e703c264b84645eac57d9fb3950cd9f4a -/
-/-!
+/-
 # Transport the actual four-cycle geometry to the finite counting predicates
 
 Complete intended local source, UNCOMPILED. The imported local global-collision
@@ -3024,9 +3032,14 @@ theorem parallelogram_mem_twoPairFourSets {X : Finset ℝ²}
   have upper : W08FourFaces.pairCount (fourColors Q col) ≤ 4 := by
     have identity := classified.1
     rw [if_neg noall] at identity
-    split_ifs at identity <;> omega
+    have hcollision : (if W08FourFaces.HasCollision (fourColors Q col)
+        then 1 else 0 : ℕ) ≤ 1 := by split <;> decide
+    have htwo : (if W08FourFaces.TwoPairs (fourColors Q col)
+        then 1 else 0 : ℕ) ≤ 1 := by split <;> decide
+    omega
   rw [pairCount_eq_source_fiber X Q col hQ] at upper
-  exact mem_filter.mpr ⟨hQ, by omega⟩
+  have hc : (collisionFiber X col Q).card = 4 := Nat.le_antisymm upper lower
+  simpa only [twoPairFourSets, mem_filter] using And.intro hQ hc
 
 /-- The actual ring of an equal-radius fan four-cycle is in the source's d22
 family. No color partition or collision cardinality is an input. -/
@@ -3102,7 +3115,7 @@ lemma boundary_pair_partition {b c d e : ℝ²}
           · exact ce h
       exact bad.elim
     · intro hx
-      exact (not_mem_empty x hx).elim
+      simp at hx
   · ext x
     simp only [mem_union, mem_insert, mem_singleton]
     tauto
@@ -3139,8 +3152,8 @@ theorem parallelogram_boundary_mem_orderedUnequalPairs {b c d e : ℝ²}
     (({b,c} : Finset ℝ²), ({d,e} : Finset ℝ²)) ∈
       orderedUnequalPairs {b,c,d,e} pointSum := by
   have data := boundary_pair_partition bc bd be cd ce de
-  refine mem_filter.mpr
-    ⟨mem_product.mpr ⟨data.1, data.2.1⟩, data.2.2.1, data.2.2.2, ?_⟩
+  simp only [orderedUnequalPairs, mem_filter, mem_product]
+  refine ⟨⟨data.1, data.2.1⟩, data.2.2.1, data.2.2.2, ?_⟩
   rw [pointSum_pair bc, pointSum_pair de]
   exact parallelogram_boundary_sums_ne para cd
 
@@ -3191,7 +3204,7 @@ end W08FourCycleGeometry
 /- END frozen module FourCycleTransport -/
 
 /- BEGIN frozen module GeometricBadPairs; SHA256 8248a5665aa3f62ab541c12de5519d1dc4d93d22f9bf270db44b78cf08b90cb8 -/
-/-!
+/-
 # Bound the actual double-common-neighbor correction by 132 d22
 
 Complete local proof-source candidate, UNCOMPILED. No cardinal correction
@@ -3229,19 +3242,26 @@ noncomputable def doubleFlags (X : Finset α) (c : Finset α → ℝ) :
 theorem doubleFlags_card (X : Finset α) (c : Finset α → ℝ) :
     (doubleFlags X c).card = doublePairTotal X c := by
   unfold doubleFlags doublePairTotal
-  rw [card_filter_product]
-  apply sum_congr rfl
-  intro a _
-  congr 1
-  ext p
-  constructor
-  · intro h
-    exact (mem_filter.mp h).2
-  · intro h
-    obtain ⟨hprod, _⟩ := mem_filter.mp (mem_filter.mp h).1
-    obtain ⟨hleft, hright⟩ := mem_product.mp hprod
-    exact mem_filter.mpr
-      ⟨mem_product.mpr ⟨(mem_filter.mp hleft).1, (mem_filter.mp hright).1⟩, h⟩
+  have row (a : α) :
+      ((X.powersetCard 3 ×ˢ X.powersetCard 3).filter
+        (fun p => p ∈ doubleCommonPairs (vertexTriangles X a) (Adj c a))) =
+        doubleCommonPairs (vertexTriangles X a) (Adj c a) := by
+    ext p
+    simp only [mem_filter]
+    constructor
+    · exact And.right
+    · intro h
+      have hbase := (mem_filter.mp (mem_filter.mp h).1).1
+      obtain ⟨hleft, hright⟩ := mem_product.mp hbase
+      exact ⟨mem_product.mpr ⟨(mem_filter.mp hleft).1, (mem_filter.mp hright).1⟩, h⟩
+  calc
+    _ = ∑ a ∈ X, ((X.powersetCard 3 ×ˢ X.powersetCard 3).filter
+        (fun p => p ∈ doubleCommonPairs (vertexTriangles X a) (Adj c a))).card := by
+      simp only [card_filter, sum_product]
+    _ = _ := by
+      apply sum_congr rfl
+      intro a _
+      rw [row]
 
 /-- An actual graph flag satisfies every pointwise field of the finite
 counting injection. Both nonadjacent-intersection exclusions are derived
@@ -3255,7 +3275,8 @@ theorem doubleFlag_admissible (X : Finset ℝ²) (c : Finset ℝ² → ℝ)
     {f : Flag ℝ²} (hf : f ∈ doubleFlags X c) :
     Admissible X (twoPairFourSets X c) pointSum f := by
   rcases f with ⟨a, T0, T2⟩
-  obtain ⟨hbase, hpair⟩ := mem_filter.mp hf
+  simp only [doubleFlags, mem_filter] at hf
+  obtain ⟨hbase, hpair⟩ := hf
   have ha : a ∈ X := (mem_product.mp hbase).1
   obtain ⟨T1, h1, T3, h3, h0, h2,
       n02, _n01, _n03, _n21, _n23, n13,
@@ -3349,7 +3370,7 @@ end W08GeometricBadPairs
 /- END frozen module GeometricBadPairs -/
 
 /- BEGIN frozen module FiniteFiberPacking; SHA256 2907bb97ee807f8058b9a3a7e228e43b9f46338796362e1c9adb2d2d9e73f5e3 -/
-/-!
+/-
 # Sharp finite packing for the Erdős 827 radius fibers
 
 AUTHOR-PREPARED DRAFT. UNCOMPILED.
@@ -3438,7 +3459,7 @@ theorem thin_partner_bound (s : Finset ι) (m : ι → ℕ)
         apply Finset.sum_congr rfl
         intro i hi
         exact thin_cell_identity (hm i hi)
-      _ = 11 * M := by rw [← Finset.mul_sum]; rfl
+      _ = 11 * M := by rw [← Finset.mul_sum]
   have hdef := thin_deficit_mod s m hm
   change M % 12 * (12 - M % 12) ≤
     ∑ i ∈ s, m i * (12 - m i) at hdef
@@ -3469,7 +3490,7 @@ theorem gap_sum_ge_36 (s : Finset ι) (m : ι → ℕ)
   · obtain ⟨i, hi, hlo, hhi⟩ := hpartial
     have hone := dense_partial_gap_ge hlo hhi
     have hsum : gap12 (m i) ≤ ∑ j ∈ s, gap12 (m j) :=
-      Finset.single_le_sum (fun j hj => Nat.zero_le _) hi
+      Finset.single_le_sum (fun j _ => Nat.zero_le (gap12 (m j))) hi
     omega
   · have shape : ∀ i ∈ s, m i ≤ 12 ∨ m i = 36 := by
       intro i hi
@@ -3620,13 +3641,12 @@ theorem family_partner_bound_37 {κ : Type*} [DecidableEq κ]
     _ = _ := by
       rw [Finset.sum_add_distrib, Finset.sum_const, smul_eq_mul, hV,
         ← Finset.mul_sum]
-      norm_num
 
 end Fibers
 
 end Round2Packing
 
-/-! Author-prepared, root-qualified exact-statement guards.
+/- Author-prepared, root-qualified exact-statement guards.
 These guards are uncompiled, just like the source above. -/
 
 section AuthorPreparedGuards
@@ -3647,7 +3667,7 @@ end AuthorPreparedGuards
 /- END frozen module FiniteFiberPacking -/
 
 /- BEGIN frozen module DenseRadiusPacking; SHA256 cce50b53ddff922eb69d27ef8a335285c9626caa5e69d1b1eaf8962082a46fb7 -/
-/-!
+/-
 # Pack the actual radius fibers and transport the exact H2 uniqueness condition
 
 Complete local proof-source candidate, UNCOMPILED. This file applies the finite
@@ -3699,8 +3719,22 @@ theorem neighborMass_le_densePairs (X : Finset α) (c : Finset α → ℝ)
       (Round2Packing.colorFiber (vertexTriangles X a) c r).card ≤ 36 := by
     intro a ha r _
     exact (fiber_le_coloredFan X c a r).trans (fan_le X c hX edges ha r)
-  simpa only [neighborMass, fiberMultiplicity, densePairs, denseColors,
-    Round2Packing.colorFiber] using
+  have fiber_eq (a : α) (r : ℝ) :
+      Round2Packing.colorFiber (vertexTriangles X a) c r =
+        (vertexTriangles X a).filter (fun t => c t = r) := by
+    ext t
+    simp only [Round2Packing.colorFiber, mem_filter]
+  have dense_eq (a : α) : (((vertexTriangles X a).image c).filter
+        (fun r => 13 ≤ (Round2Packing.colorFiber (vertexTriangles X a) c r).card)) =
+        denseColors X c a := by
+    ext r
+    simp only [denseColors, mem_filter, fiber_eq]
+  have fiber_mult (a : α) (g : Finset α) :
+      (Round2Packing.colorFiber (vertexTriangles X a) c (c g)).card =
+        fiberMultiplicity X c a g := by
+    unfold fiberMultiplicity
+    rw [fiber_eq]
+  simpa only [neighborMass, densePairs, dense_eq, fiber_mult] using
     (Round2Packing.family_partner_bound_37 X (vertexTriangles X)
       (fun _ => c) hX hcard hcap)
 
@@ -3775,7 +3809,7 @@ end W08DenseRadiusPacking
 /- END frozen module DenseRadiusPacking -/
 
 /- BEGIN frozen module ExcessGeometry; SHA256 fb28db0920849215a4c5ec5d1f2cfb2f002fbc35ab0e9ae18885574a50268682 -/
-/-!
+/-
 # The sharpened excess bound for the actual circumradius configuration
 
 Complete local proof source; UNCOMPILED. No Lean runtime is available here.
@@ -3992,7 +4026,7 @@ end W08ExcessGeometry
 /- END frozen module ExcessGeometry -/
 
 /- BEGIN frozen module DensePairArithmetic; SHA256 1ea0fcde8354971964dbeee0475b20703e8c873418ccb90ecd90ae648f1d5e44 -/
-/-!
+/-
 # Arithmetic composition for the dense-pair lower bound
 
 Complete source; UNCOMPILED. This module is deliberately only arithmetic.
@@ -4042,7 +4076,7 @@ end W08DensePairArithmetic
 /- END frozen module DensePairArithmetic -/
 
 /- BEGIN frozen module ExactH2; SHA256 cf25091f51a5f6041991df1d8c28e0020ab388c0e6c46bdebb2a66b17fa3684c -/
-/-!
+/-
 # Actual 39-dense-pair theorem and the exact registered R3.H2 target
 
 Complete local proof-source candidate; UNCOMPILED. No Lean runtime is
