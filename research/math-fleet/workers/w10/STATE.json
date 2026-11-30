@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "worker_id": "w10",
-  "updated_at": "2026-11-30T10:15:45Z",
+  "updated_at": "2026-11-30T10:29:34Z",
   "status": "active_color_cover_construction_research",
   "active_run": {
     "run_id": "w10-color-cover-recurrence-20261130T0711Z",
@@ -1572,6 +1572,33 @@
       "global_minimum_claimed": false,
       "report": "research/math-fleet/workers/w10/runs/20261130T0711Z-color-cover/finite-covers/FOURTH_ADDITION_EXACT_BOUNDARIES.md",
       "independent_review": "research/math-fleet/workers/w10/runs/20261130T0711Z-color-cover/finite-covers/FOURTH_ADDITION_INDEPENDENT_REVIEW.json"
+    },
+    "class_barrier_packet": {
+      "identity": {
+        "source": {
+          "filename": "ColorCoverClassBarrier.lean",
+          "bytes": 109391,
+          "sha256": "b539e37c7f24b4dcb7aab7165aca500366ec3a7db028516000d0fd4cfbd90ef8",
+          "git_blob": "71299a43f99d47d9f5f76880836f5707a2396872"
+        },
+        "guard": {
+          "filename": "ColorCoverClassBarrierGuards.lean",
+          "bytes": 46734,
+          "sha256": "7f3d98b2a1456fc437c6db42337c5db83b2967e8a72df4ab0fe37e9d9feaa595",
+          "git_blob": "9aeb728c1edde0c130edf48b65a1092280a9a449"
+        }
+      },
+      "source_path": "research/math-fleet/workers/w10/runs/20261130T0711Z-color-cover/ColorCoverClassBarrier.lean",
+      "guard_path": "research/math-fleet/workers/w10/runs/20261130T0711Z-color-cover/ColorCoverClassBarrierGuards.lean",
+      "new_pairs": 11,
+      "expected_reports": 22,
+      "total_source_guard_pairs": 65,
+      "status": "full source and full guards independently reviewed; pending hosted request",
+      "accepted54_exact_prefix_preserved": true,
+      "no_other_pending_packet_dependency": true,
+      "ordinary_result": "For q=p+k, p,k>0 and the actual-cover/input/cardinal shape: (2^p+1)h_q+2^(p-1)(b+1)+1 <= 2^p*output. A target w*output <= (w+1)*h_q requires w<2^p.",
+      "R2_H2_solved": false,
+      "global_consecutive_ratio_lower_bound_claimed": false
     }
   }
 }

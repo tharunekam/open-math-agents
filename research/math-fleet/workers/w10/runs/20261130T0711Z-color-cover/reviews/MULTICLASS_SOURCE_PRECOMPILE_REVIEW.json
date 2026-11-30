@@ -1,0 +1,64 @@
+{
+  "status": "independent_source_review_passed_guards_and_actual_compilation_pending",
+  "source_files": [
+    {
+      "filename": "MulticlassDeletionAppend.lean",
+      "bytes": 10344,
+      "sha256": "e8ebce44383b854daba4a78722546bede76a2ed1e8d52a04396a26d3faa59fb3",
+      "git_blob": "2ea40e5992e999ca6de490358f58774c0c59860a"
+    },
+    {
+      "filename": "IndependentClassesColoringAppend.lean",
+      "bytes": 1169,
+      "sha256": "a9bf272a614d775535205ed9281c9674c54bd4528387f8cc1f834cbb61745722",
+      "git_blob": "bfd7d2bffc0d3314cb12ee0a8865f1653c7f61e8"
+    }
+  ],
+  "new_source_theorems": 6,
+  "checks": [
+    {
+      "name": "colorable_add_of_colorable_complement",
+      "statement_scope": "Arbitrary vertex universe; both p and k may be zero; actual colorability of S and its explicit complement. No finite vertices or independent-set premise.",
+      "proof_check": "Choose both actual colorings; Sum.inl and Sum.inr separate the palettes. Same-side equality contradicts the corresponding valid coloring and mixed-side equality is impossible. Fintype.equivFin applies only to the finite color sum; card_sum/card_fin gives p+k."
+    },
+    {
+      "name": "literal_minimum_le_card_colorable_complement",
+      "statement_scope": "Finite V and explicit finite complement, k>0, p may be zero, triangle-free G, p-colorable S, and actual non-(p+k)-colorability. Literal exact-(k+1) minimum.",
+      "proof_check": "The glue contrapositive forces the induced complement not k-colorable. Triangle-freeness passes through induction and overFin; the already accepted exact-successor subgraph extractor produces an actual literal minimum witness on the same finite order."
+    },
+    {
+      "name": "independent_cover_colorable_set_bound",
+      "statement_scope": "Finite V,J; p,k positive; triangle-free G; actual independent family and Covers at p+k; S merely p-colorable. No exact chromatic-number or S-cardinality premise.",
+      "proof_check": "The removed extension set is exactly original S plus apex. Its actual p-coloring restricts to the supplied coloring on S and uses color zero on the apex. All nine vertex-pair cases are valid; clone cases are excluded by membership. Residual vertices are explicitly equivalent to complement(S) sum J. The accepted cover equivalence gives actual noncolorability, and card partition/additive cancellation gives residual minimum+card S <=card V+card J."
+    },
+    {
+      "name": "independent_cover_multiclass_shape_bound",
+      "statement_scope": "Same genuine graph/cover premises, arbitrary b including zero; shape card V=card S+card J+b.",
+      "proof_check": "Substitute the exact shape into the preceding bound, commute/associate addition, cancel card S, and normalize the doubled clone cardinal using two_mul."
+    },
+    {
+      "name": "independent_cover_multiclass_extra_vertices_order_bound",
+      "statement_scope": "Same positive p,k; explicit finite triangle-free exact-(p+k) graph H on Fin n; exact order and partition. Both input and residual minima remain literal; b may be zero.",
+      "proof_check": "The actual H gives h_(p+k)<=n. Add twice this to h_(k+1)<=2r+b, then add b+2. The exact order card V=n+b and explicit two_mul normalize the right side to 2(card V+r+1)."
+    },
+    {
+      "name": "colorable_of_covered_by_independent_classes",
+      "statement_scope": "Arbitrary V, p including zero, actual independent classes A:Fin p->Set V covering S. Classes may overlap or extend outside S; no finite V or disjointness assumption.",
+      "proof_check": "Choose a containing class for every induced vertex. Same chosen class for adjacent vertices contradicts its independence. Explicit change to G.Adj x.val y.val addresses the earlier induced-endpoint elaboration issue."
+    }
+  ],
+  "dependent_subtype_colorings_reviewed": true,
+  "explicit_complement_types_reviewed": true,
+  "all_required_finite_instances_accounted_for": true,
+  "sum_palette_zero_endpoints_reviewed": true,
+  "actual_cover_used_not_assumed_desired_residual_coloring": true,
+  "literal_minima_and_explicit_witness_preserved": true,
+  "new_imports": [],
+  "source_changes_requested": [],
+  "uses_only_accepted54_theorems_and_standard_imported_apis": true,
+  "depends_on_pending62_or_certificate60": false,
+  "guards_reviewed": false,
+  "actual_kernel_acceptance_claimed": false,
+  "accepted_helper_count_unchanged_by_this_review": 54,
+  "R2_H2_solved": false
+}

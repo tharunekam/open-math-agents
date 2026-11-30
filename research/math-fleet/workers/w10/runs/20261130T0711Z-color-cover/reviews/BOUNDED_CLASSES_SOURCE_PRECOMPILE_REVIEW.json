@@ -1,0 +1,72 @@
+{
+  "status": "independent_source_review_passed_full_guards_and_actual_compilation_pending",
+  "source_files": [
+    {
+      "filename": "BoundedClassesBarrierAppend.lean",
+      "bytes": 7416,
+      "sha256": "1f170aa574ced8dd35c92460b3a5b6a95be32f108b9375b093784b6d8cc18e79",
+      "git_blob": "913bf71e8b924074e3333abaa9f7f4f38f0d02b3"
+    },
+    {
+      "filename": "BoundedClassesRatioAppend.lean",
+      "bytes": 3485,
+      "sha256": "0d430be0984efb43bff9f003a178867cca224dbdee18b4deae178ecdc97666e9",
+      "git_blob": "56975848f0739de17559c7dedd1c5aac4d8a5221"
+    }
+  ],
+  "ordinary_proof": {
+    "filename": "BOUNDED_CLASS_SHAPE_BARRIER.md",
+    "bytes": 5007,
+    "sha256": "79224b151ccb648d8f10e9019c093dfad9130313c4c9f7d0aa30b1fe1225089c",
+    "git_blob": "7621277214ab2b2859ece9e676db8e397636ec50"
+  },
+  "new_theorems": 5,
+  "theorem_checks": [
+    {
+      "name": "literal_minimum_succ_le_twice_add_one",
+      "scope": "Every positive q including q=1; full literal minimum sets at exact q and q+1.",
+      "proof": "The accepted witness at q-1 makes the q-order set nonempty via Nat.sub_add_cancel with1<=q. Nat.sInf_mem supplies a true attained minimum. Its full-neighborhood extension is triangle-free and exact q+1, and overFin gives a literal witness of order2h_q+1. ENat cast normalization and finite sum/option cardinality agree."
+    },
+    {
+      "name": "literal_minimum_iterated_doubling",
+      "scope": "Every positive q, all t including0; no ratio assumption or additional graph witness premise.",
+      "proof": "Base t=0 is reflexive. The successor palette q+t remains positive; adding one to the one-step bound gives the factor2 bound on shifted minima. Multiplication preserves the inductive inequality, and pow_succ gives exactly2^(t+1)."
+    },
+    {
+      "name": "independent_cover_bounded_classes_order_bound",
+      "scope": "All actual multiclass graph, cover, induced-coloring, exact input graph and cardinal-shape hypotheses retained. p,k positive, b may be0, arbitrary vertex/family universes with their Fintype instances.",
+      "proof": "The actual graph-level deletion inequality supplies2h_q+h_(k+1)+b+2<=2M. The iteration with q0=k+1 and t=p-1 supplies h_q+1<=A(h_(k+1)+1). Positive p validates both k+1+p-1=p+k and2A=2^p. The final distributive/AC calculation yields(2^p+1)h_q+A(b+1)+1<=2^p*M with the strict unit retained."
+    },
+    {
+      "name": "ratio_parameter_lt_of_integral_barrier",
+      "scope": "Arbitrary natural B,w,h,M including all zero endpoints; only the two stated integral inequalities assumed.",
+      "proof": "The barrier forces h<M: otherwise B*h+1<=B*h. If w>=B, recover w=B+(w-B), add(w-B) times h<=M to the barrier, and derive(w+1)h+1<=wM<=(w+1)h. Both Nat.le_of_not_gt endpoint orientations and the Nat.sub_add_cancel premise are correct."
+    },
+    {
+      "name": "independent_cover_target_ratio_requires_many_classes",
+      "scope": "Every graph-level barrier premise plus exact integral target wM<=(w+1)h_q; w=0 remains permitted.",
+      "proof": "Discard only the nonnegative A(b+1) term from the full bound, preserving +1, and invoke the generic Nat lemma with B=2^p. No division or unspoken positivity of the minimum is needed."
+    }
+  ],
+  "source_changes_requested": [],
+  "new_imports": [],
+  "dependencies": {
+    "first_two": [
+      "accepted54"
+    ],
+    "graph_barrier": [
+      "accepted54",
+      "reviewed_multiclass_deletion_appendix"
+    ],
+    "generic_ratio": [],
+    "graph_ratio": [
+      "graph_barrier",
+      "generic_ratio"
+    ]
+  },
+  "full_guards_reviewed": false,
+  "actual_kernel_acceptance_claimed": false,
+  "construction_shape_only": true,
+  "global_consecutive_ratio_lower_bound_claimed": false,
+  "R2_H2_solved": false
+}
