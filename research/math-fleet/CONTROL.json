@@ -14,14 +14,6 @@
   },
   "events": [
     {
-      "at": "2026-11-30T06:19:58Z",
-      "op": "record",
-      "revision": 315,
-      "run_id": "w01-exact-finite-20261130T0520Z",
-      "target": "Erdos324.erdos_324.R1.H1",
-      "worker": "w01"
-    },
-    {
       "at": "2026-11-30T06:20:16Z",
       "op": "heartbeat",
       "revision": 316,
@@ -821,9 +813,17 @@
       "run_id": "w05-root-catalog-33b0382d-1c69-4d72-8db3-041ac0ef4e2d",
       "target": "Erdos1052.erdos_1052.R1.H2.R1.H1.R1.H1.R1.H1.R1.H2.R3.H4.R1.H1.R1.H1.R1.H1.R1.H2",
       "worker": "w05"
+    },
+    {
+      "at": "2026-11-30T07:55:23Z",
+      "op": "record",
+      "revision": 415,
+      "run_id": "w07-proof-continuation-20261130T0705Z",
+      "target": "Erdos1052.erdos_1052.R2.H1.R3.H2.R2.H1.R1.H2.R3.H1",
+      "worker": "w07"
     }
   ],
-  "revision": 414,
+  "revision": 415,
   "schema_version": 1,
   "targets": {
     "Erdos1013.erdos_1013.parts.ii.R2.H1": {
@@ -975,50 +975,83 @@
       "record": {
         "evidence": {
           "artifact": {
+            "git_blob": "52d8c15ab1f7f320cb2fb127ccc1b28553bc5f0c",
             "head_sha": "3b798dad20ecf7fab0187cbfcd9feeae0dd00b82",
             "kind": "exact_target_proof",
             "path": "proofs/Erdos1052.erdos_1052.R2.H1.R3.H2.R2.H1.R1.H2.R3.H1.lean",
             "proof_sha256": "07100abc275e388dbfdbc3a17aafdb67f7457f58efea046fde6c377abc30e7c7",
             "target_id": "Erdos1052.erdos_1052.R2.H1.R3.H2.R2.H1.R1.H2.R3.H1"
           },
-          "failed_attempts": [
-            {
-              "accepted": false,
-              "attempt": 1,
-              "axioms": [
-                "propext",
-                "sorryAx",
-                "Quot.sound"
-              ],
-              "build_exit": 0,
-              "checker_exit": 1,
-              "conclusion": "failure",
-              "evidence_path": "research/math-fleet/workers/w07/runs/20261130T0705Z/erdos1052-mod3/attempts/01",
-              "official_verdict": "rejected",
-              "proof_exit": 1,
-              "proof_git_blob": "f3b875ca2812db3ecba07b31d016f971e7d2857e",
-              "proof_sha256": "e29e2a62669165159e29c5d45f6166f202debc48dece422af9b9290937bfd52b",
-              "reason": "does not compile: three redundant norm_num calls after goals were already closed",
-              "run_id": 46373841169,
-              "run_url": "https://github.com/tharunekam/open-math-agents/actions/runs/46373841169",
-              "source_commit": "5e3c875119443bd1e3ba217b15247c4d7b1c6185"
-            }
-          ],
-          "hosted_workflow": ".github/workflows/math-fleet-w07-erdos1052-mod3-verify.yml",
+          "failed_attempt": {
+            "accepted": false,
+            "attempt": 1,
+            "axioms": [
+              "propext",
+              "sorryAx",
+              "Quot.sound"
+            ],
+            "build_exit": 0,
+            "checker_exit": 1,
+            "conclusion": "failure",
+            "evidence_path": "research/math-fleet/workers/w07/runs/20261130T0705Z/erdos1052-mod3/attempts/01",
+            "official_verdict": "rejected",
+            "proof_exit": 1,
+            "proof_git_blob": "f3b875ca2812db3ecba07b31d016f971e7d2857e",
+            "proof_sha256": "e29e2a62669165159e29c5d45f6166f202debc48dece422af9b9290937bfd52b",
+            "reason": "does not compile: three redundant norm_num calls after goals were already closed",
+            "run_id": 46373841169,
+            "run_url": "https://github.com/tharunekam/open-math-agents/actions/runs/46373841169",
+            "source_commit": "5e3c875119443bd1e3ba217b15247c4d7b1c6185"
+          },
           "independent_review": {
+            "checks_passed": 161,
             "proof_sha256": "07100abc275e388dbfdbc3a17aafdb67f7457f58efea046fde6c377abc30e7c7",
-            "report_ref": "https://github.com/tharunekam/open-math-agents/blob/3b798dad20ecf7fab0187cbfcd9feeae0dd00b82/research/math-fleet/workers/w07/runs/20261130T0705Z/erdos1052-mod3/attempts/02/REVIEW.json",
-            "reviewer_id": "independent-source-reviewer",
+            "report_ref": "https://github.com/tharunekam/open-math-agents/blob/6113348fc9f6bd65cc502b4d0b61ac6b357d190d/research/math-fleet/workers/w07/runs/20261130T0705Z/erdos1052-mod3/attempts/02/runtime/INDEPENDENT_ARTIFACT_REVIEW.json",
+            "review_sha256": "9788a9bc1423753a4e11bcc10bbc593de56d21503474d676db3303eacb70183e",
+            "reviewer_id": "independent-hosted-artifact-reviewer",
+            "source_review_ref": "https://github.com/tharunekam/open-math-agents/blob/3b798dad20ecf7fab0187cbfcd9feeae0dd00b82/research/math-fleet/workers/w07/runs/20261130T0705Z/erdos1052-mod3/attempts/02/REVIEW.json",
             "verdict": "pass"
           },
-          "parent_closed": false,
-          "report_ref": "https://github.com/tharunekam/open-math-agents/blob/3b798dad20ecf7fab0187cbfcd9feeae0dd00b82/research/math-fleet/workers/w07/runs/20261130T0705Z/erdos1052-mod3/attempts/02/REVIEW.md",
-          "scope": "Exact all-natural mod-three parity H1; six tactic-sequencing repairs only; H4 remains unresolved.",
-          "verification_pending": true
+          "kernel": {
+            "axioms": [
+              "Quot.sound",
+              "propext"
+            ],
+            "exit_code": 0,
+            "proof_sha256": "07100abc275e388dbfdbc3a17aafdb67f7457f58efea046fde6c377abc30e7c7",
+            "report_ref": "https://github.com/tharunekam/open-math-agents/blob/6113348fc9f6bd65cc502b4d0b61ac6b357d190d/research/math-fleet/workers/w07/runs/20261130T0705Z/erdos1052-mod3/attempts/02/runtime/INDEPENDENT_ARTIFACT_REVIEW.json",
+            "sorry_ax": false,
+            "statement_guard": true
+          },
+          "official_local": {
+            "artifact_id": 15357081345,
+            "artifact_sha256": "df35d2d8c71f51b819176b00997158728751f007818993c337cadacb9d1ed23b",
+            "checker_revision": "e191f84ed55c2358d609a1160837cbc1397e06bd",
+            "head_sha": "3b798dad20ecf7fab0187cbfcd9feeae0dd00b82",
+            "proof_sha256": "07100abc275e388dbfdbc3a17aafdb67f7457f58efea046fde6c377abc30e7c7",
+            "report_ref": "https://github.com/tharunekam/open-math-agents/actions/runs/46375577469",
+            "run_id": 46375577469,
+            "verdict": "accepted"
+          },
+          "scope": {
+            "exact_target": true,
+            "parent_reduction_complete": false,
+            "root_problem_solved": false,
+            "statement": "For every natural p and e: p mod3=2 and Odd e imply3 divides1+p^e; p mod3=1 or p mod3=2 and Even e imply nondivisibility. Exponent zero is included.",
+            "unresolved_sibling": "H4"
+          },
+          "selected_repository_publication": {
+            "canonical_branch": "math-fleet/proof/9d97e4e15932a51ab8b57eed44a6cfa3b113100c87e55c838e7abfef191649b2",
+            "merged": false,
+            "normal_ci_verified": false,
+            "note": "The historical upstream-specific submitted/accepted schema is not used for a selected-repository PR. Actual selected-repository publication evidence is recorded here without changing the coordinator or fabricating a foreign URL.",
+            "repository": "tharunekam/open-math-agents",
+            "status": "normal_pr_pending"
+          }
         },
         "owner": "w07",
-        "stage": "research",
-        "updated_at": "2026-11-30T07:41:01Z"
+        "stage": "official_checked",
+        "updated_at": "2026-11-30T07:55:23Z"
       }
     },
     "Erdos324.erdos_324.R1.H1": {
@@ -2466,7 +2499,7 @@
       }
     }
   },
-  "updated_at": "2026-11-30T07:52:50Z",
+  "updated_at": "2026-11-30T07:55:23Z",
   "upstream_repository": "tharunekam/open-math-agents",
   "workers": {
     "w01": {
