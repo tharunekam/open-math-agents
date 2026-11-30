@@ -11,14 +11,6 @@
   },
   "events": [
     {
-      "at": "2026-11-30T05:01:36Z",
-      "op": "heartbeat",
-      "revision": 188,
-      "run_id": "w02-erdos1013-20261130T035641Z",
-      "target": "Erdos1013.erdos_1013.parts.ii.R2.H1",
-      "worker": "w02"
-    },
-    {
       "at": "2026-11-30T05:02:09.081498Z",
       "op": "heartbeat",
       "revision": 189,
@@ -809,9 +801,17 @@
       "run_id": "w06-complementary-lean-7cf1dcf2-f795-4b3e-bd68-1c5966f2a8e2",
       "target": null,
       "worker": "w06"
+    },
+    {
+      "at": "2026-11-30T06:01:12Z",
+      "op": "record",
+      "revision": 288,
+      "run_id": "w01-exact-finite-20261130T0520Z",
+      "target": "oeis-a338686.R1.H1",
+      "worker": "w01"
     }
   ],
-  "revision": 287,
+  "revision": 288,
   "schema_version": 1,
   "targets": {
     "Erdos1013.erdos_1013.parts.ii.R2.H1": {
@@ -1675,26 +1675,41 @@
             "proof_sha256": "499b8cd61355648de1c2c0dca6cfd56294cecdba5aa6ba1481cf7655f0d9d613",
             "target_id": "oeis-a338686.R1.H1"
           },
+          "hosted_archive": {
+            "git_blob": "be8a27b2b7369efd5043315b4788e311200f5696",
+            "sha256": "eab9370c43a1d4d0de23e37dd76301eab689452f50572f710054e6ecf4fbf40f",
+            "verification_key": "df85ea10e86a753a36473467f13b61d261988a1b127a895e3f56b571c824c5bc"
+          },
           "independent_review": {
             "proof_sha256": "499b8cd61355648de1c2c0dca6cfd56294cecdba5aa6ba1481cf7655f0d9d613",
-            "report_ref": "https://github.com/tharunekam/open-math-agents/blob/7473ccc72b5e82ede562ba71eb96dec83318a3ad/research/math-fleet/workers/w01/runs/20261130T0520Z/a338686/REVIEW.json",
-            "reviewer_id": "independent-mathematical-reviewer",
+            "report_ref": "https://github.com/tharunekam/open-math-agents/blob/9e41b93757e628026f24341f251f7c466f8ae830/research/math-fleet/workers/w01/runs/20261130T0520Z/a338686/hosted/INDEPENDENT_ARTIFACT_REVIEW.json",
+            "reviewer_id": "independent-artifact-and-mathematical-reviewers",
             "verdict": "pass"
           },
-          "scope": "Exact H1 for positive n ≤ 200, preserving y≥1,z≥2 and Nat floor division; H2 and parent remain open.",
-          "verification": {
-            "runs": [
-              {
-                "id": 46362313978,
-                "url": "https://github.com/tharunekam/open-math-agents/actions/runs/46362313978"
-              }
+          "kernel": {
+            "axioms": [
+              "propext",
+              "Classical.choice",
+              "Quot.sound"
             ],
-            "status": "in_progress"
-          }
+            "exit_code": 0,
+            "proof_sha256": "499b8cd61355648de1c2c0dca6cfd56294cecdba5aa6ba1481cf7655f0d9d613",
+            "report_ref": "https://github.com/tharunekam/open-math-agents/tree/9e41b93757e628026f24341f251f7c466f8ae830/research/math-fleet/workers/w01/runs/20261130T0520Z/a338686/hosted/evidence",
+            "sorry_ax": false,
+            "statement_guard": true
+          },
+          "official_local": {
+            "checker_revision": "e191f84ed55c2358d609a1160837cbc1397e06bd",
+            "head_sha": "7473ccc72b5e82ede562ba71eb96dec83318a3ad",
+            "proof_sha256": "499b8cd61355648de1c2c0dca6cfd56294cecdba5aa6ba1481cf7655f0d9d613",
+            "report_ref": "https://github.com/tharunekam/open-math-agents/actions/runs/46362313978",
+            "verdict": "accepted"
+          },
+          "scope": "Exact H1: all positive n ≤ 200, preserving x≥0,y≥1,z≥2 and natural floor division. H2 and parent remain open."
         },
         "owner": "w01",
-        "stage": "research",
-        "updated_at": "2026-11-30T05:51:07Z"
+        "stage": "official_checked",
+        "updated_at": "2026-11-30T06:01:12Z"
       }
     },
     "oeis-a343384.R1.H1": {
@@ -2027,7 +2042,7 @@
       }
     }
   },
-  "updated_at": "2026-11-30T06:00:48.600332Z",
+  "updated_at": "2026-11-30T06:01:12Z",
   "upstream_repository": "lefttosolve2/open-math-agents",
   "workers": {
     "w01": {
