@@ -1,35 +1,76 @@
 {
   "schema_version": 1,
-  "request_id": "a086811-generic-rational-integrality-20261130",
+  "request_id": "w08-erdos396-governor-transfer-compact-20261130",
   "purpose": "kernel_helper",
   "source_repository": "tharunekam/open-math-agents",
   "helpers": [
     {
-      "id": "a086811-rational-integrality",
+      "id": "erdos396-governor-transfer",
       "source": {
-        "commit": "ed343bae2574994e74edf88463531c5eb3459fea",
-        "path": "research/math-fleet/workers/w10/runs/20261130T040152Z/helper-checks/a086811/batch4/RationalIntegrality.lean",
-        "git_blob": "a9a6f1a256e6a4c4aa3e9bdea1458f05c0044b69",
-        "sha256": "5a9509f526f5110e602be360a1869a9980063724f6129a5b03b624bf4d708cb9"
+        "commit": "2c56b8d555b7c060d331d0a9ee49091bcfaf534b",
+        "path": "research/math-fleet/workers/w08/runs/20261130T042153Z/helper-checks/governor-transfer/GovernorTransfer.lean",
+        "git_blob": "c15c11ce5f3eddf823eb7db8dfbdbcfbc936666a",
+        "sha256": "d1dd002eedd9e290c5a2aa94cf08695eae4cc5822eb73c5dc2a4a29fae41fd16"
       },
       "guard": {
-        "commit": "ed343bae2574994e74edf88463531c5eb3459fea",
-        "path": "research/math-fleet/workers/w10/runs/20261130T040152Z/helper-checks/a086811/batch4/RationalIntegrality.guard.lean",
-        "git_blob": "3639f688a2ed6e49a1ee13a23146cb4cc25ef8c5",
-        "sha256": "5fc3819f0557893d013b246f2851d306fddd1ee6a6ca8e485b427da423fcab85"
+        "commit": "2c56b8d555b7c060d331d0a9ee49091bcfaf534b",
+        "path": "research/math-fleet/workers/w08/runs/20261130T042153Z/helper-checks/governor-transfer/GovernorTransfer.guard.lean",
+        "git_blob": "e73de9872203881abe440f7e65c715d2e0ce1979",
+        "sha256": "a00c49936ff4b2ed7901417c1f514c4caec39d361b992e00df3aae1343622659"
       },
       "declarations": [
         {
-          "name": "OMA.Research.A086811.RationalIntegrality.cyclotomic_coeff_rat_eq_int_cast",
-          "guard_name": "OMA.Research.A086811.RationalIntegrality.Guards.rational_coefficient_cast"
+          "name": "Research.Erdos396.GovernorTransfer.centralBinom_valuation_le_shift",
+          "guard_name": "Research.Erdos396.GovernorTransfer.Guards.centralBinom_valuation_le_shift"
         },
         {
-          "name": "OMA.Research.A086811.RationalIntegrality.cyclotomic_average_eq_weightedAverage",
-          "guard_name": "OMA.Research.A086811.RationalIntegrality.Guards.average_shape"
+          "name": "Research.Erdos396.GovernorTransfer.governor_shift_prime_payment",
+          "guard_name": "Research.Erdos396.GovernorTransfer.Guards.governor_shift_prime_payment"
         },
         {
-          "name": "OMA.Research.A086811.RationalIntegrality.cyclotomic_average_is_int",
-          "guard_name": "OMA.Research.A086811.RationalIntegrality.Guards.generic_rational_integrality"
+          "name": "Research.Erdos396.GovernorTransfer.residue_of_window_divisor",
+          "guard_name": "Research.Erdos396.GovernorTransfer.Guards.residue_of_window_divisor"
+        },
+        {
+          "name": "Research.Erdos396.GovernorTransfer.governor_window_large_prime_payment",
+          "guard_name": "Research.Erdos396.GovernorTransfer.Guards.governor_window_large_prime_payment"
+        },
+        {
+          "name": "Research.Erdos396.GovernorTransfer.governor_window_dvd_of_small_prime_payment",
+          "guard_name": "Research.Erdos396.GovernorTransfer.Guards.governor_window_dvd_of_small_prime_payment"
+        }
+      ]
+    },
+    {
+      "id": "erdos396-compact-counterexample",
+      "source": {
+        "commit": "6e7d13feec13421e578c472d56b6feff87869bf9",
+        "path": "research/math-fleet/workers/w08/runs/20261130T042153Z/helper-checks/compact-counterexample/CompactCounterexample.lean",
+        "git_blob": "3e38596e50f243d6f878069d8ed8456254a75bbc",
+        "sha256": "2c186f69c26575a25fdc1826b7b21ac087ce285c7ae58634a0e7987f82928dd9"
+      },
+      "guard": {
+        "commit": "6e7d13feec13421e578c472d56b6feff87869bf9",
+        "path": "research/math-fleet/workers/w08/runs/20261130T042153Z/helper-checks/compact-counterexample/CompactCounterexample.guard.lean",
+        "git_blob": "bb7d034cbe1ff54dc835dfe43274f0dbacaf1871",
+        "sha256": "cf21f94fdb44eee6ce2c31107acb1d46a25751b14d288c1b3dce42ff8f8f83e9"
+      },
+      "declarations": [
+        {
+          "name": "Research.Erdos396.CompactCounterexample.centralBinom_valuation_seventeen",
+          "guard_name": "Research.Erdos396.CompactCounterexample.Guards.centralBinom_valuation_seventeen"
+        },
+        {
+          "name": "Research.Erdos396.CompactCounterexample.power_four_dvd_offset",
+          "guard_name": "Research.Erdos396.CompactCounterexample.Guards.power_four_dvd_offset"
+        },
+        {
+          "name": "Research.Erdos396.CompactCounterexample.power_four_dvd_window",
+          "guard_name": "Research.Erdos396.CompactCounterexample.Guards.power_four_dvd_window"
+        },
+        {
+          "name": "Research.Erdos396.CompactCounterexample.window_not_dvd_centralBinom",
+          "guard_name": "Research.Erdos396.CompactCounterexample.Guards.window_not_dvd_centralBinom"
         }
       ]
     }
