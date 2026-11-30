@@ -1,0 +1,98 @@
+{
+  "reviewed_at_utc": "2026-11-30T03:45:00Z",
+  "ci_status_recorded_at_utc": "2026-11-30T03:51:27Z",
+  "reviewer": "verification_path (independent of certificate and Lean author)",
+  "repository": "tharunekam/open-math-agents",
+  "base_commit": "1802130f1dd8e2b387fb77e9475d80218d2ddf04",
+  "target": "Green14.W_3_15.R1.H1.R1.H2.R1.H2.R1.H1",
+  "candidate": {
+    "path": "proofs/Green14.W_3_15.R1.H1.R1.H2.R1.H2.R1.H1.lean",
+    "size_bytes": 290682,
+    "sha256": "9dd14832d7cec69d4e8e3fb1f01524cd442cd8d88ebc6933138d320fccf9efe0",
+    "git_blob": "c647435815b5361cb8e8f13eeec2dcaa2e9be904"
+  },
+  "target_binding": {
+    "reduction_path": "reductions/Green14.W_3_15.R1.H1.R1.H2.R1.H2.R1.lean",
+    "reduction_git_blob": "3c13ae02855a990d0a05c3d0dac4b8d1aaae58c6",
+    "unguided_source_sha256": "0c881b18c478a89fb2b340fa9f36695ba3f57f49a533d0137222337e6f976599",
+    "raw_action_checker_and_its_soundness_proof_byte_identical": true,
+    "post_Forces_target_and_endpoint_transfer_section_byte_identical": true
+  },
+  "independent_hint_audit": {
+    "result": "passed",
+    "source_certificate": "trace112.u16",
+    "source_certificate_sha256": "57ba22b6d775d76e5573af80a37f7a1a8a510e9afa7baac5b1dc6234e82ccb16",
+    "decoded_preorder_records": 10875411,
+    "binary_depths_included": 17,
+    "nonzero_hints_reconstructed": 80715,
+    "unreachable_or_no_hint_sentinel": 0,
+    "packed_lean_numerals": 1024,
+    "bytes_per_numeral": 128,
+    "integers_compared": 131072,
+    "compared_array_encoding": "little endian bytes; each nonzero byte names the point equal to its value minus one",
+    "entire_131072_byte_table_equal": true,
+    "last_padding_byte": 0,
+    "largest_encoded_byte": 217,
+    "method": "Parsed the entire previously independently checked native preorder trace with a separate traversal. Heap index starts at zero, stays fixed through a forced action, and maps to 2i+1 for red and 2i+2 for blue at each split. Reconstructed the shallow hints and compared every serialized byte and its Lean division, shift and remainder decoding."
+  },
+  "soundness_review": {
+    "result": "passed source review",
+    "findings": [
+      "The hints only nominate a split. Both colors are considered under the universal heap-index induction.",
+      "Unused or out-of-range reads use the no-hint fallback. Invalid point proposals cannot emit a conflict.",
+      "A prioritized zero-count row still goes through the original checked arithmetic-progression witness before it can close a branch.",
+      "The forced case preserves the index and the exhaustive split case uses matching child indices on each recursive call."
+    ]
+  },
+  "static_lint": {
+    "result": "passed",
+    "exit_code": 0,
+    "checker_script_git_blob": "914bb07844255fbc60d56444be5cb9542ddf0823",
+    "catalog_git_blob": "dfdf3b5d704e110e83e6559721093cfcd7b338d3",
+    "output": {
+      "file": "proofs/Green14.W_3_15.R1.H1.R1.H2.R1.H2.R1.H1.lean",
+      "type": "step",
+      "problem": "Green14.W_3_15.R1.H1.R1.H2.R1.H2.R1.H1",
+      "ok": true,
+      "kind": "known",
+      "polarity": "proof",
+      "theorem": "OMA.solution",
+      "imports": "OMAReductions.R_Green14_W_3_15_R1_H1_R1_H2_R1_H2_R1",
+      "errors": [],
+      "target": "OMA.R_Green14_W_3_15_R1_H1_R1_H2_R1_H2_R1.H1",
+      "prerequisite": "reductions/Green14.W_3_15.R1.H1.R1.H2.R1.H2.R1.lean",
+      "needsReduction": "Green14.W_3_15.R1.H1.R1.H2.R1.H2.R1"
+    },
+    "fixture_scope": "Unmodified fork-base tools/lint.py and primary catalog plus target reduction chain. Optional long-tail indices were absent. Green14.W_3_15 is a primary-catalog known target. The optimized and unguided source yielded identical lint JSON for the exact H1 target."
+  },
+  "native_benchmark": {
+    "attribution": "Certificate author's separately completed native strategy models, as recorded in finite/guided112-result.txt and finite/shortest112-result.txt.",
+    "guided": {
+      "states": 18243298,
+      "split": 3923739,
+      "forced": 10395819,
+      "conflict": 3923740,
+      "maximum_depth": 59
+    },
+    "unguided": {
+      "states": 43930340,
+      "split": 4979787,
+      "forced": 33970765,
+      "conflict": 4979788,
+      "maximum_depth": 67
+    },
+    "meaning": "Native exhaustive search counts, independent of any Lean wall-time or kernel outcome."
+  },
+  "ci": {
+    "fork_pull_request": "https://github.com/tharunekam/open-math-agents/pull/3",
+    "guided_head": "e9f3bbc59dfa5583115dc4f0742b482ae64ccfaf",
+    "guided_lean_verdict": "pending_at_record_time",
+    "unguided_head": "48f32666a56b9f7609f1d9351ed4eb038c5e70dc",
+    "unguided_run": 46348556898,
+    "unguided_job": 141616526457,
+    "unguided_exit": 143,
+    "unguided_observation": "Coordinator recorded a runner shutdown after compilation started. No Lean diagnostic, official verdict or verdict artifact was emitted.",
+    "kernel_compile_or_ci_dispatch_by_this_reviewer": false,
+    "upstream_acceptance_observed": false
+  }
+}
