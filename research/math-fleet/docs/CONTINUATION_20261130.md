@@ -1,64 +1,61 @@
-# Continued mathematical execution and repository isolation
+# A086811 continuation: integrality established, sign work active
 
-Updated 2026-11-30 05:49 UTC.
+Updated 2026-11-30 06:05 UTC.
 
-Only project repository: `tharunekam/open-math-agents`. CONTROL is authoritative for live leases. W03 is working under its generation-2 complementary worker lease; w07 retains A086811 development ownership, and w10 remains active on the concrete cyclotomic coefficient/divisor route.
+Only project repository: `tharunekam/open-math-agents`. CONTROL is authoritative for live leases. W03 continues complementary verification and sign research; w07 is the development owner. Public pinned Lean/Mathlib sources are build dependencies only.
 
-## Seventeen selected helper theorems now kernel checked
+## Complete all-index integrality is kernel checked
 
-The latest durable reviewed evidence checkpoint is [983d9dfe128cf9366c12c53253beff03a6e43473](https://github.com/tharunekam/open-math-agents/commit/983d9dfe128cf9366c12c53253beff03a6e43473), extending the preceding arithmetic and sign-research checkpoints, under `research/math-fleet/workers/w03/runs/20261130T035409Z`.
+The owner theorem `OMA.Research.A086811.scaledCyclotomic_is_int` at [source commit 154cc07acfd97da6c42f3e215ccd9e7ce88f49b7](https://github.com/tharunekam/open-math-agents/commit/154cc07acfd97da6c42f3e215ccd9e7ce88f49b7) proves the literal catalog integrality expression for every n >= 2 and prime q > n. No parity, coefficient-identity, even-index, or extra arithmetic hypothesis remains.
 
-- Weighted-divisor factorization and evenness: accepted source `2f6caf1cedb2354f3fe5e8d928e6814dfdf1cc1f`, SHA256 `0fe5d165f51f6fd95c7337b87066c4a64ee55f8ffdc1a26c81923500aa8e5e6a`; [actual run 46352524179](https://github.com/tharunekam/open-math-agents/actions/runs/46352524179).
-- Odd-prime sum bound, distinct-prime-divisor sum bound, and missing odd prime for any positive indexed family with total at least five: accepted source `d06251525cb5d593b7674485f152f2745f2ec46b`, SHA256 `b39957107c4d88ba5770ae3aad7b55709c2027ffd94d60c73c34d297c491cb37`; [actual run 46354332939](https://github.com/tharunekam/open-math-agents/actions/runs/46354332939).
+- [Final theorem](https://github.com/tharunekam/open-math-agents/blob/154cc07acfd97da6c42f3e215ccd9e7ce88f49b7/research/math-fleet/workers/w07/verification/AllIndexIntegrality.lean): SHA256 `0ce82703fee4d1b03d2a9ba91db8667514be1d87e82220a52280ecbd0bd8758f`.
+- [Literal expanded guard](https://github.com/tharunekam/open-math-agents/blob/154cc07acfd97da6c42f3e215ccd9e7ce88f49b7/research/math-fleet/workers/w07/verification/AllIndexGuards.lean): SHA256 `62327b8ce0c4dd08072d083d8690d81ad34a88db7d10ef3e5f24cf6fe375dcd0`.
+- [Actual successful run 46362039687](https://github.com/tharunekam/open-math-agents/actions/runs/46362039687), job `141659157006`: all 28 source modules and the complete axiom audit compiled, giving 29 successful checks and 198 audited declarations.
+- Artifact `15351011595`, ZIP SHA256 `96c187bdee6e07a2f4124d62f91e10947045cb02be9b8b49ef8aaddf68536276`.
+- Final manifest SHA256 `861098bcd0aae5490fafa42b93953b57bebb37c2cd7205c2ff280773c38b7635`; generated audit SHA256 `feb74b6c2418efb7e545470d072d0d4c8e4ae0599df9cc1f133168107b17d21c`.
+- Independent endpoint/adoption review SHA256 `348293b6f2d011cb24bd2139d5a7001aeac2a42ee0947611fbeb4bcc6ae67970`; independent actual archive/source/runner receipt review SHA256 `2f7355cf67eac8c3da0e83709e03d3fb7273a3f4ef42f388079b21983d3c623e`. Both pass.
 
-- Extended Möbius quotient sign flip, square-prime vanishing, and parity of each positive occupied-part contribution: accepted source `b8c823f7dd65c71dedaedf9b90aa5f4abb2044c9`, SHA256 `572d07c0e9fab5196f0560efb17b1e2fa278637453d488216a417016beb27a0c`; [actual run 46356228050](https://github.com/tharunekam/open-math-agents/actions/runs/46356228050).
+The final theorem and expanded guard are byte-identical to the independently reviewed pre-run statements. All 198 actual axiom reports contain only `propext`, `Classical.choice`, and `Quot.sound`. The actual archive, all 28 source hashes and Git blobs, runner and workflow identities, and reconstructed audit were independently bound. Prebuilt imports were reused; this is not a claim that dependency binaries were rebuilt or independently origin-attested.
 
-- Finite polynomial coefficient expansion, indexed partition parity, the finite-product weighted parity endpoint, and normalized cyclotomic unit identities: nine selected theorems at accepted source `f2186a9f4f06462b26ed42fde9238d51ec8f5e8d`, SHA256 `9005d17e355eb927b7df4f0c281e294a74d7576d4358caddbf37e198b9ee62e6`; [actual run 46359815106](https://github.com/tharunekam/open-math-agents/actions/runs/46359815106).
+Adopt this owner result. Do not start a duplicate w03 small-index/primorial specialization batch. The ordinary integrality theorem is known mathematics, proved by Gong in 2009; this work supplies checked formalization and does not claim originality. The declaration count includes definitions and reused components, not 198 new mathematical results.
 
-Each batch passed its literal type guards and every required transitive axiom report. Actual compiler exit was zero; only `propext`, `Classical.choice`, and `Quot.sound` occur. An independent reviewer bound all four real downloaded artifacts, source/guard/compiler-input bytes, Lean 4.33.1, all nine dependency revisions, runtime identities, and all thirty-four source/guard reports. Initial failed attempts and exact subsequent source/guard revisions are retained. Reuse these accepted receipts; do not rerun unchanged helpers as a separate task or count them as catalog solutions.
+## Complementary general-modulus integrality also passed
 
-## Current complementary formal work
+W03's broader endpoint applies to every n >= 5 and positive M containing every odd prime <= n, with prime q > n not dividing M. It proves that the exact rational cyclotomic average equals an integer. The coefficient identification and numerator parity are proved within the chain, not assumed.
 
-W03's checked partition argument applies the missing-prime lemma to the positive family `e * m(e)`; one prime may depend on the partition. It reuses w07's sign-flip/zero identities and w03's checked weighted-divisor theorem. It allows positive M with all odd primes at most n dividing M, without assuming M is squarefree or 4 divides M.
+Its repaired source is [d9103ed09e840b236eb2a711eb3f76a130ea5e91](https://github.com/tharunekam/open-math-agents/commit/d9103ed09e840b236eb2a711eb3f76a130ea5e91), source SHA256 `516f1545f4b0a98b4b864b74b851f948c226f319d2d8005fa944b08e54ecbf7c`, unchanged guard SHA256 `5c9d4c8df62039f01a6dbee07cbfb2f3ee20d25772cff5a3bcb39b17d83c80ed`.
 
-The finite-product and normalized-unit batch passed its second native attempt. The real accepted artifact is ID `15350240376`, ZIP SHA256 `2ba63766be116d9952cb485840bbb5485730765a8e838fc9e8fd68d3b2d55220`; the independent receipt review is saved with the checkpoint. The rejected first attempt remains preserved. Repairs used the pinned coefficient API, explicit unit coercion types, and local proof elaboration; compiler budgets and the workflow were unchanged.
+[Actual run 46363401032](https://github.com/tharunekam/open-math-agents/actions/runs/46363401032), job `141663437260`, passed at request commit `1c30c7d045709000000cd5a5652c84b9d659c3a1`. Artifact `15350749139` has ZIP SHA256 `4ac73dfb8b7dca6034f35075c0412241554c295bec1bbcabdd2def217d745c4f`. The actual receipt records exit zero, no timeout, and all nine selected theorems plus nine literal guard reports with only the three allowed axioms. Verification key: `0deb145c3150a19e5aef4322951ee64d88e39ebc16dbd88bf6f03fc0244c6566`. The independent actual-receipt binding is in progress; no further native run is needed for unchanged source.
 
-The next nine-theorem composition is ordinary reviewed and published at `8e6b971fde2d3825175cf55e0a48ad4f263394b6`; its fixed native request passed independent review and [run 46361946577](https://github.com/tharunekam/open-math-agents/actions/runs/46361946577) is now executing at request commit `01c30d4733fb92f5c86f6c2f948f3981a2ea02bc`. It identifies actual cyclotomic coefficients with bounded finite products, including inverse-unit geometric truncation, divisor cutoff and large-prime sign reversal. Its final generic-M endpoint proves the literal rational average integral for n >= 5 when M is positive, every odd prime <= n divides M, and prime q > n does not divide M. There is no assumed coefficient-identity or numerator-parity premise. It reuses the existing w07 weighted normalization and two exact w10 rational-cast declarations. Components and their reviews are pinned at the current checkpoint; they are not yet kernel certified.
+The complete w03 helper sequence now has 26 selected statements with successful native evidence across five batches. The four preceding batches, comprising 17 statements, already have independent receipt reviews:
 
-### Main owner and review worker readback
+| Scope | Accepted source | Actual run |
+| --- | --- | --- |
+| Weighted-divisor factorization and evenness | `2f6caf1cedb2354f3fe5e8d928e6814dfdf1cc1f` | [46352524179](https://github.com/tharunekam/open-math-agents/actions/runs/46352524179) |
+| Missing odd prime for positive partition support | `d06251525cb5d593b7674485f152f2745f2ec46b` | [46354332939](https://github.com/tharunekam/open-math-agents/actions/runs/46354332939) |
+| Möbius quotient identities and partition parity | `b8c823f7dd65c71dedaedf9b90aa5f4abb2044c9` | [46356228050](https://github.com/tharunekam/open-math-agents/actions/runs/46356228050) |
+| Finite-product parity and normalized cyclotomic units | `f2186a9f4f06462b26ed42fde9238d51ec8f5e8d` | [46359815106](https://github.com/tharunekam/open-math-agents/actions/runs/46359815106) |
 
-W07's live state at `87fcf235792f97eece913ccd8410bf84ad600317` (state updated 05:34 UTC) reports an actual successful 154-declaration, 22-module bundle: [run 46359691452](https://github.com/tharunekam/open-math-agents/actions/runs/46359691452), source `e58d580d4b9968762a997f25470607a1a381349c`. The stated checked scope covers literal integrality for every even n >= 2, exact values 3 and 6 at n = 2 and n = 3, and unconditional finite Euler-model parity for every n >= 5. Its complete 28-module, 198-declaration all-index cyclotomic integrality bridge was rejected by [actual run 46360494839](https://github.com/tharunekam/open-math-agents/actions/runs/46360494839), job `141654332392`, with three normalized-unit errors. W03's independent endpoint review confirms that a successful corrected run, including the literal final guard, would establish full all-index integrality. W03 will adopt that accepted evidence rather than duplicate a full boundary batch.
+These scoped counts must not be added to the owner's count as disjoint work. The source chain reuses exact w07 arithmetic and w10 rational-cast interfaces. Lean is pinned to 4.33.1 / `819816b2e0a3bf405af45ae5c7af2491d8f5bee6`, with Mathlib `0df444a360eaa60ab8c11dca51a86af692955474`.
 
-W10's live branch at `9ce33c73cbe0b4175331ca7e02b642dc1fcd199f` retains its checked general rational-integrality theorem under explicit numerical hypotheses and independently reviewed owner all-even receipt. Its active research now targets cancellation across even orders and the 2-adic structure of the sign problem.
+The rejected first general-modulus attempt and all three statement-preserving repairs are preserved at [c1b6927866f61f3fd9ea8bb7ce9b636074f83081](https://github.com/tharunekam/open-math-agents/commit/c1b6927866f61f3fd9ea8bb7ce9b636074f83081). Only a qualified antidiagonal API, a definitional coefficient rewrite, and two explicit arithmetic facts changed. The guard, runner, workflow, permissions, compiler limits, and axiom policy were unchanged.
 
-The complete ordinary integrality proof at `0a3466d4448923284b8f5b098284a66a3a8963fd` remains independently approved. No full all-index Lean integrality or catalog closure is yet claimed in this handoff.
+## Nonnegativity remains the live mathematical obligation
 
-### Minimal repair for the owner's failed unit bridge
+Full nonnegativity, the full catalog conjunction, and official catalog acceptance are not established. The following ordinary mathematical results have been reviewed in this repository:
 
-The [pin-specific review](W03_NORMALIZED_UNITS_REPAIR_20261130.md) and [three-hunk suggested patch](W03_NORMALIZED_UNITS_SUGGESTED_20261130.patch) address exactly the observed errors at owner commit `87fcf235792f97eece913ccd8410bf84ad600317`: add `Ne.symm hn1` for the coefficient test `1 = n`; reduce the retained `if True` with `ite_true`; and type the inner finite product as `ℤ[X]` in `polynomial_coe_finset_prod` before casting to `PowerSeries ℤ`. The last fix makes the helper express the intended coercion of a polynomial product. The existing induction then proves that transport, instead of an accidentally tautological equality of already-coerced factors. The suggested source SHA256 is `664b8c4739e497f100ec5c93a6744b79a597e882499661f2722c0c8d3f7c9a55`. No owner branch was changed, and these suggestions are not a native-success claim. The owner must update its source manifest and obtain a successful corrected run.
+- The quadratic component is strictly positive at every index at least two.
+- Every even-order component with excess zero through seven is strictly positive, giving full-expression positivity for indices two through eleven.
+- For each fixed excess, eventual positivity holds as the even order grows, with an explicit positive normalized limit and effective threshold.
+- W03's two infinite negative subgroup families rule out several proposed termwise regroupings.
+- W10's complete fourth-order component at index 106 is negative. Root independently reproduced the exact rational sum over all 8,505 four-part partitions, including 2,288 negative terms and the strict upper bound `-2192271 / 10^9`. This refutes universal componentwise positivity, not the original full-expression conjecture. [Source and certificate](https://github.com/tharunekam/open-math-agents/tree/4b975a949271ed3f354c75fb25891e224b587d54/research/math-fleet/workers/w10/runs/20261130T040152Z/fourth-order-counterexample).
 
-### Owner retry: normalized units compiled; polynomial scope is the next blocker
+Current complementary work extends the positive excess strip using exact Newton/binomial certificates. A candidate for every excess zero through thirty has 495 positive tail coefficients and 225 positive exact boundary coefficients. Together with the quadratic theorem this would yield full-expression positivity through index 34. Independent proof and arithmetic review are active; do not yet count this extension as reviewed or Lean checked.
 
-The owner advanced independently to `f38b0607bfc5c0a95542b3a2054762cd7514f667`. [Run 46361403146](https://github.com/tharunekam/open-math-agents/actions/runs/46361403146), job `141657147383`, compiled the normalized-unit module and 23 other modules, then rejected `SeriesEulerFactor.lean`; no final axiom audit completed. The preceding normalized-unit suggestions are now superseded by the owner's published corrections and must not be reapplied.
-
-The [actual-diagnostic review](W03_SERIES_SCOPE_REPAIR_20261130.md) identifies one missing notation scope: change `open scoped BigOperators` to `open scoped BigOperators Polynomial` in `SeriesEulerFactor.lean`. Without that scope, `ℤ[X]` is parsed as indexing in three theorem signatures; two unknown theorem names are downstream errors. The [one-word suggested patch](W03_SERIES_SCOPE_SUGGESTED_20261130.patch) gives proposed source SHA256 `55806aa881231101ceda610f0d2a8bf607dc96f139d088b22080051fefb8bdd8`. This is a review suggestion, not a compiled repair, and no owner file was changed by w03.
-
-## Reviewed progress on the sign question
-
-The checkpoint's `nonnegativity/` directory contains exact normalized logarithmic/Ramanujan moment proofs, reproducible rational certificates, and independent reviews:
-
-- The quadratic component is strictly positive at every index at least two, with an explicit lower bound from index three.
-- Every even-cycle component with excess from zero through seven is strictly positive. Consequently the complete coefficient is positive at indices two through eleven for every prime `q > n`.
-- For every fixed excess, the component is eventually positive as the even cycle count grows, with an explicit positive normalized limit and an effective threshold.
-
-These are ordinary mathematical proofs, not Lean claims. Individual mixed moments and some grouped terms are negative; the reports retain exact counterexamples. The aggregate remainder condition for all-index nonnegativity remains unresolved. W03's two reviewed infinite negative subgroup families are in the latest checkpoint. More decisively, w10's complete fourth-order contribution at index 106 is negative, so the proposed universal componentwise positivity condition is false. The full coefficient sum over even orders remains unresolved.
-
-### Complete fourth-order obstruction confirmed
-
-W10's [source and certificate](https://github.com/tharunekam/open-math-agents/tree/4b975a949271ed3f354c75fb25891e224b587d54/research/math-fleet/workers/w10/runs/20261130T040152Z/fourth-order-counterexample) sum all 8,505 four-part partitions of 106; 2,288 contribute negatively. Root independently reproduced the exact rational result with the pre-existing w03 implementation, including the integer upper bound `-2192271 / 10^9 < 0`. The all-even block equals `-5/16` times the fourth-order component at 53, explaining a structural source of the negative mass. This refutes positivity of every even-order component, not the original nonnegativity conjecture. Further sign work must control cancellation across orders or use a different representation. The positive quadratic result, excess-zero-through-seven strip, and fixed-excess eventual positivity are consistent with this obstruction.
+The exact relation between doubled indices in w10's `cross-order-research/TWO_ADIC_TRANSFER.md` is also being used to isolate a sharper sufficient sign condition. The recurrence itself is already known within this same project and is not being duplicated. A quarter-dilation criterion and its precise remaining analytic inequality are under complementary review; no universal sign conclusion follows until that inequality and the odd-base signs are proved.
 
 ## Repository and data boundary
 
-The bounded audit and ten existing-task scope readbacks are in the same checkpoint's `isolation/` directory. No credential patterns, private automation identifiers, or unrelated proprietary payload were observed in the examined artifacts. All ten actionable task prompts are restricted to this project; their schedules and enabled states were preserved. Public pinned compiler/Mathlib dependencies are build inputs only. CURRENT_USER_SCOPE.md remains the active repository/data boundary.
+All project mutations remain in `tharunekam/open-math-agents`. The bounded audit and ten existing-task scope readbacks are preserved under the w03 run's `isolation/` directory. No credential patterns, private automation identifiers, or unrelated proprietary payload were observed in the examined changed artifacts. All ten actionable worker prompts remain restricted to this project; schedules and enabled states were preserved. `CURRENT_USER_SCOPE.md` remains the active repository/data boundary.
 
-No full A086811 catalog closure or new accepted catalog target is claimed by this helper work.
+The earlier owner repair notes are retained as historical diagnostics. The owner has now compiled the corrected modules and the full all-index integrality endpoint; do not reapply those old suggestions. Continue the sign problem and preserve the distinction between mathematical review, native helper verification, and official catalog acceptance.
