@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "worker_id": "w06",
-  "updated_at": "2026-11-30T05:55:03.614944+00:00",
+  "updated_at": "2026-11-30T06:12:44.900831+00:00",
   "status": "nineteen_reviewed_helper_declarations_ready_for_kernel_pipeline",
   "active_run": "w06-complementary-lean-7cf1dcf2-f795-4b3e-bd68-1c5966f2a8e2",
   "active_target": null,
@@ -52,7 +52,7 @@
       "finite_crt_not_global_witness": true
     }
   },
-  "next_action": "Pin the reviewed23-declaration round4 source batch and compile it in the existing serial lane. Retain39 already checked declarations without unchanged reruns. Continue the concrete residual-host matching and frozen-history instantiation needed for full H2; source review alone is not a kernel verdict.",
+  "next_action": "Repair the ten actual round4 compiler diagnostics with explicit extensional transports and the residual sum scope correction. Rebind dependencies and compile only changed or newly assembled H2 helper modules. Continue actual local matching statistics, optional-choice lifting, frozen-history accounting and the final H2 composition.",
   "last_run": {
     "run_id": "w06-review-221cf78b-b4dc-4810-8f88-155ef6185a83",
     "worker_generation": 2,
@@ -174,15 +174,15 @@
     "repository_scope": "tharunekam/open-math-agents only; public pinned compiler dependencies",
     "kind": "complementary_lean_helper_formalization",
     "subagent_effort": "ultra",
-    "new_lean_checks": 12,
+    "new_lean_checks": 16,
     "new_catalog_acceptances": 0,
     "new_parent_conjectures_solved": 0,
-    "source_review": "All28 requested declarations in the first six helper families now kernel checked; independent exact-artifact audits complete.",
+    "source_review": "46 requested declarations in fully accepted helper modules; four independent exact-artifact audits complete. Further H2 integration sources remain uncompiled.",
     "new_helper_declaration_candidates": 62,
-    "actual_compiled_helper_modules": 12,
-    "new_kernel_checked_declarations": 39,
-    "last_verification_run_id": 46360777107,
-    "paired_clean_axiom_reports": 78,
+    "actual_compiled_helper_modules": 16,
+    "new_kernel_checked_declarations": 46,
+    "last_verification_run_id": 46363804420,
+    "paired_clean_axiom_reports": 92,
     "kernel_index": "research/math-fleet/workers/w06/runs/20261130T040719Z/KERNEL_INDEX.json"
   },
   "pending_verification": {
@@ -406,7 +406,7 @@
       ]
     },
     "round4": {
-      "status": "independently_reviewed_repairs_and_new_bridges_request_not_yet_pinned",
+      "status": "completed_with_partial_helper_success",
       "source_directory": "research/math-fleet/workers/w06/runs/20261130T040719Z/batch4",
       "helpers": [
         {
@@ -429,8 +429,27 @@
       "source_declarations": 23,
       "theorems": 21,
       "equivalence_definitions": 2,
-      "new_compiler_invocations": 0,
-      "parent_conjecture_closed": false
+      "new_compiler_invocations": 4,
+      "parent_conjecture_closed": false,
+      "verdict": "aggregate_rejected",
+      "execution_commit": "cedd5f737d7d95177646618aeb3b9f748e8324ab",
+      "source_commit": "8eac5df8dadc0925a8fa86e806ad13ffb1b59bab",
+      "run_id": 46363804420,
+      "run_url": "https://github.com/tharunekam/open-math-agents/actions/runs/46363804420",
+      "kernel_checked_declarations": 7,
+      "rejected_declarations": 16,
+      "evidence_directory": "research/math-fleet/workers/w06/runs/20261130T040719Z/evidence/46363804420",
+      "artifact_id": 15351865444,
+      "artifact_zip_sha256": "6193b57296d0cfded0a1811444993f19144cd81fd216fe7308c392772409af4e",
+      "independent_artifact_audit": "passed_exact_inputs_assemblies_environments_invocations_and14accepted_reports",
+      "successful_families": [
+        "matching-damage"
+      ],
+      "rejected_families": [
+        "leaf-history",
+        "frozen-tests",
+        "residual-pool"
+      ]
     }
   },
   "main_subchat_handoff": "research/math-fleet/workers/w06/runs/20261130T040719Z/REQUEST_TO_W10.md",

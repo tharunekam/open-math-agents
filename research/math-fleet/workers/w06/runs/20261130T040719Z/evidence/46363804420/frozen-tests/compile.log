@@ -1,0 +1,72 @@
+/home/runner/work/open-math-agents/open-math-agents/helper-evidence/frozen-tests/assembled.lean:311:2: error: Type mismatch: After simplification, term
+  FleetFrozenTests.restrict_before_unchanged_of_not_lt host u v old choice huv
+ has type
+  @Eq (Token → Option Destination)
+    (FleetFrozenTests.restrictBefore host v (FleetHostHistory.assignHost host u old choice))
+    (FleetFrozenTests.restrictBefore host v old)
+but is expected to have type
+  @Eq (Token → Option Destination) (fun x => if host x < v then if host x = u then choice x else old x else none)
+    fun x => if host x < v then old x else none
+/home/runner/work/open-math-agents/open-math-agents/helper-evidence/frozen-tests/assembled.lean:320:2: error: Type mismatch: After simplification, term
+  FleetFrozenTests.restrict_before_assign_of_lt host u v old choice huv
+ has type
+  @Eq (Token → Option Destination)
+    (FleetFrozenTests.restrictBefore host v (FleetHostHistory.assignHost host u old choice))
+    (FleetHostHistory.assignHost host u (FleetFrozenTests.restrictBefore host v old) choice)
+but is expected to have type
+  @Eq (Token → Option Destination) (fun x => if host x < v then if host x = u then choice x else old x else none)
+    fun x => if host x = u then choice x else if host x < v then old x else none
+/home/runner/work/open-math-agents/open-math-agents/helper-evidence/frozen-tests/assembled.lean:340:2: error: Type mismatch: After simplification, term
+  FleetFrozenTests.frozen_row_card_increment host label u v old choice k R hunassigned hfresh
+ has type
+  @Eq ℕ
+    ({y | ∃ x, label x = k ∧ (if host x < v then if host x = u then choice x else old x else none) = some y} ∩ R).card
+    (({y | ∃ x, label x = k ∧ (if host x < v then old x else none) = some y} ∩ R).card +
+      if u < v then ({y | ∃ x, label x = k ∧ host x = u ∧ choice x = some y} ∩ R).card else 0)
+but is expected to have type
+  @Eq ℕ
+    ({y | ∃ x, label x = k ∧ (if host x < v then if host x = u then choice x else old x else none) = some y} ∩ R).card
+    (({y | ∃ x, label x = k ∧ (if host x < v then old x else none) = some y} ∩ R).card +
+      if u < v then ({y | ∃ x, label x = k ∧ host x = u ∧ choice x = some y} ∩ R).card else 0)
+/home/runner/work/open-math-agents/open-math-agents/helper-evidence/frozen-tests/assembled.lean:368:2: error: Type mismatch: After simplification, term
+  FleetFrozenTests.frozen_column_weight_increment host label u v old choice K weight y hunassigned hfresh
+ has type
+  @Eq ℝ
+    (∑ k ∈ K,
+      weight k *
+        if
+            y ∈
+              {y |
+                ∃ x, label x = k ∧ (if host x < v then if host x = u then choice x else old x else none) = some y} then
+          1
+        else 0)
+    ((∑ k ∈ K, weight k * if y ∈ {y | ∃ x, label x = k ∧ (if host x < v then old x else none) = some y} then 1 else 0) +
+      if u < v then ∑ k ∈ K, weight k * if y ∈ {y | ∃ x, label x = k ∧ host x = u ∧ choice x = some y} then 1 else 0
+      else 0)
+but is expected to have type
+  @Eq ℝ
+    (∑ k ∈ K,
+      weight k *
+        if
+            y ∈
+              {z |
+                ∃ x, label x = k ∧ (if host x < v then if host x = u then choice x else old x else none) = some z} then
+          1
+        else 0)
+    ((∑ k ∈ K, weight k * if y ∈ {z | ∃ x, label x = k ∧ (if host x < v then old x else none) = some z} then 1 else 0) +
+      if u < v then ∑ k ∈ K, weight k * if y ∈ {z | ∃ x, label x = k ∧ host x = u ∧ choice x = some z} then 1 else 0
+      else 0)
+'FleetFrozenTests.restrict_before_unchanged_of_not_lt' depends on axioms: [propext, Quot.sound]
+'FleetFrozenTestsGuard.restrict_before_unchanged_of_not_lt_guard' depends on axioms: [propext, sorryAx]
+'FleetFrozenTests.restrict_before_assign_of_lt' depends on axioms: [propext, Quot.sound]
+'FleetFrozenTestsGuard.restrict_before_assign_of_lt_guard' depends on axioms: [propext, sorryAx]
+'FleetFrozenTests.frozen_row_card_increment' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FleetFrozenTestsGuard.frozen_row_card_increment_guard' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+'FleetFrozenTests.frozen_column_weight_increment' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FleetFrozenTestsGuard.frozen_column_weight_increment_guard' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
