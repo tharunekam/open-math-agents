@@ -1,0 +1,44 @@
+/workspace/scratch/5cdebe249a4b/verification/FactorRelationBridgeAudit.lean:27:0: warning: automatically included section variable(s) unused in theorem `FleetFactor.gadget_hall`:
+  [Fintype X]
+  [Fintype Y]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fintype X] [Fintype Y] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+/workspace/scratch/5cdebe249a4b/verification/FactorRelationBridgeAudit.lean:92:0: warning: automatically included section variable(s) unused in theorem `FleetFactor.factor_of_auxiliary`:
+  [Fintype Y]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fintype Y] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+'FleetFactor.exists_factor' depends on axioms: [propext, Classical.choice, Quot.sound]
+/workspace/scratch/5cdebe249a4b/verification/FactorRelationBridgeAudit.lean:289:6: warning: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+/workspace/scratch/5cdebe249a4b/verification/FactorRelationBridgeAudit.lean:338:0: warning: automatically included section variable(s) unused in theorem `FleetRegular.decomposition_covers`:
+  [Fintype X]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fintype X] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+'FleetRegular.regular_hall' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FleetRegular.exists_perfect_matching' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FleetRegular.exists_decomposition' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FleetRegular.decomposition_covers' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FleetMatchingPool.matching_pool' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FleetRegular.exists_matching_pool' depends on axioms: [propext, Classical.choice, Quot.sound]
+/workspace/scratch/5cdebe249a4b/verification/FactorRelationBridgeAudit.lean:475:2: warning: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+'FleetFactorBridge.exists_matching_pool_of_cut' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FleetFactorBridge.exists_matching_pool_of_cut' depends on axioms: [propext, Classical.choice, Quot.sound]

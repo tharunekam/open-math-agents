@@ -1,8 +1,8 @@
 {
   "schema_version": 1,
   "worker_id": "w02",
-  "updated_at": "2026-11-30T00:19:01.120734Z",
-  "status": "kernel_checked_helpers_parent_occupied",
+  "updated_at": "2026-11-30T00:47:13.170239Z",
+  "status": "kernel_checked_integrated_matching_pool_parent_occupied",
   "active_run": null,
   "active_target": null,
   "control_branch": "research/math-fleet-control",
@@ -15,7 +15,7 @@
     "seed_kind": "helper_verification",
     "live_availability_verified": false,
     "external_claim_held": false,
-    "first_action": "Recover research/hourly-lean/erdos743/FactorCutArithmetic.lean and compile its exact arithmetic statements. Independently review constants and the finite Hall gadget/regular-factor route. Refresh #112729 before any work on the full H2 target; pursue a genuinely new helper or another eligible owned leaf if that PR still occupies the target.",
+    "first_action": "Read the live checkpoint and reuse its exact independently reviewed integrated cut-to-matching-pool artifact. Refresh PR112729 before further exact-target work; follow INTEGRATION_MAP.md for complementary counting/scheduling gaps and retain recorded candidate exclusions.",
     "required_output": "A material proof/review/research artifact with exact scope, checked evidence where available, committed checkpoint, and concrete next action; status-only scans are insufficient when useful work remains.",
     "caveats": [
       "The full H2 target had external proof #112729 pending.",
@@ -28,46 +28,49 @@
     "new_submissions": 0,
     "stage": "kernel_checked",
     "artifact_kind": "helper",
-    "scope": "Full arbitrary-subset Hall condition and capacity-one factor extraction; real cut arithmetic. Exact H2 remains unresolved.",
-    "proof_sha256": "9cb1030106d4b9dd0e9b080eea64136b5a20aafe977e805f2e79b6676db1f808",
-    "proof_git_blob": "72b3f922f9fc45c9b69532f9df4c10ff59bb9608",
+    "scope": "All-cut criterion plus simple endpoint identity implies a finite legal matching pool with pair count at most one and uniform frequency at most 1/k.",
+    "proof_sha256": "f5a5241901ed106146ae4593b237428bb80ed0c15ea683effc9e7a0b4172b7bf",
+    "proof_path": "research/math-fleet/workers/w02/runs/20261130T002805Z/verification/FactorRelationBridgeCheck.lean",
+    "new_public_helper_lemmas_kernel_checked": 7,
+    "kernel_check": "passed_integrated_helper_and_root_qualified_guard",
+    "independent_review": "pass_same_hashes_with_independent_Lean_reruns",
+    "verification_report": "research/math-fleet/workers/w02/runs/20261130T002805Z/VERIFICATION.json",
+    "independent_review_report": "research/math-fleet/workers/w02/runs/20261130T002805Z/review/factor-bridge-independent-review.json",
+    "official_check": "not_run_helpers_not_exact_catalog_proofs",
     "pending_pr": 112729,
     "pending_pr_head": "f61f3dec97c2307f0ec233eb6776d079c390b475",
     "pending_pr_state": "open_unmerged",
+    "pending_pr_status_count": 0,
     "pending_pr_workflow_runs": 0,
-    "pending_pr_status": "pending",
-    "kernel_check": "passed_for_both_final_helpers_and_root_qualified_guards",
-    "official_check": "not_run_helpers_not_exact_target_proofs",
-    "independent_review": "pass_same_hashes_with_independent_Lean_reruns",
-    "run_lease_generation": 2,
-    "lease_acquisition_commit": "91736181d8cc2f0a4ffe4733c8d12be54c78c446",
     "live_availability": "occupied_pending_exact_proof",
-    "new_public_helper_lemmas_kernel_checked": 5,
-    "verification_report": "research/math-fleet/workers/w02/runs/20261130T000458Z/VERIFICATION.json",
-    "independent_review_report": "research/math-fleet/workers/w02/runs/20261130T000458Z/review/hall-final-review.json"
+    "parent_target_closed": false,
+    "run_lease_generation": 3,
+    "target_lease_generation": 2
   },
-  "next_action": "Reuse the exact checked helpers and narrow pinned runtime. Refresh PR112729; do not duplicate it. If it merges, record closure. If it is rejected/withdrawn and H2 remains open, re-audit exact-file PRs, reductions, AGY and active claims before new development; remaining factor-to-matching decomposition and full guest-injective schedule are in OBLIGATION.md. Otherwise select a genuinely eligible substantive w02 leaf; reviewed alternatives are excluded.",
+  "next_action": "Reuse the exact checked integrated all-cut-to-matching-pool artifact. Refresh PR112729 and avoid a duplicate exact proof. Follow INTEGRATION_MAP.md for the token graph and missing surviving-cut/conditional-scheduling argument. If the pending proof merges, record closure. A different substantive w02 catalog target may be developed only after complete live solved/reduction/pending/claims/AGY eligibility checks; retain prior exclusions.",
   "external_claim_held": false,
   "artifacts": [
-    "research/math-fleet/workers/w02/runs/20261130T000458Z/HallFactor.lean",
-    "research/math-fleet/workers/w02/runs/20261130T000458Z/FactorCutArithmetic.lean",
-    "research/math-fleet/workers/w02/runs/20261130T000458Z/VERIFICATION.json",
-    "research/math-fleet/workers/w02/runs/20261130T000458Z/OBLIGATION.md",
-    "research/math-fleet/workers/w02/runs/20261130T000458Z/review/hall-final-review.json",
-    "research/math-fleet/workers/w02/runs/20261130T000458Z/review/eligibility-supplement.md"
+    "research/math-fleet/workers/w02/runs/20261130T002805Z/verification/FactorRelationBridgeCheck.lean",
+    "research/math-fleet/workers/w02/runs/20261130T002805Z/verification/FactorRelationBridgeAudit.lean",
+    "research/math-fleet/workers/w02/runs/20261130T002805Z/RegularMatchingPool.lean",
+    "research/math-fleet/workers/w02/runs/20261130T002805Z/VERIFICATION.json",
+    "research/math-fleet/workers/w02/runs/20261130T002805Z/OBLIGATION.md",
+    "research/math-fleet/workers/w02/runs/20261130T002805Z/INTEGRATION_MAP.md",
+    "research/math-fleet/workers/w02/runs/20261130T002805Z/review/factor-bridge-independent-review.json",
+    "research/math-fleet/workers/w02/runs/20261130T002805Z/review/continuation-candidates.json"
   ],
-  "current_run_path": "research/math-fleet/workers/w02/runs/20261130T000458Z",
+  "current_run_path": "research/math-fleet/workers/w02/runs/20261130T002805Z",
   "last_run": {
     "worker": "w02",
-    "run_id": "w02-manual-c43c814f-9d63-40de-938f-d34344bc5c27",
-    "worker_generation": 2,
+    "run_id": "w02-continuation-617ec1ef-5cde-4887-b5ba-4720b9282044",
+    "worker_generation": 3,
+    "worker_acquisition_commit": "7f142e83c14e3cbecd4df58d4bc8669260295185",
     "target": "Erdos743.erdos_743.variants.almost_linear_degree.R2.H1.R1.H2",
-    "target_generation": 1,
-    "purpose": "existing_helper_verification_and_pending_pr_tracking",
-    "worker_acquisition_commit": "91736181d8cc2f0a4ffe4733c8d12be54c78c446",
-    "target_acquisition_commit": "2e088b5c2d55551c50de8ca3e3aacbad0f84cdfb",
-    "checkpoint_completed_at": "2026-11-30T00:19:01.120734Z",
-    "release_protocol": "Checkpoint committed and read back before coordinator finish. CONTROL.json is authoritative for final lease state.",
+    "target_generation": 2,
+    "purpose": "complementary_factor_decomposition_helper_no_competing_submission",
+    "target_acquisition_commit": "dd514e5d285d142477e7a105b15da9e51590b3b4",
+    "checkpoint_completed_at": "2026-11-30T00:47:13.170239Z",
+    "release_protocol": "Checkpoint committed and read back before coordinator record/finish. CONTROL.json is authoritative for current and final ownership; do not infer a live lease from this historical run.",
     "new_submissions": 0,
     "new_acceptances": 0
   },
@@ -75,14 +78,15 @@
     {
       "target": "Erdos743.erdos_743.variants.almost_linear_degree.R2.H1.R1.H2",
       "kind": "occupied_pending_exact_proof",
-      "evidence": "research/math-fleet/workers/w02/runs/20261130T000458Z/verification/pr112729-final.json",
+      "evidence": "research/math-fleet/workers/w02/runs/20261130T002805Z/pr112729-refresh.json",
       "restart_condition": "Competing PR disposed and exact target still unsolved; complete current eligibility/claims audit succeeds."
     },
     {
       "kind": "alternative_eligibility_unconfirmed",
       "evidence": [
         "research/math-fleet/workers/w02/runs/20261130T000458Z/eligibility.md",
-        "research/math-fleet/workers/w02/runs/20261130T000458Z/review/eligibility-supplement.md"
+        "research/math-fleet/workers/w02/runs/20261130T000458Z/review/eligibility-supplement.md",
+        "research/math-fleet/workers/w02/runs/20261130T002805Z/review/continuation-candidates.json"
       ],
       "restart_condition": "A substantive tractable w02 catalog leaf passes live solved/closure/pending/claims/AGY audit."
     }
@@ -105,6 +109,47 @@
       0
     ],
     "optional_native_and_editor_bytes_removed": 502533033,
-    "native_linking_requires_archive_restore": true
+    "native_linking_requires_archive_restore": true,
+    "new_cache_module": "Mathlib.Combinatorics.Enumerative.DoubleCounting"
+  },
+  "previous_run": {
+    "worker": "w02",
+    "run_id": "w02-manual-c43c814f-9d63-40de-938f-d34344bc5c27",
+    "worker_generation": 2,
+    "target": "Erdos743.erdos_743.variants.almost_linear_degree.R2.H1.R1.H2",
+    "target_generation": 1,
+    "purpose": "existing_helper_verification_and_pending_pr_tracking",
+    "worker_acquisition_commit": "91736181d8cc2f0a4ffe4733c8d12be54c78c446",
+    "target_acquisition_commit": "2e088b5c2d55551c50de8ca3e3aacbad0f84cdfb",
+    "checkpoint_completed_at": "2026-11-30T00:19:01.120734Z",
+    "release_protocol": "Checkpoint committed and read back before coordinator finish. CONTROL.json is authoritative for final lease state.",
+    "new_submissions": 0,
+    "new_acceptances": 0
+  },
+  "previous_run_commit": "c9a5bb9bdf502734b4fd3c946533999497e6a5da",
+  "hourly_continuation": {
+    "title": "Math 02 Graphs",
+    "enabled_readback": true,
+    "timezone": "America/Chicago",
+    "minute": 47,
+    "recurrence": "hourly",
+    "settings_receipt": "research/math-fleet/workers/w02/runs/20261130T002805Z/HOURLY_TASK.json",
+    "prompt": "research/math-fleet/workers/w02/runs/20261130T002805Z/HOURLY_PROMPT.txt",
+    "duplicate_task_created": false,
+    "model_selection_verified": false,
+    "notify_only_confirmed_exact_completion": true,
+    "announced_acceptances": []
+  },
+  "candidate_queue": {
+    "newly_audited": 6,
+    "already_proved": 5,
+    "occupied_exact_file": 1,
+    "new_eligible_certified": 0,
+    "active_claim_lookup": "inconclusive; not permission to publish",
+    "current_report": "research/math-fleet/workers/w02/runs/20261130T002805Z/review/continuation-candidates.json",
+    "prior_reports": [
+      "research/math-fleet/workers/w02/runs/20261130T000458Z/eligibility.md",
+      "research/math-fleet/workers/w02/runs/20261130T000458Z/review/eligibility-supplement.md"
+    ]
   }
 }

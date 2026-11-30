@@ -1,0 +1,29 @@
+{
+  "sources": [
+    {
+      "path": "work/HallFactor.lean",
+      "sha256": "9cb1030106d4b9dd0e9b080eea64136b5a20aafe977e805f2e79b6676db1f808"
+    },
+    {
+      "path": "continuation/RegularMatchingPool.lean",
+      "sha256": "497b20066cb94547d7c55fcd427398f880141223c870378ae6d81c2805fdfaa8"
+    },
+    {
+      "path": "continuation/FactorRelationBridge.lean",
+      "sha256": "f6cec9cdf0a1d8ff26eac1edf3dd7b5810efd4430cc8969f893784dc350286fe"
+    }
+  ],
+  "method": "Deduplicate import lines preserving first occurrence; concatenate all remaining source lines in listed order with one newline separator.",
+  "imports": [
+    "import Mathlib.Combinatorics.Hall.Finite",
+    "import Mathlib.Data.Fintype.Prod",
+    "import Mathlib.Data.Fintype.Sum",
+    "import Lean.Elab.Tactic.Omega",
+    "import Mathlib.Combinatorics.Enumerative.DoubleCounting",
+    "import Mathlib.Data.Fintype.EquivFin",
+    "import Mathlib.Data.Fin.Basic",
+    "import Mathlib.Data.Real.Basic"
+  ],
+  "output": "verification/FactorRelationBridgeCheck.lean",
+  "sha256": "f5a5241901ed106146ae4593b237428bb80ed0c15ea683effc9e7a0b4172b7bf"
+}

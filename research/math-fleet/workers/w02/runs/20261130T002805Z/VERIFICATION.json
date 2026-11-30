@@ -1,0 +1,138 @@
+{
+  "recorded_at": "2026-11-30T00:47:13.170239Z",
+  "artifact_kind": "helper",
+  "stage": "kernel_checked",
+  "target_id": "Erdos743.erdos_743.variants.almost_linear_degree.R2.H1.R1.H2",
+  "proof_path": "research/math-fleet/workers/w02/runs/20261130T002805Z/verification/FactorRelationBridgeCheck.lean",
+  "proof_sha256": "f5a5241901ed106146ae4593b237428bb80ed0c15ea683effc9e7a0b4172b7bf",
+  "audit_path": "research/math-fleet/workers/w02/runs/20261130T002805Z/verification/FactorRelationBridgeAudit.lean",
+  "audit_sha256": "0db20af222b7213f56a83044044a1e45be87bdc6aae05073f43a657d31e7210d",
+  "scope": "All-cut criterion plus simple endpoint identity implies a finite legal matching pool with pair count at most one and uniform frequency at most 1/k.",
+  "new_public_helper_lemmas_checked": 7,
+  "reused_prior_public_helper_lemmas_in_composition": 4,
+  "prior_cut_arithmetic_reused_without_rechecking": {
+    "commit": "c9a5bb9bdf502734b4fd3c946533999497e6a5da",
+    "path": "research/math-fleet/workers/w02/runs/20261130T000458Z/FactorCutArithmetic.lean",
+    "sha256": "9f04858a754f7e42d5b8cf11cb566b8cc6734d86a32841b2e86b528f64d81b3a"
+  },
+  "checks": {
+    "regular-pool-audit-01": {
+      "command": [
+        "bash",
+        "/workspace/scratch/5cdebe249a4b/live/runtime_lock.sh",
+        "shared",
+        "/workspace/scratch/5cdebe249a4b/runtime-lean-4.33.1",
+        "--",
+        "bash",
+        "/workspace/scratch/5cdebe249a4b/runtime-lean-check.sh",
+        "/workspace/scratch/5cdebe249a4b/continuation/RegularMatchingPoolAudit.lean"
+      ],
+      "working_directory": "/workspace/scratch/5cdebe249a4b",
+      "started_at": "2026-11-30T00:34:21.424482+00:00",
+      "completed_at": "2026-11-30T00:34:24.354498+00:00",
+      "exit_code": 0,
+      "source": "continuation/RegularMatchingPoolAudit.lean",
+      "proof_sha256": "e484c1dafcb533dfc961c10f6b772e144b968abfe01e8bb9d3d2e41a6b64c6b0",
+      "log": "verification/regular-pool-audit-01.log",
+      "log_sha256": "348438eb23e4691a5c5b16f5b79a62a6284a18cffb349977511a92febb11eb25"
+    },
+    "independent-regular-pool-audit": {
+      "command": [
+        "bash",
+        "/workspace/scratch/5cdebe249a4b/live/runtime_lock.sh",
+        "shared",
+        "/workspace/scratch/5cdebe249a4b/runtime-lean-4.33.1",
+        "--",
+        "bash",
+        "/workspace/scratch/5cdebe249a4b/runtime-lean-check.sh",
+        "/workspace/scratch/5cdebe249a4b/continuation/RegularMatchingPoolAudit.lean"
+      ],
+      "working_directory": "/workspace/scratch/5cdebe249a4b",
+      "started_at": "2026-11-30T00:37:56.061493+00:00",
+      "completed_at": "2026-11-30T00:37:59.437553+00:00",
+      "exit_code": 0,
+      "source": "continuation/RegularMatchingPoolAudit.lean",
+      "proof_sha256": "e484c1dafcb533dfc961c10f6b772e144b968abfe01e8bb9d3d2e41a6b64c6b0",
+      "log": "verification/independent-regular-pool-audit.log",
+      "log_sha256": "348438eb23e4691a5c5b16f5b79a62a6284a18cffb349977511a92febb11eb25"
+    },
+    "bridge-final-audit": {
+      "command": [
+        "bash",
+        "/workspace/scratch/5cdebe249a4b/live/runtime_lock.sh",
+        "shared",
+        "/workspace/scratch/5cdebe249a4b/runtime-lean-4.33.1",
+        "--",
+        "bash",
+        "/workspace/scratch/5cdebe249a4b/runtime-lean-check.sh",
+        "/workspace/scratch/5cdebe249a4b/verification/FactorRelationBridgeAudit.lean"
+      ],
+      "working_directory": "/workspace/scratch/5cdebe249a4b",
+      "started_at": "2026-11-30T00:41:14.921911+00:00",
+      "completed_at": "2026-11-30T00:41:35.768571+00:00",
+      "exit_code": 0,
+      "source": "verification/FactorRelationBridgeAudit.lean",
+      "proof_sha256": "0db20af222b7213f56a83044044a1e45be87bdc6aae05073f43a657d31e7210d",
+      "log": "verification/bridge-final-audit.log",
+      "log_sha256": "36ffaa17e2b807170b6060073577d7b17c78f3187c9fdabf4c06c908ca597d72"
+    },
+    "independent-factor-bridge-audit": {
+      "command": [
+        "bash",
+        "/workspace/scratch/5cdebe249a4b/live/runtime_lock.sh",
+        "shared",
+        "/workspace/scratch/5cdebe249a4b/runtime-lean-4.33.1",
+        "--",
+        "bash",
+        "/workspace/scratch/5cdebe249a4b/runtime-lean-check.sh",
+        "/workspace/scratch/5cdebe249a4b/verification/FactorRelationBridgeAudit.lean"
+      ],
+      "working_directory": "/workspace/scratch/5cdebe249a4b",
+      "started_at": "2026-11-30T00:42:29.988143+00:00",
+      "completed_at": "2026-11-30T00:42:45.791326+00:00",
+      "exit_code": 0,
+      "source": "verification/FactorRelationBridgeAudit.lean",
+      "proof_sha256": "0db20af222b7213f56a83044044a1e45be87bdc6aae05073f43a657d31e7210d",
+      "log": "verification/independent-factor-bridge-audit.log",
+      "log_sha256": "36ffaa17e2b807170b6060073577d7b17c78f3187c9fdabf4c06c908ca597d72"
+    }
+  },
+  "statement_guard": {
+    "path": "research/math-fleet/workers/w02/runs/20261130T002805Z/verification/bridge-guard.lean",
+    "sha256": "e81a7ccfeb2b0cc334923dffe80ed8c118a42f614d9f4691cc5012d72c8496f7",
+    "declaration": "_root_.FleetFactorBridge.exists_matching_pool_of_cut",
+    "scope": "exact conditional helper statement",
+    "catalog_original_statement_guard": false
+  },
+  "allowed_axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "sorry_ax": false,
+  "independent_reviews": [
+    {
+      "reviewer_id": "/root/eligibility",
+      "proof_sha256": "497b20066cb94547d7c55fcd427398f880141223c870378ae6d81c2805fdfaa8",
+      "verdict": "pass",
+      "report": "research/math-fleet/workers/w02/runs/20261130T002805Z/review/regular-pool-independent-review.json"
+    },
+    {
+      "reviewer_id": "/root/runtime_audit",
+      "proof_sha256": "f5a5241901ed106146ae4593b237428bb80ed0c15ea683effc9e7a0b4172b7bf",
+      "verdict": "pass",
+      "report": "research/math-fleet/workers/w02/runs/20261130T002805Z/review/factor-bridge-independent-review.json"
+    }
+  ],
+  "official_check": "not_run_helpers_not_exact_catalog_proofs",
+  "diagnostic_print_commands_retained": true,
+  "parent_target_closed": false,
+  "new_submissions": 0,
+  "new_acceptances": 0,
+  "limitations": [
+    "All-cut inequalities remain assumptions; real cut counting estimates are not derived from H2.",
+    "The frequency bound is uniform on the entire pool; arbitrary weighting, conditioning and surviving-subpool claims are not proved.",
+    "Full H2 sequential guestwise injection and collision bounds remain unresolved and its exact proof file is occupied.",
+    "The runtime has narrow pinned imports, not the complete official-checker environment."
+  ]
+}

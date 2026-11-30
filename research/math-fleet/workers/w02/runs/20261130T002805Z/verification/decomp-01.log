@@ -1,0 +1,12 @@
+/workspace/scratch/5cdebe249a4b/continuation/RegularDecomposition.lean:42:47: error(lean.unknownIdentifier): Unknown constant `Finset.mem_bipartiteBelow.mp`
+/workspace/scratch/5cdebe249a4b/continuation/RegularDecomposition.lean:109:45: error: Application type mismatch: The argument
+  row'
+has type
+  ∀ (x : X), #(@filter Y (R' x) (fun a => instDecidableAnd) univ) = k
+but is expected to have type
+  ∀ (x : X), #(@filter Y (R' x) (fun a => Classical.propDecidable (R' x a)) univ) = k
+in the application
+  ih R' row'
+'FleetRegular.regular_hall' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'FleetRegular.exists_perfect_matching' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'FleetRegular.exists_decomposition' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]

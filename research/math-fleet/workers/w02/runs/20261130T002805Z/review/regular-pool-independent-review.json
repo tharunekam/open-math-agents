@@ -1,0 +1,123 @@
+{
+  "reviewer_id": "/root/eligibility",
+  "independent": true,
+  "author_roles": {
+    "RegularDecomposition": "/root/hall_review",
+    "MatchingPool": "/root",
+    "RegularPoolBridge": "/root"
+  },
+  "reviewed_at": "2026-11-30T00:40:44.610255+00:00",
+  "verdict": "pass",
+  "pass_scope": "Exact research helper bundle: regular bipartite decomposition, edge coverage, and uniform finite matching pool. Not a catalog obligation or official submission.",
+  "artifact_kind": "helper",
+  "proof_path": "continuation/RegularMatchingPool.lean",
+  "proof_sha256": "497b20066cb94547d7c55fcd427398f880141223c870378ae6d81c2805fdfaa8",
+  "audit_path": "continuation/RegularMatchingPoolAudit.lean",
+  "audit_sha256": "e484c1dafcb533dfc961c10f6b772e144b968abfe01e8bb9d3d2e41a6b64c6b0",
+  "manifest_path": "continuation/bundle-manifest.json",
+  "manifest_sha256": "56271ee14c4266e259fc08588f11ac29fcf2f2e524ece97fff6c5afdd084fe55",
+  "component_hashes_verified": true,
+  "bundle_reconstruction": "Deduplicate and hoist import lines; retain remaining component bytes; insert one separating newline. Reconstructed bytes equal bundle.",
+  "audit_exact_embedding": "Audit bytes equal bundle bytes plus one newline plus RegularPoolGuard.lean bytes.",
+  "guard_path": "continuation/RegularPoolGuard.lean",
+  "guard_sha256": "a64fccd5e896f697eb7ec066311b6056ab9ce350d2a813f81a6177574aa004e5",
+  "statement_guard": {
+    "root_qualified": true,
+    "declaration": "_root_.FleetRegular.exists_matching_pool",
+    "scope": "explicit full helper statement including Nonempty X, k>0, balance, row/column regularity, pool cardinality/nonemptiness/legality/sparsity/uniform marginal",
+    "catalog_original_statement_guard": false
+  },
+  "kernel_check": {
+    "command": [
+      "bash",
+      "/workspace/scratch/5cdebe249a4b/live/runtime_lock.sh",
+      "shared",
+      "/workspace/scratch/5cdebe249a4b/runtime-lean-4.33.1",
+      "--",
+      "bash",
+      "/workspace/scratch/5cdebe249a4b/runtime-lean-check.sh",
+      "/workspace/scratch/5cdebe249a4b/continuation/RegularMatchingPoolAudit.lean"
+    ],
+    "working_directory": "/workspace/scratch/5cdebe249a4b",
+    "started_at": "2026-11-30T00:37:56.061493+00:00",
+    "completed_at": "2026-11-30T00:37:59.437553+00:00",
+    "exit_code": 0,
+    "source": "continuation/RegularMatchingPoolAudit.lean",
+    "proof_sha256": "e484c1dafcb533dfc961c10f6b772e144b968abfe01e8bb9d3d2e41a6b64c6b0",
+    "log": "verification/independent-regular-pool-audit.log",
+    "log_sha256": "348438eb23e4691a5c5b16f5b79a62a6284a18cffb349977511a92febb11eb25"
+  },
+  "axioms": {
+    "FleetRegular.regular_hall": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "FleetRegular.exists_perfect_matching": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "FleetRegular.exists_decomposition": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "FleetRegular.decomposition_covers": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "FleetMatchingPool.matching_pool": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "FleetRegular.exists_matching_pool": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
+  },
+  "sorry_ax": false,
+  "forbidden_proof_constructs_found": [],
+  "submission_lint_limitation": "Diagnostic #print axioms commands remain in the research bundle and audit; these bytes are not an official proof-file submission and no official lint/checker was run.",
+  "runtime": {
+    "lean_version": "4.33.1",
+    "lean_commit": "819816b2e0a3bf405af45ae5c7af2491d8f5bee6",
+    "lean_binary_sha256": "e8baaa71855a616dc351028f3ad2200051b0671f423a1696a100e809302d5550",
+    "mathlib_commit": "0df444a360eaa60ab8c11dca51a86af692955474",
+    "explicit_imports_unmodified_against_HEAD": true,
+    "lean_toolchain": "leanprover/lean4:v4.33.1",
+    "lock": "shared runtime-lean-4.33.1/runtime.lock",
+    "lock_script_sha256": "6204fd8ad66396e87a66b0bfa5ed925714d93dde755d9c7b797fde6fc54133d6",
+    "run_check_sha256": "dd73249cd9901d32c76ad8bae5852829fb1da9d5bb30952a6664b66037cd2a0f",
+    "lean_wrapper_sha256": "efbae190c0ca7e5ea8d6106b76d4aa39e400d047ecedd8c38532f610dd087946",
+    "formal_conjectures_used": false
+  },
+  "mathematical_checks": {
+    "full_hall_all_finite_subsets": "pass: k|S| counts all row incidences into N(S); column bound gives <=k|N(S)|; cancel k>0",
+    "residual_rows": "pass: exactly erase f(x)",
+    "residual_columns": "pass: exactly erase f^-1(y), using equivalence bijection",
+    "edge_disjointness": "pass: distinct matching indices cannot use same ordered original edge",
+    "coverage": "pass: injective row image of k indices lies in a k-element row, hence equals it",
+    "k_zero": "pass for indexed decomposition and coverage; excluded intentionally for positive nonempty pool",
+    "empty_types": "pass for indexed statements; Nonempty X is necessary for the uniform cardinal-k pool theorem for arbitrary k",
+    "uniform_marginal": "pass for the full pool: at most one occurrence divided by exactly k",
+    "arbitrary_weights_or_conditioning": "not proved"
+  },
+  "warnings": [
+    "letI style warning at audit line 84",
+    "unused Fintype X section variable in decomposition_covers at line 133"
+  ],
+  "limitations": [
+    "No regular-factor extraction from dense/cut assumptions in this bundle.",
+    "No arbitrary legal-subpool or adaptively conditioned marginal guarantee.",
+    "No global guest-colored H2 schedule, cross-round packing, or tree-packing theorem.",
+    "Seed H2 remains unresolved and occupied.",
+    "Official checker not run; no submission or acceptance established."
+  ],
+  "proof_edits": false,
+  "runtime_cache_or_build_mutations": false,
+  "remote_writes": false
+}
