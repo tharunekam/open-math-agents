@@ -1,0 +1,50 @@
+{
+  "acceptance": {
+    "current_accepted_helper_union": 68,
+    "expected_actual_reports": 22,
+    "kernel_pending": true,
+    "new_pairs_accepted": 0,
+    "selected_pairs": 11
+  },
+  "exact_diff_review": {
+    "accepted54_and_frozen60_prefixes_unchanged": true,
+    "all65_statements_unchanged": true,
+    "diff": "--- frozen_class_barrier\n\n+++ arithmetic_repair\n\n@@ -3061,10 +3061,12 @@\n\n         Nat.add_le_add_left hgrowth _\n       _ = A * (2 * order (p + k) + order (k + 1) + b + 2) := by\n         rw [← Nat.mul_add]\n         congr 1\n         simp only [Nat.add_assoc, Nat.add_comm, Nat.add_left_comm]\n+        exact congrArg (fun z : ℕ => b + z)\n+          (Nat.add_assoc 1 1 (2 * order (p + k) + order (k + 1))).symm\n       _ ≤ A * (2 * M) := Nat.mul_le_mul_left A hshape\n       _ = 2 * A * M := by\n         simp only [Nat.mul_assoc, Nat.mul_comm, Nat.mul_left_comm]\n   rw [hpow] at hbarrier\n   exact hbarrier",
+    "source_bytes": 109508,
+    "source_git_blob": "37bd97e7c8deb20e159443cca9b886dc6d23c01d",
+    "source_sha256": "062a4c7015bb771fbd8fd5e6ea100ea7d20f120d539103d0167aec04cea2e78c"
+  },
+  "failed_run_id": 46403451397,
+  "failed_source_sha256": "b539e37c7f24b4dcb7aab7165aca500366ec3a7db028516000d0fd4cfbd90ef8",
+  "new_source": {
+    "bytes": 109508,
+    "git_blob": "37bd97e7c8deb20e159443cca9b886dc6d23c01d",
+    "path": "ColorCoverClassBarrierRepair.lean",
+    "sha256": "062a4c7015bb771fbd8fd5e6ea100ea7d20f120d539103d0167aec04cea2e78c"
+  },
+  "proof_review": {
+    "accepted54_and_frozen60_prefixes_exact": true,
+    "all65_statement_bytes_unchanged": true,
+    "closes_exact_actual_goal": true,
+    "guards_unchanged": true,
+    "imports_unchanged": true,
+    "method": "congrArg (fun z : ℕ => b + z) applied to (Nat.add_assoc 1 1 X).symm, with1+1 definitionally2.",
+    "only_two_proof_lines_added": true
+  },
+  "reviewed_at_utc": "2026-11-30 10:56:33 UTC",
+  "reviewer": "verification_continuation",
+  "schema_version": 1,
+  "scope": {
+    "R2_H2_solved": false,
+    "catalog_acceptance": false,
+    "novelty_claim": false,
+    "official_acceptance": false
+  },
+  "status": "minimal_arithmetic_repair_review_passed_kernel_pending",
+  "unchanged_guard": {
+    "bytes": 46734,
+    "git_blob": "9aeb728c1edde0c130edf48b65a1092280a9a449",
+    "path": "ColorCoverClassBarrierGuards.lean",
+    "sha256": "7f3d98b2a1456fc437c6db42337c5db83b2967e8a72df4ab0fe37e9d9feaa595"
+  }
+}
