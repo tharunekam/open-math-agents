@@ -1,11 +1,20 @@
 # A086811: partition algebra and exact normalization
 
 This public bundle advances the integrality part of the exact A086811 statement
-in `tharunekam/open-math-agents`. It contains five Lean modules and a bounded
+in `tharunekam/open-math-agents`. It contains nine Lean modules and a bounded
 verification runner. The full target includes nonnegativity, which remains
 unresolved by this work.
 
-At bundle authoring, Lean was unavailable in the task environment. A successful
+The local task environment has no Lean runtime. The original five-module,
+33-declaration baseline passed native compilation, root-qualified guards, and
+the complete fixed-allowlist axiom audit in selected-repository
+[run 46353480310](https://github.com/tharunekam/open-math-agents/actions/runs/46353480310),
+at exact head `0645beacff0bcb7bdd1b0f75597edfd59225ac83` and manifest
+`166439c03cf10cf2afae87f9fd5113db67099cf9ab7521d5ae5b6d7b30d75624`.
+Those five Lean source files remain byte-identical in this extension.
+
+The three new proof modules and their separate extension guards are pending
+their own native run. The expanded bundle has 52 declarations. A successful
 `--validate-only` result checks files and hashes; it is **not** a Lean verdict.
 Only a completed `verification.json` with `status: kernel_checked_helpers`
 establishes that these exact helper declarations passed the recorded compiler,
@@ -47,9 +56,24 @@ of the integer numerator and nonnegativity to the sign of that numerator.
 The first result holds for every natural `n,q`; no primality hypothesis is needed
 for denominator clearing alone.
 
-`DeclarationGuards.lean` checks the intended types of the substantive new
-reductions using root-qualified declaration names. The manifest enumerates all
-33 public declarations, including definitions; every one receives `#print axioms`.
+`FiniteInvolution.lean` constructs the representatives of a fixed-point-free
+involution on a finite set of natural numbers by choosing its smaller elements.
+It proves their disjointness and coverage and applies this directly to
+admissible divisor subsets with a vanishing complement.
+
+`OddWeightSlice.lean` defines the actual divisor sets selected by `(M/d)%2`.
+It proves the even/odd partition and both integer weight congruences, reducing
+the exact cyclotomic formula's integrality to the unweighted coefficient sum on
+the literal odd-weight divisor slice.
+
+`OddPrimeSupply.lean` supplies the unbounded arithmetic lemma that the sum of
+odd primes at most `n` exceeds `n` for every `n >= 5`, using Bertrand's theorem
+and strong induction. The separate argument that one such prime avoids a
+partition's normalized support remains to be formalized.
+
+`DeclarationGuards.lean` and `ExtensionGuards.lean` check the intended types of
+the substantive reductions using root-qualified declaration names. The manifest
+enumerates all 52 public declarations, including definitions; every one receives `#print axioms`.
 One guard restates the pinned target formula literally, avoiding dependence on
 its unfinished `main` theorem.
 

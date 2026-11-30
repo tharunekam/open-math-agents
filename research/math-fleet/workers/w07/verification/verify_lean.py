@@ -24,13 +24,18 @@ LEAN_VERSION = "4.33.1"
 LEAN_COMMIT = "819816b2e0a3bf405af45ae5c7af2491d8f5bee6"
 MATHLIB_COMMIT = "0df444a360eaa60ab8c11dca51a86af692955474"
 NAMESPACE = "OMA.Research.A086811"
-MODULES = ("ParityPairing", "PartitionAlgebra", "WeightedNormalization", "CyclotomicBridge", "DeclarationGuards")
+MODULES = ("ParityPairing", "PartitionAlgebra", "WeightedNormalization", "CyclotomicBridge", "DeclarationGuards",
+           "FiniteInvolution", "OddWeightSlice", "OddPrimeSupply", "ExtensionGuards")
 IMPORTS = {
     "ParityPairing": ["Mathlib"],
     "PartitionAlgebra": ["ParityPairing"],
     "WeightedNormalization": ["ParityPairing"],
     "CyclotomicBridge": ["WeightedNormalization"],
     "DeclarationGuards": ["PartitionAlgebra", "WeightedNormalization", "CyclotomicBridge"],
+    "FiniteInvolution": ["PartitionAlgebra"],
+    "OddWeightSlice": ["CyclotomicBridge"],
+    "OddPrimeSupply": ["Mathlib"],
+    "ExtensionGuards": ["DeclarationGuards", "FiniteInvolution", "OddWeightSlice", "OddPrimeSupply"],
 }
 ALLOWED_AXIOMS = {"propext", "Classical.choice", "Quot.sound"}
 EXIT = {"invalid_bundle": 2, "runtime_not_ready": 10, "source_changed": 11,
@@ -104,7 +109,7 @@ def load_bundle(manifest_path: Path) -> tuple[dict, dict[str, bytes]]:
             fail("invalid_bundle", "Source imports differ from the module allowlist.")
         declarations = re.findall(r"^(?:theorem|def)\s+([A-Za-z_][A-Za-z0-9_]*)", source, re.M)
         namespaces = re.findall(r"^namespace\s+(\S+)", source, re.M)
-        if module == "DeclarationGuards":
+        if module in ("DeclarationGuards", "ExtensionGuards"):
             if declarations or namespaces:
                 fail("invalid_bundle", "Guard module may not redefine audited declarations.")
         elif namespaces != [NAMESPACE]:
@@ -338,7 +343,7 @@ def verify(args: argparse.Namespace, manifest: dict, sources: dict[str, bytes]) 
                 fail("timeout" if code == EXIT["timeout"] else "interrupted", "Helper compilation did not finish; partial diagnostics are retained.")
             if code != 0 or re.search(r"(^|\n).*:\d+:\d+: error", log):
                 fail("compile_failed", "An allowlisted helper or declaration guard did not compile; see its log.")
-        audit = "import DeclarationGuards\n\n" + "\n".join(
+        audit = "import ExtensionGuards\n\n" + "\n".join(
             "#print axioms _root_." + target for target in manifest["targets"]) + "\n"
         (source_dir / "AxiomAudit.lean").write_text(audit, encoding="utf-8")
         report["generated_axiom_audit_sha256"] = digest(audit.encode())

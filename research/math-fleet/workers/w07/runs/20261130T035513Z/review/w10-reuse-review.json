@@ -1,0 +1,130 @@
+{
+  "schema_version": 1,
+  "reviewed_at": "2026-11-30 04:31:41 UTC",
+  "repository_scope": "tharunekam/open-math-agents",
+  "review_type": "Read-only source-interface and reuse review; not a new kernel-verification claim",
+  "w10_snapshot": {
+    "commit": "b417bf6b3b0a0810ea4d1a9c2ea6c3b6687875dd",
+    "state_updated_at": "2026-11-30T04:25:00Z",
+    "state_url": "https://github.com/tharunekam/open-math-agents/blob/b417bf6b3b0a0810ea4d1a9c2ea6c3b6687875dd/research/math-fleet/workers/w10/STATE.json",
+    "worker_generation": 4,
+    "active_target": null,
+    "development_owner": "w07",
+    "verification_owner": "w10"
+  },
+  "sources": [
+    {
+      "path": "research/math-fleet/workers/w10/runs/20261130T040152Z/helper-checks/a086811/batch2/coefficient/TruncatedCyclotomicPair.lean",
+      "git_blob": "76af280301ec21690784ea9d65f05ab3935a5345",
+      "publication_manifest_sha256": "b29476ade4d3f05fb58bfce3676a2baf7c83e86b57f79d90efc262f26a5efd54",
+      "url": "https://github.com/tharunekam/open-math-agents/blob/b417bf6b3b0a0810ea4d1a9c2ea6c3b6687875dd/research/math-fleet/workers/w10/runs/20261130T040152Z/helper-checks/a086811/batch2/coefficient/TruncatedCyclotomicPair.lean"
+    },
+    {
+      "path": "research/math-fleet/workers/w10/runs/20261130T040152Z/helper-checks/a086811/batch2/divisor/DivisorPairing.lean",
+      "git_blob": "dac329ecb378dc65328bf2481ac551ab02bf79a7",
+      "publication_manifest_sha256": "73033d7932b0e57a21f5c098668b5f42f412087b5a863428511b36f7883780a2",
+      "url": "https://github.com/tharunekam/open-math-agents/blob/b417bf6b3b0a0810ea4d1a9c2ea6c3b6687875dd/research/math-fleet/workers/w10/runs/20261130T040152Z/helper-checks/a086811/batch2/divisor/DivisorPairing.lean"
+    },
+    {
+      "path": "research/math-fleet/workers/w10/runs/20261130T040152Z/helper-checks/a086811/batch2/divisor/INTEGRATION.md",
+      "git_blob": "b1a53ad8a2465c509ab59b629417db472ba1a055",
+      "url": "https://github.com/tharunekam/open-math-agents/blob/b417bf6b3b0a0810ea4d1a9c2ea6c3b6687875dd/research/math-fleet/workers/w10/runs/20261130T040152Z/helper-checks/a086811/batch2/divisor/INTEGRATION.md"
+    }
+  ],
+  "reusable_interfaces": [
+    {
+      "namespace": "OMA.Research.A086811.Truncated",
+      "declaration": "CoeffEqThrough",
+      "purpose": "Exact finite coefficient agreement through degree n, with additive and multiplicative closure and uniqueness of truncated inverses."
+    },
+    {
+      "namespace": "OMA.Research.A086811.Truncated",
+      "declaration": "expand_coeffEqThrough_one_of_gap",
+      "purpose": "A polynomial expansion f(X^p) is1 through degree n given constant coefficient1, a coefficient gap below m, and n<m*p."
+    },
+    {
+      "namespace": "OMA.Research.A086811.Truncated",
+      "declaration": "cyclotomic_coeff_one_eq_zero_of_four_dvd",
+      "purpose": "The concrete 4|d condition gives the missing linear-coefficient zero fact."
+    },
+    {
+      "namespace": "OMA.Research.A086811.Truncated",
+      "declaration": "cyclotomic_pair_coeff_eq",
+      "hypotheses": [
+        "1<d",
+        "4|d",
+        "ell and q prime",
+        "ell does not divide d",
+        "q does not divide d*ell",
+        "n<2*ell",
+        "n<q"
+      ],
+      "conclusion": "[X^n]Phi_d+[X^n]Phi_(d*q) = [X^n]Phi_(d*ell)+[X^n]Phi_(d*ell*q)"
+    },
+    {
+      "namespace": "OMA.Research.A086811.DivisorPairing",
+      "declaration": "divisor_pairing_data",
+      "hypotheses": [
+        "0<M",
+        "ell prime and odd",
+        "ell divides M",
+        "ell^2 does not divide M"
+      ],
+      "conclusion": "Concrete cover of M.divisors by even-weight divisors and disjoint d,d*ell odd-weight pairs; injectivity, disjointness and integer even-weight facts packaged in the original finite-sum helper's argument order."
+    },
+    {
+      "namespace": "OMA.Research.A086811.DivisorPairing",
+      "declaration": "representative_cyclotomic_index",
+      "hypotheses": [
+        "4|M",
+        "d in oddWeightRepresentatives M ell"
+      ],
+      "conclusion": "1<d and4|d"
+    },
+    {
+      "namespace": "OMA.Research.A086811.DivisorPairing",
+      "declarations": [
+        "quotient_weight_relation",
+        "pair_weight_sum_eq",
+        "pair_weights_two_dvd"
+      ],
+      "purpose": "Natural exact quotient M/d=ell*(M/(d*ell)), paired weight formula, and even integer pair sum."
+    }
+  ],
+  "reported_status": {
+    "original_parity": "w10 reports successful compilation and allowed-axiom audit for the original six parity declarations and their six explicit-type guards at run46351881844. This review did not re-run that check.",
+    "original_coefficient": "The first source was rejected on an antidiagonal API reference; a recovered term in a failed source is not counted as a theorem.",
+    "corrected_coefficient": "Batch2 changes one fully qualified API reference; eight selected declaration/guard pairs await the recorded next batch at this snapshot.",
+    "divisor": "Ten selected declaration/guard pairs independently source-reviewed by w10's reviewers; actual compiler evidence pending at this snapshot.",
+    "planned_next": "A separate conditional cyclotomic numerator-parity helper; no full target or nonnegativity claim."
+  },
+  "avoid_duplicate_work": [
+    "Truncated coefficient algebra and the high-prime/linear-gap cyclotomic equality",
+    "Concrete odd-weight divisor decomposition and quotient-weight parity",
+    "The planned conditional general-M numerator-parity assembly"
+  ],
+  "separate_available_arithmetic_work": {
+    "bertrand_or_odd_prime_sum_implemented_in_inspected_sources": false,
+    "evidence": "No such declaration occurs in the inspected coefficient/divisor sources. The integration guide explicitly lists Bertrand prime selection as a remaining exact-target obligation.",
+    "exact_target_obligations": [
+      "Positivity of M=n*primorial n",
+      "4|M for even n>=4",
+      "An odd prime ell in the required interval from Bertrand",
+      "ell|M via primorial divisibility",
+      "ell^2 does not divide M via squarefreeness and ell not dividing even n",
+      "q does not divide M for prime q>n",
+      "The n2 endpoint"
+    ],
+    "uniform_partition_route": "The separate sum-of-odd-primes lemma for choosing a partition-dependent toggle prime is also outside the inspected w10 implementations.",
+    "normalization": "w07's separate weighted/cyclotomic bridge addresses rational normalization and can be integrated after exact-head compilation.",
+    "remaining_limits": [
+      "The even-index specialization and endpoint are separate from the general-M conditional helper.",
+      "The all-index partition-coefficient formalization remains additional work.",
+      "Nonnegativity is not supplied by these parity modules."
+    ]
+  },
+  "limitations": "Snapshot of the named immutable w10 commit. Later w10 commits or uncommitted work may change the queue. Source-interface inspection is not an independent compilation or complete proof-body audit.",
+  "remote_mutations_by_this_review": false,
+  "other_project_repositories_read": false
+}
+

@@ -1,0 +1,204 @@
+{
+  "schema_version": 1,
+  "reviewed_at": "2026-11-30 04:29:02 UTC",
+  "repository_scope": "tharunekam/open-math-agents",
+  "review_scope": "Independent ordinary mathematics, exact normalization and quantifier review of the frozen note; static review of the original two probe scripts; one exact quartic discriminant check. No Lean execution or repeated moment enumeration.",
+  "verdict": "pass_ordinary_reductions_and_partial_positivity_full_sign_unresolved",
+  "source": {
+    "path": "math/NONNEGATIVITY_REDUCTIONS.md",
+    "bytes": 11506,
+    "sha256": "89387d1401d5552ac591641dd754c1b6cc1af61bf3ad57157660f14189b83ee4"
+  },
+  "supporting_file_identities": [
+    {
+      "path": "math/moment_sign_probe.py",
+      "bytes": 3861,
+      "sha256": "99284cfcb7fb6f152ca39786a66990a2b4fec6677a7e18aa0a1a08775f0df256"
+    },
+    {
+      "path": "math/moment_sign_probe.json",
+      "bytes": 12076,
+      "sha256": "277e2523e70a7256ea5ee8563c4135faa47638910020a60e49f626929f6075ff"
+    },
+    {
+      "path": "math/moment_root_probe.py",
+      "bytes": 1342,
+      "sha256": "5a3db4181fcee01921301dedcc97284afbd8c82e9c3a5e39232f1fd5a6f73a6e"
+    },
+    {
+      "path": "math/moment_root_probe.json",
+      "bytes": 1363,
+      "sha256": "36c049ca272f9cc8c30e547091d4234c078ad026a8192ef924be67d28b0780ee"
+    },
+    {
+      "path": "math/fourth_order_probe.py",
+      "bytes": 4536,
+      "sha256": "052ef5e0f52865ebc6b925d4a72a2b51ec74e81542d00aa47c33b1899949971d"
+    },
+    {
+      "path": "math/fourth_order_probe.json",
+      "bytes": 10736,
+      "sha256": "c966a9bf9b0ef92bfd2d42c8c70a7bc96038feca00f724d020f973bf048be35a"
+    }
+  ],
+  "exact_target": {
+    "commit": "528f38f78a24a16b211dc1bb4b27fe3e1b376221",
+    "path": "statements/oeis-a086811.lean",
+    "git_blob": "31c3f3fbfa261b0c95488b7a0810278c0473b284",
+    "sha256": "c913033fa25d2396fc04528348d4ed86ae546885b39a0201975e8b87459df05d",
+    "url": "https://github.com/tharunekam/open-math-agents/blob/528f38f78a24a16b211dc1bb4b27fe3e1b376221/statements/oeis-a086811.lean"
+  },
+  "quantifiers": {
+    "n": "n>=2",
+    "q": "q prime and q>n for the connection to catalogue b(n,q)",
+    "moment_order": "r even, 2<=r<=n",
+    "composition": "k_i>0 and sum_i k_i=n",
+    "negative_prime_family": "p prime, p<=n-2, including p=2",
+    "positive_group": "All n>=2; distinct prime other parts and at least two ones"
+  },
+  "normalization": {
+    "verdict": "pass",
+    "identities": [
+      "M=n*product_{p<=n}p",
+      "D_n=product_{p<=n}(1+1/p)",
+      "Q_n=product_{p<=n}(p+1)",
+      "M*D_n=n*Q_n",
+      "e_n=b(n,q)/(n*Q_n)=(2D_n)^(-1)*sum_{d|M}[X^n](C_d+C_d^(-1))/d"
+    ],
+    "exceptional_first_polynomial": "C_1=1-X, whereas Phi_1=X-1. Their degree-n coefficients agree for n>=2; the inverse term is the low-degree Phi_q term. Do not extend this normalized identity to n=1.",
+    "checks": [
+      "e2=1/2 with nQ=6 gives b2=3",
+      "e3=1/6 with nQ=36 gives b3=6",
+      "e4=1/3 with nQ=48 gives b4=16",
+      "e5=1/8 with nQ=360 gives b5=45"
+    ]
+  },
+  "mathematical_checks": [
+    {
+      "section": 2,
+      "claim": "Finite even-order decomposition",
+      "verdict": "pass",
+      "reason": "Formal logarithms give log C_d=-sum_k r_d(k)X^k/k. The identity C_d+C_d^(-1)=2cosh(log C_d) cancels the factor2 in the average; only even orders2..n contribute in positive degree. No factorial is missing."
+    },
+    {
+      "section": 3,
+      "claim": "Exact local moment factor",
+      "verdict": "pass",
+      "reason": "For p<=n, a=min_i v_p(k_i)<=v_p(n). At exponents1..a every Ramanujan factor is phi(p^v); at a+1 exactly s factors are -p^a and the rest p^a(p-1); above a+1 the product vanishes. Dividing by1+1/p yields formula5. Outside p<=n the product is extended by K(0,r)=1."
+    },
+    {
+      "section": 3,
+      "claim": "Cycle partition denominator",
+      "verdict": "pass",
+      "reason": "There are r!/product_j m_j! ordered permutations of the partition, while the exponential expansion contributes1/(r!*product_j j^(m_j)). Thus the denominator is exactly z_lambda. These are logarithmic partitions, distinct from sections7-8 binomial partitions."
+    },
+    {
+      "section": 4,
+      "claim": "Strict second-order positivity and bound",
+      "verdict": "pass_all_n_ordinary",
+      "reason": "The local unnormalized sum is1/p for unequal valuations and p^a+1/p for equal valuations. Normalization gives1/(p+1) and(p^(a+1)+1)/(p+1). Hence E_2,n>0, and the stated bound H_(n-1)/(n Q_n) follows. This bounds a component, not the full e_n."
+    },
+    {
+      "section": 5,
+      "claim": "Negative mixed-moment obstruction",
+      "verdict": "pass",
+      "reason": "For(1,3,3,3), K=(3-2^3)/4=-5/4 and z=162, giving-5/648. For the fourth power of log C_3, the degree6 coefficient is4*(-2/3)+6*(1/2)^2=-7/6. Pointwise even-power nonnegativity does not imply nonnegative coefficients."
+    },
+    {
+      "section": 7,
+      "claim": "Entire negative binomial partition family",
+      "verdict": "pass",
+      "reason": "With n-p>=2 ones, the symmetrized product is zero unless d is squarefree and p|d. On precisely that set it is-1: the part1 forces one reciprocal factor to survive and the prime part contributes-1. The reciprocal-divisor sum is D_n/(p+1), so the normalized block is-1/[2(p+1)]."
+    },
+    {
+      "section": 7,
+      "claim": "Degree5 negative block and toggle orbits",
+      "verdict": "pass",
+      "reason": "M=150, D=12/5 and nQ=360 turn-1/8 into-45. The admissible divisors3,6,15,30 form(3,15),(6,30), contributing-30,-15 to b. The all-ones block is+1/2 in e_n, but cannot alone dominate the whole prime family uniformly."
+    },
+    {
+      "section": 8,
+      "claim": "Exact larger-group generating series",
+      "verdict": "pass",
+      "reason": "For distinct prime set S with at least two remaining ones, the contribution is(-1)^|S|/[2 product_(p in S)(p+1)]. Summing gives P=X^2/(2(1-X))*product_p(1-X^p/(p+1)). The infinite product is well defined formally because only finitely many factors affect each coefficient."
+    },
+    {
+      "section": 8,
+      "claim": "Strict coefficient positivity of the larger group",
+      "verdict": "pass_all_n_ordinary",
+      "reason": "For A=2P/X^2, XA'/A has coefficient h_m=1-sum_(p|m)p/(p+1)^(m/p). h1=1. For m>=2 each summand is strictly less than p/m; the sum of distinct prime divisors is at most their product and at most m. Thus h_m>0. From a0=1, the recurrence m*a_m=sum_(j=1)^m h_j*a_(m-j) proves every a_m>0."
+    },
+    {
+      "section": 8,
+      "claim": "Complement remains a real obstacle",
+      "verdict": "pass",
+      "reason": "At n5 the proved positive group is5/24, whereas e5=1/8. The complementary partition sum is-1/12. Discarding the complement does not give a valid lower bound on e_n."
+    }
+  ],
+  "corrected_review_finding": {
+    "original_note_sha256": "880431a4020cb52d9c6332efad6cb0deb5d4110417c6a9adf96d06180fd844c8",
+    "final_note_sha256": "89387d1401d5552ac591641dd754c1b6cc1af61bf3ad57157660f14189b83ee4",
+    "correction": "The equality v_p(M)=v_p(n)+1 is explicitly restricted to p<=n; p>n is added with unit Euler factors.",
+    "theorem_changed": false
+  },
+  "finite_evidence": {
+    "main_probe": {
+      "range": [
+        2,
+        30
+      ],
+      "rows": 29,
+      "even_order_groups": 225,
+      "source_review": "Local-factor arithmetic and least-part recursive partition enumeration reviewed; full computation not rerun.",
+      "saved_result": "No negative even-order group in these225 cases; first negative individual term occurs at n10, order4.",
+      "limit": "No universal H or original sign theorem follows."
+    },
+    "real_root_shortcut": {
+      "integer_polynomial_coefficients_high_to_low": [
+        1,
+        690,
+        45633,
+        147860,
+        508896
+      ],
+      "scaling_from_note": 3628800,
+      "independently_computed_discriminant": "-35001573893171399171289600",
+      "deduction": "Negative nonzero quartic discriminant implies exactly two real roots and one nonreal conjugate pair. Positive coefficients and nonzero constant exclude nonnegative roots, so both real roots are negative.",
+      "limit": "This refutes the all-negative-real-root shortcut at n10; it does not refute coefficient positivity."
+    },
+    "additional_order4_probe": {
+      "review_level": "Author-reported experiment outside the frozen note. File hashes and saved case/partition counts checked; source not independently reviewed and enumeration not rerun here.",
+      "cases": [
+        31,
+        37,
+        49,
+        60,
+        64,
+        81,
+        90,
+        94,
+        113,
+        120,
+        125,
+        210,
+        214
+      ],
+      "case_count": 13,
+      "partition_count": 190656,
+      "reported_result": "No negative order4 group in the named cases.",
+      "limit": "Not every n<=214, not higher even orders, and not a universal result."
+    }
+  },
+  "remaining_obligations": [
+    "Prove H for every even order and degree, or bound the total r>=4 contribution below by-E_2,n.",
+    "Alternatively control the complement of the positive binomial group; it can already have negative total.",
+    "Formalize these ordinary reductions if kernel-verified claims are desired."
+  ],
+  "full_nonnegativity_proved": false,
+  "full_catalogue_conjunction_proved": false,
+  "lean_verified": false,
+  "novelty_claim": false,
+  "author_independence": "Reviewer did not author or edit the note. The reviewer requested the prime-range clarification and reviewed the final frozen source.",
+  "remote_mutations_by_this_review": false
+}
+

@@ -18,7 +18,7 @@
     "Quot.sound",
     "propext"
   ],
-  "runner_sha256": "8b5de84c800ef551d81c202d2e7d7f6bdf93421ad04442f1163613ae41f61ddf",
+  "runner_sha256": "0fccc3a7c3d81352bd02f3e1d7dcafa241cda624653fe04c601a5287378bd759",
   "sources": [
     {
       "module": "ParityPairing",
@@ -86,6 +86,52 @@
       "file": "DeclarationGuards.lean",
       "sha256": "a07b8c6d2c252c66ba429f0693429686605c1586868eb71cbb87f40d5225e149",
       "targets": []
+    },
+    {
+      "module": "FiniteInvolution",
+      "file": "FiniteInvolution.lean",
+      "sha256": "1da0afc98c5a662b684d64812e70740c63f5f04d84b0b2799d136c0941a1015c",
+      "targets": [
+        "OMA.Research.A086811.nat_two_dvd_sum_of_involution",
+        "OMA.Research.A086811.nat_two_dvd_sum_of_involution_eq",
+        "OMA.Research.A086811.nat_two_dvd_sum_of_admissible_involution",
+        "OMA.Research.A086811.two_dvd_partition_sum_of_admissible_involution"
+      ]
+    },
+    {
+      "module": "OddWeightSlice",
+      "file": "OddWeightSlice.lean",
+      "sha256": "c4e8f2f31b83e18e8d6601b902cc4f8ab1bbcc124d5e2816c37424e8368dc9bf",
+      "targets": [
+        "OMA.Research.A086811.evenWeightDivisors",
+        "OMA.Research.A086811.oddWeightDivisors",
+        "OMA.Research.A086811.weight_divisor_slices_cover",
+        "OMA.Research.A086811.weight_divisor_slices_disjoint",
+        "OMA.Research.A086811.even_weight_two_dvd",
+        "OMA.Research.A086811.odd_weight_sub_one_two_dvd",
+        "OMA.Research.A086811.two_dvd_weightedNumerator_of_odd_slice",
+        "OMA.Research.A086811.cyclotomicOddWeightSum",
+        "OMA.Research.A086811.scaledCyclotomic_is_int_of_odd_slice"
+      ]
+    },
+    {
+      "module": "OddPrimeSupply",
+      "file": "OddPrimeSupply.lean",
+      "sha256": "49eceb3480e9120d93d5ead6d60067ec81c9ede081950b4e33587a3ccdf49bd5",
+      "targets": [
+        "OMA.Research.A086811.oddPrimesUpTo",
+        "OMA.Research.A086811.oddPrimeSum",
+        "OMA.Research.A086811.oddPrimesUpTo_mono",
+        "OMA.Research.A086811.oddPrimeSum_mono",
+        "OMA.Research.A086811.oddPrimeSum_add_prime_le",
+        "OMA.Research.A086811.lt_oddPrimeSum"
+      ]
+    },
+    {
+      "module": "ExtensionGuards",
+      "file": "ExtensionGuards.lean",
+      "sha256": "8d2fb4722f394ebfc0fd5e116f7bdecd9c6cb5ad00965f70e6338298977447e3",
+      "targets": []
     }
   ],
   "targets": [
@@ -121,6 +167,38 @@
     "OMA.Research.A086811.twice_scaledCyclotomic_is_int",
     "OMA.Research.A086811.scaledCyclotomic_is_int_of_even_numerator",
     "OMA.Research.A086811.scaledCyclotomic_is_int_iff_even_numerator",
-    "OMA.Research.A086811.scaledCyclotomic_nonneg_iff_numerator_nonneg"
-  ]
+    "OMA.Research.A086811.scaledCyclotomic_nonneg_iff_numerator_nonneg",
+    "OMA.Research.A086811.nat_two_dvd_sum_of_involution",
+    "OMA.Research.A086811.nat_two_dvd_sum_of_involution_eq",
+    "OMA.Research.A086811.nat_two_dvd_sum_of_admissible_involution",
+    "OMA.Research.A086811.two_dvd_partition_sum_of_admissible_involution",
+    "OMA.Research.A086811.evenWeightDivisors",
+    "OMA.Research.A086811.oddWeightDivisors",
+    "OMA.Research.A086811.weight_divisor_slices_cover",
+    "OMA.Research.A086811.weight_divisor_slices_disjoint",
+    "OMA.Research.A086811.even_weight_two_dvd",
+    "OMA.Research.A086811.odd_weight_sub_one_two_dvd",
+    "OMA.Research.A086811.two_dvd_weightedNumerator_of_odd_slice",
+    "OMA.Research.A086811.cyclotomicOddWeightSum",
+    "OMA.Research.A086811.scaledCyclotomic_is_int_of_odd_slice",
+    "OMA.Research.A086811.oddPrimesUpTo",
+    "OMA.Research.A086811.oddPrimeSum",
+    "OMA.Research.A086811.oddPrimesUpTo_mono",
+    "OMA.Research.A086811.oddPrimeSum_mono",
+    "OMA.Research.A086811.oddPrimeSum_add_prime_le",
+    "OMA.Research.A086811.lt_oddPrimeSum"
+  ],
+  "baseline": {
+    "commit": "0645beacff0bcb7bdd1b0f75597edfd59225ac83",
+    "run_id": 46353480310,
+    "manifest_sha256": "166439c03cf10cf2afae87f9fd5113db67099cf9ab7521d5ae5b6d7b30d75624",
+    "declarations_checked": 33,
+    "source_hashes": {
+      "ParityPairing.lean": "d3b204b9b6fe8c2dc2cc8b9c8ccea470d82c4c7bae80817f85807fbdce956442",
+      "PartitionAlgebra.lean": "09fc91f667712ca8798f4b1e64404c7da7a1882c928c60c8964bd991a8db16cd",
+      "WeightedNormalization.lean": "62a40cba9f5d79e0a378d2a3d2d0832dbdd0054a9ded977d9f8a7947f2035344",
+      "CyclotomicBridge.lean": "df01d0110329b82044d4202b6949ae3d02e185f9acda1c658559a80c27ec44a0",
+      "DeclarationGuards.lean": "a07b8c6d2c252c66ba429f0693429686605c1586868eb71cbb87f40d5225e149"
+    }
+  }
 }

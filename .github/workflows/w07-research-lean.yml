@@ -103,7 +103,8 @@ jobs:
           root = Path('w07_evidence')
           names = ['verification.json'] + ['logs/' + name + '.log' for name in
               ['ParityPairing', 'PartitionAlgebra', 'WeightedNormalization',
-               'CyclotomicBridge', 'DeclarationGuards', 'AxiomAudit']]
+               'CyclotomicBridge', 'DeclarationGuards', 'FiniteInvolution',
+               'OddWeightSlice', 'OddPrimeSupply', 'ExtensionGuards', 'AxiomAudit']]
           for name in names:
               path = root / name
               if path.is_file() and not path.is_symlink():

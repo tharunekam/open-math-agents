@@ -1,0 +1,88 @@
+{
+  "baseline": {
+    "all_five_baseline_lean_files_byte_identical": true,
+    "head": "0645beacff0bcb7bdd1b0f75597edfd59225ac83",
+    "run_id": 46353480310,
+    "source_hashes": {
+      "CyclotomicBridge.lean": "df01d0110329b82044d4202b6949ae3d02e185f9acda1c658559a80c27ec44a0",
+      "DeclarationGuards.lean": "a07b8c6d2c252c66ba429f0693429686605c1586868eb71cbb87f40d5225e149",
+      "ParityPairing.lean": "d3b204b9b6fe8c2dc2cc8b9c8ccea470d82c4c7bae80817f85807fbdce956442",
+      "PartitionAlgebra.lean": "09fc91f667712ca8798f4b1e64404c7da7a1882c928c60c8964bd991a8db16cd",
+      "WeightedNormalization.lean": "62a40cba9f5d79e0a378d2a3d2d0832dbdd0054a9ded977d9f8a7947f2035344"
+    },
+    "status": "Previously independently verified33-declaration success"
+  },
+  "bundle": {
+    "declaration_count": 52,
+    "manifest_sha256": "3b779f805ab614adeca8b44ff83a365dbceba6049ed7c73c57168591887fb053",
+    "module_count": 9,
+    "new_declarations": 19,
+    "new_sources": [
+      {
+        "bytes": 5113,
+        "file": "FiniteInvolution.lean",
+        "sha256": "1da0afc98c5a662b684d64812e70740c63f5f04d84b0b2799d136c0941a1015c"
+      },
+      {
+        "bytes": 3276,
+        "file": "OddWeightSlice.lean",
+        "sha256": "c4e8f2f31b83e18e8d6601b902cc4f8ab1bbcc124d5e2816c37424e8368dc9bf"
+      },
+      {
+        "bytes": 2844,
+        "file": "OddPrimeSupply.lean",
+        "sha256": "49eceb3480e9120d93d5ead6d60067ec81c9ede081950b4e33587a3ccdf49bd5"
+      },
+      {
+        "bytes": 2918,
+        "file": "ExtensionGuards.lean",
+        "sha256": "8d2fb4722f394ebfc0fd5e116f7bdecd9c6cb5ad00965f70e6338298977447e3"
+      }
+    ],
+    "runner_sha256": "0fccc3a7c3d81352bd02f3e1d7dcafa241cda624653fe04c601a5287378bd759",
+    "workflow_sha256": "e26bfb1df4547f5dc46dc9dbd46342d8fec4cc7ee667d4a2ee1105add7ec5486"
+  },
+  "claim_limits": [
+    "The52-declaration extension is not yet kernel-verified by this report.",
+    "The arithmetic prime-supply inequality does not yet prove that an appropriate prime avoids every normalized partition support.",
+    "The partition coefficient expansion and actual admissible divisor involution remain separate.",
+    "Full all-index integrality, nonnegativity and catalogue conjunction are not established by these conditional helpers."
+  ],
+  "exact_delta_validation": {
+    "runner": "Reversing only the fixed module/import allowlist extension, second guard-module recognition and final audit import reproduces the exact previously verified runner SHA2568b5de84c. No other runner byte changed.",
+    "source_manifest_validation": "Independent --validate-only completed successfully with52 declarations and all nine file hashes. No native proof executed by that command.",
+    "workflow": "Reversing only the four new fixed diagnostic-log names reproduces the exact previously reviewed workflow SHA256b25d52aa. No permissions, checkout, dependency, cache, artifact, timeout or execution step changed."
+  },
+  "ordinary_math_review": [
+    {
+      "declarations": 4,
+      "module": "FiniteInvolution",
+      "reason": "The representative set filters a finite natural-number domain by a<tau(a). A closed fixed-point-free involution makes the set and its image disjoint and exhaustive; involutivity yields injectivity. Pair divisibility gives an even total. The admissible-subset version removes zero outside terms, and the partition version applies the previously verified sign-flip equality. All still-required involution/admissibility hypotheses are explicit.",
+      "verdict": "pass"
+    },
+    {
+      "declarations": 9,
+      "module": "OddWeightSlice",
+      "reason": "Natural quotient residues mod2 split the actual divisors into disjoint even/odd slices. Even weights are divisible by2; odd weights differ from1 by a multiple of2. The previously verified weighted-sum lemma therefore reduces numerator parity to the literal unweighted odd slice. The final theorem retains exactly that slice-parity hypothesis and makes no universal parity claim.",
+      "verdict": "pass"
+    },
+    {
+      "declarations": 6,
+      "module": "OddPrimeSupply",
+      "reason": "The finite set contains precisely primes<=n other than2. Monotonicity and adjoining a new prime are valid. The base sums at n5..9 are8,8,15,15,15. For n>=10, Bertrand gives floor(n/2)<p<=2floor(n/2)<=n. Then5<=p-1<n, so strong induction yields sum_(odd primes<=p-1)>=p. Adding p gives sum_(odd primes<=n)>=2p>n. This proves the all-n>=5 arithmetic statement in ordinary mathematics; its exact Lean API/elaboration still needs the new run.",
+      "verdict": "pass_unbounded_ordinary_proof"
+    },
+    {
+      "module": "ExtensionGuards",
+      "reason": "Separate root-qualified examples check the new involution interfaces, the literal odd-weight set, the conditional numerator/integrality implication, the literal odd-prime sum and the universal n>=5 prime-sum inequality. The successful baseline guards are imported unchanged.",
+      "verdict": "pass_scope"
+    }
+  ],
+  "remote_mutations_by_this_review": false,
+  "repository_scope": "tharunekam/open-math-agents",
+  "review_type": "Bounded independent extension-source, guard, runner and workflow delta review",
+  "reviewed_at": "2026-11-30T04:37:56.224569+00:00",
+  "schema_version": 1,
+  "security_invariants": "Fixed public source/hash allowlist, native compiler/dependency validation, sanitized fixed-thread environment, read-only locked runtime, new evidence directory, timeouts, path redaction, fixed axiom allowlist and failure propagation are unchanged. No additional networking, repository access, secret injection or upload interface was introduced.",
+  "verdict": "pass_for_scoped_extension_ci_pending_native_check"
+}
