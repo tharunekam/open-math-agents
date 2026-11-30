@@ -73,12 +73,18 @@ jobs:
           mkdir -p "$BASE"
           git show "HEAD:$BASE/make_green14_diagnostics.py" > "$BASE/make_green14_diagnostics.py"
           git show "HEAD:$BASE/monitor-lean-phase.sh" > "$BASE/monitor-lean-phase.sh"
-          python3 "$BASE/make_green14_diagnostics.py" "$FILE" "$OMA_FC"
-          git show "HEAD:$BASE/phase_control.py" > "$BASE/phase_control.py"
-          python3 "$BASE/phase_control.py" "$OMA_FC/Green15ControlDiagnostic.lean" "$OMA_FC"
-          test "$(sha256sum "$OMA_FC/Green15StageControl.lean" | cut -d ' ' -f1)" = cf52f9b72983b9e8785cdad9c7113cb049b7c662651417b328049e42ac5199e7
-          test "$(sha256sum "$OMA_FC/Green15ControlDiagnostic.lean" | cut -d ' ' -f1)" = 54c3c4f771a014414c650109bebce10868f50ba41fffb43b14b0e815392eb549
-          test "$(sha256sum "$OMA_FC/Green15TimedSubtree.lean" | cut -d ' ' -f1)" = 30ece82591b7b2542fa108750149c72de35548610632bda2f3c2f6e6814e5a31
+          git show "HEAD:$BASE/abstract_checker.py" > "$BASE/abstract_checker.py"
+          git show "HEAD:$BASE/make_abstract_diagnostics.py" > "$BASE/make_abstract_diagnostics.py"
+          git show "HEAD:$BASE/phase_abstract_control.py" > "$BASE/phase_abstract_control.py"
+          git show "HEAD:$BASE/A235334H1Counterexample.lean" > "$OMA_FC/A235334H1Counterexample.lean"
+          python3 "$BASE/abstract_checker.py" "$FILE" "$OMA_FC/Green15AbstractFull.lean"
+          python3 "$BASE/make_abstract_diagnostics.py" "$OMA_FC/Green15AbstractFull.lean" "$OMA_FC"
+          python3 "$BASE/phase_abstract_control.py" "$OMA_FC/Green15ControlDiagnostic.lean" "$OMA_FC"
+          test "$(sha256sum "$OMA_FC/Green15AbstractFull.lean" | cut -d ' ' -f1)" = b3e60a2b09b537e2814a3126c3f7bae5969143bff82ba812d213b88c25c4246b
+          test "$(sha256sum "$OMA_FC/Green15ControlDiagnostic.lean" | cut -d ' ' -f1)" = 3d5924f7ce0dbdf2e1f27ea1d33863c75320f6988d42891fe480c3ddeefc1c8b
+          test "$(sha256sum "$OMA_FC/Green15TimedSubtree.lean" | cut -d ' ' -f1)" = f8b855cabdaa19a188b13e81aa245f9a828e9ae8341d1c5664b3e6532703b4d7
+          test "$(sha256sum "$OMA_FC/Green15StageControl.lean" | cut -d ' ' -f1)" = a3665120acc49a1cbbb0613bcccdd064c23a215a6a69c73530e66c18a1617332
+          test "$(sha256sum "$OMA_FC/A235334H1Counterexample.lean" | cut -d ' ' -f1)" = ca393e18c80e97364db16c1e0f1ead7107c2b0c999e7bd54a020783d292bae91
           python3 - <<'PYCODE'
           import os,re,shutil
           from pathlib import Path
@@ -106,6 +112,14 @@ jobs:
           ROOT=$PWD
           cd "$OMA_FC"
           bash "$ROOT/research/math-fleet/workers/w04/diagnostics/monitor-lean-phase.sh" baseline /usr/bin/time -v timeout 120 lake env lean -j1 -DElab.async=false -M10000 Green15PrefixImports.lean
+      - name: Check exact A235334 reduction refutation
+        id: a235334
+        continue-on-error: true
+        run: |
+          ROOT=$PWD
+          cd "$OMA_FC"
+          lake build OMAReductions.R_oeis_a235334_R1
+          bash "$ROOT/research/math-fleet/workers/w04/diagnostics/monitor-lean-phase.sh" a235334 /usr/bin/time -v timeout 180 lake env lean -j1 -DElab.async=false -M10000 A235334H1Counterexample.lean
       - name: Check conditional control with synchronous bounded-memory Lean
         run: |
           ROOT=$PWD
@@ -126,6 +140,8 @@ jobs:
             /mnt/oma/fc/green14-last-stage.txt
             /mnt/oma/fc/baseline.log
             /mnt/oma/fc/baseline-resources.log
+            /mnt/oma/fc/a235334.log
+            /mnt/oma/fc/a235334-resources.log
             /mnt/oma/fc/control.log
             /mnt/oma/fc/control-resources.log
             /mnt/oma/fc/probe.log

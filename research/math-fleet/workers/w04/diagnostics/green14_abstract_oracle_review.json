@@ -1,0 +1,54 @@
+{
+  "static_review": "pass",
+  "candidate": {
+    "filename": "Green14.W_3_15.R1.H1.R1.H2.R1.H2.R1.H1.lean",
+    "sha256": "b3e60a2b09b537e2814a3126c3f7bae5969143bff82ba812d213b88c25c4246b",
+    "bytes": 376226
+  },
+  "conditional_control": {
+    "filename": "Green15ControlDiagnostic.lean",
+    "sha256": "3d5924f7ce0dbdf2e1f27ea1d33863c75320f6988d42891fe480c3ddeefc1c8b",
+    "bytes": 377195
+  },
+  "timed_probe": {
+    "filename": "Green15TimedSubtree.lean",
+    "sha256": "f8b855cabdaa19a188b13e81aa245f9a828e9ae8341d1c5664b3e6532703b4d7",
+    "bytes": 377439
+  },
+  "comparison_basis_sha256": "a1c993a940d28b5bf7618d2ba599607e9d26a9bd2ff3e38eeb8965ca6b61ef89",
+  "symbols_reviewed": [
+    "preferAction",
+    "preferAction_sound",
+    "actionFromRow",
+    "actionFromRow_sound",
+    "checkWith",
+    "checkWith_sound",
+    "selectedRow",
+    "nextAction_sound",
+    "check_sound",
+    "force112 call in endpointCase"
+  ],
+  "checks": [
+    "The source for generic checks and concrete specialization is byte identical in target, conditional control and timed probe. The proof with unknown oracle precedes the 1024-word dispatch table.",
+    "The only use of a proposed choice is through rawAction with the same bounds, actual row masks, and split guard. Both alternatives have explicit raw_sound justifications.",
+    "All DFS actions and heap semantics are preserved. Unknown and zero fuel fail; conflicts close the branch; a force chooses p with the same index; split uses red at 2i+1 and blue at 2i+2. checkWith_sound uses only its oracle assumption and the choose/erase compatibility theorems.",
+    "Hint tables, fallback, and the entire cut-state/branch/215-computational-leaf evidence tree match the prior source byte for byte. The suffix beginning with finiteObstruction differs only by passing the explicit coloring ext.",
+    "The full endpoint uses finiteObstruction ext. The control uses finiteObstruction evidence ext, which specializes Closed initial to precisely the coloring requested by force112."
+  ],
+  "pinned_official_static_lint": {
+    "file": "proofs/Green14.W_3_15.R1.H1.R1.H2.R1.H2.R1.H1.lean",
+    "type": "step",
+    "problem": "Green14.W_3_15.R1.H1.R1.H2.R1.H2.R1.H1",
+    "ok": true,
+    "kind": "known",
+    "polarity": "proof",
+    "theorem": "OMA.solution",
+    "imports": "OMAReductions.R_Green14_W_3_15_R1_H1_R1_H2_R1_H2_R1",
+    "errors": [],
+    "target": "OMA.R_Green14_W_3_15_R1_H1_R1_H2_R1_H2_R1.H1",
+    "prerequisite": "reductions/Green14.W_3_15.R1.H1.R1.H2.R1.H2.R1.lean",
+    "needsReduction": "Green14.W_3_15.R1.H1.R1.H2.R1.H2.R1"
+  },
+  "kernel_status": "pending",
+  "diagnostics": "Conditional checks test the proof interface separately. A complete exact-target compiled proof and axiom audit are still needed."
+}
