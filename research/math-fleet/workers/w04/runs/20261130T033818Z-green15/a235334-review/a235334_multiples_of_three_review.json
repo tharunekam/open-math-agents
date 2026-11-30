@@ -1,0 +1,34 @@
+{
+  "frozen_source": "A235334-multiples-of-three.md",
+  "sha256": "c2b605410ec078f678f826c7d2f3c65b9a170f9c8cdecc991626ceca07196e4a",
+  "bytes": 5040,
+  "ordinary_mathematical_review": "pass",
+  "imported_primary_result": {
+    "author": "J. W. S. Cassels",
+    "title": "A diophantine equation",
+    "journal": "Glasgow Mathematical Journal 27 (1985), 11–18",
+    "page": 11,
+    "lemma": "1.1",
+    "doi": "10.1017/S0017089500006030",
+    "pdf": "https://www.cambridge.org/core/services/aop-cambridge-core/content/view/C9FFD20B04DBB385C60BCAF6694CD08D/S0017089500006030a.pdf/a-diophantine-equation.pdf",
+    "inspection": "The first page of the publisher PDF gives equation (1.1) with integral x=u² and x²+2=3v² and conclusion x=1. Theorem 0.1 on that page lists x=0,1,2,24 for y²=3x(x²+2). Both apply with the manuscript variable names."
+  },
+  "independent_checks": [
+    "For n>3, P supplies n+1=s² and 2s=(2u)², giving n=4u^4-1 with u>=2. If 3 does not divide u, 3 divides Q; the complementary pair yields u^4+2=3z², contradicting Cassels. Thus u=3v and n=324v^4-1. This argument works without a parity or size restriction beyond n>3.",
+    "A and Q are coprime, odd and differ by 2. If p² divides one, the other factor D divides M=n/p². The two positive pairs yield M=-1 and D²=1 modulo p. Since D=±2 modulo p, this forces p=3, excluded by 3|u. Among n<=3 only 3 has P.",
+    "For distinct prime factors r,s, the complementary sums show each is a nonzero square modulo the other. Quadratic reciprocity precludes two 3-mod-4 factors. Since n is 3 modulo 4 and squarefree, exactly one such prime exists. For all other factors, -1 is a square and 2u²=±1 proves 2 a square. The supplementary law gives 1 modulo 8.",
+    "The exceptional prime is 3 modulo 8 for v odd and 7 modulo 8 for v even by the product of all prime factors. Exhaustive factor pairs at n=323 have sums 324 and 36."
+  ],
+  "sharpness_pairs": [
+    [
+      1,
+      323
+    ],
+    [
+      17,
+      19
+    ]
+  ],
+  "scope": "Necessary structure of every positive square-sum integer and sharp minimum above 3. Primality of each of 18v²±1 does not follow.",
+  "lean_kernel_status": "pending"
+}

@@ -1,0 +1,28 @@
+{
+  "ordinary_review": "pass",
+  "source": "A235334-three-times-prime-power.md",
+  "sha256": "822e66a05b88aaf497816765fd08cd5c63c77bd4ebdb59a1bc7d878e5b9eb012",
+  "verifier": "A235334-three-times-prime-power-verify.py",
+  "verifier_sha256": "e563d06ffd6586e29113281645659360b06a5d278b00536fbf7e967917e7aade",
+  "statement": "For any prime p and positive exponent e, the complementary-square-sum hypothesis for u=3p^e implies 2u^2-1 is prime.",
+  "checks": [
+    "The reciprocal-residue and squarefree arguments apply for every odd u. Squarefreeness gives B<C, preserving both signs and positivity of the two edges.",
+    "For odd p and v>12, f<e holds from the fixed cofactor result. The parity of h and lambda follows from even x,y and odd t. If t^2 does not divide v, then t^2>=3v and B>=2t^2-1>sqrt(2)*3v, a contradiction.",
+    "Modulo the odd t^2, multiplying and then dividing by units gives h^2*lambda=162 modulo t^2. The integer difference is nonzero modulo 8. The inclusive finite bounds t<=74, h<=64, lambda<=346 are valid even for t=1.",
+    "The cleared sum of squared edges gives the displayed quadratic; its leading coefficient is positive since B is a nonsquare prime. Independent explicit-coefficient and exact-radical enumeration verified the 51 quadratics, plus all preselection tests.",
+    "For p=2 the fixed-cofactor bound covers exactly 84 exponents. Each nonsquare pair, direct primality test, full q-1 factorization and Lucas order certificate is checked. The five odd prime powers through 12 are exhaustive."
+  ],
+  "independent_odd_coverage": {
+    "admissible_quadratics": 51,
+    "positive_integral_root_occurrences": 0,
+    "positive_square_root_occurrences": 0,
+    "surviving_possible_counterexamples": 0
+  },
+  "standard_library_replay": [
+    "Certified Lucas primes: 26",
+    "Powers of 2 checked: 84",
+    "Odd prime powers v <= 12 checked: 5",
+    "Admissible quadratics above v=12: 51; surviving cases: 0"
+  ],
+  "lean_kernel": "pending"
+}

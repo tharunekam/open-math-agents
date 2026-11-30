@@ -1,0 +1,21 @@
+{
+  "reviewer": "root independent of proof author",
+  "reviewed_at": "2026-11-30T04:46:06.613887+00:00",
+  "source": "number/A235334-inert-part-bound.md",
+  "source_sha256": "45da74c516609ab928e7da9a0b6a5eacf169c2b156f7f6c01e012f699d7e88f4",
+  "verdict": "independent_mathematical_pass",
+  "scope": "Positive u=d*k. Every odd prime divisor of d is 3 mod4. Under P((2u^2-1)(2u^2+1)), if Q=2u^2+1 is composite, its least prime divisor B satisfies 2d<B<k^2 and 4d^2 divides B^2-1. If d is a prime power, B>=2d^2-1. No coprimality or primality condition on A is needed.",
+  "checked_steps": [
+    "Q cannot be a square: pair (B,A*B) has sum2B*u^2 with odd2-adic valuation.",
+    "For each odd p dividing d, anisotropy of sum of two squares modulo p forces p^valuation(d) to divide both roots.",
+    "The2-adic sum valuation is at least2*v2(u)+2 and at most2*min(v2(x),v2(y))+1, giving the additional factor2.",
+    "2d divides both roots; the first square identity forces2d^2 to divide the positive difference C-B.",
+    "Multiplication by B yields B*x^2=B^2+4u^4-1, so4d^2 divides B^2-1.",
+    "Strict lower and upper bounds follow from positivity and B>1.",
+    "For prime-power d, d^2 divides r(r+1) with B=2r+1, and coprimality gives B>=2d^2-1."
+  ],
+  "source_clarification": "Author made d,k explicitly positive before this exact-byte review.",
+  "lean_kernel": "not_run",
+  "official_checker": "not_run",
+  "parent_closed": false
+}
