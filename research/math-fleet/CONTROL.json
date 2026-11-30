@@ -11,14 +11,6 @@
   },
   "events": [
     {
-      "at": "2026-11-30T04:45:16.573027Z",
-      "op": "record",
-      "revision": 164,
-      "run_id": "w08-continue-solve-e6371607-9797-40fa-9bd8-c73fe52e2b8c",
-      "target": "VizingConjecture.vizing_conjecture.R2.H1",
-      "worker": "w08"
-    },
-    {
       "at": "2026-11-30T04:45:29.395721Z",
       "op": "heartbeat",
       "revision": 165,
@@ -809,9 +801,17 @@
       "run_id": "w01-exact-finite-20261130T0520Z",
       "target": "oeis-a350012.R1.H1",
       "worker": "w01"
+    },
+    {
+      "at": "2026-11-30T05:52:19Z",
+      "op": "record",
+      "revision": 264,
+      "run_id": "w01-exact-finite-20261130T0520Z",
+      "target": "oeis-a350012.R1.H1",
+      "worker": "w01"
     }
   ],
-  "revision": 263,
+  "revision": 264,
   "schema_version": 1,
   "targets": {
     "Erdos1013.erdos_1013.parts.ii.R2.H1": {
@@ -1788,11 +1788,19 @@
           "scope": "Exact finite H1: all positive natural n ≤ 200. Parent conjecture and H2 for n > 200 remain open.",
           "selected_repository_publication": {
             "head_sha": "2573db6932143d4fdac2d5c8a61917ffadff5cdb",
+            "merge": {
+              "head_sha": "2573db6932143d4fdac2d5c8a61917ffadff5cdb",
+              "merge_commit_sha": "580adddf5fb8cea937b85b3b4bbec1b20b29b218",
+              "merged": true,
+              "merged_at": "2026-11-30T05:52:15Z",
+              "pr_url": "https://github.com/tharunekam/open-math-agents/pull/21",
+              "proof_sha256": "90002f795d0a2740d3466c0b792f568350a00d061a20c5b6b7d8fa6d0846dca0"
+            },
             "merge_intent": {
               "expected_head_sha": "2573db6932143d4fdac2d5c8a61917ffadff5cdb",
               "method": "squash",
               "policy": "Current verdict_one.sh permits accepted exact proofs without human gate; no hold; current main equals checked base.",
-              "status": "prepared"
+              "status": "confirmed"
             },
             "note": "Research precheck and selected-repository PR head are separate; legacy upstream submitted/accepted stages are not asserted.",
             "official_ci": {
@@ -1807,12 +1815,12 @@
             "pr_url": "https://github.com/tharunekam/open-math-agents/pull/21",
             "proof_sha256": "90002f795d0a2740d3466c0b792f568350a00d061a20c5b6b7d8fa6d0846dca0",
             "repository": "tharunekam/open-math-agents",
-            "status": "normal_ci_accepted_merge_ready"
+            "status": "merged"
           }
         },
         "owner": "w01",
         "stage": "official_checked",
-        "updated_at": "2026-11-30T05:52:09Z"
+        "updated_at": "2026-11-30T05:52:19Z"
       }
     },
     "oeis-a350860.R1.H1": {
@@ -1937,7 +1945,7 @@
       }
     }
   },
-  "updated_at": "2026-11-30T05:52:09Z",
+  "updated_at": "2026-11-30T05:52:19Z",
   "upstream_repository": "lefttosolve2/open-math-agents",
   "workers": {
     "w01": {
