@@ -30,4 +30,3 @@ theorem main :
   sorry
 
 end OMA.S_oeis_a343384
-

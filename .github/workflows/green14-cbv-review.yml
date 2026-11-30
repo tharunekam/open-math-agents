@@ -1,0 +1,88 @@
+name: Green14 CBV complementary diagnostic
+
+on:
+  push:
+    branches: [research/green14-cbv-review-20261130]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: green14-cbv-complementary-review
+  cancel-in-progress: false
+
+jobs:
+  diagnose:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    env:
+      ELAN_HOME: /mnt/oma/elan
+      OMA_FC: /mnt/oma/fc
+      OMA_REVIEW_OUT: /mnt/oma/fc/cbv-review-output
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+        with:
+          fetch-depth: 32
+          persist-credentials: false
+          sparse-checkout: |
+            tools
+            data
+            reductions
+            statements
+            research/green14-cbv-review
+            research/math-fleet/workers/w04/diagnostics
+      - name: Fetch immutable formal-conjectures runtime
+        run: |
+          set -euo pipefail
+          test "$GITHUB_REF" = refs/heads/research/green14-cbv-review-20261130
+          sudo mkdir -p /mnt/oma
+          sudo chown "$(id -u):$(id -g)" /mnt/oma
+          git init -q "$OMA_FC"
+          git -C "$OMA_FC" remote add origin https://github.com/google-deepmind/formal-conjectures
+          git -C "$OMA_FC" fetch -q --depth 1 origin 9097e2f90e66d2f6244209cb1c07f7120d17ec53
+          git -C "$OMA_FC" checkout -q FETCH_HEAD
+      - uses: actions/cache/restore@0057852bfaa89a56745cba8c7296529d2fc39830 # v4
+        id: cache
+        with:
+          path: |
+            /mnt/oma/elan
+            /mnt/oma/fc/.lake
+          key: lean-mnt-v1-9097e2f90e66d2f6244209cb1c07f7120d17ec53
+      - name: Load pinned Lean and Mathlib cache
+        env:
+          HIT: ${{ steps.cache.outputs.cache-hit }}
+        run: |
+          set -euo pipefail
+          echo "$ELAN_HOME/bin" >> "$GITHUB_PATH"
+          if [ "$HIT" = true ]; then exit 0; fi
+          if [ ! -x "$ELAN_HOME/bin/lake" ]; then
+            curl -sSfL --retry 3 --connect-timeout 20 --max-time 90 https://raw.githubusercontent.com/leanprover/elan/3cc76985a1becb3c03cd65c1c5007e6f186ae474/elan-init.sh -o /mnt/oma/elan-init.sh
+            echo 'a620ff1641616222c8d37c54845492004bb84d6877cdbc944dd65c1aa685bf53  /mnt/oma/elan-init.sh' | sha256sum -c -
+            timeout --kill-after=10s 180s sh /mnt/oma/elan-init.sh -y --default-toolchain none
+          fi
+          cd "$OMA_FC"
+          timeout --kill-after=10s 600s "$ELAN_HOME/bin/lake" exe cache get
+      - name: Verify inputs and prepare both exact evaluator variants
+        id: prepare
+        run: |
+          set -euo pipefail
+          python3 -I research/green14-cbv-review/probe.py prepare --repo "$PWD" --fc "$OMA_FC" --out "$OMA_REVIEW_OUT"
+      - name: Build unchanged reduction import chain
+        id: imports
+        run: |
+          set -euo pipefail
+          ulimit -v 14680064
+          cd "$OMA_FC"
+          /usr/bin/time -v -o "$OMA_REVIEW_OUT/imports-resources.log" timeout --signal=TERM --kill-after=10s 900s lake build OMAReductions.R_Green14_W_3_15_R1_H1_R1_H2_R1_H2_R1 > "$OMA_REVIEW_OUT/imports.log" 2>&1
+      - name: Run two bounded probes and audit all eight reports
+        run: |
+          set -euo pipefail
+          python3 -I research/green14-cbv-review/probe.py run --repo "$PWD" --fc "$OMA_FC" --out "$OMA_REVIEW_OUT"
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        if: always()
+        with:
+          name: green14-cbv-complementary-review
+          path: /mnt/oma/fc/cbv-review-output/
+          if-no-files-found: warn
+          retention-days: 14
+          compression-level: 9

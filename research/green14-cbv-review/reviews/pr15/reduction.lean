@@ -27,4 +27,3 @@ theorem main : H1 → H2 → type_of% @OMA.S_oeis_a343384.main := by
   · exact h2 n (by omega)
 
 end OMA.R_oeis_a343384_R1
-
