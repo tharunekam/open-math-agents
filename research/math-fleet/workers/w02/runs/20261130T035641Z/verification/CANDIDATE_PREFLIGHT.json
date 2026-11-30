@@ -1,0 +1,48 @@
+{
+  "scope": "offline official static lint and reconstruction of expected future compiler input",
+  "owner_repository": "tharunekam/open-math-agents",
+  "checker_commit_in_owner_repository": "e191f84ed55c2358d609a1160837cbc1397e06bd",
+  "checker_files_sha256": {
+    "tools/check.sh": "566f63c7c34f4541181ffa8a3a7bd2705dd59641b08555f93875abc3300124a6",
+    "tools/lint.py": "6dcf3edf50353063d982d6f9b54bdfa86bb8ef4772e8df2d0a86ec09302348ee",
+    "tools/oma_audit.lean": "a02f308e18dd140361e4a3f32d2f115dea2b9bcc8d699811cf9dcb8da32b506c"
+  },
+  "catalog_git_blob": "dfdf3b5d704e110e83e6559721093cfcd7b338d3",
+  "prerequisite_path": "reductions/Erdos1013.erdos_1013.parts.ii.R2.lean",
+  "prerequisite_git_blob": "e7be8de4faaf2eb62839ea36be8fc5ea1207e753",
+  "proof_path": "proofs/Erdos1013.erdos_1013.parts.ii.R2.H1.lean",
+  "proof_sha256": "c0262de13ca69107971524225a685e22ae26ee4e72c307e6767b8fb458acb5a3",
+  "proof_git_blob": "37eb99e44530cb498595f9499bad56b0913eef81",
+  "proof_bytes": 8019,
+  "command": [
+    "python3",
+    "-I",
+    "tools/lint.py",
+    "proofs/Erdos1013.erdos_1013.parts.ii.R2.H1.lean",
+    "data/catalog.json"
+  ],
+  "exit_code": 0,
+  "stdout_sha256": "ff78cc2c50c3a355f4d28719802ba3cc511cff97a4f213cf526aee42029f2167",
+  "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "offsite_access": false,
+  "lint": {
+    "file": "proofs/Erdos1013.erdos_1013.parts.ii.R2.H1.lean",
+    "type": "step",
+    "problem": "Erdos1013.erdos_1013.parts.ii.R2.H1",
+    "ok": true,
+    "kind": "open",
+    "polarity": "proof",
+    "theorem": "OMA.solution",
+    "imports": "OMAReductions.R_Erdos1013_erdos_1013_parts_ii_R2",
+    "errors": [],
+    "target": "OMA.R_Erdos1013_erdos_1013_parts_ii_R2.H1",
+    "prerequisite": "reductions/Erdos1013.erdos_1013.parts.ii.R2.lean",
+    "needsReduction": "Erdos1013.erdos_1013.parts.ii.R2"
+  },
+  "offline_catalog_context": "Exact canonical catalog and parent reduction. Optional long-tail catalogs were absent locally. The hosted official checker uses its full pinned sparse data checkout.",
+  "expected_guard": "example : _root_.OMA.R_Erdos1013_erdos_1013_parts_ii_R2.H1 := _root_.OMA.solution",
+  "expected_guarded_input_sha256": "005400e73a191854eed2aa1ec1fa68d27310bd2c40b8291b3ba0100539686499",
+  "expected_compiler_input_unexecuted": true,
+  "actual_compiler_exit_code": null,
+  "actual_axioms": null
+}

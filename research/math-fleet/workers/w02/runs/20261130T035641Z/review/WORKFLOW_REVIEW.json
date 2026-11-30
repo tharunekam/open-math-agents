@@ -1,0 +1,68 @@
+{
+  "scope": "Owner-side w02 workflow and driver source review with independent execution of official lint",
+  "reviewer": "Independent workflow reviewer",
+  "owner": "tharunekam/open-math-agents",
+  "workflow_sha256": "2afbec42a4bc59b446affd2050a0c0806cd0e7d02d4302d194b57b938ed2f727",
+  "driver_sha256": "08df8e2d01cdb37262c486a4efece60a46d8a216f029c8ab9a1d3a7db49e3c45",
+  "candidate_sha256": "c0262de13ca69107971524225a685e22ae26ee4e72c307e6767b8fb458acb5a3",
+  "source_verdict": "Pass for reviewed workflow and driver",
+  "project_inputs": "Owner repository only",
+  "public_build_inputs": "Anonymous formal-conjectures fetch, pinned Lean toolchain and locked package revisions, public dependency caches and runner actions",
+  "owner_token": "Implicit Actions token with contents: read for owner checkouts, persistence disabled",
+  "owner_actions_outputs": [
+    "per-run evidence artifact",
+    "pre-proof dependency cache"
+  ],
+  "external_project_writes": false,
+  "pinned_file_comparisons": {
+    "research/math-fleet/verifier/verify.py": {
+      "git_blob": "8a703ca39450efd0b7bb4664e7f733bd28329b31",
+      "sha256": "dc5fc0993d8c14ca58102f4202ea66a728d58436cc58730fa5a1b44be3d5772c",
+      "owner_pinned_bytes_match": true
+    },
+    "research/math-fleet/verifier/lake-log.py": {
+      "git_blob": "08fe47876af67cbd766e24680b7098cdc78e19d7",
+      "sha256": "5f57b54f98fddf9fa4134c471725fe25e171b8826d1c49c30646940f96d0b8ac",
+      "owner_pinned_bytes_match": true
+    },
+    "tools/check.sh": {
+      "git_blob": "0863c4994bab16c572c45e96c10ce850144e9a47",
+      "sha256": "566f63c7c34f4541181ffa8a3a7bd2705dd59641b08555f93875abc3300124a6",
+      "owner_pinned_bytes_match": true
+    },
+    "tools/lint.py": {
+      "git_blob": "914bb07844255fbc60d56444be5cb9542ddf0823",
+      "sha256": "6dcf3edf50353063d982d6f9b54bdfa86bb8ef4772e8df2d0a86ec09302348ee",
+      "owner_pinned_bytes_match": true
+    },
+    "tools/oma_audit.lean": {
+      "git_blob": "88d66374165cc645261df6e5549d4f2570cbef80",
+      "sha256": "a02f308e18dd140361e4a3f32d2f115dea2b9bcc8d699811cf9dcb8da32b506c",
+      "owner_pinned_bytes_match": true
+    },
+    "reductions/Erdos1013.erdos_1013.parts.ii.R2.lean": {
+      "git_blob": "e7be8de4faaf2eb62839ea36be8fc5ea1207e753",
+      "sha256": "5668fb652e7ddaa6f699bd64ab759d12019a032a5f566cd1ec5d8b2defa9adf0",
+      "owner_pinned_bytes_match": true
+    }
+  },
+  "local_official_lint_exit": 0,
+  "local_lint_result": {
+    "file": "proofs/Erdos1013.erdos_1013.parts.ii.R2.H1.lean",
+    "type": "step",
+    "problem": "Erdos1013.erdos_1013.parts.ii.R2.H1",
+    "ok": true,
+    "kind": "open",
+    "polarity": "proof",
+    "theorem": "OMA.solution",
+    "imports": "OMAReductions.R_Erdos1013_erdos_1013_parts_ii_R2",
+    "errors": [],
+    "target": "OMA.R_Erdos1013_erdos_1013_parts_ii_R2.H1",
+    "prerequisite": "reductions/Erdos1013.erdos_1013.parts.ii.R2.lean",
+    "needsReduction": "Erdos1013.erdos_1013.parts.ii.R2"
+  },
+  "expected_guard": "example : _root_.OMA.R_Erdos1013_erdos_1013_parts_ii_R2.H1 := _root_.OMA.solution",
+  "expected_compiled_submission_sha256": "005400e73a191854eed2aa1ec1fa68d27310bd2c40b8291b3ba0100539686499",
+  "local_kernel_run": null,
+  "observed_hosted_run_in_this_review": null
+}
