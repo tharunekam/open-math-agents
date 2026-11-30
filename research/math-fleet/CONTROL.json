@@ -11,14 +11,6 @@
   },
   "events": [
     {
-      "at": "2026-11-30T03:18:45.377828Z",
-      "op": "finish",
-      "revision": 63,
-      "run_id": "w04-enum-reconcile-cdaf821bc3824f6fbf3c6c7ec0ecfd40",
-      "target": null,
-      "worker": "w04"
-    },
-    {
       "at": "2026-11-30T03:20:02.313100Z",
       "op": "acquire",
       "revision": 64,
@@ -809,9 +801,17 @@
       "run_id": "w03-continuation-20261130T035409194Z-l2nj6ijz7t",
       "target": null,
       "worker": "w03"
+    },
+    {
+      "at": "2026-11-30T04:44:59Z",
+      "op": "record",
+      "revision": 163,
+      "run_id": "w02-erdos1013-20261130T035641Z",
+      "target": "Erdos1013.erdos_1013.parts.ii.R2.H1",
+      "worker": "w02"
     }
   ],
-  "revision": 162,
+  "revision": 163,
   "schema_version": 1,
   "targets": {
     "Erdos1013.erdos_1013.parts.ii.R2.H1": {
@@ -876,23 +876,29 @@
           "owner_integration": {
             "branch": "math-fleet/proof/2526038dd45f4a4cf625f8d113d1a6d438825152f748e209c36e2aae317d5aab",
             "head_sha": "c4788cf325065429729806944546e1f17937d267",
+            "merge_commit": "3b6b263ff8e2e361638a5e5ba920cb7989d174dc",
+            "merged_proof_same_blob": true,
             "pr_created": true,
             "pr_number": 8,
-            "pr_state": "open_checking",
+            "pr_state": "merged",
             "pr_url": "https://github.com/tharunekam/open-math-agents/pull/8",
             "proof_git_blob": "37eb99e44530cb498595f9499bad56b0913eef81",
             "proof_only_diff_verified": true,
             "pull_request_created": false,
             "reason": "Existing owner-fork PR automation has external reporting side effects; a scoped guard is being prepared.",
             "reporting_guard_commit": "464c322f13d504bc7e7ab85e8cbb164c9b719615",
+            "reporting_skip_observed": true,
+            "reporting_skip_run": 46354888930,
             "repository": "tharunekam/open-math-agents",
-            "research_evidence_commit": "56caa8ce1963811c3de2a257fb5a19ce7ffe379b",
-            "same_proof_bytes": true
+            "research_evidence_commit": "38a4792a9a75193436f9369954a5777a0aa6ca42",
+            "same_proof_bytes": true,
+            "standard_pr_check_conclusion": "success",
+            "standard_pr_check_run": 46354219963
           }
         },
         "owner": "w02",
         "stage": "official_checked",
-        "updated_at": "2026-11-30T04:38:17Z"
+        "updated_at": "2026-11-30T04:44:59Z"
       }
     },
     "Erdos743.erdos_743.variants.almost_linear_degree.R2.H1.R1.H2": {
@@ -1516,7 +1522,7 @@
       }
     }
   },
-  "updated_at": "2026-11-30T04:43:01.483000Z",
+  "updated_at": "2026-11-30T04:44:59Z",
   "upstream_repository": "lefttosolve2/open-math-agents",
   "workers": {
     "w01": {
