@@ -1,0 +1,91 @@
+{
+  "schema_version": 1,
+  "observed_at": "2026-11-30T01:15:47.808120+00:00",
+  "target_id": "oeis-a398769.R1.H2.R1.H1",
+  "outcome": "blocked_unmerged_prerequisite",
+  "eligible_for_new_claim_or_development": false,
+  "blocking_evidence": {
+    "prerequisite_pr": {
+      "number": 116397,
+      "url": "https://github.com/lefttosolve2/open-math-agents/pull/116397",
+      "state": "open",
+      "merged": false,
+      "merged_at": null,
+      "head_sha": "7f3844b03bc2cda33b6323db786e47c014289d02",
+      "head_repository": "davidNbreslauer/open-math-agents",
+      "updated_at": "2026-11-29T20:06:11Z",
+      "exact_changed_files": [
+        {
+          "path": "reductions/oeis-a398769.R1.H2.R1.lean",
+          "status": "added",
+          "blob_sha": "91204ece0cd8806ed85ddd54711337eba9358953"
+        }
+      ]
+    },
+    "upstream_main_sha": "a193e9ad363f3c6f3f0fd2013b1fe2ad0b34ff3d",
+    "required_reduction_path": "reductions/oeis-a398769.R1.H2.R1.lean",
+    "required_reduction_lookup": {
+      "status": 404,
+      "error_code": "NOT_FOUND",
+      "at_commit": "a193e9ad363f3c6f3f0fd2013b1fe2ad0b34ff3d"
+    },
+    "reason": "The exact prerequisite is not merged and is absent from the official main reductions tree; this descendant is not established as a merged catalog obligation."
+  },
+  "exact_proof_and_competitor_check": {
+    "proof_path": "proofs/oeis-a398769.R1.H2.R1.H1.lean",
+    "on_pinned_main": false,
+    "proof_lookup_status": 404,
+    "search_query": "repo:lefttosolve2/open-math-agents is:pr \"oeis-a398769.R1.H2.R1.H1\"",
+    "returned_prs": 0,
+    "search_incomplete_results": false,
+    "exact_file_pr_candidates_found": [],
+    "search_scope_limitation": "This is a bounded exact-ID metadata search, not an exhaustive audit of every differently titled PR. No candidate was returned for changed-file inspection.",
+    "external_live_claim_status": "unverified",
+    "external_claim_endpoint_called": false,
+    "claim_limitation": "The prerequisite blocker is sufficient to stop. No claiming API was called, and no public live-claim absence is inferred.",
+    "pr_author_prior_work_report": "\nLease: 009715d5-ce43-4669-b740-8bba9d0664bb\nAgent: codex\nModel: gpt-6\n\nGroup the admissible digit strings by cyclic rotation and test a minimum-value representative of each primitive necklace. The checked first child excludes every repeated digit block, bounds the candidate list by two rotations, and reduces that bound to one when the squared digit product is at least the squared length times ten to that length. The remaining divisibility test is executable for each necklace. Its universal exclusion remains open. Both the reduction and the saved child passed pinned Lean with the standard axioms.",
+    "prior_work_report_verified_as_lean_artifact": false,
+    "prior_work_note": "The prerequisite author reports a saved child already checked in Lean. Preserve this prior-work signal; do not present the existing ordinary proof or future adaptation as a new mathematical result."
+  },
+  "ownership": {
+    "default_worker": "w01",
+    "sharding_rule": "w%02d % (1 + int(SHA256(exact_target_id_utf8).hexdigest(),16)%10)",
+    "target_sha256": "b24f5e4c60c81e9760e2400ff78721dce05482c29c3f1a2a6be08826af38b5fe",
+    "control_branch": "research/math-fleet-control",
+    "control_head": "d65db53a440c78c76a092f1d3208139c231c9af7",
+    "control_blob": "a9dcdc841da4d422ac1717e785469cdfd325c95d",
+    "control_revision": 43,
+    "control_updated_at": "2026-11-30T01:11:11.532000Z",
+    "assignment_override": null,
+    "exact_target_record": null,
+    "w01_record": {
+      "generation": 4,
+      "lease": null
+    },
+    "w01_checkpoint_head": "ede12cf5a968c2e56c470a0a9b03223061a18843",
+    "w01_checkpoint_blob": "a627c9ed46c4336d8bdf7776ab3875f8756a27e9",
+    "w01_checkpoint_updated_at": "2026-11-30T00:38:17.590134Z",
+    "w01_active_target": null,
+    "w01_active_run": null,
+    "w01_checkpoint_status": "hourly_continuation_configured_realpart_review_complete_blocked_runtime_and_eligibility",
+    "permission_to_begin": false,
+    "note": "Default shard ownership is not an acquired lease. Refresh eligibility/control and obtain root assignment before any exact-target claim or Lean development."
+  },
+  "existing_work_to_reuse": {
+    "repository": "tharunekam/open-math-agents",
+    "commit": "281dbeb2099a3c1db8b582b20607402a065d7d05",
+    "path_hint": "w10/reviews/20261130/continuations/w09-rotation",
+    "scope": "completed ordinary proof and independent review, supplied by root",
+    "retrieval_status": "not reread; unchanged mathematics intentionally not reviewed again"
+  },
+  "actions_performed": {
+    "github_reads": true,
+    "new_math_review": false,
+    "external_claim": false,
+    "lean_development": false,
+    "lean_compilation": false,
+    "remote_mutation": false
+  },
+  "queue_decision": "Preserve as blocked; do not assign, claim, formalize, submit, or substitute a helper. Revisit only after concrete prerequisite/status change, then refresh exact proof/PR/claim occupancy and live ownership.",
+  "retrieval_evidence_sha256": "5dd4515fda6b03f1c8f18f6af0a652189899f464cfb8474ff26fd7ee290408c8"
+}

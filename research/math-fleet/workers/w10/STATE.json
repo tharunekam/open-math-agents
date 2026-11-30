@@ -1,13 +1,9 @@
 {
   "schema_version": 1,
   "worker_id": "w10",
-  "updated_at": "2026-11-30T00:57:14.013Z",
-  "status": "H2_verified_zero_support_helpers_verified_rotation_argument_reviewed",
-  "active_run": {
-    "run_id": "w10-root-h2-review-0817d0ce-16a6-45d0-9dfa-9e57a19c572a",
-    "worker_generation": 2,
-    "scope": "independent_review_and_verification_capacity"
-  },
+  "updated_at": "2026-11-30T01:35:50.706Z",
+  "status": "hosted_verifier_validated_and_reviews_checkpointed",
+  "active_run": null,
   "active_target": null,
   "control_branch": "research/math-fleet-control",
   "research_branch": "research/math-fleet/w10",
@@ -128,7 +124,16 @@
       "bundle": "research/math-fleet/workers/w10/reviews/20261130/hilbert-h2/verification_bundle.zip",
       "upstream_ci_observed": false,
       "upstream_merged": false,
-      "new_submission": false
+      "new_submission": false,
+      "catalog_lineage_closed_before_this_pass": true,
+      "hosted_fork_official_check": {
+        "status": "accepted",
+        "workflow_commit": "2243058c75542b326cfd67bf33b2a43f4f15e32c",
+        "run_url": "https://github.com/tharunekam/open-math-agents/actions/runs/46333145256",
+        "verification_key": "0b742c48147a347875e6c2587d352b8c784298ecd1f54000c19544b0d73b86e6",
+        "report": "research/math-fleet/workers/w10/reviews/20261130/hosted/RESULT.json",
+        "upstream_acceptance": false
+      }
     },
     "hilbert_h1_upstream_review": {
       "target": "Hilbert5.hilbert_fifth_problem.R1.H1.R1.H2.R1.H1",
@@ -138,7 +143,8 @@
       "upstream_merged": false,
       "job_url": "https://github.com/lefttosolve2/open-math-agents/actions/runs/46316493877/job/141514457101",
       "evidence": "research/math-fleet/workers/w10/reviews/20261130/hilbert-h2/h1-upstream-acceptance-excerpt.log",
-      "scope": "Dimension monotonicity for the specified Lie-group quotients; not whole Hilbert5"
+      "scope": "Dimension monotonicity for the specified Lie-group quotients; not whole Hilbert5",
+      "catalog_lineage_closed_before_this_pass": true
     },
     "rotation_review": {
       "source_worker": "w09",
@@ -153,10 +159,52 @@
       "lean_verified": false,
       "prerequisite_reduction_pr": 116397,
       "eligibility_requires_refresh": true,
-      "action": "Handoff to w01 for exact pending-reduction eligibility and formalization. No cross-shard claim, parent completion, or duplicate PR."
-    }
+      "action": "Retain reviewed ordinary argument. Revisit only after prerequisite PR116397 changes; then inspect reported prior Lean child, exact-file occupancy, current claim and ownership before any development.",
+      "eligibility": {
+        "status": "blocked_unmerged_prerequisite",
+        "pr": 116397,
+        "head": "7f3844b03bc2cda33b6323db786e47c014289d02",
+        "upstream_main": "a193e9ad363f3c6f3f0fd2013b1fe2ad0b34ff3d",
+        "report": "research/math-fleet/workers/w10/reviews/20261130/final/a398769-eligibility/eligibility.json",
+        "prior_saved_lean_child_reported_by_pr_author": true
+      }
+    },
+    "new_catalog_obligations_closed_this_pass": 0,
+    "hilbert_closure_audit": {
+      "report": "research/math-fleet/workers/w10/reviews/20261130/final/hilbert5-closure/CLOSURE.json",
+      "prior_child_proofs_preserved": true,
+      "no_full_parent_solution_claim": true,
+      "nearest_unclosed_target": "Hilbert5.hilbert_fifth_problem.R1.H1.R1.H1",
+      "next_target_eligibility_and_feasibility": "unassessed",
+      "exclude_false_old_target": "Hilbert5.hilbert_fifth_problem.R1.H2.R1.H2"
+    },
+    "hosted_verifier": {
+      "status": "observed_accepted",
+      "workflow_commit": "2243058c75542b326cfd67bf33b2a43f4f15e32c",
+      "run_url": "https://github.com/tharunekam/open-math-agents/actions/runs/46333145256",
+      "job_url": "https://github.com/tharunekam/open-math-agents/actions/runs/46333145256/job/141567348279",
+      "artifact_id": 15339136682,
+      "artifact_sha256": "5cda7c6ca8b81004fe872c1a8b3b795197bc90130fa7dd300a828809e6d80267",
+      "report": "research/math-fleet/workers/w10/reviews/20261130/hosted/RESULT.json",
+      "artifact": "research/math-fleet/workers/w10/reviews/20261130/hosted/math-fleet-evidence-2243058.zip",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "verification_key": "0b742c48147a347875e6c2587d352b8c784298ecd1f54000c19544b0d73b86e6",
+      "new_mathematical_result": false,
+      "upstream_acceptance": false
+    },
+    "verifier_review": {
+      "packet": "research/math-fleet/workers/w10/reviews/20261130/verifier/PACKET_MANIFEST.json",
+      "reproduction": "research/math-fleet/workers/w10/reviews/20261130/verifier/REPRODUCTION.md",
+      "offline_independent_tests_passed": 12,
+      "frozen_deployment_manifest_sha256": "97ba25f246a36c226591d2430c0bba876f388eea00a4827aab961cbc2df17c9a"
+    },
+    "final_mathematical_audit": "research/math-fleet/workers/w10/reviews/20261130/final/FINAL_MATH_AUDIT.json"
   },
-  "next_action": "Consume the exact-hash w01 zero-support and w09 rotation handoffs. Reconcile the bounded Hilbert5 closure map when available. Validate the prepared read-only GitHub verifier by actual push-triggered run before describing scheduled Lean execution as operational. Existing H2 and A117547 PRs remain separate from upstream acceptance.",
+  "next_action": "Under a new valid w10 lease, consume exact-hash accepted H2/ZeroSupport and mathematical audit evidence without rerunning unchanged checks. Process the next owner-supplied complete exact proof candidate through the deployed verifier README after eligibility, independent review and duplicate checks; one request commit per run. If no candidate is ready, resolve a concrete missing input or different eligible target rather than repeating deployment validation or blocked status scans. A398769 requires a prerequisite change; old Hilbert NSS-to-Lie H2 is excluded; the substantial Gleason–Yamabe target remains unassessed. Follow actual upstream CI/merge separately.",
   "exclusions": {
     "path": "research/math-fleet/workers/w10/reviews/20261129/target-exclusions.json",
     "ids": [
@@ -175,9 +223,15 @@
     "new_submissions": 0,
     "new_upstream_acceptances": 0,
     "full_parent_hilbert5_solved": false,
-    "status": "ongoing",
+    "status": "completed",
     "new_helper_lemmas_kernel_checked": 3,
-    "new_independent_ordinary_proof_reviews": 1
+    "new_independent_ordinary_proof_reviews": 1,
+    "completed_at": "2026-11-30T01:35:50.706Z",
+    "new_catalog_obligations_closed": 0,
+    "new_full_parent_problems_solved": 0,
+    "hosted_verifier_validation_runs": 1,
+    "hosted_verifier_outcome": "accepted",
+    "durable_evidence_index": "research/math-fleet/workers/w10/reviews/20261130/final/INDEX.json"
   },
   "previous_run": {
     "run_id": "w10-independent-review-20261129T2308Z",

@@ -1,0 +1,411 @@
+{
+  "schema_version": 1,
+  "audit_kind": "Bounded read-only formal-closure and prior-work audit",
+  "reviewed_at_utc": "2026-11-30T01:07:09.179359+00:00",
+  "snapshot": {
+    "repository": "lefttosolve2/open-math-agents",
+    "main_commit": "25fa91dfddc5401d238f5ca70e029219b13d2abc",
+    "reductions_tree": "6567844db8b72e415c2c09bd7ac413dfddf8a55f",
+    "reductions_tree_entry_count": 12744,
+    "reductions_tree_truncated": false,
+    "hilbert_fifth_reduction_count": 7,
+    "data_tree": "757ad802ff8cf5247b8f61d9b6c8f24e4da2bcd6",
+    "data_tree_unchanged_from_verified_policy": true
+  },
+  "scope": {
+    "root": "Hilbert5.hilbert_fifth_problem",
+    "focus_branch": "Hilbert5.hilbert_fifth_problem.R1.H1.R1.H2.R1",
+    "included": "Ancestors of verified dimension-monotonicity H1 and finite-kernel H2, their existing merged reduction children, and direct ancestor siblings.",
+    "excluded": "No general Hilbert-Smith audit, new claims/development, compilation, repeated pending-PR status scan, workflow changes, or remote mutation."
+  },
+  "main_findings": [
+    "H1 and H2 under Hilbert5.hilbert_fifth_problem.R1.H1.R1.H2.R1 already had merged proofs of all three children in their respective reductions. Their prior-work closure predates the direct PR121832/121933 submissions.",
+    "Independent validation of direct H2 PR121933 is a completed verification of a composite proof, not a newly closed mathematical/catalog obligation.",
+    "The nearest unresolved sibling on the No Small Subgroups ancestor path is Hilbert5.hilbert_fifth_problem.R1.H1.R1.H1: Gleason–Yamabe compact normal approximations with quotient dimension bound and intersection stability.",
+    "That exact proof is absent at pinned current main and the complete current reductions inventory contains no reduction for it. Root and No Small Subgroups parent also have no direct proof, and no alternate merged root/NSS reduction bypasses it.",
+    "Cartan automatic analyticity at root sibling R1.H3 is proved on current main. The Montgomery–Zippin sibling has merged PR73504 evidence, with its exact current file binding unresolved due API429.",
+    "The NSS-to-Lie sibling has two merged reduction routes; old R1.H2 is refuted by a lemma inside R2, which adds a product-formula premise. Completion of the revised route was not established by this bounded audit."
+  ],
+  "reductions": [
+    {
+      "id": "Hilbert5.hilbert_fifth_problem.R1.H1.R1.H2.R1.H1.R1",
+      "path": "reductions/Hilbert5.hilbert_fifth_problem.R1.H1.R1.H2.R1.H1.R1.lean",
+      "git_blob_sha": "45ecf60694bf39508a413a4dfcca5fd72b5017e4",
+      "bytes": 6055,
+      "url": "https://github.com/lefttosolve2/open-math-agents/blob/25fa91dfddc5401d238f5ca70e029219b13d2abc/reductions/Hilbert5.hilbert_fifth_problem.R1.H1.R1.H2.R1.H1.R1.lean"
+    },
+    {
+      "id": "Hilbert5.hilbert_fifth_problem.R1.H1.R1.H2.R1.H2.R1",
+      "path": "reductions/Hilbert5.hilbert_fifth_problem.R1.H1.R1.H2.R1.H2.R1.lean",
+      "git_blob_sha": "3767ad85705869eb24e6091026f13cc06da1689e",
+      "bytes": 8553,
+      "url": "https://github.com/lefttosolve2/open-math-agents/blob/25fa91dfddc5401d238f5ca70e029219b13d2abc/reductions/Hilbert5.hilbert_fifth_problem.R1.H1.R1.H2.R1.H2.R1.lean"
+    },
+    {
+      "id": "Hilbert5.hilbert_fifth_problem.R1.H1.R1.H2.R1",
+      "path": "reductions/Hilbert5.hilbert_fifth_problem.R1.H1.R1.H2.R1.lean",
+      "git_blob_sha": "ea451370132b351ed823701036ed745084f122e0",
+      "bytes": 10876,
+      "url": "https://github.com/lefttosolve2/open-math-agents/blob/25fa91dfddc5401d238f5ca70e029219b13d2abc/reductions/Hilbert5.hilbert_fifth_problem.R1.H1.R1.H2.R1.lean"
+    },
+    {
+      "id": "Hilbert5.hilbert_fifth_problem.R1.H1.R1",
+      "path": "reductions/Hilbert5.hilbert_fifth_problem.R1.H1.R1.lean",
+      "git_blob_sha": "7eba63f93aa4ed3b5e83e9470736ae8ae5910dda",
+      "bytes": 14241,
+      "url": "https://github.com/lefttosolve2/open-math-agents/blob/25fa91dfddc5401d238f5ca70e029219b13d2abc/reductions/Hilbert5.hilbert_fifth_problem.R1.H1.R1.lean"
+    },
+    {
+      "id": "Hilbert5.hilbert_fifth_problem.R1.H2.R1",
+      "path": "reductions/Hilbert5.hilbert_fifth_problem.R1.H2.R1.lean",
+      "git_blob_sha": "79ae399806f0a9114dea791a631f8d197966e894",
+      "bytes": 26459,
+      "url": "https://github.com/lefttosolve2/open-math-agents/blob/25fa91dfddc5401d238f5ca70e029219b13d2abc/reductions/Hilbert5.hilbert_fifth_problem.R1.H2.R1.lean"
+    },
+    {
+      "id": "Hilbert5.hilbert_fifth_problem.R1.H2.R2",
+      "path": "reductions/Hilbert5.hilbert_fifth_problem.R1.H2.R2.lean",
+      "git_blob_sha": "f7f24d98c5310aea1b2d90cf5796764a975fea23",
+      "bytes": 35853,
+      "url": "https://github.com/lefttosolve2/open-math-agents/blob/25fa91dfddc5401d238f5ca70e029219b13d2abc/reductions/Hilbert5.hilbert_fifth_problem.R1.H2.R2.lean"
+    },
+    {
+      "id": "Hilbert5.hilbert_fifth_problem.R1",
+      "path": "reductions/Hilbert5.hilbert_fifth_problem.R1.lean",
+      "git_blob_sha": "e71ab8c729731200bbf14f22308abfc83eaf9c83",
+      "bytes": 31463,
+      "url": "https://github.com/lefttosolve2/open-math-agents/blob/25fa91dfddc5401d238f5ca70e029219b13d2abc/reductions/Hilbert5.hilbert_fifth_problem.R1.lean"
+    }
+  ],
+  "graph": [
+    {
+      "reduction": "Hilbert5.hilbert_fifth_problem.R1",
+      "conclusion": "Hilbert5.hilbert_fifth_problem",
+      "requires": [
+        "Hilbert5.hilbert_fifth_problem.R1.H1",
+        "Hilbert5.hilbert_fifth_problem.R1.H2",
+        "Hilbert5.hilbert_fifth_problem.R1.H3"
+      ],
+      "main_type": "H1 → H2 → H3 → type_of% @Hilbert5.hilbert_fifth_problem"
+    },
+    {
+      "reduction": "Hilbert5.hilbert_fifth_problem.R1.H1.R1",
+      "conclusion": "Hilbert5.hilbert_fifth_problem.R1.H1",
+      "requires": [
+        "Hilbert5.hilbert_fifth_problem.R1.H1.R1.H1",
+        "Hilbert5.hilbert_fifth_problem.R1.H1.R1.H2",
+        "Hilbert5.hilbert_fifth_problem.R1.H1.R1.H3"
+      ],
+      "main_type": "H1 → H2 → H3 → OMA.R_Hilbert5_hilbert_fifth_problem_R1.H1"
+    },
+    {
+      "reduction": "Hilbert5.hilbert_fifth_problem.R1.H1.R1.H2.R1",
+      "conclusion": "Hilbert5.hilbert_fifth_problem.R1.H1.R1.H2",
+      "requires": [
+        "Hilbert5.hilbert_fifth_problem.R1.H1.R1.H2.R1.H1",
+        "Hilbert5.hilbert_fifth_problem.R1.H1.R1.H2.R1.H2"
+      ],
+      "main_type": "H1 → H2 → OMA.R_Hilbert5_hilbert_fifth_problem_R1_H1_R1.H2",
+      "internal_completed_piece": "Lie groups have no small subgroups; established inside the merged reduction."
+    },
+    {
+      "reduction": "Hilbert5.hilbert_fifth_problem.R1.H1.R1.H2.R1.H1.R1",
+      "conclusion": "Hilbert5.hilbert_fifth_problem.R1.H1.R1.H2.R1.H1",
+      "requires": [
+        "Hilbert5.hilbert_fifth_problem.R1.H1.R1.H2.R1.H1.R1.H1",
+        "Hilbert5.hilbert_fifth_problem.R1.H1.R1.H2.R1.H1.R1.H2",
+        "Hilbert5.hilbert_fifth_problem.R1.H1.R1.H2.R1.H1.R1.H3"
+      ]
+    },
+    {
+      "reduction": "Hilbert5.hilbert_fifth_problem.R1.H1.R1.H2.R1.H2.R1",
+      "conclusion": "Hilbert5.hilbert_fifth_problem.R1.H1.R1.H2.R1.H2",
+      "requires": [
+        "Hilbert5.hilbert_fifth_problem.R1.H1.R1.H2.R1.H2.R1.H1",
+        "Hilbert5.hilbert_fifth_problem.R1.H1.R1.H2.R1.H2.R1.H2",
+        "Hilbert5.hilbert_fifth_problem.R1.H1.R1.H2.R1.H2.R1.H3"
+      ]
+    },
+    {
+      "reduction": "Hilbert5.hilbert_fifth_problem.R1.H2.R1",
+      "conclusion": "Hilbert5.hilbert_fifth_problem.R1.H2",
+      "requires": [
+        "Hilbert5.hilbert_fifth_problem.R1.H2.R1.H1",
+        "Hilbert5.hilbert_fifth_problem.R1.H2.R1.H2",
+        "Hilbert5.hilbert_fifth_problem.R1.H2.R1.H3"
+      ],
+      "route_status": "Contains a false H2; exact negation is stated and proved in current merged R2 source."
+    },
+    {
+      "reduction": "Hilbert5.hilbert_fifth_problem.R1.H2.R2",
+      "conclusion": "Hilbert5.hilbert_fifth_problem.R1.H2",
+      "requires": [
+        "Hilbert5.hilbert_fifth_problem.R1.H2.R2.H1",
+        "Hilbert5.hilbert_fifth_problem.R1.H2.R2.H2",
+        "Hilbert5.hilbert_fifth_problem.R1.H2.R2.H3"
+      ],
+      "route_status": "Revised product-formula route. This bounded audit did not establish current completion of these three children."
+    }
+  ],
+  "merged_leaf_proofs": [
+    {
+      "id": "Hilbert5.hilbert_fifth_problem.R1.H1.R1.H2.R1.H1.R1.H1",
+      "pr": 72881,
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/72881",
+      "author": "minimumnz",
+      "merged": true,
+      "merged_at": "2026-11-29T12:32:28Z",
+      "head": "cd7496cbe100680845afc6f9b5add270eefcb95a",
+      "merge_commit": "22ae5e01f14afd38554649b7dae45234440eb800",
+      "proof_path": "proofs/Hilbert5.hilbert_fifth_problem.R1.H1.R1.H2.R1.H1.R1.H1.lean",
+      "proof_blob": "b2ba69a70f7b0ef1474ad2420d9fb95ee7d9a377",
+      "blob_binding": "exact file from freshly read merged PR",
+      "current_main_binding": {
+        "verified": false,
+        "reason": "Current path/tree/history reads incomplete or 429; merged source identity established, exact current membership not asserted."
+      }
+    },
+    {
+      "id": "Hilbert5.hilbert_fifth_problem.R1.H1.R1.H2.R1.H1.R1.H2",
+      "pr": 59366,
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/59366",
+      "author": "wispiANt",
+      "merged": true,
+      "merged_at": "2026-11-29T06:06:06Z",
+      "head": "29a5f41266e8b0ac3b6c76a0054bf93f94d5e3fd",
+      "merge_commit": "bded9da88c86d8f6f534777da96ba68a10db9542",
+      "proof_path": "proofs/Hilbert5.hilbert_fifth_problem.R1.H1.R1.H2.R1.H1.R1.H2.lean",
+      "proof_blob": "e20b928995303f0ab7d8bcd4cab2da8ed7b4f741",
+      "blob_binding": "exact file from freshly read merged PR",
+      "current_main_binding": {
+        "verified": true,
+        "method": "latest path-history commit reachable at pinned current main, plus that commit's added-file blob",
+        "latest_path_commit": "2988cd9573ca8a0a73296d7ad3e817211fc0609a",
+        "blob": "e20b928995303f0ab7d8bcd4cab2da8ed7b4f741"
+      }
+    },
+    {
+      "id": "Hilbert5.hilbert_fifth_problem.R1.H1.R1.H2.R1.H1.R1.H3",
+      "pr": 58511,
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/58511",
+      "author": "jleguina",
+      "merged": true,
+      "merged_at": "2026-11-29T05:29:32Z",
+      "head": "1146bb79807ba52dbcd3a4b732d6e8453231e309",
+      "merge_commit": "5848bb13ee984835911971bf1a7ae77dba4e4037",
+      "proof_path": "proofs/Hilbert5.hilbert_fifth_problem.R1.H1.R1.H2.R1.H1.R1.H3.lean",
+      "proof_blob": "0fd65168e8f8adf2a1cc9bd7353ff263bb435c7f",
+      "blob_binding": "exact file from freshly read merged PR",
+      "current_main_binding": {
+        "verified": false,
+        "reason": "Current path/tree/history reads incomplete or 429; merged source identity established, exact current membership not asserted."
+      }
+    },
+    {
+      "id": "Hilbert5.hilbert_fifth_problem.R1.H1.R1.H2.R1.H2.R1.H1",
+      "pr": 73070,
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/73070",
+      "author": "minimumnz",
+      "merged": true,
+      "merged_at": "2026-11-29T12:38:29Z",
+      "head": "b897f00aa569d01c5ce84ca64fa8bc2e0915b319",
+      "merge_commit": "2eca7ba36ef947b225930f2a6a6c4f65e375b711",
+      "proof_path": "proofs/Hilbert5.hilbert_fifth_problem.R1.H1.R1.H2.R1.H2.R1.H1.lean",
+      "proof_blob": "a207d2f38af06c1133643a4c0bed2829f4c48e56",
+      "blob_binding": "exact file from freshly read merged PR",
+      "current_main_binding": {
+        "verified": false,
+        "reason": "Current path/tree/history reads incomplete or 429; merged source identity established, exact current membership not asserted."
+      }
+    },
+    {
+      "id": "Hilbert5.hilbert_fifth_problem.R1.H1.R1.H2.R1.H2.R1.H2",
+      "pr": 60071,
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/60071",
+      "author": "wispiANt",
+      "merged": true,
+      "merged_at": "2026-11-29T06:35:30Z",
+      "head": "81170efc4e4d3af514b4b63449a314277fbfff9d",
+      "merge_commit": "146d6fa06415d9a7eb4b58c25d6111910580aebd",
+      "proof_path": "proofs/Hilbert5.hilbert_fifth_problem.R1.H1.R1.H2.R1.H2.R1.H2.lean",
+      "proof_blob": "8a6adfdd2e63c6dea39705345fa0b6a1b6e4eed1",
+      "blob_binding": "exact file from freshly read merged PR",
+      "current_main_binding": {
+        "verified": false,
+        "reason": "Current path/tree/history reads incomplete or 429; merged source identity established, exact current membership not asserted."
+      }
+    },
+    {
+      "id": "Hilbert5.hilbert_fifth_problem.R1.H1.R1.H2.R1.H2.R1.H3",
+      "pr": 59647,
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/59647",
+      "author": "jleguina",
+      "merged": true,
+      "merged_at": "2026-11-29T06:30:46Z",
+      "head": "91f4d6caef00d97872ca75245cbe910b0fde6fc0",
+      "merge_commit": "d8dc083b039a2f17f66f87cb1357f1b413497f1e",
+      "proof_path": "proofs/Hilbert5.hilbert_fifth_problem.R1.H1.R1.H2.R1.H2.R1.H3.lean",
+      "proof_blob": "97bd8bbcf60b1b22368d4d79837f808eb7e4d3fa",
+      "blob_binding": "exact file from freshly read merged PR",
+      "current_main_binding": {
+        "verified": false,
+        "reason": "Current path/tree/history reads incomplete or 429; merged source identity established, exact current membership not asserted."
+      }
+    },
+    {
+      "id": "Hilbert5.hilbert_fifth_problem.R1.H1.R1.H3",
+      "pr": 73504,
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/73504",
+      "author": "minimumnz",
+      "merged": true,
+      "merged_at": "2026-11-29T12:51:37Z",
+      "head": "884a8e88c09e00181c3845dbc61c6dc566bf14d2",
+      "merge_commit": "32ee5ceca6c078d7623e46917c68ddb7a8f6f3d1",
+      "proof_path": "proofs/Hilbert5.hilbert_fifth_problem.R1.H1.R1.H3.lean",
+      "proof_blob": "04e327f7e5e76ac44161c6a92365a6e84f873d9d",
+      "blob_binding": "exact file from freshly read merged PR",
+      "current_main_binding": {
+        "verified": false,
+        "reason": "Current path/tree/history reads incomplete or 429; merged source identity established, exact current membership not asserted."
+      }
+    },
+    {
+      "id": "Hilbert5.hilbert_fifth_problem.R1.H3",
+      "pr": 30159,
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/30159",
+      "author": "yhay81",
+      "merged": true,
+      "merged_at": "2026-11-28T16:06:07Z",
+      "head": "6e49a7a82a9f35191a5f344ffcf0b0f012ca7d62",
+      "merge_commit": "70b82b79c00fab141a7cdd10c0487981b69e5777",
+      "proof_path": "proofs/Hilbert5.hilbert_fifth_problem.R1.H3.lean",
+      "proof_blob": "7ba1745917659cec5ab33fe5a0d4e77624bdc610",
+      "blob_binding": "exact file from freshly read merged PR",
+      "current_main_binding": {
+        "verified": true,
+        "method": "exact-path read at pinned current main",
+        "blob": "7ba1745917659cec5ab33fe5a0d4e77624bdc610"
+      }
+    }
+  ],
+  "previous_branch_closure": {
+    "dimension_monotonicity": {
+      "target": "Hilbert5.hilbert_fifth_problem.R1.H1.R1.H2.R1.H1",
+      "reduction": "Hilbert5.hilbert_fifth_problem.R1.H1.R1.H2.R1.H1.R1",
+      "children_prs": [
+        72881,
+        59366,
+        58511
+      ],
+      "all_prs_confirmed_merged": true,
+      "last_child_merged_at": "2026-11-29T12:32:28Z"
+    },
+    "finite_kernel": {
+      "target": "Hilbert5.hilbert_fifth_problem.R1.H1.R1.H2.R1.H2",
+      "reduction": "Hilbert5.hilbert_fifth_problem.R1.H1.R1.H2.R1.H2.R1",
+      "children_prs": [
+        73070,
+        60071,
+        59647
+      ],
+      "all_prs_confirmed_merged": true,
+      "last_child_merged_at": "2026-11-29T12:38:29Z"
+    },
+    "inference": "The already merged children plus the merged reduction implications supplied both target statements before the new direct-file submissions. This audit did not recompile an assembled certificate.",
+    "current_membership_limit": "Fresh PR metadata confirms each merge and source blob. Exact current-main membership was independently bound for two sibling/leaf proofs; remaining path reads were incomplete or rate-limited. No missing-file claim is based on a failed/rate-limited read.",
+    "credit": "Existing leaf proofs are by minimumnz, wispiANt and jleguina; root automatic analyticity proof is by yhay81. Do not attribute their mathematics to the present verification run."
+  },
+  "verification_done_this_session": {
+    "H2": {
+      "pr": 121933,
+      "head": "c79370c2407cec440352227131f0b5e03d25d96f",
+      "proof_blob": "bd1538995f403dde556d7858ab0ce44a84070e74",
+      "official_local_accepted": true,
+      "finished_at_utc": "2026-11-30T00:46:39Z",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "semantic_review": "independent pass",
+      "upstream_pr_status": "open/unmerged at post-check readback 00:47UTC; no exact-head CI result visible",
+      "evidence": "../review-h2-20261130/VERIFICATION.json",
+      "new_catalog_obligation_closed": false
+    },
+    "H1": {
+      "pr": 121832,
+      "head": "9b2a964ee6577ac749fce6e15e84c6a47ab5180f",
+      "upstream_exact_head_kernel_accepted": true,
+      "job": 141514457101,
+      "workflow": 46316493877,
+      "upstream_pr_status": "open/unmerged at earlier live queue snapshot; not rescanned by this closure audit",
+      "new_catalog_obligation_closed": false
+    },
+    "new_compilation_in_this_closure_audit": false
+  },
+  "exact_path_absence_evidence": [
+    {
+      "id": "Hilbert5.hilbert_fifth_problem",
+      "path": "proofs/Hilbert5.hilbert_fifth_problem.lean",
+      "commit": "25fa91dfddc5401d238f5ca70e029219b13d2abc",
+      "response_code": "NOT_FOUND"
+    },
+    {
+      "id": "Hilbert5.hilbert_fifth_problem.R1.H1",
+      "path": "proofs/Hilbert5.hilbert_fifth_problem.R1.H1.lean",
+      "commit": "25fa91dfddc5401d238f5ca70e029219b13d2abc",
+      "response_code": "NOT_FOUND"
+    },
+    {
+      "id": "Hilbert5.hilbert_fifth_problem.R1.H1.R1.H1",
+      "path": "proofs/Hilbert5.hilbert_fifth_problem.R1.H1.R1.H1.lean",
+      "commit": "25fa91dfddc5401d238f5ca70e029219b13d2abc",
+      "response_code": "NOT_FOUND"
+    },
+    {
+      "id": "Hilbert5.hilbert_fifth_problem.R1.H1.R1.H2",
+      "path": "proofs/Hilbert5.hilbert_fifth_problem.R1.H1.R1.H2.lean",
+      "commit": "25fa91dfddc5401d238f5ca70e029219b13d2abc",
+      "response_code": "NOT_FOUND"
+    }
+  ],
+  "nearest_unresolved_obligation": {
+    "id": "Hilbert5.hilbert_fifth_problem.R1.H1.R1.H1",
+    "source_reduction": "Hilbert5.hilbert_fifth_problem.R1.H1.R1",
+    "source_blob": "7eba63f93aa4ed3b5e83e9470736ae8ae5910dda",
+    "mathematical_scope": "For connected Hausdorff locally Euclidean groups of dimension n: every identity neighborhood contains a compact normal subgroup with a Lie quotient of dimension at most n; intersections of two compact normal subgroups with Lie quotients also have a Lie quotient of dimension at most n.",
+    "proof_file_absent_at_main": true,
+    "registered_reductions": [],
+    "bypass_check": "The complete reductions tree contains only R1 for the root and only R1 for its NSS H1 child, so this is an unavoidable current registered hypothesis on that branch.",
+    "ready_for_development": false,
+    "reason": "Live exact-target claims, external-agent ownership, complete pending submissions and tractability were not established in this bounded closure audit. This is substantial known theorem formalization, not a certified easy task.",
+    "next_read_only_work": "Check exact-target availability/claims and primary-source formalization prerequisites before acquiring any development lease; then design a concrete Gleason–Yamabe prerequisite plan."
+  },
+  "invalid_old_route": {
+    "id": "Hilbert5.hilbert_fifth_problem.R1.H2.R1.H2",
+    "old_reduction_blob": "79ae399806f0a9114dea791a631f8d197966e894",
+    "counterexample_source": "Hilbert5.hilbert_fifth_problem.R1.H2.R2",
+    "counterexample_blob": "f7f24d98c5310aea1b2d90cf5796764a975fea23",
+    "lemma": "not_analytic_of_canonical_coordinates",
+    "negated_statement_matches_old_H2_after_whitespace_normalization": true,
+    "new_independent_counterexample_compile": false,
+    "disposition": "Do not spend a proof worker trying to prove the old H2. Review the registered disproof state and revised route before further work."
+  },
+  "unknowns": [
+    "Full live site/database closure certificate and contribution/claim state were not queried.",
+    "Several current proof-file and history endpoints returned429; no retries were used and those responses were not treated as absence.",
+    "A full current proofs-tree response was unavailable; only successful exact-path and history reads establish current file membership/absence.",
+    "No exact-target development eligibility or clean next worker assignment is certified.",
+    "The current completion state of the independent NSS-to-Lie revised R2 branch remains unestablished."
+  ],
+  "actions": [
+    "Count this turn's H2 as independent verification and prior-work reconciliation, not a new solution.",
+    "Reuse the already merged leaf proofs; do not create new duplicates of these closed targets.",
+    "Continue observational processing of existing direct PRs without manufacturing source changes to trigger CI.",
+    "Direct research toward the unresolved Gleason–Yamabe approximation obligation only after ownership and feasibility checks."
+  ],
+  "remote_mutations": false,
+  "new_claims": false,
+  "new_submissions": false,
+  "new_compilations": false
+}

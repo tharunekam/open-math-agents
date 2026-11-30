@@ -1,0 +1,254 @@
+{
+  "schema": "math-fleet-verifier-independent-review-v1",
+  "reviewed_at": "2026-11-30T01:05:32.731393+00:00",
+  "reviewer": "/root/swarm_capacity",
+  "verdict": "approved_for_initial_deployment_validation_pending_observed_hosted_run",
+  "blocking_findings_open": [],
+  "deployment_status": "Local bundle only; no deployment, hosted Lean run or operational availability was observed by this reviewer.",
+  "reviewed_manifest": {
+    "path": "/workspace/scratch/4b675341ef51/progress/verifier-20261130/deployment-manifest.json",
+    "sha256": "97ba25f246a36c226591d2430c0bba876f388eea00a4827aab961cbc2df17c9a",
+    "repository": "tharunekam/open-math-agents",
+    "branch": "research/math-fleet/w10",
+    "file_hashes_verified_before_and_after_tests": true,
+    "files": [
+      {
+        "path": ".github/workflows/math-fleet-verify.yml",
+        "local_path": "/workspace/scratch/4b675341ef51/progress/verifier-20261130/.github/workflows/math-fleet-verify.yml",
+        "bytes": 6053,
+        "sha256": "4c907dc10c6c7e483b0b95a7ddee02aa364d735c8e47ce41f3bff90956dfec67",
+        "git_blob": "3639054fe71b24ea508301bcc62acc66dd9e8406"
+      },
+      {
+        "path": "research/math-fleet/verifier/verify.py",
+        "local_path": "/workspace/scratch/4b675341ef51/progress/verifier-20261130/research/math-fleet/verifier/verify.py",
+        "bytes": 17059,
+        "sha256": "dc5fc0993d8c14ca58102f4202ea66a728d58436cc58730fa5a1b44be3d5772c",
+        "git_blob": "8a703ca39450efd0b7bb4664e7f733bd28329b31"
+      },
+      {
+        "path": "research/math-fleet/verifier/lake-log.py",
+        "local_path": "/workspace/scratch/4b675341ef51/progress/verifier-20261130/research/math-fleet/verifier/lake-log.py",
+        "bytes": 1749,
+        "sha256": "5f57b54f98fddf9fa4134c471725fe25e171b8826d1c49c30646940f96d0b8ac",
+        "git_blob": "08fe47876af67cbd766e24680b7098cdc78e19d7"
+      },
+      {
+        "path": "research/math-fleet/verifier/request.json",
+        "local_path": "/workspace/scratch/4b675341ef51/progress/verifier-20261130/research/math-fleet/verifier/request.json",
+        "bytes": 920,
+        "sha256": "aa32538dad6a588e30163c6304098ba5f70b1638ad124f74af9285aa1ad07acc",
+        "git_blob": "bc8a1ec1e4577f43becb87ff2fee47b50f026b26"
+      },
+      {
+        "path": "research/math-fleet/verifier/README.md",
+        "local_path": "/workspace/scratch/4b675341ef51/progress/verifier-20261130/research/math-fleet/verifier/README.md",
+        "bytes": 10444,
+        "sha256": "9d2aab73404ced953128dc471d09bd2487e84d38853e169e537104d77fd3aed3",
+        "git_blob": "0e0a3f664927d2d36b134ed90182729ab6caf0a1"
+      }
+    ]
+  },
+  "review_scope": [
+    "Request allowlists, schema and duplicate-key/type checks",
+    "Canonical proof paths, traversal rejection and source Git-file mode",
+    "Exact source commit, Git blob and SHA256",
+    "Official checker, catalog/FC, Lean, Mathlib and dependency pins",
+    "Unmodified official checker and exact generated guard/axiom suffix",
+    "Full Lake output and actual exit-status preservation",
+    "Failure, retry, skipped-run and no-false-acceptance semantics",
+    "GitHub permissions, cache timing/isolation and concurrency",
+    "Offline tests and operational evidence consumption"
+  ],
+  "findings_resolved": [
+    {
+      "id": "V001",
+      "category": "missed-verification-and-misleading-success",
+      "original_issue": "The first draft skipped a request whenever its proof/pins matched the immediately preceding request, regardless of the preceding outcome or verifier changes. A verifier fix or retry could therefore skip compilation.",
+      "severity": "high",
+      "resolution": "Semantic-hash auto-skipping removed. Request, adapter, wrapper and workflow changes run verification. Only documentation-only changes produce skipped_documentation_change. Deduplication now requires observed accepted evidence in the owner queue.",
+      "verification": "Offline integration tests cover verifier changes with unchanged proof, explicit retry, and documentation skips with no official proof verdict.",
+      "status": "resolved"
+    },
+    {
+      "id": "V002",
+      "category": "conflicting-axiom-evidence",
+      "original_issue": "The first parser accepted an empty-axiom report even when the same log later reported sorryAx for the same theorem.",
+      "observed_probe": "The former axioms_from_log returned [] for an empty report followed by a forbidden-axiom report.",
+      "severity": "high",
+      "scope_limit": "This was a concrete offline parser failure; no Lean exploit was compiled and no claim is made that the official lint admitted a malicious candidate.",
+      "resolution": "The adapter now requires exactly one matching theorem report occupying a complete output line; missing, embedded, multiple, conflicting or forbidden reports fail closed. Verdict fields must also match preflight lint.",
+      "verification": "Both negative log cases fail; the exact full log from independently accepted local H2 still succeeds.",
+      "status": "resolved"
+    },
+    {
+      "id": "V003",
+      "category": "evidence-upload-time-budget",
+      "original_issue": "A75-minute cap left only3 minutes beyond setup20 plus checker52 for checkout/cache transfer and evidence upload.",
+      "severity": "medium",
+      "resolution": "Job cap raised to95 minutes; setup/checker limits retained. Documentation explicitly treats hard timeout/unavailable runner as missing evidence, not success.",
+      "status": "resolved"
+    },
+    {
+      "id": "V004",
+      "category": "checker-support-file-integrity",
+      "original_issue": "The initial pre/post hash set covered check.sh and lint.py but omitted oma_audit.lean, used for value-answer targets.",
+      "severity": "defense_in_depth",
+      "resolution": "Exact oma_audit.lean SHA256 added to pre/post checks and offline pinned-source test.",
+      "status": "resolved"
+    }
+  ],
+  "checks": [
+    {
+      "id": "manifest",
+      "result": "passed",
+      "details": "Exact key set, strict field types, duplicate-key rejection,8192-byte request cap, fixed repositories/pins and immutable hexadecimal source identities. No request commands, flags or environment hooks."
+    },
+    {
+      "id": "path-and-source",
+      "result": "passed",
+      "details": "Target-ID alphabet excludes path separators, canonical proof path is enforced, Git mode must be100644, and proof bytes come from git show at the verified HEAD. SHA256, computed Git blob and tree blob must agree. Traversal and symlink-mode cases are rejected."
+    },
+    {
+      "id": "pins",
+      "result": "passed",
+      "details": "Checker/FC HEADs, catalog FC pointer, lean-toolchain, Mathlib URL/revision, every dependency HEAD/clean tracked state and actual Lean version are checked. Three official checker files have pre/post content hashes."
+    },
+    {
+      "id": "unchanged-checker",
+      "result": "passed",
+      "details": "Official checker receives canonical proof path and verdict destination unchanged. Source is staged as a new file; no checker feature flags or proof-policy bypasses are introduced."
+    },
+    {
+      "id": "guard-binding",
+      "result": "passed",
+      "details": "Generated submission is preserved before deletion and compared byte-for-byte with the requested proof plus the exact expected root-qualified guard and current official audit suffix. The actual accepted H2 fixture matches."
+    },
+    {
+      "id": "axioms",
+      "result": "passed",
+      "details": "Exactly one complete matching theorem report is required; only propext, Classical.choice and Quot.sound are allowed. All verdict metadata must agree with preflight lint."
+    },
+    {
+      "id": "logging-and-status",
+      "result": "passed",
+      "details": "Wrapper retains full binary combined stdout/stderr, exact arguments/cwd, start/end metadata and real child exit code. A17000-byte-plus-binary failure fixture preserves all output and exit7. Accepted labels without complete evidence fault."
+    },
+    {
+      "id": "failure-and-retry",
+      "result": "passed",
+      "details": "Missing verdicts, incomplete accepted evidence, invalid pins/paths/hashes and multi-commit pushes fail. Only documentation changes skip, explicitly without a proof verdict; changed requests or verifier code rerun."
+    },
+    {
+      "id": "permissions",
+      "result": "passed_in_stated_scope",
+      "details": "Only contents:read is declared; checkouts do not persist credentials; no secret references or repository/PR/comment/merge writes exist. Normal cache/artifact service writes are intentional."
+    },
+    {
+      "id": "cache",
+      "result": "passed_with_trusted_bootstrap_boundary",
+      "details": "Exact OS/architecture/Lean/FC/Mathlib/checker key, no broad restore fallback, dependency checks before save, and save before submitted proof execution. Submitted proof builds do not update the cache. This is not an adversarial OS sandbox or hermetic compiler image."
+    },
+    {
+      "id": "concurrency",
+      "result": "passed_static_and_primary_docs",
+      "details": "One fixed workflow group; queue:max and cancel-in-progress:false are supported. At most one run executes, at most100 wait; overflow can be canceled and dispatch order is not guaranteed."
+    },
+    {
+      "id": "initial-purpose",
+      "result": "passed",
+      "details": "Initial exact Hilbert H2 source is marked ci_deployment_validation. All results keep upstream_acceptance_observed:false and new_mathematical_result_claimed:false. This is not a new mathematical submission."
+    }
+  ],
+  "tests": {
+    "independent_run": {
+      "started_at": "2026-11-30T01:05:31.532014+00:00",
+      "finished_at": "2026-11-30T01:05:32.731393+00:00",
+      "command": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python",
+        "-B",
+        "/workspace/scratch/4b675341ef51/progress/verifier-20261130/tests/test_verifier.py"
+      ],
+      "exit_code": 0,
+      "test_functions": 12,
+      "tests_sha256": "bc11224cc5363eea10c5f0c9da4ada497a2d1fd342952a3c027c2daa70c9f84f",
+      "log_sha256": "d3b946565687088cbecba1526e7729c5d08217eb62f4b37bce7ea71fbc89f3e8",
+      "log_path": "/workspace/scratch/4b675341ef51/proof-work/verifier-review-20261130/offline-tests.log",
+      "manifest_hashes_match_before_and_after": true,
+      "lean_invocations": 0,
+      "downloads": 0
+    },
+    "test_functions": 12,
+    "negative_cases": [
+      "Malformed/extra/duplicate request fields",
+      "Path traversal/newline injection",
+      "Unapproved repository/mutable revision/wrong pin",
+      "Source byte or Git-tree-blob mismatch",
+      "Symlink Git mode",
+      "Forbidden/missing/conflicting/embedded axiom reports",
+      "Accepted label without complete evidence",
+      "Missing verdict",
+      "Multi-commit push"
+    ],
+    "positive_cases": [
+      "Exact initial H2 source identities",
+      "Exact accepted H2 generated submission and axiom log",
+      "Verifier fix and explicit retry run again",
+      "Documentation-only status explicitly skips proof",
+      "Complete binary output/exit forwarding",
+      "Submission snapshot survives child deletion",
+      "Read-only pinned serialized workflow structure"
+    ],
+    "no_lean_processes": true,
+    "no_cache_downloads": true,
+    "no_shared_runtime_writes": true
+  },
+  "primary_sources": [
+    {
+      "url": "https://docs.github.com/en/actions/how-tos/write-workflows/choose-when-workflows-run/control-workflow-concurrency",
+      "supports": "queue:max, cancel-in-progress:false, one running/100 pending and queue overflow/order semantics",
+      "retrieved_ref": "turn413356215search1"
+    },
+    {
+      "url": "https://docs.github.com/en/actions/reference/workflows-and-actions/workflow-syntax",
+      "supports": "Workflow/concurrency syntax and branch/path filters",
+      "retrieved_ref": "turn413356215view0"
+    },
+    {
+      "url": "https://docs.github.com/en/actions/reference/workflows-and-actions/expressions",
+      "supports": "Implicit success status for ordinary step conditions and always behavior for evidence steps",
+      "retrieved_ref": "turn598838715search0"
+    },
+    {
+      "url": "https://github.com/actions/cache/blob/0057852bfaa89a56745cba8c7296529d2fc39830/restore/action.yml",
+      "git_blob": "3c5e5aeae0bba2d2e1b58b05768cf7e023dc835f",
+      "supports": "Actual pinned cache-hit and cache-primary-key output definitions"
+    },
+    {
+      "url": "https://github.com/actions/checkout/blob/11d5960a326750d5838078e36cf38b85af677262/action.yml",
+      "git_blob": "24e73e5a12126edc2adb9e5cd1bf245ce85bde56",
+      "supports": "Actual pinned ref/sparse-checkout/persist-credentials inputs"
+    }
+  ],
+  "required_live_deployment_evidence": [
+    "Deploy only the five exact reviewed files through the live w10 lease and current-head CAS, in one new commit.",
+    "Observe the actual push-triggered run for that exact commit, including whether Actions is enabled and the job starts.",
+    "Inspect the completed artifact; require result.status=accepted and matching proof/source/pins/verification key, actual successful checker and proof invocation, guard binding and axiom report.",
+    "Record exact run/artifact identities and transport failures; queued, skipped, canceled, missing or green-documentation runs are not accepted proof evidence.",
+    "Return verified evidence to the canonical proof owner; no fork run by itself creates upstream acceptance."
+  ],
+  "limitations": [
+    "No GitHub Actions service run, toolchain download, hosted resource-capacity test or Lean compilation was performed by this reviewer.",
+    "Trusted GitHub actions, hosted runner, official checker/dependencies and bootstrap/cache are part of the trust boundary.",
+    "The pinned Elan shell script downloads its currently published installer binary; README accurately discloses the non-hermetic bootstrap.",
+    "A hard-killed runner may prevent final evidence upload; absence must be recorded as a fault.",
+    "Source novelty, statement intent and target ownership remain independent owner/reviewer responsibilities."
+  ],
+  "mutations": {
+    "implementation_edits": 0,
+    "remote_writes": 0,
+    "runtime_changes": 0,
+    "cache_downloads": 0,
+    "review_artifacts_only": true
+  }
+}
