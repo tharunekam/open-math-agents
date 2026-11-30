@@ -66,39 +66,56 @@ jobs:
           fi
           cd "$OMA_FC"
           retry "$ELAN_HOME/bin/lake" exe cache get
-      - name: Trace unchanged checker and runner resources
+      - name: Prepare exact conditional diagnostics and reduction modules
         run: |
-          set -uo pipefail
-          bash -x tools/check.sh "$FILE" diagnostic-verdict.json > >(tee diagnostic-check.log) 2>&1 &
-          checker_pid=$!
-          (
-            while kill -0 "$checker_pid" 2>/dev/null; do
-              date -u +%Y-%m-%dT%H:%M:%SZ
-              free -m
-              df -h /mnt/oma
-              ps -eo pid,ppid,etime,rss,comm --sort=-rss | head -n 12 || true
-              ps -o pid,ppid,etime,rss,args -C lean -C lake || true
-              for metric in memory.current memory.peak memory.events; do
-                if [ -r "/sys/fs/cgroup/$metric" ]; then
-                  echo "$metric"
-                  cat "/sys/fs/cgroup/$metric"
-                fi
-              done
-              sleep 15
-            done
-          ) > >(tee diagnostic-resources.log) 2>&1 &
-          monitor_pid=$!
-          trap 'kill "$monitor_pid" 2>/dev/null || true' EXIT
-          wait "$checker_pid"
-          checker_rc=$?
-          echo "checker_exit=$checker_rc"
-          if [ -f diagnostic-verdict.json ]; then cat diagnostic-verdict.json; fi
-          exit "$checker_rc"
+          set -euo pipefail
+          BASE=research/math-fleet/workers/w04/diagnostics
+          mkdir -p "$BASE"
+          git show "HEAD:$BASE/make_green14_diagnostics.py" > "$BASE/make_green14_diagnostics.py"
+          git show "HEAD:$BASE/monitor-lean-phase.sh" > "$BASE/monitor-lean-phase.sh"
+          python3 "$BASE/make_green14_diagnostics.py" "$FILE" "$OMA_FC"
+          test "$(sha256sum "$OMA_FC/Green15ControlDiagnostic.lean" | cut -d ' ' -f1)" = 54c3c4f771a014414c650109bebce10868f50ba41fffb43b14b0e815392eb549
+          test "$(sha256sum "$OMA_FC/Green15TimedSubtree.lean" | cut -d ' ' -f1)" = 30ece82591b7b2542fa108750149c72de35548610632bda2f3c2f6e6814e5a31
+          python3 - <<'PYCODE'
+          import os,re,shutil
+          from pathlib import Path
+          dst=Path(os.environ['OMA_FC'])
+          for folder,lib,prefix in [('reductions','OMAReductions','R_'),('statements','OMAStatements','S_')]:
+              (dst/lib).mkdir(exist_ok=True)
+              for source in sorted(Path(folder).glob('*.lean')):
+                  module=prefix+re.sub(r'[^A-Za-z0-9]','_',source.stem)+'.lean'
+                  shutil.copyfile(source,dst/lib/module)
+              lake=dst/'lakefile.toml'
+              text=lake.read_text()
+              if 'name = "'+lib+'"' not in text:
+                  with lake.open('a') as f:
+                      f.write('\n[[lean_lib]]\nname = "'+lib+'"\nglobs = ["'+lib+'.+"]\n')
+          PYCODE
+          cd "$OMA_FC"
+          lake env lean --help
+      - name: Build unchanged imported reduction chain
+        run: |
+          ROOT=$PWD
+          cd "$OMA_FC"
+          bash "$ROOT/research/math-fleet/workers/w04/diagnostics/monitor-lean-phase.sh" imports /usr/bin/time -v timeout 1200 lake build OMAReductions.R_Green14_W_3_15_R1_H1_R1_H2_R1_H2_R1
+      - name: Check conditional control proof with normal Lean settings
+        run: |
+          ROOT=$PWD
+          cd "$OMA_FC"
+          bash "$ROOT/research/math-fleet/workers/w04/diagnostics/monitor-lean-phase.sh" control /usr/bin/time -v timeout 300 lake env lean Green15ControlDiagnostic.lean
+      - name: Check one finite subtree with synchronous elaboration
+        run: |
+          ROOT=$PWD
+          cd "$OMA_FC"
+          bash "$ROOT/research/math-fleet/workers/w04/diagnostics/monitor-lean-phase.sh" probe /usr/bin/time -v timeout 300 lake env lean -j1 -DElab.async=false Green15TimedSubtree.lean
       - uses: actions/upload-artifact@v4
         if: always()
         with:
-          name: green14-phase-diagnostic
+          name: green14-control-and-subtree-diagnostic
           path: |
-            diagnostic-verdict.json
-            diagnostic-check.log
-            diagnostic-resources.log
+            /mnt/oma/fc/imports.log
+            /mnt/oma/fc/imports-resources.log
+            /mnt/oma/fc/control.log
+            /mnt/oma/fc/control-resources.log
+            /mnt/oma/fc/probe.log
+            /mnt/oma/fc/probe-resources.log
