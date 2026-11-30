@@ -1,0 +1,78 @@
+{
+  "schema_version": 1,
+  "repository": "tharunekam/open-math-agents",
+  "updated_at": "2026-11-30T04:22:38.791844Z",
+  "run_id": "w09-resume-proof-1796010856475",
+  "completed_exact_obligations": [
+    {
+      "schema_version": 1,
+      "repository": "tharunekam/open-math-agents",
+      "target": "oeis-a060035.R1.H1",
+      "proof_sha256": "d125faa249bf2ace0ae2bbe242ad1f29a2808e9777e4dcc32ae9687302fb7f59",
+      "checked_head": "c220e158573c5465fb745c416acd9ea53b028de5",
+      "run_id": 46351581022,
+      "job_id": 141626117635,
+      "run_url": "https://github.com/tharunekam/open-math-agents/actions/runs/46351581022",
+      "conclusion": "success",
+      "verdict": {
+        "file": "proofs/oeis-a060035.R1.H1.lean",
+        "type": "step",
+        "problem": "oeis-a060035.R1.H1",
+        "ok": true,
+        "kind": "open",
+        "polarity": "proof",
+        "theorem": "OMA.solution",
+        "imports": "OMAReductions.R_oeis_a060035_R1",
+        "errors": [],
+        "target": "OMA.R_oeis_a060035_R1.H1",
+        "prerequisite": "reductions/oeis-a060035.R1.lean",
+        "needsReduction": "oeis-a060035.R1",
+        "verdict": "accepted",
+        "reason": "kernel accepted; axioms within propext, Classical.choice, Quot.sound",
+        "log": "'OMA.solution' depends on axioms: [propext, Classical.choice, Quot.sound]"
+      },
+      "artifact_id": 15346980710,
+      "artifact_zip_sha256": "da98b4eb68cc44d32d0b4ee7f09b9baca3b09672ae1041f747f8366513ec66a3",
+      "pr_url": "https://github.com/tharunekam/open-math-agents/pull/5",
+      "merged": true,
+      "merge_sha": "3203d50bc2849586d20b24686804382926d0bab6",
+      "merged_at": "2026-11-30T04:15:50Z",
+      "merged_proof_bytes_verified": true,
+      "merged_proof_git_blob": "c07646d28a01433c489d24eee91cae3d551a1517",
+      "scope": "Only the existing finite step 9 <= n <= 48. Tail and parent remain open.",
+      "upstream_submission": false,
+      "control_record_commit": "ba323c099813b5c3246dfa466967d1b2e447d561",
+      "target_release_commit": "0c0553ef7f8ce97b7fb2cbf2a37377a3810daed9"
+    }
+  ],
+  "active_target": "oeis-a350860.R1.H1",
+  "worker_generation": 3,
+  "target_generation": 1,
+  "target_acquisition_commit": "48bc9477bad1c1a672857e0cfef6996d4fe5ae08",
+  "next_finite_scope": "Existing 0 <= n <= 200 quartic-and-square representation step; independently generated witnesses, Lean candidate in development.",
+  "coarse_containers": {
+    "ordinary_math_result": "At most 2^(65*n) soluble transitive containers cover all soluble transitive subgroups up to conjugacy.",
+    "conditional_H2_constant": 73,
+    "source_sha256": "3f6491ea31280aadfb13eadf63c4d9019eed51c6fbd4199947fdf20d5e13fef1",
+    "independent_challenge_review_sha256": "dcd4a78db7de0ac9b61953b0868f06236dc818a2aa7e2d535f02604bcb4fe5f9",
+    "removed_quantitative_dependency": "maximal_transitive_soluble_container_class_count",
+    "remaining_quantitative_dependency": "large_orbit_generator_theorem",
+    "other_requirements": "Existing soluble order bound, primitive affine and wreath structural formalization, orbit restriction, tuple counting and exponent assembly.",
+    "kernel_verified": false,
+    "novelty_claim": false,
+    "target_owner": "w05"
+  },
+  "arithmetic_helper": {
+    "path": "resume2-counting/CoarseContainerArithmetic.lean",
+    "sha256": "bace6dc2d66c8eb36c1092710da7f474c377baa53625ea05b6ad4864ac116652",
+    "source_review_report": "Independent reviewer reports pass; hash-bound report being finalized.",
+    "kernel_verified": false
+  },
+  "counts_this_run": {
+    "kernel_accepted_exact_steps": 1,
+    "same_repository_merged_exact_steps": 1,
+    "parent_conjectures_closed": 0,
+    "upstream_submissions": 0
+  },
+  "repository_isolation": "Only tharunekam/open-math-agents. Published math, independent evidence, and same-repository checker verdict; no proprietary source or credential data."
+}

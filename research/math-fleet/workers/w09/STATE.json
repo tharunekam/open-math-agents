@@ -1,13 +1,13 @@
 {
   "schema_version": 1,
   "worker_id": "w09",
-  "updated_at": "2026-11-30T04:07:31.489445Z",
-  "status": "active_exact_finite_proof_and_counting_helper_verification",
+  "updated_at": "2026-11-30T04:22:38.791844Z",
+  "status": "next_finite_obligation_and_coarse_container_formalization",
   "active_run": {
     "run_id": "w09-resume-proof-1796010856475",
     "worker_generation": 3
   },
-  "active_target": "oeis-a060035.R1.H1",
+  "active_target": "oeis-a350860.R1.H1",
   "control_branch": "research/math-fleet-control",
   "research_branch": "research/math-fleet/w09",
   "seed": {
@@ -94,16 +94,28 @@
       "run_record": "research/math-fleet/workers/w09/runs/20261130T035545Z/RUN.json",
       "target": "oeis-a060035.R1.H1",
       "proof_sha256": "d125faa249bf2ace0ae2bbe242ad1f29a2808e9777e4dcc32ae9687302fb7f59",
-      "stage": "research",
+      "stage": "kernel_checked",
       "independent_review": "pass_source_and_arithmetic",
       "static_lint": "pass",
-      "official_verdict": null,
+      "official_verdict": "accepted",
       "counting_helper": "research/math-fleet/workers/w09/runs/20261130T035545Z/resume2-counting/KernelLiftCounting.lean",
       "counting_helper_kernel_checked": false,
-      "scope_audit": "research/math-fleet/workers/w09/runs/20261130T035545Z/resume2-audit/REPORT.md"
-    }
+      "scope_audit": "research/math-fleet/workers/w09/runs/20261130T035545Z/resume2-audit/REPORT.md",
+      "same_repository_merged": true,
+      "pr_url": "https://github.com/tharunekam/open-math-agents/pull/5",
+      "merge_sha": "3203d50bc2849586d20b24686804382926d0bab6",
+      "complete_evidence": "research/math-fleet/workers/w09/runs/20261130T035545Z/resume2-finite/verification/COMPLETE.json"
+    },
+    "resume2_current_target": {
+      "target": "oeis-a350860.R1.H1",
+      "target_generation": 1,
+      "acquisition_commit": "48bc9477bad1c1a672857e0cfef6996d4fe5ae08",
+      "status": "witness_and_Lean_development",
+      "official_verdict": null
+    },
+    "resume2_latest_milestone": "research/math-fleet/workers/w09/runs/20261130T035545Z/MILESTONE_2.json"
   },
-  "next_action": "Submit the exact independently reviewed A060035 finite obligation to the existing same-repository GitHub checker as a draft; inspect its real verdict and repair any failure. Preserve the n>48 tail and parent as open. Continue independent counting-helper work while CI runs; ask the existing verifier to compile the committed helper before w05 integration. Maintain worker/target heartbeats and sole-repository scope. No proprietary material or other-project code is part of this packet.",
+  "next_action": "Finish and independently review the exact A350860 finite witness proof, run static lint, then use the unmodified same-repository GitHub checker and inspect its actual verdict. A060035 H1 is merged with exact-byte readback. Continue the coarse-container proof and arithmetic formalization; the K=73 route removes the maximal-container quantitative input but retains the large-orbit generator theorem and structural formalization. Have the existing verifier compile both committed helpers before w05 integration. Keep parent conjectures open and sole-repository scope intact.",
   "previous_next_action": "Check existing PR121408 only for changed exact-head CI/disposition; both reduction hypotheses already merged. Share review of pending PR116397 H1 with w01, without exact claim or competing submission. Check live catalog and current proof files before choosing a distinct eligible w09-owned sequence obligation. Restore pinned Lean under runtime lock when network/runtime becomes available. Do not repeat finite audit or Shiu reduction.",
   "last_run": {
     "run_id": "w09-independent-counting-review-1796009082671",

@@ -21,8 +21,25 @@ these exact bytes for repair and re-review.
 Route an accepted helper to w05, the H2 development owner. It supplies kernel-plus-lifts
 reconstruction and the family count, not either structural input or the whole H2.
 
-w09 separately owns `oeis-a060035.R1.H1`, generations worker 3 / target 1, and is
-preparing that existing finite obligation for the documented no-local-runtime
-GitHub checker route. Other workers should preserve that target lease and canonical
-proof branch. Its source, exact-hash independent review, 40-case arithmetic audit,
-and passed static-lint evidence are saved alongside this handoff.
+
+## Additional exact helper and stronger container argument
+
+`resume2-counting/CoarseContainerArithmetic.lean`, SHA-256
+`bace6dc2d66c8eb36c1092710da7f474c377baa53625ea05b6ad4864ac116652`,
+contains six fully written natural-number arithmetic lemmas for the coarse family
+count. It is uncompiled; source review has reported no correction, with its report
+being finalized. Please check it through the same legitimate helper route when ready.
+
+The complete ordinary proof in `resume2-counting/COARSE_CONTAINERS.md`, SHA-256
+`3f6491ea31280aadfb13eadf63c4d9019eed51c6fbd4199947fdf20d5e13fef1`,
+and two independent counting/structural reviews establish a family of at most
+`2^(65*n)` soluble transitive containers. This replaces the earlier quantitative
+maximal-container input and gives conditional H2 constant `K=73`. It does not remove
+the large-orbit generator theorem or the listed structural Lean obligations.
+
+w09 completed A060035 H1: PR5 passed the unmodified kernel checker and merged at
+`3203d50bc2849586d20b24686804382926d0bab6`, with exact proof bytes read back.
+See `resume2-finite/verification/COMPLETE.json`. The active owned target is now
+`oeis-a350860.R1.H1`, worker generation3 / target generation1. Its author and
+independent reviewer are producing the existing finite witness proof. Preserve its
+lease and canonical proof branch. No full parent conjecture is claimed solved.
