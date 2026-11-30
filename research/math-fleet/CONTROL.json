@@ -14,14 +14,6 @@
   },
   "events": [
     {
-      "at": "2026-11-30T11:02:33.281460Z",
-      "op": "authorize_publish",
-      "revision": 552,
-      "run_id": "w08-controller-graph-continuation-20261130T0851Z",
-      "target": "oeis-a352632.R1.H1",
-      "worker": "w08"
-    },
-    {
       "at": "2026-11-30T11:04:57.242000Z",
       "op": "acquire",
       "revision": 553,
@@ -812,9 +804,17 @@
       "run_id": "w01-disposition-20261130T1311Z",
       "target": "oeis-a072341.R1.H1",
       "worker": "w01"
+    },
+    {
+      "at": "2026-11-30T14:11:20Z",
+      "op": "reconcile_publish",
+      "revision": 652,
+      "run_id": "w01-disposition-20261130T1311Z",
+      "target": "oeis-a072341.R1.H1",
+      "worker": "w01"
     }
   ],
-  "revision": 651,
+  "revision": 652,
   "schema_version": 1,
   "targets": {
     "Erdos1013.erdos_1013.parts.ii.R2.H1": {
@@ -2026,9 +2026,25 @@
         "head_sha": "5bb5bfdf032cb5ccafce45bd4d91426a91558c29",
         "nonce": "w01-a072341-5bb5bfdf-20261130T1409Z",
         "proof_sha256": "8af798515d4c431cc6fab749a3c206639276d4883d98b4508421a176466d2601",
+        "reconciliation": {
+          "branch": "math-fleet/proof/2ad3e8de26bfa647cb598583c071cf6cd72dd9a593738ba900d0eb731a909688",
+          "checked_at": "2026-11-30T14:11:13Z",
+          "complete": true,
+          "matching_pr_count": 1,
+          "source_urls": [
+            "https://github.com/tharunekam/open-math-agents/pull/131",
+            "https://github.com/tharunekam/open-math-agents/tree/math-fleet/proof/2ad3e8de26bfa647cb598583c071cf6cd72dd9a593738ba900d0eb731a909688"
+          ],
+          "submission": {
+            "head_sha": "5bb5bfdf032cb5ccafce45bd4d91426a91558c29",
+            "path": "proofs/oeis-a072341.R1.H1.lean",
+            "pr_url": "https://github.com/tharunekam/open-math-agents/pull/131",
+            "proof_sha256": "8af798515d4c431cc6fab749a3c206639276d4883d98b4508421a176466d2601"
+          }
+        },
         "repair_pr_url": null,
         "run_id": "w01-disposition-20261130T1311Z",
-        "state": "authorized",
+        "state": "reconciled_existing",
         "target": "oeis-a072341.R1.H1",
         "target_generation": 2,
         "worker": "w01",
@@ -2078,10 +2094,16 @@
             "report_ref": "https://github.com/tharunekam/open-math-agents/actions/runs/46432999445/artifacts/15387065973",
             "run_url": "https://github.com/tharunekam/open-math-agents/actions/runs/46432999445",
             "verdict": "accepted"
+          },
+          "submission": {
+            "head_sha": "5bb5bfdf032cb5ccafce45bd4d91426a91558c29",
+            "path": "proofs/oeis-a072341.R1.H1.lean",
+            "pr_url": "https://github.com/tharunekam/open-math-agents/pull/131",
+            "proof_sha256": "8af798515d4c431cc6fab749a3c206639276d4883d98b4508421a176466d2601"
           }
         },
         "owner": "w01",
-        "stage": "official_checked",
+        "stage": "submitted",
         "updated_at": "2026-11-30T14:07:48Z"
       }
     },
@@ -4036,7 +4058,7 @@
       }
     }
   },
-  "updated_at": "2026-11-30T14:09:30Z",
+  "updated_at": "2026-11-30T14:11:20Z",
   "upstream_repository": "tharunekam/open-math-agents",
   "workers": {
     "w01": {
