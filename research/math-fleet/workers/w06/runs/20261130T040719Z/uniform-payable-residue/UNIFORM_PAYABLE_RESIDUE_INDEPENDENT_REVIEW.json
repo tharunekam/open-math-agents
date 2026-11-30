@@ -1,0 +1,89 @@
+{
+  "schema_version": 1,
+  "reviewer": "independent fleet_control review",
+  "repository": "tharunekam/open-math-agents",
+  "review_status": "source_and_mathematical_review_pass",
+  "kernel_status": "uncompiled",
+  "new_lean_checks": 0,
+  "catalog_completion": false,
+  "source_revision": 2,
+  "files": {
+    "BoundaryCarry.lean": {
+      "sha256": "19b10e83768b00b391f2f7b4a6ec038dc829bb91abc9cdf25edb7a3ae60f5a1b",
+      "bytes": 5514
+    },
+    "UniformPayableResidue.append.lean": {
+      "sha256": "b187dbc1f62ecf82f20b535395012f0f9b510313c90b62656d3a0be65ed099c8",
+      "bytes": 6475
+    },
+    "UniformPayableResidue.lean": {
+      "sha256": "ffe0e60bbe0d773432fdbeda8eeac827fbb9932ec149eca68c33f400c9e2614f",
+      "bytes": 11989
+    },
+    "UniformPayableResidue.guard.lean": {
+      "sha256": "af8552ec03a1344159fac5d14768c59cf28be6abf3e02652fce364b036d43ce5",
+      "bytes": 2180
+    },
+    "UniformPayableResidueAudit.lean": {
+      "sha256": "43aeeaea6e207528fb637d2094614b56926990c6055e7439bca6933b475380c6",
+      "bytes": 14169
+    },
+    "UniformPayableResidue.declarations.json": {
+      "sha256": "ce224f820094851c4513400f017f01edb09b5763433ad138a054973ebf7f8358",
+      "bytes": 711
+    }
+  },
+  "frozen_dependency": {
+    "commit": "c5d8bcb83f815fd6bb5e8e19ae830681c58f075d",
+    "path": "research/math-fleet/workers/w10/reviews/20261130T0226/w06-boundary-carry/BoundaryCarry.lean",
+    "git_blob": "db754515751af31d1427723b99320b97db6a4f1b",
+    "sha256": "19b10e83768b00b391f2f7b4a6ec038dc829bb91abc9cdf25edb7a3ae60f5a1b"
+  },
+  "checks": [
+    {
+      "declaration": "quotient_successor_payment",
+      "verdict": "pass_source_mathematics",
+      "reason": "Catalan divisibility gives p^e dividing centralBinom q, and the exact boundary identity contributes only nonnegative natural valuations. e=0 and q=0 cause no invalid division."
+    },
+    {
+      "declaration": "uniform_payable_residue",
+      "verdict": "pass_source_mathematics",
+      "reason": "Positive P=p^e divides n-j; extracting n-j=P*q and cancelling P gives P dividing q+1. Thus p does not divide q and q is nonzero, so the offset valuation is exactly e. The transfer lemma supplies binomial payment. j<n prevents truncated subtraction and the hypotheses permit p=2."
+    },
+    {
+      "declaration": "uniform_payable_window",
+      "verdict": "pass_source_mathematics",
+      "reason": "j<L<p and L<=n make every factor n-i positive. Two distinct p-divisible factors would give a positive difference smaller than p divisible by p. Product factorization therefore has exactly the selected valuation e; no zero factor enters the product lemma."
+    },
+    {
+      "declaration": "uniform_payable_progression",
+      "verdict": "pass_source_mathematics",
+      "reason": "P>=2 and n=P^2*t+P*(P-1)+j>j for every natural t, including t=0. Then n-j+P=P^2*(t+1), and the residue theorem applies."
+    }
+  ],
+  "guards": {
+    "count": 4,
+    "named": true,
+    "root_qualified_references": true,
+    "explicit_types_independently_compared": true,
+    "axiom_prints_for_all_four_theorems_and_guards": true,
+    "actual_axiom_results": "pending"
+  },
+  "byte_checks": {
+    "unchanged_dependency_prefix": true,
+    "standalone_equals_prefix_plus_append": true,
+    "audit_equals_standalone_plus_guard": true,
+    "all_frozen_hashes_match": true
+  },
+  "review_change": {
+    "from_sha256": "9051cc075c669ea2e165a928d29d6890683d027ed1911c7da9ce912b58968c28",
+    "to_sha256": "ffe0e60bbe0d773432fdbeda8eeac827fbb9932ec149eca68c33f400c9e2614f",
+    "description": "The progression proof uses simp only [Nat.add_sub_cancel, hsquare] to normalize every square occurrence before its calc. The statements and mathematical argument are unchanged."
+  },
+  "limitations": [
+    "No Lean command was executed for this extension; tactic elaboration and actual axiom dependencies remain pending.",
+    "This is a single-prime payment family, not the finite CRT assembly or an endpoint satisfying all prime requirements.",
+    "Prior verification of the unchanged BoundaryCarry prefix does not verify the appended declarations."
+  ],
+  "scope": "Only the specified repository and this session project artifacts were accessed for this review; no remote mutation or external communication was performed."
+}

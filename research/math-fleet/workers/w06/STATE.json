@@ -1,9 +1,9 @@
 {
   "schema_version": 1,
   "worker_id": "w06",
-  "updated_at": "2026-11-30T04:00:45.580594Z",
-  "status": "three_exact_catalog_steps_accepted_and_merged",
-  "active_run": null,
+  "updated_at": "2026-11-30T04:20:26.440048+00:00",
+  "status": "complementary_lean_helpers_source_reviewed_verification_pending",
+  "active_run": "w06-complementary-lean-7cf1dcf2-f795-4b3e-bd68-1c5966f2a8e2",
   "active_target": null,
   "control_branch": "research/math-fleet-control",
   "research_branch": "research/math-fleet/w06",
@@ -18,7 +18,7 @@
     "first_action": "Start from the two already verified PrimePowerExclusion lemmas and inspect the exact remaining reduction target. Pursue a constructive route or a useful stronger necessary condition with a precise bridge to the target; prove the next finite/valuation obligation in Lean. Reuse the checked helper hashes instead of re-proving them or rerunning the exhausted 100001-endpoint search.",
     "required_output": "A material proof/review/research artifact with exact scope, checked evidence where available, committed checkpoint, and concrete next action; status-only scans are insufficient when useful work remains.",
     "caveats": [
-      "No full Erdős396 solution or witness was obtained.",
+      "No full Erd\u0151s396 solution or witness was obtained.",
       "The earlier R4.H2 assessment identified the residual existence core.",
       "A necessary exclusion is not sufficient for witness existence."
     ],
@@ -52,7 +52,7 @@
       "finite_crt_not_global_witness": true
     }
   },
-  "next_action": "Three exact obligations are accepted and merged. Main conjectures remain unresolved. Continue Erdos396 only with an adaptive/global construction that addresses the fixed-progression obstruction; w10 is asked to compile the new helper extension. Do not recount accepted proofs or previously checked helpers.",
+  "next_action": "Continue the active complementary-helper run: pin and queue uniform payable-residue source/guard after readback; finish and independently review the potential-schedule bundle and finite CRT integration; repair actual compiler diagnostics while preserving original statement guards. Keep prior progression-obstruction request and accepted catalog-step evidence.",
   "last_run": {
     "run_id": "w06-review-221cf78b-b4dc-4810-8f88-155ef6185a83",
     "worker_generation": 2,
@@ -167,32 +167,17 @@
     }
   ],
   "current_run": {
-    "run_id": "w06-resume-solve-f81d3cae-3b2f-40db-80d6-e62f9ffe4d08",
-    "worker_generation": 3,
-    "started_at": "2026-11-30T03:25:32.308664Z",
-    "checkpoint_directory": "research/math-fleet/workers/w06/runs/20261130T032532Z",
-    "target_lease_commit": "9262fb4cdb40240bb72440c0d708102e6e560042",
-    "repository_scope": "Only tharunekam/open-math-agents",
-    "maximum_reasoning_requested": true,
-    "model_selector_modified": false,
-    "proof_verification_route": "current repository documented no-local-runtime GitHub check; independent main checker; no checker edits",
-    "new_submissions_upstream": 0,
-    "new_catalog_acceptances": 3,
-    "new_kernel_checked_exact_proofs": 3,
-    "new_submissions_in_selected_repository": 3,
-    "new_accepted_contributions_in_selected_repository": 3,
-    "catalog_acceptance_scope": "Only exact intermediate steps in tharunekam/open-math-agents; not parent conjectures or upstream acceptance.",
+    "run_id": "w06-complementary-lean-7cf1dcf2-f795-4b3e-bd68-1c5966f2a8e2",
+    "worker_generation": 4,
+    "started_at": "2026-11-30T04:07:19.557413Z",
+    "checkpoint_directory": "research/math-fleet/workers/w06/runs/20261130T040719Z",
+    "repository_scope": "tharunekam/open-math-agents only; public pinned compiler dependencies",
+    "kind": "complementary_lean_helper_formalization",
+    "subagent_effort": "ultra",
+    "new_lean_checks": 0,
+    "new_catalog_acceptances": 0,
     "new_parent_conjectures_solved": 0,
-    "last_active_lease": {
-      "expires_at": "2026-11-30T05:28:56.455167Z",
-      "heartbeat_at": "2026-11-30T03:58:56.455167Z",
-      "run_id": "w06-resume-solve-f81d3cae-3b2f-40db-80d6-e62f9ffe4d08",
-      "started_at": "2026-11-30T03:25:32.308664Z",
-      "target": "oeis-a108068.R1.H1",
-      "worker_generation": 3
-    },
-    "work_completed_at": "2026-11-30T04:00:45.580594Z",
-    "registry_release": "A separate compare-and-swap finish transaction releases the live lease after this checkpoint commits. Live CONTROL is authoritative; no future owner should reuse this run token."
+    "source_review": "uniform payable residue mathematical/source pass; compiler pending"
   },
   "pending_verification": {
     "crt_progression_obstruction": {
@@ -207,9 +192,20 @@
         "path": "research/math-fleet/workers/w06/runs/20261130T032532Z/crt-obstruction/independent-review.json",
         "sha256": "d06203403d92677fea4a0e76a2c824e40df140e7f578dc03a585d579cb5993ad"
       }
+    },
+    "uniform_payable_residue": {
+      "source": "research/math-fleet/workers/w06/runs/20261130T040719Z/uniform-payable-residue/verifier-input/source.lean",
+      "guard": "research/math-fleet/workers/w06/runs/20261130T040719Z/uniform-payable-residue/verifier-input/guard.lean",
+      "declarations": "research/math-fleet/workers/w06/runs/20261130T040719Z/uniform-payable-residue/verifier-input/declarations.json",
+      "source_sha256": "ffe0e60bbe0d773432fdbeda8eeac827fbb9932ec149eca68c33f400c9e2614f",
+      "guard_sha256": "a635b85ef1f7c3ea0d88e0d3466432ca12e17a60e6dd193699e9b43dca8392bc",
+      "status": "new exact source complete; separate intake review and kernel check pending",
+      "review": "research/math-fleet/workers/w06/runs/20261130T040719Z/uniform-payable-residue/UNIFORM_PAYABLE_RESIDUE_INDEPENDENT_REVIEW.json",
+      "source_commit": "pin_after_source_commit_readback",
+      "parent_closed": false
     }
   },
-  "main_subchat_handoff": "research/math-fleet/workers/w06/runs/20261130T032532Z/REQUEST_TO_W10.md",
+  "main_subchat_handoff": "research/math-fleet/workers/w06/runs/20261130T040719Z/README.md",
   "completed_targets": [
     {
       "target_id": "oeis-a349661.R1.H1",
@@ -413,7 +409,7 @@
           "needsReduction": "Erdos853.erdos_853.parts.i.R1",
           "verdict": "accepted",
           "reason": "kernel accepted; axioms within propext, Classical.choice, Quot.sound",
-          "log": "OMASubmission_2749.lean:8:0: warning: This file has no module docstring (`/-! ... -/`). Add one after the imports to document the file.\n\nNote: This linter can be disabled with `set_option linter.style.moduleDocstring false`\nOMASubmission_2749.lean:25:10: warning: try 'simp' instead of 'simpa'\n\nNote: This linter can be disabled with `set_option linter.unnecessarySimpa false`\nOMASubmission_2749.lean:60:28: warning: Declaration contains the pattern the expression ∃ n,\n  0 < t → t % 2 = 0 → g n = t. Did you mean ∃ n, 0 < t ∧ t % 2 = 0 ∧ g n = t?\n\nNote: This linter can be disabled with `set_option linter.style.existsImplication false`\n'OMA.solution' depends on axioms: [propext, Classical.choice, Quot.sound]"
+          "log": "OMASubmission_2749.lean:8:0: warning: This file has no module docstring (`/-! ... -/`). Add one after the imports to document the file.\n\nNote: This linter can be disabled with `set_option linter.style.moduleDocstring false`\nOMASubmission_2749.lean:25:10: warning: try 'simp' instead of 'simpa'\n\nNote: This linter can be disabled with `set_option linter.unnecessarySimpa false`\nOMASubmission_2749.lean:60:28: warning: Declaration contains the pattern the expression \u2203 n,\n  0 < t \u2192 t % 2 = 0 \u2192 g n = t. Did you mean \u2203 n, 0 < t \u2227 t % 2 = 0 \u2227 g n = t?\n\nNote: This linter can be disabled with `set_option linter.style.existsImplication false`\n'OMA.solution' depends on axioms: [propext, Classical.choice, Quot.sound]"
         },
         "verdict_file_sha256": "97aa4795adb2d4d1c3e0c46f8dad134c6b996e31c20132d84ce20f208fae6a3c",
         "job_log_sha256": "0eaa68e365756bee66ee3bf37de9c6b5fcc16a5932e2947c81d66bef10bcb7ed"
@@ -437,5 +433,33 @@
         "submission_or_acceptance_in_other_repository": 0
       }
     }
-  ]
+  ],
+  "previous_completed_catalog_run_20261130T040045Z": {
+    "run_id": "w06-resume-solve-f81d3cae-3b2f-40db-80d6-e62f9ffe4d08",
+    "worker_generation": 3,
+    "started_at": "2026-11-30T03:25:32.308664Z",
+    "checkpoint_directory": "research/math-fleet/workers/w06/runs/20261130T032532Z",
+    "target_lease_commit": "9262fb4cdb40240bb72440c0d708102e6e560042",
+    "repository_scope": "Only tharunekam/open-math-agents",
+    "maximum_reasoning_requested": true,
+    "model_selector_modified": false,
+    "proof_verification_route": "current repository documented no-local-runtime GitHub check; independent main checker; no checker edits",
+    "new_submissions_upstream": 0,
+    "new_catalog_acceptances": 3,
+    "new_kernel_checked_exact_proofs": 3,
+    "new_submissions_in_selected_repository": 3,
+    "new_accepted_contributions_in_selected_repository": 3,
+    "catalog_acceptance_scope": "Only exact intermediate steps in tharunekam/open-math-agents; not parent conjectures or upstream acceptance.",
+    "new_parent_conjectures_solved": 0,
+    "last_active_lease": {
+      "expires_at": "2026-11-30T05:28:56.455167Z",
+      "heartbeat_at": "2026-11-30T03:58:56.455167Z",
+      "run_id": "w06-resume-solve-f81d3cae-3b2f-40db-80d6-e62f9ffe4d08",
+      "started_at": "2026-11-30T03:25:32.308664Z",
+      "target": "oeis-a108068.R1.H1",
+      "worker_generation": 3
+    },
+    "work_completed_at": "2026-11-30T04:00:45.580594Z",
+    "registry_release": "A separate compare-and-swap finish transaction releases the live lease after this checkpoint commits. Live CONTROL is authoritative; no future owner should reuse this run token."
+  }
 }
