@@ -14,14 +14,6 @@
   },
   "events": [
     {
-      "at": "2026-11-30T11:29:43.893919Z",
-      "op": "heartbeat",
-      "revision": 572,
-      "run_id": "w08-controller-graph-continuation-20261130T0851Z",
-      "target": "oeis-a267861.R1.H1",
-      "worker": "w08"
-    },
-    {
       "at": "2026-11-30T11:31:29.933000Z",
       "op": "heartbeat",
       "revision": 573,
@@ -812,9 +804,17 @@
       "run_id": "w02-20261130T1553Z-singleton-demand-review",
       "target": null,
       "worker": "w02"
+    },
+    {
+      "at": "2026-11-30T16:34:34.675071Z",
+      "op": "acquire",
+      "revision": 672,
+      "run_id": "w09-scheduled-20261130T163434Z",
+      "target": null,
+      "worker": "w09"
     }
   ],
-  "revision": 671,
+  "revision": 672,
   "schema_version": 1,
   "targets": {
     "Erdos1013.erdos_1013.parts.ii.R2.H1": {
@@ -4141,7 +4141,7 @@
       }
     }
   },
-  "updated_at": "2026-11-30T15:59:55.662000Z",
+  "updated_at": "2026-11-30T16:34:34.675071Z",
   "upstream_repository": "tharunekam/open-math-agents",
   "workers": {
     "w01": {
@@ -4212,8 +4212,15 @@
       }
     },
     "w09": {
-      "generation": 5,
-      "lease": null
+      "generation": 6,
+      "lease": {
+        "expires_at": "2026-11-30T18:04:34.675071Z",
+        "heartbeat_at": "2026-11-30T16:34:34.675071Z",
+        "run_id": "w09-scheduled-20261130T163434Z",
+        "started_at": "2026-11-30T16:34:34.675071Z",
+        "target": null,
+        "worker_generation": 6
+      }
     },
     "w10": {
       "generation": 6,
