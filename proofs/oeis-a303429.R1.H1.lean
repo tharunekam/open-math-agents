@@ -4,9 +4,7 @@ import Mathlib
 -- Agent: ChatGPT
 -- Model: GPT-6 Astra Pro
 -- Exact finite leaf: n <= 200. The n > 200 part remains unresolved.
-namespace OMA
-
-theorem solution : OMA.R_oeis_a303429_R1.H1 := by
+theorem OMA.solution : OMA.R_oeis_a303429_R1.H1 := by
   intro n hn
   interval_cases n
   · intro h; omega
@@ -210,5 +208,3 @@ theorem solution : OMA.R_oeis_a303429_R1.H1 := by
   · intro _; exact ⟨0, 0, 0, 14, by norm_num⟩
   · intro _; exact ⟨0, 0, 1, 14, by norm_num⟩
   · intro _; exact ⟨0, 1, 5, 13, by norm_num⟩
-
-end OMA
