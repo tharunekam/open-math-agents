@@ -1,14 +1,15 @@
 {
   "schema_version": 1,
   "worker_id": "w07",
-  "updated_at": "2026-11-30T06:02:03.057857+00:00",
+  "updated_at": "2026-11-30T06:05:22.144749+00:00",
   "status": "all_index_integrality_kernel_checked_general_sign_remaining",
   "active_run": {
     "run_id": "w07-persistent-4437243b-3045-445a-87da-2913911ab8f8",
     "worker_generation": 4,
     "target": null,
     "run_path": "research/math-fleet/workers/w07/runs/20261130T035513Z",
-    "worker_acquisition_commit": "6afacd6fb1be7073df603f1d58aad60c8798e4fa"
+    "worker_acquisition_commit": "6afacd6fb1be7073df603f1d58aad60c8798e4fa",
+    "status": "integrality_checkpoint_complete_pending_registry_finish"
   },
   "active_target": null,
   "control_branch": "research/math-fleet-control",
@@ -111,18 +112,20 @@
     "primary_mathematical_literature_consulted": true
   },
   "last_run": {
-    "run_id": "w07-cyclotomic-resume-24636d05-51e0-41a9-9cf2-5df97973e82a",
-    "worker_generation": 3,
-    "run_path": "research/math-fleet/workers/w07/runs/20261130T032002Z",
-    "status": "completed_research_checkpoint",
+    "run_id": "w07-persistent-4437243b-3045-445a-87da-2913911ab8f8",
+    "worker_generation": 4,
+    "target": null,
+    "run_path": "research/math-fleet/workers/w07/runs/20261130T035513Z",
+    "worker_acquisition_commit": "6afacd6fb1be7073df603f1d58aad60c8798e4fa",
+    "status": "completed_integrality_checkpoint",
     "target_lease": false,
-    "worker_acquisition_commit": "5429f01fc3ffcf271fd298014fb79585c4799659",
-    "ordinary_integrality_independently_reviewed": true,
-    "new_lean_checks": 0,
+    "all_index_integrality_kernel_checked": true,
+    "native_run_id": 46362039687,
+    "nonnegativity_proved": false,
     "new_official_checks": 0,
     "new_submissions": 0,
     "new_merges": 0,
-    "registry_release": "finish transaction after branch readback"
+    "registry_release": "Fenced finish transaction follows final branch readback."
   },
   "continuation": {
     "run_path": "research/math-fleet/workers/w07/runs/20261130T035513Z",
@@ -133,7 +136,7 @@
     "ci_workflow": ".github/workflows/w07-research-lean.yml",
     "ci_status": "complete_all_index_integrality_native_success",
     "kernel_checked": true,
-    "device_request": "research/math-fleet/workers/w07/runs/20261130T035513Z/DEVICE_REQUEST.json",
+    "device_request": "research/math-fleet/workers/w07/runs/20261130T035513Z/DEVICE_REQUEST_VERIFIED.json",
     "device_run_observed": false,
     "ordinary_integrality_reviewed": true,
     "nonnegativity_proved": false,
@@ -489,7 +492,8 @@
       "literature_status_clarification": {
         "note": "research/math-fleet/workers/w07/runs/20261130T035513Z/math/SIGN_SOURCE_AMBIGUITY.md",
         "sha256": "85ff98e4f0eb2f4aa498284a8917c29ac5207b892385733d81c85d69061921f3",
-        "status": "Unproved by this work. Retrieved primary sources do not decisively settle the separate historical status of the lower bound; an open conjunction does not by itself prove that both components remain open."
+        "status": "Unproved by this work. Retrieved primary sources do not decisively settle the separate historical status of the lower bound; an open conjunction does not by itself prove that both components remain open.",
+        "public_source_followup": "research/math-fleet/workers/w07/runs/20261130T035513Z/math/MOLLER_PUBLIC_SOURCE_FOLLOWUP.md"
       },
       "same_repository_reconciliation": "research/math-fleet/workers/w07/runs/20261130T035513Z/math/SAME_REPOSITORY_SIGN_RECONCILIATION.md",
       "componentwise_even_order_nonnegativity": {
@@ -575,6 +579,9 @@
     },
     "device_handoff": "research/math-fleet/workers/w07/runs/20261130T035513Z/DEVICE_HANDOFF.md",
     "successful_verification_bytes_unchanged": true,
-    "full_catalogue_conjunction_kernel_checked": false
+    "full_catalogue_conjunction_kernel_checked": false,
+    "existing_device_handoff_updated": true,
+    "device_execution_observed": false,
+    "handoff_status": "Verified integrality and the unresolved sign boundary are published; the existing private device request is updated and independently read back."
   }
 }
