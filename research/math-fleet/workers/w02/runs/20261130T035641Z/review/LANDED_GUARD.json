@@ -1,0 +1,121 @@
+{
+  "owner": "tharunekam/open-math-agents",
+  "guard_commit": "464c322f13d504bc7e7ab85e8cbb164c9b719615",
+  "guard_parent": "3203d50bc2849586d20b24686804382926d0bab6",
+  "guarded_main_observed": "464c322f13d504bc7e7ab85e8cbb164c9b719615",
+  "original_proof_branch_head": "c4788cf325065429729806944546e1f17937d267",
+  "verified_published_bytes": [
+    {
+      "p": "tools/credit.sh",
+      "blob": true,
+      "bytes": true
+    },
+    {
+      "p": "tools/ledger_post.sh",
+      "blob": true,
+      "bytes": true
+    },
+    {
+      "p": "tools/merger_loop.sh",
+      "blob": true,
+      "bytes": true
+    },
+    {
+      "p": "tests/test_credit_retries.py",
+      "blob": true,
+      "bytes": true
+    },
+    {
+      "p": "tests/test_pending_publish.sh",
+      "blob": true,
+      "bytes": true
+    }
+  ],
+  "old_tree_entries": [
+    {
+      "path": "tests/test_credit_retries.py",
+      "mode": "100644",
+      "sha": "8026b9dfff026d443ab2ed77796669b828ff31dd"
+    },
+    {
+      "path": "tests/test_pending_publish.sh",
+      "mode": "100644",
+      "sha": "adc46fe1000edf543ea2ee975e04e802ce8809d7"
+    },
+    {
+      "path": "tools/credit.sh",
+      "mode": "100755",
+      "sha": "fcc87dd984d5e7675227fac7ae449b503e727c47"
+    },
+    {
+      "path": "tools/ledger_post.sh",
+      "mode": "100755",
+      "sha": "ee172a7c990f75e109593f9f9dbaf1ab99c02f0b"
+    },
+    {
+      "path": "tools/merger_loop.sh",
+      "mode": "100755",
+      "sha": "599da4513ab9c06f3acc3d4a50128e93c494c894"
+    }
+  ],
+  "new_tree_entries": [
+    {
+      "path": "tests/test_credit_retries.py",
+      "mode": "100644",
+      "sha": "d109837e7c5b240c6d4bee436633f1331ea08b40"
+    },
+    {
+      "path": "tests/test_pending_publish.sh",
+      "mode": "100644",
+      "sha": "49e24cbcfed273fac275cbf485ed3346daac3e64"
+    },
+    {
+      "path": "tools/credit.sh",
+      "mode": "100755",
+      "sha": "72ccd80873902c5563c78aaf031f9100ae7ccec7"
+    },
+    {
+      "path": "tools/ledger_post.sh",
+      "mode": "100755",
+      "sha": "3e7d37dd0d03c40c191f8cb11654bc17deec1343"
+    },
+    {
+      "path": "tools/merger_loop.sh",
+      "mode": "100755",
+      "sha": "888bbf01839f457008cdadf90c31e6bbc30fb261"
+    }
+  ],
+  "comparison_vs_proof_branch": {
+    "merge_base": "3203d50bc2849586d20b24686804382926d0bab6",
+    "ahead": 1,
+    "behind": 1,
+    "added_file": "proofs/Erdos1013.erdos_1013.parts.ii.R2.H1.lean",
+    "added_lines": 188
+  },
+  "run_snapshot": {
+    "scheduled": {
+      "count": 0,
+      "runs": []
+    },
+    "manual": {
+      "count": 0,
+      "runs": []
+    },
+    "in_progress": {
+      "count": 1,
+      "runs": [
+        [
+          "test",
+          ".github/workflows/test.yml",
+          "push",
+          46354055896
+        ]
+      ]
+    },
+    "queued": {
+      "count": 0,
+      "runs": []
+    }
+  },
+  "routing": "The pull-request checker uses the synthetic merge into current main and tests the sole added proof. The merged-PR credit job checks out main explicitly. Scheduled merger/ledger code uses main. The owner identity returns before these publishers query the PR or request OIDC. Merge-branch synchronization is unnecessary for this single-file change. This finding covers inspected owner workflows and the observed queue. No site receipt, upstream acceptance or integration into parent conjecture is asserted."
+}

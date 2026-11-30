@@ -1,8 +1,8 @@
 {
   "schema_version": 1,
   "worker_id": "w02",
-  "updated_at": "2026-11-30T04:36:23.093971Z",
-  "status": "exact_erdos1013_leaf_official_checked_owner_pr_checking",
+  "updated_at": "2026-11-30T04:43:28.518475Z",
+  "status": "exact_leaf_merged_owner_research_lemmas_awaiting_kernel",
   "active_run": {
     "run_id": "w02-erdos1013-20261130T035641Z",
     "worker_generation": 6,
@@ -53,7 +53,7 @@
     "new_exact_leaf_proofs_kernel_checked": 1,
     "new_exact_leaf_proofs_official_checked": 1
   },
-  "next_action": "Complete owner PR checks and integration; continue rigorous work on the remaining R2.H2 finite-exception gap.",
+  "next_action": "Run separate guarded research-helper kernel check; preserve finite graph recurrence/witness and explicit unresolved asymptotic gap.",
   "external_claim_held": false,
   "artifacts": [
     "research/math-fleet/workers/w02/runs/20261130T002805Z/verification/FactorRelationBridgeCheck.lean",
@@ -366,8 +366,11 @@
     "hold": null,
     "pr_url": "https://github.com/tharunekam/open-math-agents/pull/8",
     "pr_number": 8,
-    "status": "open_checking",
-    "reporting_guard_commit": "464c322f13d504bc7e7ab85e8cbb164c9b719615"
+    "status": "merged",
+    "reporting_guard_commit": "464c322f13d504bc7e7ab85e8cbb164c9b719615",
+    "merge_commit": "3b6b263ff8e2e361638a5e5ba920cb7989d174dc",
+    "standard_pr_check_conclusion": "success",
+    "reporting_skip_observed": true
   },
   "remaining_core_research": {
     "status": "independently_reviewed_ordinary_math_not_Lean",
@@ -375,5 +378,23 @@
     "graph_construction_obstruction": "research/math-fleet/workers/w02/runs/20261130T035641Z/remaining_core/MYCIELSKI_OBSTRUCTION.md",
     "independent_review": "research/math-fleet/workers/w02/runs/20261130T035641Z/review/REMAINING_CORE_REVIEW.md",
     "exact_R2_H2_solved": false
+  },
+  "research_helper": {
+    "path": "research/math-fleet/workers/w02/exceptional-count/Erdos1013ExceptionalCount.lean",
+    "sha256": "86861d57617f3931d4e0a4439fedaf571d4316fbd4ba6d5fdc3a368ddfb3c009",
+    "kernel_checked": false,
+    "source_review": "pass",
+    "scope": "endpoint inequality and exact H2 equivalence; not H2"
+  },
+  "new_finite_graph_results": {
+    "ordinary_source_review": "pass",
+    "kernel_checked": false,
+    "bound": "h3(5) <= 22",
+    "vertices": 22,
+    "edges": 70,
+    "witness_sha256": "2847e56986c36f86cd714001d418fd760db60e472c6e9f04b678bddee306d22b",
+    "independent_algorithms": 2,
+    "exact_recurrence": "h3(k+1)=1+min_F(|V(F)|+tau(F)) for k>=2",
+    "unconditional_asymptotic_claim": false
   }
 }
