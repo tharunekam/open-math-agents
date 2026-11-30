@@ -1,0 +1,101 @@
+{
+  "schema_version": 1,
+  "status": "frozen_complete_source_candidate_independently_reviewed_pending_compilation",
+  "repository": "tharunekam/open-math-agents",
+  "created_at_utc": "2026-11-30T05:26:44.355124+00:00",
+  "candidate": {
+    "path": "TranslationNormalizerAffine.lean",
+    "bytes": 15828,
+    "sha256": "5cca41d5871d5747b736d88c438ba663fe787b06e56a03b13c33b308c1787bc4",
+    "git_blob": "c83dc152031c0cf3dc2c82e4ab07e4d591ebbb93",
+    "lines": 417,
+    "namespace": "TranslationNormalizerAffine",
+    "public_theorems": 22,
+    "public_definitions": 13
+  },
+  "source_inputs": [
+    {
+      "repository": "tharunekam/open-math-agents",
+      "commit": "528f38f78a24a16b211dc1bb4b27fe3e1b376221",
+      "path": "proofs/Erdos1162.erdos_1162.variants.roney_dougal_tracey.R1.H2.R2.H2.R1.H1.R1.H3.lean",
+      "local_path": "inputs/PrimitiveSolubleH3.lean",
+      "bytes": 32532,
+      "sha256": "c93eaba51600544589ef550a38e3b3638f8289cb2869dc216d0f30bfda0d8d31",
+      "git_blob": "e37b5d863aa95c31b54984c8e6b60349c2e40626",
+      "recomputed_git_blob_matches": true
+    }
+  ],
+  "main_declaration": "TranslationNormalizerAffine.exists_soluble_affine_coordinates",
+  "inputs_constructed_inside_source": [
+    "regular orbit bijection",
+    "coordinate equivalence",
+    "faithful transported homomorphism into translation normalizers",
+    "prime-torsion module",
+    "linear-part homomorphism",
+    "soluble linear image"
+  ],
+  "main_premises": [
+    "D is a concrete permutation subgroup",
+    "D is soluble",
+    "N is normal in D",
+    "N is commutative",
+    "N has exponent dividing a prime p",
+    "N is transitive from a supplied base point"
+  ],
+  "remaining_structural_interfaces": [
+    "primitive-soluble hypotheses produce N with these properties",
+    "finite-basis relabelling to the fixed standard vector space",
+    "affine-container transitivity and solubility wrapper",
+    "imprimitive block and wreath embeddings",
+    "assembly with finite counting helpers"
+  ],
+  "files": [
+    {
+      "path": "DEVELOPMENT.md",
+      "bytes": 11550,
+      "sha256": "887e502fba7c0937e20a56e193a1779a89e1ad635eb9d5081ce957077f08b0f7",
+      "git_blob": "b3c008f8e7a20648954c3a740a668648aa33aaa3"
+    },
+    {
+      "path": "SOURCE_CHECK.json",
+      "bytes": 2268,
+      "sha256": "1228a5e6b64e7058530f6e1d83a647bc375a4bb9d7d3223a9bd29bd5c7abca22",
+      "git_blob": "1098dc7ec0943b5ecc9adffcbbb583407d85d510"
+    }
+  ],
+  "frozen_prior_helpers_unchanged": {
+    "KernelLiftCounting.lean": "9e98d91b0311de3e3573fc33d8e0f74109069c2f9321257e79bfa64e14148974",
+    "CoarseContainerArithmetic.lean": "bace6dc2d66c8eb36c1092710da7f474c377baa53625ea05b6ad4864ac116652",
+    "FiniteGroupGeneratorBound.lean": "35a58cdb63aa80097e303d8be9b15040f04f087726b33d0b00b8653d05b2936e",
+    "FactorizationChainCount.lean": "a4277d148c8384f2e61b97e1c3dafc0ff329ca730666f3ecbe756e9322f5830f"
+  },
+  "independent_review": {
+    "status": "pass_ordinary_mathematics_and_source_review_only",
+    "reviewer": "/root/repository_scope_audit",
+    "candidate_sha256": "5cca41d5871d5747b736d88c438ba663fe787b06e56a03b13c33b308c1787bc4",
+    "files": [
+      {
+        "path": "../resume2-affine-review/REVIEW.json",
+        "sha256": "0285e50017fc62fdb35ae2a4a7a3bb6037f511f38637dda0a4267cccb56f8841",
+        "bytes": 4089
+      },
+      {
+        "path": "../resume2-affine-review/REVIEW.md",
+        "sha256": "cece8320d4aed3c7bbc59cac86ec5a240353167a88d4f985ddcc3701ea9192d1",
+        "bytes": 12479
+      }
+    ],
+    "compiled": false,
+    "kernel_checked": false
+  },
+  "verification": {
+    "local_lexical_and_byte_checks": true,
+    "lean_invoked": false,
+    "kernel_checked": false,
+    "axiom_audit_run": false,
+    "official_checker_run": false
+  },
+  "external_writes": 0,
+  "existing_request_modified": false,
+  "exact_H2_target_claimed": false
+}

@@ -1,0 +1,105 @@
+{
+  "schema_version": 1,
+  "reviewer_id": "/root/live_proof_review",
+  "source_author": "/root",
+  "independent_of_source_author": true,
+  "reviewed_at": "2026-11-30T05:40:27.419118+00:00",
+  "repository_scope": "tharunekam/open-math-agents",
+  "source": {
+    "path": "resume2-counting/LabelledPartitionCount.lean",
+    "sha256": "23fe60aef00f829c01d5b495ce550e08f495e70aeced28cd595e0db1323db2c4",
+    "git_blob": "1720ed280aef87a462a87f8b0627ef734d831260",
+    "bytes": 4266
+  },
+  "verdict": "pass_ordinary_mathematics_and_source_review_only_after_simplifier_clarification",
+  "blocking_mathematical_objections": [],
+  "outstanding_concrete_source_corrections": [],
+  "public_theorems": [
+    "LabelledPartitionCount.exists_quotient_representative",
+    "LabelledPartitionCount.representative_spec",
+    "LabelledPartitionCount.partitionCode_eq_iff",
+    "LabelledPartitionCount.partitionCode_injective",
+    "LabelledPartitionCount.finite_setoids",
+    "LabelledPartitionCount.card_setoids_le",
+    "LabelledPartitionCount.card_partitions_fin_le",
+    "LabelledPartitionCount.fiberPermutation_injective",
+    "LabelledPartitionCount.card_fiber_permutations_le",
+    "LabelledPartitionCount.card_fiber_permutations_le_factorial"
+  ],
+  "definitions": [
+    "LabelledPartitionCount.representative",
+    "LabelledPartitionCount.partitionCode",
+    "LabelledPartitionCount.fiberPermutation"
+  ],
+  "revision_history": [
+    {
+      "initial_sha256": "a3ec76cf81f9fa247f43aea421d5d661fb070464829cc94df91854b9efda41ae",
+      "initial_bytes": 4248,
+      "change": "Add eq_self_iff_true to the same-head Sigma injectivity simp-only list.",
+      "reason": "Make reflexive index equality reduction explicit.",
+      "change_kind": "source_level_simplifier_clarification",
+      "observed_compiler_failure": false,
+      "only_this_byte_change_verified": true,
+      "corrected_sha256": "23fe60aef00f829c01d5b495ce550e08f495e70aeced28cd595e0db1323db2c4"
+    }
+  ],
+  "checks_passed": [
+    "all_ten_theorems_and_three_definitions_read",
+    "quotient_representative_existence_without_inhabitance",
+    "choice_specification_and_relation_kernel_recovery",
+    "setoid_to_function_injection_direction",
+    "proved_setoid_finiteness",
+    "empty_underlying_type_and_zero_power_boundary",
+    "dependent_fiber_permutation_inverse_definitions",
+    "same_index_fiber_injection_and_extensionality",
+    "separate_index_and_fiber_universes",
+    "empty_indices_and_empty_fibers",
+    "finite_permutation_cardinality_and_factorial_bound",
+    "actual_dependent_permutation_family_cardinality",
+    "source_policy_unchanged_adapter",
+    "current_request_and_manifest_unchanged"
+  ],
+  "unverified_compiler_obligations": [
+    "Quotient_induction_and_implicit_arguments",
+    "Setoid_ext_exact_interface",
+    "Sigma_mk_inj_iff_and_same_head_simplification",
+    "Finite_function_Sigma_and_permutation_instances",
+    "equivalence_inverse_simp",
+    "Fintype_card_perm_conversion",
+    "actual_transitive_axiom_reports"
+  ],
+  "source_policy_adapter_sha256": "e56a51a15f49fe7b4b234144450a0b0733100d151a8c20820f0b756f2af2afcf",
+  "same_repository_api_search": {
+    "queries": [
+      "Setoid.ext",
+      "Sigma.mk.inj_iff"
+    ],
+    "indexed_result_counts": [
+      0,
+      0
+    ],
+    "negative_api_existence_inference": false
+  },
+  "same_repository_cardinality_pattern": {
+    "commit": "528f38f78a24a16b211dc1bb4b27fe3e1b376221",
+    "git_blob": "e37b5d863aa95c31b54984c8e6b60349c2e40626",
+    "observed_patterns": [
+      "Nat.card_eq_fintype_card",
+      "Fintype.card_perm"
+    ],
+    "compiler_evidence": false
+  },
+  "detailed_review": {
+    "path": "REVIEW.md",
+    "sha256": "9fdbd124be6c76d7d08c97482cb783696a750d0d43d84cae76be4661f42ae25a"
+  },
+  "compilation_run": false,
+  "kernel_verification_run": false,
+  "actual_axiom_reports_observed": false,
+  "claims_full_container_or_H2_result": false,
+  "included_in_current_request": false,
+  "current_request_sha256": "4ac503295b4aa3c91bc66b24b78b1046ff3cb69acd6f55a161ae50a0b6e43999",
+  "other_repository_access": false,
+  "github_mutations": 0,
+  "runtime_installed": false
+}

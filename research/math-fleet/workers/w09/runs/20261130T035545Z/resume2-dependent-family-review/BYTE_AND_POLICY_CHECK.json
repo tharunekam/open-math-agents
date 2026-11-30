@@ -1,0 +1,141 @@
+{
+  "status": "pass_exact_source_bundle_assembly_manifest_and_static_policy_only",
+  "sources": [
+    {
+      "path": "resume2-counting/FactorizationChainCount.lean",
+      "sha256": "a4277d148c8384f2e61b97e1c3dafc0ff329ca730666f3ecbe756e9322f5830f",
+      "git_blob": "a74c6c7956698e470de34a2bc403c48897c42c13",
+      "bytes": 9121,
+      "public_theorems": [
+        "mem_endpoints_cons",
+        "head_mem_endpoints",
+        "head_le_of_mem_endpoints",
+        "endpoint_pos",
+        "endpoint_le_sum",
+        "tail_endpoint_mem_of_cons_eq",
+        "endpoints_injective_on_positive",
+        "endpoint_mem_of_code_eq",
+        "endpointCode_injective_on_bounded_positive_lists",
+        "finite_bounded_positive_lists",
+        "card_bounded_positive_lists_le",
+        "sum_le_prod_of_two_le",
+        "card_factorization_chains_le"
+      ],
+      "private_theorems": [
+        "add_le_mul_of_two_le"
+      ],
+      "definitions": [
+        "endpoints",
+        "endpointCode"
+      ]
+    },
+    {
+      "path": "resume2-counting/FiniteDependentFamilyCount.lean",
+      "sha256": "0b0ed85f73aed9476db752e904b39710fdf10cdb9659d09a1183465427ccfdda",
+      "git_blob": "151e9bad1dce97c9b34ac1e05da81eeba09d0505",
+      "bytes": 5703,
+      "public_theorems": [
+        "choices_finite",
+        "card_choices_le",
+        "card_sigma_le_const",
+        "card_indexed_choices_le",
+        "card_range_le",
+        "card_constructed_family_le"
+      ],
+      "private_theorems": [],
+      "definitions": [
+        "Choices"
+      ]
+    },
+    {
+      "path": "resume2-counting/FactorizationChoiceExtension.lean",
+      "sha256": "7745fac7ee88f72dbd0e215d0ca8171daab32c8d572c682670e2580e7b5307a8",
+      "git_blob": "ca6cdfa3947078123f20aa4f1d7ca50c3601c935",
+      "bytes": 3248,
+      "public_theorems": [
+        "degree_chain_sum_le",
+        "finite_degree_chains",
+        "card_degree_chains_le",
+        "card_chain_choices_le",
+        "card_chain_image_le",
+        "card_chain_image_le_65"
+      ],
+      "private_theorems": [],
+      "definitions": [
+        "DegreeChains"
+      ]
+    },
+    {
+      "path": "resume2-counting/FactorizationChoiceBound.lean",
+      "sha256": "6ce928426b1857ce74ad8fd88b9663e7e5bb67d39c1cd766d81135f4dc16870b",
+      "git_blob": "19df622b1c338c8faf08f2be9d90dc3cce98ff35",
+      "bytes": 18283,
+      "public_theorems": [
+        "mem_endpoints_cons",
+        "head_mem_endpoints",
+        "head_le_of_mem_endpoints",
+        "endpoint_pos",
+        "endpoint_le_sum",
+        "tail_endpoint_mem_of_cons_eq",
+        "endpoints_injective_on_positive",
+        "endpoint_mem_of_code_eq",
+        "endpointCode_injective_on_bounded_positive_lists",
+        "finite_bounded_positive_lists",
+        "card_bounded_positive_lists_le",
+        "sum_le_prod_of_two_le",
+        "card_factorization_chains_le",
+        "choices_finite",
+        "card_choices_le",
+        "card_sigma_le_const",
+        "card_indexed_choices_le",
+        "card_range_le",
+        "card_constructed_family_le",
+        "degree_chain_sum_le",
+        "finite_degree_chains",
+        "card_degree_chains_le",
+        "card_chain_choices_le",
+        "card_chain_image_le",
+        "card_chain_image_le_65"
+      ],
+      "private_theorems": [
+        "add_le_mul_of_two_le"
+      ],
+      "definitions": [
+        "endpoints",
+        "endpointCode",
+        "Choices",
+        "DegreeChains"
+      ]
+    }
+  ],
+  "copied_bodies": [
+    {
+      "source_path": "resume2-counting/FactorizationChainCount.lean",
+      "original_sha256": "a4277d148c8384f2e61b97e1c3dafc0ff329ca730666f3ecbe756e9322f5830f",
+      "body_sha256": "1872678789536670f4a1cf9b6b9f82ca9d5cce640fa4b50ac1096adc907ef4f5",
+      "body_bytes": 9105,
+      "transformation": "remove initial import Mathlib line and immediately following blank line only",
+      "exact_body_occurrences": 1
+    },
+    {
+      "source_path": "resume2-counting/FiniteDependentFamilyCount.lean",
+      "original_sha256": "0b0ed85f73aed9476db752e904b39710fdf10cdb9659d09a1183465427ccfdda",
+      "body_sha256": "6e8fb22d84caf686e058b3c93a10f56f9ab578def183518e1afc5ec6f1002ac3",
+      "body_bytes": 5687,
+      "transformation": "remove initial import Mathlib line and immediately following blank line only",
+      "exact_body_occurrences": 1
+    }
+  ],
+  "extension_exact_whole_fragment_occurrences": 1,
+  "bundle_prefix_only_mathlib_import_and_comment": true,
+  "bundle_separators_only_whitespace": true,
+  "complete_bundle_has_no_unaccounted_executable_text": true,
+  "standalone_and_full_bundle_source_policy": "pass",
+  "extension_compilation_status": "Fragment; reviewed and policy-checked through exact inclusion in full bundle, not a standalone compilation unit.",
+  "adapter_sha256": "e56a51a15f49fe7b4b234144450a0b0733100d151a8c20820f0b756f2af2afcf",
+  "author_manifest_sha256": "d8239c7a9df373e367959ee33effb01472dc5326812f12dab76d514e91493a2c",
+  "frozen_current_request_sha256": "4ac503295b4aa3c91bc66b24b78b1046ff3cb69acd6f55a161ae50a0b6e43999",
+  "frozen_current_final_manifest_sha256": "9e6ef12c2ad470130e2cc6497517df576e80a8b99a5cabf1cc434a95cf4f677f",
+  "future_candidates_absent_from_current_request": true,
+  "compiler_run": false
+}

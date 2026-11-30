@@ -1,0 +1,117 @@
+{
+  "status": "pass_exact_source_inclusion_and_lexical_checks_only",
+  "checks": [
+    {
+      "path": "PrimitiveSolubleRegular.lean",
+      "bytes": 7207,
+      "lines": 173,
+      "sha256": "7a0fef8590b57e91ddf096ccdb246db5feff654360ccf43d93fd09ec87bb4604",
+      "git_blob": "319759017705f848d17537e6b8e7b5d8554c5c3e",
+      "theorems": [
+        "exists_normal_elem_abelian",
+        "nontrivial_of_transitive",
+        "normal_subgroup_transitive",
+        "exists_normal_elem_abelian_transitive"
+      ],
+      "definitions": [
+        "IsTransitive",
+        "IsPrimitive"
+      ],
+      "forbidden_tokens_found": [],
+      "imports": [
+        "Mathlib"
+      ]
+    },
+    {
+      "path": "PrimitiveSolubleAffine.lean",
+      "bytes": 25968,
+      "lines": 654,
+      "sha256": "d81532194c8499f4b465180db840a9d2c404ba6564c1dec43db0a66ad2045205",
+      "git_blob": "96641212a009019810ca354a54d2dc8128ebcaeb",
+      "theorems": [
+        "conjugation_translation_apply",
+        "normalizes_of_intertwines",
+        "additivePart_apply",
+        "affine_formula_right",
+        "additivePart_intertwines",
+        "normalizes_one",
+        "normalizes_mul",
+        "normalizes_inv",
+        "zmod_smul_eq_nsmul",
+        "linearPart_apply",
+        "affine_formula",
+        "existsUnique_linearPart",
+        "affine_parameters_injective",
+        "inCoordinates_apply",
+        "inCoordinates_intertwines",
+        "inCoordinates_injective",
+        "orbit_bijective",
+        "regularCoordinates_apply",
+        "regularCoordinates_add",
+        "regularCoordinates_normalizes",
+        "regularNormalizerHom_injective",
+        "exists_soluble_affine_coordinates",
+        "exists_normal_elem_abelian",
+        "nontrivial_of_transitive",
+        "normal_subgroup_transitive",
+        "exists_normal_elem_abelian_transitive",
+        "exists_primitive_soluble_affine_coordinates"
+      ],
+      "definitions": [
+        "translation",
+        "NormalizesTranslations",
+        "additivePart",
+        "normalizers",
+        "primeTorsionModule",
+        "linearEquivOfAddEquiv",
+        "linearPart",
+        "linearPartHom",
+        "inCoordinates",
+        "inCoordinatesHom",
+        "regularCoordinates",
+        "regularNormalizerHom",
+        "commGroupOfCommuting",
+        "IsTransitive",
+        "IsPrimitive"
+      ],
+      "forbidden_tokens_found": [],
+      "imports": [
+        "Mathlib"
+      ]
+    }
+  ],
+  "normal_elem_abelian_original_source_lines": [
+    98,
+    163
+  ],
+  "normal_elem_abelian_body_unchanged": true,
+  "only_normal_lemma_declaration_change": "private lemma becomes public theorem; namespace is now PrimitiveSolubleAction",
+  "frozen_affine_body_included_exactly_once": true,
+  "primitive_body_included_exactly_once": true,
+  "only_shared_import_removed_during_assembly": "the first import Mathlib line from each component",
+  "affine_original_file_unchanged": true,
+  "lean_invoked": false,
+  "kernel_checked": false,
+  "actual_axiom_audit_run": false,
+  "notes": "Complete proof bodies and exact source packaging only; these checks are not an independent mathematical review or compilation.",
+  "source_header_dependencies": {
+    "import_Mathlib_preserved": true,
+    "required_scope_command": "open scoped Classical commutatorElement",
+    "scope_preserved_before_extracted_proof_in_standalone": true,
+    "scope_preserved_before_extracted_proof_in_bundle": true,
+    "original_H3_scope_line": 10,
+    "body_identity_alone_does_not_establish_header_dependency_preservation": true
+  },
+  "corrections": [
+    {
+      "identified_by": "/root",
+      "issue": "The initial extraction omitted the H3 Classical and commutatorElement scope command.",
+      "resolution": "Restored the exact scope command inside the primitive namespace and rebuilt the bundle.",
+      "compiler_failure_observed": false,
+      "old_base_sha256": "f946ca3b14af6146f4f8e4388025883ef1334fcafd15c8eaf32639a81e282222",
+      "old_bundle_sha256": "0e56908b365d7cc62fd37543b418cab95d00815106500fb3f1ce650d890e558b",
+      "new_base_sha256": "7a0fef8590b57e91ddf096ccdb246db5feff654360ccf43d93fd09ec87bb4604",
+      "new_bundle_sha256": "d81532194c8499f4b465180db840a9d2c404ba6564c1dec43db0a66ad2045205"
+    }
+  ]
+}

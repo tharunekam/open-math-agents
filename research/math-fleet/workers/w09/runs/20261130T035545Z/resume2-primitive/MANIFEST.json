@@ -1,0 +1,141 @@
+{
+  "schema_version": 1,
+  "status": "frozen_corrected_candidates_independently_reviewed_pending_compilation",
+  "repository": "tharunekam/open-math-agents",
+  "created_at_utc": "2026-11-30T05:39:42.124837+00:00",
+  "candidates": [
+    {
+      "path": "PrimitiveSolubleRegular.lean",
+      "bytes": 7207,
+      "lines": 173,
+      "sha256": "7a0fef8590b57e91ddf096ccdb246db5feff654360ccf43d93fd09ec87bb4604",
+      "git_blob": "319759017705f848d17537e6b8e7b5d8554c5c3e",
+      "theorems": 4,
+      "definitions": 2
+    },
+    {
+      "path": "PrimitiveSolubleAffine.lean",
+      "bytes": 25968,
+      "lines": 654,
+      "sha256": "d81532194c8499f4b465180db840a9d2c404ba6564c1dec43db0a66ad2045205",
+      "git_blob": "96641212a009019810ca354a54d2dc8128ebcaeb",
+      "theorems": 27,
+      "definitions": 15
+    }
+  ],
+  "source_inputs": [
+    {
+      "repository": "tharunekam/open-math-agents",
+      "commit": "528f38f78a24a16b211dc1bb4b27fe3e1b376221",
+      "path": "proofs/Erdos1162.erdos_1162.variants.roney_dougal_tracey.R1.H2.R2.H2.R1.H1.R1.H3.lean",
+      "local_path": "inputs/PrimitiveSolubleH3.lean",
+      "bytes": 32532,
+      "lines": 653,
+      "sha256": "c93eaba51600544589ef550a38e3b3638f8289cb2869dc216d0f30bfda0d8d31",
+      "git_blob": "e37b5d863aa95c31b54984c8e6b60349c2e40626",
+      "git_blob_recomputed_matches": true
+    }
+  ],
+  "frozen_affine_dependency": {
+    "local_path": "../resume2-affine/TranslationNormalizerAffine.lean",
+    "bytes": 15828,
+    "lines": 417,
+    "sha256": "5cca41d5871d5747b736d88c438ba663fe787b06e56a03b13c33b308c1787bc4",
+    "git_blob": "c83dc152031c0cf3dc2c82e4ab07e4d591ebbb93",
+    "unchanged": true,
+    "source_review_path": "../resume2-affine-review/REVIEW.json",
+    "source_review_sha256": "0285e50017fc62fdb35ae2a4a7a3bb6037f511f38637dda0a4267cccb56f8841",
+    "compiled": false
+  },
+  "new_composition_theorem": "PrimitiveSolubleAction.exists_primitive_soluble_affine_coordinates",
+  "action_hypotheses": [
+    "finite type alpha via Fintype",
+    "Nontrivial alpha",
+    "D is a concrete faithful permutation subgroup",
+    "Group.IsSolvable D",
+    "explicit IsPrimitive D: transitive and no proper invariant non-diagonal setoid",
+    "arbitrary chosen base point"
+  ],
+  "constructed_results": [
+    "prime p",
+    "normal nontrivial elementary abelian subgroup",
+    "transitivity of that subgroup",
+    "regular affine coordinates",
+    "soluble linear image",
+    "faithful joint translation/linear parameters",
+    "positive prime-power action degree"
+  ],
+  "primitivity_api_note": "Uses the explicit invariant-setoid predicate matching H3; no separate Mathlib predicate equivalence is asserted.",
+  "exact_copy_checks": {
+    "affine_body_once": true,
+    "primitive_body_once": true,
+    "H3_normal_lemma_body_unchanged": true,
+    "H3_Classical_commutator_scope_preserved": true
+  },
+  "files": [
+    {
+      "path": "build_bundle.py",
+      "bytes": 4390,
+      "lines": 39,
+      "sha256": "c7fb9b76d06b5300e9d7046eb0470f06fec743df28f3421db63f94b366435008",
+      "git_blob": "7b655a3f9d43e915f6652794e177aa7f3f57d9ee"
+    },
+    {
+      "path": "SOURCE_CHECK.json",
+      "bytes": 4235,
+      "lines": 117,
+      "sha256": "47f23aa9dbcf898143dba92bbf4bdb38cbbd2a4904c3b49fc710a0f574b70881",
+      "git_blob": "15fd7f04fbc339f16c9a4e87995daaf097d52371"
+    },
+    {
+      "path": "DEVELOPMENT.md",
+      "bytes": 11201,
+      "lines": 131,
+      "sha256": "799cfecf0e38c108f0299499b6f770afd120de1fa8cc0e2aad80be08ab3a002c",
+      "git_blob": "e7c11538373e4026dab9cb69e949a7667b1243f7"
+    }
+  ],
+  "review": {
+    "status": "pass_ordinary_mathematics_and_source_review_only",
+    "reviewer": "/root",
+    "base_sha256": "7a0fef8590b57e91ddf096ccdb246db5feff654360ccf43d93fd09ec87bb4604",
+    "bundle_sha256": "d81532194c8499f4b465180db840a9d2c404ba6564c1dec43db0a66ad2045205",
+    "corrections_applied": [
+      {
+        "identified_by": "/root",
+        "issue": "The initial extraction omitted the H3 Classical and commutatorElement scope command.",
+        "resolution": "Restored the exact scope command inside the primitive namespace and rebuilt the bundle.",
+        "compiler_failure_observed": false,
+        "old_base_sha256": "f946ca3b14af6146f4f8e4388025883ef1334fcafd15c8eaf32639a81e282222",
+        "old_bundle_sha256": "0e56908b365d7cc62fd37543b418cab95d00815106500fb3f1ce650d890e558b",
+        "new_base_sha256": "7a0fef8590b57e91ddf096ccdb246db5feff654360ccf43d93fd09ec87bb4604",
+        "new_bundle_sha256": "d81532194c8499f4b465180db840a9d2c404ba6564c1dec43db0a66ad2045205"
+      }
+    ],
+    "files": [
+      {
+        "path": "../resume2-primitive-review/REVIEW.json",
+        "sha256": "e978cb8e953663d7e3216c01018b2244b99b44b29f99514f3af0d413603bae18",
+        "bytes": 2146
+      },
+      {
+        "path": "../resume2-primitive-review/REVIEW.md",
+        "sha256": "4bf1303c2643c22ded851cbf36ecce1815520e39942d88c68de0b2602bb7f8e5",
+        "bytes": 5264
+      }
+    ],
+    "compiled": false,
+    "kernel_checked": false
+  },
+  "verification": {
+    "local_exact_body_and_lexical_checks": true,
+    "lean_invoked": false,
+    "kernel_checked": false,
+    "actual_axiom_audit_run": false,
+    "official_checker_run": false
+  },
+  "external_writes": 0,
+  "frozen_affine_source_modified": false,
+  "current_helper_request_modified": false,
+  "full_H2_target_claimed": false
+}

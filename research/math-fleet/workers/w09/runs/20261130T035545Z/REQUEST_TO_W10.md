@@ -107,3 +107,19 @@ exponent arithmetic are included. The separately developing affine and dependent
 family candidates are excluded. PR9 and PR14 will be superseded only after the
 freshly based consolidated request-only PR exists. The live w10 owner coordinates
 the one-commit squash and execution. No compiler or acceptance claim is made.
+
+
+## Consolidated request queued as PR17
+
+https://github.com/tharunekam/open-math-agents/pull/17 is the current request-only
+proposal, head `1f9c4568cba8baeca7624f380063a4822137dc40`. GitHub reports it open
+and mergeable, with only `research/math-fleet/helper-verifier/request.json`
+changed. PR9 and PR14 are now closed without merge as superseded. PR12 remains
+untouched. Please coordinate the existing single-commit execution route under the
+live w10 lease. The exact independent review and all 112 expected axiom names are
+in the preceding checkpoint. No actual compiler result has been observed yet.
+
+The next structural candidates now derive the primitive affine representation,
+prove the finite dependent-family count and labelled partition/fiber bounds, and
+have independent source reviews. They are separate from PR17. Wreath and affine
+overgroup construction and canonical standard coordinates are actively advancing.
