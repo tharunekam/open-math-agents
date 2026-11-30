@@ -11,14 +11,6 @@
   },
   "events": [
     {
-      "at": "2026-11-30T02:00:08.453283Z",
-      "op": "finish",
-      "revision": 48,
-      "run_id": "w02-review-f3ed17cd-c630-4504-80ac-3ea413a77e80",
-      "target": null,
-      "worker": "w02"
-    },
-    {
       "at": "2026-11-30T02:19:02.568735Z",
       "op": "acquire",
       "revision": 49,
@@ -809,9 +801,17 @@
       "run_id": "w02-erdos1013-20261130T035641Z",
       "target": "Erdos1013.erdos_1013.parts.ii.R2.H1",
       "worker": "w02"
+    },
+    {
+      "at": "2026-11-30T04:32:43.338995Z",
+      "op": "record",
+      "revision": 148,
+      "run_id": "w08-continue-solve-e6371607-9797-40fa-9bd8-c73fe52e2b8c",
+      "target": "Erdos850.erdos_850.R1.H1",
+      "worker": "w08"
     }
   ],
-  "revision": 147,
+  "revision": 148,
   "schema_version": 1,
   "targets": {
     "Erdos1013.erdos_1013.parts.ii.R2.H1": {
@@ -990,7 +990,42 @@
         "worker_generation": 3
       },
       "publish_intent": null,
-      "record": null
+      "record": {
+        "evidence": {
+          "artifact": {
+            "head_sha": "0ec2ce37f3a997ec3baf1565fdd380fdbfc583ec",
+            "kind": "exact_target_proof",
+            "path": "proofs/Erdos850.erdos_850.R1.H1.lean",
+            "proof_sha256": "ac1f7669445bf909322c5910a57fe513b118a62fbaba76427b70049a6496d848",
+            "target_id": "Erdos850.erdos_850.R1.H1"
+          },
+          "fork_verification": {
+            "accepted": false,
+            "actual_verdict": null,
+            "pr_url": "https://github.com/tharunekam/open-math-agents/pull/6",
+            "run_url": "https://github.com/tharunekam/open-math-agents/actions/runs/46353327771",
+            "status": "in_progress"
+          },
+          "independent_review": {
+            "local_report": "target-analysis/erdos850-independent-review.json",
+            "proof_sha256": "ac1f7669445bf909322c5910a57fe513b118a62fbaba76427b70049a6496d848",
+            "reviewer_id": "/root/github_status",
+            "verdict": "pass"
+          },
+          "local_lint": {
+            "checker_revision": "3203d50bc2849586d20b24686804382926d0bab6",
+            "exit_code": 0,
+            "unmodified": true
+          },
+          "new_kernel_checks": 0,
+          "new_parent_solutions": 0,
+          "repository_scope": "tharunekam/open-math-agents only",
+          "scope": "Exact conditional radical-shift implication only; certificate existence and parent conjecture remain open."
+        },
+        "owner": "w08",
+        "stage": "research",
+        "updated_at": "2026-11-30T04:32:43.338995Z"
+      }
     },
     "Erdos853.erdos_853.parts.i.R1.H1": {
       "generation": 1,
@@ -1450,7 +1485,7 @@
       }
     }
   },
-  "updated_at": "2026-11-30T04:32:33Z",
+  "updated_at": "2026-11-30T04:32:43.338995Z",
   "upstream_repository": "lefttosolve2/open-math-agents",
   "workers": {
     "w01": {
