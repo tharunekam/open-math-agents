@@ -14,14 +14,6 @@
   },
   "events": [
     {
-      "at": "2026-11-30T08:40:52Z",
-      "op": "finish",
-      "revision": 464,
-      "run_id": "w02-finite-cover-20261130T0750Z",
-      "target": null,
-      "worker": "w02"
-    },
-    {
       "at": "2026-11-30T08:42:57.520000Z",
       "op": "heartbeat",
       "revision": 465,
@@ -812,9 +804,17 @@
       "run_id": "w05-root-catalog-33b0382d-1c69-4d72-8db3-041ac0ef4e2d",
       "target": "oeis-a303363.R1.H1",
       "worker": "w05"
+    },
+    {
+      "at": "2026-11-30T11:13:38.008000Z",
+      "op": "take",
+      "revision": 564,
+      "run_id": "w07-proof-continuation-20261130T110457242Z-opio7a4",
+      "target": "Erdos1052.erdos_1052.R2.H2.R2.H1.R2.H1.R3.H2.R47.H1",
+      "worker": "w07"
     }
   ],
-  "revision": 563,
+  "revision": 564,
   "schema_version": 1,
   "targets": {
     "Erdos1013.erdos_1013.parts.ii.R2.H1": {
@@ -1112,8 +1112,17 @@
       }
     },
     "Erdos1052.erdos_1052.R2.H2.R2.H1.R2.H1.R3.H2.R47.H1": {
-      "generation": 1,
-      "lease": null,
+      "generation": 2,
+      "lease": {
+        "expires_at": "2026-11-30T12:43:38.008000Z",
+        "heartbeat_at": "2026-11-30T11:13:38.008000Z",
+        "run_id": "w07-proof-continuation-20261130T110457242Z-opio7a4",
+        "started_at": "2026-11-30T11:04:57.242000Z",
+        "target": "Erdos1052.erdos_1052.R2.H2.R2.H1.R2.H1.R3.H2.R47.H1",
+        "target_generation": 2,
+        "worker": "w07",
+        "worker_generation": 7
+      },
       "publish_intent": null,
       "record": {
         "evidence": {
@@ -3478,7 +3487,7 @@
       }
     }
   },
-  "updated_at": "2026-11-30T11:13:14Z",
+  "updated_at": "2026-11-30T11:13:38.008000Z",
   "upstream_repository": "tharunekam/open-math-agents",
   "workers": {
     "w01": {
@@ -3550,11 +3559,11 @@
     "w07": {
       "generation": 7,
       "lease": {
-        "expires_at": "2026-11-30T12:34:57.242000Z",
-        "heartbeat_at": "2026-11-30T11:04:57.242000Z",
+        "expires_at": "2026-11-30T12:43:38.008000Z",
+        "heartbeat_at": "2026-11-30T11:13:38.008000Z",
         "run_id": "w07-proof-continuation-20261130T110457242Z-opio7a4",
         "started_at": "2026-11-30T11:04:57.242000Z",
-        "target": null,
+        "target": "Erdos1052.erdos_1052.R2.H2.R2.H1.R2.H1.R3.H2.R47.H1",
         "worker_generation": 7
       }
     },
