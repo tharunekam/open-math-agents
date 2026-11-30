@@ -1,0 +1,76 @@
+{
+  "schema_version": 1,
+  "repository": "leanprover-community/mathlib4",
+  "commit": "0df444a360eaa60ab8c11dca51a86af692955474",
+  "access_scope": "Read-only pinned public build dependency; all project reads used the selected repository.",
+  "files": [
+    {
+      "path": "Mathlib/Data/Nat/Nth.lean",
+      "git_blob": "96b0924441a24aad569282d130f8eb1f3f29e869",
+      "url": "https://github.com/leanprover-community/mathlib4/blob/0df444a360eaa60ab8c11dca51a86af692955474/Mathlib/Data/Nat/Nth.lean"
+    },
+    {
+      "path": "Mathlib/Data/Nat/PrimeFin.lean",
+      "git_blob": "91f5c33b25f84f1acea3150f9202d845a65876c1",
+      "url": "https://github.com/leanprover-community/mathlib4/blob/0df444a360eaa60ab8c11dca51a86af692955474/Mathlib/Data/Nat/PrimeFin.lean"
+    },
+    {
+      "path": "Mathlib/Data/Nat/Choose/Basic.lean",
+      "git_blob": "1cd090d71c8175e5f2071d939d30394b4c56d9de",
+      "url": "https://github.com/leanprover-community/mathlib4/blob/0df444a360eaa60ab8c11dca51a86af692955474/Mathlib/Data/Nat/Choose/Basic.lean"
+    }
+  ],
+  "declarations": [
+    {
+      "name": "Nat.count_le_iff_le_nth",
+      "meaning": "For an infinite predicate, count(p,a) <= i iff a <= nth(p,i).",
+      "application": "Lower interval boundary in both membership directions.",
+      "source_file": "Mathlib/Data/Nat/Nth.lean",
+      "line": 498
+    },
+    {
+      "name": "Nat.lt_nth_iff_count_lt",
+      "meaning": "For an infinite predicate, i < count(p,b) iff nth(p,i) < b.",
+      "application": "Strict upper boundary with b+1. Both mpr and mp are oriented exactly as used.",
+      "source_file": "Mathlib/Data/Nat/Nth.lean",
+      "line": 502
+    },
+    {
+      "name": "Nat.nth_count",
+      "meaning": "If p(r), enumerating index count(p,r) returns r.",
+      "application": "Prime divisor witness index and endpoint simplification.",
+      "source_file": "Mathlib/Data/Nat/Nth.lean",
+      "line": 459
+    },
+    {
+      "name": "Nat.nth_mem_of_infinite",
+      "meaning": "Every natural index enumerates a member of an infinite predicate.",
+      "application": "Primality of the image element.",
+      "source_file": "Mathlib/Data/Nat/Nth.lean",
+      "line": 166
+    },
+    {
+      "name": "Nat.nth_injective",
+      "meaning": "The enumeration of an infinite predicate is injective.",
+      "application": "Finite product transport without duplicated factors.",
+      "source_file": "Mathlib/Data/Nat/Nth.lean",
+      "line": 148
+    },
+    {
+      "name": "Nat.mem_primeFactors",
+      "meaning": "Membership means primality, divisibility, and nonzero ambient natural.",
+      "application": "Both directions of prime-factor-set equality; explicit choose nonzero in the converse.",
+      "source_file": "Mathlib/Data/Nat/PrimeFin.lean",
+      "line": 42
+    },
+    {
+      "name": "Nat.choose_pos",
+      "meaning": "k <= n implies 0 < n.choose k.",
+      "application": "n >= k+2 supplies the bound, then positivity gives hm.",
+      "source_file": "Mathlib/Data/Nat/Choose/Basic.lean",
+      "line": 117
+    }
+  ],
+  "pinned_source_inspected": true,
+  "compilation_performed_by_this_reviewer": false
+}
