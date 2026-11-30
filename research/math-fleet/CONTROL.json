@@ -14,14 +14,6 @@
   },
   "events": [
     {
-      "at": "2026-11-30T08:20:20Z",
-      "op": "record",
-      "revision": 443,
-      "run_id": "w01-finite-continuation-20261130T0740Z",
-      "target": "oeis-a387940.R1.H1",
-      "worker": "w01"
-    },
-    {
       "at": "2026-11-30T08:20:33Z",
       "op": "release_target",
       "revision": 444,
@@ -812,9 +804,17 @@
       "run_id": "w05-root-catalog-33b0382d-1c69-4d72-8db3-041ac0ef4e2d",
       "target": "oeis-a303363.R1.H1",
       "worker": "w05"
+    },
+    {
+      "at": "2026-11-30T10:56:42.765704Z",
+      "op": "acquire",
+      "revision": 543,
+      "run_id": "w07-expired-recovery-20261130T104300Z-root",
+      "target": null,
+      "worker": "w07"
     }
   ],
-  "revision": 542,
+  "revision": 543,
   "schema_version": 1,
   "targets": {
     "Erdos1013.erdos_1013.parts.ii.R2.H1": {
@@ -1113,16 +1113,7 @@
     },
     "Erdos1052.erdos_1052.R2.H2.R2.H1.R2.H1.R3.H2.R47.H1": {
       "generation": 1,
-      "lease": {
-        "expires_at": "2026-11-30T10:10:18Z",
-        "heartbeat_at": "2026-11-30T08:40:18Z",
-        "run_id": "w07-proof-continuation-20261130T0705Z",
-        "started_at": "2026-11-30T07:03:51Z",
-        "target": "Erdos1052.erdos_1052.R2.H2.R2.H1.R2.H1.R3.H2.R47.H1",
-        "target_generation": 1,
-        "worker": "w07",
-        "worker_generation": 5
-      },
+      "lease": null,
       "publish_intent": null,
       "record": {
         "evidence": {
@@ -3289,7 +3280,7 @@
       }
     }
   },
-  "updated_at": "2026-11-30T10:55:48Z",
+  "updated_at": "2026-11-30T10:56:42.765704Z",
   "upstream_repository": "tharunekam/open-math-agents",
   "workers": {
     "w01": {
@@ -3359,14 +3350,14 @@
       }
     },
     "w07": {
-      "generation": 5,
+      "generation": 6,
       "lease": {
-        "expires_at": "2026-11-30T10:10:18Z",
-        "heartbeat_at": "2026-11-30T08:40:18Z",
-        "run_id": "w07-proof-continuation-20261130T0705Z",
-        "started_at": "2026-11-30T07:03:51Z",
-        "target": "Erdos1052.erdos_1052.R2.H2.R2.H1.R2.H1.R3.H2.R47.H1",
-        "worker_generation": 5
+        "expires_at": "2026-11-30T12:26:42.765704Z",
+        "heartbeat_at": "2026-11-30T10:56:42.765704Z",
+        "run_id": "w07-expired-recovery-20261130T104300Z-root",
+        "started_at": "2026-11-30T10:56:42.765704Z",
+        "target": null,
+        "worker_generation": 6
       }
     },
     "w08": {
