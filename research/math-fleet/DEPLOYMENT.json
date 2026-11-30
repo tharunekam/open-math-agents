@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-11-30T01:01:50.435Z",
+  "updated_at": "2026-11-30T01:11:11.532Z",
   "status": "active_ten_owner_fleet_with_25_job_roadmap_and_verified_handoffs",
   "requested_workers": 10,
   "configured_workers": 10,
@@ -230,15 +230,14 @@
   },
   "last_scheduler_run_status_observed_at": "2026-11-30T00:45:23Z",
   "prompt_policy": {
-    "version": 2,
-    "updated_at": "2026-11-29T23:35:39.797Z",
-    "path": "research/math-fleet/prompts-v2",
+    "version": 3,
+    "path": "research/math-fleet/prompts-v3",
     "source_branch": "research/math-fleet-control",
+    "updated_at": "2026-11-30T01:11:11.532Z",
     "all_ten_scheduler_prompts_confirmed": true,
-    "schedules_unchanged": true,
-    "next_version": 3,
-    "next_version_state": "prepared_next_after_roadmap_publication",
-    "all_ten_queue_supplements_confirmed": false
+    "all_ten_queue_supplements_confirmed": true,
+    "supplement_update_preserved_schedules": true,
+    "preserved_worker_specific_latest_prompts": true
   },
   "verification_handoff": {
     "completed_at": "2026-11-30T01:01:50.435Z",
@@ -297,9 +296,17 @@
     "stop_date": null
   },
   "verifier_pipeline": {
-    "status": "local_implementation_under_independent_review",
-    "deployed": false,
+    "status": "deployed_awaiting_observed_hosted_result",
+    "deployed": true,
     "observed_successful_run": false,
-    "purpose": "Provide Lean execution for scheduled workers without a local compiler"
+    "branch": "research/math-fleet/w10",
+    "commit": "2243058c75542b326cfd67bf33b2a43f4f15e32c",
+    "workflow": ".github/workflows/math-fleet-verify.yml",
+    "request_purpose": "ci_deployment_validation",
+    "permissions": "contents:read",
+    "concurrency_running": 1,
+    "concurrency_pending_limit": 100,
+    "job_timeout_minutes": 95,
+    "offline_independent_tests_passed": 12
   }
 }
