@@ -1,0 +1,366 @@
+{
+  "schema_version": 1,
+  "reviewed_utc": "2026-11-30T05:12:25.390555+00:00",
+  "reviewer": "Independent mathematical review",
+  "repository": "tharunekam/open-math-agents",
+  "source_commit": "e4a884b2acd629840d40532801c87c9a497bd891",
+  "initial_source_commit": "1c1eb693d58b0d7c5a650ba638089fcf549235f4",
+  "finding": "No statement-fidelity or hypothesis-discharge gap found; exact even-index integrality is supported by source review and observed successful native evidence.",
+  "scope": "Integrality of the literal A086811 rational formula for every even natural n >= 2 and every prime q > n.",
+  "final_declaration": "OMA.Research.A086811.scaledCyclotomic_is_int_of_even",
+  "final_hypotheses": [
+    "n q : Nat",
+    "2 <= n",
+    "Even n",
+    "q.Prime",
+    "n < q"
+  ],
+  "conclusion": "exists z : Int, scaledCyclotomic n q = (z : Rat)",
+  "literal_guard": {
+    "file": "EvenGuards.lean",
+    "form": "final anonymous example",
+    "root_qualified_application": true,
+    "same_literal_formula": true,
+    "module_compile_exit_code": 0,
+    "separate_named_guard_axiom_audit": false
+  },
+  "statement_fidelity": {
+    "statement_source": {
+      "name": "oeis-a086811.statement.lean",
+      "path": "statements/oeis-a086811.lean",
+      "commit": "e4a884b2acd629840d40532801c87c9a497bd891",
+      "blob": "31c3f3fbfa261b0c95488b7a0810278c0473b284",
+      "sha256": "c913033fa25d2396fc04528348d4ed86ae546885b39a0201975e8b87459df05d",
+      "bytes": 1908
+    },
+    "formula_definition": {
+      "name": "CyclotomicBridge.lean",
+      "path": "research/math-fleet/workers/w07/verification/CyclotomicBridge.lean",
+      "commit": "e4a884b2acd629840d40532801c87c9a497bd891",
+      "blob": "de5a088ec24ac7dbd15f1d1838d4cbee462b7506",
+      "sha256": "df01d0110329b82044d4202b6949ae3d02e185f9acda1c658559a80c27ec44a0",
+      "bytes": 3755
+    },
+    "comparison": "Expand M n to n * primorial n and normalize whitespace; formula bodies are textually identical.",
+    "literal_formula_text_comparison_passed": true,
+    "unfinished_catalogue_main_imported_or_used": false,
+    "additional_unproved_parity_integrality_or_auxiliary_conditions": []
+  },
+  "arithmetic_review": {
+    "finding": "pass",
+    "bertrand_application": "n/2 < p <= n, for even n >= 4",
+    "derived_conditions": [
+      "p prime",
+      "p != 2 and p odd",
+      "p < n",
+      "p does not divide n",
+      "p divides n * primorial n",
+      "p^2 does not divide n * primorial n",
+      "n < 2*p",
+      "4 divides n * primorial n",
+      "0 < n * primorial n",
+      "q does not divide n * primorial n"
+    ],
+    "integration": "All numerical hypotheses of NumeratorParity.two_dvd_cyclotomic_numerator supplied internally; proved even numerator is passed to existing rational normalization."
+  },
+  "endpoint_review": {
+    "finding": "pass",
+    "domain": "every prime q > 2, including q=3",
+    "M": 4,
+    "divisors": [
+      1,
+      2,
+      4
+    ],
+    "coefficient_pairs": [
+      1,
+      1,
+      0
+    ],
+    "quotient_weights": [
+      4,
+      2,
+      1
+    ],
+    "weighted_numerator": 6,
+    "rational_value": 3,
+    "integer_witness": 3,
+    "method": "symbolic cyclotomic prime-expansion identities and inverse prefixes through degree two"
+  },
+  "repair_review": {
+    "direct_child": true,
+    "changed_verification_files": [
+      "SmallIndexTwo.lean",
+      "verification_manifest.json"
+    ],
+    "proof_delta": "Add Polynomial.coeff_one and Polynomial.coeff_X to five simplification calls.",
+    "small_index_theorem_signatures_compared": 8,
+    "all_signatures_unchanged": true,
+    "final_statement_guard_and_primorial_sources_unchanged": true,
+    "comparison_file": "REPAIR_COMPARISON.json"
+  },
+  "component_reuse": {
+    "prior_generic_rational_component_run_id": 46354642286,
+    "prior_component_status_basis": "Previously completed generic helper verification (3 declarations and 3 guards); proof audit not repeated in this review.",
+    "generic_proof_audit_repeated": false,
+    "focus": "owner integration, literal formula, arithmetic hypotheses, index-two endpoint"
+  },
+  "native_verification": {
+    "run": {
+      "id": 46357410448,
+      "head_sha": "e4a884b2acd629840d40532801c87c9a497bd891",
+      "head_branch": "research/math-fleet/w07",
+      "event": "push",
+      "status": "completed",
+      "conclusion": "success",
+      "updated_at": "2026-11-30T05:09:08Z",
+      "url": "https://github.com/tharunekam/open-math-agents/actions/runs/46357410448",
+      "repository": "tharunekam/open-math-agents"
+    },
+    "job_id": 141644626965,
+    "status": "kernel_checked_helpers",
+    "compiler_exit_code": 0,
+    "source_module_count": 17,
+    "source_modules_plus_axiom_audit_exit_zero": 18,
+    "manifest_target_count": 114,
+    "raw_axiom_report_count": 114,
+    "raw_unique_axiom_report_count": 114,
+    "raw_axiom_reports_exactly_match_manifest_and_json": true,
+    "missing_targets": [],
+    "extra_targets": [],
+    "allowed_axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "final_declaration_axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "manifest_sha256": "24379472803db0b6fb1e3318a855fa241b1912128c87e6c294ef58da44f59635",
+    "runtime": {
+      "lean_version": "4.33.1",
+      "lean_commit": "819816b2e0a3bf405af45ae5c7af2491d8f5bee6",
+      "lean_binary_sha256": "e8baaa71855a616dc351028f3ad2200051b0671f423a1696a100e809302d5550",
+      "dependencies": {
+        "Cli": "6130a47896ce867c6a4a55373441e59e565bad0f",
+        "LeanSearchClient": "5f4d51b81cbd3f6b32b156bfad9056621a040404",
+        "Qq": "92c15be17b7caf78c2ad767ec40f89052d908d81",
+        "aesop": "3448c0bcc5ce01b2d1546e483ec3620e32df3d0e",
+        "batteries": "4488d40d070b9700d4d5a6aa342f0d40c31b2a2d",
+        "importGraph": "16f02aa7642864af59f1ff0e384a015994db9118",
+        "mathlib": "0df444a360eaa60ab8c11dca51a86af692955474",
+        "plausible": "b7eb3304aeae834b12dda98993a37f6a41f6f0bb",
+        "proofwidgets": "4be2e3d5087eeb272cf5a8853b8f9dd025ef5957"
+      },
+      "prebuilt_import_directories": {
+        "Cli": "absent_directory_omitted",
+        "LeanSearchClient": "available",
+        "Qq": "available",
+        "aesop": "available",
+        "batteries": "available",
+        "importGraph": "available",
+        "mathlib": "available",
+        "plausible": "available",
+        "proofwidgets": "available"
+      },
+      "dependency_policy": "Only pinned Mathlib's exact dependency graph is inspected and imported; additional project dependencies are ignored.",
+      "project_manifest_sha256": "f988a437d24d38fdf162bb91a474b0a39bff89696ca035f2ecbfca4ee7d0767b",
+      "mathlib_root_olean_sha256": "35ab1ec9b0fad25ed6f1f267d045812c90505d81472bcaafb6b93d0e05938ff7",
+      "cache_scope": "Existing prebuilt imports reused; no cache rebuild or origin attestation performed."
+    },
+    "official_checker_run": false,
+    "reviewer_local_lean_run": false,
+    "artifact_id": 15349485453,
+    "artifact_zip_sha256_reported_by_upload": "a7b3e68d6bb153c0061a4b37c2e67946039f621dfcb993c7a81445d752c1428b",
+    "artifact_archive_independently_downloaded": false,
+    "evidence_origin": "decoded GitHub Actions job logs; verification JSON and axiom log extracted with timestamp prefixes removed"
+  },
+  "initial_failed_snapshot": {
+    "commit": "1c1eb693d58b0d7c5a650ba638089fcf549235f4",
+    "run_id": 46356759471,
+    "status": "compile_failed",
+    "first_failed_module": "SmallIndexTwo",
+    "final_even_modules_and_axiom_audit_reached": false,
+    "assessment": "degree-two coefficient simplification omissions; no successful theorem verdict inferred at this earlier snapshot"
+  },
+  "scope_limits": [
+    "No conclusion for odd-index integrality from this bundle.",
+    "No conclusion for general nonnegativity.",
+    "No full catalogue theorem acceptance.",
+    "Prebuilt dependency imports were reused; no clean-build or binary-origin attestation.",
+    "Raw guard examples are checked by compilation, not separate named axiom reports.",
+    "No priority or novelty assessment."
+  ],
+  "source_bindings": [
+    {
+      "name": "ParityPairing.lean",
+      "path": "research/math-fleet/workers/w07/verification/ParityPairing.lean",
+      "commit": "e4a884b2acd629840d40532801c87c9a497bd891",
+      "blob": "f3fd52c41ed1b9d565d820d1bd72fe672c837878",
+      "sha256": "d3b204b9b6fe8c2dc2cc8b9c8ccea470d82c4c7bae80817f85807fbdce956442",
+      "bytes": 5303
+    },
+    {
+      "name": "PartitionAlgebra.lean",
+      "path": "research/math-fleet/workers/w07/verification/PartitionAlgebra.lean",
+      "commit": "e4a884b2acd629840d40532801c87c9a497bd891",
+      "blob": "8b457f7ac8e3f4bde0737bfb158d533ad11592b2",
+      "sha256": "09fc91f667712ca8798f4b1e64404c7da7a1882c928c60c8964bd991a8db16cd",
+      "bytes": 5661
+    },
+    {
+      "name": "WeightedNormalization.lean",
+      "path": "research/math-fleet/workers/w07/verification/WeightedNormalization.lean",
+      "commit": "e4a884b2acd629840d40532801c87c9a497bd891",
+      "blob": "1b027e6c4c3b5e5211b68415592bf1b8413f1df2",
+      "sha256": "62a40cba9f5d79e0a378d2a3d2d0832dbdd0054a9ded977d9f8a7947f2035344",
+      "bytes": 3779
+    },
+    {
+      "name": "CyclotomicBridge.lean",
+      "path": "research/math-fleet/workers/w07/verification/CyclotomicBridge.lean",
+      "commit": "e4a884b2acd629840d40532801c87c9a497bd891",
+      "blob": "de5a088ec24ac7dbd15f1d1838d4cbee462b7506",
+      "sha256": "df01d0110329b82044d4202b6949ae3d02e185f9acda1c658559a80c27ec44a0",
+      "bytes": 3755
+    },
+    {
+      "name": "DeclarationGuards.lean",
+      "path": "research/math-fleet/workers/w07/verification/DeclarationGuards.lean",
+      "commit": "e4a884b2acd629840d40532801c87c9a497bd891",
+      "blob": "321e38fbb761fe923a71e4b4b44c59a055703ab1",
+      "sha256": "a07b8c6d2c252c66ba429f0693429686605c1586868eb71cbb87f40d5225e149",
+      "bytes": 4357
+    },
+    {
+      "name": "FiniteInvolution.lean",
+      "path": "research/math-fleet/workers/w07/verification/FiniteInvolution.lean",
+      "commit": "e4a884b2acd629840d40532801c87c9a497bd891",
+      "blob": "056618bca0879f81648c67ac3d38e05f7138302e",
+      "sha256": "1da0afc98c5a662b684d64812e70740c63f5f04d84b0b2799d136c0941a1015c",
+      "bytes": 5113
+    },
+    {
+      "name": "OddWeightSlice.lean",
+      "path": "research/math-fleet/workers/w07/verification/OddWeightSlice.lean",
+      "commit": "e4a884b2acd629840d40532801c87c9a497bd891",
+      "blob": "a528502cd663ab3d955b3452aa7e05293823707b",
+      "sha256": "6aacab534fce4878622715ff6d1e37ae1892948df1c2c50426cb095a6e4ef5ce",
+      "bytes": 3304
+    },
+    {
+      "name": "OddPrimeSupply.lean",
+      "path": "research/math-fleet/workers/w07/verification/OddPrimeSupply.lean",
+      "commit": "e4a884b2acd629840d40532801c87c9a497bd891",
+      "blob": "0b15d7b3de372e77ad66cddecb7afe80fb2335d9",
+      "sha256": "49eceb3480e9120d93d5ead6d60067ec81c9ede081950b4e33587a3ccdf49bd5",
+      "bytes": 2844
+    },
+    {
+      "name": "ExtensionGuards.lean",
+      "path": "research/math-fleet/workers/w07/verification/ExtensionGuards.lean",
+      "commit": "e4a884b2acd629840d40532801c87c9a497bd891",
+      "blob": "0ffc9dfca41242470171841fbbcb501c3a0c5562",
+      "sha256": "8d2fb4722f394ebfc0fd5e116f7bdecd9c6cb5ad00965f70e6338298977447e3",
+      "bytes": 2918
+    },
+    {
+      "name": "PrimeAvoidance.lean",
+      "path": "research/math-fleet/workers/w07/verification/PrimeAvoidance.lean",
+      "commit": "e4a884b2acd629840d40532801c87c9a497bd891",
+      "blob": "b545cfd46d92c6b4d7bccad1fb6193d7c6ad411c",
+      "sha256": "3f34bdd4ccd1b5040a678775f9abbc4f960a9fb35d54d6a6010a8c81e0bc5462",
+      "bytes": 5210
+    },
+    {
+      "name": "PrimorialArithmetic.lean",
+      "path": "research/math-fleet/workers/w07/verification/PrimorialArithmetic.lean",
+      "commit": "e4a884b2acd629840d40532801c87c9a497bd891",
+      "blob": "c0c23c10e6b89238b3e947af412e43dedf816578",
+      "sha256": "73364a196d748caefa3e9678c5ebe617c67728c83c46bd576a949ebbca1f6fa2",
+      "bytes": 3642
+    },
+    {
+      "name": "TruncatedCyclotomicPair.lean",
+      "path": "research/math-fleet/workers/w07/verification/TruncatedCyclotomicPair.lean",
+      "commit": "e4a884b2acd629840d40532801c87c9a497bd891",
+      "blob": "76af280301ec21690784ea9d65f05ab3935a5345",
+      "sha256": "b29476ade4d3f05fb58bfce3676a2baf7c83e86b57f79d90efc262f26a5efd54",
+      "bytes": 9628
+    },
+    {
+      "name": "DivisorPairing.lean",
+      "path": "research/math-fleet/workers/w07/verification/DivisorPairing.lean",
+      "commit": "e4a884b2acd629840d40532801c87c9a497bd891",
+      "blob": "dac329ecb378dc65328bf2481ac551ab02bf79a7",
+      "sha256": "73033d7932b0e57a21f5c098668b5f42f412087b5a863428511b36f7883780a2",
+      "bytes": 12730
+    },
+    {
+      "name": "CyclotomicNumerator.lean",
+      "path": "research/math-fleet/workers/w07/verification/CyclotomicNumerator.lean",
+      "commit": "e4a884b2acd629840d40532801c87c9a497bd891",
+      "blob": "35b8755150a341270a19b0cdf55871e8ab2f126c",
+      "sha256": "1ec71ac8f703e76430f3a755b3238f29a5b1b1f81a62bad3ac3c4b35d57e6a75",
+      "bytes": 3620
+    },
+    {
+      "name": "SmallIndexTwo.lean",
+      "path": "research/math-fleet/workers/w07/verification/SmallIndexTwo.lean",
+      "commit": "e4a884b2acd629840d40532801c87c9a497bd891",
+      "blob": "4fda92a8355c03fb0ea8a22682ad51820a6b649e",
+      "sha256": "03470363b8ede34c31e35ca2ee5179ea29049ed8b50ae48b2dea672c0232fa97",
+      "bytes": 6282
+    },
+    {
+      "name": "EvenIntegrality.lean",
+      "path": "research/math-fleet/workers/w07/verification/EvenIntegrality.lean",
+      "commit": "e4a884b2acd629840d40532801c87c9a497bd891",
+      "blob": "e00a778eeb19eb8a2bd96170075f0b5d380b583a",
+      "sha256": "eb244ca9c28b952a5ad47a4a56963e9440df45889e3dfe548b45cc627fc48d32",
+      "bytes": 2004
+    },
+    {
+      "name": "EvenGuards.lean",
+      "path": "research/math-fleet/workers/w07/verification/EvenGuards.lean",
+      "commit": "e4a884b2acd629840d40532801c87c9a497bd891",
+      "blob": "44aaf05402fe5f6f83fb27392debffaf847c6b7c",
+      "sha256": "34345e44453a97029407b46b392b42433e73f23cf540992378c43d6657a7daf0",
+      "bytes": 2844
+    },
+    {
+      "name": "verification_manifest.json",
+      "path": "research/math-fleet/workers/w07/verification/verification_manifest.json",
+      "commit": "e4a884b2acd629840d40532801c87c9a497bd891",
+      "blob": "53da6f912b04ee074c672e5dc944dd067438ef07",
+      "sha256": "24379472803db0b6fb1e3318a855fa241b1912128c87e6c294ef58da44f59635",
+      "bytes": 22665
+    },
+    {
+      "name": "oeis-a086811.statement.lean",
+      "path": "statements/oeis-a086811.lean",
+      "commit": "e4a884b2acd629840d40532801c87c9a497bd891",
+      "blob": "31c3f3fbfa261b0c95488b7a0810278c0473b284",
+      "sha256": "c913033fa25d2396fc04528348d4ed86ae546885b39a0201975e8b87459df05d",
+      "bytes": 1908
+    }
+  ],
+  "evidence_hashes": {
+    "REPAIRED_SOURCE_INDEX.json": "d5e810b0d4da6be7db090fe712da2c2842349ebbdef33bfc2e9e4be0977b54bc",
+    "REPAIR_COMPARISON.json": "c5e1766ef8b82cb9b61f6934fc1b7afda193c928a80f8f88a4a5526cbd2dc2ca",
+    "CI_JOB_141644626965.log": "a0734fbd735cbb17953defade6bb26b22d8fc2647ebfe1ea293c5e8971a23a90",
+    "CI_VERIFICATION.json": "50870755c0f7424455bda25f224c1d15d174f59ff0c13db365227efdf215dada",
+    "CI_AXIOM_AUDIT.log": "fbf32c37025af60453424f0299f9baf89f9aca50e57cbf0d71ebfc2d03bb51c7",
+    "CI_OBSERVATION.json": "f512c3482442710edd8b121401c83fa0f0f0855a4c3a40cbd33ed2b3867dde3e",
+    "EVEN_INDEX_REVIEW.md": "9f4e8a2dc5ae6bc099d7c9044e62eb3a0d21531754afd2268ede45c9deb7f593"
+  },
+  "actions": {
+    "repository_mutations": false,
+    "source_edits": false,
+    "ci_reruns": false,
+    "target_or_lease_claims": false,
+    "external_project_refresh": false
+  }
+}
