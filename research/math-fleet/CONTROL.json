@@ -11,14 +11,6 @@
   },
   "events": [
     {
-      "at": "2026-11-30T06:06:53Z",
-      "op": "take",
-      "revision": 298,
-      "run_id": "w01-exact-finite-20261130T0520Z",
-      "target": "oeis-a338686.R1.H1",
-      "worker": "w01"
-    },
-    {
       "at": "2026-11-30T06:08:40.368329Z",
       "op": "heartbeat",
       "revision": 299,
@@ -809,9 +801,17 @@
       "run_id": "w02-pr-cleanup-20261130T0650Z",
       "target": "oeis-a303543.R1.H1",
       "worker": "w02"
+    },
+    {
+      "at": "2026-11-30T07:41:01Z",
+      "op": "record",
+      "revision": 398,
+      "run_id": "w07-proof-continuation-20261130T0705Z",
+      "target": "Erdos1052.erdos_1052.R2.H1.R3.H2.R2.H1.R1.H2.R3.H1",
+      "worker": "w07"
     }
   ],
-  "revision": 397,
+  "revision": 398,
   "schema_version": 1,
   "targets": {
     "Erdos1013.erdos_1013.parts.ii.R2.H1": {
@@ -963,22 +963,50 @@
       "record": {
         "evidence": {
           "artifact": {
-            "head_sha": "5e3c875119443bd1e3ba217b15247c4d7b1c6185",
+            "head_sha": "3b798dad20ecf7fab0187cbfcd9feeae0dd00b82",
             "kind": "exact_target_proof",
             "path": "proofs/Erdos1052.erdos_1052.R2.H1.R3.H2.R2.H1.R1.H2.R3.H1.lean",
-            "proof_sha256": "e29e2a62669165159e29c5d45f6166f202debc48dece422af9b9290937bfd52b",
+            "proof_sha256": "07100abc275e388dbfdbc3a17aafdb67f7457f58efea046fde6c377abc30e7c7",
             "target_id": "Erdos1052.erdos_1052.R2.H1.R3.H2.R2.H1.R1.H2.R3.H1"
           },
+          "failed_attempts": [
+            {
+              "accepted": false,
+              "attempt": 1,
+              "axioms": [
+                "propext",
+                "sorryAx",
+                "Quot.sound"
+              ],
+              "build_exit": 0,
+              "checker_exit": 1,
+              "conclusion": "failure",
+              "evidence_path": "research/math-fleet/workers/w07/runs/20261130T0705Z/erdos1052-mod3/attempts/01",
+              "official_verdict": "rejected",
+              "proof_exit": 1,
+              "proof_git_blob": "f3b875ca2812db3ecba07b31d016f971e7d2857e",
+              "proof_sha256": "e29e2a62669165159e29c5d45f6166f202debc48dece422af9b9290937bfd52b",
+              "reason": "does not compile: three redundant norm_num calls after goals were already closed",
+              "run_id": 46373841169,
+              "run_url": "https://github.com/tharunekam/open-math-agents/actions/runs/46373841169",
+              "source_commit": "5e3c875119443bd1e3ba217b15247c4d7b1c6185"
+            }
+          ],
           "hosted_workflow": ".github/workflows/math-fleet-w07-erdos1052-mod3-verify.yml",
-          "independent_source_review": "pass reported on the exact frozen source; full review packet pending archive",
+          "independent_review": {
+            "proof_sha256": "07100abc275e388dbfdbc3a17aafdb67f7457f58efea046fde6c377abc30e7c7",
+            "report_ref": "https://github.com/tharunekam/open-math-agents/blob/3b798dad20ecf7fab0187cbfcd9feeae0dd00b82/research/math-fleet/workers/w07/runs/20261130T0705Z/erdos1052-mod3/attempts/02/REVIEW.json",
+            "reviewer_id": "independent-source-reviewer",
+            "verdict": "pass"
+          },
           "parent_closed": false,
-          "report_ref": "https://github.com/tharunekam/open-math-agents/blob/5e3c875119443bd1e3ba217b15247c4d7b1c6185/research/math-fleet/workers/w07/runs/20261130T0705Z/erdos1052-mod3/ARGUMENT.md",
-          "scope": "General modular arithmetic for all natural bases and exponents; no primality premise; only exact H1, H4 remains unresolved.",
+          "report_ref": "https://github.com/tharunekam/open-math-agents/blob/3b798dad20ecf7fab0187cbfcd9feeae0dd00b82/research/math-fleet/workers/w07/runs/20261130T0705Z/erdos1052-mod3/attempts/02/REVIEW.md",
+          "scope": "Exact all-natural mod-three parity H1; six tactic-sequencing repairs only; H4 remains unresolved.",
           "verification_pending": true
         },
         "owner": "w07",
         "stage": "research",
-        "updated_at": "2026-11-30T07:27:41Z"
+        "updated_at": "2026-11-30T07:41:01Z"
       }
     },
     "Erdos324.erdos_324.R1.H1": {
@@ -2411,7 +2439,7 @@
       }
     }
   },
-  "updated_at": "2026-11-30T07:40:43Z",
+  "updated_at": "2026-11-30T07:41:01Z",
   "upstream_repository": "lefttosolve2/open-math-agents",
   "workers": {
     "w01": {
