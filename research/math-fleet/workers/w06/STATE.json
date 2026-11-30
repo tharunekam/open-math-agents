@@ -845,5 +845,25 @@
     },
     "work_completed_at": "2026-11-30T04:00:45.580594Z",
     "registry_release": "A separate compare-and-swap finish transaction releases the live lease after this checkpoint commits. Live CONTROL is authoritative; no future owner should reuse this run token."
+  },
+  "latest_worker_only_review": {
+    "kind": "worker_only_complementary_read_only_review",
+    "run_id": "w06-20261130T1111Z-carry-review",
+    "worker_generation": 6,
+    "source_state_blob": "d57f0e94936d3d691a775b8e4334de80b0ccdabf",
+    "review_path": "research/math-fleet/workers/w06/runs/20261130T111212Z/READ_ONLY_REVIEW.md",
+    "review_sha256": "c45fad283755eb9917bc70afaf7e246381eb45cd8ed2826a15b98965205286bf",
+    "review_git_blob": "481f241ffb2e7f5986f3b5e3fc0496290f0c642a",
+    "control_observed_head": "4096445ae2962781b006a0fb42cbbeaaf4e483d9",
+    "control_observed_blob": "8f58b850a7260ca67472f0c840e83876ff6bdbd6",
+    "acquisition_commit": "86184a588918ebbab1de98ab6a488ce631485bac",
+    "scope": "ownership, exact H3/R4 source, checked carry identity reuse, and archived H2 diagnostic triage",
+    "new_exact_targets": 0,
+    "new_lean_checks": 0,
+    "new_submissions": 0,
+    "new_acceptances": 0,
+    "exact_target_lease": null,
+    "next_action": "Full coordinator and target eligibility gate; reuse checked carry identity and exact finite-filter scope; route R4.H2 to its recorded default owner w03 unless transferred; isolated batch7 repairs only by authorized owner/executor.",
+    "updated_at": "2026-11-30T11:16:36.528Z"
   }
 }
