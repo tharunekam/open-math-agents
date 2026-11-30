@@ -1,0 +1,17 @@
+{
+  "ordinary_review": "pass",
+  "artifact": "A235334-mixed-prime-power-bound.md",
+  "sha256": "8faebe76a907f063a1d83759ed354ea1af23335a1fb56cdd25a7b8bffabd7c4a",
+  "bytes": 6656,
+  "statement": "For positive u=k p^e with any prime p, e>=1 and k>=1, P((2u^2-1)(2u^2+1)) and composite 2u^2-1 imply u <= (4k)^24. No coprimality condition is used.",
+  "verified_steps": [
+    "The squarefree argument gives the strict inequality B<C. The complementary square roots and both integer identities are exact.",
+    "For odd p the smaller valuation of x+y and x-y is f. At p=2 it is at most f+1, with the factor 2 in the edge product compensating exactly. The lower valuations suffice even if p divides k.",
+    "For 2-power w dividing x,v, one of B\u00b11 is divisible by w^2/2 because gcd(B-1,B+1)=2. The bound B+1<v^2/2 rules out f>=e. The argument and parametrization include t=1.",
+    "The real inequality for either edge has error 21B/u. Its integer gap is nonzero since B is a nonsquare prime.",
+    "For bounded D=c/d the result after eliminating t is a nonzero integer 8k^2 c^2-b^2 d^2 divisible by B. The resulting constant is below 198000000000<4^24.",
+    "For large D, 714/2000+102/256<1. Parallel congruences mod M=t^2/gcd(2,t^2) yield M dividing 16k^4 without cancelling 2 or another nonunit. This contradicts M>128k^4. The remaining bound 21*256*4352<4^24."
+  ],
+  "scope": "The bound is necessary and effective for each fixed cofactor. Unrestricted corrected H1 is open.",
+  "lean_kernel": "pending"
+}

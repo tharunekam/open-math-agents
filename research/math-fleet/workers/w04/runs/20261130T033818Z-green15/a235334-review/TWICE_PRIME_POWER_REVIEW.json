@@ -1,0 +1,19 @@
+{
+  "ordinary_review": "pass",
+  "artifact": "A235334-twice-prime-power.md",
+  "sha256": "d44e58fb86ab8d02bd7376b2dc58b61ff3805faa4be1d36dcb23d4e00f26373f",
+  "bytes": 2009,
+  "cofactor_theorem_sha256": "8faebe76a907f063a1d83759ed354ea1af23335a1fb56cdd25a7b8bffabd7c4a",
+  "witness_program_sha256": "c67ddec95bbef8fd0ed79c3040bcfbcfeb875d02370becc90165a4319861579b",
+  "statement": "Under the complementary-square-sum hypothesis, 2u^2-1 is prime at u=2p^e for every prime p and positive exponent e.",
+  "checks": [
+    "For p other than 3, the even u and 3|Q produce impossible 3x^2=8 modulo 16.",
+    "At p=3 the cofactor bound implies e<=44. Trial division through integer square roots establishes the two prime cases; every other table entry is checked as an actual divisor yielding a strictly nonsquare sum."
+  ],
+  "verifier_exit_status": 0,
+  "verifier_stdout": [
+    "44 exponents checked; 42 nonsquare pairs.",
+    "Prime smaller factors (exponent, A): [(1, 71), (5, 472391)]"
+  ],
+  "lean_kernel": "pending"
+}

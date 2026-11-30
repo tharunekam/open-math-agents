@@ -1,0 +1,42 @@
+{
+  "candidate": "Green14.W_3_15.R1.H1.R1.H2.R1.H2.R1.H1.lean",
+  "sha256": "7d72b28b7aea57d9c01e400911f23a55e263836d9b6c216f28252b2fe569bc53",
+  "git_blob": "c527751cf2421327c57e6c27a892d29f00ea9eaf",
+  "bytes": 374192,
+  "basis_sha256": "a1c993a940d28b5bf7618d2ba599607e9d26a9bd2ff3e38eeb8965ca6b61ef89",
+  "mechanical_comparison": "Exactly 215 private theorem cutProof declarations ending in check_sound 218 were replaced with private def. A byte comparison of the mechanically transformed reference with this submitted source succeeded.",
+  "lean_version": "v4.33.1",
+  "primary_sources": [
+    {
+      "path": "src/Lean/Elab/MutualDef.lean#L1236-L1243",
+      "git_blob": "81f3d84a62a9cfc1ef4502eb8c2e6b69618d9b2f",
+      "finding": "The async branch requires a single theorem with Elab.async enabled, oldSectionVars disabled and a header without type metavariables. Definitions take elabSync."
+    },
+    {
+      "path": "src/Lean/Elab/Tactic/Decide.lean#L109-L118",
+      "git_blob": "929dd0a01dc12e7df21860ef791f6a2cf2a038c0",
+      "finding": "The kernel-decide auxiliary theorem explicitly disables Elab.async when calling mkAuxLemma. This affects each certificate individually."
+    },
+    {
+      "path": "src/Lean/CoreM.lean#L35-L43",
+      "git_blob": "61d372630f94a66febd188f998aa81b1361a4ce0",
+      "finding": "The documented default is false with an override to true in CLI and language server unless explicitly set."
+    }
+  ],
+  "pinned_official_static_lint": {
+    "file": "proofs/Green14.W_3_15.R1.H1.R1.H2.R1.H2.R1.H1.lean",
+    "type": "step",
+    "problem": "Green14.W_3_15.R1.H1.R1.H2.R1.H2.R1.H1",
+    "ok": true,
+    "kind": "known",
+    "polarity": "proof",
+    "theorem": "OMA.solution",
+    "imports": "OMAReductions.R_Green14_W_3_15_R1_H1_R1_H2_R1_H2_R1",
+    "errors": [],
+    "target": "OMA.R_Green14_W_3_15_R1_H1_R1_H2_R1_H2_R1.H1",
+    "prerequisite": "reductions/Green14.W_3_15.R1.H1.R1.H2.R1.H2.R1.lean",
+    "needsReduction": "Green14.W_3_15.R1.H1.R1.H2.R1.H2.R1"
+  },
+  "kernel_status": "pending",
+  "memory_effect": "Unmeasured for this source. Synchronous elaboration of these 215 source declarations follows from the pinned dispatch condition."
+}

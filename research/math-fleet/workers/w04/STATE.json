@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "worker_id": "w04",
-  "updated_at": "2026-11-30T04:20:33.934Z",
+  "updated_at": "2026-11-30T04:31:50.644Z",
   "status": "exact_finite_proof_phase_diagnostics_running",
   "active_run": {
     "worker": "w04",
@@ -9,9 +9,9 @@
     "worker_generation": 4,
     "target": "Green14.W_3_15.R1.H1.R1.H2.R1.H2.R1.H1",
     "target_generation": 1,
-    "heartbeat_at": "2026-11-30T04:18:03Z",
-    "head": "50693342cd8fa427766de356e7611248f169ad2d",
-    "control_blob": "1db150879804c5bbad0b7ac7214b07e48b97e936"
+    "heartbeat_at": "2026-11-30T04:29:13Z",
+    "head": "98d86ec3a1450cbfa3ba12233059bbdc58b943ba",
+    "control_blob": "2e19fe4979a7b398c2c8c3dd5b91845316ad0d20"
   },
   "active_target": "Green14.W_3_15.R1.H1.R1.H2.R1.H2.R1.H1",
   "control_branch": "research/math-fleet-control",
@@ -112,8 +112,26 @@
       "url": "https://github.com/tharunekam/open-math-agents/actions/runs/46351838308",
       "checker_blob": "0863c4994bab16c572c45e96c10ce850144e9a47",
       "proof_blob": "ebea32ba950d155e4f74a3e5113e8d3d939b824e",
+      "state": "runner_shutdown_after_severe_memory_pressure",
+      "purpose": "distinguish dependency compilation, proof compilation and resource termination using the unchanged checker",
+      "observation": {
+        "imports_finished_at": "2026-11-30T04:18:25Z",
+        "proof_started_at": "2026-11-30T04:18:25Z",
+        "proof_process_last_rss_kib": 14988984,
+        "last_available_ram_mib": 356,
+        "swap_used_mib": 3071,
+        "shutdown_at": "2026-11-30T04:20:18Z",
+        "exit_code": 143,
+        "verdict": null,
+        "os_oom_report_available": false
+      }
+    },
+    "control_diagnostic": {
+      "commit": "9d5704198acc4e46c41b46a3f410792a692863b0",
+      "run_id": 46353163425,
+      "url": "https://github.com/tharunekam/open-math-agents/actions/runs/46353163425",
       "state": "in_progress",
-      "purpose": "distinguish dependency compilation, proof compilation and resource termination using the unchanged checker"
+      "scope": "conditional structural proof plus isolated finite subtree; not an unconditional exact-target acceptance"
     }
   },
   "next_action": "Observe the exact-head official CI result, repair concrete compilation or runtime failure, and re-run on the changed proof only.",
@@ -145,7 +163,14 @@
     "research/math-fleet/workers/w04/runs/20261130T033818Z-green15/attempt3/PREVIOUS-RUN.log",
     "research/math-fleet/workers/w04/runs/20261130T033818Z-green15/attempt3/Green14.W_3_15.R1.H1.R1.H2.R1.H2.R1.H1.lean",
     "research/math-fleet/workers/w04/runs/20261130T033818Z-green15/a235334-review/all-prime-powers.md",
-    "research/math-fleet/workers/w04/runs/20261130T033818Z-green15/a235334-review/ALL_PRIME_POWERS_REVIEW.json"
+    "research/math-fleet/workers/w04/runs/20261130T033818Z-green15/a235334-review/ALL_PRIME_POWERS_REVIEW.json",
+    "research/math-fleet/workers/w04/runs/20261130T033818Z-green15/a235334-review/mixed-prime-power-bound.md",
+    "research/math-fleet/workers/w04/runs/20261130T033818Z-green15/a235334-review/twice-prime-power.md",
+    "research/math-fleet/workers/w04/runs/20261130T033818Z-green15/a235334-review/verify_twice_prime_power.py",
+    "research/math-fleet/workers/w04/runs/20261130T033818Z-green15/a235334-review/MIXED_BOUND_REVIEW.json",
+    "research/math-fleet/workers/w04/runs/20261130T033818Z-green15/a235334-review/TWICE_PRIME_POWER_REVIEW.json",
+    "research/math-fleet/workers/w04/runs/20261130T033818Z-green15/diagnostics/NINEBIT_SERIAL_REVIEW.json",
+    "research/math-fleet/workers/w04/runs/20261130T033818Z-green15/diagnostics/MEMORY_OBSERVATION.json"
   ],
   "verification_pending": {
     "schema_version": 1,
@@ -247,6 +272,32 @@
       "independent_mathematical_review": "pass",
       "lean_kernel": "not_run",
       "original_h1_endpoint": "false_at_u_1",
+      "canonical_reduction_modified": false,
+      "new_catalog_closures": 0
+    },
+    {
+      "kind": "complete_restricted_theorem",
+      "name": "mixed_bound",
+      "target_context": "oeis-a235334.R1.H1_corrected",
+      "default_owner": "w05",
+      "scope": "Every corrected-H1 counterexample with u=k p^e satisfies u <= (4k)^24, without a coprimality requirement.",
+      "proof_path": "research/math-fleet/workers/w04/runs/20261130T033818Z-green15/a235334-review/mixed-prime-power-bound.md",
+      "proof_sha256": "8faebe76a907f063a1d83759ed354ea1af23335a1fb56cdd25a7b8bffabd7c4a",
+      "independent_mathematical_review": "pass",
+      "lean_kernel": "not_run",
+      "canonical_reduction_modified": false,
+      "new_catalog_closures": 0
+    },
+    {
+      "kind": "complete_restricted_theorem",
+      "name": "twice_prime_power",
+      "target_context": "oeis-a235334.R1.H1_corrected",
+      "default_owner": "w05",
+      "scope": "Corrected H1 holds for every parameter u=2 p^e with prime p and exponent e>=1. The 44 finite residual exponents have an exact arithmetic verifier.",
+      "proof_path": "research/math-fleet/workers/w04/runs/20261130T033818Z-green15/a235334-review/twice-prime-power.md",
+      "proof_sha256": "d44e58fb86ab8d02bd7376b2dc58b61ff3805faa4be1d36dcb23d4e00f26373f",
+      "independent_mathematical_review": "pass",
+      "lean_kernel": "not_run",
       "canonical_reduction_modified": false,
       "new_catalog_closures": 0
     }
