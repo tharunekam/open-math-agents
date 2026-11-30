@@ -1,0 +1,263 @@
+{
+  "schema_version": 1,
+  "review_scope": "ordinary mathematics",
+  "reviewer_agent": "/root/github_status",
+  "reviewed_on_utc_date": "2026-11-30",
+  "independence": {
+    "source_author": "/root/cyclotomic_integrality",
+    "reviewer_authored_source": false,
+    "reviewer_modified_source": false,
+    "source_frozen_by_author": true,
+    "method": "Independent derivation of the normalized coefficient identity, prime-sum induction, prime-avoidance covering inequality, generalized-binomial expansion, admissible-divisor involution, Mobius sign flip, and all small cases."
+  },
+  "verdict": "pass_uniform_all_index_integrality_with_Bertrand_dependency",
+  "source": {
+    "local_path": "/workspace/scratch/6872c24ae503/w07_work/odd/PARTITION_INTEGRALITY.md",
+    "bytes": 10419,
+    "sha256": "87b627a0749727f90537748f1a83126bd7c6d8a8fa0a35c18d614c5a5ce73b7a",
+    "git_blob_sha1": "bb0765e1eab5f6ee87ab39305914df3ee9cd5055",
+    "exact_final_hash_independently_verified": true,
+    "sections_reviewed": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7
+    ]
+  },
+  "exact_target": {
+    "repository": "tharunekam/open-math-agents",
+    "path": "statements/oeis-a086811.lean",
+    "snapshot_commit": "528f38f78a24a16b211dc1bb4b27fe3e1b376221",
+    "git_blob_sha1": "31c3f3fbfa261b0c95488b7a0810278c0473b284",
+    "sha256": "c913033fa25d2396fc04528348d4ed86ae546885b39a0201975e8b87459df05d",
+    "full_requirement": "For all n>=2 and primes q>n, b(n,q) is integral and nonnegative.",
+    "scope_established_in_ordinary_mathematics": "For all n>=2 and primes q>n, b(n,q) is integral, and its value is independent of the allowed q.",
+    "nonnegativity_established": false,
+    "full_conjunction_established": false
+  },
+  "dependency_change": {
+    "number_theoretic_input": "Bertrand's postulate, in its standard integer form.",
+    "stronger_two_prime_lemma_used": false,
+    "prior_two_prime_proof_invalidated": false,
+    "prior_even_only_proof_invalidated": false,
+    "new_tradeoff": "Weaker prime-distribution input, but a finite partition coefficient expansion and partition-dependent divisor involution must be formalized.",
+    "Bertrand_formalized_or_found_in_pinned_runtime_by_this_review": false
+  },
+  "checks": [
+    {
+      "id": "normalized_index_one",
+      "verdict": "pass",
+      "detail": "C1=1-X and C_d=Phi_d for d>1 make every constant coefficient1. For n>=2, direct degree-n coefficients of C1 and Phi1 both vanish. Coprime q>n gives C_(dq)=C_d(X^q)/C_d congruent to C_d^-1, including d1."
+    },
+    {
+      "id": "integral_numerator_and_parity",
+      "verdict": "pass",
+      "detail": "N=2*b=sum_{d|M}(M/d)*A_d is integral. Removing even-weight terms and reducing odd weights to1 is asserted only modulo2."
+    },
+    {
+      "id": "prime_sum_base",
+      "verdict": "pass",
+      "detail": "S(n), the sum of odd primes <=n, is8,8,15,15,15 at n5,6,7,8,9 respectively, all greater than n."
+    },
+    {
+      "id": "prime_sum_induction",
+      "verdict": "pass",
+      "detail": "For n>=10, Bertrand supplies n/2<p<=n, with prime p>=7. The strong-induction hypothesis applies at p-1>=6 and p-1<n. Integrality yields S(p-1)>=p, so S(n)>=2p>n. The floor(n/2) reduction of standard Bertrand is valid for both parities."
+    },
+    {
+      "id": "normalized_partition",
+      "verdict": "pass",
+      "detail": "Support J is nonempty because n>=5. For g=gcd(J), L=lcm(J), g divides n, L/g=lcm(j/g), and sum m_j*(j/g)=n/g."
+    },
+    {
+      "id": "prime_avoidance_cover",
+      "verdict": "pass",
+      "detail": "For positive t, the sum of distinct odd prime divisors is at most t: their product divides t and is at least their sum. If all odd primes <=n divided L/g, covering them by the normalized support parts would give S(n)<=sum(j/g)<=sum m_j*(j/g)=n/g<=n, contradicting the prime-sum lemma."
+    },
+    {
+      "id": "common_prime_exponent",
+      "verdict": "pass",
+      "detail": "Choosing one p per partition with p not dividing L/g forces v_p(j)=v_p(g)=v_p(L)=a for every support j. Since g divides n and p<=n, v_p(M)=v_p(n)+1>=a+1."
+    },
+    {
+      "id": "generalized_binomial_coefficients",
+      "verdict": "pass",
+      "detail": "B(z,m)=(-1)^m binom(z,m) is the coefficient of (1-X)^z for z in{-1,0,1}. The listed values are correct. Terms with m0 equal1, so support restriction is legitimate."
+    },
+    {
+      "id": "partition_coefficient_expansion",
+      "verdict": "pass",
+      "detail": "Multiplying the finitely many relevant series for j<=n gives A_d=sum_{lambda partitions n}F_d(lambda). Factors j>n cannot affect degree n; C_d^-1 negates all exponents. Both products in the symmetrization carry the correct B sign."
+    },
+    {
+      "id": "admissible_domain",
+      "verdict": "pass",
+      "detail": "A support j with j not dividing d or nonsquarefree d/j has nu_d(j)=0 and m_j>0, making both products zero. Restriction to D_lambda is valid. The source correctly avoids claiming admissibility implies nonzero contribution."
+    },
+    {
+      "id": "divisor_involution",
+      "verdict": "pass",
+      "detail": "For admissible d, each d/j is squarefree and all support j have p-exponent a, hence v_p(d) is a or a+1. Multiplication/division by p toggles those values. The bound v_p(M)>=a+1 preserves d|M; support divisibility and quotient squarefreeness remain true; odd p preserves odd M/d."
+    },
+    {
+      "id": "fixed_point_freeness",
+      "verdict": "pass",
+      "detail": "The chosen p is fixed for the partition. Applying the toggle twice restores d; p>1 and d>0 exclude a fixed point."
+    },
+    {
+      "id": "simultaneous_Mobius_flip",
+      "verdict": "pass",
+      "detail": "Every quotient d/j has p-exponent0 or1, toggled by the same operation. Multiplicativity gives nu_(T(d))(j)=-nu_d(j) for every support j. Thus the two binomial products are interchanged and F_(T(d))=F_d over Z."
+    },
+    {
+      "id": "finite_pairing_and_sum_exchange",
+      "verdict": "pass",
+      "detail": "Every two-element orbit has equal integer contribution, so each partition's admissible sum is even. Both divisor and partition sets are finite, justifying exchange of sums and proving N even."
+    },
+    {
+      "id": "small_indices",
+      "verdict": "pass",
+      "detail": "The rows for n2,3,4 give weighted numerators6,12,32 and b values3,6,16. Their validity for every q>n follows from the already established normalized inverse-series identity."
+    }
+  ],
+  "small_case_checks": [
+    {
+      "n": 2,
+      "M": 4,
+      "divisors": [
+        1,
+        2,
+        4
+      ],
+      "A": [
+        1,
+        1,
+        0
+      ],
+      "weighted_numerator": 6,
+      "b": 3
+    },
+    {
+      "n": 3,
+      "M": 18,
+      "divisors": [
+        1,
+        2,
+        3,
+        6,
+        9,
+        18
+      ],
+      "A": [
+        1,
+        -1,
+        1,
+        -1,
+        0,
+        0
+      ],
+      "weighted_numerator": 12,
+      "b": 6
+    },
+    {
+      "n": 4,
+      "M": 24,
+      "divisors": [
+        1,
+        2,
+        3,
+        4,
+        6,
+        8,
+        12,
+        24
+      ],
+      "A": [
+        1,
+        1,
+        -1,
+        1,
+        -1,
+        0,
+        1,
+        0
+      ],
+      "weighted_numerator": 32,
+      "b": 16
+    }
+  ],
+  "findings": {
+    "mathematical_defects_found": [],
+    "proof_changes_required": [],
+    "critical_conditions_to_preserve": [
+      "Choose one avoiding odd prime p per partition, independently of d.",
+      "Keep the normalized C1; replacing it by Phi1 in inverse coefficients changes signs.",
+      "Use support m_j>0 when proving zero-exponent terms vanish.",
+      "Admissibility is only a sufficient restriction of the contributing domain, not an iff test for nonzero F.",
+      "Use g|n to justify the exponent capacity in M after multiplying by p.",
+      "Keep both integer-valued generalized-binomial products and their common partition indexing.",
+      "Treat the numerator reduction modulo2 as a congruence, not integer equality.",
+      "Keep n2,3,4 as separate exact cases."
+    ]
+  },
+  "verification_status": {
+    "Lean_verified": false,
+    "reviewer_invoked_Lean": false,
+    "official_checker_executed": false,
+    "statement_guard_executed": false,
+    "axiom_report_generated": false,
+    "reviewer_executed_new_finite_auditor": false,
+    "source_hash_and_JSON_structure_checked": true,
+    "audit_method_for_small_cases": "Independent symbolic coefficient and exact weighted-sum calculation."
+  },
+  "formalization_boundary": [
+    "Integer coefficient transport to the exact rational b definition",
+    "Normalized cyclotomic and inverse-series identity including d1",
+    "Finite partition coefficient expansion",
+    "Elementary generalized-binomial values or an equivalent {-1,0,1} coefficient encoding",
+    "Bertrand-derived odd-prime-sum bound and normalized-support covering argument",
+    "Finite gcd/lcm valuation relations",
+    "A fixed-point-free divisor involution preserving all admissibility conditions",
+    "Simultaneous Mobius sign flip and integer parity conclusion",
+    "Exact small-index calculations"
+  ],
+  "nonnegativity": {
+    "verdict": "unresolved",
+    "reason": "Pairing proves evenness; equal paired contributions may be negative. Neither summandwise nor partitionwise positivity is established.",
+    "example": "At n3,q5,d2 the integer numerator contribution is -9, although the total is12."
+  },
+  "novelty": {
+    "new_theorem_claim": false,
+    "note": "The source presents a reconstructed ordinary proof of known integrality. This review does not compare its argument with Gong's original proof."
+  },
+  "counts": {
+    "independent_ordinary_mathematical_reviews": 1,
+    "new_Lean_checks": 0,
+    "new_catalog_obligations_closed": 0,
+    "new_submissions": 0,
+    "new_acceptances": 0
+  },
+  "additional_verified_corollary": {
+    "verdict": "pass_ordinary_mathematics",
+    "scope": "The same involution can pair all admissible positive divisors d of M, without filtering to odd M/d.",
+    "argument": "All source preservation arguments except the now-unneeded parity-slice condition remain valid. For the lower member d with p-exponent a, the partner is p*d and F_(p*d)=F_d. Their weighted contribution to N is (M/d+M/(p*d))*F_d=(p+1)*(M/(p*d))*F_d, an even integer since p is odd.",
+    "conclusion": "Each fixed partition contributes an integer directly to b=N/2. The odd-weight filter and preliminary reduction modulo2 can therefore be omitted in this alternative presentation.",
+    "positivity": "Not established: the common integer F_d may be negative.",
+    "frozen_source_modified": false,
+    "new_Lean_verification": false
+  },
+  "reported_partition_audit": {
+    "reported_by": "Parent and proof-author agents",
+    "n_range": "5..16",
+    "partitions": 903,
+    "admissible_pair_orbits": 1745,
+    "nonzero_orbits": 1070,
+    "exact_factor_swaps": 3490,
+    "result": "pass",
+    "reviewer_reran_audit": false,
+    "scope": "Supplementary finite evidence only; not a universal or Lean verdict."
+  }
+}

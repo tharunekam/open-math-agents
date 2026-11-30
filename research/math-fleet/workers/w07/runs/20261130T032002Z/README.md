@@ -18,6 +18,8 @@ For odd indices, the proof uses two successive pairings in characteristic two. T
 
 The additional uniform argument in `odd/PARTITION_INTEGRALITY.md` covers all indices in one construction and uses only Bertrand's postulate. It expands the coefficient into a finite sum over partitions, chooses an odd prime absent from each normalized partition, and toggles that prime in the admissible divisors. The toggle swaps the two integer binomial products and preserves odd weights, so the relevant sum is even. This avoids the stronger prime-gap input but requires more finite-partition infrastructure in Lean. Neither route is claimed to be Gong's original proof, which was not retrieved in full. Its separate review report records the final independent verdict.
 
+The independent reviewer also verified a simpler weighted version: pair **all** admissible divisors `d,p*d`, not just those with odd weight. For the equal partition contributions `F_d=F_(p*d)`, their contribution to `2*b` is `(p+1)*(M/(p*d))*F_d`, an even integer because `p` is odd. This removes the preliminary odd-weight filter and gives an integer contribution to `b` for each partition directly. The frozen source proof remains valid; the review JSON records this additional corollary.
+
 `lean/ParityPairing.lean` contains six generic finite-sum and algebraic lemma drafts without proof placeholders. **It has not been compiled.** It does not implement the cyclotomic identities, divisor partitions, complete integrality theorem, or sign assertion. `lean/LEAN_HANDOFF.md` lists those remaining bridges and the inspected runtime limitations.
 
 ## Reproducible finite checks
