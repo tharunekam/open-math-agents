@@ -1,0 +1,402 @@
+{
+  "schema_version": 1,
+  "status": "pass_exact_source_and_full_statement_guards_precompilation",
+  "repository": "tharunekam/open-math-agents",
+  "reviewer_role": "independent mathematical and pinned-API reviewer",
+  "combined_source": {
+    "filename": "ColorCoverDensity.lean",
+    "bytes": 86969,
+    "sha256": "f75ce6db0127ff748be55d5e25b00a6efa7d25fe0163c0337a56107d02e7906b",
+    "git_blob": "2598f012f46c8bf369ecf5417d3f6bd57eb8f86c"
+  },
+  "combined_guards": {
+    "filename": "ColorCoverDensityGuards.lean",
+    "bytes": 37566,
+    "sha256": "73d09c0c8eac39d763438f87f4a99e1aa7325b24b3fb2a931015b75b0d057969",
+    "git_blob": "c04721fbc6fb9ee92d6f27b20ec2a8d7eea5891e"
+  },
+  "accepted_chain": {
+    "source": {
+      "filename": "ColorCoverCompleteRepair.lean",
+      "bytes": 51453,
+      "sha256": "74a166f1991fd8e63118eb509d87804b10366f54f42706d3388a619f77f7b780",
+      "git_blob": "a63ccf160d97b800fb3c03275d30a28a3064069e"
+    },
+    "guards": {
+      "filename": "ColorCoverBlowupGuards.lean",
+      "bytes": 19782,
+      "sha256": "7f16489ddac24065ace2e48fc72c24ad5e9beac12c5e0827c2abc3f68570431d",
+      "git_blob": "cff6316392bf1bf83e50914c692b09bf241a6d93"
+    },
+    "accepted_theorem_pairs": 33,
+    "verification_run": 46376778981,
+    "request_head": "63a507f006842ecce9b7c977fa66cfd037a1d273",
+    "source_exact_contiguous_block_after_added_header": true,
+    "source_block_byte_offset": 52,
+    "source_is_byte_prefix": false,
+    "guards_exact_byte_prefix": true,
+    "accepted_status_unchanged": true
+  },
+  "assembly": {
+    "added_header": "import Mathlib.Combinatorics.SimpleGraph.DegreeSum\n\n",
+    "added_header_bytes": 52,
+    "repaired47_bytes": 77718,
+    "repaired47_sha256": "d2ad631a3355f1065d604e1bbf3b1a77113d648954a75880d9db9092d5870e7c",
+    "source_exact_assembly": true,
+    "guard_exact_assembly": true,
+    "source_order": "DegreeSum header; exact accepted33 block; six quantitative appendices; private, summed-incidence and edge-density appendices",
+    "separator_before_each_appendix": "two newline bytes",
+    "guard_order": "exact frozen47 guard prefix followed by three new guard appendices",
+    "no_other_source_or_guard_edits": true
+  },
+  "appendix_pairs": [
+    {
+      "source": {
+        "filename": "IsolatedCoverAppend.lean",
+        "bytes": 3019,
+        "sha256": "ec443f29c4da831063a533d42ed012af516ff83d604cdd9d073f2e0d51d9a551",
+        "git_blob": "ca8c9cc9027e712dc61af6a078b894d1ad52c83a"
+      },
+      "guard": {
+        "filename": "IsolatedCoverGuardsAppend.lean",
+        "bytes": 1978,
+        "sha256": "c33a7972d2295b13bf551cdb16c2a3a9c95813c3183cf1dc1e1e0b8260d4fd79",
+        "git_blob": "3116c68841e23ffe9570451b4a15cde5aa6a7364"
+      }
+    },
+    {
+      "source": {
+        "filename": "IndependentDeletionAppend.lean",
+        "bytes": 3533,
+        "sha256": "2b50a73dfa9b988fb2d518d821ed524f1626a3be4d40ba006f23b68dfac3262f",
+        "git_blob": "3468938868d5a3bcd4be7cd7621312b997078923"
+      },
+      "guard": {
+        "filename": "IndependentDeletionGuardsAppend.lean",
+        "bytes": 1423,
+        "sha256": "c2aca934fe574e9532d2a5fbe5198a79e50c0b4439a726624c4e91efbc047fda",
+        "git_blob": "87e7d51cfe25b623fea7b9e0ec7127979f380400"
+      }
+    },
+    {
+      "source": {
+        "filename": "CoverIncidenceAppend.lean",
+        "bytes": 6985,
+        "sha256": "c0f768d66b1e0bfd48a1e6ddeb9f94a13cac244460bf0d879c07bd5907db3e80",
+        "git_blob": "ebb27c697fb32b0da4d3d1b2939ed273f6ad82f3"
+      },
+      "guard": {
+        "filename": "CoverIncidenceGuardsAppend.lean",
+        "bytes": 1987,
+        "sha256": "b84db409574df80c48431d76da65bcf948438c98a8cddae5aab89790e33ad481",
+        "git_blob": "9d0e6550d02aed560a03913cfd9cab98a7dfc974"
+      }
+    },
+    {
+      "source": {
+        "filename": "CoverExcessAppend.lean",
+        "bytes": 2035,
+        "sha256": "419df408768df1b28cd044f3a78243d4ef8f965e234edb92857e941cccbc84a4",
+        "git_blob": "33b79115efd2766cc5231a47dc00850c4007fe97"
+      },
+      "guard": {
+        "filename": "CoverExcessGuardsAppend.lean",
+        "bytes": 2073,
+        "sha256": "28f0274a3e8ee726d0c53a409e9bf903f2f23915432842cf584fc167120428de",
+        "git_blob": "1f390d1f19e8b9d143d9e7f0e14ab10d89c79d67"
+      }
+    },
+    {
+      "source": {
+        "filename": "CoverDegreeAppend.lean",
+        "bytes": 8759,
+        "sha256": "aea6bed292d72ee272486ed62df45823f0bd580608c20fe9da24d48e2927b830",
+        "git_blob": "296b45cedad19f7ff08e9a554f39f0255ea421ef"
+      },
+      "guard": {
+        "filename": "CoverDegreeGuardsAppend.lean",
+        "bytes": 2569,
+        "sha256": "536ea6845c3ef0f6fafbbd496989c2ddcf608a60805a18213f7b71f32c27f78c",
+        "git_blob": "2a5371ba57266b2897c96b27f6687187aa01b66a"
+      }
+    },
+    {
+      "source": {
+        "filename": "CoverDegreeExcessAppend.lean",
+        "bytes": 1922,
+        "sha256": "e784ceb58b89f6e9464c5fcba0413cb1aaec07d69f26fc82a0d3f5ee99f32f2d",
+        "git_blob": "9c1f33c5b58d270272e0a811afaf189d581d395d"
+      },
+      "guard": {
+        "filename": "CoverDegreeExcessGuardsAppend.lean",
+        "bytes": 2134,
+        "sha256": "6e723bac32fedcc226f49ee7bb86665481acde34327df831b77791992541ceda",
+        "git_blob": "7ba56467dc55f19987ae8d165dac5acf93853945"
+      }
+    },
+    {
+      "source": {
+        "filename": "MinimumCoverPrivateAppend.lean",
+        "bytes": 3736,
+        "sha256": "24accc6d828020e5058757a78faf4c02f82ee3aeba84d4dab6a5960a9c7fc8d0",
+        "git_blob": "403ba41112bb2df368245d5b90974cbf4fac774c"
+      },
+      "guard": {
+        "filename": "MinimumCoverPrivateGuardsAppend.lean",
+        "bytes": 2192,
+        "sha256": "3c9df0b570b697b9174490a6e100a61f603ebf11821036d27e9c21f127a09fd8",
+        "git_blob": "ae7b326b6b590d2ca21f6a9b718c7e72cc2c6b4f"
+      }
+    },
+    {
+      "source": {
+        "filename": "SumIncidenceAppend.lean",
+        "bytes": 3725,
+        "sha256": "67ef0f50822cffcc56f0d5eafd24139261b7abf1189fe80fe64c8074bbf15a2f",
+        "git_blob": "2f2294dd48caef28f7be151d1120f3fca3e64f7f"
+      },
+      "guard": {
+        "filename": "SumIncidenceGuardsAppend.lean",
+        "bytes": 2589,
+        "sha256": "2ef4f738c50065771930f199cd4e7ef69af60cc6815875559e50c0fffe23f369",
+        "git_blob": "2797d9a20c1d2a464645be88589b1a7b3b9fd4f0"
+      }
+    },
+    {
+      "source": {
+        "filename": "EdgeDensityAppend.lean",
+        "bytes": 1732,
+        "sha256": "31b018b161bbf78c09dcfbc5f014f54a19f6af8c498d40cbc58901bf4f228010",
+        "git_blob": "5e20da9fbae96cdd47f1172672700c7f9fdd7076"
+      },
+      "guard": {
+        "filename": "EdgeDensityGuardsAppend.lean",
+        "bytes": 821,
+        "sha256": "d6021a7286371abb57534d52c001dd28b60dc75327f41fcdb8713efbda2e31f8",
+        "git_blob": "8cdab78af00ef9859a0c99e66a5cf1eb62c472c7"
+      }
+    }
+  ],
+  "repair_review": {
+    "failed_frozen47_source": {
+      "filename": "ColorCoverQuantitative.lean",
+      "bytes": 76452,
+      "sha256": "fc0640c57a8188ca01e2353c48ac63861f7217cc8ae0d426d30d0f7d5c132e0b",
+      "git_blob": "c9184ee9d3e94602af1783588f997b278ef23a17"
+    },
+    "failed_frozen47_guards": {
+      "filename": "ColorCoverQuantitativeGuards.lean",
+      "bytes": 31958,
+      "sha256": "362991dcaca34d3607693bc7eee1ddcf2b6a78842ea885a88636111398e47545",
+      "git_blob": "030f3788a9d88bed4adf7cafa7881e11401fcc33"
+    },
+    "actual_rejection_reported": true,
+    "reported_failure": "All three CloneAt/neighborSet card bridges remained presentation-sensitive after explicit definition unfolding.",
+    "reviewer_prior_unfolding_recommendation_was_insufficient": true,
+    "changed_source": "CoverDegreeAppend.lean",
+    "changed_proof_sites": 3,
+    "repair": "Replace each failed simp-only cardinal conversion with a local explicit equivalence CloneAt E a ≃ E.neighborSet a, Fintype.card_congr, and Nat.card_eq_fintype_card.symm.",
+    "equivalence_maps": "Both maps preserve val and property; inverse equations are rfl after subtype cases.",
+    "equality_direction": "Fintype.card(CloneAt E a) = Nat.card(E.neighborSet a), followed by rewriting the latter to the former.",
+    "all47_previous_statement_bytes_equal": true,
+    "all14_pending_quantitative_statement_bytes_equal": true,
+    "all_frozen47_guards_unchanged": true,
+    "prior14_accepted_after_failed_run": 0
+  },
+  "quantitative_mathematical_findings": [
+    "Arbitrary isolated vertices can all be assigned the chosen apex color; they cannot supply a witness for any required different color. This proves equality of all admissible cover-size sets, without finiteness or attainment assumptions.",
+    "Restoring an independent deleted set uses exactly one extra color. The four conditional-coloring adjacency cases have the correct inequality orientations, including both-complement injectivity.",
+    "Residual noncolorability is converted into an actual exact-chromatic witness by the previously checked successor extraction theorem before inserting it into the literal defining minimum.",
+    "Deleting original S plus the apex leaves exactly the complement originals and all clones. The explicit equivalence and all nine independence cases are correct.",
+    "Deleting original S plus all avoiding clones leaves exactly the complement originals, the hit clones, and the apex. The subtype double-negation case is discharged classically, preserving every retained vertex.",
+    "Both incidence inequalities are additive; finite cardinal partition, sum and option identities preserve the apex term without natural-number subtraction.",
+    "The family incidence theorems do not require exact base chromatic number because the actual cover condition already implies extension noncolorability.",
+    "The closed-neighborhood complement lower bound uses noncolorability and positive k to obtain an exact residual witness; it is not restricted to globally minimum-order input graphs.",
+    "An original extension vertex has old-neighbor cardinal plus cardinal of all clone sets containing it. A clone has neighborhood-set cardinal plus one for the apex.",
+    "The degree inequalities remove the global apex contribution once. The clone's own apex-neighbor contribution remains as the additional one in its size bound.",
+    "Each explicit-excess corollary substitutes the exact order equality and cancels the common literal minimum addend. No subtraction truncates a potential deficit."
+  ],
+  "quantitative_guard_findings": [
+    "Every guard preserves the source's vertex and family universes and all exact finite-instance hypotheses.",
+    "Both isolated-invariance guards expand complete cover predicates and both natural infima; arbitrary empty or infinite added vertex types and k,m=0 remain allowed.",
+    "The first two independent-deletion guards retain all natural k and arbitrary V. The residual literal-minimum guard retains positive k, both finite types, triangle-freeness, independence, and noncolorability.",
+    "All family bounds expand Covers into every proper-coloring, apex-color, family-index and color-witness quantifier.",
+    "Every literal minimum uses canonical _root_.InfSet.sInf and the exact chromatic value cast(k)+1.",
+    "All excess guards retain order=literal minimum+t and allow t=0.",
+    "No exact base chromatic premise, optimal-family premise or hidden family-minimality assumption was introduced.",
+    "Root-qualified source theorem references and definitions are used throughout; no weakened or shadowed minimum definition was found."
+  ],
+  "new_seven_source_and_guard_findings": [
+    {
+      "theorem": "minimum_cover_private_requirement",
+      "scope": "Arbitrary V and all k, actual attained independent family indexed Fin(tau G k), chosen member j; no finite V, exact chromatic, triangle-free or positivity premise.",
+      "proof": "If j has no private coloring/apex requirement, remove j and use accepted finite-family reindexing to obtain a smaller admissible cover. Fintype.card_subtype_lt contradicts tau minimality.",
+      "guard": "Full cover predicate and iff i=j private condition exposed, with root-qualified tau and theorem references.",
+      "boundary": "Uniqueness is among the selected family members; this is not a packing statement over all independent sets."
+    },
+    {
+      "theorem": "palette_le_card_add_one_of_hits_except",
+      "scope": "Finite V, a coloring and apex color, all k, actual hit witnesses; no graph independence premise.",
+      "proof": "Surjection Option S to Fin k maps none to apex and some x to its color. Cardinal comparison gives k≤Nat.card S+1.",
+      "guard": "All hit quantifiers, finite instance, coloring and chosen apex retained without added assumptions."
+    },
+    {
+      "theorem": "minimum_cover_neighborhood_size",
+      "scope": "Finite V, all k including zero, attained independent cover indexed Fin(tau G(k+1)); no exact chromatic or triangle-free premise.",
+      "proof": "Apply the private requirement, then the palette-size bound, and cancel the additive one.",
+      "guard": "Full cover predicate and every minimum-family index retained; root-qualified tau."
+    },
+    {
+      "theorem": "sum_cover_incidence_eq_sum_neighborhood_card",
+      "scope": "Arbitrary V,J universes, both finite, any set family; no graph or cover premise.",
+      "proof": "Explicit equivalence swaps sigma coordinates between (x,j with x∈I j) and (j,x∈I j); Nat.card_sigma converts both sides into the displayed sums.",
+      "guard": "Both sums and all finite instances retained exactly."
+    },
+    {
+      "theorem": "independent_cover_total_incidence_excess_bound",
+      "scope": "Finite V,J, hk>0, triangle-free base, actual independent cover at palette k+1, literal exact order=h_min+t; t=0 allowed; no exact chromatic premise.",
+      "proof": "Sum the original pointwise degree-plus-containing-count bound, exchange incidence sums, and evaluate the constant sum.",
+      "guard": "Full cover quantifiers and canonical literal minimum are visible; all source premises retained exactly."
+    },
+    {
+      "theorem": "minimum_cover_total_degree_excess_bound",
+      "scope": "Finite V, hk>0, triangle-free, actual attained family and cover at palette k+1, order=h_min+t; t=0 allowed; no separate exact chromatic premise.",
+      "proof": "Each selected member contributes at least k incidences; sum over Fin tau and insert into the actual-family total bound.",
+      "guard": "The actual minimum-family and full cover hypotheses are retained, so no attainment is silently assumed."
+    },
+    {
+      "theorem": "tau_edge_density_excess_bound",
+      "scope": "Finite V, hk>0, triangle-free, exact chromaticNumber=cast(k)+1, literal order=h_min+t; t=0 allowed.",
+      "proof": "Exact chromatic equality permits checked tau attainment. Apply the minimum-family aggregate bound and the pinned graph degree-sum identity.",
+      "guard": "Exact chromatic equality, all finite data and the canonical literal minimum are retained; no family predicate is assumed because source derives it."
+    }
+  ],
+  "pinned_apis": {
+    "mathlib_commit": "0df444a360eaa60ab8c11dca51a86af692955474",
+    "inherited_checks": [
+      {
+        "path": "Mathlib/Combinatorics/SimpleGraph/Basic.lean",
+        "git_blob": "8ce12ed2ddcb403bf3c6271ac11e916867938535",
+        "checked": [
+          "neighborSet definition",
+          "mem_neighborSet",
+          "ne_of_adj"
+        ]
+      },
+      {
+        "path": "Mathlib/Data/Fintype/Card.lean",
+        "git_blob": "882bcfa5829eca220faf26d0bee76bf2f055558f",
+        "checked": [
+          "card_subtype_compl",
+          "card_subtype_le"
+        ]
+      },
+      {
+        "path": "Mathlib/Data/Fintype/Sum.lean",
+        "git_blob": "f81e74ea2f2cfcf2c82f3f6629743c4c2e9a19e0",
+        "checked": [
+          "Equiv.sumCompl orientation and imported use",
+          "Fintype.card_sum"
+        ]
+      },
+      {
+        "path": "Mathlib/SetTheory/Cardinal/Finite.lean",
+        "git_blob": "641e8fc54643bd267951d744a4569883eb666dd5",
+        "checked": [
+          "Nat.card_eq_fintype_card"
+        ]
+      },
+      {
+        "path": "Mathlib/Combinatorics/SimpleGraph/Clique.lean",
+        "git_blob": "6d7e79588587ee0bb39e42a511430526dd847de0",
+        "checked": [
+          "public import of Cardinal.Finite through Coloring.Vertex"
+        ]
+      }
+    ],
+    "additional_checks": [
+      {
+        "path": "Mathlib/Data/Fintype/Card.lean",
+        "git_blob": "882bcfa5829eca220faf26d0bee76bf2f055558f",
+        "checked": [
+          "Fintype.card_subtype_lt",
+          "Fintype.card_congr"
+        ]
+      },
+      {
+        "path": "Mathlib/SetTheory/Cardinal/Finite.lean",
+        "git_blob": "641e8fc54643bd267951d744a4569883eb666dd5",
+        "checked": [
+          "Nat.card_eq_fintype_card",
+          "Nat.card_congr",
+          "Nat.card_sigma"
+        ]
+      },
+      {
+        "path": "Mathlib/Combinatorics/SimpleGraph/DegreeSum.lean",
+        "git_blob": "73bba052f953eb70a637c8a85b7b558053d4a510",
+        "checked": [
+          "sum_degrees_eq_twice_card_edges with Fintype V and DecidableRel G.Adj"
+        ]
+      },
+      {
+        "path": "Mathlib/Combinatorics/SimpleGraph/Finite.lean",
+        "git_blob": "68bc2a4e5783e6d9179a4d1ca5a6c092ec83c047",
+        "checked": [
+          "card_neighborSet_eq_degree",
+          "card_edgeSet"
+        ]
+      }
+    ]
+  },
+  "lexical_policy": {
+    "status": "pass",
+    "verifier_commit": "bbd03cf51dffbae70b761c0cd3d89c4d61adaf8c",
+    "verifier_git_blob": "30c9292859b1742cf86e683e12cffccf1b9d50cc",
+    "policy_relaxation": false,
+    "source_imports": [
+      "Mathlib.Combinatorics.SimpleGraph.DegreeSum",
+      "Mathlib.Data.Fintype.Option",
+      "Mathlib.Data.Fintype.Sum",
+      "Mathlib.Combinatorics.SimpleGraph.Coloring.Vertex"
+    ],
+    "guard_imports": []
+  },
+  "selected_theorems": [
+    "independent_cover_isolated_extension_iff",
+    "tau_isolated_extension",
+    "colorable_succ_of_independent_complement",
+    "not_colorable_independent_complement",
+    "literal_minimum_le_card_independent_complement",
+    "independent_cover_independent_set_bound",
+    "independent_cover_incidence_bound",
+    "independent_cover_excess_bound",
+    "independent_cover_incidence_excess_bound",
+    "literal_minimum_add_neighbor_card_le",
+    "independent_cover_original_incidence_bound",
+    "independent_cover_neighborhood_size_bound",
+    "independent_cover_original_incidence_excess_bound",
+    "independent_cover_neighborhood_excess_bound",
+    "minimum_cover_private_requirement",
+    "palette_le_card_add_one_of_hits_except",
+    "minimum_cover_neighborhood_size",
+    "sum_cover_incidence_eq_sum_neighborhood_card",
+    "independent_cover_total_incidence_excess_bound",
+    "minimum_cover_total_degree_excess_bound",
+    "tau_edge_density_excess_bound"
+  ],
+  "expected_pending_theorem_pairs": 21,
+  "expected_pending_actual_axiom_reports": 42,
+  "total_source_theorem_count": 54,
+  "total_guard_theorem_count": 54,
+  "actual_compilation_status": "pending",
+  "actual_kernel_verification_performed_by_reviewer": false,
+  "new_pairs_accepted_by_this_review": 0,
+  "concrete_remaining_mathematical_defect_found": false,
+  "R2_H2_solved": false,
+  "official_catalog_h3_wrapper_proved": false,
+  "uniform_small_cover_construction_provided": false,
+  "general_pendant_no_net_gain_proved": false,
+  "partial_Mycielski_counterexample_scope": "Construction-specific proper three-coloring certificate; not a disproof of the bare existential order bound.",
+  "remote_mutations": 0
+}

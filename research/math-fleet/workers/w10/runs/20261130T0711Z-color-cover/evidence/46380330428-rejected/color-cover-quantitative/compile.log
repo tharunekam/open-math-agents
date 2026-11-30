@@ -1,0 +1,113 @@
+/home/runner/work/open-math-agents/open-math-agents/helper-evidence/color-cover-quantitative/assembled.lean:1800:19: warning: This simp argument is unused:
+  Nat.add_assoc
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [Nat.add_comm, Nat.add_left_comm]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/home/runner/work/open-math-agents/open-math-agents/helper-evidence/color-cover-quantitative/assembled.lean:2044:2: error: Type mismatch: After simplification, term
+  htotal
+ has type
+  @LE.le ℕ instLENat (sInf {m | ∃ F, F.CliqueFree 3 ∧ F.chromaticNumber = ↑k + 1} + Fintype.card { x // G.Adj a x } + 1)
+    (Fintype.card V)
+but is expected to have type
+  @LE.le ℕ instLENat (sInf {n | ∃ H, H.CliqueFree 3 ∧ H.chromaticNumber = ↑k + 1} + Fintype.card ↑{w | G.Adj a w} + 1)
+    (Fintype.card V)
+/home/runner/work/open-math-agents/open-math-agents/helper-evidence/color-cover-quantitative/assembled.lean:2098:4: error: Type mismatch: After simplification, term
+  literal_minimum_add_neighbor_card_le E (Sum.inl x) hk hEtriangle hEnot
+ has type
+  @LE.le ℕ instLENat
+    (sInf {n | ∃ H, H.CliqueFree 3 ∧ H.chromaticNumber = ↑k + 1} + Fintype.card ↑{w | E.Adj (Sum.inl x) w} + 1)
+    (Fintype.card (V ⊕ Option J))
+but is expected to have type
+  @LE.le ℕ instLENat
+    (sInf {n | ∃ H, H.CliqueFree 3 ∧ H.chromaticNumber = ↑k + 1} + Fintype.card { x_1 // E.Adj (Sum.inl x) x_1 } + 1)
+    (Fintype.card (V ⊕ Option J))
+/home/runner/work/open-math-agents/open-math-agents/helper-evidence/color-cover-quantitative/assembled.lean:2162:4: error: Type mismatch: After simplification, term
+  literal_minimum_add_neighbor_card_le E (Sum.inr (some j)) hk hEtriangle hEnot
+ has type
+  @LE.le ℕ instLENat
+    (sInf {n | ∃ H, H.CliqueFree 3 ∧ H.chromaticNumber = ↑k + 1} + Fintype.card ↑{w | E.Adj (Sum.inr (some j)) w} + 1)
+    (Fintype.card (V ⊕ Option J))
+but is expected to have type
+  @LE.le ℕ instLENat
+    (sInf {n | ∃ H, H.CliqueFree 3 ∧ H.chromaticNumber = ↑k + 1} + Fintype.card { x // E.Adj (Sum.inr (some j)) x } + 1)
+    (Fintype.card (V ⊕ Option J))
+'MathFleetColorCover.independent_cover_isolated_extension_iff' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'MathFleetColorCoverAudit.independent_cover_isolated_extension_iff' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'MathFleetColorCover.tau_isolated_extension' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MathFleetColorCoverAudit.tau_isolated_extension' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MathFleetColorCover.colorable_succ_of_independent_complement' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'MathFleetColorCoverAudit.colorable_succ_of_independent_complement' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'MathFleetColorCover.not_colorable_independent_complement' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MathFleetColorCoverAudit.not_colorable_independent_complement' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'MathFleetColorCover.literal_minimum_le_card_independent_complement' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'MathFleetColorCoverAudit.literal_minimum_le_card_independent_complement' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'MathFleetColorCover.independent_cover_independent_set_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MathFleetColorCoverAudit.independent_cover_independent_set_bound' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'MathFleetColorCover.independent_cover_incidence_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MathFleetColorCoverAudit.independent_cover_incidence_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MathFleetColorCover.independent_cover_excess_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MathFleetColorCoverAudit.independent_cover_excess_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MathFleetColorCover.independent_cover_incidence_excess_bound' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'MathFleetColorCoverAudit.independent_cover_incidence_excess_bound' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'MathFleetColorCover.literal_minimum_add_neighbor_card_le' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+'MathFleetColorCoverAudit.literal_minimum_add_neighbor_card_le' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+'MathFleetColorCover.independent_cover_original_incidence_bound' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+'MathFleetColorCoverAudit.independent_cover_original_incidence_bound' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+'MathFleetColorCover.independent_cover_neighborhood_size_bound' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+'MathFleetColorCoverAudit.independent_cover_neighborhood_size_bound' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+'MathFleetColorCover.independent_cover_original_incidence_excess_bound' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+'MathFleetColorCoverAudit.independent_cover_original_incidence_excess_bound' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+'MathFleetColorCover.independent_cover_neighborhood_excess_bound' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+'MathFleetColorCoverAudit.independent_cover_neighborhood_excess_bound' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]

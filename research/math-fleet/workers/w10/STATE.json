@@ -1,8 +1,8 @@
 {
   "schema_version": 1,
   "worker_id": "w10",
-  "updated_at": "2026-11-30T08:15:59Z",
-  "status": "active_color_cover_recurrence_verification",
+  "updated_at": "2026-11-30T08:39:27Z",
+  "status": "active_color_cover_quantitative_verification",
   "active_run": {
     "run_id": "w10-color-cover-recurrence-20261130T0711Z",
     "worker_generation": 5,
@@ -583,7 +583,7 @@
       "present_day_global_openness_claim": false
     }
   },
-  "next_action": "Kernel-check the next14 quantitative source/guard pairs (28 actual reports, full47 compiled), consume complete actual evidence, and repair any compiler failures. The finite recurrence and the first14 additions are finished and accepted; continue the actual mathematical work on minimum-cover requirements and the summed incidence obstruction.",
+  "next_action": "Kernel-check repaired14 quantitative pairs plus7 private-requirement/summed-incidence/edge-density pairs:21 pairs,42 actual reports,54 full source/guard declarations. Consume actual complete evidence and repair until accepted. Continue the exact partial-clone obstruction and odd-cycle classification proof; R2.H2 remains unproved.",
   "exclusions": {
     "path": "research/math-fleet/workers/w10/reviews/20261129/target-exclusions.json",
     "ids": [
@@ -647,7 +647,7 @@
     "completed_at": "2026-11-30T03:49:59.423913+00:00",
     "durable_evidence_index": "research/math-fleet/workers/w10/reviews/20261130T0226/FINAL_INDEX.json"
   },
-  "lease_handoff": "Research checkpoint complete. CONTROL is authoritative for live ownership; release only this run's w10 generation-4 lease after final publication and exact readback.",
+  "lease_handoff": "Active w10 generation5 run; CONTROL remains authoritative. Keep heartbeat current and continue mathematical work.",
   "older_run_history": [
     {
       "run_id": "w10-root-h2-review-0817d0ce-16a6-45d0-9dfa-9e57a19c572a",
@@ -720,7 +720,7 @@
       "expected_actual_reports": 12
     },
     "source_review": "pass",
-    "compiler_status": "14 additions kernel_checked; complete finite recurrence finished; next14 quantitative candidates prepared",
+    "compiler_status": "33 accepted; latest quantitative14 rejected on three cardinality type conversions; exact repair and seven additions independently reviewed, pending fresh run",
     "origin_checkpoint": "research/math-fleet/workers/w02/runs/20261130T051825Z/REPORT.md",
     "R2_H2_solved": false,
     "recurrence_packet": {
@@ -960,7 +960,76 @@
       "expected_actual_reports": 28,
       "total_source_and_guard_pairs": 47,
       "source_review": "pass",
-      "compiler_status": "pending_request"
+      "compiler_status": "rejected",
+      "actual_run_id": 46380330428,
+      "accepted_new_pairs": 0
+    },
+    "quantitative_rejected_run": {
+      "schema_version": 1,
+      "workflow_run_id": 46380330428,
+      "workflow_commit": "cc6350aaf2e8d3563c87dea9bfd21aced72670d6",
+      "artifact_id": 15359285339,
+      "artifact_bytes": 51095,
+      "artifact_sha256": "0db7fccf7b0ca1641e600690c160d5a725f891b837cad2f7c7d753173c3197da",
+      "actual_status": "rejected",
+      "compiler_exit_code": 1,
+      "timed_out": false,
+      "all_manifest_entries_verified": 15,
+      "all_actual_artifact_files_preserved": 16,
+      "exact_request_source_guard_audit_assembly_bindings_verified": true,
+      "runtime_and_all_nine_pinned_packages_unchanged": true,
+      "raw_named_axiom_reports": 28,
+      "tainted_reports": 10,
+      "accepted_new_statement_pairs": 0,
+      "diagnostic": "Three cardinality presentation mismatches between CloneAt and neighborSet at assembled lines2044,2098,2162. The compiler inserted sorryAx into five dependent source/guard pairs; none is accepted.",
+      "repair": "Three explicit identity-on-values equivalences with Fintype.card_congr and Nat.card_eq_fintype_card; no statement or guard change.",
+      "source_commit": "fb84045b48fd4d16942146cef80f4c4818806130",
+      "manifest_sha256": "b4d4cdcd4b01465fdf30b2d711cca6c3b173ef629300974e1286123cf6a76f50",
+      "compile_log_sha256": "97e2ac54fc14d0a0d04a09853e73fd88fedee45b75916ba73d107810e8457b77",
+      "result_sha256": "ee06fe579895db2c749efdfd0be2c8cd45227ac7906e1425e30343a7fe0807db",
+      "official_checked": false,
+      "catalog_acceptance": false,
+      "novelty_claimed": false,
+      "R2_H2_solved": false,
+      "actual_adapter_tests_passed": 28
+    },
+    "density_packet": {
+      "source_path": "research/math-fleet/workers/w10/runs/20261130T0711Z-color-cover/ColorCoverDensity.lean",
+      "guard_path": "research/math-fleet/workers/w10/runs/20261130T0711Z-color-cover/ColorCoverDensityGuards.lean",
+      "identity": {
+        "source": {
+          "bytes": 86969,
+          "sha256": "f75ce6db0127ff748be55d5e25b00a6efa7d25fe0163c0337a56107d02e7906b",
+          "git_blob": "2598f012f46c8bf369ecf5417d3f6bd57eb8f86c"
+        },
+        "guard": {
+          "bytes": 37566,
+          "sha256": "73d09c0c8eac39d763438f87f4a99e1aa7325b24b3fb2a931015b75b0d057969",
+          "git_blob": "c04721fbc6fb9ee92d6f27b20ec2a8d7eea5891e"
+        }
+      },
+      "selected_new_statement_pairs": 21,
+      "expected_actual_reports": 42,
+      "total_source_and_guard_pairs": 54,
+      "source_review": "independent pass; exact54 statement and guard preservation reviewed",
+      "compiler_status": "pending_request",
+      "accepted33_preserved": true,
+      "official_checked": false,
+      "catalog_acceptance": false,
+      "R2_H2_solved": false
+    },
+    "partial_clone_counterexample": {
+      "status": "ordinary_finite_proof_and_independent_exact_certificate_passed",
+      "path": "research/math-fleet/workers/w10/runs/20261130T0711Z-color-cover/gadgets/PARTIAL_CLONE_COUNTEREXAMPLE.md",
+      "input": "C9 with S={0,3}",
+      "output_vertices": 18,
+      "output_edges": 35,
+      "output_chromatic_number": 3,
+      "claimed_construction_chromatic_number": 4,
+      "scope": "Refutes the specified partial-clone rule under the stated premise. Does not refute existence of some other18-vertex triangle-free4-chromatic graph or R2.H2.",
+      "kernel_checked": false,
+      "root_checker_passed": true,
+      "independent_review_passed": true
     }
   }
 }
