@@ -1,0 +1,44 @@
+{
+  "delta": {
+    "after_sha256": "6aacab534fce4878622715ff6d1e37ae1892948df1c2c50426cb095a6e4ef5ce",
+    "before_sha256": "c4e8f2f31b83e18e8d6601b902cc4f8ab1bbcc124d5e2816c37424e8368dc9bf",
+    "change": "Added a noncomputable section enclosing cyclotomicOddWeightSum and its dependent integrality theorem; closed the section before namespace end. No expression or theorem statement changed.",
+    "exact_reverse_restores_previous_source_hash": true,
+    "manifest_after_sha256": "071a48317bff9fefd783b3299c04bd83485e664186f511754d6af26e2d90d515",
+    "manifest_before_sha256": "3b779f805ab614adeca8b44ff83a365dbceba6049ed7c73c57168591887fb053",
+    "manifest_change_only_source_hash": true,
+    "runner_unchanged_sha256": "0fccc3a7c3d81352bd02f3e1d7dcafa241cda624653fe04c601a5287378bd759",
+    "source": "OddWeightSlice.lean"
+  },
+  "failure_evidence": {
+    "compiler_error": "OddWeightSlice.lean:72:4 dependsOnNoncomputable: cyclotomicPair is noncomputable.",
+    "failed_module": "OddWeightSlice",
+    "head": "dcae5adf4142a0cdd308f860fa8c23f61fa92138",
+    "job_id": 141635789951,
+    "modules_exit_zero": [
+      "ParityPairing",
+      "PartitionAlgebra",
+      "WeightedNormalization",
+      "CyclotomicBridge",
+      "DeclarationGuards",
+      "FiniteInvolution"
+    ],
+    "not_reached": [
+      "OddPrimeSupply",
+      "ExtensionGuards",
+      "AxiomAudit"
+    ],
+    "observed_status": "compile_failed",
+    "run_id": 46354643836
+  },
+  "native_verification": {
+    "all_52_axiom_audited": false,
+    "repaired_source_compiled": false
+  },
+  "reasoning": "The integer-valued cyclotomic sum is a legitimate noncomputable mathematical definition. The modifier suppresses executable-code generation for it and does not introduce axioms, weaken its theorem or bypass proof elaboration. The 52 target names and statement guards are unchanged.",
+  "remote_mutations_by_this_review": false,
+  "repository_scope": "tharunekam/open-math-agents",
+  "reviewed_at": "2026-11-30T04:43:36.015055+00:00",
+  "schema_version": 1,
+  "verdict": "pass_minimal_noncomputable_modifier_repair_native_rerun_pending"
+}

@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "worker_id": "w07",
-  "updated_at": "2026-11-30T04:39:10.862917+00:00",
+  "updated_at": "2026-11-30T04:44:25.235749+00:00",
   "status": "verified_helper_baseline_extending_arithmetic_and_sign_research",
   "active_run": {
     "run_id": "w07-persistent-4437243b-3045-445a-87da-2913911ab8f8",
@@ -106,10 +106,10 @@
     "run_path": "research/math-fleet/workers/w07/runs/20261130T035513Z",
     "previous_research_head": "24dfbc2c6ccd0b981e1ac29f03575915a5fe4991",
     "verification_bundle": "research/math-fleet/workers/w07/verification",
-    "manifest_sha256": "3b779f805ab614adeca8b44ff83a365dbceba6049ed7c73c57168591887fb053",
+    "manifest_sha256": "071a48317bff9fefd783b3299c04bd83485e664186f511754d6af26e2d90d515",
     "declaration_count": 52,
     "ci_workflow": ".github/workflows/w07-research-lean.yml",
-    "ci_status": "verified33_baseline_extended52_awaiting_exact_head_run",
+    "ci_status": "52_extension_narrow_computability_repair_awaiting_exact_head_run",
     "kernel_checked": false,
     "device_request": "research/math-fleet/workers/w07/runs/20261130T035513Z/DEVICE_REQUEST.json",
     "device_run_observed": false,
@@ -121,18 +121,23 @@
     "repository_scope": "All project reads and writes only in tharunekam/open-math-agents; pinned public Lean library dependencies are standard compilation inputs.",
     "publication_review": "research/math-fleet/workers/w07/runs/20261130T035513Z/review/extension-52-review.json",
     "last_observed_ci": {
-      "run_id": 46353480310,
-      "head_sha": "0645beacff0bcb7bdd1b0f75597edfd59225ac83",
-      "conclusion": "success",
-      "status": "kernel_checked_helpers",
-      "declaration_count": 33,
-      "compiler_checks": 6,
-      "full_axiom_audit_completed": true,
-      "unexpected_axioms": [],
-      "evidence": "research/math-fleet/workers/w07/runs/20261130T035513Z/ci/46353480310",
-      "independent_review": "research/math-fleet/workers/w07/runs/20261130T035513Z/review/ci-success-review.json"
+      "run_id": 46354643836,
+      "head_sha": "dcae5adf4142a0cdd308f860fa8c23f61fa92138",
+      "conclusion": "failure",
+      "successful_modules": [
+        "ParityPairing",
+        "PartitionAlgebra",
+        "WeightedNormalization",
+        "CyclotomicBridge",
+        "DeclarationGuards",
+        "FiniteInvolution"
+      ],
+      "failed_module": "OddWeightSlice",
+      "reason": "cyclotomicOddWeightSum needs a noncomputable declaration context",
+      "full_axiom_audit_completed": false,
+      "evidence": "research/math-fleet/workers/w07/runs/20261130T035513Z/ci/46354643836"
     },
-    "repair_review": "research/math-fleet/workers/w07/runs/20261130T035513Z/review/cyclotomic-bridge-repair-review.json",
+    "repair_review": "research/math-fleet/workers/w07/runs/20261130T035513Z/review/odd-weight-slice-repair-review.json",
     "device_status": "research/math-fleet/workers/w07/runs/20261130T035513Z/DEVICE_STATUS.json",
     "ci_history": [
       {
@@ -159,6 +164,18 @@
         "failed_module": "CyclotomicBridge",
         "full_axiom_audit_completed": false,
         "evidence": "research/math-fleet/workers/w07/runs/20261130T035513Z/ci/46353088121"
+      },
+      {
+        "run_id": 46353480310,
+        "head_sha": "0645beacff0bcb7bdd1b0f75597edfd59225ac83",
+        "conclusion": "success",
+        "status": "kernel_checked_helpers",
+        "declaration_count": 33,
+        "compiler_checks": 6,
+        "full_axiom_audit_completed": true,
+        "unexpected_axioms": [],
+        "evidence": "research/math-fleet/workers/w07/runs/20261130T035513Z/ci/46353480310",
+        "independent_review": "research/math-fleet/workers/w07/runs/20261130T035513Z/review/ci-success-review.json"
       }
     ],
     "verified_baseline": {

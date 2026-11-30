@@ -69,6 +69,8 @@ theorem two_dvd_weightedNumerator_of_odd_slice (M : ℕ) (c : ℕ → ℤ)
     (fun d hd => even_weight_two_dvd M d hd)
     (fun d hd => odd_weight_sub_one_two_dvd M d hd) h
 
+noncomputable section
+
 def cyclotomicOddWeightSum (n q : ℕ) : ℤ :=
   ∑ d ∈ oddWeightDivisors (n * primorial n), cyclotomicPair n q d
 
@@ -81,5 +83,7 @@ theorem scaledCyclotomic_is_int_of_odd_slice (n q : ℕ)
   apply scaledCyclotomic_is_int_of_even_numerator n q
   exact two_dvd_weightedNumerator_of_odd_slice
     (n * primorial n) (cyclotomicPair n q) h
+
+end
 
 end OMA.Research.A086811
