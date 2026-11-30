@@ -1,0 +1,52 @@
+{
+  "schema_version": 1,
+  "reviewer": "fleet_w06_w10",
+  "author": "root",
+  "repository": "tharunekam/open-math-agents",
+  "review_status": "PASS",
+  "mathematics": "UNCHANGED_PASS",
+  "literal_guard_statements": "BYTE_IDENTICAL_PASS",
+  "source_policy_and_adapter_assembly": "PASS",
+  "kernel_status": "PRIOR_SOURCE_REPORTS_CLEAN_REPAIRED_GUARDS_UNCOMPILED",
+  "observed_run_id": "46360777107",
+  "observed_guard_error_lines": [
+    500,
+    530
+  ],
+  "source": {
+    "path": "session-local/continuation/h2-history/HostHistory.lean",
+    "sha256": "1d2d8b8bd4a46bba0700479a36005a1439f2e8a9f63b50debf3e1170ab588817",
+    "bytes": 7676,
+    "unchanged": true
+  },
+  "old_guard_sha256": "c140756ba9735aaccef9dc8b33f70b86395d2ff788046dcff769d7ba680fcd7a",
+  "guard": {
+    "path": "session-local/continuation/h2-history/HostHistory.guard.lean",
+    "sha256": "d2c468cd4535cbfd15b7d53aa7b9369e4743ec79661c729cfc4b5befd5de700c",
+    "bytes": 5133
+  },
+  "declaration_map": {
+    "path": "session-local/continuation/h2-history/declarations.json",
+    "sha256": "b7f9aade977cd17bef509a6b18f3ee3311ba0b73b4b8d70252a735444f0bd8f8",
+    "unchanged": true
+  },
+  "all_five_literal_statement_headers_unchanged": true,
+  "exact_repairs": [
+    "Remove proof-local classical from used_destinations_after_step_guard",
+    "Remove proof-local classical from restricted_card_increment_guard"
+  ],
+  "old_guard_exact_bytes_found_in_actual_artifact": true,
+  "unchanged_source_without_repeated_import_found_in_actual_artifact": true,
+  "diagnostic_log": {
+    "path": "session-local/continuation/ci/46360777107/leaf-history/compile.log",
+    "sha256": "d2fd71e2a6f39fe441dd9d71b61d161146c143eb928c07b37230ed8b15ac0187"
+  },
+  "explanation": "The literal guard statement has the explicitly supplied DecidableEq Destination instance for Finset union/intersection. Removing proof-local classical avoids synthesizing a different decision instance for the root-qualified theorem application. Global open scoped Classical still supplies propositional decidability. All five mathematical statements are unchanged.",
+  "source_axiom_reports_in_prior_failed_module": "all five HostHistory source reports use allowed axioms only; this is not an accepted-helper rerun verdict",
+  "assembled_sha256": "2841762060ac233d07a743573d8bde051b952864932714bfe2db51a2a95ef40f",
+  "axiom_commands_sha256": "567bbde72081b7091e145b39546a2f1c9b53c18395f87ab7de330e34dacdb83b",
+  "expected_reports": 10,
+  "further_fixes_requested": [],
+  "compiler_invoked_by_reviewer": false,
+  "remote_actions_by_reviewer": []
+}

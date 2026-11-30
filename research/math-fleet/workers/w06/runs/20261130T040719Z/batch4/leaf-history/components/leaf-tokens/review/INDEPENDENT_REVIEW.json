@@ -1,0 +1,77 @@
+{
+  "affected_declarations": [
+    "FleetLeafTokens.h2_token_fibers",
+    "FleetLeafTokens.h2_output_of_legal_schedule"
+  ],
+  "change_scope": "Two occurrences of the single-leaf guest binder and one two-leaf guest binder in the source, and the same three occurrences in its literal guards. Exactly those six substitutions reconstruct the new bytes.",
+  "compiler_diagnostic_log_sha256": "d2fd71e2a6f39fe441dd9d71b61d161146c143eb928c07b37230ed8b15ac0187",
+  "compiler_invoked": false,
+  "declaration_map_byte_identical_to_batch3": true,
+  "declaration_map_sha256": "a21b79dd8972f4e2d46a9752fb2a3cefb54eb3ec388acf274ea1e22aa08dad30",
+  "declarations": [
+    {
+      "guard_name": "FleetLeafTokensGuard.host_fiber_equiv_guard",
+      "name": "FleetLeafTokens.host_fiber_equiv"
+    },
+    {
+      "guard_name": "FleetLeafTokensGuard.guest_fiber_equiv_guard",
+      "name": "FleetLeafTokens.guest_fiber_equiv"
+    },
+    {
+      "guard_name": "FleetLeafTokensGuard.token_fiber_card_data_guard",
+      "name": "FleetLeafTokens.token_fiber_card_data"
+    },
+    {
+      "guard_name": "FleetLeafTokensGuard.reconstruct_embeddings_guard",
+      "name": "FleetLeafTokens.reconstruct_embeddings"
+    },
+    {
+      "guard_name": "FleetLeafTokensGuard.h2_token_fibers_guard",
+      "name": "FleetLeafTokens.h2_token_fibers"
+    },
+    {
+      "guard_name": "FleetLeafTokensGuard.h2_output_of_legal_schedule_guard",
+      "name": "FleetLeafTokens.h2_output_of_legal_schedule"
+    }
+  ],
+  "files": {
+    "LeafTokenReconstruction.lean": {
+      "all_other_bytes_unchanged": true,
+      "exact_binder_annotations_added": 3,
+      "new_bytes": 8188,
+      "new_git_blob": "8b1e752221a957ca4c15de35d6fc65d4edc548b1",
+      "new_sha256": "5f4bb76e6045d567f2754f1fb72dfcca94e5fdee6ea95e82beeb11ca4c91e940",
+      "old_bytes": 8140,
+      "old_sha256": "4acf9350ca10d97fd0c558c6c4f2c075408a754cd93a6fb2efe392a18648691c"
+    },
+    "LeafTokenReconstructionGuard.lean": {
+      "all_other_bytes_unchanged": true,
+      "exact_binder_annotations_added": 3,
+      "new_bytes": 4834,
+      "new_git_blob": "98a3b7f1f293d3f1304b00399441a9c4e372a5b6",
+      "new_sha256": "c701885799bf093db65c6f125a609a4b56d135ef7580b58d7245d58752509da8",
+      "old_bytes": 4786,
+      "old_sha256": "a63b1b2ef683de8da6eab1de85eb9fc72048ff0df6bddb91ffe3bc6875f211af"
+    }
+  },
+  "kernel_status": "UNCOMPILED repair; prior module rejection is retained",
+  "limits": [
+    "This repairs previously ill-typed declarations; it does not claim an already elaborated formal statement was byte-identical.",
+    "No guest domain is weakened relative to the intended dependent data or the original H2 statement.",
+    "The separate HostHistory guard-instance repair is outside this narrow review.",
+    "No proof-body change, new numerical test, compiler run, remote mutation, or unrelated/private source access occurred."
+  ],
+  "proof_bodies_unchanged": true,
+  "reason": "An unannotated k was inferred as Nat from Fin k before its use as the dependent guest index in C, host, A, and Sigma.mk. Explicit Set.Icc 2 n annotations give the same intended guest domain as those existing data and the original H2 target.",
+  "repository": "tharunekam/open-math-agents",
+  "review": "Independent guest-index repair after run46360777107",
+  "source_target": {
+    "commit": "528f38f78a24a16b211dc1bb4b27fe3e1b376221",
+    "git_blob": "66668b714da69477fcc672afcba8906d04f32be6",
+    "guest_domain": "let S := Set.Icc 2 n; C, host, A, weights, and final embeddings are indexed by k : S",
+    "independently_read_from_owner_repository": true,
+    "path": "reductions/Erdos743.erdos_743.variants.almost_linear_degree.R2.H1.R1.lean",
+    "target_excerpt": "let S := Set.Icc 2 n; forall (C : (k : S) -> Set (Fin k)) (host : (k : S) -> {v : Fin k // v not in C k} -> Fin n) ...; exists g : (k : S) -> {v : Fin k // v not in C k} \u21aa Fin n"
+  },
+  "verdict": "PASS for exact six binder annotations and original target-domain fidelity; compilation pending"
+}

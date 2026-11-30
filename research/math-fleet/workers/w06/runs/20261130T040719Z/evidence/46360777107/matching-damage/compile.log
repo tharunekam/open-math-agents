@@ -1,0 +1,65 @@
+/home/runner/work/open-math-agents/open-math-agents/helper-evidence/matching-damage/assembled.lean:91:6: error: Type mismatch
+  Eq.symm (indicator_sum_nat F fun x => f x ∈ R)
+has type
+  {x ∈ F | f x ∈ R}.card = ∑ z ∈ F, if f z ∈ R then 1 else 0
+but is expected to have type
+  {x ∈ F | f x ∈ R}.card = ∑ x ∈ F, if f x ∈ R then 1 else 0
+/home/runner/work/open-math-agents/open-math-agents/helper-evidence/matching-damage/assembled.lean:97:10: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  ∑ z ∈ ?S, if ?predicate z then 1 else 0
+in the target expression
+  (∑ f ∈ P, if f x ∈ R then 1 else 0) ≤ R.card
+
+X : Type u_1
+Y : Type u_2
+K : Type u_3
+P : Finset (X ≃ Y)
+S : Finset X
+label : X → K
+k : K
+R : Finset Y
+hsparse : ∀ (x : X) (y : Y), {f ∈ P | f x = y}.card ≤ 1
+F : Finset X := {x ∈ S | label x = k}
+hfilter : ∀ (f : X ≃ Y), {x ∈ S | label x = k ∧ f x ∈ R} = {x ∈ F | f x ∈ R}
+x : X
+hx : x ∈ F
+⊢ (∑ f ∈ P, if f x ∈ R then 1 else 0) ≤ R.card
+/home/runner/work/open-math-agents/open-math-agents/helper-evidence/matching-damage/assembled.lean:99:57: error: unsolved goals
+X : Type u_1
+Y : Type u_2
+K : Type u_3
+P : Finset (X ≃ Y)
+S : Finset X
+label : X → K
+k : K
+R : Finset Y
+hsparse : ∀ (x : X) (y : Y), {f ∈ P | f x = y}.card ≤ 1
+F : Finset X := {x ∈ S | label x = k}
+hfilter : ∀ (f : X ≃ Y), {x ∈ S | label x = k ∧ f x ∈ R} = {x ∈ F | f x ∈ R}
+⊢ ↑{x ∈ S | label x = k}.card * R.card = {x ∈ S | label x = k}.card * R.card
+'FleetMatchingDamage.row_damage_sum_le' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'FleetMatchingDamageGuard.row_damage_sum_le_guard' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'FleetMatchingDamage.row_damage_credit_bound' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'FleetMatchingDamageGuard.row_damage_credit_bound_guard' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+'FleetMatchingDamage.weighted_column_damage_sum_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FleetMatchingDamageGuard.weighted_column_damage_sum_le_guard' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'FleetMatchingDamage.column_damage_eq_preimage_weight' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FleetMatchingDamageGuard.column_damage_eq_preimage_weight_guard' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'FleetMatchingDamage.sum_label_weights_eq_sum_fibers' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FleetMatchingDamageGuard.sum_label_weights_eq_sum_fibers_guard' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'FleetMatchingDamage.eligible_weighted_column_damage_sum_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FleetMatchingDamageGuard.eligible_weighted_column_damage_sum_le_guard' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'FleetMatchingDamage.eligible_weighted_column_credit_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FleetMatchingDamageGuard.eligible_weighted_column_credit_bound_guard' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

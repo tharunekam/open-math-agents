@@ -1,0 +1,86 @@
+{
+  "id": "matching-damage",
+  "status": "independent_source_reviews_pass_kernel_uncompiled",
+  "source_declarations": 7,
+  "expected_axiom_reports": 14,
+  "components": [
+    {
+      "id": "matching-damage",
+      "source": {
+        "bytes": 11615,
+        "sha256": "383c3ba9bc6ac47f30b6632c3a626b059a6d63fe5e09d8dc9838b82690cf2d47",
+        "git_blob": "01c74916a825c351c9a2f0be5fca2be5f881b60e"
+      },
+      "original_guard": {
+        "bytes": 5011,
+        "sha256": "d6ca8a274bd375f743890bfcc20d04839fa6d0492f1ba8dc472d27d482ca2ba4",
+        "git_blob": "b46e2e9e3bc3812e3ea7784d15f705a0e86d3dee"
+      },
+      "declarations": [
+        {
+          "name": "FleetMatchingDamage.row_damage_sum_le",
+          "guard_name": "FleetMatchingDamageGuard.row_damage_sum_le_guard"
+        },
+        {
+          "name": "FleetMatchingDamage.row_damage_credit_bound",
+          "guard_name": "FleetMatchingDamageGuard.row_damage_credit_bound_guard"
+        },
+        {
+          "name": "FleetMatchingDamage.weighted_column_damage_sum_le",
+          "guard_name": "FleetMatchingDamageGuard.weighted_column_damage_sum_le_guard"
+        },
+        {
+          "name": "FleetMatchingDamage.column_damage_eq_preimage_weight",
+          "guard_name": "FleetMatchingDamageGuard.column_damage_eq_preimage_weight_guard"
+        },
+        {
+          "name": "FleetMatchingDamage.sum_label_weights_eq_sum_fibers",
+          "guard_name": "FleetMatchingDamageGuard.sum_label_weights_eq_sum_fibers_guard"
+        },
+        {
+          "name": "FleetMatchingDamage.eligible_weighted_column_damage_sum_le",
+          "guard_name": "FleetMatchingDamageGuard.eligible_weighted_column_damage_sum_le_guard"
+        },
+        {
+          "name": "FleetMatchingDamage.eligible_weighted_column_credit_bound",
+          "guard_name": "FleetMatchingDamageGuard.eligible_weighted_column_credit_bound_guard"
+        }
+      ],
+      "source_review": {
+        "md": {
+          "bytes": 3032,
+          "sha256": "341e1f4412a5fc3a89e6184af1adfd1d87d7705bdcdc08e1a203dc70b9a855b2",
+          "git_blob": "86c5a01c4632250c6c3af21e16021d6dfc7c94ed"
+        },
+        "json": {
+          "bytes": 2214,
+          "sha256": "f951bc6deac447518fba7ec839386b311a4bc9066e12c954dd09e08aca5259e1",
+          "git_blob": "a7f5d4001ccf7d9d26f1666740ad8e8cd3b7b88a"
+        }
+      }
+    }
+  ],
+  "source": {
+    "bytes": 11615,
+    "sha256": "383c3ba9bc6ac47f30b6632c3a626b059a6d63fe5e09d8dc9838b82690cf2d47",
+    "git_blob": "01c74916a825c351c9a2f0be5fca2be5f881b60e"
+  },
+  "guard": {
+    "bytes": 4030,
+    "sha256": "b559d24cfbbc2a44e186ba3f8ca30002842bbe24fb5780a68f808ed42a55f8d1",
+    "git_blob": "c6a622ef7e387b9cacded796b51137e71f40fb68"
+  },
+  "assembled": {
+    "bytes": 16728,
+    "sha256": "506dc90250d25f1e78fd96a30cb5fe084c91a31306c85561c266e19b6f9f053b",
+    "git_blob": "968fbc8bd09e08b9d0a16243c03996930d2807ed"
+  },
+  "audit_suffix": {
+    "bytes": 1079,
+    "sha256": "f4bd5ba76dc0a0c5a8c9693d816d0695f38f50ae9c9d624094ff7d67648592a0",
+    "git_blob": "2c70a531d0354c7bd92606682cda8e7138667727"
+  },
+  "transformation": "Preserve the single reviewed source byte for byte; remove only standalone guard axiom-print lines.",
+  "compiler_invocations_by_assembly": 0,
+  "adapter_policy": "pass"
+}

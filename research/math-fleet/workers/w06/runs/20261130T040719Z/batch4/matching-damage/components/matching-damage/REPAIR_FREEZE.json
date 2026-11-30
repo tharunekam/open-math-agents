@@ -1,0 +1,89 @@
+{
+  "schema_version": 1,
+  "revision": 2,
+  "status": "REPAIRED_SOURCE_FROZEN_UNCOMPILED",
+  "repository": "tharunekam/open-math-agents",
+  "observed_run_id": "46360777107",
+  "prior_artifacts_directory": "session-local/continuation/ci/46360777107/matching-damage",
+  "prior_source_sha256": "b00cf2bd8c42f87434e16759b56fe8ad6b54fd50cd2a96795adc2b4098803661",
+  "prior_compile_log_sha256": "08abd88d07800ec59c8bc0ddfaa3503d59069e4f869d6c24fd68730b633c666b",
+  "prior_diagnostic_sites": [
+    91,
+    97,
+    99
+  ],
+  "exact_source_edit_count": 2,
+  "edits": [
+    {
+      "site": "private indicator_sum_nat signature",
+      "change": "add [DecidablePred predicate]",
+      "diagnostics_addressed": [
+        91,
+        97
+      ]
+    },
+    {
+      "site": "final row_damage_sum_le simplification",
+      "change": "simp only to simp; keep the explicit lemma list",
+      "diagnostics_addressed": [
+        99
+      ]
+    }
+  ],
+  "all_seven_public_statement_headers_byte_identical": true,
+  "author_guard_byte_identical": true,
+  "normalized_guard_byte_identical_to_actual_run": true,
+  "declaration_map_byte_identical": true,
+  "weighted_indicator_helper_unchanged": true,
+  "pure_adapter_policy": "PASS",
+  "expected_paired_axiom_reports": 14,
+  "compiler_invoked_by_repair_author": false,
+  "independent_review_status": "REQUESTED_AFTER_THIS_FREEZE",
+  "new_remote_actions": [],
+  "files": {
+    "MatchingPoolDamage.lean": {
+      "bytes": 11615,
+      "sha256": "383c3ba9bc6ac47f30b6632c3a626b059a6d63fe5e09d8dc9838b82690cf2d47"
+    },
+    "MatchingPoolDamage.guard.lean": {
+      "bytes": 5011,
+      "sha256": "d6ca8a274bd375f743890bfcc20d04839fa6d0492f1ba8dc472d27d482ca2ba4"
+    },
+    "MatchingPoolDamageAudit.lean": {
+      "bytes": 16626,
+      "sha256": "1fbe5e8d54d79520f285ffefcf9104a049c5a05135d486cce0d8f8705033839c"
+    },
+    "MatchingPoolDamage.declarations.json": {
+      "bytes": 1096,
+      "sha256": "dec990cda157ee0d93b175ab8029a717150ebd7c5439a623ea7b66536bd8193c"
+    },
+    "README.md": {
+      "bytes": 8383,
+      "sha256": "68760762cc7e9e38734ced1dc5c83ee444d696ae48d8722a69d10c08396356c5"
+    },
+    "ACTUAL_COMPILER_REPAIR.diff": {
+      "bytes": 809,
+      "sha256": "259213073e2a46a6cbc9b21210b6d0286bd246a60930bf5ea79a78de0080cfb5"
+    },
+    "verifier-input/source.lean": {
+      "bytes": 11615,
+      "sha256": "383c3ba9bc6ac47f30b6632c3a626b059a6d63fe5e09d8dc9838b82690cf2d47"
+    },
+    "verifier-input/guard.lean": {
+      "bytes": 4030,
+      "sha256": "b559d24cfbbc2a44e186ba3f8ca30002842bbe24fb5780a68f808ed42a55f8d1"
+    },
+    "verifier-input/declarations.json": {
+      "bytes": 1096,
+      "sha256": "dec990cda157ee0d93b175ab8029a717150ebd7c5439a623ea7b66536bd8193c"
+    },
+    "verifier-input/assembled.lean": {
+      "bytes": 16728,
+      "sha256": "506dc90250d25f1e78fd96a30cb5fe084c91a31306c85561c266e19b6f9f053b"
+    },
+    "verifier-input/axiom-commands.lean": {
+      "bytes": 1079,
+      "sha256": "f4bd5ba76dc0a0c5a8c9693d816d0695f38f50ae9c9d624094ff7d67648592a0"
+    }
+  }
+}

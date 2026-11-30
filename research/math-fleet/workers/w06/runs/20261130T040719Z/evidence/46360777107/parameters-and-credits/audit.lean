@@ -1,0 +1,14 @@
+#print axioms _root_.FleetH2Parameters.parameter_choices
+#print axioms _root_.FleetH2ParametersGuard.parameter_choices_guard
+#print axioms _root_.FleetH2Parameters.eventually_size_and_log_bounds
+#print axioms _root_.FleetH2ParametersGuard.eventually_size_and_log_bounds_guard
+#print axioms _root_.FleetH2Parameters.increment_scale_bounds
+#print axioms _root_.FleetH2ParametersGuard.increment_scale_bounds_guard
+#print axioms _root_.FleetH2Parameters.natural_ceil_pool_bounds
+#print axioms _root_.FleetH2ParametersGuard.natural_ceil_pool_bounds_guard
+#print axioms _root_.FleetH2Parameters.explicit_h2_parameter_prefix
+#print axioms _root_.FleetH2ParametersGuard.explicit_h2_parameter_prefix_guard
+#print axioms _root_.FleetH2Credits.row_credit_total_le
+#print axioms _root_.FleetH2CreditsGuard.row_credit_total_le_guard
+#print axioms _root_.FleetH2Credits.column_credit_total_le
+#print axioms _root_.FleetH2CreditsGuard.column_credit_total_le_guard

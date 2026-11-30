@@ -1,0 +1,77 @@
+{
+  "assembled_sha256": "d0b942ae7bcb82734142a576bfa3099b5c75f00abba42c3bfb02fd15f385176f",
+  "audit_suffix_sha256": "80f9c965979e0a5205ddf082dba1ebd2049bf873adf3b61c7b94085b840f89ee",
+  "base_prefix_preserved_byte_for_byte": true,
+  "base_sha256": "1d2d8b8bd4a46bba0700479a36005a1439f2e8a9f63b50debf3e1170ab588817",
+  "compiler_invoked": false,
+  "declarations": [
+    {
+      "guard_name": "FleetFrozenTestsGuard.restrict_before_unchanged_of_not_lt_guard",
+      "name": "FleetFrozenTests.restrict_before_unchanged_of_not_lt"
+    },
+    {
+      "guard_name": "FleetFrozenTestsGuard.restrict_before_assign_of_lt_guard",
+      "name": "FleetFrozenTests.restrict_before_assign_of_lt"
+    },
+    {
+      "guard_name": "FleetFrozenTestsGuard.frozen_row_card_increment_guard",
+      "name": "FleetFrozenTests.frozen_row_card_increment"
+    },
+    {
+      "guard_name": "FleetFrozenTestsGuard.frozen_column_weight_increment_guard",
+      "name": "FleetFrozenTests.frozen_column_weight_increment"
+    }
+  ],
+  "expanded_guard_check": "Every restriction, host assignment, used-destination filter, and chosen-destination filter is expanded literally with all source binders and assumptions retained.",
+  "expected_paired_axiom_reports": 8,
+  "files": {
+    "FrozenTestHistory.append.lean": {
+      "bytes": 5899,
+      "git_blob": "b41ed92ae5aaab058d589b3652ce208e24897db8",
+      "sha256": "c4e35cf91c44e4788ce5c056f97998414c4b43833a5cdba25c31a571d915a3bf"
+    },
+    "FrozenTestHistory.guard.lean": {
+      "bytes": 3912,
+      "git_blob": "532bdf5eb41ed3edcada78ef3056ebc58d3b8a65",
+      "sha256": "82c98191ba954a8dec3ed81e17ca1d5eeaad177095bdd9798c33d959cc793a1d"
+    },
+    "FrozenTestHistory.lean": {
+      "bytes": 13576,
+      "git_blob": "871ddb4ceb5bad38de4a1f0c9ef084d8f77bed4e",
+      "sha256": "79c6c34b347fc27795f32ed18d035457afb5dc22922a0551e3fcf64c93b1cedd"
+    },
+    "SOURCE_FREEZE.json": {
+      "bytes": 3597,
+      "git_blob": "c787ab6ebbc45a799c9e8ea7b7100a6e4cfe1abc",
+      "sha256": "e763a0d6ab5bd0ee933e3cfecc08a03c1dcd866671bd9dded4d7a499235660fc"
+    },
+    "declarations.json": {
+      "bytes": 603,
+      "git_blob": "86b6af6da1589a5765207a63cba0b10a7aeb9dfc",
+      "sha256": "6adfbfda73561c2e325e698ea56ca41913db20ed5dcccee5650ba16e8da18414"
+    }
+  },
+  "guard_revision": {
+    "current_sha256": "82c98191ba954a8dec3ed81e17ca1d5eeaad177095bdd9798c33d959cc793a1d",
+    "exact_change": "Remove only proof-local classical in the row-card and column-weight guard applications. No statement, source proof, declaration name, or qualified theorem application changes.",
+    "previous_sha256": "6f2c20c84343559390e21ffccb21bea1c60e91655888fb318f46105ca86d98cf",
+    "reason": "Preserve the supplied DecidableEq Destination instance; actual batch3 base guards exposed a hidden Finset instance mismatch under proof-local classical."
+  },
+  "limitations": [
+    "These are identities for finite sets of distinct destinations, not token multiplicities; no token-count identity is asserted without additional injectivity.",
+    "Arbitrary real weights give an equality only; nonnegativity and increment upper bounds are separate premises needed by later potential arguments.",
+    "Weights and eligibility masks are fixed across each identity; no dynamically recomputed weighting is justified.",
+    "The HostHistory source prefix was part of the rejected batch3 leaf-history module; clean subsidiary source reports do not give this packet a module-level kernel verdict.",
+    "No full legal schedule, embedding reconstruction, or H2 target proof follows from this packet alone.",
+    "Only selected project files were read; no new compilation, remote mutation, or unrelated/private source access occurred."
+  ],
+  "mathematical_checks": {
+    "frozen_column_weight_increment": "The same per-guest disjoint union gives pointwise indicator addition; multiplying by arbitrary fixed real weights and summing is an equality and requires no sign assumption. The u\u2265v case is exactly unchanged.",
+    "frozen_row_card_increment": "The current host is unassigned in the old history. Freshness against old implies freshness against its restriction. Used and chosen destination sets are disjoint within the guest, giving exact intersection-cardinality addition for u<v and zero addition otherwise.",
+    "restrict_before_assign_of_lt": "When u<v, restricting the updated history equals updating the restricted old history; choice values outside the current host are masked by assignHost.",
+    "restrict_before_unchanged_of_not_lt": "When u is not below v, any token visible below v cannot have current host u, so updating u changes no visible history. Equality u=v is included in this frozen branch."
+  },
+  "repository": "tharunekam/open-math-agents",
+  "review": "Independent frozen-test history source review, revision2",
+  "verdict": "PASS for ordinary mathematics, expanded statement guards, minimal guard repair, and exact binding; UNCOMPILED"
+}

@@ -1,0 +1,20 @@
+--- run46360777107/source.lean
++++ revision2/MatchingPoolDamage.lean
+@@ -15,7 +15,7 @@
+ namespace FleetMatchingDamage
+ 
+ private theorem indicator_sum_nat {Z : Type*}
+-    (S : Finset Z) (predicate : Z → Prop) :
++    (S : Finset Z) (predicate : Z → Prop) [DecidablePred predicate] :
+     (∑ z ∈ S, if predicate z then (1 : ℕ) else 0) =
+       (S.filter predicate).card := by
+   classical
+@@ -97,7 +97,7 @@
+       rw [indicator_sum_nat]
+       exact options_sending_into_le P R x hsparse
+     _ = (S.filter fun x => label x = k).card * R.card := by
+-      simp only [Finset.sum_const, nsmul_eq_mul, F]
++      simp [Finset.sum_const, nsmul_eq_mul, F]
+ 
+ /-- Row-damage form of the potential theorem's finite-average premise.
+ The bound β can be any upper bound on the reciprocal pool cardinality. -/

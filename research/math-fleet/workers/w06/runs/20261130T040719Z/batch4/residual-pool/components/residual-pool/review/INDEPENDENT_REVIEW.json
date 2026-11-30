@@ -1,0 +1,98 @@
+{
+  "assembly": "Two-newline join of [import Mathlib plus newline, four dependency bodies after their single leading import line is removed, exact new append].",
+  "compiler_invoked": false,
+  "declarations": [
+    {
+      "guard_name": "FleetResidualPoolGuard.exists_matching_pool_of_labelled_residual_bounds_guard",
+      "name": "FleetResidualPool.exists_matching_pool_of_labelled_residual_bounds"
+    }
+  ],
+  "dependencies": [
+    {
+      "bytes": 10352,
+      "label": "incidence",
+      "path": "fleet_w01_w05/h2-incidence-continuation/FiniteIncidenceSecondMoment.lean",
+      "sha256": "e3ec2bbdb9b5622c84c2c527c79fb4845d63248cab2bec21703a5e3546e78bd8",
+      "status_at_assembly": "kernel_checked_in_run_46357744652",
+      "transformation": "Removed exactly one leading import Mathlib line; every other byte preserved."
+    },
+    {
+      "bytes": 7700,
+      "label": "variance_cuts",
+      "path": "fleet_control/continuation/variance_cuts/FiniteVarianceCuts.lean",
+      "sha256": "5f16123d03e48d8b2e2a837d022b1e50549e1544b14afb285217c082e108ab9b",
+      "status_at_assembly": "kernel_checked_in_run_46357744652",
+      "transformation": "Removed exactly one leading import Mathlib line; every other byte preserved."
+    },
+    {
+      "bytes": 6199,
+      "label": "parameters",
+      "path": "fleet_w06_w10/continuation/h2_parameters/H2ParameterChoices.lean",
+      "sha256": "d150b0bb32e0f57210b659bb76d3e91717a87a0467746c9152d2cfb61d30ee41",
+      "status_at_assembly": "source_review_pass_kernel_pending",
+      "transformation": "Removed exactly one leading import Mathlib line; every other byte preserved."
+    },
+    {
+      "bytes": 37057,
+      "label": "factor_pool",
+      "path": "fleet_control/continuation/factor_pool/FiniteRelationMatchingPool.lean",
+      "sha256": "25d3d5694b1c022666dc8a9442cb4af1da0fbb3289acc7334f6d982ea619eded",
+      "status_at_assembly": "source_review_pass_kernel_pending",
+      "transformation": "Removed exactly one leading import Mathlib line; every other byte preserved."
+    }
+  ],
+  "exact_dependency_assembly_verified": true,
+  "expected_assembled_sha256_with_print_only_guard": "53cd1adebf74621e8c30d1e22e306f85a4ee305c1eed2a1bf90f94b3ccfbd3f0",
+  "expected_audit_suffix_sha256": "5c202f68dbb4b6f2a5ceec6cfe7f6dfc6b8095dcf01953df96eccb22d20108a4",
+  "expected_axiom_reports": 2,
+  "files": {
+    "DEPENDENCIES.json": {
+      "bytes": 2076,
+      "git_blob": "bc83ad21c9a084d1085acdfa84a13a0953cbab5f",
+      "sha256": "3706d85253d6518189c8660c7e2821cca23a5b241d8c71e86eae259fe7229bd4"
+    },
+    "ResidualLabelledMatchingPool.append.lean": {
+      "bytes": 11725,
+      "git_blob": "6b745b70ed2126ec4d3b47eecb21ac270a74fe10",
+      "sha256": "ff920e45458ef7f4a88d67129bd7361bae4e003060f7e6baa86f188b27e13843"
+    },
+    "ResidualLabelledMatchingPool.guard.lean": {
+      "bytes": 2290,
+      "git_blob": "c4dd1893bdb6077c2af74d18357c9d41a1b3b899",
+      "sha256": "7674f70835d925dc06cdb156529d716d866a67da56378740e43e905dc9b0ab90"
+    },
+    "ResidualLabelledMatchingPool.lean": {
+      "bytes": 72998,
+      "git_blob": "4d32d92146cfe31786c4d68057863fc2904e7f11",
+      "sha256": "a321a39dc59c6616b6c1bf449f05d8f546f27b7c8ba4febb9da2572e8f849710"
+    },
+    "declarations.json": {
+      "bytes": 192,
+      "git_blob": "75a98fe2840ab774f59b4927f4b03a356d7ae7b3",
+      "sha256": "8e58614b03bc0fcfb0ada118658c6891fd928d60e38eb3ceb62e296e6ffbcad0"
+    }
+  },
+  "limitations": [
+    "Incidence and variance-cut dependencies are kernel-checked in run 46357744652; parameter and factor-pool dependencies were reviewed but pending at this review.",
+    "The new composition is not compiled; no kernel or official acceptance is claimed.",
+    "No actual H2 leaf/history construction, dynamic step, full schedule, or final target instantiation is established.",
+    "All source assumptions are retained literally by the guard.",
+    "Only reviewed pure source-policy/assembly functions were evaluated; no numerical test, compiler, or remote mutation."
+  ],
+  "literal_guard_head_byte_identical": true,
+  "mathematical_checks": {
+    "all_ordered_codegrees": "Same-label pairs and diagonals are bounded by the row upper degree; different-label pairs use the explicit hypothesis.",
+    "degree_capacity": "K\u22649\u03bcm/16 and h=\u03bcm/8 give K+h\u226488\u03bcm/128\u2264111\u03bcm/128\u2264(1\u2212p)\u03bcm\u2212\u03bc\u00b2m/128.",
+    "fixed_initial_variance": "Checked incidence is applied to R, never R prime; the checked deletion lemma transports its column sums.",
+    "label_fiber_cap": "Each subset fiber is contained in its global fiber.",
+    "large_cut_capacity": "N\u22657m/8 gives (13\u03bc/16)N\u226591\u03bcm/128\u2265K; surviving 13\u03bc/16 density discharges the factor cut.",
+    "loss_partition": "R prime is a subrelation of R; retained plus actually deleted entries partition each original row/column.",
+    "nonempty_sides": "p\u2264\u03bc/4096 and \u03bc\u22641 imply p\u22641/8; N\u22657m/8>0 supplies Nonempty X.",
+    "pool_interface": "Exact residual relation, positive natural ceiling degree, balance, minimum degrees, and large-cut bounds feed the current degree-to-pool theorem.",
+    "subset_column_loss": "Restricted lost-edge cardinality is bounded by global column loss."
+  },
+  "print_only_guard_sha256": "9131fae863df5354a79a0078039d504ee277162081d67a501d5d4390f04129f3",
+  "repository": "tharunekam/open-math-agents",
+  "review": "Independent residual labelled-relation matching-pool source review",
+  "verdict": "PASS for ordinary mathematics, literal guard, source composition, and pure policy; UNCOMPILED"
+}

@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "worker_id": "w06",
-  "updated_at": "2026-11-30T05:32:26.005015+00:00",
+  "updated_at": "2026-11-30T05:55:03.614944+00:00",
   "status": "nineteen_reviewed_helper_declarations_ready_for_kernel_pipeline",
   "active_run": "w06-complementary-lean-7cf1dcf2-f795-4b3e-bd68-1c5966f2a8e2",
   "active_target": null,
@@ -52,7 +52,7 @@
       "finite_crt_not_global_witness": true
     }
   },
-  "next_action": "Pin the reviewed29-declaration round3 source batch and compile it in the existing serial lane. Retain28 already checked declarations without unchanged reruns. Continue the concrete residual-host matching and frozen-history instantiation needed for full H2; source review alone is not a kernel verdict.",
+  "next_action": "Pin the reviewed23-declaration round4 source batch and compile it in the existing serial lane. Retain39 already checked declarations without unchanged reruns. Continue the concrete residual-host matching and frozen-history instantiation needed for full H2; source review alone is not a kernel verdict.",
   "last_run": {
     "run_id": "w06-review-221cf78b-b4dc-4810-8f88-155ef6185a83",
     "worker_generation": 2,
@@ -174,15 +174,15 @@
     "repository_scope": "tharunekam/open-math-agents only; public pinned compiler dependencies",
     "kind": "complementary_lean_helper_formalization",
     "subagent_effort": "ultra",
-    "new_lean_checks": 8,
+    "new_lean_checks": 12,
     "new_catalog_acceptances": 0,
     "new_parent_conjectures_solved": 0,
     "source_review": "All28 requested declarations in the first six helper families now kernel checked; independent exact-artifact audits complete.",
-    "new_helper_declaration_candidates": 57,
-    "actual_compiled_helper_modules": 8,
-    "new_kernel_checked_declarations": 28,
-    "last_verification_run_id": 46357744652,
-    "paired_clean_axiom_reports": 56,
+    "new_helper_declaration_candidates": 62,
+    "actual_compiled_helper_modules": 12,
+    "new_kernel_checked_declarations": 39,
+    "last_verification_run_id": 46360777107,
+    "paired_clean_axiom_reports": 78,
     "kernel_index": "research/math-fleet/workers/w06/runs/20261130T040719Z/KERNEL_INDEX.json"
   },
   "pending_verification": {
@@ -360,7 +360,7 @@
       "independent_artifact_audit": "passed_exact_inputs_assemblies_runtime_exits_and_all_reports"
     },
     "round3": {
-      "status": "independent_source_reviews_pass_immutable_request_not_yet_pinned",
+      "status": "completed_with_partial_helper_success",
       "source_directory": "research/math-fleet/workers/w06/runs/20261130T040719Z/batch3",
       "helpers": [
         {
@@ -382,6 +382,52 @@
       ],
       "source_declarations": 29,
       "theorems": 27,
+      "equivalence_definitions": 2,
+      "new_compiler_invocations": 4,
+      "parent_conjecture_closed": false,
+      "verdict": "aggregate_rejected",
+      "execution_commit": "21bd37a571473b1c67ece8c6baa4b33b7a9ca4e3",
+      "source_commit": "ace7c36348f3b3976e2e3dd35e300f7e42cd6956",
+      "run_id": 46360777107,
+      "run_url": "https://github.com/tharunekam/open-math-agents/actions/runs/46360777107",
+      "kernel_checked_declarations": 11,
+      "rejected_declarations": 18,
+      "evidence_directory": "research/math-fleet/workers/w06/runs/20261130T040719Z/evidence/46360777107",
+      "artifact_id": 15350242151,
+      "artifact_zip_sha256": "fd42c056b579fdf7b5b77b89f840ab5000f366dd41c7de4a5bdd19e11732301e",
+      "independent_artifact_audit": "passed_exact_inputs_assemblies_environments_invocations_and22accepted_reports",
+      "successful_families": [
+        "factor-pool",
+        "parameters-and-credits"
+      ],
+      "rejected_families": [
+        "leaf-history",
+        "matching-damage"
+      ]
+    },
+    "round4": {
+      "status": "independently_reviewed_repairs_and_new_bridges_request_not_yet_pinned",
+      "source_directory": "research/math-fleet/workers/w06/runs/20261130T040719Z/batch4",
+      "helpers": [
+        {
+          "id": "leaf-history",
+          "declarations": 11
+        },
+        {
+          "id": "matching-damage",
+          "declarations": 7
+        },
+        {
+          "id": "frozen-tests",
+          "declarations": 4
+        },
+        {
+          "id": "residual-pool",
+          "declarations": 1
+        }
+      ],
+      "source_declarations": 23,
+      "theorems": 21,
       "equivalence_definitions": 2,
       "new_compiler_invocations": 0,
       "parent_conjecture_closed": false

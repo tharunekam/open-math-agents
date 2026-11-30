@@ -1,0 +1,411 @@
+{
+  "repository": "tharunekam/open-math-agents",
+  "status": "source_reviewed_uncompiled",
+  "source_declarations": 23,
+  "theorems": 21,
+  "equivalence_definitions": 2,
+  "expected_axiom_reports": 46,
+  "helpers": [
+    {
+      "id": "leaf-history",
+      "status": "independent_source_reviews_pass_kernel_uncompiled",
+      "source_declarations": 11,
+      "expected_axiom_reports": 22,
+      "components": [
+        {
+          "id": "leaf-tokens",
+          "source": {
+            "bytes": 8188,
+            "sha256": "5f4bb76e6045d567f2754f1fb72dfcca94e5fdee6ea95e82beeb11ca4c91e940",
+            "git_blob": "8b1e752221a957ca4c15de35d6fc65d4edc548b1"
+          },
+          "original_guard": {
+            "bytes": 4834,
+            "sha256": "c701885799bf093db65c6f125a609a4b56d135ef7580b58d7245d58752509da8",
+            "git_blob": "98a3b7f1f293d3f1304b00399441a9c4e372a5b6"
+          },
+          "declarations": [
+            {
+              "name": "FleetLeafTokens.host_fiber_equiv",
+              "guard_name": "FleetLeafTokensGuard.host_fiber_equiv_guard"
+            },
+            {
+              "name": "FleetLeafTokens.guest_fiber_equiv",
+              "guard_name": "FleetLeafTokensGuard.guest_fiber_equiv_guard"
+            },
+            {
+              "name": "FleetLeafTokens.token_fiber_card_data",
+              "guard_name": "FleetLeafTokensGuard.token_fiber_card_data_guard"
+            },
+            {
+              "name": "FleetLeafTokens.reconstruct_embeddings",
+              "guard_name": "FleetLeafTokensGuard.reconstruct_embeddings_guard"
+            },
+            {
+              "name": "FleetLeafTokens.h2_token_fibers",
+              "guard_name": "FleetLeafTokensGuard.h2_token_fibers_guard"
+            },
+            {
+              "name": "FleetLeafTokens.h2_output_of_legal_schedule",
+              "guard_name": "FleetLeafTokensGuard.h2_output_of_legal_schedule_guard"
+            }
+          ],
+          "source_review": {
+            "md": {
+              "bytes": 2048,
+              "sha256": "cf4c520cb81a43a246f6e22a033981392af8221eb41ce0e2d4982c801b985655",
+              "git_blob": "5d944f1130f20acab327028c4c18f0493b10173b"
+            },
+            "json": {
+              "bytes": 3996,
+              "sha256": "2e4f8121c0f5068273647b1ac8e9ad08e7008ba1bc49a766209bf9e300e9dd66",
+              "git_blob": "01ec8871ed78085607c7b066679b7a96b3f9d778"
+            }
+          }
+        },
+        {
+          "id": "host-history",
+          "source": {
+            "bytes": 7676,
+            "sha256": "1d2d8b8bd4a46bba0700479a36005a1439f2e8a9f63b50debf3e1170ab588817",
+            "git_blob": "972300e3a59c653996bf3642e4f9477beaa931f2"
+          },
+          "original_guard": {
+            "bytes": 5133,
+            "sha256": "d2c468cd4535cbfd15b7d53aa7b9369e4743ec79661c729cfc4b5befd5de700c",
+            "git_blob": "4640a5e0b55eaeb3f488a89ac44dea052d56bb46"
+          },
+          "declarations": [
+            {
+              "name": "FleetHostHistory.assigned_domain_after_step",
+              "guard_name": "FleetHostHistoryGuard.assigned_domain_after_step_guard"
+            },
+            {
+              "name": "FleetHostHistory.legality_and_injectivity_after_step",
+              "guard_name": "FleetHostHistoryGuard.legality_and_injectivity_after_step_guard"
+            },
+            {
+              "name": "FleetHostHistory.used_destinations_after_step",
+              "guard_name": "FleetHostHistoryGuard.used_destinations_after_step_guard"
+            },
+            {
+              "name": "FleetHostHistory.used_and_chosen_disjoint",
+              "guard_name": "FleetHostHistoryGuard.used_and_chosen_disjoint_guard"
+            },
+            {
+              "name": "FleetHostHistory.restricted_card_increment",
+              "guard_name": "FleetHostHistoryGuard.restricted_card_increment_guard"
+            }
+          ],
+          "source_review": {
+            "md": {
+              "bytes": 2251,
+              "sha256": "24a4739c96039fe4667c6f5ca427c39bc7971500ee799830afa13bae9452695c",
+              "git_blob": "fb4c684f0c12a1a0ac68402b5f59c5eff957e171"
+            },
+            "json": {
+              "bytes": 2645,
+              "sha256": "85a511248d2281eddade1cc9aaf04fe7e07c07b58adcbcd0828fff5b84f1c7f2",
+              "git_blob": "05ea847d4f7d32e9c4ba61ba9711fb3c776db30d"
+            }
+          }
+        }
+      ],
+      "source": {
+        "bytes": 15852,
+        "sha256": "31de6b717cdad67fde6ec1acf778b66aa1ebd0d979b13d024333a4cde8546c17",
+        "git_blob": "640ea5896a9f5faed82c16b229b58e74fcf2fc4d"
+      },
+      "guard": {
+        "bytes": 9295,
+        "sha256": "65b0c0b004cfbe06dd82509916f1d9f560f14ac7ab304eef2be02d5724c100bd",
+        "git_blob": "0ae151a26f718a7f22722086ac65d7c87563455b"
+      },
+      "assembled": {
+        "bytes": 26630,
+        "sha256": "dec6616c8b6cf440fb8e42ca19124aadc173b254d3862b3cfc1c8f3f2d96cb34",
+        "git_blob": "07b74d718bb34b833f8120e6d9a178e9762a1551"
+      },
+      "audit_suffix": {
+        "bytes": 1479,
+        "sha256": "3d6965c018628415cd7745e72bc0de124bfa94204a9e4ebe276d953fcaff1b03",
+        "git_blob": "91ef8fd6b241b5b606765d315983a44990cabd9c"
+      },
+      "transformation": "Retain a single import Mathlib header; concatenate component sources after removing only their import lines; concatenate literal guards after removing only standalone axiom-print lines.",
+      "compiler_invocations_by_assembly": 0,
+      "adapter_policy": "pass"
+    },
+    {
+      "id": "matching-damage",
+      "status": "independent_source_reviews_pass_kernel_uncompiled",
+      "source_declarations": 7,
+      "expected_axiom_reports": 14,
+      "components": [
+        {
+          "id": "matching-damage",
+          "source": {
+            "bytes": 11615,
+            "sha256": "383c3ba9bc6ac47f30b6632c3a626b059a6d63fe5e09d8dc9838b82690cf2d47",
+            "git_blob": "01c74916a825c351c9a2f0be5fca2be5f881b60e"
+          },
+          "original_guard": {
+            "bytes": 5011,
+            "sha256": "d6ca8a274bd375f743890bfcc20d04839fa6d0492f1ba8dc472d27d482ca2ba4",
+            "git_blob": "b46e2e9e3bc3812e3ea7784d15f705a0e86d3dee"
+          },
+          "declarations": [
+            {
+              "name": "FleetMatchingDamage.row_damage_sum_le",
+              "guard_name": "FleetMatchingDamageGuard.row_damage_sum_le_guard"
+            },
+            {
+              "name": "FleetMatchingDamage.row_damage_credit_bound",
+              "guard_name": "FleetMatchingDamageGuard.row_damage_credit_bound_guard"
+            },
+            {
+              "name": "FleetMatchingDamage.weighted_column_damage_sum_le",
+              "guard_name": "FleetMatchingDamageGuard.weighted_column_damage_sum_le_guard"
+            },
+            {
+              "name": "FleetMatchingDamage.column_damage_eq_preimage_weight",
+              "guard_name": "FleetMatchingDamageGuard.column_damage_eq_preimage_weight_guard"
+            },
+            {
+              "name": "FleetMatchingDamage.sum_label_weights_eq_sum_fibers",
+              "guard_name": "FleetMatchingDamageGuard.sum_label_weights_eq_sum_fibers_guard"
+            },
+            {
+              "name": "FleetMatchingDamage.eligible_weighted_column_damage_sum_le",
+              "guard_name": "FleetMatchingDamageGuard.eligible_weighted_column_damage_sum_le_guard"
+            },
+            {
+              "name": "FleetMatchingDamage.eligible_weighted_column_credit_bound",
+              "guard_name": "FleetMatchingDamageGuard.eligible_weighted_column_credit_bound_guard"
+            }
+          ],
+          "source_review": {
+            "md": {
+              "bytes": 3032,
+              "sha256": "341e1f4412a5fc3a89e6184af1adfd1d87d7705bdcdc08e1a203dc70b9a855b2",
+              "git_blob": "86c5a01c4632250c6c3af21e16021d6dfc7c94ed"
+            },
+            "json": {
+              "bytes": 2214,
+              "sha256": "f951bc6deac447518fba7ec839386b311a4bc9066e12c954dd09e08aca5259e1",
+              "git_blob": "a7f5d4001ccf7d9d26f1666740ad8e8cd3b7b88a"
+            }
+          }
+        }
+      ],
+      "source": {
+        "bytes": 11615,
+        "sha256": "383c3ba9bc6ac47f30b6632c3a626b059a6d63fe5e09d8dc9838b82690cf2d47",
+        "git_blob": "01c74916a825c351c9a2f0be5fca2be5f881b60e"
+      },
+      "guard": {
+        "bytes": 4030,
+        "sha256": "b559d24cfbbc2a44e186ba3f8ca30002842bbe24fb5780a68f808ed42a55f8d1",
+        "git_blob": "c6a622ef7e387b9cacded796b51137e71f40fb68"
+      },
+      "assembled": {
+        "bytes": 16728,
+        "sha256": "506dc90250d25f1e78fd96a30cb5fe084c91a31306c85561c266e19b6f9f053b",
+        "git_blob": "968fbc8bd09e08b9d0a16243c03996930d2807ed"
+      },
+      "audit_suffix": {
+        "bytes": 1079,
+        "sha256": "f4bd5ba76dc0a0c5a8c9693d816d0695f38f50ae9c9d624094ff7d67648592a0",
+        "git_blob": "2c70a531d0354c7bd92606682cda8e7138667727"
+      },
+      "transformation": "Preserve the single reviewed source byte for byte; remove only standalone guard axiom-print lines.",
+      "compiler_invocations_by_assembly": 0,
+      "adapter_policy": "pass"
+    },
+    {
+      "id": "frozen-tests",
+      "status": "independent_source_reviews_pass_kernel_uncompiled",
+      "source_declarations": 4,
+      "expected_axiom_reports": 8,
+      "components": [
+        {
+          "id": "frozen-tests",
+          "source": {
+            "bytes": 13576,
+            "sha256": "79c6c34b347fc27795f32ed18d035457afb5dc22922a0551e3fcf64c93b1cedd",
+            "git_blob": "871ddb4ceb5bad38de4a1f0c9ef084d8f77bed4e"
+          },
+          "original_guard": {
+            "bytes": 3912,
+            "sha256": "82c98191ba954a8dec3ed81e17ca1d5eeaad177095bdd9798c33d959cc793a1d",
+            "git_blob": "532bdf5eb41ed3edcada78ef3056ebc58d3b8a65"
+          },
+          "declarations": [
+            {
+              "name": "FleetFrozenTests.restrict_before_unchanged_of_not_lt",
+              "guard_name": "FleetFrozenTestsGuard.restrict_before_unchanged_of_not_lt_guard"
+            },
+            {
+              "name": "FleetFrozenTests.restrict_before_assign_of_lt",
+              "guard_name": "FleetFrozenTestsGuard.restrict_before_assign_of_lt_guard"
+            },
+            {
+              "name": "FleetFrozenTests.frozen_row_card_increment",
+              "guard_name": "FleetFrozenTestsGuard.frozen_row_card_increment_guard"
+            },
+            {
+              "name": "FleetFrozenTests.frozen_column_weight_increment",
+              "guard_name": "FleetFrozenTestsGuard.frozen_column_weight_increment_guard"
+            }
+          ],
+          "source_review": {
+            "md": {
+              "bytes": 3435,
+              "sha256": "16dfd1de55fc6c8f4a35c7f6433b53b57f62b2b84da6aeb620da6d29b3cc15a7",
+              "git_blob": "a664dd1b20b7cba92a80af1f43d11201114e7c19"
+            },
+            "json": {
+              "bytes": 4961,
+              "sha256": "3d98adf2056df670afbc7d3ff76e9f72fed965cb7bb317068d5430626046e563",
+              "git_blob": "b91132e34fa956c528eb4485dc9d7349b934f7e5"
+            }
+          }
+        }
+      ],
+      "source": {
+        "bytes": 13576,
+        "sha256": "79c6c34b347fc27795f32ed18d035457afb5dc22922a0551e3fcf64c93b1cedd",
+        "git_blob": "871ddb4ceb5bad38de4a1f0c9ef084d8f77bed4e"
+      },
+      "guard": {
+        "bytes": 3912,
+        "sha256": "82c98191ba954a8dec3ed81e17ca1d5eeaad177095bdd9798c33d959cc793a1d",
+        "git_blob": "532bdf5eb41ed3edcada78ef3056ebc58d3b8a65"
+      },
+      "assembled": {
+        "bytes": 18084,
+        "sha256": "d0b942ae7bcb82734142a576bfa3099b5c75f00abba42c3bfb02fd15f385176f",
+        "git_blob": "94ad3f68d0c2d9bea4929769edb8bbdf8e3e24aa"
+      },
+      "audit_suffix": {
+        "bytes": 592,
+        "sha256": "80f9c965979e0a5205ddf082dba1ebd2049bf873adf3b61c7b94085b840f89ee",
+        "git_blob": "8d122bdc8da9afd054fe574f25983f52e51a0d32"
+      },
+      "transformation": "Preserve the single reviewed source byte for byte; remove only standalone guard axiom-print lines.",
+      "compiler_invocations_by_assembly": 0,
+      "adapter_policy": "pass"
+    },
+    {
+      "id": "residual-pool",
+      "status": "independent_source_reviews_pass_kernel_uncompiled",
+      "source_declarations": 1,
+      "expected_axiom_reports": 2,
+      "components": [
+        {
+          "id": "residual-pool",
+          "source": {
+            "bytes": 72998,
+            "sha256": "a321a39dc59c6616b6c1bf449f05d8f546f27b7c8ba4febb9da2572e8f849710",
+            "git_blob": "4d32d92146cfe31786c4d68057863fc2904e7f11"
+          },
+          "original_guard": {
+            "bytes": 2290,
+            "sha256": "7674f70835d925dc06cdb156529d716d866a67da56378740e43e905dc9b0ab90",
+            "git_blob": "c4dd1893bdb6077c2af74d18357c9d41a1b3b899"
+          },
+          "declarations": [
+            {
+              "name": "FleetResidualPool.exists_matching_pool_of_labelled_residual_bounds",
+              "guard_name": "FleetResidualPoolGuard.exists_matching_pool_of_labelled_residual_bounds_guard"
+            }
+          ],
+          "source_review": {
+            "md": {
+              "bytes": 3056,
+              "sha256": "3b81642d73cac63d50a6afd963811829fef65f315669a61a428f063712426d42",
+              "git_blob": "c9c67fd027d3fec27e3024a450a363d6f71c2d3f"
+            },
+            "json": {
+              "bytes": 5609,
+              "sha256": "2f9cb1edbd6457f7df796a3039ee63d37dfe1e99de9413dec3662ed4dd3dd2be",
+              "git_blob": "f09bd6dd6c95ca78c9c54355069d8f9611e8b797"
+            }
+          }
+        }
+      ],
+      "source": {
+        "bytes": 72998,
+        "sha256": "a321a39dc59c6616b6c1bf449f05d8f546f27b7c8ba4febb9da2572e8f849710",
+        "git_blob": "4d32d92146cfe31786c4d68057863fc2904e7f11"
+      },
+      "guard": {
+        "bytes": 2117,
+        "sha256": "9131fae863df5354a79a0078039d504ee277162081d67a501d5d4390f04129f3",
+        "git_blob": "9fb95c5e203e2460c4686332609ff4c5f63f5ea2"
+      },
+      "assembled": {
+        "bytes": 75306,
+        "sha256": "53cd1adebf74621e8c30d1e22e306f85a4ee305c1eed2a1bf90f94b3ccfbd3f0",
+        "git_blob": "b67dc83ee454e28eee85bed31218ed3ca781cb8c"
+      },
+      "audit_suffix": {
+        "bytes": 187,
+        "sha256": "5c202f68dbb4b6f2a5ceec6cfe7f6dfc6b8095dcf01953df96eccb22d20108a4",
+        "git_blob": "5a6a08acd82c0c985bccebde5e4d9b5815191456"
+      },
+      "transformation": "Preserve the single reviewed source byte for byte; remove only standalone guard axiom-print lines.",
+      "compiler_invocations_by_assembly": 0,
+      "adapter_policy": "pass"
+    }
+  ],
+  "metadata_path_transformations": [
+    {
+      "path": "research/math-fleet/workers/w06/runs/20261130T040719Z/batch4/leaf-history/components/leaf-tokens/REPAIR_FROM_46360777107.json",
+      "transformation": "Metadata-only absolute session prefix replaced by session-local/.",
+      "original_sha256": "214132bd393e617d4291dd112b1f98099f6f42ca19a78460db720548ebfec520",
+      "published_sha256": "8c9046c40da28c545d711fbf259e595aca7277118f1326888e34a6a7d53e2335"
+    },
+    {
+      "path": "research/math-fleet/workers/w06/runs/20261130T040719Z/batch4/leaf-history/components/host-history/review/INDEPENDENT_REVIEW.json",
+      "transformation": "Metadata-only absolute session prefix replaced by session-local/.",
+      "original_sha256": "85a511248d2281eddade1cc9aaf04fe7e07c07b58adcbcd0828fff5b84f1c7f2",
+      "published_sha256": "abb5fa3350f1f310c8dfdfaec30a5ba71166efd7dde9f765eb7e643e2ad0c290"
+    },
+    {
+      "path": "research/math-fleet/workers/w06/runs/20261130T040719Z/batch4/matching-damage/components/matching-damage/REPAIR_FREEZE.json",
+      "transformation": "Metadata-only absolute session prefix replaced by session-local/.",
+      "original_sha256": "cb97c163aaa088ea37f4f617d24ab6054dbaa7ebcccbe95fbff38a06c1044a87",
+      "published_sha256": "fcb64ce293fd9453eed234140c579ed20da914dc58147c91f9406f310d2396cf"
+    },
+    {
+      "path": "research/math-fleet/workers/w06/runs/20261130T040719Z/batch4/matching-damage/components/matching-damage/SOURCE_FREEZE.json",
+      "transformation": "Metadata-only absolute session prefix replaced by session-local/.",
+      "original_sha256": "94cf8e1db796e559f93d5cd8b227fe5d8403b87f7280bbac06145b1078e9fdb6",
+      "published_sha256": "c29e89261452a5f557db6ac38b61c4dbff48483e67740b71ff21842cf963e208"
+    },
+    {
+      "path": "research/math-fleet/workers/w06/runs/20261130T040719Z/batch4/matching-damage/components/matching-damage/SOURCE_FREEZE.revision1.json",
+      "transformation": "Metadata-only absolute session prefix replaced by session-local/.",
+      "original_sha256": "59ffa9c2c77670496bc54f192a864691c5bd9f3990c1b5ac2210d917327d78bc",
+      "published_sha256": "24c41e6a6cddb6a02ace37f7c1574447c1b7fad0b168649683b93db812865ca7"
+    },
+    {
+      "path": "research/math-fleet/workers/w06/runs/20261130T040719Z/batch4/frozen-tests/components/frozen-tests/README.md",
+      "transformation": "Metadata-only absolute session prefix replaced by session-local/.",
+      "original_sha256": "631dba5859e2d8717fac6b245715967df895529056174a7b2542f797c921ba52",
+      "published_sha256": "a80a3418d7f41e9aa3c23213814dac8c5d5c01ef48e1fc8da6989d183462d8ce"
+    },
+    {
+      "path": "research/math-fleet/workers/w06/runs/20261130T040719Z/batch4/frozen-tests/components/frozen-tests/SOURCE_FREEZE.json",
+      "transformation": "Metadata-only absolute session prefix replaced by session-local/.",
+      "original_sha256": "e763a0d6ab5bd0ee933e3cfecc08a03c1dcd866671bd9dded4d7a499235660fc",
+      "published_sha256": "daac5216bca8b816d4301c5009423e2ffdfc8396f054e974540715ed58cdbdba"
+    },
+    {
+      "path": "research/math-fleet/workers/w06/runs/20261130T040719Z/batch4/frozen-tests/components/frozen-tests/SOURCE_FREEZE.revision1.json",
+      "transformation": "Metadata-only absolute session prefix replaced by session-local/.",
+      "original_sha256": "e5c2b1435ddfa9b7848c779acce332de4bcb903145e21e69c2ac3bc94d98bd7f",
+      "published_sha256": "bb6dc6641f43e5e9108cdc12a591d7f4f5fd4731735733db7701db651e315360"
+    }
+  ]
+}

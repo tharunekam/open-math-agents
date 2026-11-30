@@ -1,0 +1,74 @@
+{
+  "id": "frozen-tests",
+  "status": "independent_source_reviews_pass_kernel_uncompiled",
+  "source_declarations": 4,
+  "expected_axiom_reports": 8,
+  "components": [
+    {
+      "id": "frozen-tests",
+      "source": {
+        "bytes": 13576,
+        "sha256": "79c6c34b347fc27795f32ed18d035457afb5dc22922a0551e3fcf64c93b1cedd",
+        "git_blob": "871ddb4ceb5bad38de4a1f0c9ef084d8f77bed4e"
+      },
+      "original_guard": {
+        "bytes": 3912,
+        "sha256": "82c98191ba954a8dec3ed81e17ca1d5eeaad177095bdd9798c33d959cc793a1d",
+        "git_blob": "532bdf5eb41ed3edcada78ef3056ebc58d3b8a65"
+      },
+      "declarations": [
+        {
+          "name": "FleetFrozenTests.restrict_before_unchanged_of_not_lt",
+          "guard_name": "FleetFrozenTestsGuard.restrict_before_unchanged_of_not_lt_guard"
+        },
+        {
+          "name": "FleetFrozenTests.restrict_before_assign_of_lt",
+          "guard_name": "FleetFrozenTestsGuard.restrict_before_assign_of_lt_guard"
+        },
+        {
+          "name": "FleetFrozenTests.frozen_row_card_increment",
+          "guard_name": "FleetFrozenTestsGuard.frozen_row_card_increment_guard"
+        },
+        {
+          "name": "FleetFrozenTests.frozen_column_weight_increment",
+          "guard_name": "FleetFrozenTestsGuard.frozen_column_weight_increment_guard"
+        }
+      ],
+      "source_review": {
+        "md": {
+          "bytes": 3435,
+          "sha256": "16dfd1de55fc6c8f4a35c7f6433b53b57f62b2b84da6aeb620da6d29b3cc15a7",
+          "git_blob": "a664dd1b20b7cba92a80af1f43d11201114e7c19"
+        },
+        "json": {
+          "bytes": 4961,
+          "sha256": "3d98adf2056df670afbc7d3ff76e9f72fed965cb7bb317068d5430626046e563",
+          "git_blob": "b91132e34fa956c528eb4485dc9d7349b934f7e5"
+        }
+      }
+    }
+  ],
+  "source": {
+    "bytes": 13576,
+    "sha256": "79c6c34b347fc27795f32ed18d035457afb5dc22922a0551e3fcf64c93b1cedd",
+    "git_blob": "871ddb4ceb5bad38de4a1f0c9ef084d8f77bed4e"
+  },
+  "guard": {
+    "bytes": 3912,
+    "sha256": "82c98191ba954a8dec3ed81e17ca1d5eeaad177095bdd9798c33d959cc793a1d",
+    "git_blob": "532bdf5eb41ed3edcada78ef3056ebc58d3b8a65"
+  },
+  "assembled": {
+    "bytes": 18084,
+    "sha256": "d0b942ae7bcb82734142a576bfa3099b5c75f00abba42c3bfb02fd15f385176f",
+    "git_blob": "94ad3f68d0c2d9bea4929769edb8bbdf8e3e24aa"
+  },
+  "audit_suffix": {
+    "bytes": 592,
+    "sha256": "80f9c965979e0a5205ddf082dba1ebd2049bf873adf3b61c7b94085b840f89ee",
+    "git_blob": "8d122bdc8da9afd054fe574f25983f52e51a0d32"
+  },
+  "transformation": "Preserve the single reviewed source byte for byte; remove only standalone guard axiom-print lines.",
+  "compiler_invocations_by_assembly": 0,
+  "adapter_policy": "pass"
+}
