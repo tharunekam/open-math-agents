@@ -1,6 +1,8 @@
 # A color-cover extension and a 22-vertex witness
 
-Let $h(k)$ be the least order of a finite simple triangle-free graph of chromatic number $k$. The graph below proves $h(5)\le22$. The usual successive Mycielski extensions from the five-cycle give 11 vertices for four colours and 23 for five. Adding one vertex to the 11-vertex base reduces the number of clones needed from eleven to nine, producing the 22-vertex witness. This establishes a finite instance of a more flexible extension procedure. The universal adjacent-ratio estimate in R2.H2 remains open. We make no claim of historical novelty for the numerical bound.
+Let $h(k)$ be the least order of a finite simple triangle-free graph of chromatic number $k$. The graph below proves $h(5)\le22$. The usual successive Mycielski extensions from the five-cycle give 11 vertices for four colours and 23 for five. Adding one vertex to the 11-vertex base reduces the number of clones needed from eleven to nine, producing the 22-vertex witness. The universal adjacent-ratio estimate in R2.H2 remains open.
+
+Goedgebeur’s maximum-degree extension method deletes a vertex and its neighbourhood, then reconstructs candidates by joining each neighbour of a new apex to an independent set of base vertices. Section 2.2 also discusses filtering these choices using colourings of the base. We derive the minimum-cover recurrence for R2.H2 and give explicit finite certificates within that established construction. [Goedgebeur, §2.2](https://arxiv.org/pdf/1707.07581)
 
 ## A necessary and sufficient finite cover
 

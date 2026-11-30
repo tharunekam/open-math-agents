@@ -1,16 +1,10 @@
 {
   "schema_version": 1,
   "worker_id": "w02",
-  "updated_at": "2026-11-30T04:43:28.518475Z",
-  "status": "exact_leaf_merged_research_helper_repaired_awaiting_kernel",
-  "active_run": {
-    "run_id": "w02-erdos1013-20261130T035641Z",
-    "worker_generation": 6,
-    "worker_acquisition_commit": "afc4f13f2f2c42d9c496086425318869d324fb56",
-    "target_acquisition_commit": "ec67a6ef4b0e4bf733e512a4468e8bda70ad0799",
-    "target_generation": 1
-  },
-  "active_target": "Erdos1013.erdos_1013.parts.ii.R2.H1",
+  "updated_at": "2026-11-30T05:06:22.258446Z",
+  "status": "completed_owner_exact_leaf_and_verified_research_parent_open",
+  "active_run": null,
+  "active_target": null,
   "control_branch": "research/math-fleet-control",
   "research_branch": "research/math-fleet/w02",
   "seed": {
@@ -31,14 +25,13 @@
   "source_checkpoint": "research/hourly-lean/STATE.json at research/lean-hourly-20261129",
   "evidence": {
     "stage": "official_checked",
-    "artifact_kind": "complete_exact_catalog_leaf_candidate",
+    "artifact_kind": "complete_exact_catalog_leaf_proof",
     "target_id": "Erdos1013.erdos_1013.parts.ii.R2.H1",
     "scope": "The eventual pure-natural upper-ratio estimates imply convergence of h3(k+1)/h3(k) to1. R2.H2 and the unconditional parent remain unresolved.",
     "proof_path": "proofs/Erdos1013.erdos_1013.parts.ii.R2.H1.lean",
     "proof_sha256": "c0262de13ca69107971524225a685e22ae26ee4e72c307e6767b8fb458acb5a3",
     "proof_git_blob": "37eb99e44530cb498595f9499bad56b0913eef81",
     "statement_blob": "e7be8de4faaf2eb62839ea36be8fc5ea1207e753",
-    "owner_main": "5423aebc6b1bd7f48c02bf689f5229deb2aee08b",
     "official_lint": "passed_exit0_exact_target_import_and_OMA_solution",
     "independent_source_review": "research/math-fleet/workers/w02/runs/20261130T035641Z/review/INDEPENDENT_REVIEW.json",
     "kernel_check": "passed_exact_guard_and_allowed_axioms",
@@ -51,9 +44,13 @@
     "verification_report": "research/math-fleet/workers/w02/runs/20261130T035641Z/VERIFICATION.json",
     "verification_run": "https://github.com/tharunekam/open-math-agents/actions/runs/46351274698",
     "new_exact_leaf_proofs_kernel_checked": 1,
-    "new_exact_leaf_proofs_official_checked": 1
+    "new_exact_leaf_proofs_official_checked": 1,
+    "owner_main_at_candidate_selection": "5423aebc6b1bd7f48c02bf689f5229deb2aee08b",
+    "owner_merge_commit": "3b6b263ff8e2e361638a5e5ba920cb7989d174dc",
+    "new_owner_exact_proofs_integrated": 1,
+    "acceptance_counter_scope": "Existing new_exact_proofs_accepted/new_submissions fields refer to upstream catalog publication; no upstream write was made."
   },
-  "next_action": "Run repaired research helper through unchanged guards and six allowed-axiom reports.",
+  "next_action": "Advance the uniform R2.H2 bound. Use verified count/stabilization lemmas and reviewed cover/density results; do not rerun unchanged H1 or replace all-index control with a density statement.",
   "external_claim_held": false,
   "artifacts": [
     "research/math-fleet/workers/w02/runs/20261130T002805Z/verification/FactorRelationBridgeCheck.lean",
@@ -123,41 +120,30 @@
   ],
   "current_run_path": "research/math-fleet/workers/w02/runs/20261130T035641Z",
   "last_run": {
-    "run_id": "w02-resume-20261130-f4e2a6c31b1c",
-    "worker_generation": 5,
-    "worker_acquisition_commit": "994edbfc3db5ac68fe31f79fdb2e64ce824e0640",
-    "worker_last_heartbeat_commit": "6f70ccd68c6969ed72fe90b09a2dc9db56d0c6bc",
-    "target": null,
-    "scope": "independent_source_and_ordinary_mathematical_review",
-    "new_lean_checks": 0,
-    "new_official_checks": 0,
-    "new_submissions": 0,
-    "new_acceptances": 0,
-    "checkpoint_path": "research/math-fleet/workers/w02/runs/20261130T031901Z/CHECKPOINT.md",
-    "checkpoint_completed_at": "2026-11-30T03:25:06Z",
-    "release_protocol": "Research checkpoint complete; CONTROL is authoritative. Finish through the coordinator after checkpoint commit and readback; do not infer lease release from STATE alone."
+    "run_id": "w02-erdos1013-20261130T035641Z",
+    "worker_generation": 6,
+    "worker_acquisition_commit": "afc4f13f2f2c42d9c496086425318869d324fb56",
+    "target_acquisition_commit": "ec67a6ef4b0e4bf733e512a4468e8bda70ad0799",
+    "target_generation": 1,
+    "target": "Erdos1013.erdos_1013.parts.ii.R2.H1",
+    "checkpoint_completed_at": "2026-11-30T05:06:22.258446Z",
+    "scope": "one exact owner-integrated leaf, six verified research lemmas, independently reviewed remaining-core mathematics",
+    "new_exact_leaf_proofs_kernel_checked": 1,
+    "new_exact_leaf_proofs_official_checked": 1,
+    "new_owner_pull_requests": 1,
+    "new_owner_exact_proofs_integrated": 1,
+    "new_public_research_lemmas_kernel_checked": 6,
+    "new_upstream_submissions": 0,
+    "unconditional_parent_closed": false,
+    "checkpoint_path": "research/math-fleet/workers/w02/runs/20261130T035641Z/REPORT.md",
+    "release_protocol": "Checkpoint commit and readback precede coordinator finish. CONTROL is authoritative; do not infer lease release from STATE alone."
   },
   "blockers": [
     {
-      "target": "Erdos743.erdos_743.variants.almost_linear_degree.R2.H1.R1.H2",
-      "kind": "occupied_pending_exact_proof",
-      "evidence": "research/math-fleet/workers/w02/runs/20261130T002805Z/pr112729-refresh.json",
-      "restart_condition": "Competing PR disposed and exact target still unsolved; complete current eligibility/claims audit succeeds."
-    },
-    {
-      "kind": "alternative_eligibility_unconfirmed",
-      "evidence": [
-        "research/math-fleet/workers/w02/runs/20261130T000458Z/eligibility.md",
-        "research/math-fleet/workers/w02/runs/20261130T000458Z/review/eligibility-supplement.md",
-        "research/math-fleet/workers/w02/runs/20261130T002805Z/review/continuation-candidates.json"
-      ],
-      "restart_condition": "A substantive tractable w02 catalog leaf passes live solved/closure/pending/claims/AGY audit."
-    },
-    {
-      "target": "CramerConjecture.cramer_conjecture.variants.baker_harman_pintz.R1.H1.R1.H1",
-      "kind": "review_complete_formal_analytic_input_missing",
-      "evidence": "research/math-fleet/workers/w02/runs/20261130T031901Z/SOURCE_AUDIT.md",
-      "restart_condition": "An actual allowed-axiom quantitative BHP theorem becomes available, or an independently justified formalization plan advances that exact input."
+      "target": "Erdos1013.erdos_1013.parts.ii.R2.H2",
+      "kind": "uniform_asymptotic_gap_unproved",
+      "evidence": "research/math-fleet/workers/w02/runs/20261130T035641Z/REPORT.md",
+      "needed": "For every m>=1 show eventual stabilization of exceptional counts, or construct near-minimum bases with o(h3(k)) clone count for every sufficiently large k."
     }
   ],
   "runtime": {
@@ -305,7 +291,9 @@
     "sibling_w10_modified": false,
     "official_tools_modified": false,
     "run_url": "https://github.com/tharunekam/open-math-agents/actions/runs/46351274698",
-    "proof_sha256": "c0262de13ca69107971524225a685e22ae26ee4e72c307e6767b8fb458acb5a3"
+    "proof_sha256": "c0262de13ca69107971524225a685e22ae26ee4e72c307e6767b8fb458acb5a3",
+    "research_helper_run": "https://github.com/tharunekam/open-math-agents/actions/runs/46356122330",
+    "research_helper_status": "accepted_research_only"
   },
   "prior_graph_helper_evidence": {
     "new_exact_proofs_accepted": 0,
@@ -370,19 +358,28 @@
     "reporting_guard_commit": "464c322f13d504bc7e7ab85e8cbb164c9b719615",
     "merge_commit": "3b6b263ff8e2e361638a5e5ba920cb7989d174dc",
     "standard_pr_check_conclusion": "success",
-    "reporting_skip_observed": true
+    "reporting_skip_observed": true,
+    "latest_checked_owner_main": "db230c690cf156e619ea19c172a35d978480b80e",
+    "proof_and_three_guards_read_back": true
   },
   "remaining_core_research": {
     "status": "independently_reviewed_ordinary_math_not_Lean",
     "ratio_exception_bound": "research/math-fleet/workers/w02/runs/20261130T035641Z/remaining_core/RATIO_EXCEPTIONS.md",
     "graph_construction_obstruction": "research/math-fleet/workers/w02/runs/20261130T035641Z/remaining_core/MYCIELSKI_OBSTRUCTION.md",
     "independent_review": "research/math-fleet/workers/w02/runs/20261130T035641Z/review/REMAINING_CORE_REVIEW.md",
-    "exact_R2_H2_solved": false
+    "exact_R2_H2_solved": false,
+    "ordinary_math_status": "independent_source_review_pass",
+    "exception_count_helper_status": "kernel_checked",
+    "color_cover_recurrence": "research/math-fleet/workers/w02/runs/20261130T035641Z/remaining_core/next_step/COLOR_COVER.md",
+    "cover_excess_bounds": "research/math-fleet/workers/w02/runs/20261130T035641Z/remaining_core/cover_bounds/COVER_EXCESS.md",
+    "density_bounds": "research/math-fleet/workers/w02/runs/20261130T035641Z/remaining_core/cover_bounds/DENSITY_OF_SMALL_OVERHEAD.md",
+    "stronger_numerical_countermodel": "research/math-fleet/workers/w02/runs/20261130T035641Z/remaining_core/cover_bounds/NORMALIZED_COUNTERMODEL.md",
+    "finite_clone_cost_certificate": "research/math-fleet/workers/w02/runs/20261130T035641Z/remaining_core/cover_bounds/W22_PACKING.json"
   },
   "research_helper": {
     "path": "research/math-fleet/workers/w02/exceptional-count/Erdos1013ExceptionalCount.lean",
     "sha256": "e9438ae340c42d021d92ebc78bd9d428aceb11affceb777e364876c10717c959",
-    "kernel_checked": false,
+    "kernel_checked": true,
     "source_review": "pass",
     "scope": "endpoint inequality and exact H2 equivalence; not H2",
     "guarded_sha256": "18bbcfa010358342839c4551302f1f8384530a6729a372d1642afab610e9eaff",
@@ -399,7 +396,16 @@
         "noncomputable counting definition"
       ]
     },
-    "repair_source_review": "pass"
+    "repair_source_review": "pass",
+    "accepted": true,
+    "kernel_exit_code": 0,
+    "dependency_exit_code": 0,
+    "six_named_theorems_checked": 6,
+    "run_url": "https://github.com/tharunekam/open-math-agents/actions/runs/46356122330",
+    "source_commit": "d5a22b3bbd272e0ea1303f9085a25af1a7d303bf",
+    "verification_report": "research/math-fleet/workers/w02/runs/20261130T035641Z/RESEARCH_VERIFICATION.json",
+    "artifact_id": 15348178279,
+    "artifact_sha256": "c9a6f02b553dafb6d22e2bfc0d7348f8af3ab04613b93147abd0b6d1bdc7ba66"
   },
   "new_finite_graph_results": {
     "ordinary_source_review": "pass",
@@ -410,6 +416,33 @@
     "witness_sha256": "2847e56986c36f86cd714001d418fd760db60e472c6e9f04b678bddee306d22b",
     "independent_algorithms": 2,
     "exact_recurrence": "h3(k+1)=1+min_F(|V(F)|+tau(F)) for k>=2",
-    "unconditional_asymptotic_claim": false
-  }
+    "unconditional_asymptotic_claim": false,
+    "specific_witness_optimal_clone_count": 22,
+    "clone_cost_certificate": "22 disjoint eligible families of maximal independent sets",
+    "minimum_order_context": "Jensen-Royle published lower bound; its exhaustive lower-bound search was not rerun",
+    "general_minimizer_clone_cost_claimed": false
+  },
+  "prior_run_blockers": [
+    {
+      "target": "Erdos743.erdos_743.variants.almost_linear_degree.R2.H1.R1.H2",
+      "kind": "occupied_pending_exact_proof",
+      "evidence": "research/math-fleet/workers/w02/runs/20261130T002805Z/pr112729-refresh.json",
+      "restart_condition": "Competing PR disposed and exact target still unsolved; complete current eligibility/claims audit succeeds."
+    },
+    {
+      "kind": "alternative_eligibility_unconfirmed",
+      "evidence": [
+        "research/math-fleet/workers/w02/runs/20261130T000458Z/eligibility.md",
+        "research/math-fleet/workers/w02/runs/20261130T000458Z/review/eligibility-supplement.md",
+        "research/math-fleet/workers/w02/runs/20261130T002805Z/review/continuation-candidates.json"
+      ],
+      "restart_condition": "A substantive tractable w02 catalog leaf passes live solved/closure/pending/claims/AGY audit."
+    },
+    {
+      "target": "CramerConjecture.cramer_conjecture.variants.baker_harman_pintz.R1.H1.R1.H1",
+      "kind": "review_complete_formal_analytic_input_missing",
+      "evidence": "research/math-fleet/workers/w02/runs/20261130T031901Z/SOURCE_AUDIT.md",
+      "restart_condition": "An actual allowed-axiom quantitative BHP theorem becomes available, or an independently justified formalization plan advances that exact input."
+    }
+  ]
 }

@@ -1,0 +1,13 @@
+/home/runner/work/open-math-agents/open-math-agents/evidence/GuardedHelper.lean:54:6: error: Type mismatch: After simplification, term
+  ih
+ has type
+  jumpCount a m (K + d) = jumpCount a m K
+but is expected to have type
+  (jumpCount a m (K.add d) + if m.succ * a (K.add d) < m * a (K.add d).succ then 1 else 0) = jumpCount a m K
+/home/runner/work/open-math-agents/open-math-agents/evidence/GuardedHelper.lean:76:4: error(lean.dependsOnNoncomputable): failed to compile definition, consider marking it as 'noncomputable' because it depends on 'Erdos1013.h3', which is 'noncomputable'
+'Erdos1013Exceptional.jumpCount_eq_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos1013Exceptional.jumpCount_product' depends on axioms: [propext]
+'Erdos1013Exceptional.eventually_no_jump_iff_stable' depends on axioms: [propext, sorryAx, Quot.sound]
+'Erdos1013Exceptional.h2_iff_counts_stabilize' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'Erdos1013Exceptional.h3_jumpCount_product' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos1013Exceptional.h3_jumpCount_log' depends on axioms: [propext, Classical.choice, Quot.sound]
