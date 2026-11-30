@@ -27,8 +27,8 @@ reconstruction and the family count, not either structural input or the whole H2
 `resume2-counting/CoarseContainerArithmetic.lean`, SHA-256
 `bace6dc2d66c8eb36c1092710da7f474c377baa53625ea05b6ad4864ac116652`,
 contains six fully written natural-number arithmetic lemmas for the coarse family
-count. It is uncompiled; source review has reported no correction, with its report
-being finalized. Please check it through the same legitimate helper route when ready.
+count. It is uncompiled; its exact-hash independent source review is now saved in
+`resume2-arithmetic-review/REVIEW.json`. Please check it through the same legitimate helper route when ready.
 
 The complete ordinary proof in `resume2-counting/COARSE_CONTAINERS.md`, SHA-256
 `3f6491ea31280aadfb13eadf63c4d9019eed51c6fbd4199947fdf20d5e13fef1`,
@@ -43,3 +43,18 @@ See `resume2-finite/verification/COMPLETE.json`. The active owned target is now
 `oeis-a350860.R1.H1`, worker generation3 / target generation1. Its author and
 independent reviewer are producing the existing finite witness proof. Preserve its
 lease and canonical proof branch. No full parent conjecture is claimed solved.
+
+
+## Immutable review records now complete
+
+The final container note is bound by
+`resume2-counting-review/COARSE_CONTAINER_EXACT_REVIEW.json`, SHA-256
+`f9685d8e03661fe41bb06374459d5614d5dfd68254bc138a82eb783617e5f2e8`.
+The arithmetic helper is bound by `resume2-arithmetic-review/REVIEW.json`, SHA-256
+`0d83088655524c291d12621c9808686a9fb86515213b2f5dd4929b7b5ffba7cd`.
+Both source-review verdicts remain separate from compiler/kernel acceptance.
+
+The new helper workflow is now present on w10. w09 is preparing reviewed immutable
+guard files and an exact-schema verification request for that existing route. It
+will preserve the active w10 request and lease until its owner chooses to incorporate
+the queued request; no parallel verifier or checker modification is requested.

@@ -1,0 +1,65 @@
+{
+  "schema_version": 1,
+  "reviewer": "independent_coarse_arithmetic_source_review",
+  "repository_scope": "tharunekam/open-math-agents",
+  "source": {
+    "path": "resume2-counting/CoarseContainerArithmetic.lean",
+    "sha256": "bace6dc2d66c8eb36c1092710da7f474c377baa53625ea05b6ad4864ac116652",
+    "git_blob": "1f2069a5b4cfe49bf1016c46a7306bb51ada924c",
+    "bytes": 4040,
+    "lines": 121
+  },
+  "verdict": "pass_ordinary_mathematics_and_source_review_only",
+  "corrections_requested": [],
+  "blocking_objections": [],
+  "reviewed_theorems": [
+    "fourth_succ_le_twice",
+    "fourth_le_64_mul_two_pow_pred",
+    "add_le_mul_of_two_le",
+    "list_sum_le_prod_of_two_le",
+    "pow_sq_le_two_pow_of_fourth_bound",
+    "pow_sq_le_two_pow_of_dyadic_bound"
+  ],
+  "independent_arithmetic_checks": {
+    "quartic_coefficient_vector_constant_first": [
+      191,
+      356,
+      138,
+      20,
+      1
+    ],
+    "base_cases_m": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+    ],
+    "all_passed": true
+  },
+  "edge_cases_reviewed": [
+    "m_zero_excluded_by_quartic_hypothesis",
+    "quartic_threshold_m_6",
+    "a_b_equal_2",
+    "empty_list",
+    "singleton_list",
+    "tail_product_lower_bound",
+    "zero_exponent_in_general_power_chain",
+    "dyadic_wrapper_input_scope"
+  ],
+  "compiler_obligations_unverified": [
+    "Nat_power_monotonicity_API_signatures",
+    "successor_change_reduction",
+    "dependent_list_case_transport",
+    "tactic_elaboration",
+    "actual_axiom_dependencies"
+  ],
+  "compilation_run": false,
+  "kernel_verification_run": false,
+  "axiom_audit_run": false,
+  "claims_target_closure": false,
+  "external_reads": false,
+  "github_mutations": false,
+  "source_unchanged": true
+}

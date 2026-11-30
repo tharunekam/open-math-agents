@@ -1,0 +1,94 @@
+{
+  "schema_version": 1,
+  "reviewer_id": "/root/live_proof_review",
+  "reviewed_at": "2026-11-30T04:28:26.962309+00:00",
+  "independent_of_proof_author": true,
+  "repository": "tharunekam/open-math-agents",
+  "target_id": "oeis-a350860.R1.H1",
+  "verdict": "pass_semantic_source_and_independent_arithmetic_not_compilation",
+  "artifact": {
+    "path": "proofs/oeis-a350860.R1.H1.lean",
+    "proof_sha256": "f881c24381765efe08fad7058e8ce7bad8bc48e218db4497cd62d817e60f577b",
+    "git_blob": "ce5c1bcfcc38d2b18222033f7bfe929295671551",
+    "bytes": 8966
+  },
+  "exact_source_files": {
+    "reduction": {
+      "path": "reductions/oeis-a350860.R1.lean",
+      "sha256": "6a46dd696214154ecb9e405c38912b7ad47dbfd005ef3389c4cf66871605831e"
+    },
+    "statement": {
+      "path": "statements/oeis-a350860.lean",
+      "sha256": "359216464f16544c0aaf2b3d743aba34524ee0b8f1ee9f60eea8a722a85fec6f"
+    }
+  },
+  "ownership_context": {
+    "owner": "w09",
+    "worker_generation": 3,
+    "target_generation": 1,
+    "take_commit": "48bc9477bad1c1a672857e0cfef6996d4fe5ae08",
+    "evidence_scope": "Receipt supplied by parent; reviewer made no ownership mutation."
+  },
+  "exact_statement": "forall n : Nat, n <= 200 -> exists w x y z : Nat, 81*n = 81*w^4 + x^4 + y^2 + z^2",
+  "checks": {
+    "exact_import_and_OMA_solution_target": true,
+    "complete_source_parsed_with_no_unreviewed_lines": true,
+    "all_201_source_witness_equations_checked": true,
+    "author_witness_json_matches_exact_source": true,
+    "all_coordinates_are_nonnegative_integers": true,
+    "endpoints_included": [
+      0,
+      200
+    ],
+    "case_order_expected": "ascending 0 through 200 from interval_cases",
+    "no_placeholders_new_axioms_or_native_decide": true,
+    "no_unproved_parent_theorem_invocation": true,
+    "largest_equation_value": 16200,
+    "maximum_witness_coordinate": 108
+  },
+  "independent_arithmetic_evidence": {
+    "script": "independent_arithmetic.py",
+    "script_sha256": "04ab40f26fcd826ad148e15ee4ccf5c2a3550d98fd323cf182bf06ad87ead34b",
+    "report": "independent_witnesses.json",
+    "report_sha256": "dd9bafc4c8d5284ee03d70c8e69af573b5d96e937b4680e0ab56833757fed38a",
+    "generated_independently_before_author_source_review": true,
+    "cases": 201,
+    "witnesses_different_from_author": 116
+  },
+  "exact_source_arithmetic_verifier": {
+    "script": "verify_candidate.py",
+    "script_sha256": "0909142936d14eda2462345b41e9ca4bbd03d04a6aef11b1127b6db693bff799",
+    "author_witness_json_sha256": "b5539ae5195735af75c7effcdf410b16ff381b4c5cf9040184472bd75ab93799"
+  },
+  "boundary_witnesses_from_candidate": [
+    {
+      "n": 0,
+      "w": 0,
+      "x": 0,
+      "y": 0,
+      "z": 0,
+      "lhs": 0,
+      "rhs": 0
+    },
+    {
+      "n": 200,
+      "w": 0,
+      "x": 0,
+      "y": 90,
+      "z": 90,
+      "lhs": 16200,
+      "rhs": 16200
+    }
+  ],
+  "scope": "Finite existing reduction step n <= 200 only. No result for n > 200 or the full conjecture is claimed.",
+  "lean_compilation": {
+    "performed": false,
+    "verdict": null
+  },
+  "official_checker": {
+    "run_by_reviewer": false,
+    "verdict": null
+  },
+  "remote_mutations": 0,
+  "required_next_step": "Compile these exact proof bytes with the unmodified official checker and confirm the exact target and permitted-axiom audit."
+}

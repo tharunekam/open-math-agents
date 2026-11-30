@@ -4,7 +4,7 @@ Source: `CoarseContainerArithmetic.lean`.
 
 Exact frozen SHA-256: `bace6dc2d66c8eb36c1092710da7f474c377baa53625ea05b6ad4864ac116652` (4,040 bytes).
 
-Status: complete candidate source, awaiting independent source review and actual Lean compilation. No kernel result or catalogue closure is claimed. This is supporting arithmetic for the coarse-container route; development ownership of the H2 target remains unchanged.
+Status: complete candidate source, independently reviewed for ordinary mathematics and source correctness, awaiting actual Lean compilation. No kernel result or catalogue closure is claimed. This is supporting arithmetic for the coarse-container route; development ownership of the H2 target remains unchanged.
 
 ## Declarations and proof choices
 
@@ -23,4 +23,10 @@ The six pairs `(m^4, 64*2^(m-1))` are `(1,64)`, `(16,128)`, `(81,256)`, `(256,51
 
 The development uses only original arithmetic reasoning, the same-repository `COARSE_CONTAINERS.md`, and already available local proof patterns. The counting author confirmed the `Nat.pow_le_pow_left` and `Nat.pow_le_pow_right` call shapes from previously read same-repository H3 source, Git blob `e37b5d863aa95c31b54984c8e6b60349c2e40626` at commit `528f38f78a24a16b211dc1bb4b27fe3e1b376221`. No new external source or runtime was accessed.
 
-The file imports Mathlib, uses only natural arithmetic and list operations, and declares no `OMA.solution`, new axioms, placeholders, or use of an unproved parent theorem. Actual elaboration, termination, and kernel acceptance remain to be checked against the pinned runtime. Independent source review was requested from `/root/repository_scope_audit` for these exact bytes.
+The file imports Mathlib, uses only natural arithmetic and list operations, and declares no `OMA.solution`, new axioms, placeholders, or use of an unproved parent theorem. Actual elaboration, termination, and kernel acceptance remain to be checked against the pinned runtime.
+
+## Independent source review
+
+`/root/repository_scope_audit` reviewed the exact frozen source and returned `pass_ordinary_mathematics_and_source_review_only`, with no requested correction. The reviewer independently recalculated the positive polynomial coefficients and six base cases, and checked the induction, list edge cases, and exponent algebra. No compiler, kernel, or axiom check was performed.
+
+The review files are `../resume2-arithmetic-review/REVIEW.md` (SHA-256 `5c4a9447365c0f2f9a31dbf68554dc5adc8a14183302e86c622b6bde9f4bbef3`) and `../resume2-arithmetic-review/REVIEW.json` (SHA-256 `0d83088655524c291d12621c9808686a9fb86515213b2f5dd4929b7b5ffba7cd`). The candidate source remains unchanged at the hash above.

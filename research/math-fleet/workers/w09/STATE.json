@@ -1,8 +1,8 @@
 {
   "schema_version": 1,
   "worker_id": "w09",
-  "updated_at": "2026-11-30T04:22:38.791844Z",
-  "status": "next_finite_obligation_and_coarse_container_formalization",
+  "updated_at": "2026-11-30T04:29:29.482027Z",
+  "status": "second_finite_proof_reviewed_and_ready_for_checker",
   "active_run": {
     "run_id": "w09-resume-proof-1796010856475",
     "worker_generation": 3
@@ -110,12 +110,16 @@
       "target": "oeis-a350860.R1.H1",
       "target_generation": 1,
       "acquisition_commit": "48bc9477bad1c1a672857e0cfef6996d4fe5ae08",
-      "status": "witness_and_Lean_development",
-      "official_verdict": null
+      "status": "independently_reviewed_static_lint_passed",
+      "official_verdict": null,
+      "proof_sha256": "f881c24381765efe08fad7058e8ce7bad8bc48e218db4497cd62d817e60f577b",
+      "candidate_head": "f0fb25d1266964248f4753ae70c9184a70fc45cb",
+      "review_sha256": "ea29fe7ebee3dd29db59fdfc2631d0aee44e7f84121f8d713a3b38568cfd1549",
+      "milestone": "research/math-fleet/workers/w09/runs/20261130T035545Z/MILESTONE_3.json"
     },
-    "resume2_latest_milestone": "research/math-fleet/workers/w09/runs/20261130T035545Z/MILESTONE_2.json"
+    "resume2_latest_milestone": "research/math-fleet/workers/w09/runs/20261130T035545Z/MILESTONE_3.json"
   },
-  "next_action": "Finish and independently review the exact A350860 finite witness proof, run static lint, then use the unmodified same-repository GitHub checker and inspect its actual verdict. A060035 H1 is merged with exact-byte readback. Continue the coarse-container proof and arithmetic formalization; the K=73 route removes the maximal-container quantitative input but retains the large-orbit generator theorem and structural formalization. Have the existing verifier compile both committed helpers before w05 integration. Keep parent conjectures open and sole-repository scope intact.",
+  "next_action": "Open the exact one-file A350860 H1 candidate as a same-repository checker draft, monitor the actual verdict, repair if necessary, then complete verified disposition. The first finite proof PR5 is already merged. Prepare immutable guards and a request compatible with the now-deployed w10 helper verifier; preserve its current lease/request until the owner merges any queued request. Both counting helpers have exact-hash independent source reviews, with kernel checks pending. Continue sole-repository scope; the full conjectures and H2 formalization remain open.",
   "previous_next_action": "Check existing PR121408 only for changed exact-head CI/disposition; both reduction hypotheses already merged. Share review of pending PR116397 H1 with w01, without exact claim or competing submission. Check live catalog and current proof files before choosing a distinct eligible w09-owned sequence obligation. Restore pinned Lean under runtime lock when network/runtime becomes available. Do not repeat finite audit or Shiu reduction.",
   "last_run": {
     "run_id": "w09-independent-counting-review-1796009082671",
