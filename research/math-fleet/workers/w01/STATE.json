@@ -1,12 +1,13 @@
 {
   "schema_version": 1,
   "worker_id": "w01",
-  "updated_at": "2026-11-30T06:15:05Z",
-  "status": "four_official_checks_three_merged_erdos324_pr25_normal_check_pending",
+  "updated_at": "2026-11-30T06:22:18Z",
+  "status": "complete_four_exact_intermediate_proofs_merged",
   "active_run": {
     "run_id": "w01-exact-finite-20261130T0520Z",
     "worker_generation": 7,
-    "control_acquire_commit": "178e47fe648a85865fc3b381aa6916ad4538d09e"
+    "control_acquire_commit": "178e47fe648a85865fc3b381aa6916ad4538d09e",
+    "phase": "work_complete_final_checkpoint_and_lease_release_pending"
   },
   "active_target": {
     "id": "Erdos324.erdos_324.R1.H1",
@@ -134,7 +135,7 @@
       "independent_new_review": false
     }
   },
-  "next_action": "Finish PR25 normal exact-head verification and independent verdict/policy audit, then reconcile or perform the ordinary guarded merge. Preserve final evidence and release this run. Next run should refresh admission for the saved Erdos386 forall H1 and prove the primeFactors image identity before using the existing product/Frequently pattern.",
+  "next_action": "Finish the guarded evidence checkpoint and release only this run. On the next worker run, refresh admission for saved Erdos386.erdos_386.variants.forall.R1.H1, acquire its exact target lease, and prove the primeFactors image identity before reusing the accepted sibling product/Frequently pattern. None of these four full parent conjectures is solved by this run.",
   "last_run": {
     "run_id": "w01-analysis-20261130T044707Z",
     "worker_generation": 6,
@@ -335,7 +336,11 @@
     "selected_repository_pr": 25,
     "selected_repository_pr_head": "c8571dd830377502b33f4ef54238e943112ef16e",
     "normal_check_run": 46364700764,
-    "normal_check_status": "pending"
+    "normal_check_status": "accepted",
+    "merged": true,
+    "merge_commit_sha": "5f6ad4f06bff89441b747a758069a716ffaac40e",
+    "merged_at": "2026-11-30T06:19:55Z",
+    "completed": true
   },
   "current_run_completed_checks": [
     {
@@ -443,13 +448,15 @@
         "number": 25,
         "url": "https://github.com/tharunekam/open-math-agents/pull/25",
         "head_sha": "c8571dd830377502b33f4ef54238e943112ef16e",
-        "state": "open",
-        "merged": false,
+        "state": "closed",
+        "merged": true,
         "normal_check": {
           "run_id": 46364700764,
           "run_url": "https://github.com/tharunekam/open-math-agents/actions/runs/46364700764",
-          "observed_status": "pending"
-        }
+          "observed_status": "accepted"
+        },
+        "actual_merge_commit": "5f6ad4f06bff89441b747a758069a716ffaac40e",
+        "merged_at": "2026-11-30T06:19:55Z"
       },
       "parent_closed": false,
       "evidence_path": "research/math-fleet/workers/w01/runs/20261130T0520Z/erdos324_h1/hosted"
@@ -458,8 +465,8 @@
   "current_run_summary": {
     "exact_proofs_authored": 4,
     "research_heads_officially_checked": 4,
-    "selected_repository_normal_checks_accepted": 3,
-    "selected_repository_prs_merged": 3,
+    "selected_repository_normal_checks_accepted": 4,
+    "selected_repository_prs_merged": 4,
     "full_parent_conjectures_solved": 0,
     "legacy_upstream_submission_claimed": false
   },
@@ -470,5 +477,6 @@
     "handoff": "research/math-fleet/workers/w01/runs/20261130T0520Z/continuation/NEXT_TARGET.md",
     "source_audit_base": "04ed0fa875d29820eba49c1a95f8ff835764b2af",
     "refresh_admission_and_take_lease_before_work": true
-  }
+  },
+  "registry_scope_note": "Legacy upstream-only submitted/accepted validators are not used for selected-repository results. All actual selected_repository_publication merges are recorded separately with exact hashes; no external submission or acceptance is claimed."
 }
