@@ -1,0 +1,158 @@
+{
+  "schema_version": 1,
+  "status": "scouted_handoff_only_no_authorship_or_claim",
+  "target_id": "Erdos386.erdos_386.variants.forall.R1.H1",
+  "default_worker": "w01",
+  "observed_at_utc": "2026-11-30T06:08:28Z",
+  "repository": "tharunekam/open-math-agents",
+  "source": {
+    "main_commit": "04ed0fa875d29820eba49c1a95f8ff835764b2af",
+    "reduction_path": "reductions/Erdos386.erdos_386.variants.forall.R1.lean",
+    "reduction_git_blob": "f2d927ee05b287659bb3b02ce45a606f44dba3e2",
+    "reduction_snapshot": "sources/reductions/Erdos386.erdos_386.variants.forall.R1.lean",
+    "namespace": "OMA.R_Erdos386_erdos_386_variants_forall_R1",
+    "expected_import": "OMAReductions.R_Erdos386_erdos_386_variants_forall_R1",
+    "expected_theorem": "OMA.solution",
+    "exact_h1_definition": "def H1 : Prop :=\n  (∀ k ≥ 2, ∀ N : ℕ, ∃ n ≥ max N (k + 2),\n    Squarefree (n.choose k) ∧\n    ∃ a b : ℕ, ∀ r : ℕ, r.Prime → (r ∣ n.choose k ↔ a ≤ r ∧ r ≤ b)) →\n  ∀ k ≥ 2, ∃ᶠ n in Filter.atTop,\n    k ≤ n - 2 ∧ ∃ p q : ℕ, n.choose k = ∏ i ∈ Finset.Ico p q, Nat.nth Nat.Prime i",
+    "url": "https://github.com/tharunekam/open-math-agents/blob/04ed0fa875d29820eba49c1a95f8ff835764b2af/reductions/Erdos386.erdos_386.variants.forall.R1.lean",
+    "sha256": "4053f1b06af04b74d184c8c605ef30bb745ee2aa619f00b6e0b90a45adfd1d2a",
+    "bytes": 1377
+  },
+  "sibling_pattern": {
+    "path": "proofs/Erdos386.erdos_386.R1.H1.lean",
+    "git_blob": "3815f101ea32b6a2f549b962ede403bba77dc93c",
+    "snapshot": "sources/proofs/Erdos386.erdos_386.R1.H1.lean",
+    "read_at_commit": "757040cd24bd777bbfe218f28dc6288f51985093",
+    "unchanged_at_main_verified_by_complete_compare": true,
+    "reusable_components": [
+      "Nat.prod_primeFactors_of_squarefree",
+      "Finset.prod_image with Nat.nth_injective Nat.infinite_setOfPred_prime",
+      "Nat.frequently_atTop_iff_infinite and Set.infinite_of_not_bddAbove"
+    ],
+    "not_a_solution_of_this_target": "The sibling assumes primeFactors already equals an image of an index interval and existentially chooses k; this target must derive the index interval and treats each prescribed k.",
+    "sha256": "13f883be6f077fc16911e45160596500993c6a432b3ed64d9ce95979ad88048a",
+    "bytes": 653
+  },
+  "mathematical_outline": [
+    "For a positive integer m whose prime divisors are exactly the primes in [a,b], set p=Nat.count Nat.Prime a and q=Nat.count Nat.Prime (b+1). Nat.count counts primes strictly below its endpoint.",
+    "Prove m.primeFactors = (Finset.Ico p q).image (Nat.nth Nat.Prime). Forward membership chooses i=Nat.count Nat.Prime r and uses Nat.nth_count; converse membership uses primality of every nth prime and the exact support hypothesis.",
+    "Use count/nth order equivalences to preserve inclusive a and b: p≤i iff a≤nth Prime i; i<q iff nth Prime i<b+1. Empty or reversed numeric intervals require no extra hypothesis because the desired index interval can be empty.",
+    "For m=n.choose k, n≥k+2 implies m≠0. Squarefreeness reconstructs m as the product of its prime factors; injectivity of nth primes converts the image product to the indexed product.",
+    "Fix k≥2. For each proposed upper bound B, obtain a premise witness at threshold N=B+1. It satisfies n>B and k≤n-2, so the desired set is unbounded and hence Frequently atTop."
+  ],
+  "first_implementation_action": "After refreshing admission and acquiring the exact target lease, first implement and compile a local helper stating that m.primeFactors is the nth-prime image of Ico (Nat.count Nat.Prime a) (Nat.count Nat.Prime (b+1)), under m≠0 and the exact prime-divisor support hypothesis. Validate the count/nth API in the pinned environment before assembling OMA.solution.",
+  "api_provenance": {
+    "official_docs_url": "https://leanprover-community.github.io/mathlib4_docs/Mathlib/Data/Nat/Nth.html",
+    "docs_checked": true,
+    "docs_are_current_not_frozen_pin": true,
+    "prospective_lemmas": [
+      "Nat.nth_count",
+      "Nat.nth_mem_of_infinite",
+      "Nat.count_le_iff_le_nth",
+      "Nat.lt_nth_iff_count_lt"
+    ],
+    "pinned_api_elaboration_verified": false
+  },
+  "feasibility": {
+    "mathematical": "high: explicit endpoint construction and elementary prime-factor reconstruction",
+    "implementation": "moderate: one finite-set extensionality helper plus the existing product/unboundedness pattern; main obstacle is exact pinned count/nth and primeFactors membership APIs",
+    "kernel_checked": false,
+    "proof_authored": false,
+    "parent_conjecture_solved": false,
+    "remaining_open": "H2, the existence of unbounded squarefree interval-support binomial coefficients for each k≥2, is untouched."
+  },
+  "admission_snapshot": {
+    "main_commit": "04ed0fa875d29820eba49c1a95f8ff835764b2af",
+    "control_branch": "research/math-fleet-control",
+    "control_path": "research/math-fleet/CONTROL.json",
+    "control_git_blob": "b954d77a23ec992963891e8badd3c26c7085f782",
+    "control_revision": 298,
+    "control_updated_at": "2026-11-30T06:06:53Z",
+    "exact_target_record_present": false,
+    "related_erdos386_records": [],
+    "active_targets": {
+      "Erdos1052.erdos_1052.R1.H2.R1.H1.R1.H1.R1.H1.R1.H2.R3.H4.R1.H1.R1.H1.R1.H1.R1.H2": "w05",
+      "Green14.W_3_15.R1.H1.R1.H2.R1.H2.R1.H1": "w04",
+      "oeis-a338686.R1.H1": "w01"
+    },
+    "local_complete_tree_commit": "127ba4d24a4e46b35eb664a7ee10a3d6579cf554",
+    "related_tree_paths": [
+      "proofs/Erdos386.erdos_386.R1.H1.lean",
+      "proofs/Erdos386.erdos_386.variants.two.R1.H1.lean",
+      "reductions/Erdos386.erdos_386.R1.lean",
+      "reductions/Erdos386.erdos_386.variants.forall.R1.lean",
+      "reductions/Erdos386.erdos_386.variants.two.R1.lean"
+    ],
+    "compare_status": "ahead",
+    "compare_total_commits": 7,
+    "compare_changed_paths": [
+      ".github/workflows/math-fleet-coordinator-plan.yml",
+      "proofs/oeis-a108069.R1.H1.lean",
+      "proofs/oeis-a338686.R1.H1.lean",
+      "proofs/oeis-a343384.R1.H1.lean",
+      "proofs/oeis-a350012.R1.H1.lean",
+      "research/math-fleet/hosted-coordinator/README.md",
+      "research/math-fleet/hosted-coordinator/plan.py",
+      "research/math-fleet/hosted-coordinator/read_receipt.js",
+      "research/math-fleet/hosted-coordinator/request.json",
+      "research/math-fleet/hosted-coordinator/test_plan.py",
+      "research/math-fleet/hosted-coordinator/test_read_receipt.js"
+    ],
+    "target_or_ancestor_proof_present": false,
+    "target_descendant_reduction_present": false,
+    "other_reduction_of_target_or_forall_root_present": false,
+    "open_pr_scope": "All open PRs, all base branches, one complete page with fewer than100 entries; each changed path inspected",
+    "open_prs": [
+      {
+        "number": 22,
+        "head_sha": "ad4d9539e673da977df06a395ba7cae6e499b42b",
+        "base": "proof-validation/base-bd52a2fb-erdos827-open-leaves",
+        "changed_paths": [
+          "proofs/Erdos827.erdos_827.variants.n_five_le.R1.H3.R3.H1.R1.H2.R1.H2.lean"
+        ]
+      },
+      {
+        "number": 20,
+        "head_sha": "708dee30bb5c5db7349e78e9986f8e38e10fa036",
+        "base": "proof-validation/base-bd52a2fb-erdos827-open-leaves",
+        "changed_paths": [
+          "proofs/Erdos827.erdos_827.variants.n_five_le.R1.H3.R3.H1.R1.H2.R1.H1.lean"
+        ]
+      },
+      {
+        "number": 17,
+        "head_sha": "1f9c4568cba8baeca7624f380063a4822137dc40",
+        "base": "research/math-fleet/w10",
+        "changed_paths": [
+          "research/math-fleet/helper-verifier/request.json"
+        ]
+      },
+      {
+        "number": 16,
+        "head_sha": "baf60857ba3b526f1584628fb9c7423c5496162b",
+        "base": "proof-validation/base-bd52a2fb-erdos827-h2-23485e3a",
+        "changed_paths": [
+          "proofs/Erdos827.erdos_827.variants.n_five_le.R1.H3.R3.H2.lean"
+        ]
+      },
+      {
+        "number": 3,
+        "head_sha": "56f9ecb03a771e05ab00605a881f604ddc0e4874",
+        "base": "proof-validation/base-1802130f1dd8-0c881b18c478",
+        "changed_paths": [
+          "proofs/Green14.W_3_15.R1.H1.R1.H2.R1.H2.R1.H1.lean"
+        ]
+      }
+    ],
+    "overlapping_open_prs": [],
+    "admission_is_not_a_lease": true,
+    "refresh_required_before_authorship_or_publication": true
+  },
+  "constraints": [
+    "No new proof authored and no remote mutation performed for this lead.",
+    "Use only this selected repository for coordination and publication.",
+    "Do not invoke placeholder parent declarations or call this H1 proof a solution of H2 or the parent conjecture.",
+    "Do not reopen the four completed/current w01 targets or previously excluded Green65/BHP work."
+  ],
+  "target_sha256": "d971ce84a7e2c9abf60f146b1505898f78e7e92e2f48ef6161902691ab30f154"
+}
