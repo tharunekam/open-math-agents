@@ -1,0 +1,42 @@
+2026-11-30T06:55:43.7727528Z ##[group]Fetching the repository
+2026-11-30T06:55:43.7734937Z [command]/usr/bin/git -c protocol.version=2 fetch --no-tags --prune --no-recurse-submodules --filter=blob:none --depth=1 origin +f4337476f16876b09955d0c810c461948a30b489:refs/remotes/origin/proof-diagnostics/green14-h1-a1c993a9
+2026-11-30T06:55:44.2038681Z From https://github.com/tharunekam/open-math-agents
+2026-11-30T06:55:44.2040654Z  * [new ref]         f4337476f16876b09955d0c810c461948a30b489 -> origin/proof-diagnostics/green14-h1-a1c993a9
+2026-11-30T06:55:44.2048848Z ##[endgroup]
+2026-11-30T06:55:44.2092974Z ##[endgroup]
+2026-11-30T06:55:44.2094072Z ##[group]Checking out the ref
+2026-11-30T06:55:44.2096789Z [command]/usr/bin/git checkout --progress --force -B proof-diagnostics/green14-h1-a1c993a9 refs/remotes/origin/proof-diagnostics/green14-h1-a1c993a9
+2026-11-30T06:56:12.2573034Z ##[endgroup]
+2026-11-30T06:56:12.2617052Z [command]/usr/bin/git log -1 --format=%H
+2026-11-30T06:56:12.2645037Z f4337476f16876b09955d0c810c461948a30b489
+2026-11-30T06:56:12.2845816Z ##[group]Run set -euo pipefail
+2026-11-30T06:56:12.2882763Z ##[endgroup]
+2026-11-30T06:56:12.2996998Z run_kernel_batch.py: OK
+2026-11-30T06:56:12.2997352Z run_canonical650k_check.py: OK
+2026-11-30T06:56:12.2997669Z canonical650k/manifest.json: OK
+2026-11-30T06:56:12.3036401Z ##[group]Run set -euo pipefail
+2026-11-30T06:56:26.4138328Z info: mathlib: cloning https://github.com/leanprover-community/mathlib4
+2026-11-30T06:56:53.2660616Z info: mathlib: checking out revision '0df444a360eaa60ab8c11dca51a86af692955474'
+2026-11-30T06:56:54.9825912Z info: plausible: cloning https://github.com/leanprover-community/plausible
+2026-11-30T06:56:55.1939032Z info: plausible: checking out revision 'b7eb3304aeae834b12dda98993a37f6a41f6f0bb'
+2026-11-30T06:56:55.2053781Z info: LeanSearchClient: cloning https://github.com/leanprover-community/LeanSearchClient
+2026-11-30T06:56:55.3660818Z info: LeanSearchClient: checking out revision '5f4d51b81cbd3f6b32b156bfad9056621a040404'
+2026-11-30T06:56:55.3769058Z info: importGraph: cloning https://github.com/leanprover-community/import-graph
+2026-11-30T06:56:55.5890530Z info: importGraph: checking out revision '16f02aa7642864af59f1ff0e384a015994db9118'
+2026-11-30T06:56:55.6068867Z info: proofwidgets: cloning https://github.com/leanprover-community/ProofWidgets4
+2026-11-30T06:56:55.9399267Z info: proofwidgets: checking out revision '4be2e3d5087eeb272cf5a8853b8f9dd025ef5957'
+2026-11-30T06:56:56.4317551Z info: aesop: cloning https://github.com/leanprover-community/aesop
+2026-11-30T06:56:56.7767482Z info: aesop: checking out revision '3448c0bcc5ce01b2d1546e483ec3620e32df3d0e'
+2026-11-30T06:56:56.7930986Z info: Qq: cloning https://github.com/leanprover-community/quote4
+2026-11-30T06:56:57.0209040Z info: Qq: checking out revision '92c15be17b7caf78c2ad767ec40f89052d908d81'
+2026-11-30T06:56:57.0328416Z info: batteries: cloning https://github.com/leanprover-community/batteries
+2026-11-30T06:56:59.1734798Z info: batteries: checking out revision '4488d40d070b9700d4d5a6aa342f0d40c31b2a2d'
+2026-11-30T06:56:59.2058310Z info: Cli: cloning https://github.com/leanprover/lean4-cli
+2026-11-30T06:56:59.3883794Z info: Cli: checking out revision '6130a47896ce867c6a4a55373441e59e565bad0f'
+2026-11-30T06:57:00.0054001Z ✔ [5/27] Built Cache.Cli (306ms)
+2026-11-30T07:04:07.5096490Z   "registered_new_reductions": 0,
+2026-11-30T07:04:07.5096594Z   "run_head": "f4337476f16876b09955d0c810c461948a30b489",
+2026-11-30T07:04:07.5096660Z   "run_id": "46369863443",
+2026-11-30T07:04:07.9631365Z Finished uploading artifact content to blob storage!
+2026-11-30T07:04:07.9631922Z SHA256 digest of uploaded artifact zip is 4fb9e83c0bce8bff7d02513b4c0e3024bef7e611ad5e67817819ed583d5c8458
+2026-11-30T07:04:07.9634085Z Finalizing artifact upload
