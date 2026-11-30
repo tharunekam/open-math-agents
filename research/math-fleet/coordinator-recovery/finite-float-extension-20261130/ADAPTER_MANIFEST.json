@@ -1,0 +1,113 @@
+{
+  "repository": "tharunekam/open-math-agents",
+  "status": "frozen_author_candidate_pending_independent_review",
+  "numeric_scope": "Safe integer tokens plus finite non-integral binary64 float tokens and primitive values; integral float tokens and nonfinite values rejected.",
+  "files": [
+    {
+      "path": "coordinator_worker.js",
+      "bytes": 34813,
+      "sha256": "1334b773fc69be7cfd9ac8fa644df7a36a5b90f7f307c4eaf4db4ad72af76358",
+      "git_blob": "1a8dcde361b644acee921aaf57a7452836305a1c"
+    },
+    {
+      "path": "COORDINATOR_WORKER.md",
+      "bytes": 14859,
+      "sha256": "9aca313303482d23c59fcca0aa42c5452eae528a475290f5ad49dd8a0dd67cf6",
+      "git_blob": "66e3d7711ec2851feb1ef70b83533ca088d643dc"
+    },
+    {
+      "path": "FLOAT_CANONICALIZATION.md",
+      "bytes": 9825,
+      "sha256": "c01801b7e52823836e951d76f5571194ed335a00d36bc2dda68a3526c2a4777c",
+      "git_blob": "39459ea2c22f3b9b735401738b01e57c3fef7480"
+    },
+    {
+      "path": "FINITE_FLOAT_SUPPORT.patch",
+      "bytes": 7581,
+      "sha256": "1763750e55e17dfaa871dece0afe723f633b6fed9ca91e82d097d5e38b443d76",
+      "git_blob": "9909b5a8fe14c6b1ba387e1da24ed76173c14564"
+    },
+    {
+      "path": "test_float_adapter.py",
+      "bytes": 13697,
+      "sha256": "f9bb73342d31015a5ba02a415296aa6402666588ae909c9b8e5f8af6bcd9afe9",
+      "git_blob": "c50f16e55f24c80e388cf4ce8f3af456770c44f0"
+    },
+    {
+      "path": "run_float_cases.cjs",
+      "bytes": 2391,
+      "sha256": "6ab976fc2d802de764ea44b3723ad1629b8b22a39fcfd0f5d6f4927fe62f5cf6",
+      "git_blob": "faff0012878ee1e43b9a72f044eb1907b825d9b4"
+    },
+    {
+      "path": "FLOAT_TEST_RESULT.json",
+      "bytes": 1657,
+      "sha256": "6fd624fe0c544f5bef76d19138a16b669cf98d2538035f67fece3581eed24fd7",
+      "git_blob": "fbd3289a8448b8223646179bffa15edf76ca5634"
+    }
+  ],
+  "inputs": [
+    {
+      "path": "../adapter/coordinator_worker.js",
+      "sha256": "8092f0bc5a5ed29cf083120fa4d876b712c3f1d60ac9facb5a5d7f1b43f9f622",
+      "git_blob": "e5d4552f876ef8ea58dec4075c5d2ba22e54e0bb"
+    },
+    {
+      "path": "../adapter/COORDINATOR_WORKER.md",
+      "sha256": "210b621c70da9538587fb5119af9565cb1c1f7a4d84065b0f0624d619ec19f81",
+      "git_blob": "7377ac9c6514a25dbef2da38adbcbea5716675a8"
+    },
+    {
+      "path": "../review/fixtures/reference_coordination.py",
+      "sha256": "d21d46667e89f98fc6fae5f2087e22f2c9a054f23297db30f096148efe0a1af0",
+      "git_blob": "065eb9ba371c29a2939d478e430c22b78ea36a1b"
+    },
+    {
+      "path": "../review/fixtures/cases.json",
+      "sha256": "37457e0a2b74581c1255627d514160bf075eff24c14cd15d8683c7658ea72496",
+      "git_blob": "4332793e5e485a3144b488a04490d0e8635acc63"
+    },
+    {
+      "path": "../review/fixtures/python-golden.json",
+      "sha256": "1718a5e2bda275169d2e24f21cb03f003acf96661c2f61003a3089fc3dec6180",
+      "git_blob": "32c46eda8842f94b2cb65062a8db16cc3c23c3bd"
+    },
+    {
+      "path": "../review/run_js_cases.cjs",
+      "sha256": "da546b7f2c08ff1ba148428cd626e9cc6f42494582366ce18f6af61466ed99d0",
+      "git_blob": "603447387c671a2496e12dc86e69ef26859def33"
+    }
+  ],
+  "guard_bearing_suffix_sha256": "0d51484c2bc47351c5efd423c6b0e3640a2e8a31e011990e073bd63327e816dd",
+  "unchanged_guards": [
+    "worker-only action whitelist",
+    "target:null restriction and existing-target rejection",
+    "worker/target lease linkage and generations",
+    "integer revisions/generations/fences and safe-integer increments",
+    "timestamp parsing and exact expiry",
+    "canonical config/schema checks",
+    "exact raw snapshot blob and immutable head binding",
+    "full proposal reconstruction and comparison",
+    "external CAS/readback protocol"
+  ],
+  "runtime_additions": [
+    "standard ArrayBuffer",
+    "standard DataView"
+  ],
+  "api_change": "No new exported API; documented numeric domain extension only.",
+  "no_remote_writes": true,
+  "original_adapter_and_control_unchanged": true,
+  "private_registry_identifiers_stored": false,
+  "test_result": {
+    "inherited_cases": 182,
+    "changed_inherited_expectations": [
+      "reject_fractional_retained_evidence"
+    ],
+    "numeric_cases": 18845,
+    "focused_plan_cases": 17,
+    "failed": 0
+  },
+  "not_deployment_authorization": true,
+  "proposed_deployment_path": "research/math-fleet/tools/coordinator_worker_finite_floats.js",
+  "loader_guide": "Authenticated immutable commit retrieval; compare connector-reported source blob before evaluation; recompute source hashes afterward. No immutable deployment commit is invented."
+}

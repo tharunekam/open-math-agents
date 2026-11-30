@@ -1,0 +1,33 @@
+{
+  "status": "PASS_BOUNDED_PAYLOAD_SCOPE_AUDIT",
+  "repository": "tharunekam/open-math-agents",
+  "scope": "Only the explicit new archive and two operational copies; no environment-wide or unrelated-project assurance.",
+  "scanned_payload_files_before_audit": 22,
+  "frozen_files": 17,
+  "credential_pattern_categories": [
+    "private_key",
+    "github_token",
+    "aws_access_key",
+    "service_api_key",
+    "literal_bearer"
+  ],
+  "credential_like_findings": [],
+  "cross_repository_urls": [],
+  "all_network_links_same_repository": true,
+  "executable_destinations": [
+    "Offline JavaScript builtins only in adapter",
+    "Local Node VM from Python test scripts",
+    "Same-repository authenticated immutable-blob reads in reconstruction instructions; no embedded remote-write transport"
+  ],
+  "optional_snapshot": "Author script names an optional local CONTROL snapshot; its body and identifiers are excluded. Archived author result retains only its hashes.",
+  "excluded": [
+    "CONTROL and private registry copies",
+    "ZIP archives",
+    "Original large test fixtures and golden outputs",
+    "Credentials and authorization headers",
+    "Worker prompts and schedules",
+    "Original Python heartbeat receipt and root review, to be added by owner separately"
+  ],
+  "frozen_bytes_changed": false,
+  "remote_writes_performed": false
+}

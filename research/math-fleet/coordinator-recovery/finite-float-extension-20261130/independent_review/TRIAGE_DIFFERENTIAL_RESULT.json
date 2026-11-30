@@ -1,0 +1,39 @@
+{
+  "status": "PASS",
+  "adapter_sha256": "1334b773fc69be7cfd9ac8fa644df7a36a5b90f7f307c4eaf4db4ad72af76358",
+  "oracle_sha256": "d21d46667e89f98fc6fae5f2087e22f2c9a054f23297db30f096148efe0a1af0",
+  "legacy_cases": 182,
+  "legacy_intentional_expectation_changes": [
+    "reject_fractional_retained_evidence"
+  ],
+  "coordinator_cases": 215,
+  "numeric_cases": 21111,
+  "numeric_classes": {
+    "binary_exponent_boundaries": 16988,
+    "decimal_power_boundaries": 1992,
+    "seeded_mantissas": 2048,
+    "exact_binary_halfway": 24,
+    "halfway_neighbours": 24,
+    "literal_domain": 35
+  },
+  "accepted_numeric_cases": 21072,
+  "direct_object_cases": 6,
+  "all_inputs_unchanged": true,
+  "capabilities": {
+    "DataView": "function",
+    "BigInt": "function",
+    "crypto": "undefined",
+    "TextEncoder": "undefined",
+    "require": "undefined",
+    "process": "undefined"
+  },
+  "failures": [],
+  "failure_count": 0,
+  "fixture_digest": "18b6965dc85bd5cd362bb63496fd5666677aded50d6a58b8297c10c6a7d94965",
+  "no_network_or_remote_mutations": true,
+  "limitations": [
+    "Finite differential coverage is not an exhaustive proof over binary64.",
+    "Remote CAS transport is not exercised.",
+    "Native functions.exec V8 execution is recorded separately."
+  ]
+}

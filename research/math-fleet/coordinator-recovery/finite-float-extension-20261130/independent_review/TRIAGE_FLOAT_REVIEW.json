@@ -1,0 +1,143 @@
+{
+  "candidate": {
+    "bytes": 34813,
+    "git_blob": "1a8dcde361b644acee921aaf57a7452836305a1c",
+    "path": "coordinator_worker.js",
+    "sha256": "1334b773fc69be7cfd9ac8fa644df7a36a5b90f7f307c4eaf4db4ad72af76358"
+  },
+  "deployment_recommendation": {
+    "decision": "Approve this exact implementation and corrected guide for narrowly scoped worker-only deployment.",
+    "fallback": "Unsupported numeric spellings and all target/evidence/publication actions require the full Python coordinator; never strip or rewrite retained evidence to obtain a proposal.",
+    "preserve_original_adapter": true,
+    "remote_deployment_performed_by_reviewer": false,
+    "required_binding": "Publish and read back exact source bytes under a new immutable commit; use that pin and fixed blob in callers.",
+    "suggested_new_path": "research/math-fleet/tools/coordinator_worker_finite_floats.js",
+    "transport": "Original external expected-head CAS with force=false and exact ownership readback remains mandatory."
+  },
+  "documentation": {
+    "all_seven_author_files_and_six_inputs_verified": true,
+    "author_manifest_sha256": "606f8be4747a5ab6c8855f168132ff242fd7328827f14e222dcdf9631539f1df",
+    "guide_sha256": "9aca313303482d23c59fcca0aa42c5452eae528a475290f5ad49dd8a0dd67cf6",
+    "method_sha256": "c01801b7e52823836e951d76f5571194ed335a00d36bc2dda68a3526c2a4777c"
+  },
+  "evidence": [
+    {
+      "bytes": 10959,
+      "git_blob": "564be3c62698c28fd0e922019e1138508df84f74",
+      "path": "triage_float_differential.py",
+      "sha256": "a049e2c3124578552d6af0aac42f8d4bddf71a1b2bec1ed8bdb69edbdf2e16e3"
+    },
+    {
+      "bytes": 2858,
+      "git_blob": "dc2e474c3d9a560016401e5e0e05210e8c3ad03f",
+      "path": "triage_float_runner.cjs",
+      "sha256": "e0f72fdb392d069bdf7ebd08c18072f9914f181b9b267f7d0c92bba1fe7d1f3a"
+    },
+    {
+      "bytes": 1263,
+      "git_blob": "aad876553df13b758e89348e987cc1409a4e3c58",
+      "path": "TRIAGE_DIFFERENTIAL_RESULT.json",
+      "sha256": "595b19a656112543c3fd2572eb837872d269e224f4ab04c18d51aa26575eddb9"
+    },
+    {
+      "bytes": 990,
+      "git_blob": "27e7b0379ee07844795bb4fb4a12b142cfbb30a8",
+      "path": "TRIAGE_NATIVE_V8_RESULT.json",
+      "sha256": "f5e79c0a2332028ea82c8ef07e321ee759805e0a78a70ffdc44c0495f86afd1a"
+    },
+    {
+      "bytes": 1080,
+      "git_blob": "d63a86c7371f1b0b9fa2a9b65e2627b4b441ae4c",
+      "path": "TRIAGE_CODE_DELTA_BINDING.json",
+      "sha256": "1d5f418c2a08f3d7c3987e968efb46df6bbe3b992c48c3d7b969baf4da70935c"
+    },
+    {
+      "bytes": 2134,
+      "git_blob": "34b07e5172d5ca7be508f44af875a9a86213a95a",
+      "path": "TRIAGE_DECIMAL_TIE_RESULT.json",
+      "sha256": "4137667e94959a377a74e4b15a2bc810baedab3745d88bdb80dc16cea79a0417"
+    }
+  ],
+  "independent_tests": {
+    "accepted_numeric_tokens": 21072,
+    "coordinator_cases": 215,
+    "direct_object_cases": 6,
+    "failures": 0,
+    "legacy_cases": 182,
+    "legacy_expectation_change": "retained fractional metadata now matches Python instead of rejecting",
+    "native_changed_head_rejected": true,
+    "native_explicit_decimal_tie_cases": 4,
+    "native_full_python_proposal_and_verification_parity": true,
+    "native_numeric_hash_cases": 12,
+    "native_rejected_tokens": 8,
+    "native_runtime": "actual functions.exec V8 without Node, crypto, or TextEncoder",
+    "no_input_mutation": true,
+    "numeric_checks": [
+      "Python canonical text",
+      "binary64 bit identity"
+    ],
+    "numeric_tokens": 21111,
+    "rejected_numeric_tokens": 39
+  },
+  "limitations": [
+    "Finite differential cases and ordinary source reasoning are not a machine-checked exhaustive theorem over every binary64 value.",
+    "No GitHub CAS race, publication or live lease mutation was executed in this review.",
+    "Deploying at a new immutable commit and updating caller pins remain the owner workflow; this review itself does not establish a lease."
+  ],
+  "numeric_domain_assessment": {
+    "primitive_negative_zero": "Inherited integer-zero normalization, not Python negative-zero-float support.",
+    "raw_input_requirement": "CONTROL must remain exact raw text. Pass action/proposal raw JSON when preserving original numeric-token type or duplicate-key distinctions matters.",
+    "reason": "A primitive JavaScript Number cannot preserve Python int/float identity at integral values; rejecting these raw spellings prevents incorrect canonical hashes.",
+    "rejected": "Float tokens rounding to integers or either zero, underflow-to-zero, nonfinite values, and unsafe integer tokens.",
+    "safe_and_documented": true,
+    "supported": "Safe integer tokens and finite non-integral binary64 values, including both signs of nonzero subnormals."
+  },
+  "repository": "tharunekam/open-math-agents",
+  "resolved_findings": [
+    {
+      "final_guide_sha256": "9aca313303482d23c59fcca0aa42c5452eae528a475290f5ad49dd8a0dd67cf6",
+      "finding": "Fixed connector-reported blob check originally followed eval, and fetch example named the old source path.",
+      "initial_guide_sha256": "b1abb4d17bc8a3a854a2f121158a5c469c7963a0377c33e57c00eb8092d45101",
+      "resolution": "Final guide checks expected blob before eval, names separate finite-float path, and recomputes both source hashes before planning. It explicitly treats authenticated immutable retrieval as the trust boundary.",
+      "severity": "documentation deployment gate",
+      "source_changed": false
+    }
+  ],
+  "reviewed_at": "2026-11-30T10:15:22.169581+00:00",
+  "reviewer": "github_triage, independent of implementation and original formatter derivation; documentation finding supplied during review",
+  "source_review": {
+    "changed_regions": [
+      "JSON numeric token grammar and dispatch",
+      "numeric admissibility in cloneJSON",
+      "one numeric serialization dispatch",
+      "new private exact binary64-to-Python-shortest-decimal formatter and cache"
+    ],
+    "exact_delta_normalization_recovers_original": true,
+    "formatter_argument": [
+      "Exact binary64 significand and rational value, including normal/subnormal boundary and asymmetric lower midpoint at normal powers of two.",
+      "Even significand controls binary midpoint inclusion; BigInt floor/ceiling divisions compute the admissible decimal interval exactly.",
+      "Increasing decimal precision, nearest admissible point and even final decimal digit on exact ties implement the required shortest-nearest representation.",
+      "The 17-digit bound uses relative error at most 5e-17, less than the minimum binary rounding room 2^-54; decimal scales remain below the implementation bound.",
+      "Python fixed/scientific threshold and exponent padding are part of canonical bytes."
+    ],
+    "unchanged_guards": [
+      "SHA1 and SHA256",
+      "Unicode/key ordering",
+      "timestamp parser and microsecond arithmetic",
+      "state and lease validation",
+      "worker/run/generation fences",
+      "target and publication restrictions",
+      "transition semantics",
+      "raw CONTROL blob verification",
+      "branch-head CAS prerequisites",
+      "proposal rebuild and equality verification",
+      "public API surface"
+    ]
+  },
+  "status": "PASS_INDEPENDENT_REVIEW_READY_FOR_SCOPED_DEPLOYMENT",
+  "unchanged_reference": {
+    "integer_adapter_sha256": "8092f0bc5a5ed29cf083120fa4d876b712c3f1d60ac9facb5a5d7f1b43f9f622",
+    "oracle_and_integer_adapter_edited": false,
+    "python_oracle_sha256": "d21d46667e89f98fc6fae5f2087e22f2c9a054f23297db30f096148efe0a1af0"
+  }
+}

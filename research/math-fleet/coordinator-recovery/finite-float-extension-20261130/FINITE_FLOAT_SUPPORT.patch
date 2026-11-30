@@ -1,0 +1,144 @@
+--- integer-only/coordinator_worker.js
++++ finite-nonintegral/coordinator_worker.js
+@@ -212,10 +212,18 @@
+       for (const [token, parsed] of [["true", true], ["false", false], ["null", null]]) {
+         if (raw.slice(position, position + token.length) === token) { position += token.length; return parsed; }
+       }
+-      const match = /^-?(?:0|[1-9][0-9]*)/.exec(raw.slice(position));
++      const match = /^-?(?:0|[1-9][0-9]*)(?:\.[0-9]+)?(?:[eE][+-]?[0-9]+)?/.exec(raw.slice(position));
+       if (!match) fail("invalid JSON value");
+       position += match[0].length;
+-      if (/[.eE]/.test(raw[position] || " ")) fail("non-integer JSON numeric token is unsupported");
++      if (/[.eE]/.test(raw[position] || " ")) fail("invalid JSON numeric token");
++      if (/[.eE]/.test(match[0])) {
++        const number = Number(match[0]);
++        if (!Number.isFinite(number)) fail("non-finite JSON float is unsupported");
++        // A Number cannot preserve Python's float-versus-int identity at an
++        // integral value, including signed zero and underflow to zero.
++        if (Number.isInteger(number)) fail("integer-valued JSON float is unsupported; Python numeric type would be lost");
++        return number;
++      }
+       const integer = BigInt(match[0]);
+       if (integer < -MAX_SAFE || integer > MAX_SAFE) fail("unsafe JSON integer is unsupported");
+       return Number(integer);
+@@ -246,8 +254,12 @@
+       if (value === null || typeof value === "boolean") return value;
+       if (typeof value === "string") return requireScalarString(value, "JSON string");
+       if (typeof value === "number") {
+-        requireCondition(Number.isSafeInteger(value), "only safe integer JSON numbers are supported");
+-        return value === 0 ? 0 : value;
++        requireCondition(Number.isFinite(value), "non-finite JSON numbers are unsupported");
++        if (Number.isInteger(value)) {
++          requireCondition(Number.isSafeInteger(value), "unsafe JSON integer is unsupported");
++          return value === 0 ? 0 : value;
++        }
++        return value;
+       }
+       requireCondition(Array.isArray(value) || plainObject(value), "only plain JSON values are supported");
+       requireCondition(!ancestors.has(value), "cyclic JSON value is unsupported");
+@@ -281,6 +293,95 @@
+     }
+   }
+ 
++  const FLOAT_VIEW = new DataView(new ArrayBuffer(8));
++  const DECIMAL_POWERS = [1n];
++
++  function powerOfTen(exponent) {
++    requireCondition(Number.isInteger(exponent) && exponent >= 0 && exponent <= 400,
++      "float decimal scale is outside the supported binary64 domain");
++    while (DECIMAL_POWERS.length <= exponent) {
++      DECIMAL_POWERS.push(DECIMAL_POWERS[DECIMAL_POWERS.length - 1] * 10n);
++    }
++    return DECIMAL_POWERS[exponent];
++  }
++
++  // Shortest round-trip decimal, nearest to the exact binary64 value, with
++  // even final significand on a decimal tie. All interval decisions are exact.
++  // Integral float tokens are rejected at parsing: plain Number cannot retain
++  // Python's distinction between e.g. 1 and 1.0. This function handles only
++  // finite, non-integral values, including either sign of every subnormal.
++  function pythonFloat(value) {
++    requireCondition(Number.isFinite(value) && !Number.isInteger(value),
++      "float formatter requires a finite non-integral binary64 value");
++    const negative = value < 0, magnitude = negative ? -value : value;
++    FLOAT_VIEW.setFloat64(0, magnitude, false);
++    const high = FLOAT_VIEW.getUint32(0, false), low = FLOAT_VIEW.getUint32(4, false);
++    const exponentBits = (high >>> 20) & 0x7ff;
++    const fraction = (BigInt(high & 0xfffff) << 32n) | BigInt(low);
++    const significand = exponentBits === 0 ? fraction : (1n << 52n) + fraction;
++    const binaryExponent = exponentBits === 0 ? -1074 : exponentBits - 1075;
++    // Midpoints between adjacent binary64 values. At a normal power of two
++    // above the smallest normal, the preceding spacing is half the next one.
++    const center = significand * 4n;
++    const lower = center - (fraction === 0n && exponentBits > 1 ? 1n : 2n);
++    const upper = center + 2n;
++    const denominator = 1n << BigInt(2 - binaryExponent);
++    const closed = (significand & 1n) === 0n;
++
++    function comparePower(exponent) {
++      const left = exponent < 0 ? center * powerOfTen(-exponent) : center;
++      const right = exponent < 0 ? denominator : denominator * powerOfTen(exponent);
++      return left < right ? -1 : left > right ? 1 : 0;
++    }
++
++    // Decimal digit lengths put floor(log10(value)) within one of this guess;
++    // use exact rational comparisons, not a rounded Math.log10 result.
++    let decimalExponent = center.toString().length - denominator.toString().length;
++    while (comparePower(decimalExponent) < 0) decimalExponent -= 1;
++    while (comparePower(decimalExponent + 1) >= 0) decimalExponent += 1;
++
++    for (let precision = 1; precision <= 17; precision += 1) {
++      let scale = decimalExponent - precision + 1;
++      let lo = lower, hi = upper, exact = center, divisor = denominator;
++      if (scale < 0) {
++        const multiple = powerOfTen(-scale);
++        lo *= multiple; hi *= multiple; exact *= multiple;
++      } else {
++        divisor *= powerOfTen(scale);
++      }
++      const minimum = closed ? (lo + divisor - 1n) / divisor : lo / divisor + 1n;
++      const maximum = closed ? hi / divisor : (hi - 1n) / divisor;
++      if (minimum > maximum) continue;
++
++      // Select the nearest admissible decimal grid point; a closest grid point
++      // outside the asymmetric interval is clamped to its admissible endpoint.
++      let digits = exact / divisor;
++      const remainder = exact % divisor;
++      if (remainder * 2n > divisor ||
++          (remainder * 2n === divisor && (digits & 1n) === 1n)) digits += 1n;
++      if (digits < minimum) digits = minimum;
++      if (digits > maximum) digits = maximum;
++      while (digits % 10n === 0n) { digits /= 10n; scale += 1; }
++
++      const text = digits.toString();
++      const scientificExponent = scale + text.length - 1;
++      let result;
++      // Python repr uses fixed notation for exponents -4 through 15 inclusive.
++      if (scientificExponent < -4 || scientificExponent >= 16) {
++        result = text[0] + (text.length > 1 ? "." + text.slice(1) : "") +
++          "e" + (scientificExponent < 0 ? "-" : "+") +
++          String(Math.abs(scientificExponent)).padStart(2, "0");
++      } else {
++        const point = text.length + scale;
++        if (point <= 0) result = "0." + "0".repeat(-point) + text;
++        else if (point < text.length) result = text.slice(0, point) + "." + text.slice(point);
++        else result = text + "0".repeat(point - text.length) + ".0";
++      }
++      return (negative ? "-" : "") + result;
++    }
++    throw new CoordinationError("binary64 value has no supported shortest decimal");
++  }
++
+   function unicodeCompare(left, right) {
+     let a = 0, b = 0;
+     while (a < left.length && b < right.length) {
+@@ -297,7 +398,8 @@
+   function encodeJSON(value, depth) {
+     if (value === null) return "null";
+     if (typeof value === "string") return JSON.stringify(value);
+-    if (typeof value === "boolean" || typeof value === "number") return String(value);
++    if (typeof value === "boolean") return String(value);
++    if (typeof value === "number") return Number.isInteger(value) ? String(value) : pythonFloat(value);
+     const indent = "  ".repeat(depth), childIndent = indent + "  ";
+     if (Array.isArray(value)) {
+       if (value.length === 0) return "[]";

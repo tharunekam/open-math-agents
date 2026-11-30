@@ -1,0 +1,61 @@
+{
+  "status": "PASS",
+  "adapter_sha256": "1334b773fc69be7cfd9ac8fa644df7a36a5b90f7f307c4eaf4db4ad72af76358",
+  "runtime": "actual functions.exec V8",
+  "scope": "Four predetermined shortest-decimal halfway ties; opposite signs and both directions of the final even-digit choice. Exact rational equality and common binary64 rounding checked independently in Python.",
+  "cases": [
+    {
+      "exact_numerator": 131071,
+      "exact_denominator": 131072,
+      "token": "0.9999923706054688",
+      "expected": "0.9999923706054688\n",
+      "tie_grid_denominator": "10000000000000000",
+      "positive_grid_candidates": [
+        "9999923706054687",
+        "9999923706054688"
+      ],
+      "chosen_even_grid_integer": "9999923706054688",
+      "actual": "0.9999923706054688\n"
+    },
+    {
+      "exact_numerator": -131071,
+      "exact_denominator": 131072,
+      "token": "-0.9999923706054688",
+      "expected": "-0.9999923706054688\n",
+      "tie_grid_denominator": "10000000000000000",
+      "positive_grid_candidates": [
+        "9999923706054687",
+        "9999923706054688"
+      ],
+      "chosen_even_grid_integer": "9999923706054688",
+      "actual": "-0.9999923706054688\n"
+    },
+    {
+      "exact_numerator": 131069,
+      "exact_denominator": 131072,
+      "token": "0.9999771118164062",
+      "expected": "0.9999771118164062\n",
+      "tie_grid_denominator": "10000000000000000",
+      "positive_grid_candidates": [
+        "9999771118164062",
+        "9999771118164063"
+      ],
+      "chosen_even_grid_integer": "9999771118164062",
+      "actual": "0.9999771118164062\n"
+    },
+    {
+      "exact_numerator": -131069,
+      "exact_denominator": 131072,
+      "token": "-0.9999771118164062",
+      "expected": "-0.9999771118164062\n",
+      "tie_grid_denominator": "10000000000000000",
+      "positive_grid_candidates": [
+        "9999771118164062",
+        "9999771118164063"
+      ],
+      "chosen_even_grid_integer": "9999771118164062",
+      "actual": "-0.9999771118164062\n"
+    }
+  ],
+  "evidence_encoding": "Exact large grid integers are decimal strings, avoiding JavaScript unsafe-integer transport loss."
+}
