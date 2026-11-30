@@ -11,14 +11,6 @@
   },
   "events": [
     {
-      "at": "2026-11-30T05:35:09.163816Z",
-      "op": "heartbeat",
-      "revision": 237,
-      "run_id": "w08-continue-solve-e6371607-9797-40fa-9bd8-c73fe52e2b8c",
-      "target": null,
-      "worker": "w08"
-    },
-    {
       "at": "2026-11-30T05:35:39Z",
       "op": "heartbeat",
       "revision": 238,
@@ -809,9 +801,17 @@
       "run_id": "w01-scheduled-20261130T0645Z",
       "target": null,
       "worker": "w01"
+    },
+    {
+      "at": "2026-11-30T06:48:12.829924Z",
+      "op": "take",
+      "revision": 337,
+      "run_id": "w01-scheduled-20261130T0645Z",
+      "target": "Erdos386.erdos_386.variants.forall.R1.H1",
+      "worker": "w01"
     }
   ],
-  "revision": 336,
+  "revision": 337,
   "schema_version": 1,
   "targets": {
     "Erdos1013.erdos_1013.parts.ii.R2.H1": {
@@ -1040,6 +1040,21 @@
         "stage": "official_checked",
         "updated_at": "2026-11-30T06:28:44Z"
       }
+    },
+    "Erdos386.erdos_386.variants.forall.R1.H1": {
+      "generation": 1,
+      "lease": {
+        "expires_at": "2026-11-30T08:18:12.829924Z",
+        "heartbeat_at": "2026-11-30T06:48:12.829924Z",
+        "run_id": "w01-scheduled-20261130T0645Z",
+        "started_at": "2026-11-30T06:46:55.213000Z",
+        "target": "Erdos386.erdos_386.variants.forall.R1.H1",
+        "target_generation": 1,
+        "worker": "w01",
+        "worker_generation": 8
+      },
+      "publish_intent": null,
+      "record": null
     },
     "Erdos743.erdos_743.variants.almost_linear_degree.R2.H1.R1.H2": {
       "generation": 2,
@@ -2126,17 +2141,17 @@
       }
     }
   },
-  "updated_at": "2026-11-30T06:46:55.213000Z",
+  "updated_at": "2026-11-30T06:48:12.829924Z",
   "upstream_repository": "lefttosolve2/open-math-agents",
   "workers": {
     "w01": {
       "generation": 8,
       "lease": {
-        "expires_at": "2026-11-30T08:16:55.213000Z",
-        "heartbeat_at": "2026-11-30T06:46:55.213000Z",
+        "expires_at": "2026-11-30T08:18:12.829924Z",
+        "heartbeat_at": "2026-11-30T06:48:12.829924Z",
         "run_id": "w01-scheduled-20261130T0645Z",
         "started_at": "2026-11-30T06:46:55.213000Z",
-        "target": null,
+        "target": "Erdos386.erdos_386.variants.forall.R1.H1",
         "worker_generation": 8
       }
     },
