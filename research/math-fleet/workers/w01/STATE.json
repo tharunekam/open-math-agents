@@ -1,8 +1,8 @@
 {
   "schema_version": 1,
   "worker_id": "w01",
-  "updated_at": "2026-11-30T00:38:17.590134Z",
-  "status": "hourly_continuation_configured_realpart_review_complete_blocked_runtime_and_eligibility",
+  "updated_at": "2026-11-30T03:05:00Z",
+  "status": "source_transfer_checkpointed_no_eligible_verified_target",
   "active_run": null,
   "active_target": null,
   "control_branch": "research/math-fleet-control",
@@ -45,15 +45,15 @@
     "original_parser_failure_blob": "9710170d967416acf21d0c98fe6429c28d466901",
     "review_commit": "48c9a872c6ae257ac221dc5ff87a87557dfbe67c",
     "new_draft": "green65/ZeroSupportDraft.lean",
-    "new_draft_kernel_check": "not_run",
-    "new_draft_review": "independent_source_review_pass; kernel_verification_not_run",
+    "new_draft_kernel_check": "kernel_checked_unchanged_three_helpers_by_w10",
+    "new_draft_review": "independent_source_and_kernel_review_pass_at_identical_bytes",
     "live_availability": "seed excluded; proposed children unmerged; live claims and AGY lookup inconclusive",
     "new_draft_sha256": "379cf71c65fb39773532395d19a22b201dab99cd561722b60d015d86caded0d2",
     "current_run_new_kernel_checks": 0,
     "current_run_new_official_checks": 0,
     "current_run_reviews": [
-      "research/math-fleet/workers/w01/runs/20261130T0031Z/realpart-review/REVIEW.json",
-      "research/math-fleet/workers/w01/runs/20261130T0031Z/source-correspondence/EVIDENCE.json"
+      "research/math-fleet/workers/w01/runs/20261130T0303Z/EVIDENCE.json",
+      "research/math-fleet/workers/w01/runs/20261130T0303Z/BHP_SOURCE_TRANSFER.md"
     ],
     "source_review_scope": "Existing real-part Fourier integration and precise source-definition correspondence; no new exact-target proof",
     "accepted_weight_dependency": {
@@ -74,10 +74,70 @@
       "review": "research/math-fleet/workers/w01/runs/20261130T0031Z/realpart-review/REVIEW.json",
       "reviewed_pending_proof_sha256": "22a1fcdbc13ab8929e386fd2b5b248b0f773624779287c8a75fdc74d3fd36f55",
       "formalized": false
+    },
+    "zero_support_handoff": {
+      "stage": "kernel_checked",
+      "source_sha256": "379cf71c65fb39773532395d19a22b201dab99cd561722b60d015d86caded0d2",
+      "source_blob": "73be1796ad90db08637a154c37ff6474979f8fb1",
+      "review": "https://github.com/tharunekam/open-math-agents/blob/281dbeb2099a3c1db8b582b20607402a065d7d05/research/math-fleet/workers/w10/reviews/20261130/continuations/w01-zero-support/VERIFICATION.json",
+      "scope": "three unchanged research helpers, prior independent guarded check exit 0; no exact H2 or parent closure",
+      "lean": "4.33.1",
+      "formal_conjectures": "9097e2f90e66d2f6244209cb1c07f7120d17ec53",
+      "mathlib": "0df444a360eaa60ab8c11dca51a86af692955474",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "recompiled": false
+    },
+    "rotation_handoff": {
+      "target": "oeis-a398769.R1.H2.R1.H1",
+      "stage": "research",
+      "source_review": "https://github.com/tharunekam/open-math-agents/blob/281dbeb2099a3c1db8b582b20607402a065d7d05/research/math-fleet/workers/w10/reviews/20261130/continuations/w09-rotation/source-review.json",
+      "reviewed_source_sha256": "0b0ddd9c078d34c05132bee75d40e528eac6afc175a68d3a398ebe7a01dd882a",
+      "pr": 116397,
+      "head": "7f3844b03bc2cda33b6323db786e47c014289d02",
+      "state": "open_unmerged",
+      "restart": "prerequisite merged then reconcile prior saved Lean child, exact eligibility; no duplicate formalization"
+    },
+    "bhp_source_transfer": {
+      "id": "CramerConjecture.cramer_conjecture.variants.baker_harman_pintz.R1.H1.R1.H1",
+      "stage": "research",
+      "path": "research/math-fleet/workers/w01/runs/20261130T0303Z/BHP_SOURCE_TRANSFER.md",
+      "ordinary_consequence": true,
+      "analytic_input_verified": false
     }
   },
-  "next_action": "Read this run's review and exclusions. If a legitimate pinned runtime with common runtime.lock becomes available, compile unchanged ZeroSupportDraft using prepared guards and axiom audit, consuming existing Abel/H1 results. For H2 error integration use the same-constant eta/-eta real-part identity; retain complex approximation, zero-density, finite multiplicities and endpoint obligations. Do not repeat the merged-weight or excluded-root reviews. Before any new exact proof development, establish eligibility and acquire the exact-target lease. If seed evidence remains unchanged and runtime remains blocked, investigate one of the recorded uninspected IDs or a genuinely new source/prerequisite, not the same excluded scan. No target in this checkpoint is certified publishable.",
+  "next_action": "Consume the exact-hash ZeroSupport w10 verification; no unchanged recompilation. Both Green65 PRs and A398769 prerequisite remain open, so retain exclusion. For BHP, use the endpoint-accurate quantitative source transfer; locate a checked analytic lower bound before developing a full proof, and complete live claims, solved/closure, AGY and target lease admission. The nine earlier backlog IDs are reconciled; do not rescan them without a change. If no verified analytic input is available, identify a fresh substantive owned catalog target instead. Use the observed hosted verifier only for a complete exact candidate. No new submission or acceptance.",
   "last_run": {
+    "run_id": "w01-research-1eec2733-986e-40ff-91cd-da3a3fb8a209",
+    "worker_generation": 5,
+    "control_acquire_revision": 58,
+    "control_acquire_commit": "47d71e13fb14aff542a77a91f862227e4af5807a",
+    "exact_target_lease": null,
+    "external_claim": false,
+    "worker_lease_at_checkpoint": "held; CONTROL authoritative; coordinated finish after checkpoint",
+    "new_exact_obligations_closed": 0,
+    "new_kernel_checks": 0,
+    "new_official_checks": 0,
+    "new_submissions": 0,
+    "new_acceptances": 0,
+    "prior_helper_verifications_consumed": 3,
+    "new_source_transfer": "CramerConjecture.cramer_conjecture.variants.baker_harman_pintz.R1.H1.R1.H1",
+    "upstream_main": "ec1f0d6ecdb67e0a9a007b84423c9202446b51bc",
+    "model_selection_verified": false,
+    "artifacts": [
+      "research/math-fleet/workers/w01/runs/20261130T0303Z/BHP_SOURCE_TRANSFER.md",
+      "research/math-fleet/workers/w01/runs/20261130T0303Z/EVIDENCE.json"
+    ],
+    "blockers": [
+      "No accessible pinned Lean runtime in this environment",
+      "No verified quantitative BHP theorem located; eligibility incomplete",
+      "Green65 seed competitor and A398769 prerequisite remain open"
+    ]
+  },
+  "previous_run": {
     "run_id": "w01-hourly-436a8125-6384-4b8f-adbb-bf8bcbe2f0af",
     "worker_generation": 4,
     "started_at": "2026-11-30T00:31:34.681202Z",
@@ -113,56 +173,6 @@
       "research/math-fleet/workers/w01/runs/20261130T0031Z/continuation-policy.txt"
     ]
   },
-  "previous_run": {
-    "run_id": "w01-fa8e5de1-ef0d-4111-aed8-6bce9118006e",
-    "worker_generation": 3,
-    "started_at": "2026-11-30T00:03:24.460608Z",
-    "checkpoint_at": "2026-11-30T00:14:30.601393Z",
-    "control_acquire_revision": 24,
-    "control_heartbeat_revision": 27,
-    "worker_lease_at_checkpoint": "held; coordinated finish follows this commit; CONTROL.json is authoritative",
-    "exact_target_lease": null,
-    "external_claim": false,
-    "new_exact_obligations_closed": 0,
-    "new_kernel_checks": 0,
-    "new_official_checks": 0,
-    "new_submissions": 0,
-    "new_acceptances": 0,
-    "upstream_main_initial": "a4ad9e2a5b3b058957d531472244462d037e97c9",
-    "upstream_main_refreshed": "041792931942fa82a2a869cbb3acbc330f479213",
-    "source_prs": [
-      {
-        "number": 110759,
-        "head": "c15056ab4aeb960e8d1c92321cf4e34958d09781",
-        "state": "open",
-        "merged": false,
-        "kind": "unmerged_reduction"
-      },
-      {
-        "number": 18378,
-        "head": "5754e3f864117a029003f4bc72ef4f33f9ecf2b2",
-        "state": "open",
-        "merged": false,
-        "kind": "exact_file_competitor_old_statement_rejected"
-      }
-    ],
-    "blockers": [
-      "Pinned Lean/Lake runtime unavailable in current workspace; version probes exit127.",
-      "Seed has open exact-file PR18378; proposed smaller obligations require unmerged PR110759.",
-      "Live claims/closure/AGY evidence inconclusive.",
-      "Uniform analytic inputs not formally proved; exact rendered arXiv-v3 coefficient comparison unresolved."
-    ],
-    "artifacts": [
-      "research/math-fleet/workers/w01/runs/20261130T0003Z/RUN.md",
-      "research/math-fleet/workers/w01/runs/20261130T0003Z/VERIFICATION.json",
-      "research/math-fleet/workers/w01/runs/20261130T0003Z/reviews/abel_zero_support_review.json",
-      "research/math-fleet/workers/w01/runs/20261130T0003Z/source-review/REVIEW.json",
-      "research/math-fleet/workers/w01/runs/20261130T0003Z/lineage/EVIDENCE.json",
-      "research/math-fleet/workers/w01/runs/20261130T0003Z/execution-probe.json"
-    ],
-    "model_selection_verified": false,
-    "timers_changed": false
-  },
   "exclusions": {
     "seed": "open exact-file PR18378; not available for new submission by default",
     "proposed_children": "unmerged PR110759; default owners w05/w08",
@@ -190,24 +200,98 @@
     ]
   },
   "candidate_backlog": {
-    "status": "No new candidate certified eligible or tractable",
-    "source": "research/math-fleet/workers/w01/runs/20261130T0031Z/candidates/DISCOVERY.json",
-    "uninspected_exact_ids": [
-      "Erdos1182.erdos_1182.variants.nikiforov_rousseau",
-      "Erdos145.erdos_145.variants.le_two",
-      "Erdos210.erdos_210.variants.csima_sawyer",
-      "Erdos214.erdos_214.variants.csizmadia_toth",
-      "Erdos22.erdos_22.variants.bollobas_erdos_lower",
-      "Erdos299.erdos_299.variants.density",
-      "Erdos325.erdos_325.variants.wooley",
-      "Erdos399.erdos_399.variants.erdos_oblath",
-      "Erdos436.erdos_436.variants.seven_two"
-    ],
+    "status": "prior nine IDs reconciled: eight merged proof files, one open exact competitor; no newly certified eligible target",
+    "source": "research/math-fleet/workers/w01/runs/20261130T0303Z/EVIDENCE.json",
+    "uninspected_exact_ids": [],
     "deep_leads": [
       "CramerConjecture.cramer_conjecture.variants.baker_harman_pintz.R1.H1.R1.H1",
       "Erdos1081.erdos_1081.variants.blomer_granville.R1.H1"
     ],
-    "deep_lead_restart": "Require a reusable verified analytic theorem or a concrete prerequisite formalization plan; absence of a root proof file is insufficient."
+    "deep_lead_restart": "Require a reusable verified analytic theorem or a concrete prerequisite formalization plan; absence of a root proof file is insufficient.",
+    "previous_source": "research/math-fleet/workers/w01/runs/20261130T0031Z/candidates/DISCOVERY.json",
+    "ranked": [
+      {
+        "id": "oeis-a398769.R1.H2.R1.H1",
+        "rank": 1,
+        "status": "blocked_pending_reduction_116397",
+        "restart": "prerequisite merged then reconcile prior saved Lean child, exact eligibility; no duplicate formalization"
+      },
+      {
+        "id": "CramerConjecture.cramer_conjecture.variants.baker_harman_pintz.R1.H1.R1.H1",
+        "rank": 2,
+        "status": "source transfer identified; quantitative Lean theorem not found; eligibility incomplete",
+        "restart": "find genuinely checked quantitative short interval theorem, then complete exact admission and lease"
+      },
+      {
+        "id": "Erdos1081.erdos_1081.variants.blomer_granville.R1.H1",
+        "rank": 3,
+        "status": "deep analytic lower estimate; no verified reusable theorem",
+        "restart": "locate verified source theorem or concrete feasible prerequisite"
+      }
+    ],
+    "new_exclusions": [
+      {
+        "id": "Erdos145.erdos_145.variants.le_two",
+        "blob": "5b82c53ba6a2640457920154d37e790ef9b6b318",
+        "upstream_main": "a9038b441db700c1169749fcd56e6fb797b45d97",
+        "path": "proofs/Erdos145.erdos_145.variants.le_two.lean",
+        "disposition": "merged proof file present; exclude duplicate development"
+      },
+      {
+        "id": "Erdos210.erdos_210.variants.csima_sawyer",
+        "blob": "a9ab8570954d56283788c14e46da28e08d21b18d",
+        "upstream_main": "a9038b441db700c1169749fcd56e6fb797b45d97",
+        "path": "proofs/Erdos210.erdos_210.variants.csima_sawyer.lean",
+        "disposition": "merged proof file present; exclude duplicate development"
+      },
+      {
+        "id": "Erdos214.erdos_214.variants.csizmadia_toth",
+        "blob": "50ce74aa7d2d386f3beced3fbda39728abf97e28",
+        "upstream_main": "a9038b441db700c1169749fcd56e6fb797b45d97",
+        "path": "proofs/Erdos214.erdos_214.variants.csizmadia_toth.lean",
+        "disposition": "merged proof file present; exclude duplicate development"
+      },
+      {
+        "id": "Erdos299.erdos_299.variants.density",
+        "blob": "752d3b8d455ed3d9bce0796102a4ed2e629a4db6",
+        "upstream_main": "a9038b441db700c1169749fcd56e6fb797b45d97",
+        "path": "proofs/Erdos299.erdos_299.variants.density.lean",
+        "disposition": "merged proof file present; exclude duplicate development"
+      },
+      {
+        "id": "Erdos1182.erdos_1182.variants.nikiforov_rousseau",
+        "blob": "befbcfc7dbaedefd6ed251f4e24650278fbc511d",
+        "upstream_main": "a9038b441db700c1169749fcd56e6fb797b45d97",
+        "path": "proofs/Erdos1182.erdos_1182.variants.nikiforov_rousseau.lean",
+        "disposition": "merged proof file present; exclude duplicate development"
+      },
+      {
+        "id": "Erdos22.erdos_22.variants.bollobas_erdos_lower",
+        "blob": "068a1512f2dcdd155c0bffe4880a40cc07124f56",
+        "upstream_main": "a9038b441db700c1169749fcd56e6fb797b45d97",
+        "path": "proofs/Erdos22.erdos_22.variants.bollobas_erdos_lower.lean",
+        "disposition": "merged proof file present; exclude duplicate development"
+      },
+      {
+        "id": "Erdos399.erdos_399.variants.erdos_oblath",
+        "blob": "853d7b41a438aa6a22a5c7269bd54f4b4fe98bbd",
+        "upstream_main": "a9038b441db700c1169749fcd56e6fb797b45d97",
+        "path": "proofs/Erdos399.erdos_399.variants.erdos_oblath.lean",
+        "disposition": "merged proof file present; exclude duplicate development"
+      },
+      {
+        "id": "Erdos436.erdos_436.variants.seven_two",
+        "blob": "856dbd09ceba22cc62c4a18a7d991cb3a498cce1",
+        "upstream_main": "a9038b441db700c1169749fcd56e6fb797b45d97",
+        "path": "proofs/Erdos436.erdos_436.variants.seven_two.lean",
+        "disposition": "merged proof file present; exclude duplicate development"
+      }
+    ],
+    "occupied": {
+      "id": "Erdos325.erdos_325.variants.wooley",
+      "pr": 20265,
+      "head": "e202e2a9a9379a47a40c11ddcfa0f3c87ae9f9bd"
+    }
   },
   "continuation_policy": {
     "title": "Math 01 Analysis",
