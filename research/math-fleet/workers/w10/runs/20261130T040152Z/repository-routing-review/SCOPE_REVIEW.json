@@ -1,0 +1,334 @@
+{
+  "schema_version": 1,
+  "audit": "CONTROL upstream_repository scope and repair assessment",
+  "frozen_at": "2026-11-30T06:46:06Z",
+  "decision": "bounded_scope_pass_with_repository_policy_migration_recommended_before_new_submission_or_acceptance_stages",
+  "repository": "tharunekam/open-math-agents",
+  "observed": {
+    "main_commit": "5f6ad4f06bff89441b747a758069a716ffaac40e",
+    "control_commit": "70ed0f6f8dae53ff3bd6b0ac9894017aadd2f94d",
+    "control_revision": 329,
+    "control_git_blob": "e6d5e60feb8e7d0e8a4fdfe90b3b113e5b2d4479",
+    "control_sha256": "0c8931f5c7c648825e78a08f764b17c30df425f96febbd91aca4ecbc7407a94b",
+    "hosted_coordinator_source_commit": "c1632c4b8c679f8c5740d188f2d837b4e226cd63",
+    "upstream_repository": "lefttosolve2/open-math-agents"
+  },
+  "field_classification": {
+    "inert_provenance_only": false,
+    "network_destination": false,
+    "active_evidence_admission_policy": true,
+    "uses": [
+      {
+        "path": "research/math-fleet/tools/coordination.py",
+        "lines": [
+          82,
+          85
+        ],
+        "meaning": "initial_state sets the inherited default"
+      },
+      {
+        "path": "research/math-fleet/tools/coordination.py",
+        "lines": [
+          215,
+          225
+        ],
+        "meaning": "pr_url and matching_submission restrict submitted PR URLs to the configured repository"
+      },
+      {
+        "path": "research/math-fleet/tools/coordination.py",
+        "lines": [
+          280,
+          301
+        ],
+        "meaning": "record(submitted) applies matching_submission"
+      },
+      {
+        "path": "research/math-fleet/tools/coordination.py",
+        "lines": [
+          319,
+          333
+        ],
+        "meaning": "reconcile_publish applies matching_submission to a found submission"
+      },
+      {
+        "path": "research/math-fleet/tools/coordination.py",
+        "lines": [
+          336,
+          354
+        ],
+        "meaning": "observe_acceptance restricts submitted/merged PR and successful CI URLs to the configured repository"
+      }
+    ]
+  },
+  "routing": {
+    "original_coordinator": {
+      "transport": "none",
+      "remote_mutations": false
+    },
+    "worker_adapter": {
+      "transport": "none",
+      "remote_mutations": false,
+      "supported_operations": [
+        "acquire",
+        "heartbeat",
+        "finish"
+      ],
+      "target_required": null,
+      "reads_upstream_repository": false,
+      "unknown_state_fields_preserved": true
+    },
+    "hosted_coordinator": {
+      "github_repository": "tharunekam/open-math-agents",
+      "methods": [
+        "GET"
+      ],
+      "reads": [
+        "research/math-fleet-control branch ref",
+        "research/math-fleet/CONTROL.json at immutable control commit",
+        "pinned source and request files in the same repository"
+      ],
+      "rejects_redirects": true,
+      "workflow_permissions": {
+        "contents": "read"
+      },
+      "writes": "local proposal/receipt and workflow logs only; no GitHub mutation",
+      "source_policy": "unchanged pinned Python coordinator; thus inherits its evidence URL admission policy"
+    },
+    "merger_workflows": {
+      "backlog_repo_environment": "github.repository",
+      "verdict_repo_environment": "github.repository",
+      "checkout_repository": "event repository; no repository override in reviewed workflows",
+      "project_github_destination_in_selected_fork": "tharunekam/open-math-agents",
+      "merger_script_transport": "REPO environment plus checkout origin",
+      "reads_control_upstream_repository": false
+    },
+    "reporting_guards": [
+      {
+        "path": "tools/credit.sh",
+        "lines": [
+          6,
+          10
+        ],
+        "behavior": "exit before requests unless GITHUB_REPOSITORY equals the inherited canonical repository"
+      },
+      {
+        "path": "tools/ledger_post.sh",
+        "lines": [
+          11,
+          12
+        ],
+        "behavior": "exit before OIDC/site requests unless GITHUB_REPOSITORY equals the inherited canonical repository"
+      },
+      {
+        "path": "tools/merger_loop.sh",
+        "lines": [
+          458,
+          459
+        ],
+        "behavior": "publish_pending returns before site/reporting work on selected fork"
+      },
+      {
+        "path": "tools/merger_loop.sh",
+        "lines": [
+          765,
+          770
+        ],
+        "behavior": "credit retry requires the inherited canonical repository"
+      }
+    ],
+    "reporting_guard_control_dependency": false,
+    "reporting_guard_repair_recommendation": "preserve unchanged"
+  },
+  "historical_state": {
+    "exact_target_count": 19,
+    "record_stage_counts": {
+      "unrecorded": 1,
+      "research": 2,
+      "kernel_checked": 11,
+      "official_checked": 5,
+      "submitted": 0,
+      "accepted": 0
+    },
+    "publish_intent_count": 0,
+    "repair_pr_url_count": 0,
+    "submission_history_entry_count": 0,
+    "named_same_repository_acceptance_field_count": 5,
+    "distinction": "Several records expressly say selected-fork acceptance/merge evidence is not acceptance in the separately named upstream. Preserve these statements as historical evidence.",
+    "historical_other_repository_pr_reference_count": 1,
+    "historical_other_repository_pr_reference_location": "pending_competing_pr evidence",
+    "url_occurrences_not_unique_events": {
+      "selected_fork_pull_urls": 15,
+      "selected_fork_actions_run_urls": 27,
+      "other_repository_pull_urls": 1
+    },
+    "no_automatic_promotions": true
+  },
+  "supported_transition_review": {
+    "python_operations": [
+      "activate",
+      "acquire",
+      "take",
+      "heartbeat",
+      "release_target",
+      "finish",
+      "reassign",
+      "record",
+      "authorize_publish",
+      "reconcile_publish",
+      "observe_acceptance"
+    ],
+    "repository_policy_migration_supported": false,
+    "validate_enforces_repository_allowlist": false,
+    "verify_proposal_recomputes_exact_transition": true,
+    "raw_field_edit_in_heartbeat_verifies": false,
+    "helper_lease_authorizes_w01_impersonation": false
+  },
+  "synthetic_offline_checks": [
+    {
+      "configured": "lefttosolve2/open-math-agents",
+      "url_repository": "lefttosolve2/open-math-agents",
+      "pr_url_accepts": true
+    },
+    {
+      "configured": "lefttosolve2/open-math-agents",
+      "url_repository": "tharunekam/open-math-agents",
+      "pr_url_accepts": false
+    },
+    {
+      "configured": "tharunekam/open-math-agents",
+      "url_repository": "lefttosolve2/open-math-agents",
+      "pr_url_accepts": false
+    },
+    {
+      "configured": "tharunekam/open-math-agents",
+      "url_repository": "tharunekam/open-math-agents",
+      "pr_url_accepts": true
+    }
+  ],
+  "repair_assessment": {
+    "field_switch_correctly_changes_future_pr_and_ci_admission_to_selected_fork": true,
+    "field_switch_is_complete_project_transport_allowlist": false,
+    "field_switch_changes_acceptance_policy_meaning": true,
+    "historical_records_need_rewriting": false,
+    "recommendation": "Implement a separately reviewed explicit repository-policy migration through the coordinator owner. Set future admission to the selected fork, preserve the old value as migration provenance, define accepted as selected-repository acceptance, and retain all evidence, stages, leases, generations, assignments, and historical URLs.",
+    "required_review_points": [
+      "Fresh CONTROL snapshot and CAS/readback, never force or stale replay",
+      "Recheck submitted/accepted records and pending intents at migration time; audited zero counts are snapshot facts",
+      "Keep inherited provenance and local/upstream acceptance distinction explicit; no automatic promotion or catalogue-credit claim",
+      "Add supported policy transition and documentation rather than splicing a field change into heartbeat",
+      "Align initialization default and explicit policy validation with the selected repository",
+      "Review implementation/tests and update immutable deployment source pins before use",
+      "Do not relax fork reporting guards",
+      "Use the actual coordination owner; helper lease does not authorize impersonation"
+    ],
+    "safe_current_action": "Continue authorized research and correctly scoped same-fork evidence recording using existing routes; no live migration in this audit."
+  },
+  "limits": [
+    "Read-only source and snapshot audit, not a complete historical network or secret audit",
+    "No project reads or writes in the named upstream repository",
+    "No CI workflows executed or altered",
+    "No CONTROL, owner files, frozen research payloads, or GitHub objects changed",
+    "No mathematical recomputation; only four synthetic offline URL admission checks",
+    "Only SCOPE_REVIEW.md and SCOPE_REVIEW.json are the intended publication artifacts; source copies are local audit inputs"
+  ],
+  "sources": [
+    {
+      "repository": "tharunekam/open-math-agents",
+      "path": "research/math-fleet/CONTROL.json",
+      "commit": "70ed0f6f8dae53ff3bd6b0ac9894017aadd2f94d",
+      "git_blob_sha": "e6d5e60feb8e7d0e8a4fdfe90b3b113e5b2d4479",
+      "sha256": "0c8931f5c7c648825e78a08f764b17c30df425f96febbd91aca4ecbc7407a94b"
+    },
+    {
+      "repository": "tharunekam/open-math-agents",
+      "path": "research/math-fleet/DEPLOYMENT.json",
+      "commit": "70ed0f6f8dae53ff3bd6b0ac9894017aadd2f94d",
+      "git_blob_sha": "57d40cc50e0eac773722ff87ade26e38e7f657fd",
+      "sha256": "023b90fae809cc5a5d233d45aa7453958b2b583fa3469eb92aeff5ce7b3b029e"
+    },
+    {
+      "repository": "tharunekam/open-math-agents",
+      "path": "research/math-fleet/tools/coordination.py",
+      "commit": "70ed0f6f8dae53ff3bd6b0ac9894017aadd2f94d",
+      "git_blob_sha": "065eb9ba371c29a2939d478e430c22b78ea36a1b",
+      "sha256": "d21d46667e89f98fc6fae5f2087e22f2c9a054f23297db30f096148efe0a1af0"
+    },
+    {
+      "repository": "tharunekam/open-math-agents",
+      "path": "research/math-fleet/tools/coordinator_worker.js",
+      "commit": "70ed0f6f8dae53ff3bd6b0ac9894017aadd2f94d",
+      "git_blob_sha": "e5d4552f876ef8ea58dec4075c5d2ba22e54e0bb",
+      "sha256": "8092f0bc5a5ed29cf083120fa4d876b712c3f1d60ac9facb5a5d7f1b43f9f622"
+    },
+    {
+      "repository": "tharunekam/open-math-agents",
+      "path": "research/math-fleet/tools/COORDINATION.md",
+      "commit": "70ed0f6f8dae53ff3bd6b0ac9894017aadd2f94d",
+      "git_blob_sha": "6a09b715e1192160550426db27dbc61bed959440",
+      "sha256": "1281054f43b919bc3f5dd2cbba10708cb24f5c841ea397cd67a4969a520ebc5c"
+    },
+    {
+      "repository": "tharunekam/open-math-agents",
+      "path": "research/math-fleet/docs/CURRENT_USER_SCOPE.md",
+      "commit": "70ed0f6f8dae53ff3bd6b0ac9894017aadd2f94d",
+      "git_blob_sha": "36eb6f4b2fd37c4338bcb342da639b9cbe18ba67",
+      "sha256": "532224136e69f8f9f254fe8bbb87519b933bbf49e94f3e7441202931ea6064fe"
+    },
+    {
+      "repository": "tharunekam/open-math-agents",
+      "path": "research/math-fleet/tools/COORDINATOR_WORKER.md",
+      "commit": "70ed0f6f8dae53ff3bd6b0ac9894017aadd2f94d",
+      "git_blob_sha": "517746e9fc2a5e1c1f1cf3e2218358e67721d8c8",
+      "sha256": "a01f87fa47ba7ea651ef3d62ccbac0a4dc8da3e70ece30ccc35d1eb15d873346"
+    },
+    {
+      "repository": "tharunekam/open-math-agents",
+      "path": "tools/credit.sh",
+      "commit": "5f6ad4f06bff89441b747a758069a716ffaac40e",
+      "git_blob_sha": "72ccd80873902c5563c78aaf031f9100ae7ccec7",
+      "sha256": "c8f3badf2ed70f6dc4c6319edba4c7b4b972e4a39c6c3f9045b9f6f6abaeea31"
+    },
+    {
+      "repository": "tharunekam/open-math-agents",
+      "path": "tools/ledger_post.sh",
+      "commit": "5f6ad4f06bff89441b747a758069a716ffaac40e",
+      "git_blob_sha": "3e7d37dd0d03c40c191f8cb11654bc17deec1343",
+      "sha256": "c927d8b894a8c49a594ba9bfb277f3791285108e34f079047cd1e3960a7bbe46"
+    },
+    {
+      "repository": "tharunekam/open-math-agents",
+      "path": "tools/merger_loop.sh",
+      "commit": "5f6ad4f06bff89441b747a758069a716ffaac40e",
+      "git_blob_sha": "888bbf01839f457008cdadf90c31e6bbc30fb261",
+      "sha256": "8931dd48f1a6edd314b91c8ce6668362aab724793418ad8abc6cd1f683490e60"
+    },
+    {
+      "repository": "tharunekam/open-math-agents",
+      "path": ".github/workflows/backlog.yml",
+      "commit": "5f6ad4f06bff89441b747a758069a716ffaac40e",
+      "git_blob_sha": "b91ef307706baf934a02872bbece170477037015",
+      "sha256": "bd382fdd54c8cb7d3f927df48825a90bcc843cbf711eb171bd757269fad3a933"
+    },
+    {
+      "repository": "tharunekam/open-math-agents",
+      "path": ".github/workflows/verdict.yml",
+      "commit": "5f6ad4f06bff89441b747a758069a716ffaac40e",
+      "git_blob_sha": "402e4a96417d1ca3688697eaf96755db4f15088f",
+      "sha256": "39d2f9896f3111f3607b5a942c6cfe41beda893ad74ef1824b8955f955573835"
+    },
+    {
+      "repository": "tharunekam/open-math-agents",
+      "path": "research/math-fleet/hosted-coordinator/plan.py",
+      "commit": "c1632c4b8c679f8c5740d188f2d837b4e226cd63",
+      "git_blob_sha": "f6fb5e8bd97870bb1d41b7c90a10b9250ccebf56",
+      "sha256": "b752b4df21655dfa12434da665712a8558d04b2f5b85686cbe98509bdaea908c"
+    },
+    {
+      "repository": "tharunekam/open-math-agents",
+      "path": ".github/workflows/math-fleet-coordinator-plan.yml",
+      "commit": "c1632c4b8c679f8c5740d188f2d837b4e226cd63",
+      "git_blob_sha": "a7137bea306b60c7df61f720876d0c242b0788b6",
+      "sha256": "2a6deade46a982187fc782951392d6137ca587c8b9475def7fa0c80468dc488a"
+    }
+  ]
+}

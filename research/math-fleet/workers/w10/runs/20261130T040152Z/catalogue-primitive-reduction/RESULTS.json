@@ -1,0 +1,96 @@
+{
+  "schema_version": 1,
+  "status": "proved_ordinary_reduction_with_bounded_existing_data",
+  "kernel_checked": false,
+  "definitions": {
+    "e_n": "[x^n]S_(n*primorial(n))/product_(p<=n)(1+1/p)",
+    "a_n": "complete ordinary Euler-partition contribution with gcd of parts equal to one",
+    "Q_n": "product_(p<=n)(p+1)",
+    "A_n": "n*Q_n*a_n",
+    "b_n": "n*Q_n*e_n"
+  },
+  "degree_one_convention": "e_1=a_1=b_1=A_1=0 only in the normalized symmetric-series extension; not the excluded unnormalized catalogue endpoint",
+  "proved_identities": [
+    {
+      "name": "partition_homogeneity",
+      "formula": "W_(g*m)(g*lambda)=W_m(lambda)/g",
+      "hypotheses": [
+        "g>=1",
+        "m>=1",
+        "lambda is an ordinary Euler partition of m"
+      ]
+    },
+    {
+      "name": "complete_divisibility_block",
+      "formula": "sum over ordinary Euler partitions of n with all parts divisible by g = e_(n/g)/g",
+      "hypotheses": [
+        "g divides n"
+      ]
+    },
+    {
+      "name": "primitive_divisor_convolution",
+      "formula": "e_n=sum_(g divides n) a_(n/g)/g"
+    },
+    {
+      "name": "primitive_mobius_inversion",
+      "formula": "a_n=sum_(g divides n) mu(g)*e_(n/g)/g"
+    },
+    {
+      "name": "primitive_support_restriction",
+      "result": "Only squarefree parts contribute to the gcd-one primitive sum"
+    },
+    {
+      "name": "formal_logarithmic_product",
+      "formula": "sum_(n>=1)e_n*x^n = -sum_(m>=1)a_m*log(1-x^m)"
+    },
+    {
+      "name": "integer_primitive_transform",
+      "formula": "A_n=sum_(g divides n) mu(g)*(Q_n/Q_(n/g))*b_(n/g)",
+      "premise": "previously checked catalogue integrality for n>=2"
+    },
+    {
+      "name": "positive_integer_inverse",
+      "formula": "b_n=sum_(g divides n)(Q_n/Q_(n/g))*A_(n/g)",
+      "weights": "positive integers"
+    }
+  ],
+  "primitive_positivity": {
+    "assertion": "a_n>=0 for all n>=2, equivalently A_n>=0",
+    "status": "unproved_and_unrefuted_candidate",
+    "implies_catalogue_nonnegativity": true,
+    "known_counterexample_in_this_packet": false,
+    "prime_indices": "a_p=e_p; the prime-index problem is not removed",
+    "prime_power_indices": "a_(p^r)=e_(p^r)-e_(p^(r-1))/p; no universal comparison is proved"
+  },
+  "bounded_evidence": {
+    "source_commit": "cc574d7f96c489e1baa4f93555c774268323b32c",
+    "source_git_blob": "b19d85024213bdd4189a8416df292bd6d7250ef4",
+    "source_sha256": "a9ed376a88c570ad263cc58859b5ac36074f6a6efc1b67801de3eb3f5fc97692",
+    "existing_degree_range": [
+      2,
+      14
+    ],
+    "new_catalogue_coefficients_evaluated": 0,
+    "independent_source_coefficient_recomputation": false,
+    "all_derived_a_positive": true,
+    "new_modulus_or_degree_search": false,
+    "rational_and_integer_triangular_inverses": "passed"
+  },
+  "degree_14": {
+    "e_14": "61/288",
+    "primitive_a_14": "227/2016",
+    "ordinary_all_even_part_block": "1/36",
+    "ordinary_all_parts_multiple_of_seven": "1/14",
+    "logarithmic_all_even_part_block": "-25/9216",
+    "different_partition_expansions": true
+  },
+  "scope": {
+    "repository": "tharunekam/open-math-agents",
+    "github_mutations": false,
+    "control_mutations": false,
+    "lean_runs": 0,
+    "frozen_files_modified": false,
+    "full_catalogue_sign_proved": false,
+    "novelty_claim": false
+  }
+}

@@ -1,14 +1,9 @@
 {
   "schema_version": 1,
   "worker_id": "w10",
-  "updated_at": "2026-11-30T06:25:20Z",
-  "status": "all_index_integrality_verified_sign_frontier_reviewed",
-  "active_run": {
-    "run_id": "w10-kernel-helper-20261130T035618Z-root",
-    "worker_generation": 4,
-    "started_at": "2026-11-30T04:01:52Z",
-    "scope": "Same-repository helper verification and coefficient bridge"
-  },
+  "updated_at": "2026-11-30T07:01:21Z",
+  "status": "helper_checkpoint_complete_all_index_integrality_verified_general_sign_remaining",
+  "active_run": null,
   "active_target": null,
   "control_branch": "research/math-fleet-control",
   "research_branch": "research/math-fleet/w10",
@@ -537,9 +532,53 @@
       "minimum_degree": 211,
       "minimum_coefficient": "5465047631/28651498590",
       "scope": "One bounded exact computation only; does not establish positivity outside its tested range or identify the certified later negative degree."
+    },
+    "checked_sign_publication": {
+      "commit": "96c1569854090874e2fe296785bb217dbc508f45",
+      "files": 37,
+      "content_bytes": 792839,
+      "exact_content_and_git_blob_readback": true,
+      "receipt_path": "research/math-fleet/workers/w10/runs/20261130T040152Z/sign-frontier-checkpoint/PUBLICATION_READBACK.json"
+    },
+    "catalogue_primitive_reduction": {
+      "path": "research/math-fleet/workers/w10/runs/20261130T040152Z/catalogue-primitive-reduction/CATALOGUE_PRIMITIVE_REDUCTION.md",
+      "manifest_sha256": "1680ef876ea3a32bfa8bff1becf9296365ffe068108ae76873a704c1d3242867",
+      "ordinary_proof_independently_reviewed": true,
+      "new_lean_result": false,
+      "identities": [
+        "W_(g*m)(g*lambda)=W_m(lambda)/g",
+        "e_n=sum_(g|n) a_(n/g)/g",
+        "a_n=sum_(g|n) mu(g)*e_(n/g)/g",
+        "A_n=n*product_(p<=n)(p+1)*a_n is integral",
+        "b_n=sum_(g|n)(Q_n/Q_(n/g))*A_(n/g)"
+      ],
+      "primitive_support": "gcd one and squarefree parts; signed terms remain",
+      "existing_data_transform_range": [
+        2,
+        14
+      ],
+      "source_coefficients_independently_recomputed": false,
+      "independent_triangular_reconstruction": true,
+      "primitive_positivity_status": "Unproved and unrefuted candidate in this work; sufficient, not established equivalent, route to original sign.",
+      "full_catalogue_sign_proved": false
+    },
+    "repository_routing_review": {
+      "path": "research/math-fleet/workers/w10/runs/20261130T040152Z/repository-routing-review/SCOPE_REVIEW.md",
+      "selected_repository": "tharunekam/open-math-agents",
+      "active_reviewed_routes_confined_to_selected_repository": true,
+      "reporting_guards_intact": true,
+      "upstream_repository_field": "Evidence-admission policy; no transport. Historical acceptance meaning retained.",
+      "live_policy_migration_performed": false,
+      "future_policy_migration": "Requires separately reviewed owner-led change, fresh CAS/readback, preserved evidence/leases, and updated source pins."
+    },
+    "primary_sign_normalization": {
+      "path": "research/math-fleet/workers/w10/runs/20261130T040152Z/sign-literature/PUBLICATION_NOTE.md",
+      "normalization": "b_n=n*product_(p<=n)(p+1)*e_n",
+      "bounded_primary_search_found_settlement": false,
+      "present_day_global_openness_claim": false
     }
   },
-  "next_action": "Reuse the frozen all-index integrality result. The remaining obligation is [x^n] S_(n*primorial(n)) >= 0 for every n>=2. Continue with the prescribed degree/modulus relationship and the reviewed prime-power recurrence. Arbitrary-modulus positivity, universal prime-extension remainder positivity, and the earlier componentwise sign routes are refuted; do not repeat them. The complete catalogue target remains unresolved.",
+  "next_action": "Reuse the frozen native all-index integrality theorem. The exact remaining catalogue obligation is nonnegativity for the prescribed degree and modulus. The independently reviewed primitive Euler-partition transform gives the sufficient candidate A_n>=0 for all n>=2, with only squarefree parts contributing; prime indices remain unresolved. Existing degree-2-through-14 transforms are bounded evidence, not a sign proof. Do not repeat refuted arbitrary-modulus, universal remainder, individual-moment, or logarithmic-block positivity routes or unchanged successful native checks. Preserve repository-only scope and the distinction between fork evidence and upstream acceptance.",
   "exclusions": {
     "path": "research/math-fleet/workers/w10/reviews/20261129/target-exclusions.json",
     "ids": [
@@ -551,6 +590,37 @@
     "reason": "Known settled/refuted target or already proved with pending shortening work; no redundant submission."
   },
   "last_run": {
+    "run_id": "w10-kernel-helper-20261130T035618Z-root",
+    "worker_generation": 4,
+    "started_at": "2026-11-30T04:01:52Z",
+    "completed_at": "2026-11-30T07:01:21Z",
+    "status": "completed_research_checkpoint",
+    "new_catalog_obligations_closed": 0,
+    "new_full_parent_problems_solved": 0,
+    "new_submissions": 0,
+    "new_upstream_acceptances_observed": 0,
+    "verified_native_result": "All-index A086811 integrality, owner source 154cc07acfd97da6c42f3e215ccd9e7ce88f49b7, independently consumed native evidence. General sign remains.",
+    "completed_ordinary_research": [
+      "finite_modulus_fourier_obstruction",
+      "prime_power_recurrence_and_two_prime_positive_family",
+      "bounded_fixed_modulus_localization",
+      "catalogue_primitive_partition_reduction"
+    ],
+    "independent_reviews": [
+      "native_archive_source_guard_and_axiom_bindings",
+      "two_exact_Fourier_certificates_and_interval_containment",
+      "prime_power_and_two_prime_arguments",
+      "catalogue_primitive_homogeneity_and_integer_transform",
+      "publication_and_repository_scope"
+    ],
+    "verified_publications": [
+      "5a3cc8cda0e20156416a12fe9af58b5c9c5ecc02",
+      "96c1569854090874e2fe296785bb217dbc508f45"
+    ],
+    "durable_evidence_index": "research/math-fleet/workers/w10/runs/20261130T040152Z/final-handoff/CHECKPOINT.md",
+    "scope": "Helper/review role only; no exact target lease or full-target acceptance."
+  },
+  "previous_run": {
     "run_id": "w10-root-complete-target-96e5a14c-b440-4790-bebe-1fe1272bdafd",
     "worker_generation": 3,
     "status": "completed",
@@ -572,23 +642,25 @@
     "completed_at": "2026-11-30T03:49:59.423913+00:00",
     "durable_evidence_index": "research/math-fleet/workers/w10/reviews/20261130T0226/FINAL_INDEX.json"
   },
-  "previous_run": {
-    "run_id": "w10-root-h2-review-0817d0ce-16a6-45d0-9dfa-9e57a19c572a",
-    "worker_generation": 2,
-    "existing_complete_catalog_steps_official_checked": 1,
-    "source": "unchanged existing H2 PR121933",
-    "new_submissions": 0,
-    "new_upstream_acceptances": 0,
-    "full_parent_hilbert5_solved": false,
-    "status": "completed",
-    "new_helper_lemmas_kernel_checked": 3,
-    "new_independent_ordinary_proof_reviews": 1,
-    "completed_at": "2026-11-30T01:35:50.706Z",
-    "new_catalog_obligations_closed": 0,
-    "new_full_parent_problems_solved": 0,
-    "hosted_verifier_validation_runs": 1,
-    "hosted_verifier_outcome": "accepted",
-    "durable_evidence_index": "research/math-fleet/workers/w10/reviews/20261130/final/INDEX.json"
-  },
-  "lease_handoff": "Coordinator finish to be performed after final research publication; CONTROL is the source of truth for live ownership."
+  "lease_handoff": "Research checkpoint complete. CONTROL is authoritative for live ownership; release only this run's w10 generation-4 lease after final publication and exact readback.",
+  "older_run_history": [
+    {
+      "run_id": "w10-root-h2-review-0817d0ce-16a6-45d0-9dfa-9e57a19c572a",
+      "worker_generation": 2,
+      "existing_complete_catalog_steps_official_checked": 1,
+      "source": "unchanged existing H2 PR121933",
+      "new_submissions": 0,
+      "new_upstream_acceptances": 0,
+      "full_parent_hilbert5_solved": false,
+      "status": "completed",
+      "new_helper_lemmas_kernel_checked": 3,
+      "new_independent_ordinary_proof_reviews": 1,
+      "completed_at": "2026-11-30T01:35:50.706Z",
+      "new_catalog_obligations_closed": 0,
+      "new_full_parent_problems_solved": 0,
+      "hosted_verifier_validation_runs": 1,
+      "hosted_verifier_outcome": "accepted",
+      "durable_evidence_index": "research/math-fleet/workers/w10/reviews/20261130/final/INDEX.json"
+    }
+  ]
 }
