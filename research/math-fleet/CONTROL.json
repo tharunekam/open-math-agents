@@ -11,14 +11,6 @@
   },
   "events": [
     {
-      "at": "2026-11-30T04:18:03Z",
-      "op": "heartbeat",
-      "revision": 130,
-      "run_id": "w04-manual-green15-b022b869-c1f5-48cf-bb69-ded0e607cb90",
-      "target": "Green14.W_3_15.R1.H1.R1.H2.R1.H2.R1.H1",
-      "worker": "w04"
-    },
-    {
       "at": "2026-11-30T04:18:15.548000Z",
       "op": "take",
       "revision": 131,
@@ -809,9 +801,17 @@
       "run_id": "w01-exact-finite-20261130T0520Z",
       "target": "oeis-a350012.R1.H1",
       "worker": "w01"
+    },
+    {
+      "at": "2026-11-30T05:28:25Z",
+      "op": "take",
+      "revision": 230,
+      "run_id": "w01-exact-finite-20261130T0520Z",
+      "target": "oeis-a108069.R1.H1",
+      "worker": "w01"
     }
   ],
-  "revision": 229,
+  "revision": 230,
   "schema_version": 1,
   "targets": {
     "Erdos1013.erdos_1013.parts.ii.R2.H1": {
@@ -1421,6 +1421,21 @@
         "updated_at": "2026-11-30T03:59:08.563557Z"
       }
     },
+    "oeis-a108069.R1.H1": {
+      "generation": 1,
+      "lease": {
+        "expires_at": "2026-11-30T06:58:25Z",
+        "heartbeat_at": "2026-11-30T05:28:25Z",
+        "run_id": "w01-exact-finite-20261130T0520Z",
+        "started_at": "2026-11-30T05:18:24Z",
+        "target": "oeis-a108069.R1.H1",
+        "target_generation": 1,
+        "worker": "w01",
+        "worker_generation": 7
+      },
+      "publish_intent": null,
+      "record": null
+    },
     "oeis-a117547": {
       "generation": 1,
       "lease": null,
@@ -1806,17 +1821,17 @@
       }
     }
   },
-  "updated_at": "2026-11-30T05:28:19Z",
+  "updated_at": "2026-11-30T05:28:25Z",
   "upstream_repository": "lefttosolve2/open-math-agents",
   "workers": {
     "w01": {
       "generation": 7,
       "lease": {
-        "expires_at": "2026-11-30T06:50:35Z",
-        "heartbeat_at": "2026-11-30T05:20:35Z",
+        "expires_at": "2026-11-30T06:58:25Z",
+        "heartbeat_at": "2026-11-30T05:28:25Z",
         "run_id": "w01-exact-finite-20261130T0520Z",
         "started_at": "2026-11-30T05:18:24Z",
-        "target": null,
+        "target": "oeis-a108069.R1.H1",
         "worker_generation": 7
       }
     },
