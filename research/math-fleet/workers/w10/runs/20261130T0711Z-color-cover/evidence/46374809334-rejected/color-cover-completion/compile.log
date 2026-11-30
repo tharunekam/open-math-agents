@@ -1,0 +1,49 @@
+/home/runner/work/open-math-agents/open-math-agents/helper-evidence/color-cover-completion/assembled.lean:1173:33: error: unsolved goals
+k : ℕ
+hk : 0 < k
+Orders : Set ℕ := {n | ∃ H, H.CliqueFree 3 ∧ H.chromaticNumber = ↑(k + 1) + 1}
+Costs : Set ℕ := {m | ∃ n F, F.CliqueFree 3 ∧ F.chromaticNumber = ↑(k + 1) ∧ m = n + tau F (k + 1)}
+hOrders : Orders.Nonempty
+hCosts : Costs.Nonempty
+G : SimpleGraph (Fin (sInf Orders))
+hGtriangle : G.CliqueFree 3
+hGchromatic : G.chromaticNumber = ↑(k + 1) + 1
+hGnot : ¬G.Colorable (k + 1)
+hnonempty : Nonempty (Fin (sInf Orders))
+a : Fin (sInf Orders) := Classical.choice hnonempty
+hN : G.IsIndepSet (G.neighborSet a)
+⊢ sInf Orders = sInf {n | ∃ H, H.CliqueFree 3 ∧ H.chromaticNumber = ↑(k + 1) + 1}
+'MathFleetColorCover.full_neighborhood_cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MathFleetColorCoverAudit.full_neighborhood_cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MathFleetColorCover.full_neighborhood_extension' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MathFleetColorCoverAudit.full_neighborhood_extension' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MathFleetColorCover.independent_cover_card' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MathFleetColorCoverAudit.independent_cover_card' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MathFleetColorCover.tau_le_of_independent_cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MathFleetColorCoverAudit.tau_le_of_independent_cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MathFleetColorCover.independent_cover_at_tau' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MathFleetColorCoverAudit.independent_cover_at_tau' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MathFleetColorCover.tau_le_card' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MathFleetColorCoverAudit.tau_le_card' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MathFleetColorCover.independent_cover_of_finite_family' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MathFleetColorCoverAudit.independent_cover_of_finite_family' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MathFleetColorCover.independent_cover_map_iso' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MathFleetColorCoverAudit.independent_cover_map_iso' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MathFleetColorCover.triangle_free_exact_witness' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MathFleetColorCoverAudit.triangle_free_exact_witness' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MathFleetColorCover.literal_minimum_cover_recurrence' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+'MathFleetColorCoverAudit.literal_minimum_cover_recurrence' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+'MathFleetColorCover.tau_base_eq_clone_card_of_literal_minimum' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'MathFleetColorCoverAudit.tau_base_eq_clone_card_of_literal_minimum' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'MathFleetColorCover.literal_cover_budget_iff' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'MathFleetColorCoverAudit.literal_cover_budget_iff' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
