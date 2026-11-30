@@ -241,9 +241,17 @@
       "run_id": "w01-fa8e5de1-ef0d-4111-aed8-6bce9118006e",
       "target": null,
       "worker": "w01"
+    },
+    {
+      "at": "2026-11-30T00:22:09.324846Z",
+      "op": "record",
+      "revision": 30,
+      "run_id": "w02-manual-c43c814f-9d63-40de-938f-d34344bc5c27",
+      "target": "Erdos743.erdos_743.variants.almost_linear_degree.R2.H1.R1.H2",
+      "worker": "w02"
     }
   ],
-  "revision": 29,
+  "revision": 30,
   "schema_version": 1,
   "targets": {
     "Erdos743.erdos_743.variants.almost_linear_degree.R2.H1.R1.H2": {
@@ -259,10 +267,60 @@
         "worker_generation": 2
       },
       "publish_intent": null,
-      "record": null
+      "record": {
+        "evidence": {
+          "artifact": {
+            "head_sha": "c9a5bb9bdf502734b4fd3c946533999497e6a5da",
+            "kind": "helper",
+            "path": "research/math-fleet/workers/w02/runs/20261130T000458Z/HallFactor.lean",
+            "proof_sha256": "9cb1030106d4b9dd0e9b080eea64136b5a20aafe977e805f2e79b6676db1f808",
+            "target_id": "Erdos743.erdos_743.variants.almost_linear_degree.R2.H1.R1.H2"
+          },
+          "companion_helper": {
+            "kernel_exit_code": 0,
+            "path": "research/math-fleet/workers/w02/runs/20261130T000458Z/FactorCutArithmetic.lean",
+            "proof_sha256": "9f04858a754f7e42d5b8cf11cb566b8cc6734d86a32841b2e86b528f64d81b3a",
+            "sorry_ax": false,
+            "statement_guard": true
+          },
+          "independent_review": {
+            "proof_sha256": "9cb1030106d4b9dd0e9b080eea64136b5a20aafe977e805f2e79b6676db1f808",
+            "report_ref": "https://github.com/tharunekam/open-math-agents/blob/c9a5bb9bdf502734b4fd3c946533999497e6a5da/research/math-fleet/workers/w02/runs/20261130T000458Z/review/hall-final-review.json",
+            "reviewer_id": "/root/hall_review",
+            "verdict": "pass"
+          },
+          "kernel": {
+            "axioms": [
+              "Classical.choice",
+              "Quot.sound",
+              "propext"
+            ],
+            "exit_code": 0,
+            "proof_sha256": "9cb1030106d4b9dd0e9b080eea64136b5a20aafe977e805f2e79b6676db1f808",
+            "report_ref": "https://github.com/tharunekam/open-math-agents/blob/c9a5bb9bdf502734b4fd3c946533999497e6a5da/research/math-fleet/workers/w02/runs/20261130T000458Z/VERIFICATION.json",
+            "sorry_ax": false,
+            "statement_guard": true
+          },
+          "new_acceptances": 0,
+          "new_submissions": 0,
+          "next_action_ref": "https://github.com/tharunekam/open-math-agents/blob/c9a5bb9bdf502734b4fd3c946533999497e6a5da/research/math-fleet/workers/w02/runs/20261130T000458Z/OBLIGATION.md",
+          "official_check": "not_run_helpers_are_not_catalog_proofs",
+          "parent_target_closed": false,
+          "pending_competing_pr": {
+            "head_sha": "f61f3dec97c2307f0ec233eb6776d079c390b475",
+            "proof_path": "proofs/Erdos743.erdos_743.variants.almost_linear_degree.R2.H1.R1.H2.lean",
+            "state": "open_unmerged",
+            "url": "https://github.com/lefttosolve2/open-math-agents/pull/112729"
+          },
+          "scope": "Full Hall condition and capacity-one factor extraction under all-cut premise; helper only. Exact H2 remains unresolved."
+        },
+        "owner": "w02",
+        "stage": "kernel_checked",
+        "updated_at": "2026-11-30T00:22:09.324846Z"
+      }
     }
   },
-  "updated_at": "2026-11-30T00:15:27.785498Z",
+  "updated_at": "2026-11-30T00:22:09.324846Z",
   "upstream_repository": "lefttosolve2/open-math-agents",
   "workers": {
     "w01": {
