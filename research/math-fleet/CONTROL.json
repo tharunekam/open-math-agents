@@ -625,9 +625,17 @@
       "run_id": "w09-independent-counting-review-1796009082671",
       "target": null,
       "worker": "w09"
+    },
+    {
+      "at": "2026-11-30T03:35:03.430658Z",
+      "op": "record",
+      "revision": 78,
+      "run_id": "w06-resume-solve-f81d3cae-3b2f-40db-80d6-e62f9ffe4d08",
+      "target": "oeis-a349661.R1.H1",
+      "worker": "w06"
     }
   ],
-  "revision": 77,
+  "revision": 78,
   "schema_version": 1,
   "targets": {
     "Erdos743.erdos_743.variants.almost_linear_degree.R2.H1.R1.H2": {
@@ -731,10 +739,49 @@
         "worker_generation": 3
       },
       "publish_intent": null,
-      "record": null
+      "record": {
+        "evidence": {
+          "artifact": {
+            "head_sha": "cd5419783958b76e9e7ef6c8848fbd632d665549",
+            "kind": "exact_target_proof",
+            "path": "proofs/oeis-a349661.R1.H1.lean",
+            "proof_sha256": "7d92e0118a5e797a76ffcad84912582eb0b26227dfaa138839ced14851fb8d1a",
+            "target_id": "oeis-a349661.R1.H1"
+          },
+          "counts": {
+            "new_accepted_contributions": 0,
+            "new_kernel_checked_proofs": 0
+          },
+          "fork_verification_draft": {
+            "accepted": false,
+            "head_sha": "cd5419783958b76e9e7ef6c8848fbd632d665549",
+            "official_verdict": null,
+            "pr_url": "https://github.com/tharunekam/open-math-agents/pull/1",
+            "purpose": "documented_no_local_runtime_check_route",
+            "run_url": "https://github.com/tharunekam/open-math-agents/actions/runs/46347741858",
+            "status": "in_progress",
+            "upstream_submission": false
+          },
+          "independent_review": {
+            "proof_sha256": "7d92e0118a5e797a76ffcad84912582eb0b26227dfaa138839ced14851fb8d1a",
+            "reviewer_id": "/root/github_status",
+            "verdict": "pass_semantic_code_not_compilation"
+          },
+          "local_lint": {
+            "checker_revision": "528f38f78a24a16b211dc1bb4b27fe3e1b376221",
+            "exit_code": 0,
+            "unmodified": true
+          },
+          "repository_scope": "tharunekam/open-math-agents only",
+          "scope": "Existing finite catalog reduction step, 1 <= n <= 200; parent all-natural-number conjecture remains unresolved."
+        },
+        "owner": "w06",
+        "stage": "research",
+        "updated_at": "2026-11-30T03:35:03.430658Z"
+      }
     }
   },
-  "updated_at": "2026-11-30T03:33:38.851000Z",
+  "updated_at": "2026-11-30T03:35:03.430658Z",
   "upstream_repository": "lefttosolve2/open-math-agents",
   "workers": {
     "w01": {
