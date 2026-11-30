@@ -11,14 +11,6 @@
   },
   "events": [
     {
-      "at": "2026-11-30T03:37:05.442000Z",
-      "op": "heartbeat",
-      "revision": 82,
-      "run_id": "w03-controller-recovery-b73ab03b-0cbc-46c8-8971-75ac4001f005",
-      "target": null,
-      "worker": "w03"
-    },
-    {
       "at": "2026-11-30T03:38:18.645393Z",
       "op": "acquire",
       "revision": 83,
@@ -809,9 +801,17 @@
       "run_id": "w09-resume-proof-1796010856475",
       "target": "oeis-a117547",
       "worker": "w09"
+    },
+    {
+      "at": "2026-11-30T04:54:05.134286Z",
+      "op": "record",
+      "revision": 182,
+      "run_id": "w08-continue-solve-e6371607-9797-40fa-9bd8-c73fe52e2b8c",
+      "target": "oeis-a279931.R1.H1",
+      "worker": "w08"
     }
   ],
-  "revision": 181,
+  "revision": 182,
   "schema_version": 1,
   "targets": {
     "Erdos1013.erdos_1013.parts.ii.R2.H1": {
@@ -1405,7 +1405,45 @@
         "worker_generation": 3
       },
       "publish_intent": null,
-      "record": null
+      "record": {
+        "evidence": {
+          "artifact": {
+            "head_sha": "ed15496e5f70d36eb3671c0158445d27e39a4a61",
+            "kind": "exact_target_proof",
+            "path": "proofs/oeis-a279931.R1.H1.lean",
+            "proof_sha256": "1144874aac7080277ed3991afcbee09b1b447a7ffbc9a6486c40f9d88a37b178",
+            "target_id": "oeis-a279931.R1.H1"
+          },
+          "kernel": {
+            "axioms": [
+              "propext",
+              "Classical.choice",
+              "Quot.sound"
+            ],
+            "exit_code": 0,
+            "proof_sha256": "1144874aac7080277ed3991afcbee09b1b447a7ffbc9a6486c40f9d88a37b178",
+            "report_ref": "https://github.com/tharunekam/open-math-agents/actions/runs/46355608550",
+            "sorry_ax": false,
+            "statement_guard": true
+          },
+          "same_repository_acceptance": {
+            "artifact_id": 15348586618,
+            "artifact_sha256": "929a4aad0e786f63a644774770fcb1f13ccc6889f3fd497365441c398fdd6761",
+            "head_sha": "ed15496e5f70d36eb3671c0158445d27e39a4a61",
+            "job_id": 141638874333,
+            "main_proof_blob": "a1d87e31dd06f75787009eea713588845d0df12f",
+            "merge_commit": "db230c690cf156e619ea19c172a35d978480b80e",
+            "pr": 11,
+            "repository": "tharunekam/open-math-agents",
+            "run_id": 46355608550,
+            "verdict": "accepted"
+          },
+          "scope": "Finite1..500 Legendre certificate accepted and merged in selected repository. Unbounded parent remains open. No acceptance in registry's different upstream_repository asserted."
+        },
+        "owner": "w08",
+        "stage": "kernel_checked",
+        "updated_at": "2026-11-30T04:54:05.134286Z"
+      }
     },
     "oeis-a349661.R1.H1": {
       "generation": 2,
@@ -1571,7 +1609,7 @@
       }
     }
   },
-  "updated_at": "2026-11-30T04:53:44.242000Z",
+  "updated_at": "2026-11-30T04:54:05.134286Z",
   "upstream_repository": "lefttosolve2/open-math-agents",
   "workers": {
     "w01": {
