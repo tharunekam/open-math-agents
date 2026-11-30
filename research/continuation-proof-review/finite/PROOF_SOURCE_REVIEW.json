@@ -1,0 +1,102 @@
+{
+  "actual_compiler_verification_required": true,
+  "base_main": "8f25765fb90e6a449159638d3082a1cd62b03583",
+  "observed_utc": "2026-11-30T07:16:11.322795+00:00",
+  "ownership": "Live w07 generation5 is held by another run; this is complementary local review without a worker/target claim or PR.",
+  "proofs": {
+    "oeis-a276825.R1.H1": {
+      "final_type_exact_registered_H1": true,
+      "first_import_exact_canonical_reduction": true,
+      "kernel_checked": false,
+      "literal_case_audit": {
+        "all_equations_true": true,
+        "all_positive_constraints_true": true,
+        "boundary_reason": "n=0 and n=1 have false premise 1<n. hpos is definitionally 2<=n and supplies the lower bound for interval_cases.",
+        "case_count": 299,
+        "case_domain": [
+          2,
+          300
+        ],
+        "empty_product_cases": [
+          2,
+          9,
+          28
+        ],
+        "prime_factor_multiplicity_histogram": {
+          "0": 3,
+          "1": 124,
+          "2": 172
+        }
+      },
+      "literal_rows_sha256": "0bf792febd74c5dbe6b88cdf980b5df1bc374951984fd30e590270ce771bfabf",
+      "no_admissions_native_decision_or_additional_declarations": true,
+      "official_acceptance": false,
+      "only_scoped_allowed_numeric_options": {
+        "maxHeartbeats": 2000000,
+        "maxRecDepth": 4096
+      },
+      "reduction": {
+        "bytes": 835,
+        "git_blob": "8d821502e3b6a4be08e94428b7b1168dc7fa6ecd",
+        "sha256": "2fded3757dc8f40baa5b4820067a12a3250997e1e067f36a533f5605f8316832"
+      },
+      "source": {
+        "bytes": 13140,
+        "git_blob": "a33eca91bb8a46d095b87cf9fac96df0cdc03cf8",
+        "sha256": "ceed66c316ecdde85c3bee7f6c17236c50c9d8da95a5d2cce80dd411cb2c9541"
+      },
+      "source_review_verdict": "pass",
+      "statement": {
+        "bytes": 997,
+        "git_blob": "233d6eea3a954494ec8817cfa6a469d3f514c313",
+        "sha256": "8f790eb084bf5c0a9bad1dca2e625557658be48ea825814656d406cc31cb3d48"
+      }
+    },
+    "oeis-a387940.R1.H1": {
+      "final_type_exact_registered_H1": true,
+      "first_import_exact_canonical_reduction": true,
+      "kernel_checked": false,
+      "literal_case_audit": {
+        "all_exactly_two_prime_factors": true,
+        "all_prime_factors_distinct": true,
+        "all_square_equations_true": true,
+        "boundary_reason": "n=0 has false premise 1<=n. Every remaining n through300 appears exactly once.",
+        "case_count": 300,
+        "case_domain": [
+          1,
+          300
+        ],
+        "constructor_review": "The flattened constructor provides k, Squarefree k, Nat.IsSemiprime k, and an explicit natural square root m; the final numeric equality is discharged with norm_num.",
+        "max_k": 17453,
+        "max_square_root": 312
+      },
+      "literal_rows_sha256": "f263808348238065131c3a9d07256799fdf4d90373ae95e6a3bf74ee71da8eb0",
+      "no_admissions_native_decision_or_additional_declarations": true,
+      "official_acceptance": false,
+      "only_scoped_allowed_numeric_options": {
+        "maxHeartbeats": 2000000,
+        "maxRecDepth": 4096
+      },
+      "reduction": {
+        "bytes": 815,
+        "git_blob": "5be70f4ce1f4828088ac22bdd08928e9e65a9fc8",
+        "sha256": "777bef93eda979c4707d33cc64e477772c173cdc225e361c19d0170d462377a8"
+      },
+      "source": {
+        "bytes": 23575,
+        "git_blob": "39e2a801ecd9a2dbf56652545b37291d55844842",
+        "sha256": "1650e9ca73822282b2dde5ec5428e9ad7aee28a52f4abfb814a5d53020b037fa"
+      },
+      "source_review_verdict": "pass",
+      "statement": {
+        "bytes": 1009,
+        "git_blob": "609de72e1f887fd71ae5ea4a1ab0c0dbce3c0847",
+        "sha256": "9b45e4e9d7b7e5b79c98da32e3aaca71873a8ce2d0d7bdaad018169bd28f965a"
+      }
+    }
+  },
+  "review_method": "Read and strictly parsed every literal Lean proof case directly, without using witness JSON as the input; recomputed factorization using a separate prime-sieve algorithm and checked all natural integer equations.",
+  "reviewer": "/root/repo_triage",
+  "schema": "independent-literal-finite-h1-proof-source-review-v1",
+  "scope": "Only the existing registered finite H1 statements are represented. Unbounded H2 and parent conjectures remain open. No new empirical record is claimed."
+}

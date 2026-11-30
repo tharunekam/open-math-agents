@@ -1,0 +1,34 @@
+{
+  "sources": {
+    "Green14CacheBaseline": {
+      "bytes": 396786,
+      "sha256": "ff1796c3c4273fa48230e58eb1d1ba0039312c0cc7c958230279a79e4f107eeb"
+    },
+    "Green14CacheCandidate": {
+      "bytes": 397037,
+      "sha256": "ae307385b47337acea927f9a03cee9f0576cbc2707ca4940edae6c57ca314fef"
+    }
+  },
+  "expected_reports": [
+    "OMA.green15_diagnostic",
+    "_private.<module>.<number>.OMA.W315Gap112.timedSubtree82",
+    "OMA.Green14CacheReview.conditionalRegisteredTargetGuard",
+    "OMA.W315Gap112.cachedFiniteSubtree82Guard"
+  ],
+  "allowed_axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "require_exit_zero": true,
+  "require_exactly_four_complete_distinct_reports": true,
+  "reject_compiler_errors_or_sorryAx": true,
+  "full_target_proved": false,
+  "official_acceptance": false,
+  "suggested_probe_timeout_seconds": 300,
+  "suggested_lean_flags": [
+    "-j1",
+    "-DElab.async=false",
+    "-M10000"
+  ]
+}

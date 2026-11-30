@@ -1,0 +1,70 @@
+REVIEW DISPLAY ONLY: full exact diff is cached-convolution.patch. Long unchanged literal tokens are replaced by length and token hash.
+--- authenticated/Green15TimedSubtree.lean
++++ candidate/Green14CachedCut82.lean
+@@ -20,10 +20,16 @@
+   doubled : Nat
+   evenHalf : Nat
+   oddHalf : Nat
++  cachedCounts : Nat
+   deriving DecidableEq
+ 
++private def kernel : Nat := <unchanged hex literal: 3263 hex digits, token SHA256 a1aae7ab41f019a51801d4051c3127bcb35502d5b3d0f56440dd7dd32f476abc>
++
+ private def erase (s : State) (p : Nat) : State :=
+-  {s with candidates := s.candidates ^^^ (s.candidates &&& point p)}
++  {s with
++    candidates := s.candidates ^^^ (s.candidates &&& point p)
++    cachedCounts := if s.candidates &&& point p = 0 then s.cachedCounts
++      else s.cachedCounts - (kernel <<< (stride*p))}
+ 
+ private def avoid (s : State) (p : Nat) : Nat :=
+   ((s.reflected <<< (2*stride*p)) >>> (stride*(board-1))) |||
+@@ -32,17 +38,17 @@
+ 
+ private def rails : Nat := <unchanged hex literal: 3270 hex digits, token SHA256 954e6720153e1319c283f86dae30310d7b5847a05dbd7e7f237674797e743ad3>
+ 
+-private def kernel : Nat := <unchanged hex literal: 3263 hex digits, token SHA256 a1aae7ab41f019a51801d4051c3127bcb35502d5b3d0f56440dd7dd32f476abc>
+-
+ private def choose (s : State) (p : Nat) : State :=
+   let q := point p
+   let unavailable := avoid s p
+-  ⟨(s.candidates ^^^ (s.candidates &&& unavailable)) ||| q,
++  let nextCandidates := (s.candidates ^^^ (s.candidates &&& unavailable)) ||| q
++  ⟨nextCandidates,
+    s.marked ||| ((kernel <<< (stride*p)) &&& rails),
+    s.reflected ||| point (board-1-p),
+    s.doubled ||| point (2*p),
+    if p%2=0 then s.evenHalf ||| point (p/2) else s.evenHalf,
+-   if p%2=1 then s.oddHalf ||| point (p/2) else s.oddHalf⟩
++   (if p%2=1 then s.oddHalf ||| point (p/2) else s.oddHalf),
++   nextCandidates * kernel⟩
+ 
+ private def decode : Nat := <unchanged hex literal: 19638 hex digits, token SHA256 d6eb2364497c940d9369f95b410e52a9a712c3421ff97ffb8533421ee3f8d9ad>
+ 
+@@ -83,7 +89,7 @@
+ 
+ private def blankMask : Nat := 0x11111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111110001111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111
+ 
+-private def initial : State := choose (choose (choose ⟨blankMask, 0, 0, 0, 0, 0⟩ 108) 112) 217
++private def initial : State := choose (choose (choose ⟨blankMask, 0, 0, 0, 0, 0, blankMask * kernel⟩ 108) 112) 217
+ 
+ private def HasRed (c : Nat → Bool) (p : Nat) : Prop := p < board ∧ c p = true
+ 
+@@ -314,7 +320,7 @@
+       · exact ih (erase s p) (2*i+2) ok.2 (erase_compatible hc hp)
+ 
+ private def selectRows (s : State) : Nat :=
+-  let counts := s.candidates * kernel
++  let counts := s.cachedCounts
+   let b0 := counts
+   let b1 := counts >>> 1
+   let b2 := counts >>> 2
+@@ -2960,7 +2966,7 @@
+     refine ⟨false, a, d, hd, hb, ?_⟩
+     intro t _
+     exact Bool.eq_false_iff.mpr (h t)
+-  have blank : Compatible ⟨blankMask, 0,0,0,0,0⟩ c := by
++  have blank : Compatible ⟨blankMask, 0,0,0,0,0, blankMask * kernel⟩ c := by
+     constructor
+     · intro q hq
+       have out : q ≤ 108 ∨ 112 ≤ q := by

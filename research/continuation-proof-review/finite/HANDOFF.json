@@ -1,0 +1,92 @@
+{
+  "base_main": "8f25765fb90e6a449159638d3082a1cd62b03583",
+  "candidates": {
+    "oeis-a276825.R1.H1": {
+      "artifact": {
+        "bytes": 32874,
+        "path": "oeis-a276825/witnesses.json",
+        "sha256": "9b9dee6fb059d5eddaec734e723da18b5862d8f72afbd4fe340debf52c5f756d"
+      },
+      "cases": 299,
+      "convention": "P=1 is explicitly permitted by the exact primeFactorsList.length <= 2 statement.",
+      "empty_product_P_equals_one_cases": [
+        2,
+        9,
+        28
+      ],
+      "max_cube_base": 6,
+      "scope": "Every natural 2 <= n <= 300 has x^3 + P = n with x,P positive and at most two prime factors of P counted with multiplicity.",
+      "source": {
+        "reduction.lean": {
+          "bytes": 835,
+          "git_blob": "8d821502e3b6a4be08e94428b7b1168dc7fa6ecd",
+          "sha256": "2fded3757dc8f40baa5b4820067a12a3250997e1e067f36a533f5605f8316832"
+        },
+        "statement.lean": {
+          "bytes": 997,
+          "git_blob": "233d6eea3a954494ec8817cfa6a469d3f514c313",
+          "sha256": "8f790eb084bf5c0a9bad1dca2e625557658be48ea825814656d406cc31cb3d48"
+        }
+      }
+    },
+    "oeis-a387940.R1.H1": {
+      "artifact": {
+        "bytes": 44476,
+        "path": "oeis-a387940/witnesses.json",
+        "sha256": "4064e65da2473eba0c8ab7865b335a9c0b752059a0261035657dd8ece22fc27d"
+      },
+      "cases": 300,
+      "construction": "Choose distinct primes p<q with q-p=2n; set k=p*q and m=(p+q)/2. Then n^2+k=m^2. Distinct prime factors certify squarefreeness and semiprimality.",
+      "max_k": 17453,
+      "max_smaller_prime": 31,
+      "max_square_root": 312,
+      "no_minimality_claim": true,
+      "scope": "Every natural 1 <= n <= 300 has squarefree semiprime k with n^2+k a natural square.",
+      "source": {
+        "reduction.lean": {
+          "bytes": 815,
+          "git_blob": "5be70f4ce1f4828088ac22bdd08928e9e65a9fc8",
+          "sha256": "777bef93eda979c4707d33cc64e477772c173cdc225e361c19d0170d462377a8"
+        },
+        "statement.lean": {
+          "bytes": 1009,
+          "git_blob": "609de72e1f887fd71ae5ea4a1ab0c0dbce3c0847",
+          "sha256": "9b45e4e9d7b7e5b79c98da32e3aaca71873a8ce2d0d7bdaad018169bd28f965a"
+        }
+      }
+    }
+  },
+  "default_worker": "w07",
+  "eligibility_snapshot": {
+    "each_exact_proof_file_absent": true,
+    "each_h2_proof_file_absent": true,
+    "each_parent_proof_file_absent": true,
+    "each_root_has_only_R1_reduction": true,
+    "fresh_remote_recheck_required_before_publication": true,
+    "no_CONTROL_target_entries": true,
+    "no_descendant_reductions": true,
+    "no_exact_open_prs": true
+  },
+  "excluded_candidate": {
+    "reason": "Parent already has a direct proof at this main snapshot; do not duplicate its finite subcase.",
+    "target": "oeis-a289760.R1.H1"
+  },
+  "next_step": "Use the explicit rows in a conforming one-file proof, run the unchanged official checker on an isolated prepublication branch, independently review exact proof bytes and actual verdicts, then coordinate with the live owner before publication.",
+  "no_local_lean_or_install_or_clone": true,
+  "observed_utc": "2026-11-30T07:13:12.747422+00:00",
+  "ownership": {
+    "action": "Complementary local mathematical handoff only; no worker or target claim, no remote mutation or duplicate PR.",
+    "control_commit": "4b7b04d11f3d6b497e296d3814039629e1ce0bb5",
+    "revision": 358,
+    "w07_state_commit": "1c407881d954b0e7667b44d2fea98f4e021e9fcc",
+    "worker_generation": 5,
+    "worker_lease_expires": "2026-11-30T08:33:51Z",
+    "worker_lease_live": true,
+    "worker_run_id": "w07-proof-continuation-20261130T0705Z",
+    "worker_target": null
+  },
+  "repository": "tharunekam/open-math-agents",
+  "schema": "w07-complementary-finite-proof-handoff-v1",
+  "scope_limit": "These are existing registered finite H1 obligations. Neither unbounded H2 nor unrestricted parent is proved. No new empirical record, Lean acceptance or external submission is claimed.",
+  "shard_rule": "1 + int(SHA256(exact_target_id),16) mod 10"
+}

@@ -1,0 +1,122 @@
+{
+  "schema": "green14-cached-convolution-independent-source-review-v1",
+  "source_review": "PASS_FOR_BOUNDED_DIAGNOSTIC",
+  "formal_compilation_claim": false,
+  "performance_claim": false,
+  "official_acceptance": false,
+  "files": {
+    "generator": {
+      "path": "green14_publication/repair/cache_convolution.py",
+      "bytes": 7054,
+      "sha256": "19c4eceb3e87ba14dc3e275876caca05076a88d6d7d37588e24a369bcce42495"
+    },
+    "cut82_original": {
+      "path": "green14_repair/optimized-probe/Green15TimedSubtree.lean",
+      "bytes": 396187,
+      "sha256": "229b66c3166b56e5b767acf7245fe1a695badfc949843c4f01652243bf029402"
+    },
+    "terminal2044_original": {
+      "path": "green14_publication/terminal2044/terminal2044-result/terminal/original.lean",
+      "bytes": 170294,
+      "sha256": "431cf41d2a49c014d4b383deba3405da85449ea1a325657a3af89aca225928e6"
+    },
+    "cut82_candidate": {
+      "path": "green14_publication/repair/Green14CachedCut82.lean",
+      "bytes": 396438,
+      "sha256": "0bf3042c3e2d2eaa63227dd89f5b49c61c16393c3b38a953df437f8747cc0a39"
+    },
+    "terminal2044_candidate": {
+      "path": "green14_publication/repair/Green14CachedTerminal2044.lean",
+      "bytes": 170545,
+      "sha256": "fc44853be0b3805e55774069b79b1f1c2a8b14dc2d7bc025ba165d5d197fb54b"
+    },
+    "guarded_baseline": {
+      "path": "green14_publication/repair/Green14CacheBaseline.lean",
+      "bytes": 396786,
+      "sha256": "ff1796c3c4273fa48230e58eb1d1ba0039312c0cc7c958230279a79e4f107eeb"
+    },
+    "guarded_candidate": {
+      "path": "green14_publication/repair/Green14CacheCandidate.lean",
+      "bytes": 397037,
+      "sha256": "ae307385b47337acea927f9a03cee9f0576cbc2707ca4940edae6c57ca314fef"
+    },
+    "guard_suffix": {
+      "path": "green14_publication/repair/cache-guards.lean.txt",
+      "bytes": 599,
+      "sha256": "8e4061c41f6ceb7b6536b08fa530030febf32a2ba329b9af771bd1e91856287a"
+    },
+    "probe_manifest": {
+      "path": "green14_publication/repair/cache-probe-manifest.json",
+      "bytes": 947,
+      "sha256": "217c392de783446208da5ec04dea8f4062956d200eac80b2adb999391a7e0792"
+    }
+  },
+  "generator_review": "Reviewed the hash-pinned local Python transformer. It uses explicit single-occurrence substitutions and reports its numerical examples as non-Lean evidence. This independent audit reverses the source changes itself and does not execute the author's random arithmetic check or use those examples as the general invariant proof.",
+  "source_pairs": {
+    "cut82": {
+      "exact_inverse_diff_pass": true,
+      "soundness_region_byte_identical": true,
+      "tail_except_ignored_initial_cache_byte_identical": true,
+      "kernel_decide_occurrences_unchanged": 5,
+      "state_inventory": {
+        "named_states": 432,
+        "choose_or_erase_transitions": 430,
+        "aliases": 1,
+        "initialized_roots": 1
+      }
+    },
+    "terminal2044": {
+      "exact_inverse_diff_pass": true,
+      "soundness_region_byte_identical": true,
+      "tail_except_ignored_initial_cache_byte_identical": true,
+      "kernel_decide_occurrences_unchanged": 400,
+      "state_inventory": {
+        "named_states": 792,
+        "choose_or_erase_transitions": 789,
+        "aliases": 2,
+        "initialized_roots": 1
+      }
+    }
+  },
+  "general_cache_invariant": {
+    "statement": "cachedCounts = candidates * kernel",
+    "initial": "The literal blank state initializes cachedCounts to blankMask * kernel; each initial choose recomputes from its exact nextCandidates.",
+    "choose": "Both old candidate operations and new nextCandidates are identical; the new final field is exactly nextCandidates * kernel.",
+    "erase_absent_bit": "For q = 2^(4*p), if C & q = 0, clearing the absent bit leaves C unchanged and preserves the old cache.",
+    "erase_present_bit": "If C & q is nonzero, the one-bit mask makes C & q = q. Then C >= q and C xor q = C - q. Therefore C*K >= q*K, and Lean natural subtraction does not truncate unexpectedly: C*K - (K << (4*p)) = C*K - q*K = (C-q)*K.",
+    "scope": "The argument holds for arbitrary natural candidates C, nonnegative kernel K and p, including empty masks and absent bits; no 4-bit-lane assumption is needed for this multiplication identity.",
+    "reachable_states": "The inventory verifies every named state is the correctly initialized root, an alias, or an existing-parent choose/erase result. The cache invariant therefore holds by induction on these constructors and on search recursion.",
+    "formalization_status": "Mathematical source argument; no new Lean invariant theorem or local compilation is claimed."
+  },
+  "soundness_independence": "Compatible and Closed do not constrain cachedCounts. They quantify over arbitrary State values. All raw action validation and soundness proofs are byte-identical. The cache influences row selection only; rawAction still checks positive bounded steps, endpoints, actual remaining bits and valid singleton/point facts. Thus a bad cache could change completion/performance but cannot provide an unproved mathematical fact to checkWith_sound.",
+  "first_six_state_fields": "Projection to the old six fields commutes with choose and erase and agrees at the initial state. The changed state representation therefore preserves all Compatible witnesses used by the endpoint and cut arguments.",
+  "cut82_scope": {
+    "verified_if_probe_passes": "Closed cutState82, by check_sound 218 cutState82 3309",
+    "full_endpoint": "CutEvidence -> exact registered gap-112 H1",
+    "cut_evidence_fields": 215,
+    "unconditional_full_H1": false
+  },
+  "terminal2044_scope": "Exactly the previous explicit conditional target: blue 74,77,80,83,86,89,92,95,53; red 98; then unchanged original gap-112 hypotheses and conclusion. No CutEvidence premise is introduced. Raw rewritten terminal is not yet compiled or accepted.",
+  "bounded_probe": {
+    "cut82_timeout_seconds": 300,
+    "suggested_flags": [
+      "-j1",
+      "-DElab.async=false",
+      "-M10000"
+    ],
+    "four_required_reports": [
+      "OMA.green15_diagnostic",
+      "_private.<module>.<number>.OMA.W315Gap112.timedSubtree82",
+      "OMA.Green14CacheReview.conditionalRegisteredTargetGuard",
+      "OMA.W315Gap112.cachedFiniteSubtree82Guard"
+    ],
+    "require_both_exact_guarded_source_hashes": true,
+    "no_actual_run_reviewed_here": true
+  },
+  "remaining_risks": [
+    "Lean elaboration of updated State constructors and simp proofs must succeed on the exact guarded bytes.",
+    "The added large natural cache may retain more memory despite replacing multiplications on erase steps; only the bounded pilot can establish resource behavior.",
+    "A successful cut82 pilot cannot establish compilation or resource use for terminal2044, and neither diagnostic constitutes unchanged official one-file acceptance."
+  ],
+  "recommended_next_action": "Run the owner-authorized exact guarded cut82 comparison within 300 seconds; inspect complete actual axiom reports and resource evidence. Consider the 1800-second terminal2044 probe only after the pilot supports the resource change."
+}

@@ -1,0 +1,128 @@
+{
+  "schema": "green14-hosted-cache-runner-independent-static-review-v1",
+  "decision": "PASS_FOR_BOUNDED_DIAGNOSTIC",
+  "scope": "Static review of the staged green14-cache job, its exact runner, generated-import preparation and shared runtime bootstrap. The finite job is reviewed separately.",
+  "reviewed_repository": "tharunekam/open-math-agents",
+  "intended_branch": "research/continuation-proof-review-20261130",
+  "reviewed_execution_has_started": false,
+  "actual_compilation_claim": false,
+  "actual_performance_claim": false,
+  "official_acceptance": false,
+  "full_target_proved": false,
+  "source_review_receipt": "green14_publication/repair_review/REVIEW.json",
+  "source_review_sha256": "faa265454a76bd8553df660bb549d4ef67bcba9738dceed29e9c258cd9b6cf55",
+  "exact_source_binding": {
+    "baseline": {
+      "bytes": 396786,
+      "sha256": "ff1796c3c4273fa48230e58eb1d1ba0039312c0cc7c958230279a79e4f107eeb"
+    },
+    "cached": {
+      "bytes": 397037,
+      "sha256": "ae307385b47337acea927f9a03cee9f0576cbc2707ca4940edae6c57ca314fef"
+    },
+    "shared_guard": {
+      "bytes": 599,
+      "sha256": "8e4061c41f6ceb7b6536b08fa530030febf32a2ba329b9af771bd1e91856287a"
+    },
+    "guards": "Both compiled files are exactly their independently reviewed original/cached raw bytes plus the identical exact guard suffix.",
+    "repository_binding": "Runner compares checkout HEAD with GITHUB_SHA, checks frozen source SHA256 and byte count, and compares each diagnostic source with git show HEAD:path before any probe.",
+    "input_readback": "Runner rehashes the staged compiler source after execution and saves the exact input source in the result artifact."
+  },
+  "four_report_parser": {
+    "expected_public": [
+      "OMA.green15_diagnostic",
+      "OMA.Green14CacheReview.conditionalRegisteredTargetGuard",
+      "OMA.W315Gap112.cachedFiniteSubtree82Guard"
+    ],
+    "expected_private": "_private.<exact variant module>.<decimal counter>.OMA.W315Gap112.timedSubtree82",
+    "complete_report_count": 4,
+    "checks": [
+      "Compiler process return code must be zero and timeout false.",
+      "Exactly four complete recognized reports and exactly four report-start markers are required.",
+      "Duplicate declaration reports, wrong names/modules and extra reports fail.",
+      "Any axiom outside propext, Classical.choice and Quot.sound fails.",
+      "Any sorryAx or compiler error: line fails.",
+      "Successful execution must produce the fresh requested .olean object."
+    ],
+    "exact_type_scope": "The compiled frozen guard declarations enforce the precise types: explicit CutEvidence -> exact registered gap-112 H1, plus Closed cutState82 without a closure hypothesis.",
+    "conservative_limit": "The report regex is not line-anchored. For this frozen packet, exact SHA256-pinned Lean sources contain the four actual #print axioms commands and no arbitrary log emitters; the exact-name, count and successful-compilation gates suffice. This is not a parser approved for adversarial arbitrary log text.",
+    "no_claim_of_actual_reports": true
+  },
+  "process_and_resource_review": {
+    "arrangement": "One GitHub job runs baseline then cached sequentially, each using a new subprocess and a distinct Lean module name.",
+    "compiler_command": "/usr/bin/time -v -o RESOURCE lake env lean -j1 -DElab.async=false -M10000 -o FRESH_OBJECT EXACT_SOURCE.lean",
+    "per_variant_timeout_seconds": 300,
+    "per_signal_grace_seconds": 10,
+    "cleanup": "Popen starts a new session. On timeout, the runner sends SIGTERM to that process group, waits up to 10 seconds, sends SIGKILL if necessary, and also kills any remaining group after the wrapper exits. Timeout remains a failure even if output contains reports.",
+    "termination_code": "Original /usr/bin/time wrapper return code is retained. On ordinary completion it propagates the Lean result; on timeout the signal/termination code is recorded with timed_out=true.",
+    "temporary_objects": "A newly created TemporaryDirectory under the isolated formal-conjectures project holds both uniquely named output objects. The diagnostic source destination must not already exist; the temporary source is removed in finally. Objects are removed when the temporary directory exits.",
+    "stale_diagnostic_input": "Direct Lean compilation consumes the freshly copied .lean file; the frozen file imports only the canonical parent and Mathlib, not a previous copy of the diagnostic module.",
+    "memory": "Lean -M10000 is recorded as a Lean memory option; no OS address-space cap is claimed.",
+    "resource_evidence": "Each result records elapsed wall time, /usr/bin/time output and maximum RSS when present. Comparison is emitted only if both variants pass and explicitly describes one sequential pair, not generalized performance.",
+    "whole_job_timeout_minutes": 45,
+    "canonical_import_build_timeout_seconds": 900
+  },
+  "canonical_import_binding": {
+    "resolved_issue": "Initial prepare_imports.py left cached generated canonical .olean files in place. The reviewed revision now rejects symlink namespace paths and removes both fc/.lake/build/lib/lean/OMAReductions and OMAStatements before rebuilding.",
+    "preserved_cache": "Pinned Lean and Mathlib caches remain available; only repository-generated namespaces are cleared.",
+    "fresh_build": "Workflow then runs a bounded lake build of the exact registered Green14 parent.",
+    "checks": "The runner recursively inventories canonical repository imports, compares staged Lean source bytes with both the repository file and committed HEAD bytes, and records each resulting .olean fingerprint.",
+    "exact_parent_git_blob": "3c13ae02855a990d0a05c3d0dac4b8d1aaae58c6",
+    "exact_parent_sha256": "78fc66ee67f18397d5fc2660dba274653280d0be12f40754b22521fb2645c97a"
+  },
+  "runtime_and_authority": {
+    "formal_conjectures_commit": "9097e2f90e66d2f6244209cb1c07f7120d17ec53",
+    "mathlib_commit": "0df444a360eaa60ab8c11dca51a86af692955474",
+    "lean_version": "4.33.1",
+    "lean_commit": "819816b2e0a3bf405af45ae5c7af2491d8f5bee6",
+    "bootstrap": "Shared bootstrap fetches the exact formal-conjectures commit, restores only the pinned runtime/cache location, and uses an immutable elan installer URL with a SHA256 check on cache miss. Setup subprocesses and import build are bounded.",
+    "gate_checks": "Runner verifies unchanged tools/check.sh and tools/lint.py hashes. It does not invoke or modify the official checker for the Green14 diagnostic.",
+    "workflow_authority": "Branch-scoped push workflow; contents:read; checkout persist-credentials:false; action revisions pinned. No lease writes, target claims, PR edits or publication actions.",
+    "repository_source_scope": "Preparation modifies only the isolated formal-conjectures project. Checked-in proof bytes, official gates and registry are not changed by the job."
+  },
+  "result_scope": {
+    "pair_pass": "Both exact guarded variants compiled within the bound and produced all four required safe-axiom reports and fresh output objects.",
+    "actual_theorems": "One genuine cut82 closure in each internal representation; the full registered endpoint remains conditional on all 215 CutEvidence fields.",
+    "no_full_H1_claim": true,
+    "no_official_acceptance_claim": true,
+    "terminal2044_not_run_by_this_packet": true,
+    "advancement": "Any later 1800-second terminal2044 diagnostic requires review of actual pilot outcomes and resource measurements. This static receipt does not itself authorize an empirical success claim."
+  },
+  "unresolved_blockers": [],
+  "followup": "After the immutable hosted commit runs, authenticate the actual artifact, all four complete reports per variant, exact source hashes, exit/timeout fields, runtime identity and resource logs before reporting an outcome.",
+  "staged_files": {
+    ".github/workflows/continuation-proof-review.yml": {
+      "bytes": 4080,
+      "sha256": "8551326dc44bcd68783e6f36ba5b08e2c78d61be3b32bbbcf4aa42097be14d3b"
+    },
+    "research/continuation-proof-review/prepare_imports.py": {
+      "bytes": 1432,
+      "sha256": "0b5162072fa3d3ba358e9b6b853b2f5c6c582d92f2147f2eb6e36c2b8d0ad80a"
+    },
+    "research/continuation-proof-review/setup_runtime.sh": {
+      "bytes": 1169,
+      "sha256": "d3d13049562831e9ce1cb8836c291a82e94c2266c33ba97c6439e519ff152b4d"
+    },
+    "research/continuation-proof-review/cache/run_cache_probe.py": {
+      "bytes": 14600,
+      "sha256": "d8718507915d8a78bf1bf23aae9856fce532f22105b845336587f965e1430f7e"
+    },
+    "research/continuation-proof-review/cache/Green14CacheBaseline.lean": {
+      "bytes": 396786,
+      "sha256": "ff1796c3c4273fa48230e58eb1d1ba0039312c0cc7c958230279a79e4f107eeb"
+    },
+    "research/continuation-proof-review/cache/Green14CacheCandidate.lean": {
+      "bytes": 397037,
+      "sha256": "ae307385b47337acea927f9a03cee9f0576cbc2707ca4940edae6c57ca314fef"
+    },
+    "research/continuation-proof-review/cache/cache-probe-manifest.json": {
+      "bytes": 947,
+      "sha256": "217c392de783446208da5ec04dea8f4062956d200eac80b2adb999391a7e0792"
+    },
+    "research/continuation-proof-review/cache/cache-guards.lean.txt": {
+      "bytes": 599,
+      "sha256": "8e4061c41f6ceb7b6536b08fa530030febf32a2ba329b9af771bd1e91856287a"
+    }
+  },
+  "reviewed_at_utc": "2026-11-30T07:23:39.959053+00:00"
+}

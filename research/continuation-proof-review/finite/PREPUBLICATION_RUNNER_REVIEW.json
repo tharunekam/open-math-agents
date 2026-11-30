@@ -1,0 +1,71 @@
+{
+  "actual_artifact_audit_still_required": true,
+  "actual_runtime_or_kernel_success_claimed": false,
+  "base_main": "8f25765fb90e6a449159638d3082a1cd62b03583",
+  "checks": {
+    "bounds": "Finite matrix max-parallel2 and job cap60minutes; wrapper subprocess timeout3300seconds; unchanged official import1200s and proof1800s caps remain intact. Bootstrap installer180s, cache600s, bounded curl connection20s/max90s with retries.",
+    "exact_source_copy": "Both hosted candidate copies match the separately reviewed literal proof bytes; manifest reduction/statement fingerprints match original source snapshots. Runtime checks these fingerprints before copying to the canonical proof path and checks the proof hash again after execution.",
+    "honest_status": "Receipt explicitly separates checker_accepted from normal_pr_acceptance; normal_pr_acceptance, parent_conjecture_proved and target_claim_or_lease_created stay false.",
+    "provenance": "Receipt records actual GITHUB_RUN_ID/GITHUB_SHA plus proof, manifest, runner, checker log and verdict fingerprints. Exact immutable run head will be verified after publication; this is a static source review.",
+    "remote_side_effect_scope": "Workflow triggers only the isolated research branch, uses read-only contents permission, pinned action commits and checkout persist-credentials=false. No git push, PR, merge, target claim, lease or CONTROL mutation appears in the reviewed finite path or shared bootstrap.",
+    "runtime_identity": "Bootstrap fetches exact formal-conjectures commit9097e2f90e66d2f6244209cb1c07f7120d17ec53. Finite runner verifies that HEAD, Mathlib HEAD0df444a360eaa60ab8c11dca51a86af692955474 and actual Lean4.33.1/full commit819816b2e0a3bf405af45ae5c7af2491d8f5bee6 before running the checker.",
+    "shared_import_preparation": "Reviewed the updated prepare_imports.py, SHA2560b5162072fa3d3ba358e9b6b853b2f5c6c582d92f2147f2eb6e36c2b8d0ad80a. It clears only generated OMAReductions/OMAStatements compiled-object namespaces after rejecting symlinks, preserving the pinned Lean/Mathlib cache, then copies current source files and checks the exact Green14 parent blob. The finite job uses the unchanged checker own preparation path.",
+    "strict_result_gate": "Requires subprocess exit0 AND accepted verdict, exact file/problem/target/theorem/import, empty errors list, exactly one complete OMA.solution axiom report, and only propext/Classical.choice/Quot.sound with no sorryAx. Exceptions preserve checker_accepted=false and fail the job.",
+    "unchanged_checker": "Runtime verifies exact Git blobs0863c4994bab16c572c45e96c10ce850144e9a47 for tools/check.sh and914bb07844255fbc60d56444be5cb9542ddf0823 for tools/lint.py. The reviewed checker appends its root-qualified exact-target example and named transitive axiom audit."
+  },
+  "essential_blockers": [],
+  "intended_branch": "research/continuation-proof-review-20261130",
+  "live_w07_ownership_unchanged": true,
+  "not_reviewed_here": [
+    "Green14 cache candidate mathematics and run_cache_probe.py, assigned separately to audit_pr15."
+  ],
+  "proof_source_review_sha256": "aee4b67cda3f00c1139088904f4fdbdda3065134c82703782a89d29150a197a6",
+  "reviewed_files": {
+    ".github/workflows/continuation-proof-review.yml": {
+      "bytes": 4080,
+      "git_blob": "1a9e99c104799f54955b9575acc47adb6552f449",
+      "sha256": "8551326dc44bcd68783e6f36ba5b08e2c78d61be3b32bbbcf4aa42097be14d3b"
+    },
+    "research/continuation-proof-review/finite/inputs.json": {
+      "bytes": 2241,
+      "git_blob": "03048eb5b41434f644e78973accd67df4e1c0a3f",
+      "sha256": "8e5a6c6c503c9a841a9efc6f8ba4d23de24c0c66c89101fb8b440b8e1ba98ec4"
+    },
+    "research/continuation-proof-review/prepare_imports.py": {
+      "bytes": 1432,
+      "git_blob": "79f19f6a89fd322235592d01eaf1b7f9381c4554",
+      "sha256": "0b5162072fa3d3ba358e9b6b853b2f5c6c582d92f2147f2eb6e36c2b8d0ad80a"
+    },
+    "research/continuation-proof-review/run_finite.py": {
+      "bytes": 5472,
+      "git_blob": "b63f7e6bb899360eaaa39b5d7a88cbb011f8556c",
+      "sha256": "c13a64e5670147b174565890bf5df35053084eabbb1e0034d92655fdb1e1084b"
+    },
+    "research/continuation-proof-review/setup_runtime.sh": {
+      "bytes": 1169,
+      "git_blob": "a3266824bae09128e5f8b811dc677115355d7c3e",
+      "sha256": "d3d13049562831e9ce1cb8836c291a82e94c2266c33ba97c6439e519ff152b4d"
+    }
+  },
+  "reviewed_proofs": {
+    "oeis-a276825.R1.H1": {
+      "bytes": 13140,
+      "git_blob": "a33eca91bb8a46d095b87cf9fac96df0cdc03cf8",
+      "sha256": "ceed66c316ecdde85c3bee7f6c17236c50c9d8da95a5d2cce80dd411cb2c9541"
+    },
+    "oeis-a387940.R1.H1": {
+      "bytes": 23575,
+      "git_blob": "39e2a801ecd9a2dbf56652545b37291d55844842",
+      "sha256": "1650e9ca73822282b2dde5ec5428e9ad7aee28a52f4abfb814a5d53020b037fa"
+    }
+  },
+  "reviewed_utc": "2026-11-30T07:22:18.144107+00:00",
+  "reviewer": "/root/repo_triage",
+  "schema": "independent-finite-prepublication-runner-review-v1",
+  "unchanged_official_checker_independently_read": {
+    "bytes": 7453,
+    "git_blob": "0863c4994bab16c572c45e96c10ce850144e9a47",
+    "sha256": "566f63c7c34f4541181ffa8a3a7bd2705dd59641b08555f93875abc3300124a6"
+  },
+  "verdict": "pass"
+}
