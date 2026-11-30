@@ -14,14 +14,6 @@
   },
   "events": [
     {
-      "at": "2026-11-30T06:41:07.025593Z",
-      "op": "heartbeat",
-      "revision": 332,
-      "run_id": "w06-complementary-lean-7cf1dcf2-f795-4b3e-bd68-1c5966f2a8e2",
-      "target": null,
-      "worker": "w06"
-    },
-    {
       "at": "2026-11-30T06:42:50Z",
       "op": "heartbeat",
       "revision": 333,
@@ -821,9 +813,17 @@
       "run_id": "w03-continuation-20261130T035409194Z-l2nj6ijz7t",
       "target": null,
       "worker": "w03"
+    },
+    {
+      "at": "2026-11-30T08:09:58Z",
+      "op": "record",
+      "revision": 432,
+      "run_id": "w07-proof-continuation-20261130T0705Z",
+      "target": "Erdos1052.erdos_1052.R2.H1.R3.H2.R2.H1.R1.H2.R3.H1",
+      "worker": "w07"
     }
   ],
-  "revision": 431,
+  "revision": 432,
   "schema_version": 1,
   "targets": {
     "Erdos1013.erdos_1013.parts.ii.R2.H1": {
@@ -1041,14 +1041,27 @@
             "unresolved_sibling": "H4"
           },
           "selected_repository_publication": {
+            "actual_merge_commit": "dd75a673318e811b8a81495ee79cb4fc2021f2cb",
+            "actual_merge_parent": "2359163304f838f08189e7cfdb831b81290dffcf",
+            "base_delta": {
+              "actual_merge_parent": "2359163304f838f08189e7cfdb831b81290dffcf",
+              "added_green14_files": 8,
+              "checked_base": "f897f13b39e7f80ce19f216524d5011b289dadb2",
+              "relevant_dependency_or_checker_changes": 0
+            },
             "base_sha": "f897f13b39e7f80ce19f216524d5011b289dadb2",
             "canonical_branch": "math-fleet/proof/9d97e4e15932a51ab8b57eed44a6cfa3b113100c87e55c838e7abfef191649b2",
             "changed_files": 1,
             "created_at": "2026-11-30T07:57:01Z",
             "head_sha": "3fc58132934cfaa9464c938dab1b3d1539580602",
-            "merged": false,
-            "normal_ci_status": "queued",
-            "normal_ci_verified": false,
+            "main_at_readback": "dd75a673318e811b8a81495ee79cb4fc2021f2cb",
+            "merged": true,
+            "merged_at": "2026-11-30T08:07:56Z",
+            "merged_source_bytes_match": true,
+            "normal_ci_status": "accepted",
+            "normal_ci_verified": true,
+            "normal_independent_review_ref": "https://github.com/tharunekam/open-math-agents/blob/349b88de088035e825f7c8590fcb44224451b195/research/math-fleet/workers/w07/runs/20261130T0705Z/erdos1052-mod3/publication/normal-ci/INDEPENDENT_PR_REVIEW.json",
+            "normal_independent_review_sha256": "a663757f3b5c270cf88013bf670276c8c3f58b58cc0f6eb3ccd24c442af736c6",
             "normal_job_id": 141708886420,
             "normal_run_id": 46377657628,
             "normal_run_url": "https://github.com/tharunekam/open-math-agents/actions/runs/46377657628",
@@ -1064,12 +1077,13 @@
             "proof_path": "proofs/Erdos1052.erdos_1052.R2.H1.R3.H2.R2.H1.R1.H2.R3.H1.lean",
             "proof_sha256": "07100abc275e388dbfdbc3a17aafdb67f7457f58efea046fde6c377abc30e7c7",
             "repository": "tharunekam/open-math-agents",
-            "status": "normal_pr_open"
+            "root_problem_solved": false,
+            "status": "merged"
           }
         },
         "owner": "w07",
         "stage": "official_checked",
-        "updated_at": "2026-11-30T08:01:41Z"
+        "updated_at": "2026-11-30T08:09:58Z"
       }
     },
     "Erdos324.erdos_324.R1.H1": {
@@ -2572,7 +2586,7 @@
       }
     }
   },
-  "updated_at": "2026-11-30T08:09:32.366000Z",
+  "updated_at": "2026-11-30T08:09:58Z",
   "upstream_repository": "tharunekam/open-math-agents",
   "workers": {
     "w01": {
