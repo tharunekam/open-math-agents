@@ -1,0 +1,187 @@
+{
+  "schema_version": 1,
+  "worker": "w02",
+  "reviewer": "runtime_audit",
+  "scope": "read_only_environment_capability_audit",
+  "at_utc": "2026-11-30T00:05:11.119Z",
+  "status": "initial_runtime_missing_at_audit_time; parent_setup_in_progress",
+  "commands": [
+    {
+      "command": "python filesystem/runtime inventory",
+      "exit_code": 0,
+      "tools": {
+        "lean": null,
+        "lake": null,
+        "elan": null,
+        "git": "/usr/local/bin/git",
+        "gh": "/usr/bin/gh",
+        "curl": "/usr/bin/curl",
+        "python3": "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+        "flock": "/usr/bin/flock",
+        "zstd": "/usr/bin/zstd"
+      },
+      "disk_bytes": {
+        "total": 20957446144,
+        "used": 15298129920,
+        "free": 4568797184
+      },
+      "runtime_env": {
+        "CODEX_PRIMARY_RUNTIME_BUNDLE_VERSION": "26.1123.11515",
+        "CODEX_PRIMARY_RUNTIME_ROOT": "/opt/codex/runtimes/codex-primary-runtime"
+      },
+      "directory_entries": {
+        "/opt/codex/runtimes": [
+          "codex-primary-runtime"
+        ],
+        "/opt/codex/downloads": [],
+        "/opt/codex/bin": [
+          "codex",
+          "codex-code-mode-host",
+          "codex-exec-server"
+        ]
+      }
+    },
+    {
+      "command": "rg --files --hidden -g 'lean' -g 'lake' -g 'elan' -g '*.olean' -g 'lean-toolchain' -g 'lake-manifest.json' -g 'runtime.lock' /opt/codex /workspace/scratch/5cdebe249a4b",
+      "exit_code": 1,
+      "stdout": "",
+      "stderr": "",
+      "meaning": "No matching files in these permitted searched roots; not a global filesystem absence claim."
+    }
+  ],
+  "source_observations": {
+    "checker": {
+      "repository": "lefttosolve2/open-math-agents",
+      "commit": "6964e14170378518bcaf9897d5b380033ae1a749",
+      "path": "tools/check.sh",
+      "blob_sha": "0863c4994bab16c572c45e96c10ce850144e9a47",
+      "identical_to_protocol_checker": true,
+      "protocol_checker_commit": "997e250e2ff63427d0b364ed986f2ab40a5562c9",
+      "protocol_checker_blob": "0863c4994bab16c572c45e96c10ce850144e9a47",
+      "requirements": "Catalog pin must equal formal-conjectures HEAD; build imported module; append root-qualified original-statement guard; run Lean and axioms audit; allowed axioms propext, Classical.choice, Quot.sound."
+    },
+    "verification_docs": {
+      "commit": "6964e14170378518bcaf9897d5b380033ae1a749",
+      "path": "VERIFY.md",
+      "blob_sha": "a488d2496a07c866aadc66609a106ba0b5c0c732",
+      "disk_guidance": "about 10 GB"
+    },
+    "formal_conjectures": {
+      "commit": "9097e2f90e66d2f6244209cb1c07f7120d17ec53",
+      "lean_toolchain": "leanprover/lean4:v4.33.1",
+      "toolchain_blob_sha": "a8afa7d1b02d96f0671eba854a8dc4b416beb473",
+      "mathlib_commit": "0df444a360eaa60ab8c11dca51a86af692955474",
+      "manifest_blob_sha": "fae5d498d3f9dc3f6d1efd7c2adc03dd5bb6c8d6"
+    },
+    "current_catalog": {
+      "commit": "6964e14170378518bcaf9897d5b380033ae1a749",
+      "blob_sha": "dfdf3b5d704e110e83e6559721093cfcd7b338d3",
+      "fetch_result": "fetch_file start_line1/end_line18 returned content empty; upstreamCommit not established by this response"
+    }
+  },
+  "verification_performed": {
+    "lean_compilation": false,
+    "official_checker_execution": false,
+    "axiom_audit": false,
+    "original_statement_guard_execution": false,
+    "downloads": false,
+    "runtime_mutations": false,
+    "remote_mutations": false,
+    "network_probe": false
+  },
+  "blockers": [
+    "No usable compiler or built imports found in permitted installed-runtime/workspace search.",
+    "Available disk is below upstream's approximate 10 GB setup guideline and fleet's reported roughly15GB restored runtime."
+  ],
+  "restart_condition": "Provide an accessible pinned runtime and imports with common runtime.lock, or an authorized environment with sufficient space and allowed official dependency download access; recheck live catalog pins before official checking.",
+  "note": "This is capability evidence, not a failed proof verdict. Root may separately perform one permitted connectivity diagnostic.",
+  "reproducible_inventory": {
+    "command": "python review/runtime_inventory.py",
+    "exit_code": 0,
+    "stdout": {
+      "tools": {
+        "lean": null,
+        "lake": null,
+        "elan": null,
+        "git": "/usr/local/bin/git",
+        "gh": "/usr/bin/gh",
+        "curl": "/usr/bin/curl",
+        "python3": "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+        "flock": "/usr/bin/flock",
+        "zstd": "/usr/bin/zstd"
+      },
+      "disk_bytes": {
+        "total": 20957446144,
+        "used": 15299289088,
+        "free": 4567638016
+      },
+      "runtime_env": {
+        "CODEX_PRIMARY_RUNTIME_BUNDLE_VERSION": "26.1123.11515",
+        "CODEX_PRIMARY_RUNTIME_ROOT": "/opt/codex/runtimes/codex-primary-runtime",
+        "CODEX_PRIMARY_RUNTIME_NODE": "/opt/codex/runtimes/codex-primary-runtime/dependencies/node/bin/node",
+        "CODEX_PRIMARY_RUNTIME_NODE_MODULES": "/opt/codex/runtimes/codex-primary-runtime/dependencies/node/node_modules",
+        "CODEX_PRIMARY_RUNTIME_PYTHON": "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3"
+      },
+      "directory_entries": {
+        "/opt/codex/runtimes": [
+          "codex-primary-runtime"
+        ],
+        "/opt/codex/downloads": [],
+        "/opt/codex/bin": [
+          "codex",
+          "codex-code-mode-host",
+          "codex-exec-server"
+        ]
+      },
+      "file_inventory": {
+        "argv": [
+          "rg",
+          "--files",
+          "--hidden",
+          "-g",
+          "lean",
+          "-g",
+          "lake",
+          "-g",
+          "elan",
+          "-g",
+          "*.olean",
+          "-g",
+          "lean-toolchain",
+          "-g",
+          "lake-manifest.json",
+          "-g",
+          "runtime.lock",
+          "/opt/codex",
+          "/workspace/scratch/5cdebe249a4b"
+        ],
+        "exit_code": 1,
+        "stdout": "",
+        "stderr": ""
+      }
+    },
+    "stderr": "",
+    "script_sha256": "5c535bf909d74989d3e961b553124bfffdf45297a3f5ee913773fca09305f6d8"
+  },
+  "checker_source_sha256": "566f63c7c34f4541181ffa8a3a7bd2705dd59641b08555f93875abc3300124a6",
+  "followup": {
+    "reason": "Parent official release HEAD returned HTTP200; assess narrowed installation within available disk.",
+    "report": "review/runtime-minimal-plan.md",
+    "report_sha256": "ca51e4c14d246b12e647d0cd0ba8560a8dcdc51127f24bfa37d39f68aa8668d7",
+    "conclusion": "A targeted-cache interpreter-only setup is source-supported as an untested attempt; exact fit unknown until archive member size inventory. No new compiler or verification executed by this reviewer.",
+    "parent_report": "Parent reports official release SHA256 verified; archive uncompressed size3037354159 bytes; full extraction and pinned Mathlib clone started under exclusive runtime lock. Reviewer did not execute compiler."
+  },
+  "minimal_import_roots": {
+    "hall": [
+      "Mathlib.Combinatorics.Hall.Finite",
+      "Mathlib.Data.Fintype.Prod",
+      "Mathlib.Data.Fintype.Sum"
+    ],
+    "arithmetic": [
+      "Mathlib.Data.Real.Basic",
+      "Mathlib.Tactic.Linarith",
+      "Mathlib.Tactic.Ring"
+    ],
+    "status": "Source-derived; requires actual compilation."
+  }
+}

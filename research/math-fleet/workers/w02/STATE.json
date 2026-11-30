@@ -1,10 +1,19 @@
 {
   "schema_version": 1,
   "worker_id": "w02",
-  "updated_at": "2026-11-29T23:57:40Z",
-  "status": "research_helper_checkpoint",
-  "active_run": null,
-  "active_target": null,
+  "updated_at": "2026-11-30T00:10:26.335427+00:00",
+  "status": "verifying_existing_helpers",
+  "active_run": {
+    "worker": "w02",
+    "run_id": "w02-manual-c43c814f-9d63-40de-938f-d34344bc5c27",
+    "worker_generation": 2,
+    "target": "Erdos743.erdos_743.variants.almost_linear_degree.R2.H1.R1.H2",
+    "target_generation": 1,
+    "purpose": "existing_helper_verification_and_pending_pr_tracking",
+    "worker_acquisition_commit": "91736181d8cc2f0a4ffe4733c8d12be54c78c446",
+    "target_acquisition_commit": "2e088b5c2d55551c50de8ca3e3aacbad0f84cdfb"
+  },
+  "active_target": "Erdos743.erdos_743.variants.almost_linear_degree.R2.H1.R1.H2",
   "control_branch": "research/math-fleet-control",
   "research_branch": "research/math-fleet/w02",
   "seed": {
@@ -28,7 +37,7 @@
     "new_submissions": 0,
     "stage": "research",
     "artifact_kind": "helper",
-    "scope": "uncompiled capacity-one Hall factor draft and exact-head schedule interface audit",
+    "scope": "independent full-Hall source review; actual pinned Lean setup and helper compilation in progress",
     "proof_sha256": "b27515408c426e64c6c38e7404bb432bc3291d1b58e40c49241399413e9dacf7",
     "proof_git_blob": "e5cc5111ef09096a3b8351c7c6f23cab463b1107",
     "pending_pr": 112729,
@@ -38,15 +47,16 @@
     "pending_pr_status": "pending",
     "kernel_check": "not_run",
     "official_check": "not_run",
-    "independent_review": "not_obtained",
-    "run_lease_generation": 1,
-    "lease_acquisition_commit": "23020196dbb90e634db47c5de71f09abe438bb7b",
+    "independent_review": "source_review_received_for_original_hashes; no kernel verdict yet",
+    "run_lease_generation": 2,
+    "lease_acquisition_commit": "91736181d8cc2f0a4ffe4733c8d12be54c78c446",
     "live_availability": "occupied_pending_exact_proof"
   },
-  "next_action": "Compile FactorCutArithmetic and HallFactorDraft under pinned runtime lock, audit axioms and request w10 exact-hash review. Keep as helper while #112729 remains pending; audit eligible owned alternative exact targets. For factor fallback, decompose regular factor and adapt LeafSchedule.allocate's fixed choices to arbitrary legal finite subpool; never duplicate pending H2.",
+  "next_action": "Finish actual Hall and arithmetic helper compilation with unchanged statements and pinned narrow imports; keep full seed excluded while PR112729 remains open. Preserve exact hashes, independent re-review, errors, guards and axiom logs. No eligible alternative certified in bounded live audit.",
   "external_claim_held": false,
   "artifacts": [
     "research/math-fleet/workers/w02/runs/20261129T235306Z/HallFactorDraft.lean",
     "research/math-fleet/workers/w02/runs/20261129T235306Z/REVIEW.md"
-  ]
+  ],
+  "current_run_path": "research/math-fleet/workers/w02/runs/20261130T000458Z"
 }
