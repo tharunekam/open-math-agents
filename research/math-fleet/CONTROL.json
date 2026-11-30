@@ -11,14 +11,6 @@
   },
   "events": [
     {
-      "at": "2026-11-30T05:06:15.037561Z",
-      "op": "take",
-      "revision": 198,
-      "run_id": "w08-continue-solve-e6371607-9797-40fa-9bd8-c73fe52e2b8c",
-      "target": "VizingConjecture.vizing_conjecture.R2.H1",
-      "worker": "w08"
-    },
-    {
       "at": "2026-11-30T05:06:21.348827Z",
       "op": "record",
       "revision": 199,
@@ -809,9 +801,17 @@
       "run_id": "w01-exact-finite-20261130T0520Z",
       "target": "Erdos324.erdos_324.R1.H1",
       "worker": "w01"
+    },
+    {
+      "at": "2026-11-30T06:06:53Z",
+      "op": "take",
+      "revision": 298,
+      "run_id": "w01-exact-finite-20261130T0520Z",
+      "target": "oeis-a338686.R1.H1",
+      "worker": "w01"
     }
   ],
-  "revision": 297,
+  "revision": 298,
   "schema_version": 1,
   "targets": {
     "Erdos1013.erdos_1013.parts.ii.R2.H1": {
@@ -1657,8 +1657,17 @@
       }
     },
     "oeis-a338686.R1.H1": {
-      "generation": 2,
-      "lease": null,
+      "generation": 3,
+      "lease": {
+        "expires_at": "2026-11-30T07:36:53Z",
+        "heartbeat_at": "2026-11-30T06:06:53Z",
+        "run_id": "w01-exact-finite-20261130T0520Z",
+        "started_at": "2026-11-30T05:18:24Z",
+        "target": "oeis-a338686.R1.H1",
+        "target_generation": 3,
+        "worker": "w01",
+        "worker_generation": 7
+      },
       "publish_intent": null,
       "record": {
         "evidence": {
@@ -2045,17 +2054,17 @@
       }
     }
   },
-  "updated_at": "2026-11-30T06:06:47Z",
+  "updated_at": "2026-11-30T06:06:53Z",
   "upstream_repository": "lefttosolve2/open-math-agents",
   "workers": {
     "w01": {
       "generation": 7,
       "lease": {
-        "expires_at": "2026-11-30T07:32:07Z",
-        "heartbeat_at": "2026-11-30T06:02:07Z",
+        "expires_at": "2026-11-30T07:36:53Z",
+        "heartbeat_at": "2026-11-30T06:06:53Z",
         "run_id": "w01-exact-finite-20261130T0520Z",
         "started_at": "2026-11-30T05:18:24Z",
-        "target": null,
+        "target": "oeis-a338686.R1.H1",
         "worker_generation": 7
       }
     },
