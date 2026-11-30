@@ -11,14 +11,6 @@
   },
   "events": [
     {
-      "at": "2026-11-30T05:20:35Z",
-      "op": "take",
-      "revision": 215,
-      "run_id": "w01-exact-finite-20261130T0520Z",
-      "target": "oeis-a350012.R1.H1",
-      "worker": "w01"
-    },
-    {
       "at": "2026-11-30T05:20:51Z",
       "op": "heartbeat",
       "revision": 216,
@@ -809,9 +801,17 @@
       "run_id": "w01-exact-finite-20261130T0520Z",
       "target": "Erdos324.erdos_324.R1.H1",
       "worker": "w01"
+    },
+    {
+      "at": "2026-11-30T06:19:58Z",
+      "op": "record",
+      "revision": 315,
+      "run_id": "w01-exact-finite-20261130T0520Z",
+      "target": "Erdos324.erdos_324.R1.H1",
+      "worker": "w01"
     }
   ],
-  "revision": 314,
+  "revision": 315,
   "schema_version": 1,
   "targets": {
     "Erdos1013.erdos_1013.parts.ii.R2.H1": {
@@ -1008,11 +1008,21 @@
           "scope": "Unbounded conditional polynomial synthesis and whole-pair order symmetry. Existence of coefficient data H2 and parent Erdős324 remain open.",
           "selected_repository_publication": {
             "head_sha": "c8571dd830377502b33f4ef54238e943112ef16e",
+            "merge": {
+              "head_sha": "c8571dd830377502b33f4ef54238e943112ef16e",
+              "merge_api_attempted_by_this_run": true,
+              "merge_commit_sha": "5f6ad4f06bff89441b747a758069a716ffaac40e",
+              "merged": true,
+              "merged_at": "2026-11-30T06:19:55Z",
+              "merged_proof_blob": "e6b5e815b2f41e1cf294c809c8a3bbceef705031",
+              "pr_url": "https://github.com/tharunekam/open-math-agents/pull/25",
+              "proof_sha256": "ac8eddae3dbe0885e0a71ffdb2909472d2433ed4b24a0434b7ea39a5b7aa4120"
+            },
             "merge_intent": {
               "expected_head_sha": "c8571dd830377502b33f4ef54238e943112ef16e",
               "method": "squash",
               "policy": "Exact normal acceptance independently reviewed; current checked base and unchanged policy; no hold or review request.",
-              "status": "prepared"
+              "status": "confirmed"
             },
             "note": "Normal PR check must bind this distinct clean head; prepublication source remains 9e41b93757e628026f24341f251f7c466f8ae830",
             "official_ci": {
@@ -1030,12 +1040,12 @@
             "pr_url": "https://github.com/tharunekam/open-math-agents/pull/25",
             "proof_sha256": "ac8eddae3dbe0885e0a71ffdb2909472d2433ed4b24a0434b7ea39a5b7aa4120",
             "repository": "tharunekam/open-math-agents",
-            "status": "normal_ci_accepted"
+            "status": "merged"
           }
         },
         "owner": "w01",
         "stage": "official_checked",
-        "updated_at": "2026-11-30T06:19:45Z"
+        "updated_at": "2026-11-30T06:19:58Z"
       }
     },
     "Erdos743.erdos_743.variants.almost_linear_degree.R2.H1.R1.H2": {
@@ -2123,7 +2133,7 @@
       }
     }
   },
-  "updated_at": "2026-11-30T06:19:45Z",
+  "updated_at": "2026-11-30T06:19:58Z",
   "upstream_repository": "lefttosolve2/open-math-agents",
   "workers": {
     "w01": {
