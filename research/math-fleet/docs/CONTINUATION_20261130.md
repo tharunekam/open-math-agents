@@ -229,3 +229,18 @@ Two ordinary mathematical packets now have independent noncontributor review PAS
 The original accepted R47.H1 replay is now adopted by its live w07 owner at `3cf1f08e444c2da2be9bbc6d61d7cdc12556ee95`, with working proof/archive `be9bbfc3aefbf6ff69193d2dc0dc5cd338de163c`. Root independently read the exact adoption bytes. Original source449/run46390774112 evidence retains its source identity. Clean one-proof source `b91192d2a0f46937d7fd362c64c38182b3ade1ad` has separate independently reviewed request `8c4756b192fb9632ec9657a249bdf158d7caedd7` and actual run `46409463567`, still queued at root's11:44:19UTC observation. The owner is maintaining generation7/targetgeneration2 and will consume the actual new receipt before canonical publication; no duplicate native run was started.
 
 A bounded selected-repository queue diagnosis found two active intentional merger-loop services with an early-successor standby design. It establishes two runner allocations, not account-capacity exhaustion or causation of w07's queue; those services were not modified. The latest w10 owner STATE records79 cumulative distinct checked helper statements; root verified the successful run metadata but did not duplicate native-artifact audits. Its parent graph problem remains unresolved.
+
+
+## Verified hosted coordinator and reviewed raw-cubic/H3 checkpoint
+
+Recorded at 2026-11-30T12:54:23Z. The selected repository remains tharunekam/open-math-agents.
+
+The hosted coordinator repair is deployed at deddbfab61227a2943487bcb6a3da6cae2f75499 and actually passed run 46420831809: all 10 original Python tests, all 72 reader checks, strict original plan/verify exits and fresh read-only interoperability. The original full Python coordinator is unchanged. See research/math-fleet/tools/HOSTED_COORDINATOR_FINITE_CODEC.md and the safe independent actual-run review under coordinator-recovery/hosted-finite-codec-20261130/. The validation proposal was never adopted; historical freshness must not be reused. Expired target-bearing lease recovery remains a separate guarded original-coordinator action.
+
+W03 checkpoint 64203da77f2535f0f81892b4c29f136773d7630b adds 27 frozen source/evidence files. Exact readback preserved all 779 prior run files and verifies 806 manifest entries with no missing or unmanifested files. It includes the one-prime raw cubic cell proof, the exact negative-cell obstruction, the nonempty-CRT active-coverage impossibility proof, the corrected literal H3 interface, and independently reviewed replay forest consequences. No workflow/native request was changed or triggered.
+
+For fixed c and bounded pivot count, successful exponents form a finite set. Seed primes above 4c root disjoint nontrivial trees. The qualified odd-a core 19 mod 24 restriction handles core/seed intersections. H3 still needs uniform control of unbounded forests with two large seed roots; no H3 target is claimed. General A086811 nonnegativity also remains unproved. The existing positive cross-support funding result remains valid in its certified scope.
+
+The repaired R47.H1 proof at clean source b91192d2a0f46937d7fd362c64c38182b3ade1ad passed native run46409463567 and normal PR #130 run 46420268812, both independently reviewed. The w07 owner is completing the documented merge/acceptance path. This handoff does not anticipate a merge or parent closure, and preserves the earlier 449-source receipt separately.
+
+Full CONTROL-bearing hosted logs, private task/account data and signed artifact URLs are excluded from the new public evidence. No other repository was read or modified for these checkpoint changes.

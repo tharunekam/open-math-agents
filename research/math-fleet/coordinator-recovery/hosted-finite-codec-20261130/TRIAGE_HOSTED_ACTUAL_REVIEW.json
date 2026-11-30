@@ -1,0 +1,128 @@
+{
+  "status": "PASS_ACTUAL_HOSTED_ORIGINAL_PYTHON_AND_FINITE_CODEC",
+  "repository": "tharunekam/open-math-agents",
+  "run": {
+    "id": 46420831809,
+    "name": "Read-only coordinator plan 8",
+    "head_sha": "deddbfab61227a2943487bcb6a3da6cae2f75499",
+    "head_branch": "research/math-fleet-coordinator-host",
+    "path": ".github/workflows/math-fleet-coordinator-plan.yml",
+    "event": "push",
+    "status": "completed",
+    "conclusion": "success",
+    "run_attempt": 1,
+    "created_at": "2026-11-30T12:40:06Z",
+    "updated_at": "2026-11-30T12:40:19Z",
+    "html_url": "https://github.com/tharunekam/open-math-agents/actions/runs/46420831809"
+  },
+  "job": {
+    "id": 141855259409,
+    "name": "plan",
+    "status": "completed",
+    "conclusion": "success",
+    "run_id": 46420831809,
+    "logs_url": null,
+    "steps": [
+      {
+        "name": "Set up job",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 1
+      },
+      {
+        "name": "Verify sources, test the adapter, and run the original planner",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 2
+      },
+      {
+        "name": "Complete job",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 3
+      }
+    ]
+  },
+  "log": {
+    "sha256": "6fb6d70c11b7591d452d394c0e4b02fee4929aa7205cf96f5de178a010b18d5c",
+    "utf8_bytes": 920480,
+    "control_frames_not_exported": true
+  },
+  "original_python_tests": {
+    "count": 10,
+    "result": "OK",
+    "observed_line": "Ran 10 tests in 0.855s"
+  },
+  "reader_tests": {
+    "count": 72,
+    "passed": 72,
+    "failures": []
+  },
+  "sources": [
+    {
+      "commit": "deddbfab61227a2943487bcb6a3da6cae2f75499",
+      "git_blob": "f6fb5e8bd97870bb1d41b7c90a10b9250ccebf56",
+      "path": "research/math-fleet/hosted-coordinator/plan.py",
+      "sha256": "b752b4df21655dfa12434da665712a8558d04b2f5b85686cbe98509bdaea908c"
+    },
+    {
+      "commit": "deddbfab61227a2943487bcb6a3da6cae2f75499",
+      "git_blob": "e6ec7a48d7c8b54efcd1cce8b490544d11addf34",
+      "path": "research/math-fleet/hosted-coordinator/test_plan.py",
+      "sha256": "90f2b68ae4335ecc49c7967cdeb3b7fa9e73335ca3a35a96c01fec9b60164c73"
+    },
+    {
+      "commit": "deddbfab61227a2943487bcb6a3da6cae2f75499",
+      "git_blob": "982a64c88b322ff136d0a92283a995b1e8d6b52b",
+      "path": "research/math-fleet/hosted-coordinator/read_receipt.js",
+      "sha256": "fe08e3eae5d537706e800170a18a8ebc7084ec6f6ed7b95624ec2e66c07b112d"
+    },
+    {
+      "commit": "deddbfab61227a2943487bcb6a3da6cae2f75499",
+      "git_blob": "84de6f073b8e7d8cc6c723db24a7fae652bcb8c4",
+      "path": "research/math-fleet/hosted-coordinator/test_read_receipt.js",
+      "sha256": "f3f820a0ca2aadf1ba2acfb6ef38fbdc8349406deed681727cdd08bfe519187b"
+    },
+    {
+      "commit": "deddbfab61227a2943487bcb6a3da6cae2f75499",
+      "git_blob": "142f15644ae431fe8d180a00d099c257a458d40b",
+      "path": "research/math-fleet/hosted-coordinator/request.json",
+      "sha256": "48456f3a03543c2182818980bfd9d132c1381c115b5b633486397dbad00dec46"
+    }
+  ],
+  "receipt": {
+    "sha256": "c42bc75451668115f4e12183821c15d8719318fcc41c8ece8614c5a67b7dca75",
+    "original_exit_codes": {
+      "plan": 0,
+      "verify-proposal": 0
+    },
+    "generated_at": "2026-11-30T12:40:16.161414Z",
+    "completed_at": "2026-11-30T12:40:17.503823Z",
+    "observed_interop_log_timestamp": "2026-11-30T12:40:18.1233544Z",
+    "request_sha256": "48456f3a03543c2182818980bfd9d132c1381c115b5b633486397dbad00dec46",
+    "original_coordinator_sha256": "d21d46667e89f98fc6fae5f2087e22f2c9a054f23297db30f096148efe0a1af0",
+    "control_sha256": "7ab030c9e90683ce944b01929582170875ea55f825207422c1ceafd522c1e92b",
+    "control_blob_sha": "5203c76b7d1188c21e5f3a8a4210bfb7612b5586",
+    "control_head_sha": "74865b3f2953b1e20ed9c3c02bf98a6e3afb0a05",
+    "snapshot_still_current_at_completion": true,
+    "action_operation": "heartbeat",
+    "target_is_null": true,
+    "worker": "w03",
+    "outcome": "planned",
+    "changed": true,
+    "independently_reverified_for_recorded_snapshot": true,
+    "remote_write_performed": false,
+    "requires_remote_cas_and_readback": true
+  },
+  "actual_interop": {
+    "sha256": "c42bc75451668115f4e12183821c15d8719318fcc41c8ece8614c5a67b7dca75",
+    "outcome": "planned",
+    "changed": true,
+    "freshness_verified": true,
+    "remote_write_performed": false
+  },
+  "freshness_scope": "Verified at the actual interoperability log timestamp; historical evidence does not authorize adoption now.",
+  "reviewer_remote_mutations": false,
+  "reviewer_hosted_reruns": 0
+}
+
