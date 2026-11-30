@@ -12,7 +12,8 @@ The exact H1 in the pinned reduction is false at u=1, now verified by Lean 4.33.
 
 - `A235334Normalization.lean` gives the exact quartic parameter with u>=2 from the parent hypotheses. The root-qualified guard, compiler exit 0 and three allowed axioms are recorded in `NORMALIZATION-VERIFIED.json`.
 - `A235334CorrectedReduction.lean` checks the corrected H1 domain u>=2, unchanged H2, and the exact conditional reduction to the original parent. The corrected pure source remains `corrected-reduction.lean`; `CORRECTED-REDUCTION-VERIFIED.json` binds the compiled guarded source and its real CI verdict.
-- These results establish the normalization and repair the conditional reduction. General corrected H1, H2 and the parent theorem still need proofs. No canonical reduction edit or disproof submission has been made.
+- `A235334Squarefree.lean` proves that every positive n satisfying P(n) is squarefree, without any restriction on n or its prime factors. The source and its independent imported type/axiom guard both passed in run46364701608. `SQUAREFREE-VERIFIED.json` records the exact evidence; `A235334-squarefree.md` explains the proof.
+- These results establish squarefreeness and the normalization and repair the conditional reduction. General corrected H1, H2 and the parent theorem still need proofs. No canonical reduction edit or disproof submission has been made.
 
 ## Ordinary proved results
 
@@ -24,6 +25,7 @@ The exact H1 in the pinned reduction is false at u=1, now verified by Lean 4.33.
 | A235334-three-times-prime-power.md | Corrected H1 holds for every u=3*p^e. |
 | A235334-multiples-of-three.md | Every P(n) with n>3 has n=324*v^4-1 and is squarefree; exactly one prime divisor is 3 mod4 and the others are 1 mod8. The quartic step is Cassels's published 1985 Lemma1.1, explicitly cited in the proof. |
 | A235334-three-adic-larger-factor.md | For u=3^e*k with 3 not dividing k and T=3^(2e), the prime factors of Q have exactly one of two explicit residue profiles modulo 3T. Composite Q forces k^2 >= 20T-11 for odd u, or >= 26T-14 for even u. |
+| A235334-global-three-adic-pattern.md | Every nontrivial candidate has exactly one or three prime divisors 2 mod3, with explicit common-level residues and allocation between A and Q. This is an independently reviewed ordinary theorem; general primality remains open. |
 | A235334-inert-part-bound.md | A restricted H2 criterion for u=d*k when the odd primes in d are 3 mod4; it permits arbitrary primes in k and does not assume A prime. |
 
 Each proof has an independent mathematical review preserved here. The results in the table are ordinary mathematical proofs with no Lean or official acceptance claim. The separate H1 refutation above is kernel verified. General corrected H1, H2 and the catalog parent remain unresolved.

@@ -1,0 +1,24 @@
+{
+  "first_attempt_log_sha256": "697f2f29755524941faf1e6b0e3c4750a130ac384c5cda92d559539f17604468",
+  "new_kernel_result_at_review": "pending",
+  "old_code": "  \u00b7 interval_cases n <;> first | omega | decide",
+  "only_mathematical_change": "Explicitly derive the three possible positive n with omega, substitute each, and use squarefree_one or Prime.squarefree of the corresponding prime. Full declared type, large-n proof, all helper proofs and both guards remain byte-identical.",
+  "original_commit": "f7302ed8622a53e14c800c493896527297e1c6db",
+  "previous_result": "source compile exited 1 with three errors on Squarefree 1, 2 and 3; decidability got stuck at Nat.minSqFac in each. Its recovery used sorryAx and was correctly rejected.",
+  "previous_source_sha256": "c304db528bec2a2d9bd7beab5d56ca9f5bf4d4568fa5b9bfa204e730165e06af",
+  "repair_static_review": "pass",
+  "replacement": "  \u00b7 have hcases : n = 1 \u2228 n = 2 \u2228 n = 3 := by omega\n    rcases hcases with h | h | h <;> subst n\n    \u00b7 exact squarefree_one\n    \u00b7 exact Nat.prime_two.prime.squarefree\n    \u00b7 exact Nat.prime_three.prime.squarefree",
+  "runner_and_workflow": {
+    "number/run_squarefree_check.py": {
+      "prior_sha256_recovered_by_reversing_only_source_hash_pin": "d3960a124f3ec7c58a1f2d5fbde24ba5a13a7d8ebbcd5332fa0ac2fbd2171c74",
+      "sha256": "acb4bbf99095e8d12775207d28f5b1f01a1cfd50b4c649153b1ff361c662feee"
+    },
+    "squarefree-workflow.yml": {
+      "prior_sha256_recovered_by_reversing_only_source_hash_pin": "9e4dfb7304973b706661e14250de49b3d66adba7dbc0fb3a669a3e47479ea316",
+      "sha256": "e7ff5182a7768ff411f614794f8aa021b36376e77d25d93d82760e9eb9ecee96"
+    }
+  },
+  "scope": "static independent review of squarefree repair, source and isolated workflow",
+  "source_bytes": 6895,
+  "source_sha256": "acadb03dbd7da7e7e2f93dc7997837559b7329001603c27a7d0d3fcc70feb32c"
+}

@@ -1,0 +1,391 @@
+name: W04 Green14 full kernel proof
+on:
+  push:
+    branches: [proof-diagnostics/green14-h1-a1c993a9]
+permissions:
+  contents: read
+  actions: read
+concurrency:
+  group: w04-green14-full-kernel-proof
+  cancel-in-progress: false
+jobs:
+  foundation:
+    timeout-minutes: 20
+    runs-on: ubuntu-latest
+    env:
+      ELAN_HOME: /mnt/oma/elan
+      OMA_FC: /mnt/oma/fc
+      FILE: proofs/Green14.W_3_15.R1.H1.R1.H2.R1.H2.R1.H1.lean
+      PYTHONUNBUFFERED: 1
+
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 1
+          sparse-checkout: |
+            tools
+            data
+            reductions
+            statements
+      - name: Confirm exact source and unchanged checker
+        run: |
+          set -euo pipefail
+          mkdir -p proofs
+          git show "HEAD:$FILE" > "$FILE"
+          test "$(git hash-object tools/check.sh)" = 0863c4994bab16c572c45e96c10ce850144e9a47
+          test "$(git hash-object "$FILE")" = ebea32ba950d155e4f74a3e5113e8d3d939b824e
+          sha256sum "$FILE" tools/check.sh
+          python3 -I tools/lint.py "$FILE" data/catalog.json
+      - name: Pinned formal-conjectures
+        id: fc
+        run: |
+          set -euo pipefail
+          sudo mkdir -p /mnt/oma && sudo chown "$(id -u):$(id -g)" /mnt/oma
+          PIN=$(python3 -I -c 'import json;print(json.load(open("data/catalog.json"))["meta"]["upstreamCommit"])')
+          echo "commit=$PIN" >> "$GITHUB_OUTPUT"
+          git init -q "$OMA_FC"
+          cd "$OMA_FC"
+          git remote add origin https://github.com/google-deepmind/formal-conjectures
+          git fetch -q --depth 1 origin "$PIN"
+          git checkout -q FETCH_HEAD
+      - uses: actions/cache/restore@v4
+        id: cache
+        with:
+          path: |
+            /mnt/oma/elan
+            /mnt/oma/fc/.lake
+          key: w04-green14-diagnostic-base1802130-v1-${{ steps.fc.outputs.commit }}
+      - name: Lean toolchain and Mathlib cache
+        env:
+          HIT: ${{ steps.cache.outputs.cache-hit }}
+        run: |
+          set -euo pipefail
+          echo "$ELAN_HOME/bin" >> "$GITHUB_PATH"
+          if [ "$HIT" = true ]; then exit 0; fi
+          retry() { for i in 1 2 3 4; do "$@" && return 0; sleep $((i * 20)); done; return 1; }
+          if [ ! -x "$ELAN_HOME/bin/lake" ]; then
+            retry curl -sSfL --retry 3 https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh -o /tmp/elan-init.sh
+            retry sh /tmp/elan-init.sh -y --default-toolchain none
+          fi
+          cd "$OMA_FC"
+          retry "$ELAN_HOME/bin/lake" exe cache get
+      - name: Prepare pinned import sources and verified orchestrators
+        run: |
+          set -euo pipefail
+          BASE=research/math-fleet/workers/w04/diagnostics
+          mkdir -p "$BASE"
+          git show "HEAD:$BASE/run_kernel_batch.py" > "$BASE/run_kernel_batch.py"
+          git show "HEAD:$BASE/foundation.py" > "$BASE/foundation.py"
+          test "$(sha256sum "$BASE/run_kernel_batch.py" | cut -d ' ' -f1)" = 188f01ef6bb19ba659912509235b7eab0a3ccc06b0395a94acc628c520f8b4e4
+          test "$(sha256sum "$BASE/foundation.py" | cut -d ' ' -f1)" = d283f2ef2c400204628d401e06ad5a5efa5c20a9e05374610c077ce2c5b00c9a
+          python3 - <<'PYCODE'
+          import os,re,shutil
+          from pathlib import Path
+          dst=Path(os.environ['OMA_FC'])
+          for folder,lib,prefix in [('reductions','OMAReductions','R_'),('statements','OMAStatements','S_')]:
+              (dst/lib).mkdir(exist_ok=True)
+              for source in sorted(Path(folder).glob('*.lean')):
+                  module=prefix+re.sub(r'[^A-Za-z0-9]','_',source.stem)+'.lean'
+                  shutil.copyfile(source,dst/lib/module)
+              lake=dst/'lakefile.toml'
+              text=lake.read_text()
+              if 'name = "'+lib+'"' not in text:
+                  with lake.open('a') as f:
+                      f.write('\n[[lean_lib]]\nname = "'+lib+'"\nglobs = ["'+lib+'.+"]\n')
+          PYCODE
+          cd "$OMA_FC"
+          timeout 1200 lake build OMAReductions.R_Green14_W_3_15_R1_H1_R1_H2_R1_H2_R1
+
+      - uses: actions/download-artifact@v4
+        with:
+          artifact-ids: '15350014270'
+          merge-multiple: true
+          run-id: 46360528950
+          github-token: ${{ github.token }}
+          repository: tharunekam/open-math-agents
+          path: /mnt/oma/pilot-input
+      - name: Rebuild and audit the exact Common module from source
+        run: |
+          set -euo pipefail
+          BASE=research/math-fleet/workers/w04/diagnostics
+          python3 "$BASE/foundation.py" build --project "$OMA_FC" --bundle /mnt/oma/pilot-input --runner "$BASE/run_kernel_batch.py"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: green14-kernel-foundation
+          include-hidden-files: true
+          if-no-files-found: error
+          path: |
+            /mnt/oma/fc/Green15H1
+            /mnt/oma/fc/manifest.json
+            /mnt/oma/fc/.lake/build/lib/lean/Green15H1
+            /mnt/oma/fc/foundation.json
+            /mnt/oma/fc/foundation-logs
+            /mnt/oma/fc/Green15FoundationGuard.lean
+      - uses: actions/upload-artifact@v4
+        if: failure()
+        with:
+          name: green14-foundation-failure
+          path: /mnt/oma/fc/foundation-logs
+  verify:
+    needs: foundation
+    timeout-minutes: 60
+    strategy:
+      fail-fast: false
+      max-parallel: 8
+      matrix:
+        include:
+          - batch: 0
+            tag: "00"
+          - batch: 1
+            tag: "01"
+          - batch: 2
+            tag: "02"
+          - batch: 3
+            tag: "03"
+          - batch: 4
+            tag: "04"
+          - batch: 5
+            tag: "05"
+          - batch: 6
+            tag: "06"
+          - batch: 7
+            tag: "07"
+          - batch: 8
+            tag: "08"
+          - batch: 9
+            tag: "09"
+          - batch: 10
+            tag: "10"
+          - batch: 11
+            tag: "11"
+          - batch: 12
+            tag: "12"
+          - batch: 13
+            tag: "13"
+          - batch: 14
+            tag: "14"
+          - batch: 15
+            tag: "15"
+    runs-on: ubuntu-latest
+    env:
+      ELAN_HOME: /mnt/oma/elan
+      OMA_FC: /mnt/oma/fc
+      FILE: proofs/Green14.W_3_15.R1.H1.R1.H2.R1.H2.R1.H1.lean
+      PYTHONUNBUFFERED: 1
+
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 1
+          sparse-checkout: |
+            tools
+            data
+            reductions
+            statements
+      - name: Confirm exact source and unchanged checker
+        run: |
+          set -euo pipefail
+          mkdir -p proofs
+          git show "HEAD:$FILE" > "$FILE"
+          test "$(git hash-object tools/check.sh)" = 0863c4994bab16c572c45e96c10ce850144e9a47
+          test "$(git hash-object "$FILE")" = ebea32ba950d155e4f74a3e5113e8d3d939b824e
+          sha256sum "$FILE" tools/check.sh
+          python3 -I tools/lint.py "$FILE" data/catalog.json
+      - name: Pinned formal-conjectures
+        id: fc
+        run: |
+          set -euo pipefail
+          sudo mkdir -p /mnt/oma && sudo chown "$(id -u):$(id -g)" /mnt/oma
+          PIN=$(python3 -I -c 'import json;print(json.load(open("data/catalog.json"))["meta"]["upstreamCommit"])')
+          echo "commit=$PIN" >> "$GITHUB_OUTPUT"
+          git init -q "$OMA_FC"
+          cd "$OMA_FC"
+          git remote add origin https://github.com/google-deepmind/formal-conjectures
+          git fetch -q --depth 1 origin "$PIN"
+          git checkout -q FETCH_HEAD
+      - uses: actions/cache/restore@v4
+        id: cache
+        with:
+          path: |
+            /mnt/oma/elan
+            /mnt/oma/fc/.lake
+          key: w04-green14-diagnostic-base1802130-v1-${{ steps.fc.outputs.commit }}
+      - name: Lean toolchain and Mathlib cache
+        env:
+          HIT: ${{ steps.cache.outputs.cache-hit }}
+        run: |
+          set -euo pipefail
+          echo "$ELAN_HOME/bin" >> "$GITHUB_PATH"
+          if [ "$HIT" = true ]; then exit 0; fi
+          retry() { for i in 1 2 3 4; do "$@" && return 0; sleep $((i * 20)); done; return 1; }
+          if [ ! -x "$ELAN_HOME/bin/lake" ]; then
+            retry curl -sSfL --retry 3 https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh -o /tmp/elan-init.sh
+            retry sh /tmp/elan-init.sh -y --default-toolchain none
+          fi
+          cd "$OMA_FC"
+          retry "$ELAN_HOME/bin/lake" exe cache get
+      - name: Prepare pinned import sources and verified orchestrators
+        run: |
+          set -euo pipefail
+          BASE=research/math-fleet/workers/w04/diagnostics
+          mkdir -p "$BASE"
+          git show "HEAD:$BASE/run_kernel_batch.py" > "$BASE/run_kernel_batch.py"
+          git show "HEAD:$BASE/foundation.py" > "$BASE/foundation.py"
+          test "$(sha256sum "$BASE/run_kernel_batch.py" | cut -d ' ' -f1)" = 188f01ef6bb19ba659912509235b7eab0a3ccc06b0395a94acc628c520f8b4e4
+          test "$(sha256sum "$BASE/foundation.py" | cut -d ' ' -f1)" = d283f2ef2c400204628d401e06ad5a5efa5c20a9e05374610c077ce2c5b00c9a
+          python3 - <<'PYCODE'
+          import os,re,shutil
+          from pathlib import Path
+          dst=Path(os.environ['OMA_FC'])
+          for folder,lib,prefix in [('reductions','OMAReductions','R_'),('statements','OMAStatements','S_')]:
+              (dst/lib).mkdir(exist_ok=True)
+              for source in sorted(Path(folder).glob('*.lean')):
+                  module=prefix+re.sub(r'[^A-Za-z0-9]','_',source.stem)+'.lean'
+                  shutil.copyfile(source,dst/lib/module)
+              lake=dst/'lakefile.toml'
+              text=lake.read_text()
+              if 'name = "'+lib+'"' not in text:
+                  with lake.open('a') as f:
+                      f.write('\n[[lean_lib]]\nname = "'+lib+'"\nglobs = ["'+lib+'.+"]\n')
+          PYCODE
+          cd "$OMA_FC"
+          timeout 1200 lake build OMAReductions.R_Green14_W_3_15_R1_H1_R1_H2_R1_H2_R1
+
+      - uses: actions/download-artifact@v4
+        with:
+          name: green14-kernel-foundation
+          path: /mnt/oma/foundation-input
+      - name: Authenticate the current-run foundation and install it
+        run: |
+          set -euo pipefail
+          BASE=research/math-fleet/workers/w04/diagnostics
+          python3 "$BASE/foundation.py" install --project "$OMA_FC" --bundle /mnt/oma/foundation-input --runner "$BASE/run_kernel_batch.py"
+
+      - name: Kernel-check every terminal assigned to this batch
+        env:
+          BATCH: ${{ matrix.batch }}
+        run: |
+          set -euo pipefail
+          BASE=research/math-fleet/workers/w04/diagnostics
+          python3 "$BASE/run_kernel_batch.py" batch --project "$OMA_FC" --output /mnt/oma/verified-batch --batch "$BATCH" --run-head "$GITHUB_SHA" --run-id "$GITHUB_RUN_ID" --pilot-run 46360528950 --pilot-head cf6e3f21a82369208117061cfe3a7ad8d17f8131
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: batch-${{ matrix.tag }}
+          overwrite: true
+          if-no-files-found: warn
+          path: /mnt/oma/verified-batch
+  assemble:
+    needs: [foundation, verify]
+    timeout-minutes: 20
+    runs-on: ubuntu-latest
+    env:
+      ELAN_HOME: /mnt/oma/elan
+      OMA_FC: /mnt/oma/fc
+      FILE: proofs/Green14.W_3_15.R1.H1.R1.H2.R1.H2.R1.H1.lean
+      PYTHONUNBUFFERED: 1
+
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 1
+          sparse-checkout: |
+            tools
+            data
+            reductions
+            statements
+      - name: Confirm exact source and unchanged checker
+        run: |
+          set -euo pipefail
+          mkdir -p proofs
+          git show "HEAD:$FILE" > "$FILE"
+          test "$(git hash-object tools/check.sh)" = 0863c4994bab16c572c45e96c10ce850144e9a47
+          test "$(git hash-object "$FILE")" = ebea32ba950d155e4f74a3e5113e8d3d939b824e
+          sha256sum "$FILE" tools/check.sh
+          python3 -I tools/lint.py "$FILE" data/catalog.json
+      - name: Pinned formal-conjectures
+        id: fc
+        run: |
+          set -euo pipefail
+          sudo mkdir -p /mnt/oma && sudo chown "$(id -u):$(id -g)" /mnt/oma
+          PIN=$(python3 -I -c 'import json;print(json.load(open("data/catalog.json"))["meta"]["upstreamCommit"])')
+          echo "commit=$PIN" >> "$GITHUB_OUTPUT"
+          git init -q "$OMA_FC"
+          cd "$OMA_FC"
+          git remote add origin https://github.com/google-deepmind/formal-conjectures
+          git fetch -q --depth 1 origin "$PIN"
+          git checkout -q FETCH_HEAD
+      - uses: actions/cache/restore@v4
+        id: cache
+        with:
+          path: |
+            /mnt/oma/elan
+            /mnt/oma/fc/.lake
+          key: w04-green14-diagnostic-base1802130-v1-${{ steps.fc.outputs.commit }}
+      - name: Lean toolchain and Mathlib cache
+        env:
+          HIT: ${{ steps.cache.outputs.cache-hit }}
+        run: |
+          set -euo pipefail
+          echo "$ELAN_HOME/bin" >> "$GITHUB_PATH"
+          if [ "$HIT" = true ]; then exit 0; fi
+          retry() { for i in 1 2 3 4; do "$@" && return 0; sleep $((i * 20)); done; return 1; }
+          if [ ! -x "$ELAN_HOME/bin/lake" ]; then
+            retry curl -sSfL --retry 3 https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh -o /tmp/elan-init.sh
+            retry sh /tmp/elan-init.sh -y --default-toolchain none
+          fi
+          cd "$OMA_FC"
+          retry "$ELAN_HOME/bin/lake" exe cache get
+      - name: Prepare pinned import sources and verified orchestrators
+        run: |
+          set -euo pipefail
+          BASE=research/math-fleet/workers/w04/diagnostics
+          mkdir -p "$BASE"
+          git show "HEAD:$BASE/run_kernel_batch.py" > "$BASE/run_kernel_batch.py"
+          git show "HEAD:$BASE/foundation.py" > "$BASE/foundation.py"
+          test "$(sha256sum "$BASE/run_kernel_batch.py" | cut -d ' ' -f1)" = 188f01ef6bb19ba659912509235b7eab0a3ccc06b0395a94acc628c520f8b4e4
+          test "$(sha256sum "$BASE/foundation.py" | cut -d ' ' -f1)" = d283f2ef2c400204628d401e06ad5a5efa5c20a9e05374610c077ce2c5b00c9a
+          python3 - <<'PYCODE'
+          import os,re,shutil
+          from pathlib import Path
+          dst=Path(os.environ['OMA_FC'])
+          for folder,lib,prefix in [('reductions','OMAReductions','R_'),('statements','OMAStatements','S_')]:
+              (dst/lib).mkdir(exist_ok=True)
+              for source in sorted(Path(folder).glob('*.lean')):
+                  module=prefix+re.sub(r'[^A-Za-z0-9]','_',source.stem)+'.lean'
+                  shutil.copyfile(source,dst/lib/module)
+              lake=dst/'lakefile.toml'
+              text=lake.read_text()
+              if 'name = "'+lib+'"' not in text:
+                  with lake.open('a') as f:
+                      f.write('\n[[lean_lib]]\nname = "'+lib+'"\nglobs = ["'+lib+'.+"]\n')
+          PYCODE
+          cd "$OMA_FC"
+          timeout 1200 lake build OMAReductions.R_Green14_W_3_15_R1_H1_R1_H2_R1_H2_R1
+
+      - uses: actions/download-artifact@v4
+        with:
+          name: green14-kernel-foundation
+          path: /mnt/oma/foundation-input
+      - name: Authenticate the current-run foundation and install it
+        run: |
+          set -euo pipefail
+          BASE=research/math-fleet/workers/w04/diagnostics
+          python3 "$BASE/foundation.py" install --project "$OMA_FC" --bundle /mnt/oma/foundation-input --runner "$BASE/run_kernel_batch.py"
+
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: batch-*
+          merge-multiple: false
+          path: /mnt/oma/verified-batches
+      - name: Verify all 215 receipts and kernel-check the exact full target
+        run: |
+          set -euo pipefail
+          BASE=research/math-fleet/workers/w04/diagnostics
+          python3 "$BASE/run_kernel_batch.py" assemble --project "$OMA_FC" --output /mnt/oma/green14-final --receipts /mnt/oma/verified-batches --run-head "$GITHUB_SHA" --run-id "$GITHUB_RUN_ID" --pilot-run 46360528950 --pilot-head cf6e3f21a82369208117061cfe3a7ad8d17f8131
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: green14-exact-H1-result
+          if-no-files-found: warn
+          path: /mnt/oma/green14-final

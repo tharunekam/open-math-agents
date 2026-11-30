@@ -1,0 +1,101 @@
+name: W04 A235334 squarefree kernel proof
+on:
+  push:
+    branches: [proof-diagnostics/a235334-squarefree-c304db52]
+permissions:
+  contents: read
+concurrency:
+  group: w04-a235334-squarefree-kernel
+  cancel-in-progress: false
+jobs:
+  verify:
+    timeout-minutes: 30
+    runs-on: ubuntu-latest
+    env:
+      ELAN_HOME: /mnt/oma/elan
+      OMA_FC: /mnt/oma/fc
+      PYTHONUNBUFFERED: 1
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 1
+          sparse-checkout: |
+            data
+            statements
+            research/math-fleet/workers/w04/diagnostics
+      - name: Confirm pinned statement and proof sources
+        run: |
+          set -euo pipefail
+          test "$(git hash-object statements/oeis-a235334.lean)" = 32d17c25249dd937b0095d3c7b3f06daf1cb765d
+          BASE=research/math-fleet/workers/w04/diagnostics
+          test "$(sha256sum "$BASE/A235334Squarefree.lean" | cut -d ' ' -f1)" = acadb03dbd7da7e7e2f93dc7997837559b7329001603c27a7d0d3fcc70feb32c
+          test "$(sha256sum "$BASE/run_kernel_batch.py" | cut -d ' ' -f1)" = 188f01ef6bb19ba659912509235b7eab0a3ccc06b0395a94acc628c520f8b4e4
+      - name: Pinned formal-conjectures
+        id: fc
+        run: |
+          set -euo pipefail
+          sudo mkdir -p /mnt/oma && sudo chown "$(id -u):$(id -g)" /mnt/oma
+          PIN=9097e2f90e66d2f6244209cb1c07f7120d17ec53
+          test "$(python3 -I -c 'import json;print(json.load(open("data/catalog.json"))["meta"]["upstreamCommit"])')" = "$PIN"
+          echo "commit=$PIN" >> "$GITHUB_OUTPUT"
+          git init -q "$OMA_FC"
+          cd "$OMA_FC"
+          git remote add origin https://github.com/google-deepmind/formal-conjectures
+          git fetch -q --depth 1 origin "$PIN"
+          git checkout -q FETCH_HEAD
+      - uses: actions/cache/restore@v4
+        id: cache
+        with:
+          path: |
+            /mnt/oma/elan
+            /mnt/oma/fc/.lake
+          key: w04-green14-diagnostic-base1802130-v1-${{ steps.fc.outputs.commit }}
+      - name: Lean toolchain and Mathlib cache
+        env:
+          HIT: ${{ steps.cache.outputs.cache-hit }}
+        run: |
+          set -euo pipefail
+          echo "$ELAN_HOME/bin" >> "$GITHUB_PATH"
+          if [ "$HIT" = true ]; then exit 0; fi
+          retry() { for i in 1 2 3 4; do "$@" && return 0; sleep $((i * 20)); done; return 1; }
+          if [ ! -x "$ELAN_HOME/bin/lake" ]; then
+            retry curl -sSfL --retry 3 https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh -o /tmp/elan-init.sh
+            retry sh /tmp/elan-init.sh -y --default-toolchain none
+          fi
+          cd "$OMA_FC"
+          retry "$ELAN_HOME/bin/lake" exe cache get
+      - name: Build exact pinned statement import
+        run: |
+          set -euo pipefail
+          mkdir -p "$OMA_FC/OMAStatements"
+          cp statements/oeis-a235334.lean "$OMA_FC/OMAStatements/S_oeis_a235334.lean"
+          python3 - <<'PYCODE'
+          import os
+          from pathlib import Path
+          lake=Path(os.environ['OMA_FC'])/'lakefile.toml'
+          with lake.open('a') as f:
+              f.write('\n[[lean_lib]]\nname = "OMAStatements"\nglobs = ["OMAStatements.+"]\n')
+          PYCODE
+          cd "$OMA_FC"
+          test "$(git rev-parse HEAD)" = 9097e2f90e66d2f6244209cb1c07f7120d17ec53
+          test "$(git -C .lake/packages/mathlib rev-parse HEAD)" = 0df444a360eaa60ab8c11dca51a86af692955474
+          lake env lean --version
+          timeout 1200 lake build OMAStatements.S_oeis_a235334
+      - name: Compile squarefree theorem and independent imported guard
+        run: |
+          set -euo pipefail
+          BASE=research/math-fleet/workers/w04/diagnostics
+          python3 "$BASE/run_squarefree_check.py" "$BASE/A235334Squarefree.lean" "$BASE/run_kernel_batch.py" "$OMA_FC" /mnt/oma/squarefree-result
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: a235334-squarefree-result
+          if-no-files-found: warn
+          path: /mnt/oma/squarefree-result
+      - uses: actions/cache/save@v4
+        if: always() && steps.cache.outputs.cache-hit != 'true'
+        with:
+          path: |
+            /mnt/oma/elan
+            /mnt/oma/fc/.lake
+          key: w04-green14-diagnostic-base1802130-v1-${{ steps.fc.outputs.commit }}

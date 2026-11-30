@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "worker_id": "w04",
-  "updated_at": "2026-11-30T05:56:42Z",
+  "updated_at": "2026-11-30T06:26:15Z",
   "status": "full_exact_green14_kernel_matrix_running",
   "active_run": {
     "worker": "w04",
@@ -9,9 +9,9 @@
     "worker_generation": 4,
     "target": "Green14.W_3_15.R1.H1.R1.H2.R1.H2.R1.H1",
     "target_generation": 1,
-    "heartbeat_at": "2026-11-30T05:53:03Z",
-    "head": "053244c8cb0bb75b87d3b1704956d745888e0fcc",
-    "control_blob": "98686771e6a10cb605038448b3ba83efdef782db"
+    "heartbeat_at": "2026-11-30T06:23:46Z",
+    "head": "76ec4134c3cea17dee56269d2e2a616b8a3d4522",
+    "control_blob": "3101b9bfdf3f6d6130fca2a20e25b70b120e7440"
   },
   "active_target": "Green14.W_3_15.R1.H1.R1.H2.R1.H2.R1.H1",
   "control_branch": "research/math-fleet-control",
@@ -262,7 +262,7 @@
       "terminal_count": 215,
       "batches": 16,
       "max_parallel": 8,
-      "status_observed_at": "2026-11-30T05:56:42Z",
+      "status_observed_at": "2026-11-30T06:26:15Z",
       "source_files": 218,
       "source_bytes": 75726798,
       "manifest_sha256": "2ae0a6a2f1c3faff9373d653b8ef078cb6508d5aedd63913979adcfc2e462f80",
@@ -307,13 +307,36 @@
       },
       "official_acceptance": false,
       "canonical_single_file_checker_pass": false,
-      "scope": "All 215 unconditional terminal proofs must compile and pass typed axiom audits before Main and its separate root-qualified import guard may establish the full mathematical target. Current run is not a catalog acceptance."
+      "scope": "All 215 unconditional terminal proofs must compile and pass typed axiom audits before Main and its separate root-qualified import guard may establish the full mathematical target. Current run is not a catalog acceptance.",
+      "verified_unconditional_terminal_count": 109,
+      "successful_batches": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ],
+      "remaining_batches": [
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15
+      ],
+      "first_wave_compiler_exits": "109 of 109 exact manifest terminal IDs exited zero; all eight current-run batch artifacts uploaded",
+      "first_wave_ledger": "research/math-fleet/workers/w04/runs/20261130T033818Z-green15/modular/FIRST-WAVE-VERIFIED.json"
     },
-    "verified_unconditional_terminal_count": 1,
+    "verified_unconditional_terminal_count": 109,
     "required_terminal_count": 215,
     "canonical_packaging_review": "research/math-fleet/workers/w04/runs/20261130T033818Z-green15/modular/green14_catalog_packaging_review.json"
   },
-  "next_action": "Complete all16 kernel batches, inspect every failure and exact receipt, then compile Main and a separate root-qualified imported target guard. Report full mathematical closure only after the final successful axiom audit. Canonical one-file acceptance is a distinct remaining gate.",
+  "next_action": "Finish remaining eight Green14 batches, inspect all 215 exact receipts and Main/imported guard before claiming full H1 kernel closure. Independently measure the reviewed170294-byte terminal2044 candidate for unchanged single-file packaging feasibility. The A235334 squarefree theorem is kernel verified and available for its owner.",
   "external_claim_held": false,
   "artifacts": [
     "research/math-fleet/workers/w04/runs/20261129T2356Z/SOURCE_AUDIT.md",
@@ -395,7 +418,24 @@
     "research/math-fleet/workers/w04/runs/20261130T033818Z-green15/modular/green14_kernel_batch_runner_review.json",
     "research/math-fleet/workers/w04/runs/20261130T033818Z-green15/modular/green14_foundation_review.json",
     "research/math-fleet/workers/w04/runs/20261130T033818Z-green15/modular/green14_matrix_workflow_review.json",
-    "research/math-fleet/workers/w04/runs/20261130T033818Z-green15/modular/green14_catalog_packaging_review.json"
+    "research/math-fleet/workers/w04/runs/20261130T033818Z-green15/modular/green14_catalog_packaging_review.json",
+    "research/math-fleet/workers/w04/runs/20261130T033818Z-green15/a235334-review/A235334-squarefree.md",
+    "research/math-fleet/workers/w04/runs/20261130T033818Z-green15/a235334-review/A235334-global-three-adic-pattern.md",
+    "research/math-fleet/workers/w04/runs/20261130T033818Z-green15/a235334-review/a235334_global_three_adic_pattern_review.json",
+    "research/math-fleet/workers/w04/runs/20261130T033818Z-green15/a235334-review/a235334_squarefree_repair_review.json",
+    "research/math-fleet/workers/w04/runs/20261130T033818Z-green15/a235334-review/a235334_squarefree_kernel_result_review.json",
+    "research/math-fleet/workers/w04/runs/20261130T033818Z-green15/a235334-review/A235334Squarefree.lean",
+    "research/math-fleet/workers/w04/runs/20261130T033818Z-green15/a235334-review/run_squarefree_check.py",
+    "research/math-fleet/workers/w04/runs/20261130T033818Z-green15/a235334-review/squarefree-workflow.yml",
+    "research/math-fleet/workers/w04/runs/20261130T033818Z-green15/a235334-review/SQUAREFREE-VERIFIED.json",
+    "research/math-fleet/workers/w04/runs/20261130T033818Z-green15/diagnostics/CI-squarefree-first.log",
+    "research/math-fleet/workers/w04/runs/20261130T033818Z-green15/diagnostics/CI-squarefree-verified.log",
+    "research/math-fleet/workers/w04/runs/20261130T033818Z-green15/modular/REPRODUCE.md",
+    "research/math-fleet/workers/w04/runs/20261130T033818Z-green15/modular/PROOF.md",
+    "research/math-fleet/workers/w04/runs/20261130T033818Z-green15/modular/CANONICAL_PACKAGING.md",
+    "research/math-fleet/workers/w04/runs/20261130T033818Z-green15/modular/FIRST-WAVE-VERIFIED.json",
+    "research/math-fleet/workers/w04/runs/20261130T033818Z-green15/modular/full-kernel-workflow.yml",
+    "research/math-fleet/workers/w04/runs/20261130T033818Z-green15/modular/inputs/Green15DirectCut82Standalone.lean"
   ],
   "verification_pending": {
     "schema_version": 1,
@@ -611,6 +651,34 @@
       "lean_kernel": "pass",
       "canonical_reduction_modified": false,
       "new_acceptances": 0,
+      "new_catalog_closures": 0
+    },
+    {
+      "kind": "kernel_verified_unrestricted_structural_theorem",
+      "name": "squarefree",
+      "target_context": "oeis-a235334",
+      "default_owner": "w05",
+      "scope": "For every positive natural n, if every positive factor pair has square sum, then n is squarefree.",
+      "proof_path": "research/math-fleet/workers/w04/runs/20261130T033818Z-green15/a235334-review/A235334Squarefree.lean",
+      "proof_sha256": "acadb03dbd7da7e7e2f93dc7997837559b7329001603c27a7d0d3fcc70feb32c",
+      "verification_manifest": "research/math-fleet/workers/w04/runs/20261130T033818Z-green15/a235334-review/SQUAREFREE-VERIFIED.json",
+      "independent_review_path": "research/math-fleet/workers/w04/runs/20261130T033818Z-green15/a235334-review/a235334_squarefree_kernel_result_review.json",
+      "lean_kernel": "pass",
+      "canonical_reduction_modified": false,
+      "new_catalog_closures": 0
+    },
+    {
+      "kind": "independent_ordinary_mathematical_result",
+      "name": "global_three_adic_prime_divisor_pattern",
+      "target_context": "oeis-a235334",
+      "default_owner": "w05",
+      "scope": "Every nontrivial candidate has exactly one or three prime divisors congruent 2 mod3, with explicit common-level profiles and allocation between A and Q. General primality remains open.",
+      "proof_path": "research/math-fleet/workers/w04/runs/20261130T033818Z-green15/a235334-review/A235334-global-three-adic-pattern.md",
+      "proof_sha256": "fa112783b20aad05c003530a66c13c8f4e0df460da0598f338ea802c801559c2",
+      "independent_review_path": "research/math-fleet/workers/w04/runs/20261130T033818Z-green15/a235334-review/a235334_global_three_adic_pattern_review.json",
+      "independent_mathematical_review": "pass",
+      "lean_kernel": "not_run",
+      "canonical_reduction_modified": false,
       "new_catalog_closures": 0
     }
   ],

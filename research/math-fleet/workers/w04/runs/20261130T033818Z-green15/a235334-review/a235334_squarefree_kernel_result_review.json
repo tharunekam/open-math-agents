@@ -1,0 +1,82 @@
+{
+  "scope": "Independent retrieval of completed own-fork squarefreeness theorem kernel result",
+  "checked_utc": "2026-11-30T06:15Z",
+  "run_id": 46364701608,
+  "job_id": 141667571884,
+  "job_conclusion": "success",
+  "artifact": {
+    "id": 15351871606,
+    "name": "a235334-squarefree-result",
+    "size_in_bytes": 251012,
+    "url": "https://api.github.com/repos/tharunekam/open-math-agents/actions/artifacts/15351871606",
+    "archive_download_url": "https://api.github.com/repos/tharunekam/open-math-agents/actions/artifacts/15351871606/zip",
+    "expired": false,
+    "created_at": "2026-11-30T06:14:10Z",
+    "expires_at": "2027-02-28T06:12:23Z",
+    "updated_at": "2026-11-30T06:14:10Z",
+    "digest": "sha256:b47e144c551d620c9c3210041cf6b909121b5b63ea867fb22ad276481ed5f8b4",
+    "workflow_run": {
+      "id": 46364701608,
+      "repository_id": 1476488944,
+      "head_repository_id": 1476488944,
+      "head_branch": "proof-diagnostics/a235334-squarefree-c304db52",
+      "head_sha": "5c77a749654fb7cc3d88ab24914cd7f2f2ef3544"
+    }
+  },
+  "receipt": {
+    "axiom_auditor_sha256": "188f01ef6bb19ba659912509235b7eab0a3ccc06b0395a94acc628c520f8b4e4",
+    "declaration": "A235334Review.squarefree",
+    "formal_conjectures_commit": "9097e2f90e66d2f6244209cb1c07f7120d17ec53",
+    "format": "a235334-squarefree-kernel-v1",
+    "guard_sha256": "f5d0ca34fa14ba2147b13d038afe88754e1874fd787f0267b9a3579bb5eda6ba",
+    "imported_statement_blob": "32d17c25249dd937b0095d3c7b3f06daf1cb765d",
+    "kernel_verified_squarefree": true,
+    "mathlib_commit": "0df444a360eaa60ab8c11dca51a86af692955474",
+    "objects": [
+      {
+        "bytes": 724088,
+        "name": "A235334Squarefree.olean",
+        "sha256": "293a8deb3767f3f29ac50506127fac8095b8ccf6f7263a694b3a8a474e343ee7"
+      }
+    ],
+    "official_acceptance": false,
+    "parent_conjecture_solved": false,
+    "run_head": "5c77a749654fb7cc3d88ab24914cd7f2f2ef3544",
+    "run_id": "46364701608",
+    "runner_sha256": "acb4bbf99095e8d12775207d28f5b1f01a1cfd50b4c649153b1ff361c662feee",
+    "source_sha256": "acadb03dbd7da7e7e2f93dc7997837559b7329001603c27a7d0d3fcc70feb32c",
+    "stages": [
+      {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "elapsed_seconds": 5.326,
+        "exit_code": 0,
+        "log_sha256": "d3f1a50ac1f463040e421cf01eab08a68cf34051893b8488991f310085118a6d",
+        "stage": "source"
+      },
+      {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "elapsed_seconds": 3.122,
+        "exit_code": 0,
+        "log_sha256": "1c057ea949f8f4f7c882e90c06dcade290bf442a27573cb13b8b9c30bc393d73",
+        "stage": "import-guard"
+      }
+    ],
+    "statement": "For every positive natural n, if every positive factor pair has square sum, then n is squarefree."
+  },
+  "independent_checks": [
+    "Re-queried the completed job metadata, full job log and result artifact metadata.",
+    "Confirmed both identical printed root-qualified declaration types, both successful process exits, both axiom sets and matching frozen source and branch-head hashes.",
+    "The artifact ID and digest from GitHub metadata match the job upload report. The result covers positive n with square-sum positive complementary factor pairs."
+  ],
+  "printed_type": "A235334Review.squarefree : ∀ (n : ℕ), 0 < n → (∀ (a b : ℕ), 0 < a → 0 < b → a * b = n → IsSquare (a + b)) → Squarefree n",
+  "prior_repair_review_sha256": "032fa0f7aa9fec2a8d2a3734da27f2b070585f5bd4a4c8e56e380b347cf80e05",
+  "conclusion": "kernel-verified universal squarefreeness theorem under its stated assumption; parent conjecture and canonical acceptance remain open."
+}
