@@ -1,0 +1,81 @@
+{
+  "completed_at": "2026-11-30T00:13:34Z",
+  "upstream_main": "b68113ff5edbacb9b6e9a42806de7483831783f2",
+  "scope": "six additional w02-owned exact targets; read-only",
+  "candidates": [
+    {
+      "id": "LinearArboricityConjecture.linear_arboricity_conjecture.variants.cubic",
+      "proof_exists": true,
+      "blob": "3ecf67af144fe52bcdb83b11731f7f2c720267ab",
+      "bytes": 19468,
+      "statement": "theorem linear_arboricity_conjecture.variants.cubic {V : Type} [Fintype V] [Nonempty V]\n    (G : SimpleGraph V) [DecidableRel G.Adj] (hreg : ∀ v, G.degree v = 3) :\n    linearArboricity G = 2"
+    },
+    {
+      "id": "Erdos1010.erdos_1010.variants.rademacher",
+      "proof_exists": true,
+      "blob": "ceaf89580d9907b7c43560bc25d6787b4e9a6bc8",
+      "bytes": 9838,
+      "statement": "theorem erdos_1010.variants.rademacher : ∀ n : ℕ, ∀ G : SimpleGraph (Fin n),\n    G.edgeFinset.card = n ^ 2 / 4 + 1 → n / 2 ≤ (G.cliqueFinset 3).card"
+    },
+    {
+      "id": "Erdos1033.erdos_1033.variants.fan",
+      "proof_exists": true,
+      "blob": "7b33897860df2c6a95f84db2510994a3c081207e",
+      "bytes": 42689,
+      "statement": "theorem erdos_1033.variants.fan (n : ℕ) (G : SimpleGraph (Fin n)) [DecidableRel G.Adj]\n    (hG : n ^ 2 < 4 * #G.edgeFinset) :\n    ∃ t, G.IsNClique 3 t ∧ 21 * n ≤ 16 * ∑ v ∈ t, G.degree v"
+    },
+    {
+      "id": "LinearArboricityConjecture.linear_arboricity_conjecture.R1.H1",
+      "proof_exists": true,
+      "blob": "de9399b24ca4cfc4b70a574ea6710abc859c31a7",
+      "bytes": 7399
+    },
+    {
+      "id": "LinearArboricityConjecture.linear_arboricity_conjecture.R1.H2.R1.H3",
+      "proof_exists": true,
+      "blob": "f9407617ae5668675dcc2b484aa7d75b66c1a214",
+      "bytes": 15127
+    },
+    {
+      "id": "TuzaConjecture.tuza_conjecture.R1.H2.R1.H2",
+      "proof_exists": false,
+      "error": "NOT_FOUND"
+    }
+  ],
+  "reduction_tree": {
+    "sha": "1de0460c051c523d198339fb378291e23b97bd07",
+    "count": 12718,
+    "truncated": false
+  },
+  "tuza": {
+    "target": "TuzaConjecture.tuza_conjecture.R1.H2.R1.H2",
+    "exact_proof_file": "not_found",
+    "descendant_reduction_blob": "23e7b2b043129989aed5c46d113daf9e9ecf7891",
+    "children": [
+      {
+        "id": "TuzaConjecture.tuza_conjecture.R1.H2.R1.H2.R1.H1",
+        "exists": true,
+        "blob": "961ca332403ee087e0604450f3594823e64d7b86"
+      },
+      {
+        "id": "TuzaConjecture.tuza_conjecture.R1.H2.R1.H2.R1.H2",
+        "exists": false,
+        "error": "NOT_FOUND"
+      }
+    ],
+    "pr_search": {
+      "total_count": 1,
+      "incomplete_results": false,
+      "matching_exact_proof_prs": 0,
+      "returned_pr": 95838,
+      "returned_pr_path": "reductions/TuzaConjecture.tuza_conjecture.R1.H2.R1.H2.R1.H2.R1.lean",
+      "returned_pr_head": "37fa4657f0324c1a8deb1ecdba5aba922f41a5f8",
+      "returned_pr_author": "UrielSC26"
+    },
+    "active_claims": "unknown; live brief and board inaccessible",
+    "conclusion": "Not selected: genuine hard open core; no easy completion route established; eligibility incomplete"
+  },
+  "new_certified_eligible_targets": 0,
+  "new_proof_development": false,
+  "remote_writes": false
+}

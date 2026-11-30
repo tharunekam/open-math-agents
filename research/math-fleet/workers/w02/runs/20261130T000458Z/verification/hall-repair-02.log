@@ -1,0 +1,14 @@
+/workspace/scratch/5cdebe249a4b/work/HallFactor.lean:22:0: warning: automatically included section variable(s) unused in theorem `FleetFactor.gadget_hall`:
+  [Fintype X]
+  [Fintype Y]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fintype X] [Fintype Y] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+/workspace/scratch/5cdebe249a4b/work/HallFactor.lean:108:8: error: Type mismatch: After simplification, term
+  h
+ has type
+  ∃ a, (right e, a) = b
+but is expected to have type
+  ∃ i, b = (right e, i)
+'FleetFactor.exists_factor' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]

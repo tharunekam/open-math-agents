@@ -1,0 +1,148 @@
+{
+  "reviewer_id": "/root/hall_review",
+  "review_kind": "independent_exact_hash_source_fidelity_and_kernel_recheck",
+  "completed_at": "2026-11-30T00:16:07.364247+00:00",
+  "verdict": "pass",
+  "artifact_kind": "helper",
+  "parent_target_id": "Erdos743.erdos_743.variants.almost_linear_degree.R2.H1.R1.H2",
+  "parent_target_closed": false,
+  "official_check": "not_run",
+  "submitted": false,
+  "accepted": false,
+  "source_pins": {
+    "lean_version": "4.33.1",
+    "lean_commit": "819816b2e0a3bf405af45ae5c7af2491d8f5bee6",
+    "mathlib_commit": "0df444a360eaa60ab8c11dca51a86af692955474",
+    "mathlib_tracked_worktree_clean": true
+  },
+  "artifacts": [
+    {
+      "path": "work/HallFactor.lean",
+      "proof_sha256": "9cb1030106d4b9dd0e9b080eea64136b5a20aafe977e805f2e79b6676db1f808",
+      "audit_sha256": "0539987d37fc9a573b66899efc76d1a3b72cfb73988b0adc4d96de2ff20cfba5",
+      "guard_sha256": "57303c1f7b80ffad8291cedaeaa68fd026ebe6c44bdae454517a1ccf0806bc86",
+      "audit_exact_concatenation": true,
+      "statements_textually_identical": {
+        "gadget_hall": true,
+        "exists_auxiliary_equiv": true,
+        "factor_of_auxiliary": true,
+        "exists_factor": true
+      },
+      "root_qualified_application": true,
+      "neighbors_definition_textually_identical": true,
+      "kernel": {
+        "command": [
+          "bash",
+          "/workspace/scratch/5cdebe249a4b/live/runtime_lock.sh",
+          "shared",
+          "/workspace/scratch/5cdebe249a4b/runtime-lean-4.33.1",
+          "--",
+          "bash",
+          "/workspace/scratch/5cdebe249a4b/runtime-lean-check.sh",
+          "/workspace/scratch/5cdebe249a4b/verification/HallFactorAudit.lean"
+        ],
+        "working_directory": "/workspace/scratch/5cdebe249a4b",
+        "started_at": "2026-11-30T00:14:54.249763+00:00",
+        "completed_at": "2026-11-30T00:14:56.597345+00:00",
+        "exit_code": 0,
+        "source": "verification/HallFactorAudit.lean",
+        "proof_sha256": "0539987d37fc9a573b66899efc76d1a3b72cfb73988b0adc4d96de2ff20cfba5",
+        "log": "verification/review-hall-audit.log",
+        "log_sha256": "483b1d1a75feed84ed3eb8cbe74895666856637cbe8b81e89cdf230329d34fde"
+      },
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "sorry_ax": false,
+      "scope": "Full finite Hall-condition proof and capacity-one regular bipartite factor extraction under all-cut premise."
+    },
+    {
+      "path": "work/FactorCutArithmetic.lean",
+      "proof_sha256": "9f04858a754f7e42d5b8cf11cb566b8cc6734d86a32841b2e86b528f64d81b3a",
+      "audit_sha256": "a9ab8691cfee455853f31ea3278b626386bf2ba3d3353aa44b5129957bb04021",
+      "guard_sha256": "d057608325196e60f85ecb7ae576eac15a1250cbe54a718b140e1340c60ce844",
+      "audit_exact_concatenation": true,
+      "statements_textually_identical": {
+        "cut_arithmetic": true
+      },
+      "root_qualified_application": true,
+      "kernel": {
+        "command": [
+          "bash",
+          "/workspace/scratch/5cdebe249a4b/live/runtime_lock.sh",
+          "shared",
+          "/workspace/scratch/5cdebe249a4b/runtime-lean-4.33.1",
+          "--",
+          "bash",
+          "/workspace/scratch/5cdebe249a4b/runtime-lean-check.sh",
+          "/workspace/scratch/5cdebe249a4b/verification/FactorCutArithmeticAudit.lean"
+        ],
+        "working_directory": "/workspace/scratch/5cdebe249a4b",
+        "started_at": "2026-11-30T00:14:54.251576+00:00",
+        "completed_at": "2026-11-30T00:14:56.507015+00:00",
+        "exit_code": 0,
+        "source": "verification/FactorCutArithmeticAudit.lean",
+        "proof_sha256": "a9ab8691cfee455853f31ea3278b626386bf2ba3d3353aa44b5129957bb04021",
+        "log": "verification/review-arithmetic-audit.log",
+        "log_sha256": "2fdede36a48ea7257fc1ac6eba4ce15bbba67cbb4a7c4e0f3165bc2c852e1b34"
+      },
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "sorry_ax": false,
+      "scope": "Real arithmetic reduction from supplied row, column, and large-cut bounds to Ore cut inequality."
+    }
+  ],
+  "original_files": [
+    {
+      "path": "sources/HallFactorDraft.lean",
+      "sha256": "b27515408c426e64c6c38e7404bb432bc3291d1b58e40c49241399413e9dacf7"
+    },
+    {
+      "path": "sources/FactorCutArithmetic.lean",
+      "sha256": "2ccbbaa8d9d5ec0ecff74262f02982f47bc01338d57ff40aa72bb6c0e88d1482"
+    }
+  ],
+  "reviewed_failures": [
+    "verification/hall-original.log",
+    "verification/arithmetic-original.log",
+    "verification/hall-narrow-imports-01.log",
+    "verification/arithmetic-narrow-imports-01.log",
+    "verification/hall-repair-02.log"
+  ],
+  "reviewed_success_logs": [
+    "verification/hall-repair-03.log",
+    "verification/arithmetic-repair-02.log",
+    "verification/hall-final-audit.log",
+    "verification/arithmetic-final-audit.log",
+    "verification/review-hall-audit.log",
+    "verification/review-arithmetic-audit.log"
+  ],
+  "changes_reviewed": [
+    "Replace umbrella Mathlib import with narrow pinned imports.",
+    "Replace rightShape simplification with existential witness extraction and congrArg Prod.fst.",
+    "Use explicit equalities hxi/hyi instead of problematic substitutions in selected-edge image surjectivity.",
+    "Commute small-cut arithmetic middle products explicitly.",
+    "Replace two ring calls with exact mul_left_comm and mul_assoc identities."
+  ],
+  "remaining_obligations": [
+    "Instantiate E by allowed pairs or prove endpoint-pair injectivity for a simple graph.",
+    "Discharge actual graph row, column, and large-cut counting premises.",
+    "Integrate arithmetic into the full finite graph cut criterion.",
+    "Decompose positive regular factor into distinct edge-disjoint perfect matchings.",
+    "Integrate legal finite subpool into guest-injective and cross-guest pair-unique schedule.",
+    "Establish exact-target eligibility and complete official checker/publication gates separately."
+  ],
+  "notes": [
+    "All original theorem signatures were compared textually through the start of the proof.",
+    "The original neighbors definition was compared textually.",
+    "Both audit files equal the complete final proof bytes plus one newline plus the corresponding guard bytes.",
+    "Root-qualified calls guard the main helper statements after the helper namespaces have closed.",
+    "The kernel logs contain only allowed axioms for each of the five public helper theorems.",
+    "Only unused-section-variable linter warnings remain in HallFactor."
+  ]
+}

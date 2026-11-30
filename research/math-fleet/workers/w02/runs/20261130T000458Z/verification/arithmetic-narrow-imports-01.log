@@ -1,0 +1,74 @@
+/workspace/scratch/5cdebe249a4b/work/FactorCutArithmetic.lean:36:41: error: unknown tactic
+/workspace/scratch/5cdebe249a4b/work/FactorCutArithmetic.lean:25:19: error: Application type mismatch: The argument
+  LE.le.trans h₂ row
+has type
+  s * r ≤ e
+but is expected to have type
+  r * s ≤ e
+in the application
+  LE.le.trans h₃ (LE.le.trans h₂ row)
+/workspace/scratch/5cdebe249a4b/work/FactorCutArithmetic.lean:31:19: error: Application type mismatch: The argument
+  LE.le.trans h₂ col
+has type
+  t * r ≤ e
+but is expected to have type
+  r * t ≤ e
+in the application
+  LE.le.trans h₃ (LE.le.trans h₂ col)
+/workspace/scratch/5cdebe249a4b/work/FactorCutArithmetic.lean:36:37: error: unsolved goals
+n r h s t e : ℝ
+hn : 0 < n
+hr : 0 ≤ r
+he : 0 ≤ e
+hs : 0 ≤ s
+ht : 0 ≤ t
+hsn : s ≤ n
+htn : t ≤ n
+row : s * (r + h - (n - t)) ≤ e
+col : t * (r + h - (n - s)) ≤ e
+large : h < s → h < t → r * s * t ≤ n * e
+hsum : ¬s + t ≤ n
+hsmall : ¬s ≤ h
+hsmall' : ¬t ≤ h
+hprod : 0 ≤ (n - s) * (n - t)
+hcross : n * (s + t - n) ≤ s * t
+⊢ n * (r * (s + t - n)) = r * (n * (s + t - n))
+/workspace/scratch/5cdebe249a4b/work/FactorCutArithmetic.lean:34:52: error: unsolved goals
+case calc.step
+n r h s t e : ℝ
+hn : 0 < n
+hr : 0 ≤ r
+he : 0 ≤ e
+hs : 0 ≤ s
+ht : 0 ≤ t
+hsn : s ≤ n
+htn : t ≤ n
+row : s * (r + h - (n - t)) ≤ e
+col : t * (r + h - (n - s)) ≤ e
+large : h < s → h < t → r * s * t ≤ n * e
+hsum : ¬s + t ≤ n
+hsmall : ¬s ≤ h
+hsmall' : ¬t ≤ h
+hprod : 0 ≤ (n - s) * (n - t)
+hcross : n * (s + t - n) ≤ s * t
+⊢ r * (n * (s + t - n)) ≤ n * e
+/workspace/scratch/5cdebe249a4b/work/FactorCutArithmetic.lean:32:2: error: unsolved goals
+case neg
+n r h s t e : ℝ
+hn : 0 < n
+hr : 0 ≤ r
+he : 0 ≤ e
+hs : 0 ≤ s
+ht : 0 ≤ t
+hsn : s ≤ n
+htn : t ≤ n
+row : s * (r + h - (n - t)) ≤ e
+col : t * (r + h - (n - s)) ≤ e
+large : h < s → h < t → r * s * t ≤ n * e
+hsum : ¬s + t ≤ n
+hsmall : ¬s ≤ h
+hsmall' : ¬t ≤ h
+hprod : 0 ≤ (n - s) * (n - t)
+hcross : n * (s + t - n) ≤ s * t
+hbound' : n * (r * (s + t - n)) ≤ n * e
+⊢ r * (s + t - n) ≤ e
