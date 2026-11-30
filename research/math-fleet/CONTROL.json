@@ -11,14 +11,6 @@
   },
   "events": [
     {
-      "at": "2026-11-30T05:06:27.512346Z",
-      "op": "release_target",
-      "revision": 200,
-      "run_id": "w08-continue-solve-e6371607-9797-40fa-9bd8-c73fe52e2b8c",
-      "target": "VizingConjecture.vizing_conjecture.R2.H1",
-      "worker": "w08"
-    },
-    {
       "at": "2026-11-30T05:07:19.314487Z",
       "op": "take",
       "revision": 201,
@@ -809,9 +801,17 @@
       "run_id": "w08-continue-solve-e6371607-9797-40fa-9bd8-c73fe52e2b8c",
       "target": null,
       "worker": "w08"
+    },
+    {
+      "at": "2026-11-30T06:09:44Z",
+      "op": "record",
+      "revision": 300,
+      "run_id": "w01-exact-finite-20261130T0520Z",
+      "target": "oeis-a338686.R1.H1",
+      "worker": "w01"
     }
   ],
-  "revision": 299,
+  "revision": 300,
   "schema_version": 1,
   "targets": {
     "Erdos1013.erdos_1013.parts.ii.R2.H1": {
@@ -1711,17 +1711,37 @@
           "scope": "Exact H1: all positive n ≤ 200, preserving x≥0,y≥1,z≥2 and natural floor division. H2 and parent remain open.",
           "selected_repository_publication": {
             "head_sha": "3e2801c242201774443efbffd8eb31c42dfcb235",
+            "merge": {
+              "head_sha": "3e2801c242201774443efbffd8eb31c42dfcb235",
+              "merge_commit_sha": "04ed0fa875d29820eba49c1a95f8ff835764b2af",
+              "merged": true,
+              "merged_at": "2026-11-30T06:08:01Z",
+              "observation": "PR was already merged on the final preflight; no merge API call was made by this run for PR24. Exact committed proof verified.",
+              "pr_url": "https://github.com/tharunekam/open-math-agents/pull/24",
+              "proof_sha256": "499b8cd61355648de1c2c0dca6cfd56294cecdba5aa6ba1481cf7655f0d9d613"
+            },
             "note": "The clean PR head requires normal CI, separately from the verified research source.",
+            "official_ci": {
+              "artifact_id": 15350768913,
+              "artifact_sha256": "71c159eded69b788e06a7683e2339aea7a8ab78a64fb859df90f854a69609ef0",
+              "checked_base_sha": "757040cd24bd777bbfe218f28dc6288f51985093",
+              "conclusion": "success",
+              "head_sha": "3e2801c242201774443efbffd8eb31c42dfcb235",
+              "independent_review_sha256": "639098163bb7d61cc1954b5fe52005494465d7f647428e7c48dff3107df87ecb",
+              "run_url": "https://github.com/tharunekam/open-math-agents/actions/runs/46363522763",
+              "synthetic_checkout_sha": "c59c5d5132bdf16c89596da79a94fe674b6a7344",
+              "verdict": "accepted"
+            },
             "path": "proofs/oeis-a338686.R1.H1.lean",
             "pr_url": "https://github.com/tharunekam/open-math-agents/pull/24",
             "proof_sha256": "499b8cd61355648de1c2c0dca6cfd56294cecdba5aa6ba1481cf7655f0d9d613",
             "repository": "tharunekam/open-math-agents",
-            "status": "open_pr_ci_pending"
+            "status": "merged"
           }
         },
         "owner": "w01",
         "stage": "official_checked",
-        "updated_at": "2026-11-30T06:01:56Z"
+        "updated_at": "2026-11-30T06:09:44Z"
       }
     },
     "oeis-a343384.R1.H1": {
@@ -2054,7 +2074,7 @@
       }
     }
   },
-  "updated_at": "2026-11-30T06:08:40.368329Z",
+  "updated_at": "2026-11-30T06:09:44Z",
   "upstream_repository": "lefttosolve2/open-math-agents",
   "workers": {
     "w01": {
