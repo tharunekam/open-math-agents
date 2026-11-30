@@ -1,0 +1,48 @@
+{
+  "schema_version": 1,
+  "reviewer": "Independent verifier source reviewer",
+  "verdict": "pass_static_adapter_review",
+  "runtime_acceptance_claimed": false,
+  "target": "oeis-a338686.R1.H1",
+  "candidate_proof_sha256": "499b8cd61355648de1c2c0dca6cfd56294cecdba5aa6ba1481cf7655f0d9d613",
+  "inputs": {
+    "workflow_sha256": "e3119014675a837ee31e703d8919968a3cbebaa0190fb14a7213469f122fb897",
+    "driver_sha256": "55d562abbb73ddd3b7417a89ecef2db7666df29e1af2364672aa61a7399fcd95",
+    "comparison_workflow_sha256": "215a0ffcd8830c9e6b26e13797613a4e3772c0ae071c09985179d6a13145b731",
+    "comparison_driver_sha256": "e78a47e61feaf44dd40339365dafdc709d23a52c26efa9493ed6abef501bde08",
+    "frozen_verifier_commit": "e7ef1b98250fda5d75b8dfbcb111e063e2d31bf8",
+    "frozen_verifier_git_blob": "8a703ca39450efd0b7bb4664e7f733bd28329b31",
+    "frozen_verifier_sha256": "dc5fc0993d8c14ca58102f4202ea66a728d58436cc58730fa5a1b44be3d5772c",
+    "lake_logger_git_blob": "08fe47876af67cbd766e24680b7098cdc78e19d7",
+    "reduction_git_blob": "54a2796d66575e4f0744bc6e41a3844321eb8850"
+  },
+  "comparison": "Both files exactly equal the A108069 wrapper after only target/name/path substitutions and the required reduction blob substitution.",
+  "unchanged_pins": {
+    "checker_commit": "e191f84ed55c2358d609a1160837cbc1397e06bd",
+    "formal_conjectures_commit": "9097e2f90e66d2f6244209cb1c07f7120d17ec53",
+    "mathlib_commit": "0df444a360eaa60ab8c11dca51a86af692955474",
+    "lean_toolchain": "leanprover/lean4:v4.33.1",
+    "checker_hashes": {
+      "tools/check.sh": "566f63c7c34f4541181ffa8a3a7bd2705dd59641b08555f93875abc3300124a6",
+      "tools/lint.py": "6dcf3edf50353063d982d6f9b54bdfa86bb8ef4772e8df2d0a86ec09302348ee",
+      "tools/oma_audit.lean": "a02f308e18dd140361e4a3f32d2f115dea2b9bcc8d699811cf9dcb8da32b506c"
+    }
+  },
+  "reviewed_gates": [
+    "Workflow grants contents:read, runs only for the selected owner repository and the w01 branch; prepare requires the same repository, branch and push event.",
+    "Source checkout HEAD must equal GITHUB_SHA; request binds the complete pushed proof through SHA256, Git blob, canonical path, regular-file mode, target and commit.",
+    "Only the checker repository name is redirected to the owner fork; verifier commit, checker commit and checker-file hashes remain frozen.",
+    "Exact parent reduction blob, clean checker state, catalog FC pin, Lean toolchain, Mathlib pin and all actual dependency revisions are required.",
+    "Unmodified official lint and check.sh execute; the logger preserves complete build/proof output, invocation exit codes and the exact compiled submission.",
+    "Accepted finalization requires zero checker/build/proof exits, unchanged checker/source bytes, exact root-qualified statement guard, and one complete actual theorem axiom report using only propext, Classical.choice and Quot.sound.",
+    "Prepare always writes validated status, so the frozen gate documentation-skip case is not reachable through this adapter preparation.",
+    "Cache is saved before submitted proof execution; finalization, evidence upload, diagnostics and acceptance gate remain present."
+  ],
+  "concurrency": {
+    "group": "math-fleet-w01-a350012-verify",
+    "queue": "max",
+    "cancel_in_progress": false,
+    "assessment": "Intentional shared serialization with preceding w01 verification jobs; unchanged from A108069."
+  },
+  "evidence_limit": "Static source review only. This adapter hashes whichever complete proof is pushed; subsequent run evidence must be matched to the reviewed candidate SHA256. No compiler, axiom acceptance or successful run is claimed by this review."
+}

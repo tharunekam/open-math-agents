@@ -1,0 +1,98 @@
+{
+  "artifact": {
+    "bytes": 522,
+    "id": 15350770766,
+    "name": "verdict",
+    "sha256": "27464f107a01799b4fb5f49092764cea020c28af01fea21d3d66187d3bba62db",
+    "verdict_json_sha256": "c5b582f820fb070e2ad758cb871f9e4a260b8f118c5e5d0b9203f338becc4dd0"
+  },
+  "checks": [
+    "normal run bound to exact clean PR head",
+    "normal run completed successfully",
+    "normal official PR workflow and event",
+    "exact normal-check job completed successfully",
+    "actual workflow step succeeded: Exactly one new file under proofs/, reductions/ or statements/",
+    "actual workflow step succeeded: Lint (before anything compiles)",
+    "actual workflow step succeeded: Compile and audit axioms",
+    "actual workflow step succeeded: Fail unless accepted",
+    "exact verdict artifact identity",
+    "artifact bound to exact normal run and clean head",
+    "artifact exact byte length",
+    "downloaded archive equals GitHub SHA256 digest",
+    "artifact contains only the verdict and PR identity",
+    "artifact binds PR number 21",
+    "actual accepted verdict binds exact proof, obligation, import and theorem",
+    "no lint error or skipped axiom target",
+    "actual complete axiom report contains only propext",
+    "exact clean-head source SHA256 and Git blob",
+    "actual synthetic checkout proof equals clean PR source bytes",
+    "clean PR proof equals separately audited research-head source bytes",
+    "PR changes exactly one proof file",
+    "synthetic checkout commit has exact base and clean head as parents",
+    "synthetic merge delta adds only the proof",
+    "actual checkout log binds the synthetic base-plus-head snapshot",
+    "actual job log independently records accepted verdict",
+    "actual checkout uses unchanged previously reviewed official checker",
+    "exact normal main PR workflow identity",
+    "latest selected-repository PR identity and head remain exact",
+    "PR remains open and unmerged at captured observation"
+  ],
+  "checks_passed": 29,
+  "limitations": [
+    "This is selected-repository normal PR acceptance; it is not legacy upstream submission or acceptance.",
+    "PR was open and unmerged at the captured observation. Synthetic merge_commit_sha is not a completed merge.",
+    "Normal PR artifact stores verdict.json and pr.txt, without a full compiled-source/runtime bundle. Full guard bytes and runtime provenance were audited separately for the identical research-head source.",
+    "Only the finite H1 is discharged. H2 and the unrestricted parent remain open.",
+    "No remote mutation, rerun, comment, PR change, or merge was performed by this reviewer."
+  ],
+  "normal_pr_check": {
+    "actual_axiom_report": "'OMA.solution' depends on axioms: [propext]",
+    "actual_verdict": "accepted",
+    "axioms": [
+      "propext"
+    ],
+    "base_sha": "bd52a2fbaba43da1b990159816cfa1637ca36f15",
+    "conclusion": "success",
+    "head_sha": "2573db6932143d4fdac2d5c8a61917ffadff5cdb",
+    "job_id": 141656276654,
+    "run_attempt": 1,
+    "run_id": 46361120807,
+    "run_url": "https://github.com/tharunekam/open-math-agents/actions/runs/46361120807",
+    "synthetic_checkout_sha": "146e8ddd963df124ce4fea88c719055ee574a1f8"
+  },
+  "observation_utc": "2026-11-30 05:43:30 UTC",
+  "official_checker": {
+    "git_blob": "0863c4994bab16c572c45e96c10ce850144e9a47",
+    "guard_from_reviewed_code_path": "example : _root_.OMA.R_oeis_a350012_R1.H1 := _root_.OMA.solution",
+    "separately_recorded_process_exit": false,
+    "sha256": "566f63c7c34f4541181ffa8a3a7bd2705dd59641b08555f93875abc3300124a6",
+    "successful_lean_exit_implied_by_unchanged_acceptance_code": true
+  },
+  "pr_number": 21,
+  "pr_url": "https://github.com/tharunekam/open-math-agents/pull/21",
+  "repository": "tharunekam/open-math-agents",
+  "research_precheck": {
+    "run_id": 46359560392,
+    "separate_from_normal_pr_check": true,
+    "source_commit": "c0c8f0a2e877655544f0a6e1ef127ce04f2746cd",
+    "source_sha256": "90002f795d0a2740d3466c0b792f568350a00d061a20c5b6b7d8fa6d0846dca0"
+  },
+  "reviewer": "Independent normal PR artifact reviewer",
+  "schema_version": 1,
+  "selected_repository_publication": {
+    "actual_merge_commit": null,
+    "merged": false,
+    "merged_at": null,
+    "normal_pr_check": "accepted",
+    "pr_head": "2573db6932143d4fdac2d5c8a61917ffadff5cdb",
+    "pr_state": "open"
+  },
+  "source": {
+    "bytes": 8778,
+    "git_blob": "aebaa7f2f530abd987f6960c64892757a44487ad",
+    "path": "proofs/oeis-a350012.R1.H1.lean",
+    "sha256": "90002f795d0a2740d3466c0b792f568350a00d061a20c5b6b7d8fa6d0846dca0"
+  },
+  "target_id": "oeis-a350012.R1.H1",
+  "verdict": "pass"
+}

@@ -1,0 +1,66 @@
+{
+  "schema_version": 1,
+  "repository": "tharunekam/open-math-agents",
+  "target": "oeis-a338686.R1.H1",
+  "intended_worker": "w01",
+  "base_commit": "bd52a2fbaba43da1b990159816cfa1637ca36f15",
+  "sources": [
+    {
+      "path": "reductions/oeis-a338686.R1.lean",
+      "commit": "bd52a2fbaba43da1b990159816cfa1637ca36f15",
+      "git_blob_sha1": "54a2796d66575e4f0744bc6e41a3844321eb8850",
+      "sha256": "8c3ebb65968fa81c5fad99fa708a818a618616e151f54aeb0b3b0bbcb59b556d",
+      "bytes": 807
+    },
+    {
+      "path": "statements/oeis-a338686.lean",
+      "commit": "bd52a2fbaba43da1b990159816cfa1637ca36f15",
+      "git_blob_sha1": "218856d4087550b5615b4f3b034e5e771f9966cd",
+      "sha256": "12df7bdac8dfc80fda5a189f183374e51f99be079d8e67fa22ffbe7e0f9545aa",
+      "bytes": 1143
+    }
+  ],
+  "proof": {
+    "path": "proofs/oeis-a338686.R1.H1.lean",
+    "sha256": "499b8cd61355648de1c2c0dca6cfd56294cecdba5aa6ba1481cf7655f0d9d613",
+    "git_blob_sha1": "28235733a303e2b2c1c92563b0fee613e6ce4416",
+    "bytes": 8295
+  },
+  "witnesses": {
+    "file": "oeis-a338686.R1.H1.witnesses.json",
+    "count": 200,
+    "sha256": "7d83964d2318f4e1f388d348b21d92e0937b5b4f59f3e0bb2e0eb10450e449c3"
+  },
+  "generator": {
+    "file": "generate_a338686.py",
+    "sha256": "a25d124fd21ea236ea14198f76d850d93577edc9481a2408f9c7945f1c352a50",
+    "enumeration_order": "lexicographic (x,y,z)",
+    "inclusive_search_intervals": [
+      [
+        0,
+        2
+      ],
+      [
+        1,
+        14
+      ],
+      [
+        2,
+        37
+      ]
+    ]
+  },
+  "validation": {
+    "author_integer_equations_checked": 200,
+    "author_lower_bounds_checked": 400,
+    "author_euclidean_division_certificates_checked": 200,
+    "independent_review": "pending",
+    "official_kernel_compilation": "pending",
+    "official_axiom_audit": "pending"
+  },
+  "scope": "Existing H1 obligation only. No claim about n > 200, the full conjecture, or a new empirical verification range.",
+  "literature": {
+    "primary_source": "https://oeis.org/A338686",
+    "prior_empirical_range_reported_by_source": "n <= 2000000000"
+  }
+}

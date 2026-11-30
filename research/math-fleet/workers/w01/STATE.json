@@ -1,17 +1,17 @@
 {
   "schema_version": 1,
   "worker_id": "w01",
-  "updated_at": "2026-11-30T05:32:54Z",
-  "status": "a350012_official_checked_a108069_reviewed_verification_pending",
+  "updated_at": "2026-11-30T05:49:10Z",
+  "status": "two_targets_official_checked_a338686_reviewed_verification_pending",
   "active_run": {
     "run_id": "w01-exact-finite-20261130T0520Z",
     "worker_generation": 7,
     "control_acquire_commit": "178e47fe648a85865fc3b381aa6916ad4538d09e"
   },
   "active_target": {
-    "id": "oeis-a108069.R1.H1",
+    "id": "oeis-a338686.R1.H1",
     "target_generation": 1,
-    "control_take_commit": "eb370019dd1bb3c295af989ee28b3ca1899acdbc"
+    "control_take_commit": "a044b0dfa9987cf2bfc17263617e672324e4fe74"
   },
   "control_branch": "research/math-fleet-control",
   "research_branch": "research/math-fleet/w01",
@@ -134,7 +134,7 @@
       "independent_new_review": false
     }
   },
-  "next_action": "Verify the exact A108069 pushed commit and archive its real evidence. Prepare a clean one-file A350012 PR from current main using the already checked bytes; require the normal official checker on that distinct PR head. Refresh live CONTROL before each exact-target transition. Both parent conjectures remain unresolved.",
+  "next_action": "Run the third target's branch-scoped verifier and inspect exact-source, guard, exit and axiom evidence. Prepare a clean one-file A108069 PR from refreshed main using its already checked bytes, then require the normal checker on that distinct PR head. PR21's normal checker and independent artifact audit passed; it remains open and unmerged at the saved observation. Refresh live CONTROL and ownership fences before every transition or publication. All three parent conjectures remain unresolved by this work.",
   "last_run": {
     "run_id": "w01-analysis-20261130T044707Z",
     "worker_generation": 6,
@@ -317,17 +317,20 @@
   },
   "current_run_path": "research/math-fleet/workers/w01/runs/20261130T0520Z",
   "current_work": {
-    "target": "oeis-a108069.R1.H1",
-    "proof_path": "proofs/oeis-a108069.R1.H1.lean",
-    "proof_sha256": "b355b5905abe4b964c77ad3869023e70fffa835ec2c1bbe5fba10bd7ded9a615",
+    "target": "oeis-a338686.R1.H1",
+    "proof_path": "proofs/oeis-a338686.R1.H1.lean",
+    "proof_sha256": "499b8cd61355648de1c2c0dca6cfd56294cecdba5aa6ba1481cf7655f0d9d613",
     "independent_source_review": "pass",
+    "independent_verifier_review": "pass_static_adapter_review",
     "kernel_checked": false,
     "official_checked": false,
     "submitted_to_main": false,
     "parent_closed": false,
-    "scope": "The value4 is attained at720; universal upper bound H2 remains open",
-    "workflow": ".github/workflows/math-fleet-w01-a108069-verify.yml",
-    "evidence_path": "research/math-fleet/workers/w01/runs/20261130T0520Z/a108069"
+    "scope": "Positive n at most 200; x≥0, y≥1, z≥2 and natural floor division. The n>200 step and parent remain open.",
+    "workflow": ".github/workflows/math-fleet-w01-a338686-verify.yml",
+    "evidence_path": "research/math-fleet/workers/w01/runs/20261130T0520Z/a338686",
+    "source_review_sha256": "d4a365e1d83c60f88daf60bc31901ce7238607612a92277feadd2548ce6ededa",
+    "verifier_review_sha256": "d0a4aac7e6e160abb5fe8a57aa7b2d17fb5c41ae424f3055c5650cc85483d90f"
   },
   "current_run_completed_checks": [
     {
@@ -342,8 +345,56 @@
         "propext"
       ],
       "independent_artifact_review": "pass",
-      "selected_repository_pr": null,
+      "selected_repository_pr": {
+        "number": 21,
+        "url": "https://github.com/tharunekam/open-math-agents/pull/21",
+        "head_sha": "2573db6932143d4fdac2d5c8a61917ffadff5cdb",
+        "state": "open",
+        "merged": false,
+        "actual_merge_commit": null,
+        "observed_at": "2026-11-30T05:43:30Z",
+        "normal_check": {
+          "run_id": 46361120807,
+          "run_url": "https://github.com/tharunekam/open-math-agents/actions/runs/46361120807",
+          "conclusion": "success",
+          "official_verdict": "accepted",
+          "independent_artifact_review": "pass",
+          "checked_pull_request_head_sha": "2573db6932143d4fdac2d5c8a61917ffadff5cdb",
+          "compiled_synthetic_checkout_sha": "146e8ddd963df124ce4fea88c719055ee574a1f8",
+          "base_sha": "bd52a2fbaba43da1b990159816cfa1637ca36f15",
+          "axioms": [
+            "propext"
+          ],
+          "artifact_id": 15350770766,
+          "artifact_sha256": "27464f107a01799b4fb5f49092764cea020c28af01fea21d3d66187d3bba62db",
+          "evidence_path": "research/math-fleet/workers/w01/runs/20261130T0520Z/a350012/pr21"
+        }
+      },
       "parent_closed": false
+    },
+    {
+      "target": "oeis-a108069.R1.H1",
+      "stage": "official_checked",
+      "scope": "The value four is attained at 720; the universal upper bound H2 and parent remain open",
+      "proof_sha256": "b355b5905abe4b964c77ad3869023e70fffa835ec2c1bbe5fba10bd7ded9a615",
+      "checked_source_commit": "ef8ef25ef2cc9c58cbc0286302e8ed0820265368",
+      "run_url": "https://github.com/tharunekam/open-math-agents/actions/runs/46360681450",
+      "run_id": 46360681450,
+      "artifact_id": 15350700092,
+      "artifact_sha256": "1e6d100b8053cd3bbee7dd1e30a2510ddc6d8b08d20c1a00a465f1e3c612d129",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "actual_checker_exit": 0,
+      "actual_build_exit": 0,
+      "actual_proof_exit": 0,
+      "statement_guard_verified": true,
+      "independent_artifact_review": "pass",
+      "selected_repository_pr": null,
+      "parent_closed": false,
+      "evidence_path": "research/math-fleet/workers/w01/runs/20261130T0520Z/a108069/hosted"
     }
   ]
 }

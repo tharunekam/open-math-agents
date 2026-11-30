@@ -1,0 +1,4548 @@
+{
+  "schema_version": 1,
+  "target_id": "oeis-a338686.R1.H1",
+  "reviewer": "Independent mathematical source reviewer",
+  "verdict": "pass_source_and_exact_arithmetic_review",
+  "scope": "Existing finite H1 for positive n at most 200; H2 and the parent conjecture remain separate",
+  "proof": {
+    "path": "proofs/oeis-a338686.R1.H1.lean",
+    "sha256": "499b8cd61355648de1c2c0dca6cfd56294cecdba5aa6ba1481cf7655f0d9d613",
+    "git_blob": "28235733a303e2b2c1c92563b0fee613e6ce4416",
+    "bytes": 8295
+  },
+  "source_pin": {
+    "repository": "tharunekam/open-math-agents",
+    "commit": "bd52a2fbaba43da1b990159816cfa1637ca36f15",
+    "files": {
+      "oeis-a338686.R1.lean": {
+        "sha256": "8c3ebb65968fa81c5fad99fa708a818a618616e151f54aeb0b3b0bbcb59b556d",
+        "git_blob": "54a2796d66575e4f0744bc6e41a3844321eb8850",
+        "bytes": 807
+      },
+      "oeis-a338686.lean": {
+        "sha256": "12df7bdac8dfc80fda5a189f183374e51f99be079d8e67fa22ffbe7e0f9545aa",
+        "git_blob": "218856d4087550b5615b4f3b034e5e771f9966cd",
+        "bytes": 1143
+      }
+    }
+  },
+  "actual_lean_source_parsed": true,
+  "entire_executable_source_matched": true,
+  "author_generator_imported_or_executed": false,
+  "exact_registered_type": "OMA.R_oeis_a338686_R1.H1",
+  "cases": 200,
+  "coordinates_checked": 600,
+  "explicit_lower_bound_checks": 400,
+  "range": {
+    "minimum": 1,
+    "maximum": 200,
+    "n_zero": "Vacuous under 0 < n"
+  },
+  "witness_domain": {
+    "x": "natural, so x ≥ 0",
+    "y": "natural with y ≥ 1",
+    "z": "natural with z ≥ 2"
+  },
+  "all_equations_hold": true,
+  "division_semantics": "Nat division: floor(z²/7), checked by Euclidean quotient/remainder and exact rational inequalities",
+  "all_euclidean_division_checks_pass": true,
+  "all_exact_floor_inequality_checks_pass": true,
+  "remainder_histogram": {
+    "0": 30,
+    "1": 55,
+    "2": 61,
+    "4": 54
+  },
+  "nonzero_remainder_cases": 170,
+  "minimum_coordinates": [
+    0,
+    1,
+    2
+  ],
+  "maximum_coordinates": [
+    2,
+    14,
+    37
+  ],
+  "endpoints": [
+    {
+      "n": 1,
+      "witness": [
+        0,
+        1,
+        2
+      ],
+      "summands": [
+        0,
+        1,
+        0
+      ],
+      "sum": 1,
+      "division": {
+        "numerator": 4,
+        "divisor": 7,
+        "quotient": 0,
+        "remainder": 4
+      },
+      "y_lower_bound_satisfied": true,
+      "z_lower_bound_satisfied": true
+    },
+    {
+      "n": 200,
+      "witness": [
+        0,
+        5,
+        35
+      ],
+      "summands": [
+        0,
+        25,
+        175
+      ],
+      "sum": 200,
+      "division": {
+        "numerator": 1225,
+        "divisor": 7,
+        "quotient": 175,
+        "remainder": 0
+      },
+      "y_lower_bound_satisfied": true,
+      "z_lower_bound_satisfied": true
+    }
+  ],
+  "auxiliary_witness_table_matches_actual_source_and_independent_division": true,
+  "auxiliary_witness_table_identity": {
+    "sha256": "7d83964d2318f4e1f388d348b21d92e0937b5b4f59f3e0bb2e0eb10450e449c3",
+    "git_blob": "259596eab8e53ec6a63e5e65c268e2e4b436fdf0",
+    "bytes": 42761
+  },
+  "trust_review": {
+    "introduced_axioms": 0,
+    "admissions_in_candidate": 0,
+    "native_decide": false,
+    "extra_or_shadowing_declarations": false,
+    "custom_metaprogramming": false,
+    "parent_placeholder_used_as_a_proof": false,
+    "static_dependency_analysis": "H1 unfolds to the displayed bounds and arithmetic proposition. Candidate uses only interval_cases, explicit triples and ordinary norm_num. Imported parent main is never referenced as evidence.",
+    "actual_transitive_axiom_audit": "pending unchanged official checker",
+    "lean_compilation": "not performed by this review"
+  },
+  "source_fidelity": {
+    "primary_url": "https://oeis.org/A338686",
+    "primary_retrieval": "Domain-restricted search returned OEIS entry and internal entry",
+    "definition_matches": "Nonnegative x, y at least 1, z at least 2, fifth power plus square plus floor(z²/7)",
+    "positive_index_conjecture_matches": true,
+    "existing_empirical_range_reported_by_source": 2000000000,
+    "new_numerical_verification_record_claimed": false,
+    "new_mathematical_novelty_claimed": false
+  },
+  "finite_replay": [
+    {
+      "n": 1,
+      "witness": [
+        0,
+        1,
+        2
+      ],
+      "summands": [
+        0,
+        1,
+        0
+      ],
+      "sum": 1,
+      "division": {
+        "numerator": 4,
+        "divisor": 7,
+        "quotient": 0,
+        "remainder": 4
+      },
+      "y_lower_bound_satisfied": true,
+      "z_lower_bound_satisfied": true
+    },
+    {
+      "n": 2,
+      "witness": [
+        0,
+        1,
+        3
+      ],
+      "summands": [
+        0,
+        1,
+        1
+      ],
+      "sum": 2,
+      "division": {
+        "numerator": 9,
+        "divisor": 7,
+        "quotient": 1,
+        "remainder": 2
+      },
+      "y_lower_bound_satisfied": true,
+      "z_lower_bound_satisfied": true
+    },
+    {
+      "n": 3,
+      "witness": [
+        0,
+        1,
+        4
+      ],
+      "summands": [
+        0,
+        1,
+        2
+      ],
+      "sum": 3,
+      "division": {
+        "numerator": 16,
+        "divisor": 7,
+        "quotient": 2,
+        "remainder": 2
+      },
+      "y_lower_bound_satisfied": true,
+      "z_lower_bound_satisfied": true
+    },
+    {
+      "n": 4,
+      "witness": [
+        0,
+        1,
+        5
+      ],
+      "summands": [
+        0,
+        1,
+        3
+      ],
+      "sum": 4,
+      "division": {
+        "numerator": 25,
+        "divisor": 7,
+        "quotient": 3,
+        "remainder": 4
+      },
+      "y_lower_bound_satisfied": true,
+      "z_lower_bound_satisfied": true
+    },
+    {
+      "n": 5,
+      "witness": [
+        0,
+        2,
+        3
+      ],
+      "summands": [
+        0,
+        4,
+        1
+      ],
+      "sum": 5,
+      "division": {
+        "numerator": 9,
+        "divisor": 7,
+        "quotient": 1,
+        "remainder": 2
+      },
+      "y_lower_bound_satisfied": true,
+      "z_lower_bound_satisfied": true
+    },
+    {
+      "n": 6,
+      "witness": [
+        0,
+        1,
+        6
+      ],
+      "summands": [
+        0,
+        1,
+        5
+      ],
+      "sum": 6,
+      "division": {
+        "numerator": 36,
+        "divisor": 7,
+        "quotient": 5,
+        "remainder": 1
+      },
+      "y_lower_bound_satisfied": true,
+      "z_lower_bound_satisfied": true
+    },
+    {
+      "n": 7,
+      "witness": [
+        0,
+        2,
+        5
+      ],
+      "summands": [
+        0,
+        4,
+        3
+      ],
+      "sum": 7,
+      "division": {
+        "numerator": 25,
+        "divisor": 7,
+        "quotient": 3,
+        "remainder": 4
+      },
+      "y_lower_bound_satisfied": true,
+      "z_lower_bound_satisfied": true
+    },
+    {
+      "n": 8,
+      "witness": [
+        0,
+        1,
+        7
+      ],
+      "summands": [
+        0,
+        1,
+        7
+      ],
+      "sum": 8,
+      "division": {
+        "numerator": 49,
+        "divisor": 7,
+        "quotient": 7,
+        "remainder": 0
+      },
+      "y_lower_bound_satisfied": true,
+      "z_lower_bound_satisfied": true
+    },
+    {
+      "n": 9,
+      "witness": [
+        0,
+        2,
+        6
+      ],
+      "summands": [
+        0,
+        4,
+        5
+      ],
+      "sum": 9,
+      "division": {
+        "numerator": 36,
+        "divisor": 7,
+        "quotient": 5,
+        "remainder": 1
+      },
+      "y_lower_bound_satisfied": true,
+      "z_lower_bound_satisfied": true
+    },
+    {
+      "n": 10,
+      "witness": [
+        0,
+        1,
+        8
+      ],
+      "summands": [
+        0,
+        1,
+        9
+      ],
+      "sum": 10,
+      "division": {
+        "numerator": 64,
+        "divisor": 7,
+        "quotient": 9,
+        "remainder": 1
+      },
+      "y_lower_bound_satisfied": true,
+      "z_lower_bound_satisfied": true
+    },
+    {
+      "n": 11,
+      "witness": [
+        0,
+        2,
+        7
+      ],
+      "summands": [
+        0,
+        4,
+        7
+      ],
+      "sum": 11,
+      "division": {
+        "numerator": 49,
+        "divisor": 7,
+        "quotient": 7,
+        "remainder": 0
+      },
+      "y_lower_bound_satisfied": true,
+      "z_lower_bound_satisfied": true
+    },
+    {
+      "n": 12,
+      "witness": [
+        0,
+        1,
+        9
+      ],
+      "summands": [
+        0,
+        1,
+        11
+      ],
+      "sum": 12,
+      "division": {
+        "numerator": 81,
+        "divisor": 7,
+        "quotient": 11,
+        "remainder": 4
+      },
+      "y_lower_bound_satisfied": true,
+      "z_lower_bound_satisfied": true
+    },
+    {
+      "n": 13,
+      "witness": [
+        0,
+        2,
+        8
+      ],
+      "summands": [
+        0,
+        4,
+        9
+      ],
+      "sum": 13,
+      "division": {
+        "numerator": 64,
+        "divisor": 7,
+        "quotient": 9,
+        "remainder": 1
+      },
+      "y_lower_bound_satisfied": true,
+      "z_lower_bound_satisfied": true
+    },
+    {
+      "n": 14,
+      "witness": [
+        0,
+        3,
+        6
+      ],
+      "summands": [
+        0,
+        9,
+        5
+      ],
+      "sum": 14,
+      "division": {
+        "numerator": 36,
+        "divisor": 7,
+        "quotient": 5,
+        "remainder": 1
+      },
+      "y_lower_bound_satisfied": true,
+      "z_lower_bound_satisfied": true
+    },
+    {
+      "n": 15,
+      "witness": [
+        0,
+        1,
+        10
+      ],
+      "summands": [
+        0,
+        1,
+        14
+      ],
+      "sum": 15,
+      "division": {
+        "numerator": 100,
+        "divisor": 7,
+        "quotient": 14,
+        "remainder": 2
+      },
+      "y_lower_bound_satisfied": true,
+      "z_lower_bound_satisfied": true
+    },
+    {
+      "n": 16,
+      "witness": [
+        0,
+        3,
+        7
+      ],
+      "summands": [
+        0,
+        9,
+        7
+      ],
+      "sum": 16,
+      "division": {
+        "numerator": 49,
+        "divisor": 7,
+        "quotient": 7,
+        "remainder": 0
+      },
+      "y_lower_bound_satisfied": true,
+      "z_lower_bound_satisfied": true
+    },
+    {
+      "n": 17,
+      "witness": [
+        0,
+        4,
+        3
+      ],
+      "summands": [
+        0,
+        16,
+        1
+      ],
+      "sum": 17,
+      "division": {
+        "numerator": 9,
+        "divisor": 7,
+        "quotient": 1,
+        "remainder": 2
+      },
+      "y_lower_bound_satisfied": true,
+      "z_lower_bound_satisfied": true
+    },
+    {
+      "n": 18,
+      "witness": [
+        0,
+        1,
+        11
+      ],
+      "summands": [
+        0,
+        1,
+        17
+      ],
+      "sum": 18,
+      "division": {
+        "numerator": 121,
+        "divisor": 7,
+        "quotient": 17,
+        "remainder": 2
+      },
+      "y_lower_bound_satisfied": true,
+      "z_lower_bound_satisfied": true
+    },
+    {
+      "n": 19,
+      "witness": [
+        0,
+        4,
+        5
+      ],
+      "summands": [
+        0,
+        16,
+        3
+      ],
+      "sum": 19,
+      "division": {
+        "numerator": 25,
+        "divisor": 7,
+        "quotient": 3,
+        "remainder": 4
+      },
+      "y_lower_bound_satisfied": true,
+      "z_lower_bound_satisfied": true
+    },
+    {
+      "n": 20,
+      "witness": [
+        0,
+        3,
+        9
+      ],
+      "summands": [
+        0,
+        9,
+        11
+      ],
+      "sum": 20,
+      "division": {
+        "numerator": 81,
+        "divisor": 7,
+        "quotient": 11,
+        "remainder": 4
+      },
+      "y_lower_bound_satisfied": true,
+      "z_lower_bound_satisfied": true
+    },
+    {
+      "n": 21,
+      "witness": [
+        0,
+        1,
+        12
+      ],
+      "summands": [
+        0,
+        1,
+        20
+      ],
+      "sum": 21,
+      "division": {
+        "numerator": 144,
+        "divisor": 7,
+        "quotient": 20,
+        "remainder": 4
+      },
+      "y_lower_bound_satisfied": true,
+      "z_lower_bound_satisfied": true
+    },
+    {
+      "n": 22,
+      "witness": [
+        1,
+        1,
+        12
+      ],
+      "summands": [
+        1,
+        1,
+        20
+      ],
+      "sum": 22,
+      "division": {
+        "numerator": 144,
+        "divisor": 7,
+        "quotient": 20,
+        "remainder": 4
+      },
+      "y_lower_bound_satisfied": true,
+      "z_lower_bound_satisfied": true
+    },
+    {
+      "n": 23,
+      "witness": [
+        0,
+        3,
+        10
+      ],
+      "summands": [
+        0,
+        9,
+        14
+      ],
+      "sum": 23,
+      "division": {
+        "numerator": 100,
+        "divisor": 7,
+        "quotient": 14,
+        "remainder": 2
+      },
+      "y_lower_bound_satisfied": true,
+      "z_lower_bound_satisfied": true
+    },
+    {
+      "n": 24,
+      "witness": [
+        0,
+        2,
+        12
+      ],
+      "summands": [
+        0,
+        4,
+        20
+      ],
+      "sum": 24,
+      "division": {
+        "numerator": 144,
+        "divisor": 7,
+        "quotient": 20,
+        "remainder": 4
+      },
+      "y_lower_bound_satisfied": true,
+      "z_lower_bound_satisfied": true
+    },
+    {
+      "n": 25,
+      "witness": [
+        0,
+        1,
+        13
+      ],
+      "summands": [
+        0,
+        1,
+        24
+      ],
+      "sum": 25,
+      "division": {
+        "numerator": 169,
+        "divisor": 7,
+        "quotient": 24,
+        "remainder": 1
+      },
+      "y_lower_bound_satisfied": true,
+      "z_lower_bound_satisfied": true
+    },
+    {
+      "n": 26,
+      "witness": [
+        0,
+        3,
+        11
+      ],
+      "summands": [
+        0,
+        9,
+        17
+      ],
+      "sum": 26,
+      "division": {
+        "numerator": 121,
+        "divisor": 7,
+        "quotient": 17,
+        "remainder": 2
+      },
+      "y_lower_bound_satisfied": true,
+      "z_lower_bound_satisfied": true
+    },
+    {
+      "n": 27,
+      "witness": [
+        0,
+        4,
+        9
+      ],
+      "summands": [
+        0,
+        16,
+        11
+      ],
+      "sum": 27,
+      "division": {
+        "numerator": 81,
+        "divisor": 7,
+        "quotient": 11,
+        "remainder": 4
+      },
+      "y_lower_bound_satisfied": true,
+      "z_lower_bound_satisfied": true
+    },
+    {
+      "n": 28,
+      "witness": [
+        0,
+        2,
+        13
+      ],
+      "summands": [
+        0,
+        4,
+        24
+      ],
+      "sum": 28,
+      "division": {
+        "numerator": 169,
+        "divisor": 7,
+        "quotient": 24,
+        "remainder": 1
+      },
+      "y_lower_bound_satisfied": true,
+      "z_lower_bound_satisfied": true
+    },
+    {
+      "n": 29,
+      "witness": [
+        0,
+        1,
+        14
+      ],
+      "summands": [
+        0,
+        1,
+        28
+      ],
+      "sum": 29,
+      "division": {
+        "numerator": 196,
+        "divisor": 7,
+        "quotient": 28,
+        "remainder": 0
+      },
+      "y_lower_bound_satisfied": true,
+      "z_lower_bound_satisfied": true
+    },
+    {
+      "n": 30,
+      "witness": [
+        0,
+        4,
+        10
+      ],
+      "summands": [
+        0,
+        16,
+        14
+      ],
+      "sum": 30,
+      "division": {
+        "numerator": 100,
+        "divisor": 7,
+        "quotient": 14,
+        "remainder": 2
+      },
+      "y_lower_bound_satisfied": true,
+      "z_lower_bound_satisfied": true
+    },
+    {
+      "n": 31,
+      "witness": [
+        1,
+        4,
+        10
+      ],
+      "summands": [
+        1,
+        16,
+        14
+      ],
+      "sum": 31,
+      "division": {
+        "numerator": 100,
+        "divisor": 7,
+        "quotient": 14,
+        "remainder": 2
+      },
+      "y_lower_bound_satisfied": true,
+      "z_lower_bound_satisfied": true
+    },
+    {
+      "n": 32,
+      "witness": [
+        0,
+        2,
+        14
+      ],
+      "summands": [
+        0,
+        4,
+        28
+      ],
+      "sum": 32,
+      "division": {
+        "numerator": 196,
+        "divisor": 7,
+        "quotient": 28,
+        "remainder": 0
+      },
+      "y_lower_bound_satisfied": true,
+      "z_lower_bound_satisfied": true
+    },
+    {
+      "n": 33,
+      "witness": [
+        0,
+        1,
+        15
+      ],
+      "summands": [
+        0,
+        1,
+        32
+      ],
+      "sum": 33,
+      "division": {
+        "numerator": 225,
+        "divisor": 7,
+        "quotient": 32,
+        "remainder": 1
+      },
+      "y_lower_bound_satisfied": true,
+      "z_lower_bound_satisfied": true
+    },
+    {
+      "n": 34,
+      "witness": [
+        0,
+        5,
+        8
+      ],
+      "summands": [
+        0,
+        25,
+        9
+      ],
+      "sum": 34,
+      "division": {
+        "numerator": 64,
+        "divisor": 7,
+        "quotient": 9,
+        "remainder": 1
+      },
+      "y_lower_bound_satisfied": true,
+      "z_lower_bound_satisfied": true
+    },
+    {
+      "n": 35,
+      "witness": [
+        1,
+        5,
+        8
+      ],
+      "summands": [
+        1,
+        25,
+        9
+      ],
+      "sum": 35,
+      "division": {
+        "numerator": 64,
+        "divisor": 7,
+        "quotient": 9,
+        "remainder": 1
+      },
+      "y_lower_bound_satisfied": true,
+      "z_lower_bound_satisfied": true
+    },
+    {
+      "n": 36,
+      "witness": [
+        0,
+        2,
+        15
+      ],
+      "summands": [
+        0,
+        4,
+        32
+      ],
+      "sum": 36,
+      "division": {
+        "numerator": 225,
+        "divisor": 7,
+        "quotient": 32,
+        "remainder": 1
+      },
+      "y_lower_bound_satisfied": true,
+      "z_lower_bound_satisfied": true
+    },
+    {
+      "n": 37,
+      "witness": [
+        0,
+        1,
+        16
+      ],
+      "summands": [
+        0,
+        1,
+        36
+      ],
+      "sum": 37,
+      "division": {
+        "numerator": 256,
+        "divisor": 7,
+        "quotient": 36,
+        "remainder": 4
+      },
+      "y_lower_bound_satisfied": true,
+      "z_lower_bound_satisfied": true
+    },
+    {
+      "n": 38,
+      "witness": [
+        0,
+        6,
+        4
+      ],
+      "summands": [
+        0,
+        36,
+        2
+      ],
+      "sum": 38,
+      "division": {
+        "numerator": 16,
+        "divisor": 7,
+        "quotient": 2,
+        "remainder": 2
+      },
+      "y_lower_bound_satisfied": true,
+      "z_lower_bound_satisfied": true
+    },
+    {
+      "n": 39,
+      "witness": [
+        0,
+        5,
+        10
+      ],
+      "summands": [
+        0,
+        25,
+        14
+      ],
+      "sum": 39,
+      "division": {
+        "numerator": 100,
+        "divisor": 7,
+        "quotient": 14,
+        "remainder": 2
+      },
+      "y_lower_bound_satisfied": true,
+      "z_lower_bound_satisfied": true
+    },
+    {
+      "n": 40,
+      "witness": [
+        0,
+        2,
+        16
+      ],
+      "summands": [
+        0,
+        4,
+        36
+      ],
+      "sum": 40,
+      "division": {
+        "numerator": 256,
+        "divisor": 7,
+        "quotient": 36,
+        "remainder": 4
+      },
+      "y_lower_bound_satisfied": true,
+      "z_lower_bound_satisfied": true
+    },
+    {
+      "n": 41,
+      "witness": [
+        0,
+        3,
+        15
+      ],
+      "summands": [
+        0,
+        9,
+        32
+      ],
+      "sum": 41,
+      "division": {
+        "numerator": 225,
+        "divisor": 7,
+        "quotient": 32,
+        "remainder": 1
+      },
+      "y_lower_bound_satisfied": true,
+      "z_lower_bound_satisfied": true
+    },
+    {
+      "n": 42,
+      "witness": [
+        0,
+        1,
+        17
+      ],
+      "summands": [
+        0,
+        1,
+        41
+      ],
+      "sum": 42,
+      "division": {
+        "numerator": 289,
+        "divisor": 7,
+        "quotient": 41,
+        "remainder": 2
+      },
+      "y_lower_bound_satisfied": true,
+      "z_lower_bound_satisfied": true
+    },
+    {
+      "n": 43,
+      "witness": [
+        0,
+        6,
+        7
+      ],
+      "summands": [
+        0,
+        36,
+        7
+      ],
+      "sum": 43,
+      "division": {
+        "numerator": 49,
+        "divisor": 7,
+        "quotient": 7,
+        "remainder": 0
+      },
+      "y_lower_bound_satisfied": true,
+      "z_lower_bound_satisfied": true
+    },
+    {
+      "n": 44,
+      "witness": [
+        0,
+        4,
+        14
+      ],
+      "summands": [
+        0,
+        16,
+        28
+      ],
+      "sum": 44,
+      "division": {
+        "numerator": 196,
+        "divisor": 7,
+        "quotient": 28,
+        "remainder": 0
+      },
+      "y_lower_bound_satisfied": true,
+      "z_lower_bound_satisfied": true
+    },
+    {
+      "n": 45,
+      "witness": [
+        0,
+        2,
+        17
+      ],
+      "summands": [
+        0,
+        4,
+        41
+      ],
+      "sum": 45,
+      "division": {
+        "numerator": 289,
+        "divisor": 7,
+        "quotient": 41,
+        "remainder": 2
+      },
+      "y_lower_bound_satisfied": true,
+      "z_lower_bound_satisfied": true
+    },
+    {
+      "n": 46,
+      "witness": [
+        1,
+        2,
+        17
+      ],
+      "summands": [
+        1,
+        4,
+        41
+      ],
+      "sum": 46,
+      "division": {
+        "numerator": 289,
+        "divisor": 7,
+        "quotient": 41,
+        "remainder": 2
+      },
+      "y_lower_bound_satisfied": true,
+      "z_lower_bound_satisfied": true
+    },
+    {
+      "n": 47,
+      "witness": [
+        0,
+        1,
+        18
+      ],
+      "summands": [
+        0,
+        1,
+        46
+      ],
+      "sum": 47,
+      "division": {
+        "numerator": 324,
+        "divisor": 7,
+        "quotient": 46,
+        "remainder": 2
+      },
+      "y_lower_bound_satisfied": true,
+      "z_lower_bound_satisfied": true
+    },
+    {
+      "n": 48,
+      "witness": [
+        0,
+        4,
+        15
+      ],
+      "summands": [
+        0,
+        16,
+        32
+      ],
+      "sum": 48,
+      "division": {
+        "numerator": 225,
+        "divisor": 7,
+        "quotient": 32,
+        "remainder": 1
+      },
+      "y_lower_bound_satisfied": true,
+      "z_lower_bound_satisfied": true
+    },
+    {
+      "n": 49,
+      "witness": [
+        0,
+        5,
+        13
+      ],
+      "summands": [
+        0,
+        25,
+        24
+      ],
+      "sum": 49,
+      "division": {
+        "numerator": 169,
+        "divisor": 7,
+        "quotient": 24,
+        "remainder": 1
+      },
+      "y_lower_bound_satisfied": true,
+      "z_lower_bound_satisfied": true
+    },
+    {
+      "n": 50,
+      "witness": [
+        0,
+        2,
+        18
+      ],
+      "summands": [
+        0,
+        4,
+        46
+      ],
+      "sum": 50,
+      "division": {
+        "numerator": 324,
+        "divisor": 7,
+        "quotient": 46,
+        "remainder": 2
+      },
+      "y_lower_bound_satisfied": true,
+      "z_lower_bound_satisfied": true
+    },
+    {
+      "n": 51,
+      "witness": [
+        0,
+        7,
+        4
+      ],
+      "summands": [
+        0,
+        49,
+        2
+      ],
+      "sum": 51,
+      "division": {
+        "numerator": 16,
+        "divisor": 7,
+        "quotient": 2,
+        "remainder": 2
+      },
+      "y_lower_bound_satisfied": true,
+      "z_lower_bound_satisfied": true
+    },
+    {
+      "n": 52,
+      "witness": [
+        0,
+        1,
+        19
+      ],
+      "summands": [
+        0,
+        1,
+        51
+      ],
+      "sum": 52,
+      "division": {
+        "numerator": 361,
+        "divisor": 7,
+        "quotient": 51,
+        "remainder": 4
+      },
+      "y_lower_bound_satisfied": true,
+      "z_lower_bound_satisfied": true
+    },
+    {
+      "n": 53,
+      "witness": [
+        0,
+        5,
+        14
+      ],
+      "summands": [
+        0,
+        25,
+        28
+      ],
+      "sum": 53,
+      "division": {
+        "numerator": 196,
+        "divisor": 7,
+        "quotient": 28,
+        "remainder": 0
+      },
+      "y_lower_bound_satisfied": true,
+      "z_lower_bound_satisfied": true
+    },
+    {
+      "n": 54,
+      "witness": [
+        0,
+        7,
+        6
+      ],
+      "summands": [
+        0,
+        49,
+        5
+      ],
+      "sum": 54,
+      "division": {
+        "numerator": 36,
+        "divisor": 7,
+        "quotient": 5,
+        "remainder": 1
+      },
+      "y_lower_bound_satisfied": true,
+      "z_lower_bound_satisfied": true
+    },
+    {
+      "n": 55,
+      "witness": [
+        0,
+        2,
+        19
+      ],
+      "summands": [
+        0,
+        4,
+        51
+      ],
+      "sum": 55,
+      "division": {
+        "numerator": 361,
+        "divisor": 7,
+        "quotient": 51,
+        "remainder": 4
+      },
+      "y_lower_bound_satisfied": true,
+      "z_lower_bound_satisfied": true
+    },
+    {
+      "n": 56,
+      "witness": [
+        0,
+        6,
+        12
+      ],
+      "summands": [
+        0,
+        36,
+        20
+      ],
+      "sum": 56,
+      "division": {
+        "numerator": 144,
+        "divisor": 7,
+        "quotient": 20,
+        "remainder": 4
+      },
+      "y_lower_bound_satisfied": true,
+      "z_lower_bound_satisfied": true
+    },
+    {
+      "n": 57,
+      "witness": [
+        0,
+        4,
+        17
+      ],
+      "summands": [
+        0,
+        16,
+        41
+      ],
+      "sum": 57,
+      "division": {
+        "numerator": 289,
+        "divisor": 7,
+        "quotient": 41,
+        "remainder": 2
+      },
+      "y_lower_bound_satisfied": true,
+      "z_lower_bound_satisfied": true
+    },
+    {
+      "n": 58,
+      "witness": [
+        0,
+        1,
+        20
+      ],
+      "summands": [
+        0,
+        1,
+        57
+      ],
+      "sum": 58,
+      "division": {
+        "numerator": 400,
+        "divisor": 7,
+        "quotient": 57,
+        "remainder": 1
+      },
+      "y_lower_bound_satisfied": true,
+      "z_lower_bound_satisfied": true
+    },
+    {
+      "n": 59,
+      "witness": [
+        1,
+        1,
+        20
+      ],
+      "summands": [
+        1,
+        1,
+        57
+      ],
+      "sum": 59,
+      "division": {
+        "numerator": 400,
+        "divisor": 7,
+        "quotient": 57,
+        "remainder": 1
+      },
+      "y_lower_bound_satisfied": true,
+      "z_lower_bound_satisfied": true
+    },
+    {
+      "n": 60,
+      "witness": [
+        0,
+        3,
+        19
+      ],
+      "summands": [
+        0,
+        9,
+        51
+      ],
+      "sum": 60,
+      "division": {
+        "numerator": 361,
+        "divisor": 7,
+        "quotient": 51,
+        "remainder": 4
+      },
+      "y_lower_bound_satisfied": true,
+      "z_lower_bound_satisfied": true
+    },
+    {
+      "n": 61,
+      "witness": [
+        0,
+        2,
+        20
+      ],
+      "summands": [
+        0,
+        4,
+        57
+      ],
+      "sum": 61,
+      "division": {
+        "numerator": 400,
+        "divisor": 7,
+        "quotient": 57,
+        "remainder": 1
+      },
+      "y_lower_bound_satisfied": true,
+      "z_lower_bound_satisfied": true
+    },
+    {
+      "n": 62,
+      "witness": [
+        0,
+        4,
+        18
+      ],
+      "summands": [
+        0,
+        16,
+        46
+      ],
+      "sum": 62,
+      "division": {
+        "numerator": 324,
+        "divisor": 7,
+        "quotient": 46,
+        "remainder": 2
+      },
+      "y_lower_bound_satisfied": true,
+      "z_lower_bound_satisfied": true
+    },
+    {
+      "n": 63,
+      "witness": [
+        0,
+        7,
+        10
+      ],
+      "summands": [
+        0,
+        49,
+        14
+      ],
+      "sum": 63,
+      "division": {
+        "numerator": 100,
+        "divisor": 7,
+        "quotient": 14,
+        "remainder": 2
+      },
+      "y_lower_bound_satisfied": true,
+      "z_lower_bound_satisfied": true
+    },
+    {
+      "n": 64,
+      "witness": [
+        0,
+        1,
+        21
+      ],
+      "summands": [
+        0,
+        1,
+        63
+      ],
+      "sum": 64,
+      "division": {
+        "numerator": 441,
+        "divisor": 7,
+        "quotient": 63,
+        "remainder": 0
+      },
+      "y_lower_bound_satisfied": true,
+      "z_lower_bound_satisfied": true
+    },
+    {
+      "n": 65,
+      "witness": [
+        0,
+        8,
+        3
+      ],
+      "summands": [
+        0,
+        64,
+        1
+      ],
+      "sum": 65,
+      "division": {
+        "numerator": 9,
+        "divisor": 7,
+        "quotient": 1,
+        "remainder": 2
+      },
+      "y_lower_bound_satisfied": true,
+      "z_lower_bound_satisfied": true
+    },
+    {
+      "n": 66,
+      "witness": [
+        0,
+        3,
+        20
+      ],
+      "summands": [
+        0,
+        9,
+        57
+      ],
+      "sum": 66,
+      "division": {
+        "numerator": 400,
+        "divisor": 7,
+        "quotient": 57,
+        "remainder": 1
+      },
+      "y_lower_bound_satisfied": true,
+      "z_lower_bound_satisfied": true
+    },
+    {
+      "n": 67,
+      "witness": [
+        0,
+        2,
+        21
+      ],
+      "summands": [
+        0,
+        4,
+        63
+      ],
+      "sum": 67,
+      "division": {
+        "numerator": 441,
+        "divisor": 7,
+        "quotient": 63,
+        "remainder": 0
+      },
+      "y_lower_bound_satisfied": true,
+      "z_lower_bound_satisfied": true
+    },
+    {
+      "n": 68,
+      "witness": [
+        0,
+        6,
+        15
+      ],
+      "summands": [
+        0,
+        36,
+        32
+      ],
+      "sum": 68,
+      "division": {
+        "numerator": 225,
+        "divisor": 7,
+        "quotient": 32,
+        "remainder": 1
+      },
+      "y_lower_bound_satisfied": true,
+      "z_lower_bound_satisfied": true
+    },
+    {
+      "n": 69,
+      "witness": [
+        0,
+        7,
+        12
+      ],
+      "summands": [
+        0,
+        49,
+        20
+      ],
+      "sum": 69,
+      "division": {
+        "numerator": 144,
+        "divisor": 7,
+        "quotient": 20,
+        "remainder": 4
+      },
+      "y_lower_bound_satisfied": true,
+      "z_lower_bound_satisfied": true
+    },
+    {
+      "n": 70,
+      "witness": [
+        0,
+        1,
+        22
+      ],
+      "summands": [
+        0,
+        1,
+        69
+      ],
+      "sum": 70,
+      "division": {
+        "numerator": 484,
+        "divisor": 7,
+        "quotient": 69,
+        "remainder": 1
+      },
+      "y_lower_bound_satisfied": true,
+      "z_lower_bound_satisfied": true
+    },
+    {
+      "n": 71,
+      "witness": [
+        0,
+        5,
+        18
+      ],
+      "summands": [
+        0,
+        25,
+        46
+      ],
+      "sum": 71,
+      "division": {
+        "numerator": 324,
+        "divisor": 7,
+        "quotient": 46,
+        "remainder": 2
+      },
+      "y_lower_bound_satisfied": true,
+      "z_lower_bound_satisfied": true
+    },
+    {
+      "n": 72,
+      "witness": [
+        0,
+        3,
+        21
+      ],
+      "summands": [
+        0,
+        9,
+        63
+      ],
+      "sum": 72,
+      "division": {
+        "numerator": 441,
+        "divisor": 7,
+        "quotient": 63,
+        "remainder": 0
+      },
+      "y_lower_bound_satisfied": true,
+      "z_lower_bound_satisfied": true
+    },
+    {
+      "n": 73,
+      "witness": [
+        0,
+        2,
+        22
+      ],
+      "summands": [
+        0,
+        4,
+        69
+      ],
+      "sum": 73,
+      "division": {
+        "numerator": 484,
+        "divisor": 7,
+        "quotient": 69,
+        "remainder": 1
+      },
+      "y_lower_bound_satisfied": true,
+      "z_lower_bound_satisfied": true
+    },
+    {
+      "n": 74,
+      "witness": [
+        1,
+        2,
+        22
+      ],
+      "summands": [
+        1,
+        4,
+        69
+      ],
+      "sum": 74,
+      "division": {
+        "numerator": 484,
+        "divisor": 7,
+        "quotient": 69,
+        "remainder": 1
+      },
+      "y_lower_bound_satisfied": true,
+      "z_lower_bound_satisfied": true
+    },
+    {
+      "n": 75,
+      "witness": [
+        0,
+        8,
+        9
+      ],
+      "summands": [
+        0,
+        64,
+        11
+      ],
+      "sum": 75,
+      "division": {
+        "numerator": 81,
+        "divisor": 7,
+        "quotient": 11,
+        "remainder": 4
+      },
+      "y_lower_bound_satisfied": true,
+      "z_lower_bound_satisfied": true
+    },
+    {
+      "n": 76,
+      "witness": [
+        0,
+        1,
+        23
+      ],
+      "summands": [
+        0,
+        1,
+        75
+      ],
+      "sum": 76,
+      "division": {
+        "numerator": 529,
+        "divisor": 7,
+        "quotient": 75,
+        "remainder": 4
+      },
+      "y_lower_bound_satisfied": true,
+      "z_lower_bound_satisfied": true
+    },
+    {
+      "n": 77,
+      "witness": [
+        0,
+        6,
+        17
+      ],
+      "summands": [
+        0,
+        36,
+        41
+      ],
+      "sum": 77,
+      "division": {
+        "numerator": 289,
+        "divisor": 7,
+        "quotient": 41,
+        "remainder": 2
+      },
+      "y_lower_bound_satisfied": true,
+      "z_lower_bound_satisfied": true
+    },
+    {
+      "n": 78,
+      "witness": [
+        0,
+        3,
+        22
+      ],
+      "summands": [
+        0,
+        9,
+        69
+      ],
+      "sum": 78,
+      "division": {
+        "numerator": 484,
+        "divisor": 7,
+        "quotient": 69,
+        "remainder": 1
+      },
+      "y_lower_bound_satisfied": true,
+      "z_lower_bound_satisfied": true
+    },
+    {
+      "n": 79,
+      "witness": [
+        0,
+        2,
+        23
+      ],
+      "summands": [
+        0,
+        4,
+        75
+      ],
+      "sum": 79,
+      "division": {
+        "numerator": 529,
+        "divisor": 7,
+        "quotient": 75,
+        "remainder": 4
+      },
+      "y_lower_bound_satisfied": true,
+      "z_lower_bound_satisfied": true
+    },
+    {
+      "n": 80,
+      "witness": [
+        1,
+        2,
+        23
+      ],
+      "summands": [
+        1,
+        4,
+        75
+      ],
+      "sum": 80,
+      "division": {
+        "numerator": 529,
+        "divisor": 7,
+        "quotient": 75,
+        "remainder": 4
+      },
+      "y_lower_bound_satisfied": true,
+      "z_lower_bound_satisfied": true
+    },
+    {
+      "n": 81,
+      "witness": [
+        0,
+        7,
+        15
+      ],
+      "summands": [
+        0,
+        49,
+        32
+      ],
+      "sum": 81,
+      "division": {
+        "numerator": 225,
+        "divisor": 7,
+        "quotient": 32,
+        "remainder": 1
+      },
+      "y_lower_bound_satisfied": true,
+      "z_lower_bound_satisfied": true
+    },
+    {
+      "n": 82,
+      "witness": [
+        0,
+        5,
+        20
+      ],
+      "summands": [
+        0,
+        25,
+        57
+      ],
+      "sum": 82,
+      "division": {
+        "numerator": 400,
+        "divisor": 7,
+        "quotient": 57,
+        "remainder": 1
+      },
+      "y_lower_bound_satisfied": true,
+      "z_lower_bound_satisfied": true
+    },
+    {
+      "n": 83,
+      "witness": [
+        0,
+        1,
+        24
+      ],
+      "summands": [
+        0,
+        1,
+        82
+      ],
+      "sum": 83,
+      "division": {
+        "numerator": 576,
+        "divisor": 7,
+        "quotient": 82,
+        "remainder": 2
+      },
+      "y_lower_bound_satisfied": true,
+      "z_lower_bound_satisfied": true
+    },
+    {
+      "n": 84,
+      "witness": [
+        0,
+        3,
+        23
+      ],
+      "summands": [
+        0,
+        9,
+        75
+      ],
+      "sum": 84,
+      "division": {
+        "numerator": 529,
+        "divisor": 7,
+        "quotient": 75,
+        "remainder": 4
+      },
+      "y_lower_bound_satisfied": true,
+      "z_lower_bound_satisfied": true
+    },
+    {
+      "n": 85,
+      "witness": [
+        0,
+        4,
+        22
+      ],
+      "summands": [
+        0,
+        16,
+        69
+      ],
+      "sum": 85,
+      "division": {
+        "numerator": 484,
+        "divisor": 7,
+        "quotient": 69,
+        "remainder": 1
+      },
+      "y_lower_bound_satisfied": true,
+      "z_lower_bound_satisfied": true
+    },
+    {
+      "n": 86,
+      "witness": [
+        0,
+        2,
+        24
+      ],
+      "summands": [
+        0,
+        4,
+        82
+      ],
+      "sum": 86,
+      "division": {
+        "numerator": 576,
+        "divisor": 7,
+        "quotient": 82,
+        "remainder": 2
+      },
+      "y_lower_bound_satisfied": true,
+      "z_lower_bound_satisfied": true
+    },
+    {
+      "n": 87,
+      "witness": [
+        0,
+        6,
+        19
+      ],
+      "summands": [
+        0,
+        36,
+        51
+      ],
+      "sum": 87,
+      "division": {
+        "numerator": 361,
+        "divisor": 7,
+        "quotient": 51,
+        "remainder": 4
+      },
+      "y_lower_bound_satisfied": true,
+      "z_lower_bound_satisfied": true
+    },
+    {
+      "n": 88,
+      "witness": [
+        0,
+        5,
+        21
+      ],
+      "summands": [
+        0,
+        25,
+        63
+      ],
+      "sum": 88,
+      "division": {
+        "numerator": 441,
+        "divisor": 7,
+        "quotient": 63,
+        "remainder": 0
+      },
+      "y_lower_bound_satisfied": true,
+      "z_lower_bound_satisfied": true
+    },
+    {
+      "n": 89,
+      "witness": [
+        1,
+        5,
+        21
+      ],
+      "summands": [
+        1,
+        25,
+        63
+      ],
+      "sum": 89,
+      "division": {
+        "numerator": 441,
+        "divisor": 7,
+        "quotient": 63,
+        "remainder": 0
+      },
+      "y_lower_bound_satisfied": true,
+      "z_lower_bound_satisfied": true
+    },
+    {
+      "n": 90,
+      "witness": [
+        0,
+        1,
+        25
+      ],
+      "summands": [
+        0,
+        1,
+        89
+      ],
+      "sum": 90,
+      "division": {
+        "numerator": 625,
+        "divisor": 7,
+        "quotient": 89,
+        "remainder": 2
+      },
+      "y_lower_bound_satisfied": true,
+      "z_lower_bound_satisfied": true
+    },
+    {
+      "n": 91,
+      "witness": [
+        0,
+        3,
+        24
+      ],
+      "summands": [
+        0,
+        9,
+        82
+      ],
+      "sum": 91,
+      "division": {
+        "numerator": 576,
+        "divisor": 7,
+        "quotient": 82,
+        "remainder": 2
+      },
+      "y_lower_bound_satisfied": true,
+      "z_lower_bound_satisfied": true
+    },
+    {
+      "n": 92,
+      "witness": [
+        0,
+        8,
+        14
+      ],
+      "summands": [
+        0,
+        64,
+        28
+      ],
+      "sum": 92,
+      "division": {
+        "numerator": 196,
+        "divisor": 7,
+        "quotient": 28,
+        "remainder": 0
+      },
+      "y_lower_bound_satisfied": true,
+      "z_lower_bound_satisfied": true
+    },
+    {
+      "n": 93,
+      "witness": [
+        0,
+        2,
+        25
+      ],
+      "summands": [
+        0,
+        4,
+        89
+      ],
+      "sum": 93,
+      "division": {
+        "numerator": 625,
+        "divisor": 7,
+        "quotient": 89,
+        "remainder": 2
+      },
+      "y_lower_bound_satisfied": true,
+      "z_lower_bound_satisfied": true
+    },
+    {
+      "n": 94,
+      "witness": [
+        0,
+        5,
+        22
+      ],
+      "summands": [
+        0,
+        25,
+        69
+      ],
+      "sum": 94,
+      "division": {
+        "numerator": 484,
+        "divisor": 7,
+        "quotient": 69,
+        "remainder": 1
+      },
+      "y_lower_bound_satisfied": true,
+      "z_lower_bound_satisfied": true
+    },
+    {
+      "n": 95,
+      "witness": [
+        0,
+        7,
+        18
+      ],
+      "summands": [
+        0,
+        49,
+        46
+      ],
+      "sum": 95,
+      "division": {
+        "numerator": 324,
+        "divisor": 7,
+        "quotient": 46,
+        "remainder": 2
+      },
+      "y_lower_bound_satisfied": true,
+      "z_lower_bound_satisfied": true
+    },
+    {
+      "n": 96,
+      "witness": [
+        0,
+        8,
+        15
+      ],
+      "summands": [
+        0,
+        64,
+        32
+      ],
+      "sum": 96,
+      "division": {
+        "numerator": 225,
+        "divisor": 7,
+        "quotient": 32,
+        "remainder": 1
+      },
+      "y_lower_bound_satisfied": true,
+      "z_lower_bound_satisfied": true
+    },
+    {
+      "n": 97,
+      "witness": [
+        0,
+        1,
+        26
+      ],
+      "summands": [
+        0,
+        1,
+        96
+      ],
+      "sum": 97,
+      "division": {
+        "numerator": 676,
+        "divisor": 7,
+        "quotient": 96,
+        "remainder": 4
+      },
+      "y_lower_bound_satisfied": true,
+      "z_lower_bound_satisfied": true
+    },
+    {
+      "n": 98,
+      "witness": [
+        0,
+        3,
+        25
+      ],
+      "summands": [
+        0,
+        9,
+        89
+      ],
+      "sum": 98,
+      "division": {
+        "numerator": 625,
+        "divisor": 7,
+        "quotient": 89,
+        "remainder": 2
+      },
+      "y_lower_bound_satisfied": true,
+      "z_lower_bound_satisfied": true
+    },
+    {
+      "n": 99,
+      "witness": [
+        0,
+        6,
+        21
+      ],
+      "summands": [
+        0,
+        36,
+        63
+      ],
+      "sum": 99,
+      "division": {
+        "numerator": 441,
+        "divisor": 7,
+        "quotient": 63,
+        "remainder": 0
+      },
+      "y_lower_bound_satisfied": true,
+      "z_lower_bound_satisfied": true
+    },
+    {
+      "n": 100,
+      "witness": [
+        0,
+        2,
+        26
+      ],
+      "summands": [
+        0,
+        4,
+        96
+      ],
+      "sum": 100,
+      "division": {
+        "numerator": 676,
+        "divisor": 7,
+        "quotient": 96,
+        "remainder": 4
+      },
+      "y_lower_bound_satisfied": true,
+      "z_lower_bound_satisfied": true
+    },
+    {
+      "n": 101,
+      "witness": [
+        0,
+        9,
+        12
+      ],
+      "summands": [
+        0,
+        81,
+        20
+      ],
+      "sum": 101,
+      "division": {
+        "numerator": 144,
+        "divisor": 7,
+        "quotient": 20,
+        "remainder": 4
+      },
+      "y_lower_bound_satisfied": true,
+      "z_lower_bound_satisfied": true
+    },
+    {
+      "n": 102,
+      "witness": [
+        0,
+        10,
+        4
+      ],
+      "summands": [
+        0,
+        100,
+        2
+      ],
+      "sum": 102,
+      "division": {
+        "numerator": 16,
+        "divisor": 7,
+        "quotient": 2,
+        "remainder": 2
+      },
+      "y_lower_bound_satisfied": true,
+      "z_lower_bound_satisfied": true
+    },
+    {
+      "n": 103,
+      "witness": [
+        0,
+        10,
+        5
+      ],
+      "summands": [
+        0,
+        100,
+        3
+      ],
+      "sum": 103,
+      "division": {
+        "numerator": 25,
+        "divisor": 7,
+        "quotient": 3,
+        "remainder": 4
+      },
+      "y_lower_bound_satisfied": true,
+      "z_lower_bound_satisfied": true
+    },
+    {
+      "n": 104,
+      "witness": [
+        1,
+        10,
+        5
+      ],
+      "summands": [
+        1,
+        100,
+        3
+      ],
+      "sum": 104,
+      "division": {
+        "numerator": 25,
+        "divisor": 7,
+        "quotient": 3,
+        "remainder": 4
+      },
+      "y_lower_bound_satisfied": true,
+      "z_lower_bound_satisfied": true
+    },
+    {
+      "n": 105,
+      "witness": [
+        0,
+        1,
+        27
+      ],
+      "summands": [
+        0,
+        1,
+        104
+      ],
+      "sum": 105,
+      "division": {
+        "numerator": 729,
+        "divisor": 7,
+        "quotient": 104,
+        "remainder": 1
+      },
+      "y_lower_bound_satisfied": true,
+      "z_lower_bound_satisfied": true
+    },
+    {
+      "n": 106,
+      "witness": [
+        0,
+        7,
+        20
+      ],
+      "summands": [
+        0,
+        49,
+        57
+      ],
+      "sum": 106,
+      "division": {
+        "numerator": 400,
+        "divisor": 7,
+        "quotient": 57,
+        "remainder": 1
+      },
+      "y_lower_bound_satisfied": true,
+      "z_lower_bound_satisfied": true
+    },
+    {
+      "n": 107,
+      "witness": [
+        0,
+        5,
+        24
+      ],
+      "summands": [
+        0,
+        25,
+        82
+      ],
+      "sum": 107,
+      "division": {
+        "numerator": 576,
+        "divisor": 7,
+        "quotient": 82,
+        "remainder": 2
+      },
+      "y_lower_bound_satisfied": true,
+      "z_lower_bound_satisfied": true
+    },
+    {
+      "n": 108,
+      "witness": [
+        0,
+        2,
+        27
+      ],
+      "summands": [
+        0,
+        4,
+        104
+      ],
+      "sum": 108,
+      "division": {
+        "numerator": 729,
+        "divisor": 7,
+        "quotient": 104,
+        "remainder": 1
+      },
+      "y_lower_bound_satisfied": true,
+      "z_lower_bound_satisfied": true
+    },
+    {
+      "n": 109,
+      "witness": [
+        0,
+        9,
+        14
+      ],
+      "summands": [
+        0,
+        81,
+        28
+      ],
+      "sum": 109,
+      "division": {
+        "numerator": 196,
+        "divisor": 7,
+        "quotient": 28,
+        "remainder": 0
+      },
+      "y_lower_bound_satisfied": true,
+      "z_lower_bound_satisfied": true
+    },
+    {
+      "n": 110,
+      "witness": [
+        0,
+        8,
+        18
+      ],
+      "summands": [
+        0,
+        64,
+        46
+      ],
+      "sum": 110,
+      "division": {
+        "numerator": 324,
+        "divisor": 7,
+        "quotient": 46,
+        "remainder": 2
+      },
+      "y_lower_bound_satisfied": true,
+      "z_lower_bound_satisfied": true
+    },
+    {
+      "n": 111,
+      "witness": [
+        0,
+        6,
+        23
+      ],
+      "summands": [
+        0,
+        36,
+        75
+      ],
+      "sum": 111,
+      "division": {
+        "numerator": 529,
+        "divisor": 7,
+        "quotient": 75,
+        "remainder": 4
+      },
+      "y_lower_bound_satisfied": true,
+      "z_lower_bound_satisfied": true
+    },
+    {
+      "n": 112,
+      "witness": [
+        0,
+        4,
+        26
+      ],
+      "summands": [
+        0,
+        16,
+        96
+      ],
+      "sum": 112,
+      "division": {
+        "numerator": 676,
+        "divisor": 7,
+        "quotient": 96,
+        "remainder": 4
+      },
+      "y_lower_bound_satisfied": true,
+      "z_lower_bound_satisfied": true
+    },
+    {
+      "n": 113,
+      "witness": [
+        0,
+        1,
+        28
+      ],
+      "summands": [
+        0,
+        1,
+        112
+      ],
+      "sum": 113,
+      "division": {
+        "numerator": 784,
+        "divisor": 7,
+        "quotient": 112,
+        "remainder": 0
+      },
+      "y_lower_bound_satisfied": true,
+      "z_lower_bound_satisfied": true
+    },
+    {
+      "n": 114,
+      "witness": [
+        0,
+        5,
+        25
+      ],
+      "summands": [
+        0,
+        25,
+        89
+      ],
+      "sum": 114,
+      "division": {
+        "numerator": 625,
+        "divisor": 7,
+        "quotient": 89,
+        "remainder": 2
+      },
+      "y_lower_bound_satisfied": true,
+      "z_lower_bound_satisfied": true
+    },
+    {
+      "n": 115,
+      "witness": [
+        0,
+        8,
+        19
+      ],
+      "summands": [
+        0,
+        64,
+        51
+      ],
+      "sum": 115,
+      "division": {
+        "numerator": 361,
+        "divisor": 7,
+        "quotient": 51,
+        "remainder": 4
+      },
+      "y_lower_bound_satisfied": true,
+      "z_lower_bound_satisfied": true
+    },
+    {
+      "n": 116,
+      "witness": [
+        0,
+        2,
+        28
+      ],
+      "summands": [
+        0,
+        4,
+        112
+      ],
+      "sum": 116,
+      "division": {
+        "numerator": 784,
+        "divisor": 7,
+        "quotient": 112,
+        "remainder": 0
+      },
+      "y_lower_bound_satisfied": true,
+      "z_lower_bound_satisfied": true
+    },
+    {
+      "n": 117,
+      "witness": [
+        0,
+        9,
+        16
+      ],
+      "summands": [
+        0,
+        81,
+        36
+      ],
+      "sum": 117,
+      "division": {
+        "numerator": 256,
+        "divisor": 7,
+        "quotient": 36,
+        "remainder": 4
+      },
+      "y_lower_bound_satisfied": true,
+      "z_lower_bound_satisfied": true
+    },
+    {
+      "n": 118,
+      "witness": [
+        0,
+        6,
+        24
+      ],
+      "summands": [
+        0,
+        36,
+        82
+      ],
+      "sum": 118,
+      "division": {
+        "numerator": 576,
+        "divisor": 7,
+        "quotient": 82,
+        "remainder": 2
+      },
+      "y_lower_bound_satisfied": true,
+      "z_lower_bound_satisfied": true
+    },
+    {
+      "n": 119,
+      "witness": [
+        1,
+        6,
+        24
+      ],
+      "summands": [
+        1,
+        36,
+        82
+      ],
+      "sum": 119,
+      "division": {
+        "numerator": 576,
+        "divisor": 7,
+        "quotient": 82,
+        "remainder": 2
+      },
+      "y_lower_bound_satisfied": true,
+      "z_lower_bound_satisfied": true
+    },
+    {
+      "n": 120,
+      "witness": [
+        0,
+        4,
+        27
+      ],
+      "summands": [
+        0,
+        16,
+        104
+      ],
+      "sum": 120,
+      "division": {
+        "numerator": 729,
+        "divisor": 7,
+        "quotient": 104,
+        "remainder": 1
+      },
+      "y_lower_bound_satisfied": true,
+      "z_lower_bound_satisfied": true
+    },
+    {
+      "n": 121,
+      "witness": [
+        0,
+        1,
+        29
+      ],
+      "summands": [
+        0,
+        1,
+        120
+      ],
+      "sum": 121,
+      "division": {
+        "numerator": 841,
+        "divisor": 7,
+        "quotient": 120,
+        "remainder": 1
+      },
+      "y_lower_bound_satisfied": true,
+      "z_lower_bound_satisfied": true
+    },
+    {
+      "n": 122,
+      "witness": [
+        0,
+        9,
+        17
+      ],
+      "summands": [
+        0,
+        81,
+        41
+      ],
+      "sum": 122,
+      "division": {
+        "numerator": 289,
+        "divisor": 7,
+        "quotient": 41,
+        "remainder": 2
+      },
+      "y_lower_bound_satisfied": true,
+      "z_lower_bound_satisfied": true
+    },
+    {
+      "n": 123,
+      "witness": [
+        0,
+        11,
+        4
+      ],
+      "summands": [
+        0,
+        121,
+        2
+      ],
+      "sum": 123,
+      "division": {
+        "numerator": 16,
+        "divisor": 7,
+        "quotient": 2,
+        "remainder": 2
+      },
+      "y_lower_bound_satisfied": true,
+      "z_lower_bound_satisfied": true
+    },
+    {
+      "n": 124,
+      "witness": [
+        0,
+        2,
+        29
+      ],
+      "summands": [
+        0,
+        4,
+        120
+      ],
+      "sum": 124,
+      "division": {
+        "numerator": 841,
+        "divisor": 7,
+        "quotient": 120,
+        "remainder": 1
+      },
+      "y_lower_bound_satisfied": true,
+      "z_lower_bound_satisfied": true
+    },
+    {
+      "n": 125,
+      "witness": [
+        0,
+        6,
+        25
+      ],
+      "summands": [
+        0,
+        36,
+        89
+      ],
+      "sum": 125,
+      "division": {
+        "numerator": 625,
+        "divisor": 7,
+        "quotient": 89,
+        "remainder": 2
+      },
+      "y_lower_bound_satisfied": true,
+      "z_lower_bound_satisfied": true
+    },
+    {
+      "n": 126,
+      "witness": [
+        0,
+        11,
+        6
+      ],
+      "summands": [
+        0,
+        121,
+        5
+      ],
+      "sum": 126,
+      "division": {
+        "numerator": 36,
+        "divisor": 7,
+        "quotient": 5,
+        "remainder": 1
+      },
+      "y_lower_bound_satisfied": true,
+      "z_lower_bound_satisfied": true
+    },
+    {
+      "n": 127,
+      "witness": [
+        0,
+        8,
+        21
+      ],
+      "summands": [
+        0,
+        64,
+        63
+      ],
+      "sum": 127,
+      "division": {
+        "numerator": 441,
+        "divisor": 7,
+        "quotient": 63,
+        "remainder": 0
+      },
+      "y_lower_bound_satisfied": true,
+      "z_lower_bound_satisfied": true
+    },
+    {
+      "n": 128,
+      "witness": [
+        0,
+        4,
+        28
+      ],
+      "summands": [
+        0,
+        16,
+        112
+      ],
+      "sum": 128,
+      "division": {
+        "numerator": 784,
+        "divisor": 7,
+        "quotient": 112,
+        "remainder": 0
+      },
+      "y_lower_bound_satisfied": true,
+      "z_lower_bound_satisfied": true
+    },
+    {
+      "n": 129,
+      "witness": [
+        0,
+        1,
+        30
+      ],
+      "summands": [
+        0,
+        1,
+        128
+      ],
+      "sum": 129,
+      "division": {
+        "numerator": 900,
+        "divisor": 7,
+        "quotient": 128,
+        "remainder": 4
+      },
+      "y_lower_bound_satisfied": true,
+      "z_lower_bound_satisfied": true
+    },
+    {
+      "n": 130,
+      "witness": [
+        0,
+        11,
+        8
+      ],
+      "summands": [
+        0,
+        121,
+        9
+      ],
+      "sum": 130,
+      "division": {
+        "numerator": 64,
+        "divisor": 7,
+        "quotient": 9,
+        "remainder": 1
+      },
+      "y_lower_bound_satisfied": true,
+      "z_lower_bound_satisfied": true
+    },
+    {
+      "n": 131,
+      "witness": [
+        0,
+        7,
+        24
+      ],
+      "summands": [
+        0,
+        49,
+        82
+      ],
+      "sum": 131,
+      "division": {
+        "numerator": 576,
+        "divisor": 7,
+        "quotient": 82,
+        "remainder": 2
+      },
+      "y_lower_bound_satisfied": true,
+      "z_lower_bound_satisfied": true
+    },
+    {
+      "n": 132,
+      "witness": [
+        0,
+        2,
+        30
+      ],
+      "summands": [
+        0,
+        4,
+        128
+      ],
+      "sum": 132,
+      "division": {
+        "numerator": 900,
+        "divisor": 7,
+        "quotient": 128,
+        "remainder": 4
+      },
+      "y_lower_bound_satisfied": true,
+      "z_lower_bound_satisfied": true
+    },
+    {
+      "n": 133,
+      "witness": [
+        0,
+        8,
+        22
+      ],
+      "summands": [
+        0,
+        64,
+        69
+      ],
+      "sum": 133,
+      "division": {
+        "numerator": 484,
+        "divisor": 7,
+        "quotient": 69,
+        "remainder": 1
+      },
+      "y_lower_bound_satisfied": true,
+      "z_lower_bound_satisfied": true
+    },
+    {
+      "n": 134,
+      "witness": [
+        1,
+        8,
+        22
+      ],
+      "summands": [
+        1,
+        64,
+        69
+      ],
+      "sum": 134,
+      "division": {
+        "numerator": 484,
+        "divisor": 7,
+        "quotient": 69,
+        "remainder": 1
+      },
+      "y_lower_bound_satisfied": true,
+      "z_lower_bound_satisfied": true
+    },
+    {
+      "n": 135,
+      "witness": [
+        0,
+        11,
+        10
+      ],
+      "summands": [
+        0,
+        121,
+        14
+      ],
+      "sum": 135,
+      "division": {
+        "numerator": 100,
+        "divisor": 7,
+        "quotient": 14,
+        "remainder": 2
+      },
+      "y_lower_bound_satisfied": true,
+      "z_lower_bound_satisfied": true
+    },
+    {
+      "n": 136,
+      "witness": [
+        0,
+        4,
+        29
+      ],
+      "summands": [
+        0,
+        16,
+        120
+      ],
+      "sum": 136,
+      "division": {
+        "numerator": 841,
+        "divisor": 7,
+        "quotient": 120,
+        "remainder": 1
+      },
+      "y_lower_bound_satisfied": true,
+      "z_lower_bound_satisfied": true
+    },
+    {
+      "n": 137,
+      "witness": [
+        0,
+        3,
+        30
+      ],
+      "summands": [
+        0,
+        9,
+        128
+      ],
+      "sum": 137,
+      "division": {
+        "numerator": 900,
+        "divisor": 7,
+        "quotient": 128,
+        "remainder": 4
+      },
+      "y_lower_bound_satisfied": true,
+      "z_lower_bound_satisfied": true
+    },
+    {
+      "n": 138,
+      "witness": [
+        0,
+        1,
+        31
+      ],
+      "summands": [
+        0,
+        1,
+        137
+      ],
+      "sum": 138,
+      "division": {
+        "numerator": 961,
+        "divisor": 7,
+        "quotient": 137,
+        "remainder": 2
+      },
+      "y_lower_bound_satisfied": true,
+      "z_lower_bound_satisfied": true
+    },
+    {
+      "n": 139,
+      "witness": [
+        0,
+        8,
+        23
+      ],
+      "summands": [
+        0,
+        64,
+        75
+      ],
+      "sum": 139,
+      "division": {
+        "numerator": 529,
+        "divisor": 7,
+        "quotient": 75,
+        "remainder": 4
+      },
+      "y_lower_bound_satisfied": true,
+      "z_lower_bound_satisfied": true
+    },
+    {
+      "n": 140,
+      "witness": [
+        0,
+        6,
+        27
+      ],
+      "summands": [
+        0,
+        36,
+        104
+      ],
+      "sum": 140,
+      "division": {
+        "numerator": 729,
+        "divisor": 7,
+        "quotient": 104,
+        "remainder": 1
+      },
+      "y_lower_bound_satisfied": true,
+      "z_lower_bound_satisfied": true
+    },
+    {
+      "n": 141,
+      "witness": [
+        0,
+        2,
+        31
+      ],
+      "summands": [
+        0,
+        4,
+        137
+      ],
+      "sum": 141,
+      "division": {
+        "numerator": 961,
+        "divisor": 7,
+        "quotient": 137,
+        "remainder": 2
+      },
+      "y_lower_bound_satisfied": true,
+      "z_lower_bound_satisfied": true
+    },
+    {
+      "n": 142,
+      "witness": [
+        1,
+        2,
+        31
+      ],
+      "summands": [
+        1,
+        4,
+        137
+      ],
+      "sum": 142,
+      "division": {
+        "numerator": 961,
+        "divisor": 7,
+        "quotient": 137,
+        "remainder": 2
+      },
+      "y_lower_bound_satisfied": true,
+      "z_lower_bound_satisfied": true
+    },
+    {
+      "n": 143,
+      "witness": [
+        2,
+        6,
+        23
+      ],
+      "summands": [
+        32,
+        36,
+        75
+      ],
+      "sum": 143,
+      "division": {
+        "numerator": 529,
+        "divisor": 7,
+        "quotient": 75,
+        "remainder": 4
+      },
+      "y_lower_bound_satisfied": true,
+      "z_lower_bound_satisfied": true
+    },
+    {
+      "n": 144,
+      "witness": [
+        0,
+        4,
+        30
+      ],
+      "summands": [
+        0,
+        16,
+        128
+      ],
+      "sum": 144,
+      "division": {
+        "numerator": 900,
+        "divisor": 7,
+        "quotient": 128,
+        "remainder": 4
+      },
+      "y_lower_bound_satisfied": true,
+      "z_lower_bound_satisfied": true
+    },
+    {
+      "n": 145,
+      "witness": [
+        0,
+        5,
+        29
+      ],
+      "summands": [
+        0,
+        25,
+        120
+      ],
+      "sum": 145,
+      "division": {
+        "numerator": 841,
+        "divisor": 7,
+        "quotient": 120,
+        "remainder": 1
+      },
+      "y_lower_bound_satisfied": true,
+      "z_lower_bound_satisfied": true
+    },
+    {
+      "n": 146,
+      "witness": [
+        0,
+        3,
+        31
+      ],
+      "summands": [
+        0,
+        9,
+        137
+      ],
+      "sum": 146,
+      "division": {
+        "numerator": 961,
+        "divisor": 7,
+        "quotient": 137,
+        "remainder": 2
+      },
+      "y_lower_bound_satisfied": true,
+      "z_lower_bound_satisfied": true
+    },
+    {
+      "n": 147,
+      "witness": [
+        0,
+        1,
+        32
+      ],
+      "summands": [
+        0,
+        1,
+        146
+      ],
+      "sum": 147,
+      "division": {
+        "numerator": 1024,
+        "divisor": 7,
+        "quotient": 146,
+        "remainder": 2
+      },
+      "y_lower_bound_satisfied": true,
+      "z_lower_bound_satisfied": true
+    },
+    {
+      "n": 148,
+      "witness": [
+        0,
+        6,
+        28
+      ],
+      "summands": [
+        0,
+        36,
+        112
+      ],
+      "sum": 148,
+      "division": {
+        "numerator": 784,
+        "divisor": 7,
+        "quotient": 112,
+        "remainder": 0
+      },
+      "y_lower_bound_satisfied": true,
+      "z_lower_bound_satisfied": true
+    },
+    {
+      "n": 149,
+      "witness": [
+        0,
+        11,
+        14
+      ],
+      "summands": [
+        0,
+        121,
+        28
+      ],
+      "sum": 149,
+      "division": {
+        "numerator": 196,
+        "divisor": 7,
+        "quotient": 28,
+        "remainder": 0
+      },
+      "y_lower_bound_satisfied": true,
+      "z_lower_bound_satisfied": true
+    },
+    {
+      "n": 150,
+      "witness": [
+        0,
+        2,
+        32
+      ],
+      "summands": [
+        0,
+        4,
+        146
+      ],
+      "sum": 150,
+      "division": {
+        "numerator": 1024,
+        "divisor": 7,
+        "quotient": 146,
+        "remainder": 2
+      },
+      "y_lower_bound_satisfied": true,
+      "z_lower_bound_satisfied": true
+    },
+    {
+      "n": 151,
+      "witness": [
+        0,
+        10,
+        19
+      ],
+      "summands": [
+        0,
+        100,
+        51
+      ],
+      "sum": 151,
+      "division": {
+        "numerator": 361,
+        "divisor": 7,
+        "quotient": 51,
+        "remainder": 4
+      },
+      "y_lower_bound_satisfied": true,
+      "z_lower_bound_satisfied": true
+    },
+    {
+      "n": 152,
+      "witness": [
+        1,
+        10,
+        19
+      ],
+      "summands": [
+        1,
+        100,
+        51
+      ],
+      "sum": 152,
+      "division": {
+        "numerator": 361,
+        "divisor": 7,
+        "quotient": 51,
+        "remainder": 4
+      },
+      "y_lower_bound_satisfied": true,
+      "z_lower_bound_satisfied": true
+    },
+    {
+      "n": 153,
+      "witness": [
+        0,
+        4,
+        31
+      ],
+      "summands": [
+        0,
+        16,
+        137
+      ],
+      "sum": 153,
+      "division": {
+        "numerator": 961,
+        "divisor": 7,
+        "quotient": 137,
+        "remainder": 2
+      },
+      "y_lower_bound_satisfied": true,
+      "z_lower_bound_satisfied": true
+    },
+    {
+      "n": 154,
+      "witness": [
+        1,
+        4,
+        31
+      ],
+      "summands": [
+        1,
+        16,
+        137
+      ],
+      "sum": 154,
+      "division": {
+        "numerator": 961,
+        "divisor": 7,
+        "quotient": 137,
+        "remainder": 2
+      },
+      "y_lower_bound_satisfied": true,
+      "z_lower_bound_satisfied": true
+    },
+    {
+      "n": 155,
+      "witness": [
+        0,
+        3,
+        32
+      ],
+      "summands": [
+        0,
+        9,
+        146
+      ],
+      "sum": 155,
+      "division": {
+        "numerator": 1024,
+        "divisor": 7,
+        "quotient": 146,
+        "remainder": 2
+      },
+      "y_lower_bound_satisfied": true,
+      "z_lower_bound_satisfied": true
+    },
+    {
+      "n": 156,
+      "witness": [
+        0,
+        1,
+        33
+      ],
+      "summands": [
+        0,
+        1,
+        155
+      ],
+      "sum": 156,
+      "division": {
+        "numerator": 1089,
+        "divisor": 7,
+        "quotient": 155,
+        "remainder": 4
+      },
+      "y_lower_bound_satisfied": true,
+      "z_lower_bound_satisfied": true
+    },
+    {
+      "n": 157,
+      "witness": [
+        0,
+        10,
+        20
+      ],
+      "summands": [
+        0,
+        100,
+        57
+      ],
+      "sum": 157,
+      "division": {
+        "numerator": 400,
+        "divisor": 7,
+        "quotient": 57,
+        "remainder": 1
+      },
+      "y_lower_bound_satisfied": true,
+      "z_lower_bound_satisfied": true
+    },
+    {
+      "n": 158,
+      "witness": [
+        0,
+        12,
+        10
+      ],
+      "summands": [
+        0,
+        144,
+        14
+      ],
+      "sum": 158,
+      "division": {
+        "numerator": 100,
+        "divisor": 7,
+        "quotient": 14,
+        "remainder": 2
+      },
+      "y_lower_bound_satisfied": true,
+      "z_lower_bound_satisfied": true
+    },
+    {
+      "n": 159,
+      "witness": [
+        0,
+        2,
+        33
+      ],
+      "summands": [
+        0,
+        4,
+        155
+      ],
+      "sum": 159,
+      "division": {
+        "numerator": 1089,
+        "divisor": 7,
+        "quotient": 155,
+        "remainder": 4
+      },
+      "y_lower_bound_satisfied": true,
+      "z_lower_bound_satisfied": true
+    },
+    {
+      "n": 160,
+      "witness": [
+        0,
+        8,
+        26
+      ],
+      "summands": [
+        0,
+        64,
+        96
+      ],
+      "sum": 160,
+      "division": {
+        "numerator": 676,
+        "divisor": 7,
+        "quotient": 96,
+        "remainder": 4
+      },
+      "y_lower_bound_satisfied": true,
+      "z_lower_bound_satisfied": true
+    },
+    {
+      "n": 161,
+      "witness": [
+        0,
+        7,
+        28
+      ],
+      "summands": [
+        0,
+        49,
+        112
+      ],
+      "sum": 161,
+      "division": {
+        "numerator": 784,
+        "divisor": 7,
+        "quotient": 112,
+        "remainder": 0
+      },
+      "y_lower_bound_satisfied": true,
+      "z_lower_bound_satisfied": true
+    },
+    {
+      "n": 162,
+      "witness": [
+        0,
+        4,
+        32
+      ],
+      "summands": [
+        0,
+        16,
+        146
+      ],
+      "sum": 162,
+      "division": {
+        "numerator": 1024,
+        "divisor": 7,
+        "quotient": 146,
+        "remainder": 2
+      },
+      "y_lower_bound_satisfied": true,
+      "z_lower_bound_satisfied": true
+    },
+    {
+      "n": 163,
+      "witness": [
+        0,
+        9,
+        24
+      ],
+      "summands": [
+        0,
+        81,
+        82
+      ],
+      "sum": 163,
+      "division": {
+        "numerator": 576,
+        "divisor": 7,
+        "quotient": 82,
+        "remainder": 2
+      },
+      "y_lower_bound_satisfied": true,
+      "z_lower_bound_satisfied": true
+    },
+    {
+      "n": 164,
+      "witness": [
+        0,
+        3,
+        33
+      ],
+      "summands": [
+        0,
+        9,
+        155
+      ],
+      "sum": 164,
+      "division": {
+        "numerator": 1089,
+        "divisor": 7,
+        "quotient": 155,
+        "remainder": 4
+      },
+      "y_lower_bound_satisfied": true,
+      "z_lower_bound_satisfied": true
+    },
+    {
+      "n": 165,
+      "witness": [
+        1,
+        3,
+        33
+      ],
+      "summands": [
+        1,
+        9,
+        155
+      ],
+      "sum": 165,
+      "division": {
+        "numerator": 1089,
+        "divisor": 7,
+        "quotient": 155,
+        "remainder": 4
+      },
+      "y_lower_bound_satisfied": true,
+      "z_lower_bound_satisfied": true
+    },
+    {
+      "n": 166,
+      "witness": [
+        0,
+        1,
+        34
+      ],
+      "summands": [
+        0,
+        1,
+        165
+      ],
+      "sum": 166,
+      "division": {
+        "numerator": 1156,
+        "divisor": 7,
+        "quotient": 165,
+        "remainder": 1
+      },
+      "y_lower_bound_satisfied": true,
+      "z_lower_bound_satisfied": true
+    },
+    {
+      "n": 167,
+      "witness": [
+        0,
+        11,
+        18
+      ],
+      "summands": [
+        0,
+        121,
+        46
+      ],
+      "sum": 167,
+      "division": {
+        "numerator": 324,
+        "divisor": 7,
+        "quotient": 46,
+        "remainder": 2
+      },
+      "y_lower_bound_satisfied": true,
+      "z_lower_bound_satisfied": true
+    },
+    {
+      "n": 168,
+      "witness": [
+        0,
+        8,
+        27
+      ],
+      "summands": [
+        0,
+        64,
+        104
+      ],
+      "sum": 168,
+      "division": {
+        "numerator": 729,
+        "divisor": 7,
+        "quotient": 104,
+        "remainder": 1
+      },
+      "y_lower_bound_satisfied": true,
+      "z_lower_bound_satisfied": true
+    },
+    {
+      "n": 169,
+      "witness": [
+        0,
+        2,
+        34
+      ],
+      "summands": [
+        0,
+        4,
+        165
+      ],
+      "sum": 169,
+      "division": {
+        "numerator": 1156,
+        "divisor": 7,
+        "quotient": 165,
+        "remainder": 1
+      },
+      "y_lower_bound_satisfied": true,
+      "z_lower_bound_satisfied": true
+    },
+    {
+      "n": 170,
+      "witness": [
+        0,
+        9,
+        25
+      ],
+      "summands": [
+        0,
+        81,
+        89
+      ],
+      "sum": 170,
+      "division": {
+        "numerator": 625,
+        "divisor": 7,
+        "quotient": 89,
+        "remainder": 2
+      },
+      "y_lower_bound_satisfied": true,
+      "z_lower_bound_satisfied": true
+    },
+    {
+      "n": 171,
+      "witness": [
+        0,
+        4,
+        33
+      ],
+      "summands": [
+        0,
+        16,
+        155
+      ],
+      "sum": 171,
+      "division": {
+        "numerator": 1089,
+        "divisor": 7,
+        "quotient": 155,
+        "remainder": 4
+      },
+      "y_lower_bound_satisfied": true,
+      "z_lower_bound_satisfied": true
+    },
+    {
+      "n": 172,
+      "witness": [
+        0,
+        11,
+        19
+      ],
+      "summands": [
+        0,
+        121,
+        51
+      ],
+      "sum": 172,
+      "division": {
+        "numerator": 361,
+        "divisor": 7,
+        "quotient": 51,
+        "remainder": 4
+      },
+      "y_lower_bound_satisfied": true,
+      "z_lower_bound_satisfied": true
+    },
+    {
+      "n": 173,
+      "witness": [
+        0,
+        6,
+        31
+      ],
+      "summands": [
+        0,
+        36,
+        137
+      ],
+      "sum": 173,
+      "division": {
+        "numerator": 961,
+        "divisor": 7,
+        "quotient": 137,
+        "remainder": 2
+      },
+      "y_lower_bound_satisfied": true,
+      "z_lower_bound_satisfied": true
+    },
+    {
+      "n": 174,
+      "witness": [
+        0,
+        3,
+        34
+      ],
+      "summands": [
+        0,
+        9,
+        165
+      ],
+      "sum": 174,
+      "division": {
+        "numerator": 1156,
+        "divisor": 7,
+        "quotient": 165,
+        "remainder": 1
+      },
+      "y_lower_bound_satisfied": true,
+      "z_lower_bound_satisfied": true
+    },
+    {
+      "n": 175,
+      "witness": [
+        0,
+        10,
+        23
+      ],
+      "summands": [
+        0,
+        100,
+        75
+      ],
+      "sum": 175,
+      "division": {
+        "numerator": 529,
+        "divisor": 7,
+        "quotient": 75,
+        "remainder": 4
+      },
+      "y_lower_bound_satisfied": true,
+      "z_lower_bound_satisfied": true
+    },
+    {
+      "n": 176,
+      "witness": [
+        0,
+        1,
+        35
+      ],
+      "summands": [
+        0,
+        1,
+        175
+      ],
+      "sum": 176,
+      "division": {
+        "numerator": 1225,
+        "divisor": 7,
+        "quotient": 175,
+        "remainder": 0
+      },
+      "y_lower_bound_satisfied": true,
+      "z_lower_bound_satisfied": true
+    },
+    {
+      "n": 177,
+      "witness": [
+        0,
+        7,
+        30
+      ],
+      "summands": [
+        0,
+        49,
+        128
+      ],
+      "sum": 177,
+      "division": {
+        "numerator": 900,
+        "divisor": 7,
+        "quotient": 128,
+        "remainder": 4
+      },
+      "y_lower_bound_satisfied": true,
+      "z_lower_bound_satisfied": true
+    },
+    {
+      "n": 178,
+      "witness": [
+        0,
+        11,
+        20
+      ],
+      "summands": [
+        0,
+        121,
+        57
+      ],
+      "sum": 178,
+      "division": {
+        "numerator": 400,
+        "divisor": 7,
+        "quotient": 57,
+        "remainder": 1
+      },
+      "y_lower_bound_satisfied": true,
+      "z_lower_bound_satisfied": true
+    },
+    {
+      "n": 179,
+      "witness": [
+        0,
+        2,
+        35
+      ],
+      "summands": [
+        0,
+        4,
+        175
+      ],
+      "sum": 179,
+      "division": {
+        "numerator": 1225,
+        "divisor": 7,
+        "quotient": 175,
+        "remainder": 0
+      },
+      "y_lower_bound_satisfied": true,
+      "z_lower_bound_satisfied": true
+    },
+    {
+      "n": 180,
+      "witness": [
+        0,
+        5,
+        33
+      ],
+      "summands": [
+        0,
+        25,
+        155
+      ],
+      "sum": 180,
+      "division": {
+        "numerator": 1089,
+        "divisor": 7,
+        "quotient": 155,
+        "remainder": 4
+      },
+      "y_lower_bound_satisfied": true,
+      "z_lower_bound_satisfied": true
+    },
+    {
+      "n": 181,
+      "witness": [
+        0,
+        4,
+        34
+      ],
+      "summands": [
+        0,
+        16,
+        165
+      ],
+      "sum": 181,
+      "division": {
+        "numerator": 1156,
+        "divisor": 7,
+        "quotient": 165,
+        "remainder": 1
+      },
+      "y_lower_bound_satisfied": true,
+      "z_lower_bound_satisfied": true
+    },
+    {
+      "n": 182,
+      "witness": [
+        0,
+        6,
+        32
+      ],
+      "summands": [
+        0,
+        36,
+        146
+      ],
+      "sum": 182,
+      "division": {
+        "numerator": 1024,
+        "divisor": 7,
+        "quotient": 146,
+        "remainder": 2
+      },
+      "y_lower_bound_satisfied": true,
+      "z_lower_bound_satisfied": true
+    },
+    {
+      "n": 183,
+      "witness": [
+        0,
+        13,
+        10
+      ],
+      "summands": [
+        0,
+        169,
+        14
+      ],
+      "sum": 183,
+      "division": {
+        "numerator": 100,
+        "divisor": 7,
+        "quotient": 14,
+        "remainder": 2
+      },
+      "y_lower_bound_satisfied": true,
+      "z_lower_bound_satisfied": true
+    },
+    {
+      "n": 184,
+      "witness": [
+        0,
+        3,
+        35
+      ],
+      "summands": [
+        0,
+        9,
+        175
+      ],
+      "sum": 184,
+      "division": {
+        "numerator": 1225,
+        "divisor": 7,
+        "quotient": 175,
+        "remainder": 0
+      },
+      "y_lower_bound_satisfied": true,
+      "z_lower_bound_satisfied": true
+    },
+    {
+      "n": 185,
+      "witness": [
+        0,
+        9,
+        27
+      ],
+      "summands": [
+        0,
+        81,
+        104
+      ],
+      "sum": 185,
+      "division": {
+        "numerator": 729,
+        "divisor": 7,
+        "quotient": 104,
+        "remainder": 1
+      },
+      "y_lower_bound_satisfied": true,
+      "z_lower_bound_satisfied": true
+    },
+    {
+      "n": 186,
+      "witness": [
+        0,
+        1,
+        36
+      ],
+      "summands": [
+        0,
+        1,
+        185
+      ],
+      "sum": 186,
+      "division": {
+        "numerator": 1296,
+        "divisor": 7,
+        "quotient": 185,
+        "remainder": 1
+      },
+      "y_lower_bound_satisfied": true,
+      "z_lower_bound_satisfied": true
+    },
+    {
+      "n": 187,
+      "witness": [
+        1,
+        1,
+        36
+      ],
+      "summands": [
+        1,
+        1,
+        185
+      ],
+      "sum": 187,
+      "division": {
+        "numerator": 1296,
+        "divisor": 7,
+        "quotient": 185,
+        "remainder": 1
+      },
+      "y_lower_bound_satisfied": true,
+      "z_lower_bound_satisfied": true
+    },
+    {
+      "n": 188,
+      "witness": [
+        2,
+        1,
+        33
+      ],
+      "summands": [
+        32,
+        1,
+        155
+      ],
+      "sum": 188,
+      "division": {
+        "numerator": 1089,
+        "divisor": 7,
+        "quotient": 155,
+        "remainder": 4
+      },
+      "y_lower_bound_satisfied": true,
+      "z_lower_bound_satisfied": true
+    },
+    {
+      "n": 189,
+      "witness": [
+        0,
+        2,
+        36
+      ],
+      "summands": [
+        0,
+        4,
+        185
+      ],
+      "sum": 189,
+      "division": {
+        "numerator": 1296,
+        "divisor": 7,
+        "quotient": 185,
+        "remainder": 1
+      },
+      "y_lower_bound_satisfied": true,
+      "z_lower_bound_satisfied": true
+    },
+    {
+      "n": 190,
+      "witness": [
+        0,
+        5,
+        34
+      ],
+      "summands": [
+        0,
+        25,
+        165
+      ],
+      "sum": 190,
+      "division": {
+        "numerator": 1156,
+        "divisor": 7,
+        "quotient": 165,
+        "remainder": 1
+      },
+      "y_lower_bound_satisfied": true,
+      "z_lower_bound_satisfied": true
+    },
+    {
+      "n": 191,
+      "witness": [
+        0,
+        4,
+        35
+      ],
+      "summands": [
+        0,
+        16,
+        175
+      ],
+      "sum": 191,
+      "division": {
+        "numerator": 1225,
+        "divisor": 7,
+        "quotient": 175,
+        "remainder": 0
+      },
+      "y_lower_bound_satisfied": true,
+      "z_lower_bound_satisfied": true
+    },
+    {
+      "n": 192,
+      "witness": [
+        0,
+        8,
+        30
+      ],
+      "summands": [
+        0,
+        64,
+        128
+      ],
+      "sum": 192,
+      "division": {
+        "numerator": 900,
+        "divisor": 7,
+        "quotient": 128,
+        "remainder": 4
+      },
+      "y_lower_bound_satisfied": true,
+      "z_lower_bound_satisfied": true
+    },
+    {
+      "n": 193,
+      "witness": [
+        0,
+        9,
+        28
+      ],
+      "summands": [
+        0,
+        81,
+        112
+      ],
+      "sum": 193,
+      "division": {
+        "numerator": 784,
+        "divisor": 7,
+        "quotient": 112,
+        "remainder": 0
+      },
+      "y_lower_bound_satisfied": true,
+      "z_lower_bound_satisfied": true
+    },
+    {
+      "n": 194,
+      "witness": [
+        0,
+        3,
+        36
+      ],
+      "summands": [
+        0,
+        9,
+        185
+      ],
+      "sum": 194,
+      "division": {
+        "numerator": 1296,
+        "divisor": 7,
+        "quotient": 185,
+        "remainder": 1
+      },
+      "y_lower_bound_satisfied": true,
+      "z_lower_bound_satisfied": true
+    },
+    {
+      "n": 195,
+      "witness": [
+        0,
+        7,
+        32
+      ],
+      "summands": [
+        0,
+        49,
+        146
+      ],
+      "sum": 195,
+      "division": {
+        "numerator": 1024,
+        "divisor": 7,
+        "quotient": 146,
+        "remainder": 2
+      },
+      "y_lower_bound_satisfied": true,
+      "z_lower_bound_satisfied": true
+    },
+    {
+      "n": 196,
+      "witness": [
+        0,
+        1,
+        37
+      ],
+      "summands": [
+        0,
+        1,
+        195
+      ],
+      "sum": 196,
+      "division": {
+        "numerator": 1369,
+        "divisor": 7,
+        "quotient": 195,
+        "remainder": 4
+      },
+      "y_lower_bound_satisfied": true,
+      "z_lower_bound_satisfied": true
+    },
+    {
+      "n": 197,
+      "witness": [
+        0,
+        13,
+        14
+      ],
+      "summands": [
+        0,
+        169,
+        28
+      ],
+      "sum": 197,
+      "division": {
+        "numerator": 196,
+        "divisor": 7,
+        "quotient": 28,
+        "remainder": 0
+      },
+      "y_lower_bound_satisfied": true,
+      "z_lower_bound_satisfied": true
+    },
+    {
+      "n": 198,
+      "witness": [
+        0,
+        14,
+        4
+      ],
+      "summands": [
+        0,
+        196,
+        2
+      ],
+      "sum": 198,
+      "division": {
+        "numerator": 16,
+        "divisor": 7,
+        "quotient": 2,
+        "remainder": 2
+      },
+      "y_lower_bound_satisfied": true,
+      "z_lower_bound_satisfied": true
+    },
+    {
+      "n": 199,
+      "witness": [
+        0,
+        2,
+        37
+      ],
+      "summands": [
+        0,
+        4,
+        195
+      ],
+      "sum": 199,
+      "division": {
+        "numerator": 1369,
+        "divisor": 7,
+        "quotient": 195,
+        "remainder": 4
+      },
+      "y_lower_bound_satisfied": true,
+      "z_lower_bound_satisfied": true
+    },
+    {
+      "n": 200,
+      "witness": [
+        0,
+        5,
+        35
+      ],
+      "summands": [
+        0,
+        25,
+        175
+      ],
+      "sum": 200,
+      "division": {
+        "numerator": 1225,
+        "divisor": 7,
+        "quotient": 175,
+        "remainder": 0
+      },
+      "y_lower_bound_satisfied": true,
+      "z_lower_bound_satisfied": true
+    }
+  ],
+  "required_before_acceptance": [
+    "Pinned Lean compilation of these exact bytes",
+    "Exact-target guard",
+    "Actual transitive axiom audit",
+    "Unchanged official checker acceptance",
+    "Selected-repository publication and merge evidence"
+  ]
+}
