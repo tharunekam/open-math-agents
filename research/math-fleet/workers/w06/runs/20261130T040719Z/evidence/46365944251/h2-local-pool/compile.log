@@ -1,0 +1,188 @@
+/home/runner/work/open-math-agents/open-math-agents/helper-evidence/h2-local-pool/assembled.lean:305:36: warning: Variable name `hp` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hp
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+/home/runner/work/open-math-agents/open-math-agents/helper-evidence/h2-local-pool/assembled.lean:826:0: warning: automatically included section variable(s) unused in theorem `FleetFactor.gadget_hall`:
+  [Fintype X]
+  [Fintype Y]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fintype X] [Fintype Y] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+/home/runner/work/open-math-agents/open-math-agents/helper-evidence/h2-local-pool/assembled.lean:891:0: warning: automatically included section variable(s) unused in theorem `FleetFactor.factor_of_auxiliary`:
+  [Fintype Y]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fintype Y] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+/home/runner/work/open-math-agents/open-math-agents/helper-evidence/h2-local-pool/assembled.lean:1087:6: warning: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+/home/runner/work/open-math-agents/open-math-agents/helper-evidence/h2-local-pool/assembled.lean:1136:0: warning: automatically included section variable(s) unused in theorem `FleetRegular.decomposition_covers`:
+  [Fintype X]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fintype X] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+/home/runner/work/open-math-agents/open-math-agents/helper-evidence/h2-local-pool/assembled.lean:1267:2: warning: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+/home/runner/work/open-math-agents/open-math-agents/helper-evidence/h2-local-pool/assembled.lean:1507:2: warning: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+/home/runner/work/open-math-agents/open-math-agents/helper-evidence/h2-local-pool/assembled.lean:1714:4: warning: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+/home/runner/work/open-math-agents/open-math-agents/helper-evidence/h2-local-pool/assembled.lean:1904:6: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  {y | ?P ↑y}.card
+in the target expression
+  {y | ↑y ∈ A (label x)}.card = (D ∩ A (label x)).card
+
+X : Type u_1
+K : Type u_2
+V : Type u_3
+inst✝ : Fintype V
+label : X → K
+D : Finset V
+A : K → Finset V
+x : X
+⊢ {y | ↑y ∈ A (label x)}.card = (D ∩ A (label x)).card
+/home/runner/work/open-math-agents/open-math-agents/helper-evidence/h2-local-pool/assembled.lean:1917:6: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  {y | ?P ↑y}.card
+in the target expression
+  {y | ↑y ∈ A (label x) ∧ ↑y ∈ A (label x')}.card = (D ∩ A (label x) ∩ A (label x')).card
+
+X : Type u_1
+K : Type u_2
+V : Type u_3
+inst✝ : Fintype V
+label : X → K
+D : Finset V
+A : K → Finset V
+x x' : X
+⊢ {y | ↑y ∈ A (label x) ∧ ↑y ∈ A (label x')}.card = (D ∩ A (label x) ∩ A (label x')).card
+/home/runner/work/open-math-agents/open-math-agents/helper-evidence/h2-local-pool/assembled.lean:1943:6: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  {y | ?P ↑y}.card
+in the target expression
+  {y | ↑y ∈ A (label x) ∧ ¬(↑y ∈ A (label x) ∧ ↑y ∉ used (label x))}.card = (D ∩ A (label x) ∩ used (label x)).card
+
+X : Type u_1
+K : Type u_2
+V : Type u_3
+inst✝ : Fintype V
+label : X → K
+D : Finset V
+A used : K → Finset V
+x : X
+⊢ {y | ↑y ∈ A (label x) ∧ ¬(↑y ∈ A (label x) ∧ ↑y ∉ used (label x))}.card = (D ∩ A (label x) ∩ used (label x)).card
+/home/runner/work/open-math-agents/open-math-agents/helper-evidence/h2-local-pool/assembled.lean:2136:6: error: Type mismatch
+  FleetAllowedIncidence.row_card_eq_intersection label (D u) A x
+has type
+  {y | ↑y ∈ A (label x)}.card = (D u ∩ A (label x)).card
+but is expected to have type
+  {y | R x y}.card = (D u ∩ A (label x)).card
+/home/runner/work/open-math-agents/open-math-agents/helper-evidence/h2-local-pool/assembled.lean:2147:8: error: Type mismatch
+  FleetAllowedIncidence.column_card_eq_sum_label_fibers label (D u) A y
+has type
+  ↑{x | ↑y ∈ A (label x)}.card = ∑ k, if ↑y ∈ A k then ↑{x | label x = k}.card else 0
+but is expected to have type
+  ↑{x | R x y}.card = ∑ k, if ↑y ∈ A k then ↑{x | label x = k}.card else 0
+/home/runner/work/open-math-agents/open-math-agents/helper-evidence/h2-local-pool/assembled.lean:2170:6: error: Type mismatch
+  FleetAllowedIncidence.codegree_card_eq_intersection label (D u) A x x'
+has type
+  {y | ↑y ∈ A (label x) ∧ ↑y ∈ A (label x')}.card = (D u ∩ A (label x) ∩ A (label x')).card
+but is expected to have type
+  {y | R x y ∧ R x' y}.card = (D u ∩ A (label x) ∩ A (label x')).card
+/home/runner/work/open-math-agents/open-math-agents/helper-evidence/h2-local-pool/assembled.lean:2179:6: error: Type mismatch
+  FleetAllowedIncidence.lost_row_card_eq_intersection label (D u) A used x
+has type
+  {y | ↑y ∈ A (label x) ∧ ¬(↑y ∈ A (label x) ∧ ↑y ∉ used (label x))}.card = (D u ∩ A (label x) ∩ used (label x)).card
+but is expected to have type
+  {y | R x y ∧ ¬R' x y}.card = (D u ∩ A (label x) ∩ used (label x)).card
+/home/runner/work/open-math-agents/open-math-agents/helper-evidence/h2-local-pool/assembled.lean:2188:8: error: Type mismatch
+  FleetAllowedIncidence.lost_column_card_eq_sum_label_fibers label (D u) A used y
+has type
+  ↑{x | ↑y ∈ A (label x) ∧ ¬(↑y ∈ A (label x) ∧ ↑y ∉ used (label x))}.card =
+    ∑ k, if ↑y ∈ A k ∧ ↑y ∈ used k then ↑{x | label x = k}.card else 0
+but is expected to have type
+  ↑{x | R x y ∧ ¬R' x y}.card = ∑ k, if ↑y ∈ A k ∧ ↑y ∈ used k then ↑{x | label x = k}.card else 0
+/home/runner/work/open-math-agents/open-math-agents/helper-evidence/h2-local-pool/assembled.lean:2198:22: error: Application type mismatch: The argument
+  hcap
+has type
+  ∀ (k : ↑(Set.Icc 2 n)), ↑{x | label x = k}.card ≤ W
+but is expected to have type
+  ∀ (k : ↑(Set.Icc 2 n)), ↑{x | label x = k}.card ≤ W
+in the application
+  FleetResidualPool.exists_matching_pool_of_labelled_residual_bounds label R R' μ p m W hμ hμOne (LT.lt.le hp) hm hW
+    hpSmall hWsmall hsize bal hcardBounds hcap
+/home/runner/work/open-math-agents/open-math-agents/helper-evidence/h2-local-pool/assembled.lean:2200:31: error: Application type mismatch: The argument
+  hsparse
+has type
+  ∀ (x : X) (y : Y), {f ∈ P | f x = y}.card ≤ 1
+but is expected to have type
+  ∀ (t : { t // host t.fst t.snd = u }) (y : ↥(D u)), {f ∈ P | f t = y}.card ≤ 1
+in the application
+  And.intro hsparse
+'FleetResidualPool.exists_matching_pool_of_labelled_residual_bounds' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'FleetResidualPoolGuard.exists_matching_pool_of_labelled_residual_bounds_guard' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'FleetAllowedIncidence.row_card_eq_intersection' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'FleetAllowedIncidenceGuard.row_card_eq_intersection_guard' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+'FleetAllowedIncidence.codegree_card_eq_intersection' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+'FleetAllowedIncidenceGuard.codegree_card_eq_intersection_guard' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+'FleetAllowedIncidence.column_card_eq_sum_label_fibers' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FleetAllowedIncidenceGuard.column_card_eq_sum_label_fibers_guard' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'FleetAllowedIncidence.lost_row_card_eq_intersection' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+'FleetAllowedIncidenceGuard.lost_row_card_eq_intersection_guard' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+'FleetAllowedIncidence.lost_column_card_eq_sum_label_fibers' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FleetAllowedIncidenceGuard.lost_column_card_eq_sum_label_fibers_guard' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'FleetAllowedIncidence.h2_host_fiber_counts_and_positive' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FleetAllowedIncidenceGuard.h2_host_fiber_counts_and_positive_guard' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'FleetH2LocalPool.local_host_pool' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'FleetH2LocalPoolGuard.local_host_pool_guard' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]

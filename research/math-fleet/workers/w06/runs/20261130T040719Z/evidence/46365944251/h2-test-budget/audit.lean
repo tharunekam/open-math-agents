@@ -1,0 +1,6 @@
+#print axioms _root_.FleetH2TestBudget.test_card_le
+#print axioms _root_.FleetH2TestBudgetGuard.test_card_le_guard
+#print axioms _root_.FleetH2TestBudget.loads_below_deletion_budget
+#print axioms _root_.FleetH2TestBudgetGuard.loads_below_deletion_budget_guard
+#print axioms _root_.FleetH2TestBudget.row_column_losses_below_budget
+#print axioms _root_.FleetH2TestBudgetGuard.row_column_losses_below_budget_guard
