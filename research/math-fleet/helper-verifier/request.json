@@ -1,31 +1,35 @@
 {
   "schema_version": 1,
-  "request_id": "a086811-generic-numerator-parity-20261130",
+  "request_id": "a086811-generic-rational-integrality-20261130",
   "purpose": "kernel_helper",
   "source_repository": "tharunekam/open-math-agents",
   "helpers": [
     {
-      "id": "a086811-numerator-parity",
+      "id": "a086811-rational-integrality",
       "source": {
-        "commit": "76832232e27253ea54cd995d2ff755c3cce954f0",
-        "path": "research/math-fleet/workers/w10/runs/20261130T040152Z/helper-checks/a086811/batch3/NumeratorParity.lean",
-        "git_blob": "db94eb82fecd4efbc9f8f89ce383ff6318775cff",
-        "sha256": "44306482ba58d14bfb3bcf8a6d486d31a05724aa29431513c5ce49a4a5f96099"
+        "commit": "ed343bae2574994e74edf88463531c5eb3459fea",
+        "path": "research/math-fleet/workers/w10/runs/20261130T040152Z/helper-checks/a086811/batch4/RationalIntegrality.lean",
+        "git_blob": "a9a6f1a256e6a4c4aa3e9bdea1458f05c0044b69",
+        "sha256": "5a9509f526f5110e602be360a1869a9980063724f6129a5b03b624bf4d708cb9"
       },
       "guard": {
-        "commit": "76832232e27253ea54cd995d2ff755c3cce954f0",
-        "path": "research/math-fleet/workers/w10/runs/20261130T040152Z/helper-checks/a086811/batch3/NumeratorParity.guard.lean",
-        "git_blob": "99b092bec2fa05e9d6211ac1d5a5ae0f6401e5c8",
-        "sha256": "7fe8b05566e352a26904a65482b237a154bf674ea942786be91304966bc37c69"
+        "commit": "ed343bae2574994e74edf88463531c5eb3459fea",
+        "path": "research/math-fleet/workers/w10/runs/20261130T040152Z/helper-checks/a086811/batch4/RationalIntegrality.guard.lean",
+        "git_blob": "3639f688a2ed6e49a1ee13a23146cb4cc25ef8c5",
+        "sha256": "5fc3819f0557893d013b246f2851d306fddd1ee6a6ca8e485b427da423fcab85"
       },
       "declarations": [
         {
-          "name": "OMA.Research.A086811.NumeratorParity.coefficient_pair_eq_on_representatives",
-          "guard_name": "OMA.Research.A086811.NumeratorParity.Guards.representative_coefficients"
+          "name": "OMA.Research.A086811.RationalIntegrality.cyclotomic_coeff_rat_eq_int_cast",
+          "guard_name": "OMA.Research.A086811.RationalIntegrality.Guards.rational_coefficient_cast"
         },
         {
-          "name": "OMA.Research.A086811.NumeratorParity.two_dvd_cyclotomic_numerator",
-          "guard_name": "OMA.Research.A086811.NumeratorParity.Guards.integer_numerator_parity"
+          "name": "OMA.Research.A086811.RationalIntegrality.cyclotomic_average_eq_weightedAverage",
+          "guard_name": "OMA.Research.A086811.RationalIntegrality.Guards.average_shape"
+        },
+        {
+          "name": "OMA.Research.A086811.RationalIntegrality.cyclotomic_average_is_int",
+          "guard_name": "OMA.Research.A086811.RationalIntegrality.Guards.generic_rational_integrality"
         }
       ]
     }
