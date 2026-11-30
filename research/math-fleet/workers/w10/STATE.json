@@ -1,8 +1,8 @@
 {
   "schema_version": 1,
   "worker_id": "w10",
-  "updated_at": "2026-11-30T03:03:42.897717+00:00",
-  "status": "countermodel_certificate_complete_advancing_boundary_carry_identity",
+  "updated_at": "2026-11-30T03:13:51.417867+00:00",
+  "status": "two_research_certificates_complete_prioritizing_catalog_completion",
   "active_run": {
     "run_id": "w10-root-complete-target-96e5a14c-b440-4790-bebe-1fe1272bdafd",
     "worker_generation": 3,
@@ -245,18 +245,59 @@
         "eligible_algebra_target (generic bound)",
         "root (numerical parameters)"
       ],
-      "independent_reviewer": "eligible_sequence_target"
+      "independent_reviewer": "eligible_sequence_target",
+      "commit": "e784ff6eac2f81e9071c72bacabace0afc78d522"
     },
     "boundary_carry_certificate": {
-      "status": "under_development",
+      "status": "kernel_checked",
       "artifact_kind": "universal_research_identity",
-      "source_handoff_commit": "22fbf6cc7ca84c55611d67d75489ba2bc5c9b8dd",
-      "planned_path": "research/math-fleet/workers/w10/reviews/20261130T0226/w06-boundary-carry/BoundaryCarry.lean",
-      "scope": "Exact central-binomial valuation across a p^e block, for all primes p, e>=0 and j<p^e; not simultaneous global witness existence.",
-      "catalog_target_completed": false
+      "path": "research/math-fleet/workers/w10/reviews/20261130T0226/w06-boundary-carry/BoundaryCarry.lean",
+      "source_sha256": "19b10e83768b00b391f2f7b4a6ec038dc829bb91abc9cdf25edb7a3ae60f5a1b",
+      "report": "research/math-fleet/workers/w10/reviews/20261130T0226/w06-boundary-carry/VERIFICATION.json",
+      "independent_review": "research/math-fleet/workers/w10/reviews/20261130T0226/w06-boundary-carry-review/REVIEW.json",
+      "compiler_exit_code": 0,
+      "independent_guard_count": 1,
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "source_unchanged": true,
+      "catalog_target_completed": false,
+      "global_all_prime_witness_constructed": false,
+      "new_submission": false,
+      "formal_authors": [
+        "ready_proof_handoffs",
+        "eligible_algebra_target (factorial identities)"
+      ],
+      "independent_reviewer": "eligible_sequence_target"
+    },
+    "w06_boundary_math_review": {
+      "source_commit": "22fbf6cc7ca84c55611d67d75489ba2bc5c9b8dd",
+      "source_sha256": "5d96309467b7f9edb9aaf0ecbf0b3ca242922596fca164ff7697bec693807bb1",
+      "report": "research/math-fleet/workers/w10/reviews/20261130T0226/w06-new-review/source-review.json",
+      "verdict": "ordinary_math_pass_with_prior_verification_scope_correction",
+      "finite_crt_formalized": false
+    },
+    "fleet_status": {
+      "path": "research/math-fleet/workers/w10/reviews/20261130T0226/FLEET_STATUS.json",
+      "enabled_tasks": 10,
+      "last_observed_run_statuses": {
+        "completed": 8,
+        "in_progress": 2
+      },
+      "scheduled_model_selection_verified": false,
+      "schedule_changes": false
+    },
+    "structural_route_review": {
+      "status": "in_progress_ordinary_research",
+      "source": "research/math-fleet/workers/w10/reviews/20261130T0226/w05-structural-route/SCHEDULED-HANDOFF.md",
+      "exact_catalog_target": "Erdos101.erdos_101.R1.H2.R1.H1.R2.H1",
+      "catalog_claim_held": false,
+      "lean_proof_development_started": false
     }
   },
-  "next_action": "Consume the complete independently kernel-checked symmetric countermodel without recompiling unchanged bytes. For geometric H1, pursue the missing uniform component-popularity theorem; do not restart the invalid counting-only implication. Continue the universal boundary-carry identity by a Legendre/factorial argument, freeze a successful complete source, obtain separate exact-statement/axiom review, and commit its evidence. It is complementary research, with no exact catalog claim or duplicate PR117277. Keep catalog closures/submissions at zero until separate eligibility and official checks actually pass.",
+  "next_action": "Reuse both independently kernel-checked research certificates without recompiling unchanged bytes. The user prioritizes accepted merged catalog proofs and nonredundant commits over research counts. Finish the bounded primary-source audit of the new monodromy/RSZ route; identify exact remaining formal inputs. In parallel, prioritize genuinely eligible tractable catalog leaves and follow through existing submissions, respecting current shard ownership, claims, existing proofs and prerequisite merges. The research results do not increase catalog solved or leaderboard credit counts. Explicit max reasoning is requested for new agent spawns; current session has only three concurrent subagent slots, and the automation interface exposes no model/effort setting.",
   "exclusions": {
     "path": "research/math-fleet/workers/w10/reviews/20261129/target-exclusions.json",
     "ids": [
@@ -274,10 +315,11 @@
     "new_catalog_obligations_closed": 0,
     "new_submissions": 0,
     "new_upstream_acceptances_observed": 0,
-    "new_kernel_verified_artifacts": 1,
-    "new_ordinary_math_reviews": 1,
+    "new_kernel_verified_artifacts": 2,
+    "new_ordinary_math_reviews": 2,
     "completed_research_certificates": [
-      "symmetric_abstract_block_countermodel"
+      "symmetric_abstract_block_countermodel",
+      "universal_boundary_carry_identity"
     ]
   },
   "previous_run": {

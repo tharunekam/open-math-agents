@@ -1,0 +1,51 @@
+{
+  "schema_version": 1,
+  "recorded_at_utc": "2026-11-30T03:04:44.318880+00:00",
+  "status": "kernel_checked",
+  "artifact_kind": "factorial_valuation_research_helpers",
+  "source_path": "/workspace/scratch/4b675341ef51/progress/continue-20261130T0226/w06-boundary-carry/CentralBinomValuationIdentity.lean",
+  "source_sha256": "b96594f1a14eb9aec76c2e2dfe7a63bf21175b34fed6434ba7ffd403d241c8ec",
+  "source_bytes": 1592,
+  "log_path": "/workspace/scratch/4b675341ef51/progress/continue-20261130T0226/w06-boundary-carry/CentralBinomValuationIdentity.check.log",
+  "log_sha256": "74fb182fda91b56ef144b6edfaff5760b54634618f739da99754942e0964e68c",
+  "exit_code": 0,
+  "theorems": {
+    "Research.Erdos396.BoundaryCarry.centralBinom_factorization_identity": {
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "prime_hypothesis": false
+    },
+    "Research.Erdos396.BoundaryCarry.factorial_small_carry": {
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "prime_hypothesis": false,
+      "hypothesis": "c <= 1"
+    }
+  },
+  "toolchain": "leanprover/lean4:v4.33.1",
+  "lean_commit": "819816b2e0a3bf405af45ae5c7af2491d8f5bee6",
+  "mathlib_commit": "0df444a360eaa60ab8c11dca51a86af692955474",
+  "formal_conjectures_commit": "9097e2f90e66d2f6244209cb1c07f7120d17ec53",
+  "environment_source": "/workspace/scratch/4b675341ef51/lean-runtime/env.sh",
+  "working_directory": "/workspace/scratch/4b675341ef51/lean-runtime/formal-conjectures",
+  "invocation": "bash /workspace/scratch/4b675341ef51/parallel-system/tools/runtime_lock.sh shared /workspace/scratch/4b675341ef51/lean-runtime -- lake env lean /workspace/scratch/4b675341ef51/progress/continue-20261130T0226/w06-boundary-carry/CentralBinomValuationIdentity.lean",
+  "lock_mode": "shared",
+  "lean_num_threads": 1,
+  "checks_performed": {
+    "successful_lean_checks": 1,
+    "source_repairs_after_check": 0,
+    "errors": 0,
+    "warnings": 0,
+    "lake_builds": 0,
+    "downloads": 0,
+    "runtime_mutations": 0,
+    "remote_mutations": 0
+  },
+  "scope_note": "Two general factorial identities only. They do not constitute the assembled universal boundary-carry theorem, a finite CRT theorem, a catalog solution, or independent review of the complete certificate."
+}

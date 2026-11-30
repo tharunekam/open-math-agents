@@ -1,0 +1,182 @@
+{
+  "schema_version": 1,
+  "created_at_utc": "2026-11-30T03:13:51.417867+00:00",
+  "artifact_kind": "universal_research_identity",
+  "stage": "kernel_checked",
+  "source": "BoundaryCarry.lean",
+  "source_sha256": "19b10e83768b00b391f2f7b4a6ec038dc829bb91abc9cdf25edb7a3ae60f5a1b",
+  "main_declaration": "Research.Erdos396.BoundaryCarry.centralBinom_block_valuation",
+  "statement": "For all p e q j : Nat, p.Prime -> j < p^e -> (Nat.centralBinom (p^e*q+j)).factorization p = (Nat.centralBinom j).factorization p + (Nat.centralBinom q).factorization p + (2*j/p^e)*(2*q+1).factorization p",
+  "hypotheses": [
+    "p.Prime",
+    "j < p^e"
+  ],
+  "all_natural_parameters": [
+    "p",
+    "e",
+    "q",
+    "j"
+  ],
+  "boundary_cases": [
+    "e=0",
+    "p=2",
+    "q=0",
+    "j=0",
+    "incoming carry 1"
+  ],
+  "runtime": {
+    "lean": "4.33.1",
+    "lean_commit": "819816b2e0a3bf405af45ae5c7af2491d8f5bee6",
+    "mathlib_commit": "0df444a360eaa60ab8c11dca51a86af692955474",
+    "formal_conjectures_host_commit": "9097e2f90e66d2f6244209cb1c07f7120d17ec53",
+    "mode": "pure Lean, shared lock, one thread"
+  },
+  "author_check": {
+    "exit_code": 0,
+    "metadata": "BoundaryCarry.verification.json",
+    "log": "BoundaryCarry.axioms.log",
+    "source_unchanged": true
+  },
+  "independent_review": {
+    "reviewer": "eligible_sequence_target",
+    "mathematical_review": "pass",
+    "source_review": "pass",
+    "original_statement_guard_count": 1,
+    "kernel_exit_code": 0,
+    "first_invocation_passed": true,
+    "metadata": "../w06-boundary-carry-review/REVIEW.json",
+    "kernel_metadata": "../w06-boundary-carry-review/independent-kernel-check.json",
+    "log": "../w06-boundary-carry-review/independent-kernel-check.log"
+  },
+  "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "sorryAx": false,
+  "source_policy_audit": {
+    "forbidden_proof_tokens": [],
+    "unicode_format_controls": [],
+    "exact_audit_prefixes": true
+  },
+  "ordinary_math_provenance": {
+    "source_commit": "22fbf6cc7ca84c55611d67d75489ba2bc5c9b8dd",
+    "source_sha256": "5d96309467b7f9edb9aaf0ecbf0b3ca242922596fca164ff7697bec693807bb1",
+    "review": "../w06-new-review/source-review.json",
+    "older_helper_scope_correction": "Old CarryCompression establishes a remainder identity and pointwise carry equivalence, not a complete valuation identity.",
+    "concurrent_hourly_review": "A separately retrieved w10 scheduled result completed at 2026-11-30T02:41:35.254969Z also describes a factorial-valuation proof route; this supports ordinary mathematical provenance and is not a Lean verification."
+  },
+  "official_catalog_checker": "not_applicable_not_invoked",
+  "catalog_completion": false,
+  "global_all_prime_witness": false,
+  "finite_crt_formalized": false,
+  "new_submission": false,
+  "novelty_claim": false,
+  "evidence_files": [
+    {
+      "path": "w06-boundary-carry/BoundaryCarry.lean",
+      "sha256": "19b10e83768b00b391f2f7b4a6ec038dc829bb91abc9cdf25edb7a3ae60f5a1b",
+      "bytes": 5514
+    },
+    {
+      "path": "w06-boundary-carry/BoundaryCarryAudit.lean",
+      "sha256": "39d539aeab597a877bc2240064ed12cf75143b2228670ed1e0d0ec96c54b863e",
+      "bytes": 6065
+    },
+    {
+      "path": "w06-boundary-carry/BoundaryCarry.verification.json",
+      "sha256": "a2f1b0980b4de570f560a1bf49487645ca5beb7c38fd481f20c7a1907dc45662",
+      "bytes": 1596
+    },
+    {
+      "path": "w06-boundary-carry/BoundaryCarry.axioms.log",
+      "sha256": "4aeb00dde9b6aad67ff8d78d36c6cc2ea364f4ea0b405a81d36ea3efe0ac3193",
+      "bytes": 844
+    },
+    {
+      "path": "w06-boundary-carry/SOURCE-FREEZE.json",
+      "sha256": "4fb2b480da062e06357183876200ed5e25b9344affd0e0501e31124e48d9336f",
+      "bytes": 1306
+    },
+    {
+      "path": "w06-boundary-carry/SPEC.md",
+      "sha256": "81474e19322e7111ff64d0ab1ee7214849e139d1d08bcd35cf920d382c3aa579",
+      "bytes": 3030
+    },
+    {
+      "path": "w06-boundary-carry/README.md",
+      "sha256": "c1de75cfcb30a743ccb02eb08206374de4bd939f2e4db1e49dcf253fdac5d2ab",
+      "bytes": 8431
+    },
+    {
+      "path": "w06-boundary-carry/API-AUDIT.json",
+      "sha256": "ae8960cc2736f5ff381eb6afeca4d12afb0e205d3147025ecd3e56d00e5d9e27",
+      "bytes": 2178
+    },
+    {
+      "path": "w06-boundary-carry/CentralBinomValuationIdentity.lean",
+      "sha256": "b96594f1a14eb9aec76c2e2dfe7a63bf21175b34fed6434ba7ffd403d241c8ec",
+      "bytes": 1592
+    },
+    {
+      "path": "w06-boundary-carry/CentralBinomValuationIdentity.check.log",
+      "sha256": "74fb182fda91b56ef144b6edfaff5760b54634618f739da99754942e0964e68c",
+      "bytes": 246
+    },
+    {
+      "path": "w06-boundary-carry/CentralBinomValuationIdentity.verification.json",
+      "sha256": "14060977ada572a58c268c7e3feb7a8d0ef4e991b0d4863e86bf019c68101d08",
+      "bytes": 2317
+    },
+    {
+      "path": "w06-boundary-carry/attempt-02.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    {
+      "path": "w06-boundary-carry-review/REVIEW.md",
+      "sha256": "253b4c542ae47c780abe19bea768cace18acec097744d0287b28a4276721b6ce",
+      "bytes": 7642
+    },
+    {
+      "path": "w06-boundary-carry-review/REVIEW.json",
+      "sha256": "aeba83a2ed0f97f655132a2dbd0c049558f31c8238e260a8d3f03da155599f1e",
+      "bytes": 3302
+    },
+    {
+      "path": "w06-boundary-carry-review/IndependentGuard.appendix.lean",
+      "sha256": "8b0aa84c5e39e0cd7fa30788fb6b15ded5728b6772be83b0b7f53757ca894329",
+      "bytes": 941
+    },
+    {
+      "path": "w06-boundary-carry-review/BoundaryCarryIndependentAudit.lean",
+      "sha256": "6365bea73bfb1e87c3bfe792c370e7393eb9099cf166ca09c3b38203d7e1df6c",
+      "bytes": 6455
+    },
+    {
+      "path": "w06-boundary-carry-review/independent-kernel-check.json",
+      "sha256": "6d96f195f32758b54bf38c1174200da8046fb218012c31b8ba74de46a882ba4b",
+      "bytes": 2744
+    },
+    {
+      "path": "w06-boundary-carry-review/independent-kernel-check.log",
+      "sha256": "4b7e129cbcd79bddf08b2589d3a624d11d7511ba7dfcdc4e4a1e0ba81b25f6ef",
+      "bytes": 238
+    },
+    {
+      "path": "w06-new-review/REVIEW.original.md",
+      "sha256": "5d96309467b7f9edb9aaf0ecbf0b3ca242922596fca164ff7697bec693807bb1",
+      "bytes": 10182
+    },
+    {
+      "path": "w06-new-review/EXPLANATION.md",
+      "sha256": "19928f36f9fc10584b582391fcbc5ab70098c97ca11f026b7b4ef2c682b9a48a",
+      "bytes": 8417
+    },
+    {
+      "path": "w06-new-review/source-review.json",
+      "sha256": "675ff61fb17553a3539ac6ac87a4d46f3aec6d78a7692b852c0f2f7b001f4fb8",
+      "bytes": 10465
+    }
+  ]
+}

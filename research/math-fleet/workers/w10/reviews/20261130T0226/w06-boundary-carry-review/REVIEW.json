@@ -1,0 +1,74 @@
+{
+  "schema_version": 1,
+  "reviewer": "eligible_sequence_target",
+  "status": "independently_kernel_checked",
+  "finalized_at_utc": "2026-11-30T03:08:17.421916+00:00",
+  "mathematical_review": "pass",
+  "complete_source_review": "pass",
+  "original_statement_guard": "pass",
+  "independent_kernel_run": "pass",
+  "theorem": "Research.Erdos396.BoundaryCarry.centralBinom_block_valuation",
+  "statement": "For all p e q j : Nat, p.Prime -> j < p^e -> (Nat.centralBinom (p^e*q+j)).factorization p = (Nat.centralBinom j).factorization p + (Nat.centralBinom q).factorization p + (2*j/p^e)*(2*q+1).factorization p",
+  "hypotheses": [
+    "p.Prime",
+    "j < p^e"
+  ],
+  "quantified_boundary_cases_included": [
+    "e=0",
+    "p=2",
+    "q=0",
+    "j=0",
+    "incoming carry equal to one"
+  ],
+  "source": "/workspace/scratch/4b675341ef51/progress/continue-20261130T0226/w06-boundary-carry/BoundaryCarry.lean",
+  "source_sha256": "19b10e83768b00b391f2f7b4a6ec038dc829bb91abc9cdf25edb7a3ae60f5a1b",
+  "source_bytes": 5514,
+  "source_lines": 129,
+  "source_unchanged": true,
+  "source_imports": [
+    "Mathlib"
+  ],
+  "source_forbidden_token_hits": [],
+  "independent_audit": "/workspace/scratch/4b675341ef51/progress/continue-20261130T0226/w06-boundary-carry-review/BoundaryCarryIndependentAudit.lean",
+  "independent_audit_sha256": "6365bea73bfb1e87c3bfe792c370e7393eb9099cf166ca09c3b38203d7e1df6c",
+  "independent_audit_source_prefix_exact": true,
+  "guard_written_before_source_freeze": true,
+  "original_statement_guard_count": 1,
+  "axiom_declaration_count": 2,
+  "independent_kernel_exit_code": 0,
+  "independent_kernel_finished_at_utc": "2026-11-30T03:06:32.260949+00:00",
+  "independent_kernel_invocations": 1,
+  "independent_kernel_log": "/workspace/scratch/4b675341ef51/progress/continue-20261130T0226/w06-boundary-carry-review/independent-kernel-check.log",
+  "independent_kernel_log_sha256": "4b7e129cbcd79bddf08b2589d3a624d11d7511ba7dfcdc4e4a1e0ba81b25f6ef",
+  "axioms_by_declaration": {
+    "Research.Erdos396.BoundaryCarry.centralBinom_block_valuation": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "IndependentBoundaryCarryReview.exact_statement_guard": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
+  },
+  "all_axioms_standard": true,
+  "original_ordinary_note": {
+    "commit": "22fbf6cc7ca84c55611d67d75489ba2bc5c9b8dd",
+    "git_blob": "05c797d2819aa73c74292a04a0e5ae62affb8f77",
+    "sha256": "5d96309467b7f9edb9aaf0ecbf0b3ca242922596fca164ff7697bec693807bb1"
+  },
+  "provenance_correction": "The old checked CarryCompression source proves high_block_mod and high_block_carry_iff; it did not prove a full valuation identity. This certificate supplies the complete universal identity.",
+  "proof_source_edited_by_reviewer": false,
+  "old_helpers_recompiled": false,
+  "runtime_builds": 0,
+  "dependency_downloads": 0,
+  "catalog_targets_claimed": [],
+  "remote_mutations": [],
+  "material_limitations": [
+    "This research theorem does not construct an endpoint paying every prime divisor simultaneously.",
+    "No catalog parent, exact target availability, upstream submission, or acceptance is established.",
+    "The bounded pinned-source audit is not a claim of global mathematical novelty."
+  ],
+  "outstanding_objections": []
+}

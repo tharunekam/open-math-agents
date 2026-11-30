@@ -1,0 +1,226 @@
+{
+  "schema_version": 1,
+  "reviewed_at_utc": "2026-11-30 03:03:26 UTC",
+  "reviewer": "/root/eligible_algebra_target",
+  "review_type": "independent_ordinary_mathematical_source_review",
+  "verdict": "pass_with_nonblocking_prior_verification_scope_correction",
+  "source": {
+    "repository": "tharunekam/open-math-agents",
+    "commit": "22fbf6cc7ca84c55611d67d75489ba2bc5c9b8dd",
+    "path": "research/math-fleet/workers/w06/runs/20261130T022606Z/REVIEW.md",
+    "local_path": "progress/continue-20261130T0226/w06-new-review/REVIEW.original.md",
+    "bytes": 10182,
+    "sha256": "5d96309467b7f9edb9aaf0ecbf0b3ca242922596fca164ff7697bec693807bb1",
+    "git_blob": "05c797d2819aa73c74292a04a0e5ae62affb8f77",
+    "binding": "Local bytes exactly equal the complete 60-line new-file patch returned for the immutable commit."
+  },
+  "target_context": {
+    "id": "Erdos396.erdos_396.R1.H2.R1.H3",
+    "r4_path": "reductions/Erdos396.erdos_396.R1.H2.R1.H3.R4.lean",
+    "r4_blob": "dc5d6dd8b3463f8d5600dea352d6ee35bd440c63",
+    "r4_retrieval": "Independently fetched exact Git blob; read admissible modulus, H1, and H2.",
+    "residual_obligation": "R4.H2 needs one aligned endpoint with payments for every prime p>L, subject to the inherited predecessor witness hypothesis.",
+    "current_availability_or_claims_refreshed": false
+  },
+  "exact_identity": {
+    "hypotheses": "p prime; e,q,j natural; P=p^e; j<P; n=P*q+j; c=(2*j)/P in natural division.",
+    "statement": "V_p(n)=V_p(j)+V_p(q)+c*nu_p(2*q+1), where V_p(x)=nu_p(choose(2*x,x)).",
+    "boundary_cases": [
+      "p=2",
+      "e=0",
+      "q=0",
+      "incoming carry c=1"
+    ],
+    "proof_status": "ordinary_mathematical_pass_not_kernel_checked"
+  },
+  "checks": [
+    {
+      "id": "C01",
+      "claim": "Low-block carry equality",
+      "result": "pass",
+      "reason": "For 1<=a<=e the residues of n and j agree; for a>=e+1, p^a>=pP>=2P>2j, so j has no further carry."
+    },
+    {
+      "id": "C02",
+      "claim": "High-block residue and incoming carry",
+      "result": "pass",
+      "reason": "n mod(PB)=P*(q mod B)+j. Writing 2j=cP+s, 0<=s<P, gives high carry iff B<=2*(q mod B)+c."
+    },
+    {
+      "id": "C03",
+      "claim": "Disjoint exceptional set",
+      "result": "pass",
+      "reason": "For c=1 the extra condition is B=2u+1, disjoint from B<=2u. Since 1<=2u+1<2B, this is equivalent to B dividing 2q+1."
+    },
+    {
+      "id": "C04",
+      "claim": "Exceptional count is exact",
+      "result": "pass",
+      "reason": "2q+1 is positive. Its divisible positive prime powers are exactly b=1,...,nu_p(2q+1)."
+    },
+    {
+      "id": "C05",
+      "claim": "Binary blocks",
+      "result": "pass",
+      "reason": "B=2^b is even and 2u+1 is odd, so the exceptional set is empty; nu_2(2q+1)=0 even when c=1."
+    },
+    {
+      "id": "C06",
+      "claim": "Empty block and zero quotient",
+      "result": "pass",
+      "reason": "e=0 forces P=1,j=0,c=0. q=0 gives nu_p(1)=0. Both reduce to identities with no extra hypotheses."
+    },
+    {
+      "id": "C07",
+      "claim": "Arbitrarily long boundary-bonus example",
+      "result": "pass",
+      "reason": "For odd p and t>=1, q=(p^t-1)/2 has only digits (p-1)/2 and no carries; j=(p+1)/2 has one carry; nu_p(2q+1)=t."
+    },
+    {
+      "id": "C08",
+      "claim": "Proposed finite cutoffs",
+      "result": "pass",
+      "reason": "b=2(n+q+j)+2 exceeds each relevant 2x, e+b suffices for n,j, and 2q+1<p^b. The low/high split and shift from Ico 1 b preserve endpoints, including e=0."
+    },
+    {
+      "id": "C09",
+      "claim": "Previously checked no-incoming identity",
+      "result": "needs_scope_correction",
+      "reason": "Existing CarryCompression certifies high_block_mod and the pointwise high_block_carry_iff. It does not contain a kernel-checked full valuation equality; the prior report explicitly leaves that finite-cardinality step open."
+    },
+    {
+      "id": "C10",
+      "claim": "R4 alignment modulus support and positivity",
+      "result": "pass",
+      "reason": "The valuation-budget hypothesis makes L!/2^(s-1) a positive exact quotient. All its primes and all additional product primes are <=L; hence M>0 and coprime to every p>L."
+    },
+    {
+      "id": "C11",
+      "claim": "Avoidance residue",
+      "result": "pass",
+      "reason": "n=-1 mod p gives n-i=-(i+1) mod p, nonzero for 0<=i<L<p."
+    },
+    {
+      "id": "C12",
+      "claim": "Automatic upper-half payment",
+      "result": "pass",
+      "reason": "j<p and 2j>=p^e force e=1. One low carry supplies payment; q=1 mod p ensures exact window exponent one."
+    },
+    {
+      "id": "C13",
+      "claim": "Prescribed high carries",
+      "result": "pass",
+      "reason": "For odd p and r>0, q=(p^r+1)/2 mod p^r reduces to (p^b+1)/2 modulo p^b for each 1<=b<=r. Each such b supplies a carry, and q is a p-unit."
+    },
+    {
+      "id": "C14",
+      "claim": "Exact selected valuation",
+      "result": "pass",
+      "reason": "The modulus p^(e+max(1,r)) preserves q modulo p^max(1,r), so nu_p(n-j)=e for every admissible progression member n>=L."
+    },
+    {
+      "id": "C15",
+      "claim": "Window uniqueness and product valuation",
+      "result": "pass",
+      "reason": "For i!=j in [0,L), the nonzero difference j-i has absolute value <p. Thus only n-j is divisible by p; all factors are positive when n>=L."
+    },
+    {
+      "id": "C16",
+      "claim": "CRT compatibility",
+      "result": "pass",
+      "reason": "Distinct selected primes give pairwise coprime prime-power moduli; these are coprime to positive M. The finite CRT gives a positive period and arbitrarily large representatives."
+    },
+    {
+      "id": "C17",
+      "claim": "Progression invariance",
+      "result": "pass_with_precision",
+      "reason": "Adding the combined period changes each quotient by a multiple of its prescribed quotient modulus. Exact window exponents and the lower bounds V_p(n)>=e persist; equality V_p(n)=e is neither guaranteed nor needed."
+    },
+    {
+      "id": "C18",
+      "claim": "Finite-prime construction versus global witness",
+      "result": "scope_preserved",
+      "reason": "Unselected large prime factors remain uncontrolled. A witness for each finite prescription does not supply one endpoint satisfying all primes required by R4.H2."
+    },
+    {
+      "id": "C19",
+      "claim": "Dirichlet observation",
+      "result": "pass",
+      "reason": "For M>0, -1 is a unit residue class and has arbitrarily large prime representatives n. For n prime >2, n+n in base n has no carry, so V_n(n)=0. This claim applies only to the alignment-only class."
+    }
+  ],
+  "nonblocking_corrections": [
+    {
+      "source_phrase": "checked no-incoming-carry identity",
+      "replace_scope_with": "Previously checked local high-block carry equivalence; the full valuation equality, even in the no-incoming case, still needs a cardinality or equivalent valuation proof.",
+      "evidence": [
+        "proof-work/review-w06-20261129/CarryCompression.lean",
+        "proof-work/review-w06-20261129/VERIFICATION.json"
+      ]
+    }
+  ],
+  "blocking_mathematical_findings": [],
+  "formalization_gate": {
+    "universal_theorem": "Prove the complete exact valuation identity for every prime p and all e,q,j with j<p^e; do not assume p odd, e>0, or 2j<p^e.",
+    "reviewed_kummer_route": "Use valid exclusive cutoffs; split low/high finite ranges; construct injective high-index translation; prove a disjoint union of ordinary carries and the conditional divisibility set; take exact cardinalities.",
+    "alternative_route": "An equivalent factorial-valuation proof is acceptable if it establishes the same universal statement and boundary cases.",
+    "crt_theorem": "Quantify positive small-prime-supported M, a finite set of distinct p>L, avoidance or exact offset/exponent prescriptions, and a positive period whose every member n>=L has the stated valuations and payments.",
+    "verification": "Freeze exact source; guarded kernel compilation and axiom audit; independent statement review. No such new Lean check is certified by this mathematical review.",
+    "catalog_gate": "Current exact-target eligibility plus a complete proof of the all-prime obligation; this local construction does not provide that proof."
+  },
+  "primary_sources": [
+    {
+      "repository": "leanprover-community/mathlib4",
+      "commit": "0df444a360eaa60ab8c11dca51a86af692955474",
+      "path": "Mathlib/Data/Nat/Choose/Factorization.lean",
+      "blob": "ab5859f3bc15a20bb065fdf1cdb7b4887743c153",
+      "declaration": "Nat.factorization_choose'",
+      "inspection": "Pinned local source and actual Git tree read."
+    },
+    {
+      "repository": "leanprover-community/mathlib4",
+      "commit": "0df444a360eaa60ab8c11dca51a86af692955474",
+      "path": "Mathlib/Data/Nat/Factorization/Basic.lean",
+      "blob": "754d9c2792659f68a624086c9ce9af3ce90e0737",
+      "declaration": "Nat.factorization_eq_card_pow_dvd_of_lt",
+      "inspection": "Pinned local source and actual Git tree read."
+    },
+    {
+      "repository": "leanprover-community/mathlib4",
+      "commit": "0df444a360eaa60ab8c11dca51a86af692955474",
+      "path": "Mathlib/Data/Nat/ChineseRemainder.lean",
+      "blob": "437d1209fbd328d5b3e482f45313bc7c39ba59e9",
+      "declaration": "Nat.chineseRemainderOfList",
+      "inspection": "Pinned local source and actual Git tree read."
+    },
+    {
+      "repository": "leanprover-community/mathlib4",
+      "commit": "0df444a360eaa60ab8c11dca51a86af692955474",
+      "path": "Mathlib/NumberTheory/LSeries/PrimesInAP.lean",
+      "blob": "3e305fe2df95dde87e23938a78ff2e25f4665748",
+      "declaration": "Nat.forall_exists_prime_gt_and_zmodEq",
+      "inspection": "Pinned local source and actual Git tree read."
+    }
+  ],
+  "actions": {
+    "remote_reads": [
+      "Exact source commit",
+      "Exact R4 reduction blob"
+    ],
+    "web_source_attempt": "Three exact raw Mathlib URLs returned DisabledError; no claim relies on those responses. The available pinned local primary sources were inspected instead.",
+    "repeated_endpoint_scans": 0,
+    "executed_finite_tests": 0,
+    "lean_checks": 0,
+    "lean_source_edits": 0,
+    "claims": 0,
+    "submissions": 0,
+    "remote_mutations": 0
+  },
+  "credit": {
+    "independent_ordinary_reviews_completed": 1,
+    "new_kernel_checked_theorems_in_this_review": 0,
+    "catalog_obligations_closed": 0,
+    "parent_problems_solved": 0,
+    "novelty_claimed": false
+  }
+}
