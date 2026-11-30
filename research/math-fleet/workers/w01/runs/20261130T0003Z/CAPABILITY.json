@@ -1,0 +1,61 @@
+{
+  "schema_version": 1,
+  "observed_at": "2026-11-30T00:03:31.469199+00:00",
+  "status": "verification_blocked_no_accessible_pinned_runtime",
+  "workspace": "/workspace/scratch/fce18874c970",
+  "which": {
+    "lean": null,
+    "lake": null,
+    "elan": null,
+    "git": "/usr/local/bin/git",
+    "curl": "/usr/bin/curl",
+    "python3": "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+    "tar": "/usr/bin/tar",
+    "zstd": "/usr/bin/zstd",
+    "flock": "/usr/bin/flock"
+  },
+  "workspace_roots": [
+    "/workspace/scratch/fce18874c970"
+  ],
+  "disk_bytes": {
+    "total": 20957446144,
+    "used": 15298052096,
+    "free": 4568875008
+  },
+  "prior_runtime_record": "/workspace/scratch/4b675341ef51/lean-runtime",
+  "prior_runtime_access": "Outside current workspace mount; not probed or read",
+  "bootstrap": {
+    "repository": "tharunekam/open-math-agents",
+    "commit": "bf238e0d61788efe93a70c0d25fb124d569f1b10",
+    "path": "research/hourly-lean/runtime/bootstrap_lean.sh",
+    "blob_sha": "ac14b08a36ee25d49401ac94c51da288388eadaa",
+    "runtime_path_policy": "Absolute workspace directory supplied as first positional argument; no fixed install path"
+  },
+  "prior_review": {
+    "commit": "48c9a872c6ae257ac221dc5ff87a87557dfbe67c",
+    "path": "research/math-fleet/workers/w10/reviews/20261129/w01/review.json",
+    "blob_sha": "ec7477b23a01cdeecefa4f554a04ec118cce4453",
+    "proof_sha256": "c096ed0c0bec6cf80219df3e160e1bed89f707972c9bb0b43d327cb1f2b76282",
+    "lean_exit_code": 0,
+    "guard_exit_code": 0,
+    "scope": "Prior verified finite Abel helper, not a new check"
+  },
+  "required_pins": {
+    "lean": "4.33.1",
+    "lean_commit": "819816b2e0a3bf405af45ae5c7af2491d8f5bee6",
+    "lean_archive_sha256": "890afd185370f85666025b883914ab4f4b339136f8c96167b69cfb62aecaf235",
+    "formal_conjectures": "9097e2f90e66d2f6244209cb1c07f7120d17ec53",
+    "mathlib": "0df444a360eaa60ab8c11dca51a86af692955474",
+    "checker": "997e250e2ff63427d0b364ed986f2ab40a5562c9"
+  },
+  "capability": "exec_command is available; no remote Lean execution tool discovered",
+  "actions_not_taken": [
+    "bootstrap",
+    "compiler download",
+    "cache download",
+    "shared runtime mutation",
+    "Lean compilation",
+    "official checker"
+  ],
+  "restart_condition": "Expose the existing versioned pinned runtime in the authorized workspace with its common runtime.lock, or provide a supported executor with that runtime; compare current catalog pins before new submission."
+}

@@ -1,8 +1,8 @@
 {
   "schema_version": 1,
   "worker_id": "w01",
-  "updated_at": "2026-11-29T23:57:00Z",
-  "status": "kernel_checked_helper_adopted_and_zero_support_draft",
+  "updated_at": "2026-11-30T00:14:30.601393Z",
+  "status": "independent_source_review_complete_blocked_runtime_and_eligibility",
   "active_run": null,
   "active_target": null,
   "control_branch": "research/math-fleet-control",
@@ -15,13 +15,14 @@
     "seed_kind": "helper_verification",
     "live_availability_verified": false,
     "external_claim_held": false,
-    "first_action": "Refresh #110759/#18378 and exact statement revision. Recover the existing AbelPrefix draft only from the authorized repository/workspace if present; otherwise reconstruct the finite discrete Abel helper from recorded notes. Prove and compile one finite weighted-prefix inequality with exact hypotheses, then assess integration with the current analytic obligation.",
+    "first_action": "Read the 20261130T0003Z reviews and exclusions, then refresh exact-file PR18378, pending reduction PR110759, live claims and source revisions. Reuse existing Abel verification and accepted H1 weight analysis; do not reconstruct them.",
     "required_output": "A material proof/review/research artifact with exact scope, checked evidence where available, committed checkpoint, and concrete next action; status-only scans are insufficient when useful work remains.",
     "caveats": [
       "Full H2 was parked pending external work; no new exact-target claim is authorized merely by this seed.",
       "Earlier Green65 artifact upload was uncertain; do not search unattached Library files.",
       "Do not call the conditional Abel helper a proof of Green65."
-    ]
+    ],
+    "eligibility": "excluded_open_exact_file_competitor_18378; live closure and claims inconclusive"
   },
   "source_checkpoint": "research/hourly-lean/STATE.json at research/lean-hourly-20261129",
   "evidence": {
@@ -45,11 +46,80 @@
     "review_commit": "48c9a872c6ae257ac221dc5ff87a87557dfbe67c",
     "new_draft": "green65/ZeroSupportDraft.lean",
     "new_draft_kernel_check": "not_run",
-    "new_draft_review": "pending",
-    "live_availability": "inconclusive"
+    "new_draft_review": "independent_source_review_pass; kernel_verification_not_run",
+    "live_availability": "seed excluded; proposed children unmerged; live claims and AGY lookup inconclusive",
+    "new_draft_sha256": "379cf71c65fb39773532395d19a22b201dab99cd561722b60d015d86caded0d2",
+    "current_run_new_kernel_checks": 0,
+    "current_run_new_official_checks": 0,
+    "current_run_reviews": [
+      "research/math-fleet/workers/w01/runs/20261130T0003Z/reviews/abel_zero_support_review.json",
+      "research/math-fleet/workers/w01/runs/20261130T0003Z/source-review/REVIEW.json"
+    ],
+    "source_review_scope": "Unchanged ZeroSupportDraft and existing conditional analytic argument; not an exact-target proof",
+    "accepted_weight_dependency": {
+      "target": "Green65.green_65.variants.prime_minus_one.R1.H1",
+      "pr": 47444,
+      "blob_sha": "d01cd2f74757c9140d34e9615e16c7c048cfc4db",
+      "fresh_kernel_check": false
+    },
+    "eliminated_subtasks": [
+      "Proving pole analyticOrderAt=0 for the exact primitive-character sum: 1 is not a zero index.",
+      "Rebuilding finite character support: Mathlib already supplies DirichletCharacter.fintype.",
+      "Rebuilding Proposition12.1 weight analysis: merged upstream H1 supplies it."
+    ]
   },
-  "next_action": "Compile ZeroSupportDraft.lean in pinned shared runtime; establish analytic order/pole and character support, then exact uniform analytic prerequisites. Recheck pending PRs before any claim; choose other available owned obligation if seed still occupied. Reuse prior exact-hash Abel review.",
+  "next_action": "Restore access to the existing pinned Lean runtime with its common runtime.lock, then compile unchanged ZeroSupportDraft plus the supplied original-statement guards and axiom audit. Reuse prior Abel evidence. Before any new proof development, refresh PR18378/PR110759, solved and live-claim evidence, then acquire an eligible exact-target lease. Proposed child H1 hashes to w05 and child H2 to w08; w01 needs a recorded transfer. The substantive inputs remain uniform Prop4.6 Fourier approximation and Prop5.1 multiplicity bounds, plus exact source correspondence; do not repeat merged H1 weight analysis.",
   "last_run": {
+    "run_id": "w01-fa8e5de1-ef0d-4111-aed8-6bce9118006e",
+    "worker_generation": 3,
+    "started_at": "2026-11-30T00:03:24.460608Z",
+    "checkpoint_at": "2026-11-30T00:14:30.601393Z",
+    "control_acquire_revision": 24,
+    "control_heartbeat_revision": 27,
+    "worker_lease_at_checkpoint": "held; coordinated finish follows this commit; CONTROL.json is authoritative",
+    "exact_target_lease": null,
+    "external_claim": false,
+    "new_exact_obligations_closed": 0,
+    "new_kernel_checks": 0,
+    "new_official_checks": 0,
+    "new_submissions": 0,
+    "new_acceptances": 0,
+    "upstream_main_initial": "a4ad9e2a5b3b058957d531472244462d037e97c9",
+    "upstream_main_refreshed": "041792931942fa82a2a869cbb3acbc330f479213",
+    "source_prs": [
+      {
+        "number": 110759,
+        "head": "c15056ab4aeb960e8d1c92321cf4e34958d09781",
+        "state": "open",
+        "merged": false,
+        "kind": "unmerged_reduction"
+      },
+      {
+        "number": 18378,
+        "head": "5754e3f864117a029003f4bc72ef4f33f9ecf2b2",
+        "state": "open",
+        "merged": false,
+        "kind": "exact_file_competitor_old_statement_rejected"
+      }
+    ],
+    "blockers": [
+      "Pinned Lean/Lake runtime unavailable in current workspace; version probes exit127.",
+      "Seed has open exact-file PR18378; proposed smaller obligations require unmerged PR110759.",
+      "Live claims/closure/AGY evidence inconclusive.",
+      "Uniform analytic inputs not formally proved; exact rendered arXiv-v3 coefficient comparison unresolved."
+    ],
+    "artifacts": [
+      "research/math-fleet/workers/w01/runs/20261130T0003Z/RUN.md",
+      "research/math-fleet/workers/w01/runs/20261130T0003Z/VERIFICATION.json",
+      "research/math-fleet/workers/w01/runs/20261130T0003Z/reviews/abel_zero_support_review.json",
+      "research/math-fleet/workers/w01/runs/20261130T0003Z/source-review/REVIEW.json",
+      "research/math-fleet/workers/w01/runs/20261130T0003Z/lineage/EVIDENCE.json",
+      "research/math-fleet/workers/w01/runs/20261130T0003Z/execution-probe.json"
+    ],
+    "model_selection_verified": false,
+    "timers_changed": false
+  },
+  "previous_run": {
     "run_id": "w01-20261129T2353Z-31387a8c4a3f",
     "worker_generation": 2,
     "control_revision": 17,
@@ -75,5 +145,11 @@
       "green65/ZeroSupportDraft.lean",
       "runs/20261129T2353Z/RESEARCH.md"
     ]
+  },
+  "exclusions": {
+    "seed": "open exact-file PR18378; not available for new submission by default",
+    "proposed_children": "unmerged PR110759; default owners w05/w08",
+    "fallback": "Green35.variants.c_inf_upper_ae25 already merged by PR1146",
+    "report": "research/math-fleet/workers/w01/runs/20261130T0003Z/lineage/EVIDENCE.json"
   }
 }

@@ -1,0 +1,246 @@
+{
+  "catalog_blob_sha": "dfdf3b5d704e110e83e6559721093cfcd7b338d3",
+  "catalog_sha256": "ecb4877fc0a9c2e52f39d7cc76260a4a6370ce9fb2335839422d1422086a357f",
+  "selection": "kind known, fields containing analysis case-insensitively, ascending difficulty, first 20",
+  "problems": [
+    {
+      "id": "Green35.variants.c_2_lower",
+      "difficulty": 30,
+      "fields": [
+        "Harmonic Analysis",
+        "Measure & Integration",
+        "Real Functions"
+      ],
+      "statement": "Lower bound for $c(2)$ from Green's first paper ([Gr01]); the constant is `sqrt(4/7)` (about 0.7559).",
+      "lean": "theorem c_2_lower : ENNReal.ofReal (Real.sqrt (4 / 7)) ≤ c 2",
+      "file": "FormalConjectures/GreensOpenProblems/35.lean",
+      "ref": "https://people.maths.ox.ac.uk/greenbj/papers/open-problems.pdf#problem.35"
+    },
+    {
+      "id": "Green35.variants.c_inf_lower",
+      "difficulty": 30,
+      "fields": [
+        "Harmonic Analysis",
+        "Measure & Integration",
+        "Real Functions"
+      ],
+      "statement": "Best-known lower bound for $c(\\infty)$ due to Cloninger and Steinerberger ([CS17]).",
+      "lean": "theorem c_inf_lower : 0.64 ≤ c ∞",
+      "file": "FormalConjectures/GreensOpenProblems/35.lean",
+      "ref": "https://people.maths.ox.ac.uk/greenbj/papers/open-problems.pdf#problem.35"
+    },
+    {
+      "id": "Green35.variants.c_inf_upper",
+      "difficulty": 30,
+      "fields": [
+        "Harmonic Analysis",
+        "Measure & Integration",
+        "Real Functions"
+      ],
+      "statement": "Upper bound for $c(\\infty)$ due to Matolcsi and Vinuesa ([MV10]); their step function has\nautoconvolution supremum $1.50972\\ldots$, which rescales to $0.75486\\ldots$.",
+      "lean": "theorem c_inf_upper : c ∞ ≤ 0.7549",
+      "file": "FormalConjectures/GreensOpenProblems/35.lean",
+      "ref": "https://people.maths.ox.ac.uk/greenbj/papers/open-problems.pdf#problem.35"
+    },
+    {
+      "id": "Green35.variants.c_inf_upper_ae25",
+      "difficulty": 30,
+      "fields": [
+        "Harmonic Analysis",
+        "Measure & Integration",
+        "Real Functions"
+      ],
+      "statement": "Upper bound for $c(\\infty)$ found by AlphaEvolve ([AE25]) and recorded in Green's 2025\nupdate; the step function there has autoconvolution supremum at most $1.5053$, which rescales to\n$0.75265$.",
+      "lean": "theorem c_inf_upper_ae25 : c ∞ ≤ 0.75265",
+      "file": "FormalConjectures/GreensOpenProblems/35.lean",
+      "ref": "https://people.maths.ox.ac.uk/greenbj/papers/open-problems.pdf#problem.35"
+    },
+    {
+      "id": "Green35.variants.c_inf_upper_ggtw25",
+      "difficulty": 30,
+      "fields": [
+        "Harmonic Analysis",
+        "Measure & Integration",
+        "Real Functions"
+      ],
+      "statement": "Best-known upper bound for $c(\\infty)$ ([GGTW25], §6.2): a step function with autoconvolution\nsupremum at most $1.5032$, which rescales to $0.7516$.",
+      "lean": "theorem c_inf_upper_ggtw25 : c ∞ ≤ 0.7516",
+      "file": "FormalConjectures/GreensOpenProblems/35.lean",
+      "ref": "https://people.maths.ox.ac.uk/greenbj/papers/open-problems.pdf#problem.35"
+    },
+    {
+      "id": "Erdos1046.erdos_1046.variants.diameter",
+      "difficulty": 31,
+      "fields": [
+        "Complex Analysis"
+      ],
+      "statement": "Erdős, Herzog, and Piranian [EHP58] conjecture that if $\\{ z: \\lvert f(z)\\rvert\\leq 1\\}$ is\nconnected then its diameter is at least $2$.\n\nThe answer is yes, and connectedness is not needed. For monic $f$ of degree $n \\geq 1$ the set\n$\\{ z: \\lvert f(z)\\rvert\\leq 1\\}$ has logarithmic capacity $1$ [Ra95, Theorem 5.2.5], and Pólya\n[Po28] proved $\\mathrm{cap}(E) \\leq \\frac{1}{2}\\operatorname{diam}(E)$ for every compact\n$E \\subseteq \\mathbb{C}$, see [BPS02, (1.2)]. Hence the diameter is at least $2$.",
+      "lean": "theorem erdos_1046.variants.diameter : ∀ f : ℂ[X], f.Monic →\n    IsConnected (closedLemniscate f) → 2 ≤ Metric.ediam (closedLemniscate f)",
+      "file": "FormalConjectures/ErdosProblems/1046.lean",
+      "ref": "https://www.erdosproblems.com/1046"
+    },
+    {
+      "id": "Erdos1048.erdos_1048.variants.diam_ge_two_is_best",
+      "difficulty": 31,
+      "fields": [
+        "Complex Analysis"
+      ],
+      "statement": "If $0\\leq r\\leq 1/2$ then the component which contains $0$ must have diameter $\\geq 2$, which\n$f(z)=z^n$ shows is best possible.",
+      "lean": "theorem erdos_1048.variants.diam_ge_two_is_best (n : ℕ) (hn : 1 ≤ n) :\n    Metric.ediam (connectedComponentIn (levelSet ((X : ℂ[X]) ^ n)) 0) = 2",
+      "file": "FormalConjectures/ErdosProblems/1048.lean",
+      "ref": "https://www.erdosproblems.com/1048"
+    },
+    {
+      "id": "Erdos1119.erdos_1119.variants.erdos_wetzel",
+      "difficulty": 31,
+      "fields": [
+        "Complex Analysis",
+        "Logic & Foundations"
+      ],
+      "statement": "Erdős's theorem [Er64g], answering a question of Wetzel: if $\\mathfrak{c} > \\aleph_1$,\nthen every family of entire functions taking only countably many distinct values at each\npoint $z_0 \\in \\mathbb{C}$ is itself countable.",
+      "lean": "theorem erdos_1119.variants.erdos_wetzel (h : ℵ_ 1 < 𝔠) (F : Set (ℂ → ℂ))\n    (hF : ∀ f ∈ F, Differentiable ℂ f)\n    (hval : ∀ z₀ : ℂ, {y : ℂ | ∃ f ∈ F, f z₀ = y}.Countable) :\n    F.Countable",
+      "file": "FormalConjectures/ErdosProblems/1119.lean",
+      "ref": "https://www.erdosproblems.com/1119"
+    },
+    {
+      "id": "Erdos1119.erdos_1119.variants.erdos_wetzel_ch",
+      "difficulty": 31,
+      "fields": [
+        "Complex Analysis",
+        "Logic & Foundations"
+      ],
+      "statement": "Erdős [Er64g] also showed that the previous statement fails under the continuum\nhypothesis: if $\\mathfrak{c} = \\aleph_1$, then there is an **uncountable** family of\nentire functions taking only countably many distinct values at each point\n$z_0 \\in \\mathbb{C}$.",
+      "lean": "theorem erdos_1119.variants.erdos_wetzel_ch (h : 𝔠 = ℵ_ 1) :\n    ∃ F : Set (ℂ → ℂ), (∀ f ∈ F, Differentiable ℂ f) ∧\n      (∀ z₀ : ℂ, {y : ℂ | ∃ f ∈ F, f z₀ = y}.Countable) ∧\n      ¬ F.Countable",
+      "file": "FormalConjectures/ErdosProblems/1119.lean",
+      "ref": "https://www.erdosproblems.com/1119"
+    },
+    {
+      "id": "Erdos509.erdos_509.variants.Cartan_bound",
+      "difficulty": 31,
+      "fields": [
+        "Complex Analysis"
+      ],
+      "statement": "Let $f(z) ∈ ℂ[z]$ be a monic non-constant polynomial. Can the set\n$\\{z ∈ ℂ : |f(z)| ≤ 1\\}$\nbe covered by a set of closed discs the sum of whose radii is $≤ 2e$?\nSolution: True. This is due to Cartan.\nSee *Sur les systèmes de fonctions holomorphes à variétés linéaires\nlacunaires et leurs applications*, Henri Cartan,\nhttp://www.numdam.org/article/ASENS_1928_3_45__255_0.pdf",
+      "lean": "theorem erdos_509.variants.Cartan_bound : ∀ (f : ℂ[X]), f.Monic → f.natDegree ≠ 0 →\n    ∃ (ι : Type), Nonempty (BoundedDiscCover {z | ‖f.eval z‖ ≤ 1} (2*rexp 1) ι)",
+      "file": "FormalConjectures/ErdosProblems/509.lean",
+      "ref": "https://www.erdosproblems.com/509"
+    },
+    {
+      "id": "Erdos509.erdos_509.variants.Pommerenke_connected",
+      "difficulty": 31,
+      "fields": [
+        "Complex Analysis"
+      ],
+      "statement": "Let $f(z) ∈ ℂ[z]$ be a monic non-constant polynomial.\nIf it is connected, can the set $\\{z ∈ ℂ : |f(z)| ≤ 1\\}$\nbe covered by a set of circles the sum of whose radii is $≤ 2$?\nSolution: True. This is due to Pommerenke.",
+      "lean": "theorem erdos_509.variants.Pommerenke_connected : ∀ (f : ℂ[X]), f.Monic → f.natDegree ≠ 0 →\n    IsConnected {z | ‖f.eval z‖ ≤ 1} →\n    ∃ (ι : Type), Nonempty (BoundedDiscCover {z | ‖f.eval z‖ ≤ 1} 2 ι)",
+      "file": "FormalConjectures/ErdosProblems/509.lean",
+      "ref": "https://www.erdosproblems.com/509"
+    },
+    {
+      "id": "Erdos513.erdos_513.variants.lower_bound",
+      "difficulty": 31,
+      "fields": [
+        "Complex Analysis"
+      ],
+      "statement": "`maxTermConstant > 1 / 2`: there is a transcendental entire `f` with\n`liminf (fun r : ℝ => ratio r f) atTop > 1 / 2`. This was observed by Kövári (unpublished), and\n[ClHa64] proves the stronger bound `> 4 / 7`. It does not hold for every `f`: for `f = exp` the\n`liminf` is `0`.",
+      "lean": "theorem erdos_513.variants.lower_bound : maxTermConstant > 1 / 2",
+      "file": "FormalConjectures/ErdosProblems/513.lean",
+      "ref": "https://www.erdosproblems.com/513"
+    },
+    {
+      "id": "Erdos513.erdos_513.variants.upper_bound",
+      "difficulty": 31,
+      "fields": [
+        "Complex Analysis"
+      ],
+      "statement": "There is `c > 0` such that `maxTermConstant ≤ 2 / π - c`. This is proved in [ClHa64].",
+      "lean": "theorem erdos_513.variants.upper_bound : ∃ c > 0, maxTermConstant ≤ 2 / π - c",
+      "file": "FormalConjectures/ErdosProblems/513.lean",
+      "ref": "https://www.erdosproblems.com/513"
+    },
+    {
+      "id": "Erdos517.erdos_517.variants.fejer",
+      "difficulty": 31,
+      "fields": [
+        "Complex Analysis"
+      ],
+      "statement": "If `f(z) = ∑ aₖzⁿₖ` is an entire function (with `aₖ ≠ 0` for all `k`) such that `∑ 1 / nₖ < ∞`,\nthen `f` assumes every value infinitely often. This theorem is proved in [Bi28].",
+      "lean": "theorem erdos_517.variants.fejer {f : ℂ → ℂ} {n : ℕ → ℕ} (hn : HasFejerGaps n) {a : ℕ → ℂ}\n    (ha : ∀ k, a k ≠ 0) (hf : ∀ z, HasSum (fun k => a k * z ^ n k) (f z)) (z : ℂ) :\n    {x : ℂ | f x = z}.Infinite",
+      "file": "FormalConjectures/ErdosProblems/517.lean",
+      "ref": "https://www.erdosproblems.com/517"
+    },
+    {
+      "id": "Erdos525.erdos_525.variants.kashin",
+      "difficulty": 31,
+      "fields": [
+        "Complex Analysis",
+        "Probability"
+      ],
+      "statement": "Littlewood [Li66] conjectured that $m(f)=o(1)$ holds almost surely; this was proved by\nKashin [Ka87].",
+      "lean": "theorem erdos_525.variants.kashin (δ : ℝ) (hδ : 0 < δ) :\n    Tendsto (fun n : ℕ ↦ prob n fun f ↦ m f < δ) atTop (nhds 1)",
+      "file": "FormalConjectures/ErdosProblems/525.lean",
+      "ref": "https://www.erdosproblems.com/525"
+    },
+    {
+      "id": "Erdos525.erdos_525.variants.konyagin",
+      "difficulty": 31,
+      "fields": [
+        "Complex Analysis",
+        "Probability"
+      ],
+      "statement": "Konyagin [Ko94] proved that $m(f)\\leq n^{-1/2+o(1)}$ almost surely.",
+      "lean": "theorem erdos_525.variants.konyagin (δ : ℝ) (hδ : 0 < δ) :\n    Tendsto (fun n : ℕ ↦ prob n fun f ↦ m f ≤ (n : ℝ) ^ (-1 / 2 + δ : ℝ)) atTop\n      (nhds 1)",
+      "file": "FormalConjectures/ErdosProblems/525.lean",
+      "ref": "https://www.erdosproblems.com/525"
+    },
+    {
+      "id": "Erdos525.erdos_525.variants.konyagin_schlag",
+      "difficulty": 31,
+      "fields": [
+        "Complex Analysis",
+        "Probability"
+      ],
+      "statement": "Konyagin and Schlag [KoSc99] proved that for any $\\epsilon>0$\n$$\\limsup_{n\\to \\infty} \\mathbb{P}(m(f) \\leq \\epsilon n^{-1/2})\\ll \\epsilon.$$",
+      "lean": "theorem erdos_525.variants.konyagin_schlag :\n    ∃ C : ℝ, ∀ ε : ℝ, 0 < ε →\n      limsup (fun n : ℕ ↦ prob n fun f ↦ m f ≤ ε / √n) atTop ≤ C * ε",
+      "file": "FormalConjectures/ErdosProblems/525.lean",
+      "ref": "https://www.erdosproblems.com/525"
+    },
+    {
+      "id": "Fuglede.FugledeConjecture.variants.dim_3_or_higher",
+      "difficulty": 31,
+      "fields": [
+        "Functional Analysis",
+        "Harmonic Analysis",
+        "Operator Theory"
+      ],
+      "statement": "**Fuglede's conjecture** fails in every dimension $n \\geq 3$: for each such $n$ there is a bounded\nsubset of $\\mathbb{R}^n$ with positive Lebesgue measure that is spectral but does not tile\n$\\mathbb{R}^n$ by translation, or that tiles $\\mathbb{R}^n$ by translation but is not spectral.\n(Note that counterexamples in lower dimensions would also disprove the conjecture in higher\ndimensions.)",
+      "lean": "theorem FugledeConjecture.variants.dim_3_or_higher (n : ℕ) (hn : 3 ≤ n) :\n    ¬ FugledeConjectureFor n",
+      "file": "FormalConjectures/Wikipedia/Fuglede.lean",
+      "ref": "https://en.wikipedia.org/wiki/Fuglede%27s_conjecture"
+    },
+    {
+      "id": "Green100.green_100.variants.operator_norm",
+      "difficulty": 31,
+      "fields": [
+        "Functional Analysis",
+        "Group Theory"
+      ],
+      "statement": "Suppose that $G$ is a group. Is the following true? For every finite set $A \\subset G$ containing\nthe identity $e_G$ and for every $\\varepsilon > 0$, there is some unitary group $U(n)$ and a map\n$\\phi : A \\to U(n)$ such that $\\phi(e_G) = I_n$, such that $\\phi$ is an 'approximate\nhomomorphism' in the sense that $\\|\\phi(a_1 a_2) - \\phi(a_1)\\phi(a_2)\\| < \\varepsilon$ for all\n$a_1, a_2 \\in A$ such that $a_1 a_2 \\in A$, whilst $\\phi$ is 'nontrivial' in the sense that\n$\\|\\phi(a) - I_n\\| \\ge 1$ for all $a \\in A$, $a \\ne e_G$. (Here $\\|-\\|$ is the\n$\\ell^2$-to-$\\ell^2$ operator norm.)\n\n[Gr24] gives this as a precise statement of `green_100.parts.ii`. In [Pe08], hyperlinearity uses\nthe normalised Hilbert–Schmidt norm, and approximation in the operator norm defines a class of\ngroups whose relation to hyperlinear groups was open there [Pe08, Remark 8.6 and Question 8.7];\nthese are now usually called MF groups. We state the question as written, with the operator\nnorm, for every group.\n\n[Gr24] lists this as open. The answer is no. Exhausting a countable group by finite sets\ncontaining the identity, with errors tending to zero, the maps $\\phi$ give a homomorphism into the\nunitary group of $\\prod_k M_{n_k}(\\mathbb{C}) / \\bigoplus_k M_{n_k}(\\mathbb{C})$, which is\ninjective by the bound $\\|\\phi(a) - I_n\\| \\ge 1$. So every countable group with this property is\nMF in the sense of [Ec26, Definition 4.1]. Eckhardt [Ec26, Theorem 4.3 and Examples 3.2 and 4.5]\ngives a countable group that is not MF, built from a property (T) group such as\n$\\mathbb{Z}^3 \\rtimes \\mathrm{SL}_3(\\mathbb{Z})$. This is a 2026 preprint.",
+      "lean": "theorem green_100.variants.operator_norm :\n    ¬ ∀ (G : Type) [Group G], OperatorNormApprox G",
+      "file": "FormalConjectures/GreensOpenProblems/100.lean",
+      "ref": "https://people.maths.ox.ac.uk/greenbj/papers/open-problems.pdf#problem.100"
+    },
+    {
+      "id": "Green100.green_100.variants.sofic_isHyperlinear",
+      "difficulty": 31,
+      "fields": [
+        "Functional Analysis",
+        "Group Theory"
+      ],
+      "statement": "Every sofic group is hyperlinear [Pe08, Theorem 3.3], a result of Elek and Szabó. The converse is\nnot known [Gr24].",
+      "lean": "theorem green_100.variants.sofic_isHyperlinear (G : Type*) [Group G] (hG : IsSofic G) :\n    IsHyperlinear G",
+      "file": "FormalConjectures/GreensOpenProblems/100.lean",
+      "ref": "https://people.maths.ox.ac.uk/greenbj/papers/open-problems.pdf#problem.100"
+    }
+  ]
+}

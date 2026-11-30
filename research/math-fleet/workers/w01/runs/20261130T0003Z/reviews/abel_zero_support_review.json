@@ -1,0 +1,188 @@
+{
+  "schema_version": 1,
+  "reviewer_id": "/root/abel_review",
+  "reviewed_at_utc": "2026-11-30T00:07:12Z",
+  "review_kind": "independent source and mathematical review of existing research artifacts",
+  "status": "source_review_pass_with_unresolved_analytic_and_execution_gates",
+  "scope": {
+    "existing_artifacts_only": true,
+    "new_exact_target_development": false,
+    "remote_mutations": false,
+    "exact_target_proved": false,
+    "new_kernel_check": false,
+    "new_axiom_audit": false,
+    "official_checker_run": false,
+    "submission": false,
+    "acceptance": false
+  },
+  "artifacts": [
+    {
+      "path": "research/math-fleet/workers/w01/green65/AbelPrefix.lean",
+      "source_repository": "tharunekam/open-math-agents",
+      "source_commit": "9d5e381f4b1a0e99f8a83351cfae5a3f2790fbf4",
+      "git_blob_sha": "59468fa5ed7a7abd078874656dcc62c3b1040637",
+      "sha256": "c096ed0c0bec6cf80219df3e160e1bed89f707972c9bb0b43d327cb1f2b76282",
+      "local_hash_rechecked": true,
+      "source_review": "passed_for_three_conditional_finite_helper_statements",
+      "existing_kernel_evidence": {
+        "reused_not_rerun": true,
+        "review_commit": "48c9a872c6ae257ac221dc5ff87a87557dfbe67c",
+        "path": "research/math-fleet/workers/w10/reviews/20261129/w01/review.json",
+        "review_blob_sha": "ec7477b23a01cdeecefa4f554a04ec118cce4453",
+        "recorded_successful_exit_codes": [
+          0,
+          0
+        ],
+        "scope": "repaired helper and root-qualified original-statement/axiom guard only"
+      }
+    },
+    {
+      "path": "research/math-fleet/workers/w01/green65/ZeroSupportDraft.lean",
+      "source_repository": "tharunekam/open-math-agents",
+      "source_commit": "9d5e381f4b1a0e99f8a83351cfae5a3f2790fbf4",
+      "git_blob_sha": "73be1796ad90db08637a154c37ff6474979f8fb1",
+      "sha256": "379cf71c65fb39773532395d19a22b201dab99cd561722b60d015d86caded0d2",
+      "local_hash_rechecked": true,
+      "source_review": "mathematical_argument_and_pinned_library_signatures_consistent",
+      "kernel_check": "not_run",
+      "axiom_audit": "not_run",
+      "declarations": [
+        "Research.Green65.finite_zeros_on_compact",
+        "Research.Green65.finite_dirichlet_zeros_on_compact",
+        "Research.Green65.finite_sharp_zero_indices"
+      ]
+    }
+  ],
+  "source_pins": {
+    "mathlib_commit": "0df444a360eaa60ab8c11dca51a86af692955474",
+    "mathlib_files": [
+      {
+        "path": "Mathlib/Algebra/BigOperators/Module.lean",
+        "blob_sha": "2ec2870a3c47f7ae81e5894515ff83d421b537da"
+      },
+      {
+        "path": "Mathlib/Analysis/Analytic/Order.lean",
+        "blob_sha": "43cc6d88cb0ecba9560d4c29a410b271d9432628"
+      },
+      {
+        "path": "Mathlib/Topology/DiscreteSubset.lean",
+        "blob_sha": "7db1a6b745b62fadd26de0681e925154dc88a4fd"
+      },
+      {
+        "path": "Mathlib/NumberTheory/DirichletCharacter/Basic.lean",
+        "blob_sha": "4569ebb8e61f683a9c89877f0cda4d3add4d766d"
+      },
+      {
+        "path": "Mathlib/NumberTheory/DirichletCharacter/Orthogonality.lean",
+        "blob_sha": "18d2f9c69192ed3415716487164744b36d4a4e9f"
+      },
+      {
+        "path": "Mathlib/NumberTheory/LSeries/DirichletContinuation.lean",
+        "blob_sha": "9ccc38f52d669a88285a904e59dbb562ade5aba5"
+      },
+      {
+        "path": "Mathlib/NumberTheory/LSeries/Nonvanishing.lean",
+        "blob_sha": "610bd56365d49c5ffa9ebeb29e0a383c768248e2"
+      }
+    ],
+    "accepted_h1": {
+      "repository": "lefttosolve2/open-math-agents",
+      "source_snapshot": "a4ad9e2a5b3b058957d531472244462d037e97c9",
+      "path": "proofs/Green65.green_65.variants.prime_minus_one.R1.H1.lean",
+      "blob_sha": "d01cd2f74757c9140d34e9615e16c7c048cfc4db",
+      "attribution": "Credit: @Pawnpusher1245; Green Proposition 12.1; G65H1.L3_abel directly invokes Finset.sum_range_by_parts"
+    },
+    "pending_reduction": {
+      "repository": "lefttosolve2/open-math-agents",
+      "pr": 110759,
+      "head": "c15056ab4aeb960e8d1c92321cf4e34958d09781",
+      "path": "reductions/Green65.green_65.variants.prime_minus_one.R1.H2.R1.lean",
+      "blob_sha": "11b32b28b5da5f6029f557aef39350bca9f3101d",
+      "catalog_obligation": false
+    }
+  },
+  "findings": [
+    {
+      "id": "F1",
+      "status": "confirmed_source_level",
+      "finding": "AbelPrefix matches prior independently verified repaired bytes; do not repeat that kernel verification.",
+      "limitations": "Only the recorded three conditional finite helper statements were checked, not Green65."
+    },
+    {
+      "id": "F2",
+      "status": "confirmed_source_level",
+      "finding": "Mathlib already has Finset.sum_range_by_parts; accepted G65H1.L3_abel uses it. Accepted H1 also supplies L3_w_nonneg, L3_w_anti and L3_sqrt_sum.",
+      "action": "Reuse and attribute existing results in any later exact integration. A refactored Abel file would need a new hash and checks."
+    },
+    {
+      "id": "F3",
+      "status": "mathematical_review_pass",
+      "finding": "ZeroSupportDraft correctly handles entire nonzero functions, the trivial-character pole by a nonzero entire regularization plus a singleton, and compactness of the sharp zero-index region.",
+      "limitations": "Lean elaboration and axiom audit have not been performed for these bytes."
+    },
+    {
+      "id": "F4",
+      "status": "new_source_review_simplification",
+      "finding": "The exact pending sum includes only primitive positive-modulus characters. Such characters have LFunction(1) != 0, including the trivial primitive case of modulus 1. Therefore 1 never belongs to the exact zero-index set.",
+      "argument": [
+        "If chi != 1, use DirichletCharacter.LFunction_apply_one_ne_zero.",
+        "If chi = 1, conductor_one and chi.IsPrimitive force the modulus to be 1.",
+        "Use LFunction_modOne_eq and riemannZeta_one_ne_zero.",
+        "Hence a separate proof that the trivial pole has analyticOrderAt = 0 is unnecessary for this exact primitive-character sum."
+      ]
+    },
+    {
+      "id": "F5",
+      "status": "confirmed_existing_instance",
+      "finding": "DirichletCharacter.fintype already gives Fintype (DirichletCharacter R n) for CommRing R, IsDomain R; finite primitive-character support is not a missing substantial theorem."
+    },
+    {
+      "id": "F6",
+      "status": "source_level_argument_only",
+      "finding": "Finite/non-top order follows from existing analytic-order identity theorems; the trivial-character case can transfer from the entire regularization away from 1.",
+      "argument": [
+        "For nontrivial chi, entire analyticity plus nonzero value at 1 contradicts global zero; AnalyticOnNhd.analyticOrderAt_eq_top_iff_eq_zero excludes top at every point.",
+        "For trivial chi and a true zero rho, F4 gives rho != 1. The entire regularization g is nonzero at 1, so g has non-top order everywhere.",
+        "Near rho != 1, g is eventually equal to (s-1)*LFunction chi s.",
+        "analyticOrderAt_congr transfers local orders. analyticOrderAt_mul_eq_top_of_right then excludes top for LFunction without requiring analytic hypotheses for that implication.",
+        "For the actual positive analytic multiplicity interpretation, obtain local analyticity from g/(s-1) or neighborhood holomorphy, then use analyticOrderAt_ne_zero and the ENat.toNat finite-order correspondence."
+      ]
+    },
+    {
+      "id": "F7",
+      "status": "boundary_condition",
+      "finding": "The raw totalized weight has w(0)=0, so it is not globally antitone when w(1)>0. Instantiate the Abel helper only with the shifted sequence i -> w(i+1)."
+    },
+    {
+      "id": "F8",
+      "status": "unresolved_substantive_gap",
+      "finding": "The uniform prime-versus-sharp Fourier estimate and a quantitative multiplicity/zero-count bound remain unproved. Finite zero support alone cannot supply uniform constants.",
+      "additional_gap": "Even proving pending child H2 would not prove the seed: pending child H1 (the Proposition 15.3 polynomial construction) is also required."
+    }
+  ],
+  "elaboration_uncertainties": [
+    "No Lean runtime invocation was performed. The exact parser, coercions, inferred typeclasses and tactic steps of ZeroSupportDraft remain unconfirmed.",
+    "The identity and multiplication lemmas for analyticOrderAt require correct pointwise-function notation and local eventual equality when transferring the update at 1.",
+    "Do not infer AnalyticAt from DifferentiableAt at one point. Use neighborhood holomorphy, or the local quotient of the entire regularization by s-1 away from 1.",
+    "Reduction of a trivial primitive character to modulus 1 changes its dependent type; a Lean implementation must transport the character through that equality.",
+    "The root-qualified guard candidates in the Markdown report are unexecuted and are not verification evidence."
+  ],
+  "checks_performed": [
+    {
+      "command": "sha256sum w01-run/sources/AbelPrefix.lean w01-run/sources/ZeroSupportDraft.lean",
+      "cwd": "/workspace/scratch/fce18874c970",
+      "exit_code": 0,
+      "outputs": [
+        "c096ed0c0bec6cf80219df3e160e1bed89f707972c9bb0b43d327cb1f2b76282  w01-run/sources/AbelPrefix.lean",
+        "379cf71c65fb39773532395d19a22b201dab99cd561722b60d015d86caded0d2  w01-run/sources/ZeroSupportDraft.lean"
+      ]
+    }
+  ],
+  "primary_source_limitations": {
+    "mathlib_and_repository_sources": "read live through authenticated GitHub connector at stated immutable pins",
+    "paper_retrieval": "arxiv HTML and PDF retrieval returned DisabledError",
+    "paper_exponents": "Proposition 4.6/5.1 exponents are inherited research inputs, not newly verified paper quotations",
+    "model_selector": "No backend model identity claim is made by this review"
+  },
+  "disposition": "Preserve old Abel kernel evidence; keep ZeroSupport as source-reviewed and unchecked; checkpoint primitive-pole simplification and existing-library integration map; no proof publication from this review."
+}

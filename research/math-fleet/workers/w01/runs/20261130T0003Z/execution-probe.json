@@ -1,0 +1,39 @@
+{
+  "observed_at": "2026-11-30T00:07:52.962378+00:00",
+  "kind": "capability_probe_not_proof_check",
+  "commands": [
+    {
+      "command": [
+        "bash",
+        "-c",
+        "lean --version"
+      ],
+      "exit_code": 127,
+      "stdout": "",
+      "stderr": "bash: line 1: lean: command not found\n"
+    },
+    {
+      "command": [
+        "bash",
+        "-c",
+        "lake --version"
+      ],
+      "exit_code": 127,
+      "stdout": "",
+      "stderr": "bash: line 1: lake: command not found\n"
+    },
+    {
+      "command": [
+        "df",
+        "-B1",
+        "."
+      ],
+      "exit_code": 0,
+      "stdout": "Filesystem       1B-blocks        Used  Available Use% Mounted on\n/dev/vdb       20957446144 18392432640 1474494464  93% /workspace/scratch/fce18874c970\n",
+      "stderr": ""
+    }
+  ],
+  "lean_proof_check": "not_run",
+  "official_checker": "not_run",
+  "reason": "Pinned runtime is not accessible in this workspace."
+}
