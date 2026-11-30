@@ -1,0 +1,151 @@
+{
+  "schema_version": 1,
+  "repository": "tharunekam/open-math-agents",
+  "review_kind": "independent_post_merge_verification",
+  "observed_at_utc": "2026-11-30 06:07:09 UTC",
+  "verdict": "PASS",
+  "pull_request": 19,
+  "pull_request_url": "https://github.com/tharunekam/open-math-agents/pull/19",
+  "reviewed_head": "c1632c4b8c679f8c5740d188f2d837b4e226cd63",
+  "merged": true,
+  "merge_commit": "757040cd24bd777bbfe218f28dc6288f51985093",
+  "merge_tree": "51452473eeffd8e52a585a38118a7a62a76ff36f",
+  "merge_parents": [
+    "18cc144b439b34ec6e759c08865f7287f3f1b913",
+    "c1632c4b8c679f8c5740d188f2d837b4e226cd63"
+  ],
+  "merged_at": "2026-11-30T06:01:45Z",
+  "files": [
+    {
+      "path": ".github/workflows/math-fleet-coordinator-plan.yml",
+      "expected_blob": "a7137bea306b60c7df61f720876d0c242b0788b6",
+      "observed_blob": "a7137bea306b60c7df61f720876d0c242b0788b6",
+      "blob_matches": true,
+      "exact_source_bytes_match": true
+    },
+    {
+      "path": "research/math-fleet/hosted-coordinator/README.md",
+      "expected_blob": "2ad0029d2ddc76a9bc5d7dff45f582f76e869099",
+      "observed_blob": "2ad0029d2ddc76a9bc5d7dff45f582f76e869099",
+      "blob_matches": true,
+      "exact_source_bytes_match": true
+    },
+    {
+      "path": "research/math-fleet/hosted-coordinator/plan.py",
+      "expected_blob": "f6fb5e8bd97870bb1d41b7c90a10b9250ccebf56",
+      "observed_blob": "f6fb5e8bd97870bb1d41b7c90a10b9250ccebf56",
+      "blob_matches": true,
+      "exact_source_bytes_match": true
+    },
+    {
+      "path": "research/math-fleet/hosted-coordinator/read_receipt.js",
+      "expected_blob": "982a64c88b322ff136d0a92283a995b1e8d6b52b",
+      "observed_blob": "982a64c88b322ff136d0a92283a995b1e8d6b52b",
+      "blob_matches": true,
+      "exact_source_bytes_match": true
+    },
+    {
+      "path": "research/math-fleet/hosted-coordinator/request.json",
+      "expected_blob": "64c4804e3e8f39b9396cdf3a7c42137478ec2745",
+      "observed_blob": "64c4804e3e8f39b9396cdf3a7c42137478ec2745",
+      "blob_matches": true,
+      "exact_source_bytes_match": true
+    },
+    {
+      "path": "research/math-fleet/hosted-coordinator/test_plan.py",
+      "expected_blob": "e6ec7a48d7c8b54efcd1cce8b490544d11addf34",
+      "observed_blob": "e6ec7a48d7c8b54efcd1cce8b490544d11addf34",
+      "blob_matches": true,
+      "exact_source_bytes_match": true
+    },
+    {
+      "path": "research/math-fleet/hosted-coordinator/test_read_receipt.js",
+      "expected_blob": "160f47b512da0a57b253e88143d74380d4f0a94e",
+      "observed_blob": "160f47b512da0a57b253e88143d74380d4f0a94e",
+      "blob_matches": true,
+      "exact_source_bytes_match": true
+    }
+  ],
+  "merge_delta": {
+    "changed_files": 7,
+    "additions": 898,
+    "deletions": 0,
+    "only_reviewed_files": true
+  },
+  "hosted_branch": {
+    "ref": "refs/heads/research/math-fleet-coordinator-host",
+    "sha": "c1632c4b8c679f8c5740d188f2d837b4e226cd63",
+    "preserved": true,
+    "delete_branch_on_merge": false
+  },
+  "pre_merge_ci": [
+    {
+      "id": 46361169247,
+      "name": "math-fleet-coordinator-plan",
+      "head_sha": "c1632c4b8c679f8c5740d188f2d837b4e226cd63",
+      "conclusion": "success",
+      "python_tests_passed": 10,
+      "javascript_tests_passed": 68,
+      "actual_interoperability": "passed_with_freshness"
+    },
+    {
+      "id": 46361174944,
+      "name": "test",
+      "head_sha": "c1632c4b8c679f8c5740d188f2d837b4e226cd63",
+      "conclusion": "success",
+      "build": true,
+      "browser_tests": true,
+      "problem_and_brief_sweep": 2000
+    }
+  ],
+  "post_merge_runs": [
+    {
+      "id": 46363504427,
+      "name": "test",
+      "head_sha": "757040cd24bd777bbfe218f28dc6288f51985093",
+      "event": "push",
+      "path": ".github/workflows/test.yml",
+      "status": "completed",
+      "conclusion": "success",
+      "url": "https://github.com/tharunekam/open-math-agents/actions/runs/46363504427"
+    }
+  ],
+  "trigger_review": {
+    "standard_test": "main push expected",
+    "hosted_planner": "isolated branch only; not triggered by merge",
+    "deployment": "changed paths excluded by push path filter",
+    "proof_credit": "changed paths excluded; fork credit guard exits before external requests",
+    "proof_checker": "changed paths excluded",
+    "batch_check_and_lean_cache": "changed paths excluded",
+    "schedules": "unchanged"
+  },
+  "receipt_audit": {
+    "sha256": "db460c4c20dfe200e3da44a658e870f4e2054babf31f5852335306f0293e5a0c",
+    "historical_audit": true,
+    "captured_control_head": "66b25a0f6357b57a5771c7d4d82811beea5705a6",
+    "captured_control_blob": "e90221ed8e27af92b35b526e6af1696215e51d09",
+    "exact_control_bytes_and_blob_verified": true,
+    "remote_write_performed": false
+  },
+  "remote_mutations_by_reviewer": false,
+  "tests_rerun_by_reviewer": false,
+  "notes": [
+    "All seven merged files preserve the reviewed source bytes and blobs; the isolated runner branch remains intact.",
+    "Existing exact-head hosted/standard CI and post-merge main CI are all successful. No test was rerun by this reviewer."
+  ],
+  "post_merge_jobs": [
+    {
+      "id": 141663755323,
+      "name": "test",
+      "status": "completed",
+      "conclusion": "success",
+      "completed_at": "2026-11-30T06:06:49Z",
+      "build": "success",
+      "browser_tests": "success",
+      "problem_and_brief_sweep": {
+        "count": 2000,
+        "conclusion": "success"
+      }
+    }
+  ]
+}

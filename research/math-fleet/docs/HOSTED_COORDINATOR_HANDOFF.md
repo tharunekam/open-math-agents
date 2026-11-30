@@ -40,3 +40,10 @@ Planning requests run independently, so a later request does not replace another
 This record adds a discoverable verified execution route. It does not change CONTROL, worker assignments, manifest identity, proof-checker policy, existing worker branches, or schedules. No smoke plan was applied. Mathematical acceptance still requires the existing exact proof, target guard, allowed-axiom audit, and actual checker verdict.
 
 Future caller adoption has not been observed in this handoff; the verified evidence is the real read-only smoke run and its independent reconstruction.
+
+## Merged and rechecked on main
+
+PR #19 merged at `757040cd24bd777bbfe218f28dc6288f51985093`. All seven reviewed source files retain their exact blob identities. The post-merge main test run [46363504427](https://github.com/tharunekam/open-math-agents/actions/runs/46363504427) passed the production build, browser checks, and 2,000-problem page-and-brief sweep. The independent readback is recorded in `research/math-fleet/verification/COORDINATOR_MERGE_20261130.json`.
+
+The execution branch `research/math-fleet-coordinator-host` remains at the tested source commit `c1632c4b8c679f8c5740d188f2d837b4e226cd63`; keep using that branch for planner requests. Merging the implementation does not apply the old smoke proposal or change any worker/target ownership. The current-time, source-identity, expected-head and exact-readback requirements above still apply.
+
