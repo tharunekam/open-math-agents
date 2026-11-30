@@ -1,0 +1,150 @@
+{
+  "target": "Erdos853.erdos_853.parts.i.R1.H1",
+  "reviewer": "/root/github_status",
+  "review_type": "independent ordinary mathematical proof and static Lean source review",
+  "reviewed_at_utc": "2026-11-30",
+  "status": "PASS",
+  "artifact": {
+    "path": "/workspace/scratch/860df6b767a1/target-analysis/Erdos853.erdos_853.parts.i.R1.H1.lean",
+    "sha256": "e2666d1065219ad065b970a579a8f69dcc3dcae2c7f7deb2b2f0eb92b3766672",
+    "bytes": 3600,
+    "lines": 97
+  },
+  "compiled_by_reviewer": false,
+  "kernel_checked_by_reviewer": false,
+  "repository_checker_result_observed": false,
+  "pinned_sources": [
+    {
+      "repo": "https://github.com/tharunekam/open-math-agents",
+      "commit": "528f38f78a24a16b211dc1bb4b27fe3e1b376221",
+      "path": "reductions/Erdos853.erdos_853.parts.i.R1.lean",
+      "git_blob": "8b823f455150d7456cd66959040c6ab4e136b373",
+      "sha256": "722d69ad3ca4aa5113cec225b67b17c64d6819bb84fbd3c6d3dbd9a90a72b8fb",
+      "bytes": 746
+    },
+    {
+      "repo": "https://github.com/tharunekam/open-math-agents",
+      "commit": "528f38f78a24a16b211dc1bb4b27fe3e1b376221",
+      "path": "data/fc_files.json.gz",
+      "git_blob": "9fbb2bc2cd03a5e6156aafd1ab9f9d79c1994adf",
+      "sha256": "f393a95a7350842a2e11ea5e2fb4bfb7ed19985a8ea97f0282a77ffe53aa422d",
+      "bytes": 1778535
+    },
+    {
+      "path_in_fc_files": "FormalConjectures/ErdosProblems/853.lean",
+      "sha256": "f596c1f48ff6d82a359c618c142bdb979571c9734fd35bfd3e35e0ed50ef4364",
+      "bytes": 1079,
+      "extracted_from": "f393a95a7350842a2e11ea5e2fb4bfb7ed19985a8ea97f0282a77ffe53aa422d"
+    }
+  ],
+  "exact_target_fidelity": {
+    "declared_type": "OMA.R_Erdos853_erdos_853_parts_i_R1.H1",
+    "premise": "For every natural k>=1, there are primes p and p+2*k and no prime strictly between them.",
+    "conclusion": "Filter.Tendsto Erdos853.r Filter.atTop Filter.atTop",
+    "r_definition": "fun x => sInf { t : ℕ | 0 < t ∧ t % 2 = 0 ∧ ¬ (∃ n ≤ x, primeGap n = t) }",
+    "statement_weakened": false,
+    "additional_assumptions": false,
+    "finite_or_infinite_scope": "Full existing conditional reduction obligation, for every bound and all sufficiently large x."
+  },
+  "mathematical_review": [
+    {
+      "step": "Consecutive-prime indexing",
+      "verdict": "PASS",
+      "reason": "The count below q is the count below p plus exactly one. The induction explicitly includes p, excludes q from count Prime q, and rules out every internal prime. Nat.nth_count identifies p and q at successive indices, with no off-by-one error and no reliance on infinitude of primes."
+    },
+    {
+      "step": "Global primeGap definition",
+      "verdict": "PASS against retrieved official definition",
+      "reason": "The final change expression is the forward difference Nat.nth Prime (n+1) - Nat.nth Prime n. The official dependency source explicitly defines global primeGap this way. This is distinct from unrelated namespaced OEIS backward differences."
+    },
+    {
+      "step": "Nonempty missing-even set",
+      "verdict": "PASS",
+      "reason": "The prefix maximum M bounds g n for every n<=x. The witness 2*(M+1) is positive and even and exceeds M. Thus the set is nonempty for all functions g and all x, independently of the occurrence premise."
+    },
+    {
+      "step": "Least missing value",
+      "verdict": "PASS",
+      "reason": "Nat.sInf_mem is invoked with the preceding nonempty-set proof and gives positivity, evenness, and missingness. The empty-set default zero is never used."
+    },
+    {
+      "step": "Finite threshold",
+      "verdict": "PASS",
+      "reason": "Classical choice selects one index f(t) for each positive even value, with a harmless default for the others. For bound b, the finite maximum of f(t) over t<b is a threshold X. A missing m<b at any x>=X would occur at f(m)<=X<=x, a contradiction. Bound b=0 is valid and no uniform finite maximum over all t is assumed."
+    },
+    {
+      "step": "Even-value conversion",
+      "verdict": "PASS",
+      "reason": "For t>0 with t%2=0, k=t/2 satisfies k>=1 and 2*k=t. Applying the exact H1 premise produces consecutive primes p,p+2*k. The indexing lemma supplies a gap equal to (p+2*k)-p=2*k=t. Truncated natural subtraction causes no issue since p<=p+2*k."
+    },
+    {
+      "step": "Final assembly",
+      "verdict": "PASS",
+      "reason": "The theorem directly proves the declared H1 type. Intro h unfolds only H1; change unfolds r to its exact missing-prefix definition; the generic convergence lemma then applies to primeGap with the derived occurrence hypothesis."
+    }
+  ],
+  "static_dependency_review": {
+    "local_helpers": [
+      "Erdos853Certificate.gap_occurs",
+      "Erdos853Certificate.missing_even_nonempty",
+      "Erdos853Certificate.least_missing_even_tendsto"
+    ],
+    "unsafe_or_placeholder_tokens_found": [],
+    "root_sorry_declarations_present_in_imported_source": [
+      "Erdos853.erdos_853.parts.i",
+      "Erdos853.erdos_853.parts.ii"
+    ],
+    "root_sorry_declarations_referenced_by_candidate": [],
+    "mathlib_dependencies_reviewed": [
+      "Nat.count_succ",
+      "Nat.nth_count",
+      "Finset.le_sup",
+      "Finset.mem_range",
+      "Nat.sInf_mem",
+      "Filter.tendsto_atTop_atTop"
+    ],
+    "tactic_scope": "omega; simp only with named arithmetic facts; rw with explicit named facts; standard logic/choice tactics",
+    "no_inherited_sorry_dependency_expected": true,
+    "actual_axiom_audit_performed": false,
+    "standard_classical_choice_expected": true
+  },
+  "api_sources": [
+    {
+      "url": "https://leanprover-community.github.io/mathlib4_docs/Mathlib/Order/Lattice/Nat.html#Nat.sInf_mem",
+      "declaration": "Nat.sInf_mem",
+      "verified_shape": "s.Nonempty -> sInf s ∈ s"
+    },
+    {
+      "url": "https://leanprover-community.github.io/mathlib4_docs/Mathlib/Data/Finset/Lattice/Fold.html#Finset.le_sup",
+      "declaration": "Finset.le_sup",
+      "verified_shape": "b ∈ s -> f b ≤ s.sup f"
+    },
+    {
+      "url": "https://leanprover-community.github.io/mathlib4_docs/Mathlib/Order/Filter/AtTopBot/Basic.html#Filter.tendsto_atTop_atTop",
+      "declaration": "Filter.tendsto_atTop_atTop",
+      "verified_shape": "Tendsto f atTop atTop ↔ ∀ b, ∃ i, ∀ a, i ≤ a -> b ≤ f a"
+    },
+    {
+      "url": "https://leanprover-community.github.io/mathlib4_docs/Mathlib/Data/Nat/Count.html#Nat.count_succ",
+      "declaration": "Nat.count_succ",
+      "verified_shape": "count p (n+1) = count p n + if p n then 1 else 0"
+    },
+    {
+      "url": "https://leanprover-community.github.io/mathlib4_docs/Mathlib/Data/Nat/Nth.html#Nat.nth_count",
+      "declaration": "Nat.nth_count",
+      "verified_shape": "p n -> nth p (count p n) = n"
+    },
+    {
+      "url": "https://google-deepmind.github.io/formal-conjectures/src/FormalConjecturesForMathlib/NumberTheory/PrimeGap/",
+      "declaration": "primeGap",
+      "verified_shape": "primeGap n = Nat.nth Nat.Prime (n+1) - Nat.nth Nat.Prime n",
+      "source_status": "Official current dependency documentation retrieved; not an immutable checkout pin."
+    }
+  ],
+  "scope_limitations": [
+    "The conclusion remains conditional on the exact H2 every-positive-even-gap occurrence premise.",
+    "This does not prove unconditional Erdos 853 part i, part ii, or infinitely many occurrences of any particular gap.",
+    "This reviewer did not run Lean, elaborate the file, invoke the repository checker, or print actual axioms.",
+    "Actual pinned-environment compilation and dependency/axiom audit are the remaining verification gate."
+  ]
+}

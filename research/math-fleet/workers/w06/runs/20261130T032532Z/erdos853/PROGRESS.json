@@ -1,0 +1,76 @@
+{
+  "target_id": "Erdos853.erdos_853.parts.i.R1.H1",
+  "repository": "tharunekam/open-math-agents",
+  "status": "accepted_by_unmodified_repository_checker_and_merged",
+  "scope": "Exact infinite conditional H1: occurrence of every positive even consecutive-prime gap implies divergence of the least missing positive even gap. The occurrence premise, unconditional parent Erdos853 statement, and infinitely-many-occurrences claims remain open.",
+  "artifact": {
+    "kind": "exact_target_proof",
+    "target_id": "Erdos853.erdos_853.parts.i.R1.H1",
+    "head_sha": "89428d4daf4686da826cc2c812a77ae4d7d895a0",
+    "path": "proofs/Erdos853.erdos_853.parts.i.R1.H1.lean",
+    "proof_sha256": "e2666d1065219ad065b970a579a8f69dcc3dcae2c7f7deb2b2f0eb92b3766672"
+  },
+  "kernel": {
+    "proof_sha256": "e2666d1065219ad065b970a579a8f69dcc3dcae2c7f7deb2b2f0eb92b3766672",
+    "exit_code": 0,
+    "statement_guard": true,
+    "sorry_ax": false,
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "report_ref": "https://github.com/tharunekam/open-math-agents/actions/runs/46349447897"
+  },
+  "checker": {
+    "repository": "tharunekam/open-math-agents",
+    "unmodified": true,
+    "checker_revision": "5423aebc6b1bd7f48c02bf689f5229deb2aee08b",
+    "event": "pull_request",
+    "head_sha": "89428d4daf4686da826cc2c812a77ae4d7d895a0",
+    "run_id": 46349447897,
+    "run_attempt": 1,
+    "run_url": "https://github.com/tharunekam/open-math-agents/actions/runs/46349447897",
+    "job_id": 141619340745,
+    "artifact_id": 15345389333,
+    "artifact_zip_sha256": "bd7b3159cc727821cae9cbca0b66e0de7e6d9a2682194848f382e1ad20da3949",
+    "verdict": "accepted",
+    "actual_verdict": {
+      "file": "proofs/Erdos853.erdos_853.parts.i.R1.H1.lean",
+      "type": "step",
+      "problem": "Erdos853.erdos_853.parts.i.R1.H1",
+      "ok": true,
+      "kind": "open",
+      "polarity": "proof",
+      "theorem": "OMA.solution",
+      "imports": "OMAReductions.R_Erdos853_erdos_853_parts_i_R1",
+      "errors": [],
+      "target": "OMA.R_Erdos853_erdos_853_parts_i_R1.H1",
+      "prerequisite": "reductions/Erdos853.erdos_853.parts.i.R1.lean",
+      "needsReduction": "Erdos853.erdos_853.parts.i.R1",
+      "verdict": "accepted",
+      "reason": "kernel accepted; axioms within propext, Classical.choice, Quot.sound",
+      "log": "OMASubmission_2749.lean:8:0: warning: This file has no module docstring (`/-! ... -/`). Add one after the imports to document the file.\n\nNote: This linter can be disabled with `set_option linter.style.moduleDocstring false`\nOMASubmission_2749.lean:25:10: warning: try 'simp' instead of 'simpa'\n\nNote: This linter can be disabled with `set_option linter.unnecessarySimpa false`\nOMASubmission_2749.lean:60:28: warning: Declaration contains the pattern the expression ∃ n,\n  0 < t → t % 2 = 0 → g n = t. Did you mean ∃ n, 0 < t ∧ t % 2 = 0 ∧ g n = t?\n\nNote: This linter can be disabled with `set_option linter.style.existsImplication false`\n'OMA.solution' depends on axioms: [propext, Classical.choice, Quot.sound]"
+    },
+    "verdict_file_sha256": "97aa4795adb2d4d1c3e0c46f8dad134c6b996e31c20132d84ce20f208fae6a3c",
+    "job_log_sha256": "0eaa68e365756bee66ee3bf37de9c6b5fcc16a5932e2947c81d66bef10bcb7ed"
+  },
+  "merge": {
+    "pr_url": "https://github.com/tharunekam/open-math-agents/pull/4",
+    "merged": true,
+    "merge_commit_sha": "099722dca5e971ba29f07a895f7290f7c256ce93",
+    "checked_head_sha": "89428d4daf4686da826cc2c812a77ae4d7d895a0",
+    "main_proof_git_blob": "ae0c1839e930968031051be5a3ae602c46f43840",
+    "main_proof_bytes_read_back_equal": true
+  },
+  "independent_review": {
+    "reviewer_id": "/root/github_status",
+    "verdict": "pass",
+    "proof_sha256": "e2666d1065219ad065b970a579a8f69dcc3dcae2c7f7deb2b2f0eb92b3766672"
+  },
+  "counts": {
+    "new_exact_catalog_step_in_selected_repository": 1,
+    "new_parent_conjecture_solved": 0,
+    "submission_or_acceptance_in_other_repository": 0
+  }
+}

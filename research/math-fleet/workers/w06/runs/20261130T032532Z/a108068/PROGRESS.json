@@ -1,0 +1,76 @@
+{
+  "target_id": "oeis-a108068.R1.H1",
+  "repository": "tharunekam/open-math-agents",
+  "status": "accepted_by_unmodified_repository_checker_and_merged",
+  "scope": "Exact attainment step: 6 belongs to the range of the factorial-product representation count, witnessed by n=720. The universal upper bound and parent maximum conjecture remain open.",
+  "artifact": {
+    "kind": "exact_target_proof",
+    "target_id": "oeis-a108068.R1.H1",
+    "head_sha": "7348137a67535987047aae93cd755288528c3e3e",
+    "path": "proofs/oeis-a108068.R1.H1.lean",
+    "proof_sha256": "5ac5fd7c98a105de2fd9102f881b68090512c7ec903e6ece7edc503397738b24"
+  },
+  "kernel": {
+    "proof_sha256": "5ac5fd7c98a105de2fd9102f881b68090512c7ec903e6ece7edc503397738b24",
+    "exit_code": 0,
+    "statement_guard": true,
+    "sorry_ax": false,
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "report_ref": "https://github.com/tharunekam/open-math-agents/actions/runs/46348475769"
+  },
+  "checker": {
+    "repository": "tharunekam/open-math-agents",
+    "unmodified": true,
+    "checker_revision": "fe4f2e2e7108e01e6108e8ac194060421e27b663",
+    "event": "pull_request",
+    "head_sha": "7348137a67535987047aae93cd755288528c3e3e",
+    "run_id": 46348475769,
+    "run_attempt": 1,
+    "run_url": "https://github.com/tharunekam/open-math-agents/actions/runs/46348475769",
+    "job_id": 141616279588,
+    "artifact_id": 15345406872,
+    "artifact_zip_sha256": "a0b68d1c7e182e16aac0e4e5405e5220c843dbebf6aea1490e2575a1bbfbcfb4",
+    "verdict": "accepted",
+    "actual_verdict": {
+      "file": "proofs/oeis-a108068.R1.H1.lean",
+      "type": "step",
+      "problem": "oeis-a108068.R1.H1",
+      "ok": true,
+      "kind": "open",
+      "polarity": "proof",
+      "theorem": "OMA.solution",
+      "imports": "OMAReductions.R_oeis_a108068_R1",
+      "errors": [],
+      "target": "OMA.R_oeis_a108068_R1.H1",
+      "prerequisite": "reductions/oeis-a108068.R1.lean",
+      "needsReduction": "oeis-a108068.R1",
+      "verdict": "accepted",
+      "reason": "kernel accepted; axioms within propext, Classical.choice, Quot.sound",
+      "log": "'OMA.solution' depends on axioms: [propext, Classical.choice, Quot.sound]"
+    },
+    "verdict_file_sha256": "573c881c197c5cb775877c6caa93cdb9c9c328e487bc72aca744a15c8f2982aa",
+    "job_log_sha256": "6e051a3fb2e9869dcf1367c0a089b07a88f0ffe071170bd636641eaec796d0ba"
+  },
+  "merge": {
+    "pr_url": "https://github.com/tharunekam/open-math-agents/pull/2",
+    "merged": true,
+    "merge_commit_sha": "5423aebc6b1bd7f48c02bf689f5229deb2aee08b",
+    "checked_head_sha": "7348137a67535987047aae93cd755288528c3e3e",
+    "main_proof_git_blob": "c60ddfc64baff71f1bec23b2be7805d1c7f6e5a4",
+    "main_proof_bytes_read_back_equal": true
+  },
+  "independent_review": {
+    "reviewer_id": "/root/github_status",
+    "verdict": "pass",
+    "proof_sha256": "5ac5fd7c98a105de2fd9102f881b68090512c7ec903e6ece7edc503397738b24"
+  },
+  "counts": {
+    "new_exact_catalog_step_in_selected_repository": 1,
+    "new_parent_conjecture_solved": 0,
+    "submission_or_acceptance_in_other_repository": 0
+  }
+}

@@ -1,0 +1,129 @@
+{
+  "schema": "independent-proof-source-review-v1",
+  "reviewed_at": "2026-11-30T03:39:06.733994+00:00",
+  "reviewer_id": "/root/github_status",
+  "proof_author_agent": "/root/exact_target",
+  "independent_from_proof_author": true,
+  "verdict": "pass_semantic_and_source_review_pending_Lean_verification",
+  "target_id": "oeis-a108068.R1.H1",
+  "proof": {
+    "path": "target-analysis/oeis-a108068.R1.H1.lean",
+    "sha256": "5ac5fd7c98a105de2fd9102f881b68090512c7ec903e6ece7edc503397738b24",
+    "bytes": 2003,
+    "declaration": "OMA.solution",
+    "declared_type": "OMA.R_oeis_a108068_R1.H1"
+  },
+  "pinned_sources": [
+    {
+      "repository": "tharunekam/open-math-agents",
+      "commit": "528f38f78a24a16b211dc1bb4b27fe3e1b376221",
+      "path": "reductions/oeis-a108068.R1.lean",
+      "git_blob_sha": "1fdd2c8bd963738c2c9a0d236745d682a10bf905",
+      "sha256": "56ec5a68e9f7052b78b81d03e2a6ce46c33a1febf8d07db4893e6817a621c1c5",
+      "bytes": 403,
+      "url": "https://github.com/tharunekam/open-math-agents/blob/528f38f78a24a16b211dc1bb4b27fe3e1b376221/reductions/oeis-a108068.R1.lean"
+    },
+    {
+      "repository": "tharunekam/open-math-agents",
+      "commit": "528f38f78a24a16b211dc1bb4b27fe3e1b376221",
+      "path": "statements/oeis-a108068.lean",
+      "git_blob_sha": "9a73c9ce556a84c4bf9fab000c3e065e9e8a9852",
+      "sha256": "f595a2d942d845ecaa43adf1bf9da4dfd0952317b5ee9e8205403544b28306fa",
+      "bytes": 770,
+      "url": "https://github.com/tharunekam/open-math-agents/blob/528f38f78a24a16b211dc1bb4b27fe3e1b376221/statements/oeis-a108068.lean"
+    }
+  ],
+  "exact_statement": "6 belongs to the range of a, where a(n) is the cardinality of the filtered ordered pairs (i,j) in range(n+1) x range(n+1) satisfying i!*j!=n.",
+  "chosen_witness": 720,
+  "semantic_checks": [
+    "The original H1 is 6 in Set.range a. The proof uses n=720 and does not replace or weaken a.",
+    "The original sequence counts ordered pairs of natural-number factorial indices, including indices0 and1 separately; the candidate preserves this multiplicity.",
+    "factorial_ge_5040 proves by induction that i>=7 implies i!>=5040. The base at i=7 is7!=5040; the induction step uses (i+1)!=(i+1)*i!>=i!.",
+    "index_lt_seven uses positivity of the other factorial to deduce i!<=720 from i!*j!=720, contradicting i!>=5040 if i>=7. Swapping factors gives the same bound for j.",
+    "filter_eq proves equality of the original filtered range721 product and the filtered range7 product. Both membership implications preserve the factorial equation; the reverse implication uses7<721.",
+    "The final main proof unfolds only the sequence definition at720, rewrites by the proved finset equality, and uses ordinary kernel reduction over49pairs.",
+    "The source does not call the upstream main proof containing sorry. Only the sequence definition, exact reduction proposition and ordinary Mathlib results are used.",
+    "No sorry, admit, additional axioms, unsafe declarations, native_decide, run_tac, custom elaborators/macros, or replacement target declaration were found.",
+    "The exact Lean API/elaboration and actual axiom dependencies still require compiler verification at these bytes."
+  ],
+  "independent_calculations": {
+    "factorial_seven": 5040,
+    "search_range": [
+      0,
+      6
+    ],
+    "ordered_pairs": [
+      [
+        0,
+        6
+      ],
+      [
+        1,
+        6
+      ],
+      [
+        3,
+        5
+      ],
+      [
+        5,
+        3
+      ],
+      [
+        6,
+        0
+      ],
+      [
+        6,
+        1
+      ]
+    ],
+    "count": 6,
+    "all_pairs_within_original_range": true,
+    "products": [
+      720,
+      720,
+      720,
+      720,
+      720,
+      720
+    ],
+    "tail_exclusion": "If either index>=7, that factorial is>=5040 and the other factorial>=1, so the product cannot be720.",
+    "used_generator_or_author_proof_as_certificate": false
+  },
+  "scope": {
+    "exact_catalog_obligation": "Attainment of the value6 in the sequence.",
+    "parent_global_upper_bound_proved": false,
+    "parent_maximum_conjecture_proved": false,
+    "new_general_factorial_identity_claimed": false,
+    "mathematical_novelty_claimed": false
+  },
+  "availability_checks": {
+    "scope": "tharunekam/open-math-agents only",
+    "main_commit": "528f38f78a24a16b211dc1bb4b27fe3e1b376221",
+    "main_tree": "Only parent statement and R1 reduction; no root/H1 proof or alternate/deeper reduction observed.",
+    "github_pr_search": "All-state query for oeis-a108068 returned no results at initial admission audit.",
+    "github_branch_search": "Matching a108068 returned no results and no continuation cursor at initial audit.",
+    "status_files": [
+      "data/status_overrides.json",
+      "content/open_review.json",
+      "content/community_review.json"
+    ],
+    "status_file_matches": 0,
+    "external_repository_availability_claimed": false,
+    "refresh_before_publish": true
+  },
+  "verification_status": {
+    "lean_compiled_by_reviewer": false,
+    "official_checker_run_by_reviewer": false,
+    "axiom_audit_run_by_reviewer": false,
+    "guarded_compilation_required": true,
+    "unmodified_official_checker_required": true,
+    "accepted_or_merged_claimed": false
+  },
+  "limitations": [
+    "Independent mathematical/source review is not a Lean compiler verdict.",
+    "Require an exact root-qualified target guard, actual axiom audit and unmodified official-checker acceptance for these exact bytes.",
+    "A change to the candidate invalidates the exact-hash review until reviewed again."
+  ]
+}

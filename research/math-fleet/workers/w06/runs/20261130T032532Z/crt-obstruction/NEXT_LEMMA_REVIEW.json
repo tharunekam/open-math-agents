@@ -1,0 +1,219 @@
+{
+  "schema_version": 1,
+  "reviewer": "/root/github_status",
+  "reviewed_at_utc": "2026-11-30T03:58:37.460698+00:00",
+  "artifact": {
+    "path": "/workspace/scratch/860df6b767a1/crt-analysis/NEXT_LEMMA.md",
+    "bytes": 6486,
+    "sha256": "ee3cf34d4c2b044402b6ee1cb8978a0bb2da8677c4fd9cc829726a75390af2e9"
+  },
+  "status": "PASS",
+  "scope": "Independent ordinary mathematical proof review plus reproducible finite integer checks; no Lean or kernel compilation claim.",
+  "compiler_run": false,
+  "kernel_checked": false,
+  "github_mutations": false,
+  "theorem_hypotheses": {
+    "L": "integer L>=1",
+    "p": "odd prime p=2h+1>2(L-1), hence h>=1",
+    "j": "integer 0<=j<L",
+    "e": "integer e>=1",
+    "d": "integer d>=1",
+    "q": "integer 0<=q<p^d with p not dividing q"
+  },
+  "claims_reviewed": [
+    {
+      "claim": "Exact prime-power denominator valuation",
+      "verdict": "PASS",
+      "reason": "For n congruent to j+p^e*q modulo p^(e+d), q remains nonzero modulo p, so v_p(n-j)=e. Since p>L-1, every other window offset has nonzero residue j-i modulo p. The total window valuation is exactly e."
+    },
+    {
+      "claim": "Canonical binomial valuation equals the quotient carry count",
+      "verdict": "PASS",
+      "reason": "The hypotheses imply 2j<p<=p^e. Doubling the low digit j produces no carry, and the intervening zero digits produce none. The remaining carries are exactly those in q+q. The canonical representative is nonnegative, below the modulus, and at least L."
+    },
+    {
+      "claim": "Transfer polynomial",
+      "verdict": "PASS",
+      "formula": "F_d(z) = (h,h*z) [[h+1,h*z],[h,(h+1)*z]]^(d-1) (1,1)^T",
+      "reason": "The first base-p digit is nonzero, giving h choices for either outgoing carry. Later digits may be zero. Incoming carry zero gives h+1 choices for outgoing zero and h for one; incoming carry one gives h choices for zero and h+1 for one. Each z counts an outgoing carry, including one leaving the highest of the d digits. A following zero absorbs it without generating another carry."
+    },
+    {
+      "claim": "Coefficient bound and bad-class count",
+      "verdict": "PASS",
+      "formula": "B_e,d = sum_{r=0}^{min(e-1,d)} [z^r] F_d(z) <= h*(h+1)^(d-1)*sum_{r=0}^{min(e-1,d)} binom(d,r)",
+      "reason": "For a carry string c_1,...,c_d with s switches between consecutive entries, its exact number of realizations is h*h^s*(h+1)^(d-1-s). Therefore it is at most h*(h+1)^(d-1). There are binom(d,r) strings with r ones."
+    },
+    {
+      "claim": "Exact e=1 bad fraction",
+      "verdict": "PASS",
+      "formula": "B_1,d / ((p-1)*p^(d-1)) = (1/2)*((p+1)/(2*p))^(d-1)",
+      "reason": "No carry means all-zero carry states, with h first-digit choices and h+1 choices at each later digit. The denominator counts only p-unit quotient classes: (p-1)*p^(d-1). The statement uses the correct conditional denominator, not all residues modulo p^(e+d)."
+    },
+    {
+      "claim": "Payment holds throughout every class with r>=e",
+      "verdict": "PASS",
+      "reason": "Changing higher digits cannot change or remove the first d quotient carry decisions. Thus every nonnegative lift has binomial valuation at least r, while the window valuation remains e."
+    },
+    {
+      "claim": "Exact converse and arbitrarily large bad lifts",
+      "verdict": "PASS",
+      "formula": "n_T = j+p^e*q+p^(e+d+T), T>=1",
+      "reason": "The quotient q+p^(d+T) has at least one zero digit between the d-digit block and the isolated high digit 1. Any carry leaving q is absorbed by the first zero, and doubling the isolated 1 causes no carry because p>=3. Consequently the total carry count stays exactly r. If r<e these are arbitrarily large same-class failures at the same prime. The odd-prime restriction is essential to this particular lift argument."
+    },
+    {
+      "claim": "Fixed-exponent density limit",
+      "verdict": "PASS",
+      "reason": "After normalization the bound is one half times ((p+1)/(2p))^(d-1) times a polynomial in d of degree at most e-1 for fixed e. It tends to zero as d grows."
+    },
+    {
+      "claim": "Global scope and progression obstruction",
+      "verdict": "PASS",
+      "reason": "The note correctly leaves global Erdős396 witness existence open, allows successful subsequences or adaptive endpoint construction only as unresolved possibilities, and does not exchange finite-prime feasibility with one endpoint satisfying every prime. Its finite-union obstruction is a direct consequence of arbitrarily large failures in each fixed class."
+    }
+  ],
+  "edge_cases": [
+    {
+      "case": "d=1",
+      "result": "F_1=h+h*z, exactly 2h=p-1 unit classes; bad fraction for e=1 is one half."
+    },
+    {
+      "case": "e>d",
+      "result": "A d-digit quotient has at most d carries, so every unit class is bad for full-tail guarantee and the count formula gives the total number of classes."
+    },
+    {
+      "case": "maximum allowed offset j=h when L=h+1",
+      "result": "2j=p-1 is still strictly below p; there is no initial carry."
+    },
+    {
+      "case": "outgoing top carry",
+      "result": "Counted once at the top digit; the subsequent zero does not create a second carry."
+    },
+    {
+      "case": "prime2",
+      "result": "Explicitly excluded. The isolated high digit 1 would itself generate a carry in base2."
+    },
+    {
+      "case": "q=0 or d=0",
+      "result": "Explicitly excluded by p-unit and d>=1 hypotheses."
+    }
+  ],
+  "finite_verification": {
+    "status": "PASS",
+    "methods": "Exhaustive p-unit q enumeration using factorial valuations, compared with matrix coefficients and independent digit simulation; direct exact binomial values for small canonical cases.",
+    "parameter_pairs": 27,
+    "counts": {
+      "enumerated_unit_quotients": 82190,
+      "exponent_bound_checks": 146,
+      "canonical_prime_payment_checks": 4422,
+      "arbitrary_higher_digit_lift_checks": 29004,
+      "isolated_high_digit_failure_lifts": 11676,
+      "direct_integer_binomial_and_window_checks": 136
+    },
+    "examples": [
+      {
+        "p": 3,
+        "d": 1,
+        "unit_classes": 2,
+        "coefficients": [
+          1,
+          1
+        ],
+        "e1_bad_fraction": "1/2"
+      },
+      {
+        "p": 3,
+        "d": 2,
+        "unit_classes": 6,
+        "coefficients": [
+          2,
+          2,
+          2
+        ],
+        "e1_bad_fraction": "1/3"
+      },
+      {
+        "p": 3,
+        "d": 3,
+        "unit_classes": 18,
+        "coefficients": [
+          4,
+          5,
+          5,
+          4
+        ],
+        "e1_bad_fraction": "2/9"
+      },
+      {
+        "p": 5,
+        "d": 2,
+        "unit_classes": 20,
+        "coefficients": [
+          6,
+          8,
+          6
+        ],
+        "e1_bad_fraction": "3/10"
+      },
+      {
+        "p": 7,
+        "d": 2,
+        "unit_classes": 42,
+        "coefficients": [
+          12,
+          18,
+          12
+        ],
+        "e1_bad_fraction": "2/7"
+      }
+    ],
+    "script": {
+      "path": "/workspace/scratch/860df6b767a1/crt-analysis/next_lemma_independent_audit.py",
+      "bytes": 6719,
+      "sha256": "34c9ec9c44fefd6f850789a2a0c0e873448e80756cfe2731cc329d938be05c62"
+    },
+    "results": {
+      "path": "/workspace/scratch/860df6b767a1/crt-analysis/NEXT_LEMMA_ENUMERATION.json",
+      "bytes": 5902,
+      "sha256": "06236ab7b9b384050159cd204c020544f07281f5dc305a93f8e5cef6f6733e06"
+    },
+    "conclusion": "All tested equalities, bounds, canonical valuations, lifted payment implications, and bad-lift exact valuations passed."
+  },
+  "nonblocking_precision_note": "The normalized upper bound is in fact uniform over odd p for fixed e and d, since (p+1)/(2p)<=2/3. This does not weaken the note's global warning: the number of available quotient digits depends on p relative to the selected endpoint height, so this bound alone does not control all unprescribed primes.",
+  "scope_boundaries": {
+    "ordinary_finite_local_result_proved": true,
+    "lean_formalization_checked": false,
+    "all_prime_tail_estimate_proved": false,
+    "global_endpoint_exists_proved": false,
+    "erdos396_catalog_closed": false,
+    "novelty_claim": false
+  },
+  "related_pins": [
+    {
+      "path": "/workspace/scratch/860df6b767a1/crt-analysis/PROGRESSION_OBSTRUCTION.md",
+      "bytes": 11014,
+      "sha256": "34ca9b90d24340ac96c7720f40b1cf62b0e9a6c34efe2d851ec401991fdce3c8"
+    },
+    {
+      "path": "/workspace/scratch/860df6b767a1/crt-analysis/ProgressionObstruction.lean",
+      "bytes": 6470,
+      "sha256": "3bb28ba81ef9d59092f47730996d4c3e40ea43e31227d2da151f3cd2b47dc739"
+    },
+    {
+      "path": "/workspace/scratch/860df6b767a1/target-analysis/repository-status-after-two.json",
+      "bytes": 14128,
+      "sha256": "e84d693b448307400182b67fe7a2a55199bc8b5b5cb94a17fd51f299c2912934"
+    },
+    {
+      "repository": "tharunekam/open-math-agents",
+      "w10_head": "aa7550c488a84189d7aaf8d6af1ece0a7040419d",
+      "boundary_carry_commit": "c5d8bcb83f815fd6bb5e8e19ae830681c58f075d",
+      "boundary_carry_sha256": "19b10e83768b00b391f2f7b4a6ec038dc829bb91abc9cdf25edb7a3ae60f5a1b",
+      "note": "Prior checked status is retained separately; this review does not recompile or certify that artifact."
+    }
+  ],
+  "limitations": [
+    "Computations corroborate finite instances and are not by themselves a proof of the universal statement.",
+    "The ordinary proof is reviewed above, but no Lean elaboration, kernel verification, or axiom audit was run for this counting lemma.",
+    "No GitHub state was changed."
+  ]
+}

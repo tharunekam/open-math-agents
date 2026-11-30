@@ -1,0 +1,541 @@
+﻿2026-11-30T03:49:37.5422681Z Current runner version: '2.338.2'
+2026-11-30T03:49:37.5441290Z ##[group]Runner Image Provisioner
+2026-11-30T03:49:37.5441842Z Hosted Compute Agent
+2026-11-30T03:49:37.5442232Z Version: 20261111.635
+2026-11-30T03:49:37.5442686Z Commit: b8a594ea514ff44cadb5342986c68b1eac6e22ed
+2026-11-30T03:49:37.5443299Z Build Date: 2026-11-11T01:49:01Z
+2026-11-30T03:49:37.5443815Z Worker ID: {0fcd96c4-71db-42d5-8ab1-4bb4b51c8d4e}
+2026-11-30T03:49:37.5444246Z Region: westus3
+2026-11-30T03:49:37.5444609Z Cloud: Azure
+2026-11-30T03:49:37.5444969Z ##[endgroup]
+2026-11-30T03:49:37.5445804Z ##[group]Operating System
+2026-11-30T03:49:37.5446153Z Ubuntu
+2026-11-30T03:49:37.5446512Z 26.04.1
+2026-11-30T03:49:37.5446850Z LTS
+2026-11-30T03:49:37.5447193Z ##[endgroup]
+2026-11-30T03:49:37.5447533Z ##[group]Runner Image
+2026-11-30T03:49:37.5447928Z Image: ubuntu-26.04
+2026-11-30T03:49:37.5448308Z Version: 20261122.9.1
+2026-11-30T03:49:37.5449063Z Included Software: https://github.com/actions/runner-images/blob/ubuntu26/20261122.9/images/ubuntu/Ubuntu2604-Readme.md
+2026-11-30T03:49:37.5449940Z Image Release: https://github.com/actions/runner-images/releases/tag/ubuntu26%2F20261122.9
+2026-11-30T03:49:37.5450504Z ##[endgroup]
+2026-11-30T03:49:37.5451189Z ##[group]GITHUB_TOKEN Permissions
+2026-11-30T03:49:37.5452596Z Contents: read
+2026-11-30T03:49:37.5453000Z Metadata: read
+2026-11-30T03:49:37.5453487Z ##[endgroup]
+2026-11-30T03:49:37.5454899Z Secret source: Actions
+2026-11-30T03:49:37.5455504Z Cache mode: write
+2026-11-30T03:49:37.5456160Z Prepare workflow directory
+2026-11-30T03:49:37.5696913Z Prepare all required actions
+2026-11-30T03:49:37.5728091Z Getting action download info
+2026-11-30T03:49:37.9050937Z Download action repository 'actions/checkout@v4' (SHA:11d5960a326750d5838078e36cf38b85af677262)
+2026-11-30T03:49:37.9737935Z Download action repository 'actions/cache@v4' (SHA:0057852bfaa89a56745cba8c7296529d2fc39830)
+2026-11-30T03:49:38.0641362Z Download action repository 'actions/upload-artifact@v4' (SHA:ea165f8d65b6e75b540449e92b4886f43607fa02)
+2026-11-30T03:49:38.2211110Z Complete job name: check
+2026-11-30T03:49:38.2748938Z ##[group]Run actions/checkout@v4
+2026-11-30T03:49:38.2749355Z with:
+2026-11-30T03:49:38.2749589Z   fetch-depth: 2
+2026-11-30T03:49:38.2749908Z   sparse-checkout: tools
+data
+reductions
+statements
+
+2026-11-30T03:49:38.2750282Z   repository: tharunekam/open-math-agents
+2026-11-30T03:49:38.2752419Z   token: ***
+2026-11-30T03:49:38.2752656Z   ssh-strict: true
+2026-11-30T03:49:38.2752899Z   ssh-user: git
+2026-11-30T03:49:38.2753352Z   persist-credentials: true
+2026-11-30T03:49:38.2753655Z   clean: true
+2026-11-30T03:49:38.2753910Z   sparse-checkout-cone-mode: true
+2026-11-30T03:49:38.2754199Z   fetch-tags: false
+2026-11-30T03:49:38.2754449Z   show-progress: true
+2026-11-30T03:49:38.2754700Z   lfs: false
+2026-11-30T03:49:38.2754930Z   submodules: false
+2026-11-30T03:49:38.2755180Z   set-safe-directory: true
+2026-11-30T03:49:38.2755457Z   allow-unsafe-pr-checkout: false
+2026-11-30T03:49:38.2755831Z env:
+2026-11-30T03:49:38.2756077Z   ELAN_HOME: /mnt/oma/elan
+2026-11-30T03:49:38.2756364Z   OMA_FC: /mnt/oma/fc
+2026-11-30T03:49:38.2756615Z ##[endgroup]
+2026-11-30T03:49:38.4936110Z Syncing repository: tharunekam/open-math-agents
+2026-11-30T03:49:38.4937181Z ##[group]Getting Git version info
+2026-11-30T03:49:38.4937602Z Working directory is '/home/runner/work/open-math-agents/open-math-agents'
+2026-11-30T03:49:38.4938182Z [command]/usr/bin/git version
+2026-11-30T03:49:38.4949168Z git version 2.56.1
+2026-11-30T03:49:38.4965842Z ##[endgroup]
+2026-11-30T03:49:38.4970193Z Temporarily overriding HOME='/home/runner/work/_temp/9476ea57-e4a6-4b23-971b-aaf13c127aaf' before making global git config changes
+2026-11-30T03:49:38.4970990Z Adding repository directory to the temporary git global config as a safe directory
+2026-11-30T03:49:38.4972885Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/open-math-agents/open-math-agents
+2026-11-30T03:49:38.5041013Z Deleting the contents of '/home/runner/work/open-math-agents/open-math-agents'
+2026-11-30T03:49:38.5043534Z ##[group]Initializing the repository
+2026-11-30T03:49:38.5045952Z [command]/usr/bin/git init /home/runner/work/open-math-agents/open-math-agents
+2026-11-30T03:49:38.5140883Z hint: Using 'master' as the name for the initial branch. This default branch name
+2026-11-30T03:49:38.5141563Z hint: will change to "main" in Git 3.0. To configure the initial branch name
+2026-11-30T03:49:38.5142148Z hint: to use in all of your new repositories, which will suppress this warning,
+2026-11-30T03:49:38.5142549Z hint: call:
+2026-11-30T03:49:38.5142771Z hint:
+2026-11-30T03:49:38.5143071Z hint: 	git config --global init.defaultBranch <name>
+2026-11-30T03:49:38.5143695Z hint:
+2026-11-30T03:49:38.5144009Z hint: Names commonly chosen instead of 'master' are 'main', 'trunk' and
+2026-11-30T03:49:38.5144512Z hint: 'development'. The just-created branch can be renamed via this command:
+2026-11-30T03:49:38.5144910Z hint:
+2026-11-30T03:49:38.5145140Z hint: 	git branch -m <name>
+2026-11-30T03:49:38.5145434Z hint:
+2026-11-30T03:49:38.5145789Z hint: Disable this message with "git config set advice.defaultBranchName false"
+2026-11-30T03:49:38.5149895Z Initialized empty Git repository in /home/runner/work/open-math-agents/open-math-agents/.git/
+2026-11-30T03:49:38.5158239Z [command]/usr/bin/git remote add origin https://github.com/tharunekam/open-math-agents
+2026-11-30T03:49:38.5204252Z ##[endgroup]
+2026-11-30T03:49:38.5204943Z ##[group]Disabling automatic garbage collection
+2026-11-30T03:49:38.5207470Z [command]/usr/bin/git config --local gc.auto 0
+2026-11-30T03:49:38.5237372Z ##[endgroup]
+2026-11-30T03:49:38.5237786Z ##[group]Setting up auth
+2026-11-30T03:49:38.5243676Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-11-30T03:49:38.5274196Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-11-30T03:49:38.5636994Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-11-30T03:49:38.5662781Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-11-30T03:49:38.5879418Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-11-30T03:49:38.5908681Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-11-30T03:49:38.6147546Z [command]/usr/bin/git config --local http.https://github.com/.extraheader AUTHORIZATION: basic ***
+2026-11-30T03:49:38.6186329Z ##[endgroup]
+2026-11-30T03:49:38.6186899Z ##[group]Fetching the repository
+2026-11-30T03:49:38.6197811Z [command]/usr/bin/git -c protocol.version=2 fetch --no-tags --prune --no-recurse-submodules --filter=blob:none --depth=2 origin +fb38a8a3e27f83c45caabbc47060f0eaec834383:refs/remotes/pull/4/merge
+2026-11-30T03:49:39.5837441Z From https://github.com/tharunekam/open-math-agents
+2026-11-30T03:49:39.5838262Z  * [new ref]         fb38a8a3e27f83c45caabbc47060f0eaec834383 -> pull/4/merge
+2026-11-30T03:49:39.5848384Z ##[endgroup]
+2026-11-30T03:49:39.5849032Z ##[group]Determining the checkout info
+2026-11-30T03:49:39.5850711Z ##[endgroup]
+2026-11-30T03:49:39.5851252Z ##[group]Setting up sparse checkout
+2026-11-30T03:49:39.5856226Z [command]/usr/bin/git sparse-checkout set tools data reductions statements
+2026-11-30T03:49:39.5917553Z ##[endgroup]
+2026-11-30T03:49:39.5918374Z ##[group]Checking out the ref
+2026-11-30T03:49:39.5919347Z [command]/usr/bin/git checkout --progress --force refs/remotes/pull/4/merge
+2026-11-30T03:49:44.5835239Z Updating files:   0% (1/35928)
+2026-11-30T03:49:44.6046149Z Updating files:   1% (360/35928)
+2026-11-30T03:49:44.6191790Z Updating files:   2% (719/35928)
+2026-11-30T03:49:44.6202572Z Updating files:   2% (1051/35928)
+2026-11-30T03:49:44.6386755Z Updating files:   3% (1078/35928)
+2026-11-30T03:49:44.6568128Z Updating files:   4% (1438/35928)
+2026-11-30T03:49:44.7191439Z Updating files:   5% (1797/35928)
+2026-11-30T03:49:44.7711060Z Updating files:   6% (2156/35928)
+2026-11-30T03:49:44.8105051Z Updating files:   7% (2515/35928)
+2026-11-30T03:49:44.8502797Z Updating files:   8% (2875/35928)
+2026-11-30T03:49:44.8812490Z Updating files:   9% (3234/35928)
+2026-11-30T03:49:44.9129838Z Updating files:  10% (3593/35928)
+2026-11-30T03:49:44.9276834Z Updating files:  11% (3953/35928)
+2026-11-30T03:49:44.9439986Z Updating files:  12% (4312/35928)
+2026-11-30T03:49:44.9691586Z Updating files:  13% (4671/35928)
+2026-11-30T03:49:44.9916018Z Updating files:  14% (5030/35928)
+2026-11-30T03:49:45.0163373Z Updating files:  15% (5390/35928)
+2026-11-30T03:49:45.0431893Z Updating files:  16% (5749/35928)
+2026-11-30T03:49:45.0679482Z Updating files:  17% (6108/35928)
+2026-11-30T03:49:45.0880094Z Updating files:  18% (6468/35928)
+2026-11-30T03:49:45.1069287Z Updating files:  19% (6827/35928)
+2026-11-30T03:49:45.1388568Z Updating files:  20% (7186/35928)
+2026-11-30T03:49:45.1545224Z Updating files:  21% (7545/35928)
+2026-11-30T03:49:45.1670246Z Updating files:  22% (7905/35928)
+2026-11-30T03:49:45.1857940Z Updating files:  23% (8264/35928)
+2026-11-30T03:49:45.2143381Z Updating files:  24% (8623/35928)
+2026-11-30T03:49:45.2371849Z Updating files:  25% (8982/35928)
+2026-11-30T03:49:45.2674980Z Updating files:  26% (9342/35928)
+2026-11-30T03:49:45.2953922Z Updating files:  27% (9701/35928)
+2026-11-30T03:49:45.3141888Z Updating files:  28% (10060/35928)
+2026-11-30T03:49:45.3341177Z Updating files:  29% (10420/35928)
+2026-11-30T03:49:45.3746029Z Updating files:  30% (10779/35928)
+2026-11-30T03:49:45.4015749Z Updating files:  31% (11138/35928)
+2026-11-30T03:49:45.4189388Z Updating files:  32% (11497/35928)
+2026-11-30T03:49:45.4345244Z Updating files:  33% (11857/35928)
+2026-11-30T03:49:45.4547218Z Updating files:  34% (12216/35928)
+2026-11-30T03:49:45.4704013Z Updating files:  35% (12575/35928)
+2026-11-30T03:49:45.4831545Z Updating files:  36% (12935/35928)
+2026-11-30T03:49:45.4962401Z Updating files:  37% (13294/35928)
+2026-11-30T03:49:45.5091299Z Updating files:  38% (13653/35928)
+2026-11-30T03:49:45.5211915Z Updating files:  39% (14012/35928)
+2026-11-30T03:49:45.5338628Z Updating files:  40% (14372/35928)
+2026-11-30T03:49:45.5488460Z Updating files:  41% (14731/35928)
+2026-11-30T03:49:45.5616268Z Updating files:  42% (15090/35928)
+2026-11-30T03:49:45.5762224Z Updating files:  43% (15450/35928)
+2026-11-30T03:49:45.5891075Z Updating files:  44% (15809/35928)
+2026-11-30T03:49:45.6019291Z Updating files:  45% (16168/35928)
+2026-11-30T03:49:45.6149402Z Updating files:  46% (16527/35928)
+2026-11-30T03:49:45.6190133Z Updating files:  47% (16887/35928)
+2026-11-30T03:49:45.6281012Z Updating files:  47% (16998/35928)
+2026-11-30T03:49:45.6412958Z Updating files:  48% (17246/35928)
+2026-11-30T03:49:45.6535743Z Updating files:  49% (17605/35928)
+2026-11-30T03:49:45.6655168Z Updating files:  50% (17964/35928)
+2026-11-30T03:49:45.6773322Z Updating files:  51% (18324/35928)
+2026-11-30T03:49:45.6891948Z Updating files:  52% (18683/35928)
+2026-11-30T03:49:45.7012125Z Updating files:  53% (19042/35928)
+2026-11-30T03:49:45.7131207Z Updating files:  54% (19402/35928)
+2026-11-30T03:49:45.7250466Z Updating files:  55% (19761/35928)
+2026-11-30T03:49:45.7371794Z Updating files:  56% (20120/35928)
+2026-11-30T03:49:45.7491962Z Updating files:  57% (20479/35928)
+2026-11-30T03:49:45.7615719Z Updating files:  58% (20839/35928)
+2026-11-30T03:49:45.7740168Z Updating files:  59% (21198/35928)
+2026-11-30T03:49:45.7867687Z Updating files:  60% (21557/35928)
+2026-11-30T03:49:45.7997541Z Updating files:  61% (21917/35928)
+2026-11-30T03:49:45.8122919Z Updating files:  62% (22276/35928)
+2026-11-30T03:49:45.8249414Z Updating files:  63% (22635/35928)
+2026-11-30T03:49:45.8369306Z Updating files:  64% (22994/35928)
+2026-11-30T03:49:45.8498657Z Updating files:  65% (23354/35928)
+2026-11-30T03:49:45.8623302Z Updating files:  66% (23713/35928)
+2026-11-30T03:49:45.8755853Z Updating files:  67% (24072/35928)
+2026-11-30T03:49:45.8884108Z Updating files:  68% (24432/35928)
+2026-11-30T03:49:45.9014507Z Updating files:  69% (24791/35928)
+2026-11-30T03:49:45.9144593Z Updating files:  70% (25150/35928)
+2026-11-30T03:49:45.9271105Z Updating files:  71% (25509/35928)
+2026-11-30T03:49:45.9397125Z Updating files:  72% (25869/35928)
+2026-11-30T03:49:45.9524845Z Updating files:  73% (26228/35928)
+2026-11-30T03:49:45.9676430Z Updating files:  74% (26587/35928)
+2026-11-30T03:49:45.9860095Z Updating files:  75% (26946/35928)
+2026-11-30T03:49:46.0034315Z Updating files:  76% (27306/35928)
+2026-11-30T03:49:46.0232240Z Updating files:  77% (27665/35928)
+2026-11-30T03:49:46.0543720Z Updating files:  78% (28024/35928)
+2026-11-30T03:49:46.0710141Z Updating files:  79% (28384/35928)
+2026-11-30T03:49:46.0845440Z Updating files:  80% (28743/35928)
+2026-11-30T03:49:46.0976331Z Updating files:  81% (29102/35928)
+2026-11-30T03:49:46.1107364Z Updating files:  82% (29461/35928)
+2026-11-30T03:49:46.1233797Z Updating files:  83% (29821/35928)
+2026-11-30T03:49:46.1367788Z Updating files:  84% (30180/35928)
+2026-11-30T03:49:46.1494288Z Updating files:  85% (30539/35928)
+2026-11-30T03:49:46.1645000Z Updating files:  86% (30899/35928)
+2026-11-30T03:49:46.1775890Z Updating files:  87% (31258/35928)
+2026-11-30T03:49:46.1919133Z Updating files:  88% (31617/35928)
+2026-11-30T03:49:46.2048610Z Updating files:  89% (31976/35928)
+2026-11-30T03:49:46.2177707Z Updating files:  90% (32336/35928)
+2026-11-30T03:49:46.2302646Z Updating files:  91% (32695/35928)
+2026-11-30T03:49:46.2430988Z Updating files:  92% (33054/35928)
+2026-11-30T03:49:46.2556820Z Updating files:  93% (33414/35928)
+2026-11-30T03:49:46.2683342Z Updating files:  94% (33773/35928)
+2026-11-30T03:49:46.2808042Z Updating files:  95% (34132/35928)
+2026-11-30T03:49:46.2931956Z Updating files:  96% (34491/35928)
+2026-11-30T03:49:46.3057508Z Updating files:  97% (34851/35928)
+2026-11-30T03:49:46.3190221Z Updating files:  98% (35210/35928)
+2026-11-30T03:49:46.3342597Z Updating files:  99% (35569/35928)
+2026-11-30T03:49:46.3343224Z Updating files: 100% (35928/35928)
+2026-11-30T03:49:46.3343460Z Updating files: 100% (35928/35928), done.
+2026-11-30T03:49:46.3648661Z Note: switching to 'refs/remotes/pull/4/merge'.
+2026-11-30T03:49:46.3648863Z 
+2026-11-30T03:49:46.3649016Z You are in 'detached HEAD' state. You can look around, make experimental
+2026-11-30T03:49:46.3649373Z changes and commit them, and you can discard any commits you make in this
+2026-11-30T03:49:46.3649848Z state without impacting any branches by switching back to a branch.
+2026-11-30T03:49:46.3650075Z 
+2026-11-30T03:49:46.3650234Z If you want to create a new branch to retain commits you create, you may
+2026-11-30T03:49:46.3650608Z do so (now or later) by using -c with the switch command. Example:
+2026-11-30T03:49:46.3650825Z 
+2026-11-30T03:49:46.3650915Z   git switch -c <new-branch-name>
+2026-11-30T03:49:46.3651068Z 
+2026-11-30T03:49:46.3651154Z Or undo this operation with:
+2026-11-30T03:49:46.3651369Z 
+2026-11-30T03:49:46.3651459Z   git switch -
+2026-11-30T03:49:46.3651568Z 
+2026-11-30T03:49:46.3651747Z Turn off this advice by setting config variable advice.detachedHead to false
+2026-11-30T03:49:46.3652001Z 
+2026-11-30T03:49:46.3652302Z HEAD is now at fb38a8a3 Merge 89428d4daf4686da826cc2c812a77ae4d7d895a0 into 5423aebc6b1bd7f48c02bf689f5229deb2aee08b
+2026-11-30T03:49:46.3726811Z ##[endgroup]
+2026-11-30T03:49:46.3771374Z [command]/usr/bin/git log -1 --format=%H
+2026-11-30T03:49:46.3792614Z fb38a8a3e27f83c45caabbc47060f0eaec834383
+2026-11-30T03:49:46.3978416Z ##[group]Run set -euo pipefail
+2026-11-30T03:49:46.3978683Z [36;1mset -euo pipefail[0m
+2026-11-30T03:49:46.3978969Z [36;1m# HEAD is GitHub's merge of the pull request into the current base: its first parent is that base, so this[0m
+2026-11-30T03:49:46.3979358Z [36;1m# diff is exactly the pull request's change, however far main moved since the pull request was opened.[0m
+2026-11-30T03:49:46.3979664Z [36;1mgit diff --name-status HEAD^1 HEAD > /tmp/diff.txt[0m
+2026-11-30T03:49:46.3980078Z [36;1mcat /tmp/diff.txt[0m
+2026-11-30T03:49:46.3980559Z [36;1m[ "$(wc -l < /tmp/diff.txt)" = "1" ] || { echo "verdict=rejected" >> "$GITHUB_OUTPUT"; echo '{"verdict":"rejected","reason":"a pull request must add exactly one file under proofs/, reductions/ or statements/ and change nothing else"}' > verdict.json; exit 0; }[0m
+2026-11-30T03:49:46.3981067Z [36;1mread -r ST F < /tmp/diff.txt[0m
+2026-11-30T03:49:46.3981350Z [36;1m# Strict whitelist: the file name is attacker-controlled and is used in later steps.[0m
+2026-11-30T03:49:46.3981668Z [36;1m# A new file, or (shortest-proof rule) a new version of a proof already on main.[0m
+2026-11-30T03:49:46.3982094Z [36;1mif ! printf '%s' "$F" | grep -Eq "^(proofs|reductions|statements)/[A-Za-z0-9_.'-]+\.lean$" || { [ "$ST" != "A" ] && ! { [ "$ST" = "M" ] && printf '%s' "$F" | grep -q '^proofs/'; }; }; then[0m
+2026-11-30T03:49:46.3982778Z [36;1m  echo '{"verdict":"rejected","reason":"the one change must be a new file proofs/<id>.lean, reductions/<id>.R<n>.lean or statements/<id>.lean (letters, digits, _ . - only), or a shorter version of a proofs/<id>.lean already on main"}' > verdict.json; exit 0[0m
+2026-11-30T03:49:46.3983479Z [36;1mfi[0m
+2026-11-30T03:49:46.3983731Z [36;1m# proofs/ is outside the sparse checkout: write out the submitted file (its content as committed; a symbolic[0m
+2026-11-30T03:49:46.3984059Z [36;1m# link stays the text of its target, which no later step follows).[0m
+2026-11-30T03:49:46.3984346Z [36;1mif [ ! -e "$F" ]; then mkdir -p "$(dirname "$F")"; git show "HEAD:$F" > "$F"; fi[0m
+2026-11-30T03:49:46.3984577Z [36;1mecho "file=$F" >> "$GITHUB_OUTPUT"[0m
+2026-11-30T03:49:46.4013943Z shell: /usr/bin/bash -e {0}
+2026-11-30T03:49:46.4014090Z env:
+2026-11-30T03:49:46.4014208Z   ELAN_HOME: /mnt/oma/elan
+2026-11-30T03:49:46.4014349Z   OMA_FC: /mnt/oma/fc
+2026-11-30T03:49:46.4014474Z ##[endgroup]
+2026-11-30T03:49:46.4170796Z A	proofs/Erdos853.erdos_853.parts.i.R1.H1.lean
+2026-11-30T03:49:47.0527832Z ##[group]Run git fetch -q --depth 1 origin main
+2026-11-30T03:49:47.0528069Z [36;1mgit fetch -q --depth 1 origin main[0m
+2026-11-30T03:49:47.0528272Z [36;1mif git cat-file -e "origin/main:$FILE" 2>/dev/null; then[0m
+2026-11-30T03:49:47.0528597Z [36;1m  # Shortest-proof rule: a proof already on main is replaced by one at least 5% (and 20 characters) shorter,[0m
+2026-11-30T03:49:47.0529007Z [36;1m  # comments and whitespace not counted (tools/prooflen.py, from main: the pull request changes one file only).[0m
+2026-11-30T03:49:47.0529318Z [36;1m  if printf '%s' "$FILE" | grep -q '^proofs/'; then[0m
+2026-11-30T03:49:47.0529524Z [36;1m    git show "origin/main:$FILE" > /tmp/old.lean[0m
+2026-11-30T03:49:47.0529774Z [36;1m    read -r RES NEW OLD < <(python3 -I tools/prooflen.py /tmp/old.lean "$FILE")[0m
+2026-11-30T03:49:47.0530099Z [36;1m    if [ "$RES" = shorter ]; then echo "Shorter proof: $NEW characters against $OLD on main"; exit 0; fi[0m
+2026-11-30T03:49:47.0530923Z [36;1m    NEW="$NEW" OLD="$OLD" python3 -I -c 'import json,os; json.dump({"verdict":"rejected","reason":"already proved: "+os.environ["FILE"]+" is on main. A new proof replaces it only if it is at least 5% and 20 characters shorter, comments and spaces not counted (yours: "+os.environ["NEW"]+", current: "+os.environ["OLD"]+"); otherwise take another problem"},open("verdict.json","w"))'[0m
+2026-11-30T03:49:47.0531595Z [36;1m  else[0m
+2026-11-30T03:49:47.0531972Z [36;1m    python3 -I -c 'import json,os; json.dump({"verdict":"rejected","reason":"already on main: "+os.environ["FILE"]+" (someone else'"'"'s was merged first); take another problem"},open("verdict.json","w"))'[0m
+2026-11-30T03:49:47.0532372Z [36;1m  fi[0m
+2026-11-30T03:49:47.0532500Z [36;1m  echo "dup=1" >> "$GITHUB_OUTPUT"[0m
+2026-11-30T03:49:47.0532652Z [36;1mfi[0m
+2026-11-30T03:49:47.0560128Z shell: /usr/bin/bash -e {0}
+2026-11-30T03:49:47.0560268Z env:
+2026-11-30T03:49:47.0560384Z   ELAN_HOME: /mnt/oma/elan
+2026-11-30T03:49:47.0560647Z   OMA_FC: /mnt/oma/fc
+2026-11-30T03:49:47.0560799Z   FILE: proofs/Erdos853.erdos_853.parts.i.R1.H1.lean
+2026-11-30T03:49:47.0560973Z ##[endgroup]
+2026-11-30T03:49:47.8635912Z ##[group]Run python3 -I tools/lint.py "$FILE" data/catalog.json > /tmp/lint.json && echo "ok=1" >> "$GITHUB_OUTPUT" || { cat /tmp/lint.json; python3 -I -c 'import json;d=json.load(open("/tmp/lint.json"));d.update(verdict="rejected",reason="lint: "+"; ".join(d["errors"]));json.dump(d,open("verdict.json","w"))'; }
+2026-11-30T03:49:47.8636950Z [36;1mpython3 -I tools/lint.py "$FILE" data/catalog.json > /tmp/lint.json && echo "ok=1" >> "$GITHUB_OUTPUT" || { cat /tmp/lint.json; python3 -I -c 'import json;d=json.load(open("/tmp/lint.json"));d.update(verdict="rejected",reason="lint: "+"; ".join(d["errors"]));json.dump(d,open("verdict.json","w"))'; }[0m
+2026-11-30T03:49:47.8664139Z shell: /usr/bin/bash -e {0}
+2026-11-30T03:49:47.8664297Z env:
+2026-11-30T03:49:47.8664422Z   ELAN_HOME: /mnt/oma/elan
+2026-11-30T03:49:47.8664573Z   OMA_FC: /mnt/oma/fc
+2026-11-30T03:49:47.8664727Z   FILE: proofs/Erdos853.erdos_853.parts.i.R1.H1.lean
+2026-11-30T03:49:47.8664909Z ##[endgroup]
+2026-11-30T03:49:48.1035677Z ##[group]Run sudo mkdir -p /mnt/oma && sudo chown "$(id -u):$(id -g)" /mnt/oma
+2026-11-30T03:49:48.1036013Z [36;1msudo mkdir -p /mnt/oma && sudo chown "$(id -u):$(id -g)" /mnt/oma[0m
+2026-11-30T03:49:48.1036341Z [36;1mC=$(python3 -I -c 'import json;print(json.load(open("data/catalog.json"))["meta"]["upstreamCommit"])')[0m
+2026-11-30T03:49:48.1036627Z [36;1mecho "commit=$C" >> "$GITHUB_OUTPUT"[0m
+2026-11-30T03:49:48.1036812Z [36;1mgit init -q "$OMA_FC" && cd "$OMA_FC"[0m
+2026-11-30T03:49:48.1037085Z [36;1mgit remote add origin https://github.com/google-deepmind/formal-conjectures[0m
+2026-11-30T03:49:48.1037375Z [36;1mgit fetch -q --depth 1 origin "$C" && git checkout -q FETCH_HEAD[0m
+2026-11-30T03:49:48.1064216Z shell: /usr/bin/bash -e {0}
+2026-11-30T03:49:48.1064367Z env:
+2026-11-30T03:49:48.1064501Z   ELAN_HOME: /mnt/oma/elan
+2026-11-30T03:49:48.1064653Z   OMA_FC: /mnt/oma/fc
+2026-11-30T03:49:48.1064784Z ##[endgroup]
+2026-11-30T03:49:49.2135746Z ##[group]Run actions/cache/restore@v4
+2026-11-30T03:49:49.2135914Z with:
+2026-11-30T03:49:49.2136048Z   path: /mnt/oma/elan
+/mnt/oma/fc/.lake
+
+2026-11-30T03:49:49.2136252Z   key: lean-mnt-v1-9097e2f90e66d2f6244209cb1c07f7120d17ec53
+2026-11-30T03:49:49.2136455Z   enableCrossOsArchive: false
+2026-11-30T03:49:49.2136608Z   fail-on-cache-miss: false
+2026-11-30T03:49:49.2136749Z   lookup-only: false
+2026-11-30T03:49:49.2136873Z env:
+2026-11-30T03:49:49.2136988Z   ELAN_HOME: /mnt/oma/elan
+2026-11-30T03:49:49.2137122Z   OMA_FC: /mnt/oma/fc
+2026-11-30T03:49:49.2137246Z ##[endgroup]
+2026-11-30T03:49:49.2863065Z (node:2249) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+2026-11-30T03:49:49.2863776Z (Use `node --trace-deprecation ...` to show where the warning was created)
+2026-11-30T03:49:49.5026926Z Cache not found for input keys: lean-mnt-v1-9097e2f90e66d2f6244209cb1c07f7120d17ec53
+2026-11-30T03:49:49.5117148Z ##[group]Run echo "$ELAN_HOME/bin" >> "$GITHUB_PATH"
+2026-11-30T03:49:49.5117391Z [36;1mecho "$ELAN_HOME/bin" >> "$GITHUB_PATH"[0m
+2026-11-30T03:49:49.5117692Z [36;1m# The restored tree is complete (the warm job refuses to save one that would need building): nothing to fetch.[0m
+2026-11-30T03:49:49.5118094Z [36;1mif [ "$HIT" = true ]; then echo "toolchain, Mathlib and formal-conjectures libraries restored"; exit 0; fi[0m
+2026-11-30T03:49:49.5118457Z [36;1m# No cache yet for this pin (just changed): install and download, as the warm job does.[0m
+2026-11-30T03:49:49.5118792Z [36;1m# Downloads from GitHub and Azure fail now and then (504s): retry each one before giving up.[0m
+2026-11-30T03:49:49.5119148Z [36;1mretry() { for i in 1 2 3 4; do "$@" && return 0; echo "attempt $i failed: $*"; sleep $((i * 20)); done; return 1; }[0m
+2026-11-30T03:49:49.5119435Z [36;1mif [ ! -x "$ELAN_HOME/bin/lake" ]; then[0m
+2026-11-30T03:49:49.5119923Z [36;1m  retry curl -sSfL --retry 3 https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh -o /tmp/elan-init.sh[0m
+2026-11-30T03:49:49.5120277Z [36;1m  retry sh /tmp/elan-init.sh -y --default-toolchain none[0m
+2026-11-30T03:49:49.5120464Z [36;1mfi[0m
+2026-11-30T03:49:49.5120621Z [36;1mcd "$OMA_FC" && retry "$ELAN_HOME/bin/lake" exe cache get[0m
+2026-11-30T03:49:49.5147121Z shell: /usr/bin/bash -e {0}
+2026-11-30T03:49:49.5147274Z env:
+2026-11-30T03:49:49.5147393Z   ELAN_HOME: /mnt/oma/elan
+2026-11-30T03:49:49.5147529Z   OMA_FC: /mnt/oma/fc
+2026-11-30T03:49:49.5147648Z   HIT: 
+2026-11-30T03:49:49.5147765Z ##[endgroup]
+2026-11-30T03:49:49.5870170Z info: downloading installer
+2026-11-30T03:49:50.5002036Z info: downloading https://releases.lean-lang.org/lean4/v4.33.1/lean-4.33.1-linux.tar.zst
+2026-11-30T03:49:55.6461903Z info: installing /mnt/oma/elan/toolchains/leanprover--lean4---v4.33.1
+2026-11-30T03:50:02.1839243Z info: mathlib: cloning https://github.com/leanprover-community/mathlib4
+2026-11-30T03:50:23.7937686Z info: mathlib: checking out revision '0df444a360eaa60ab8c11dca51a86af692955474'
+2026-11-30T03:50:25.5564105Z info: plausible: cloning https://github.com/leanprover-community/plausible
+2026-11-30T03:50:26.1275673Z info: plausible: checking out revision 'b7eb3304aeae834b12dda98993a37f6a41f6f0bb'
+2026-11-30T03:50:26.1446054Z info: LeanSearchClient: cloning https://github.com/leanprover-community/LeanSearchClient
+2026-11-30T03:50:26.6632542Z info: LeanSearchClient: checking out revision '5f4d51b81cbd3f6b32b156bfad9056621a040404'
+2026-11-30T03:50:26.6748485Z info: importGraph: cloning https://github.com/leanprover-community/import-graph
+2026-11-30T03:50:27.2589588Z info: importGraph: checking out revision '16f02aa7642864af59f1ff0e384a015994db9118'
+2026-11-30T03:50:27.2748633Z info: proofwidgets: cloning https://github.com/leanprover-community/ProofWidgets4
+2026-11-30T03:50:28.0883000Z info: proofwidgets: checking out revision '4be2e3d5087eeb272cf5a8853b8f9dd025ef5957'
+2026-11-30T03:50:28.4847679Z info: aesop: cloning https://github.com/leanprover-community/aesop
+2026-11-30T03:50:29.3665893Z info: aesop: checking out revision '3448c0bcc5ce01b2d1546e483ec3620e32df3d0e'
+2026-11-30T03:50:29.3822703Z info: Qq: cloning https://github.com/leanprover-community/quote4
+2026-11-30T03:50:30.4914438Z info: Qq: checking out revision '92c15be17b7caf78c2ad767ec40f89052d908d81'
+2026-11-30T03:50:30.5612633Z info: batteries: cloning https://github.com/leanprover-community/batteries
+2026-11-30T03:50:33.5567064Z info: batteries: checking out revision '4488d40d070b9700d4d5a6aa342f0d40c31b2a2d'
+2026-11-30T03:50:33.5861986Z info: Cli: cloning https://github.com/leanprover/lean4-cli
+2026-11-30T03:50:34.1066165Z info: Cli: checking out revision '6130a47896ce867c6a4a55373441e59e565bad0f'
+2026-11-30T03:50:34.6205781Z ✔ [3/27] Built Cache.Cli (266ms)
+2026-11-30T03:50:34.7234508Z ✔ [6/27] Built Cache.Lean (329ms)
+2026-11-30T03:50:34.8213809Z ✔ [7/27] Built Cache.Cli:c.o (112ms)
+2026-11-30T03:50:34.8214603Z ✔ [8/27] Built Cache.Lean:c.o (110ms)
+2026-11-30T03:50:34.9215247Z ✔ [9/27] Built Cache.Infra (349ms)
+2026-11-30T03:50:35.0212309Z ✔ [10/27] Built Cache.Infra:c.o (138ms)
+2026-11-30T03:50:35.2215036Z ✔ [11/27] Built Batteries.Tactic.OpenPrivate (669ms)
+2026-11-30T03:50:36.0223397Z ✔ [12/27] Built Batteries.Tactic.OpenPrivate:c.o (809ms)
+2026-11-30T03:50:36.2221326Z ✔ [13/27] Built Cache.IO (987ms)
+2026-11-30T03:50:36.8224570Z ✔ [14/27] Built Cache.Hashing (571ms)
+2026-11-30T03:50:37.1222408Z ✔ [15/27] Built Cache.Hashing:c.o (355ms)
+2026-11-30T03:50:37.2223615Z ✔ [16/27] Built Cache.IO:c.o (945ms)
+2026-11-30T03:50:38.2233651Z ✔ [17/27] Built Cache.Requests (1.4s)
+2026-11-30T03:50:38.6237732Z ✔ [18/27] Built Cache.Marker (444ms)
+2026-11-30T03:50:38.7239667Z ✔ [19/27] Built Cache.Marker:c.o (78ms)
+2026-11-30T03:50:39.2245804Z ✔ [20/27] Built Cache.Query (553ms)
+2026-11-30T03:50:39.3246633Z ✔ [21/27] Built Cache.Query:c.o (184ms)
+2026-11-30T03:50:39.7251792Z ✔ [22/27] Built Cache.Warning (565ms)
+2026-11-30T03:50:39.9254950Z ✔ [23/27] Built Cache.Warning:c.o (164ms)
+2026-11-30T03:50:40.1255914Z ✔ [24/27] Built Cache.Requests:c.o (1.9s)
+2026-11-30T03:50:40.5261002Z ✔ [25/27] Built Cache.Main (819ms)
+2026-11-30T03:50:41.1267190Z ✔ [26/27] Built Cache.Main:c.o (576ms)
+2026-11-30T03:50:41.7287113Z ✔ [27/27] Built cache:exe (612ms)
+2026-11-30T03:50:43.6226672Z Current branch: HEAD
+2026-11-30T03:50:43.6227075Z Using cache from origin: (some leanprover-community/mathlib4)
+2026-11-30T03:50:43.6227819Z Attempting to download 8690 file(s) from leanprover-community/mathlib4 cache at https://lakecache.blob.core.windows.net/mathlib4-master
+2026-11-30T03:50:44.1131430Z 
+2026-11-30T03:50:44.2143710Z Downloaded: 1 file(s) [attempted 1/8690 = 0%, 67 KB/s], Decompressed: 0
+2026-11-30T03:50:44.3161915Z Downloaded: 46 file(s) [attempted 46/8690 = 0%, 347 KB/s], Decompressed: 16
+2026-11-30T03:50:44.4166004Z Downloaded: 131 file(s) [attempted 131/8690 = 1%, 1122 KB/s], Decompressed: 52
+2026-11-30T03:50:44.5214424Z Downloaded: 229 file(s) [attempted 229/8690 = 2%, 2246 KB/s], Decompressed: 52
+2026-11-30T03:50:44.6229242Z Downloaded: 335 file(s) [attempted 335/8690 = 3%, 968 KB/s], Decompressed: 106
+2026-11-30T03:50:44.7264750Z Downloaded: 449 file(s) [attempted 449/8690 = 5%, 253 KB/s], Decompressed: 106
+2026-11-30T03:50:44.8266131Z Downloaded: 555 file(s) [attempted 555/8690 = 6%, 114 KB/s], Decompressed: 106
+2026-11-30T03:50:44.9267608Z Downloaded: 673 file(s) [attempted 673/8690 = 7%, 1403 KB/s], Decompressed: 106
+2026-11-30T03:50:45.0389490Z Downloaded: 778 file(s) [attempted 778/8690 = 8%, 143 KB/s], Decompressed: 260
+2026-11-30T03:50:45.1534319Z Downloaded: 886 file(s) [attempted 886/8690 = 10%, 361 KB/s], Decompressed: 260
+2026-11-30T03:50:45.2554228Z Downloaded: 989 file(s) [attempted 989/8690 = 11%, 232 KB/s], Decompressed: 260
+2026-11-30T03:50:45.3571115Z Downloaded: 1055 file(s) [attempted 1055/8690 = 12%, 560 KB/s], Decompressed: 260
+2026-11-30T03:50:45.4654240Z Downloaded: 1157 file(s) [attempted 1157/8690 = 13%, 409 KB/s], Decompressed: 260
+2026-11-30T03:50:45.5632424Z Downloaded: 1262 file(s) [attempted 1262/8690 = 14%, 818 KB/s], Decompressed: 260
+2026-11-30T03:50:45.6658544Z Downloaded: 1388 file(s) [attempted 1388/8690 = 15%, 405 KB/s], Decompressed: 260
+2026-11-30T03:50:45.7672957Z Downloaded: 1497 file(s) [attempted 1497/8690 = 17%, 1066 KB/s], Decompressed: 260
+2026-11-30T03:50:45.8683535Z Downloaded: 1606 file(s) [attempted 1606/8690 = 18%, 254 KB/s], Decompressed: 260
+2026-11-30T03:50:45.9686310Z Downloaded: 1703 file(s) [attempted 1703/8690 = 19%, 1016 KB/s], Decompressed: 260
+2026-11-30T03:50:46.0694125Z Downloaded: 1819 file(s) [attempted 1819/8690 = 20%, 887 KB/s], Decompressed: 260
+2026-11-30T03:50:46.1738950Z Downloaded: 1928 file(s) [attempted 1928/8690 = 22%, 1469 KB/s], Decompressed: 260
+2026-11-30T03:50:46.2736093Z Downloaded: 2032 file(s) [attempted 2032/8690 = 23%, 408 KB/s], Decompressed: 260
+2026-11-30T03:50:46.3744519Z Downloaded: 2152 file(s) [attempted 2152/8690 = 24%, 369 KB/s], Decompressed: 260
+2026-11-30T03:50:46.4754485Z Downloaded: 2258 file(s) [attempted 2258/8690 = 25%, 1336 KB/s], Decompressed: 778
+2026-11-30T03:50:46.5760657Z Downloaded: 2374 file(s) [attempted 2374/8690 = 27%, 400 KB/s], Decompressed: 778
+2026-11-30T03:50:46.6795046Z Downloaded: 2483 file(s) [attempted 2483/8690 = 28%, 705 KB/s], Decompressed: 778
+2026-11-30T03:50:46.7794840Z Downloaded: 2600 file(s) [attempted 2600/8690 = 29%, 856 KB/s], Decompressed: 778
+2026-11-30T03:50:46.8787752Z Downloaded: 2707 file(s) [attempted 2707/8690 = 31%, 3570 KB/s], Decompressed: 778
+2026-11-30T03:50:46.9917409Z Downloaded: 2825 file(s) [attempted 2825/8690 = 32%, 1757 KB/s], Decompressed: 778
+2026-11-30T03:50:47.0886098Z Downloaded: 2931 file(s) [attempted 2931/8690 = 33%, 279 KB/s], Decompressed: 778
+2026-11-30T03:50:47.1944170Z Downloaded: 3042 file(s) [attempted 3042/8690 = 35%, 123 KB/s], Decompressed: 778
+2026-11-30T03:50:47.2935661Z Downloaded: 3164 file(s) [attempted 3164/8690 = 36%, 1535 KB/s], Decompressed: 778
+2026-11-30T03:50:47.3974622Z Downloaded: 3270 file(s) [attempted 3270/8690 = 37%, 846 KB/s], Decompressed: 778
+2026-11-30T03:50:47.4977328Z Downloaded: 3382 file(s) [attempted 3382/8690 = 38%, 763 KB/s], Decompressed: 778
+2026-11-30T03:50:47.6164148Z Downloaded: 3488 file(s) [attempted 3488/8690 = 40%, 1816 KB/s], Decompressed: 778
+2026-11-30T03:50:47.7217038Z Downloaded: 3550 file(s) [attempted 3550/8690 = 40%, 112 KB/s], Decompressed: 778
+2026-11-30T03:50:47.8239980Z Downloaded: 3655 file(s) [attempted 3655/8690 = 42%, 69 KB/s], Decompressed: 778
+2026-11-30T03:50:47.9237376Z Downloaded: 3761 file(s) [attempted 3761/8690 = 43%, 1167 KB/s], Decompressed: 778
+2026-11-30T03:50:48.0248424Z Downloaded: 3878 file(s) [attempted 3878/8690 = 44%, 514 KB/s], Decompressed: 778
+2026-11-30T03:50:48.1267317Z Downloaded: 3986 file(s) [attempted 3986/8690 = 45%, 86 KB/s], Decompressed: 778
+2026-11-30T03:50:48.2314526Z Downloaded: 4105 file(s) [attempted 4105/8690 = 47%, 348 KB/s], Decompressed: 778
+2026-11-30T03:50:48.3296949Z Downloaded: 4212 file(s) [attempted 4212/8690 = 48%, 2266 KB/s], Decompressed: 778
+2026-11-30T03:50:48.4320920Z Downloaded: 4327 file(s) [attempted 4327/8690 = 49%, 2811 KB/s], Decompressed: 778
+2026-11-30T03:50:48.5318600Z Downloaded: 4447 file(s) [attempted 4447/8690 = 51%, 188 KB/s], Decompressed: 778
+2026-11-30T03:50:48.6350091Z Downloaded: 4551 file(s) [attempted 4551/8690 = 52%, 423 KB/s], Decompressed: 778
+2026-11-30T03:50:48.7374783Z Downloaded: 4667 file(s) [attempted 4667/8690 = 53%, 309 KB/s], Decompressed: 778
+2026-11-30T03:50:48.8344593Z Downloaded: 4674 file(s) [attempted 4674/8690 = 53%, 3368 KB/s], Decompressed: 778
+2026-11-30T03:50:48.9363445Z Downloaded: 4763 file(s) [attempted 4763/8690 = 54%, 64 KB/s], Decompressed: 778
+2026-11-30T03:50:49.0364345Z Downloaded: 4838 file(s) [attempted 4838/8690 = 55%, 545 KB/s], Decompressed: 778
+2026-11-30T03:50:49.1378389Z Downloaded: 4931 file(s) [attempted 4931/8690 = 56%, 1323 KB/s], Decompressed: 778
+2026-11-30T03:50:49.2382242Z Downloaded: 5033 file(s) [attempted 5033/8690 = 57%, 1402 KB/s], Decompressed: 778
+2026-11-30T03:50:49.3434470Z Downloaded: 5144 file(s) [attempted 5144/8690 = 59%, 249 KB/s], Decompressed: 778
+2026-11-30T03:50:49.4436930Z Downloaded: 5259 file(s) [attempted 5259/8690 = 60%, 309 KB/s], Decompressed: 778
+2026-11-30T03:50:49.5465212Z Downloaded: 5363 file(s) [attempted 5363/8690 = 61%, 1636 KB/s], Decompressed: 778
+2026-11-30T03:50:49.6484258Z Downloaded: 5481 file(s) [attempted 5481/8690 = 63%, 328 KB/s], Decompressed: 778
+2026-11-30T03:50:49.7482065Z Downloaded: 5599 file(s) [attempted 5599/8690 = 64%, 1832 KB/s], Decompressed: 778
+2026-11-30T03:50:49.8481265Z Downloaded: 5705 file(s) [attempted 5705/8690 = 65%, 215 KB/s], Decompressed: 2205
+2026-11-30T03:50:49.9504830Z Downloaded: 5807 file(s) [attempted 5807/8690 = 66%, 1715 KB/s], Decompressed: 2205
+2026-11-30T03:50:50.0545908Z Downloaded: 5921 file(s) [attempted 5921/8690 = 68%, 619 KB/s], Decompressed: 2205
+2026-11-30T03:50:50.1574165Z Downloaded: 6025 file(s) [attempted 6025/8690 = 69%, 957 KB/s], Decompressed: 2205
+2026-11-30T03:50:50.2576763Z Downloaded: 6129 file(s) [attempted 6129/8690 = 70%, 766 KB/s], Decompressed: 2205
+2026-11-30T03:50:50.3615217Z Downloaded: 6245 file(s) [attempted 6245/8690 = 71%, 340 KB/s], Decompressed: 2205
+2026-11-30T03:50:50.4634703Z Downloaded: 6365 file(s) [attempted 6365/8690 = 73%, 8157 KB/s], Decompressed: 2205
+2026-11-30T03:50:50.5695840Z Downloaded: 6469 file(s) [attempted 6469/8690 = 74%, 185 KB/s], Decompressed: 2205
+2026-11-30T03:50:50.6792050Z Downloaded: 6575 file(s) [attempted 6575/8690 = 75%, 1117 KB/s], Decompressed: 2205
+2026-11-30T03:50:50.8454346Z Downloaded: 6689 file(s) [attempted 6689/8690 = 76%, 308 KB/s], Decompressed: 2205
+2026-11-30T03:50:50.9467628Z Downloaded: 6784 file(s) [attempted 6784/8690 = 78%, 333 KB/s], Decompressed: 2205
+2026-11-30T03:50:51.0546982Z Downloaded: 6855 file(s) [attempted 6855/8690 = 78%, 42 KB/s], Decompressed: 2205
+2026-11-30T03:50:51.1594269Z Downloaded: 6928 file(s) [attempted 6928/8690 = 79%, 2150 KB/s], Decompressed: 2205
+2026-11-30T03:50:51.2590318Z Downloaded: 7030 file(s) [attempted 7030/8690 = 80%, 405 KB/s], Decompressed: 2205
+2026-11-30T03:50:51.3609837Z Downloaded: 7147 file(s) [attempted 7147/8690 = 82%, 274 KB/s], Decompressed: 2205
+2026-11-30T03:50:51.4635164Z Downloaded: 7262 file(s) [attempted 7262/8690 = 83%, 3489 KB/s], Decompressed: 2205
+2026-11-30T03:50:51.5654447Z Downloaded: 7373 file(s) [attempted 7373/8690 = 84%, 600 KB/s], Decompressed: 2205
+2026-11-30T03:50:51.6644514Z Downloaded: 7482 file(s) [attempted 7482/8690 = 86%, 394 KB/s], Decompressed: 2205
+2026-11-30T03:50:51.7660346Z Downloaded: 7598 file(s) [attempted 7598/8690 = 87%, 419 KB/s], Decompressed: 2205
+2026-11-30T03:50:51.8652455Z Downloaded: 7702 file(s) [attempted 7702/8690 = 88%, 3310 KB/s], Decompressed: 2205
+2026-11-30T03:50:51.9660053Z Downloaded: 7816 file(s) [attempted 7816/8690 = 89%, 609 KB/s], Decompressed: 2205
+2026-11-30T03:50:52.0657373Z Downloaded: 7926 file(s) [attempted 7926/8690 = 91%, 434 KB/s], Decompressed: 2205
+2026-11-30T03:50:52.1657312Z Downloaded: 8039 file(s) [attempted 8039/8690 = 92%, 1096 KB/s], Decompressed: 2205
+2026-11-30T03:50:52.2661483Z Downloaded: 8152 file(s) [attempted 8152/8690 = 93%, 358 KB/s], Decompressed: 2205
+2026-11-30T03:50:52.3691071Z Downloaded: 8259 file(s) [attempted 8259/8690 = 95%, 1614 KB/s], Decompressed: 2205
+2026-11-30T03:50:52.4919488Z Downloaded: 8310 file(s) [attempted 8310/8690 = 95%, 579 KB/s], Decompressed: 2205
+2026-11-30T03:50:52.5934326Z Downloaded: 8403 file(s) [attempted 8403/8690 = 96%, 3349 KB/s], Decompressed: 2205
+2026-11-30T03:50:52.6984656Z Downloaded: 8515 file(s) [attempted 8515/8690 = 97%, 1763 KB/s], Decompressed: 2205
+2026-11-30T03:50:52.8082387Z Downloaded: 8638 file(s) [attempted 8638/8690 = 99%, 313 KB/s], Decompressed: 2205
+2026-11-30T03:50:52.8138997Z Downloaded: 8689 file(s) [attempted 8689/8690 = 99%, 335 KB/s], Decompressed: 2205
+2026-11-30T03:50:52.8139701Z Downloaded: 8690 file(s) [attempted 8690/8690 = 100%, 335 KB/s], Decompressed: 2205
+2026-11-30T03:51:18.7004085Z Decompressed 8690 file(s)
+2026-11-30T03:51:18.7004487Z Already decompressed 8690 file(s)
+2026-11-30T03:51:18.7672549Z ##[group]Run tools/check.sh "$FILE" verdict.json || true
+2026-11-30T03:51:18.7672807Z [36;1mtools/check.sh "$FILE" verdict.json || true[0m
+2026-11-30T03:51:18.7702757Z shell: /usr/bin/bash -e {0}
+2026-11-30T03:51:18.7702908Z env:
+2026-11-30T03:51:18.7703030Z   ELAN_HOME: /mnt/oma/elan
+2026-11-30T03:51:18.7703319Z   OMA_FC: /mnt/oma/fc
+2026-11-30T03:51:18.7703480Z   FILE: proofs/Erdos853.erdos_853.parts.i.R1.H1.lean
+2026-11-30T03:51:18.7703665Z ##[endgroup]
+2026-11-30T03:53:33.5873926Z ##[group]Run echo "4" > pr.txt
+2026-11-30T03:53:33.5874137Z [36;1mecho "4" > pr.txt[0m
+2026-11-30T03:53:33.5874396Z [36;1m[ -f verdict.json ] || echo '{"verdict":"fault","reason":"checker produced no verdict"}' > verdict.json[0m
+2026-11-30T03:53:33.5874780Z [36;1mpython3 -I -c 'import json;d=json.load(open("verdict.json"));print(d["verdict"], "-", d["reason"])'[0m
+2026-11-30T03:53:33.5957008Z shell: /usr/bin/bash -e {0}
+2026-11-30T03:53:33.5957180Z env:
+2026-11-30T03:53:33.5957303Z   ELAN_HOME: /mnt/oma/elan
+2026-11-30T03:53:33.5957438Z   OMA_FC: /mnt/oma/fc
+2026-11-30T03:53:33.5957571Z ##[endgroup]
+2026-11-30T03:53:33.6131539Z accepted - kernel accepted; axioms within propext, Classical.choice, Quot.sound
+2026-11-30T03:53:33.6222237Z ##[group]Run actions/upload-artifact@v4
+2026-11-30T03:53:33.6222408Z with:
+2026-11-30T03:53:33.6222524Z   name: verdict
+2026-11-30T03:53:33.6222654Z   path: verdict.json
+pr.txt
+
+2026-11-30T03:53:33.6222802Z   if-no-files-found: warn
+2026-11-30T03:53:33.6222943Z   compression-level: 6
+2026-11-30T03:53:33.6223071Z   overwrite: false
+2026-11-30T03:53:33.6223359Z   include-hidden-files: false
+2026-11-30T03:53:33.6223501Z env:
+2026-11-30T03:53:33.6223618Z   ELAN_HOME: /mnt/oma/elan
+2026-11-30T03:53:33.6223757Z   OMA_FC: /mnt/oma/fc
+2026-11-30T03:53:33.6223881Z ##[endgroup]
+2026-11-30T03:53:33.7429712Z (node:5535) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+2026-11-30T03:53:33.7430504Z (Use `node --trace-deprecation ...` to show where the warning was created)
+2026-11-30T03:53:33.7465453Z Multiple search paths detected. Calculating the least common ancestor of all paths
+2026-11-30T03:53:33.7467918Z The least common ancestor is /home/runner/work/open-math-agents/open-math-agents. This will be the root directory of the artifact
+2026-11-30T03:53:33.7468537Z With the provided path, there will be 2 files uploaded
+2026-11-30T03:53:33.7471170Z Artifact name is valid!
+2026-11-30T03:53:33.7471459Z Root directory input is valid!
+2026-11-30T03:53:34.1178331Z Beginning upload of artifact content to blob storage
+2026-11-30T03:53:34.1336981Z (node:5535) [DEP0169] DeprecationWarning: `url.parse()` behavior is not standardized and prone to errors that have security implications. Use the WHATWG URL API instead. CVEs are not issued for `url.parse()` vulnerabilities.
+2026-11-30T03:53:34.3381293Z Uploaded bytes 821
+2026-11-30T03:53:34.3947199Z Finished uploading artifact content to blob storage!
+2026-11-30T03:53:34.3947816Z SHA256 digest of uploaded artifact zip is bd7b3159cc727821cae9cbca0b66e0de7e6d9a2682194848f382e1ad20da3949
+2026-11-30T03:53:34.3948640Z Finalizing artifact upload
+2026-11-30T03:53:34.7711255Z Artifact verdict.zip successfully finalized. Artifact ID 15345389333
+2026-11-30T03:53:34.7711744Z Artifact verdict has been successfully uploaded! Final size is 821 bytes. Artifact ID is 15345389333
+2026-11-30T03:53:34.7717234Z Artifact download URL: https://github.com/tharunekam/open-math-agents/actions/runs/46349447897/artifacts/15345389333
+2026-11-30T03:53:34.7865249Z ##[group]Run python3 -I -c 'import json,sys; sys.exit(0 if json.load(open("verdict.json")).get("verdict") == "accepted" else 1)'
+2026-11-30T03:53:34.7866018Z [36;1mpython3 -I -c 'import json,sys; sys.exit(0 if json.load(open("verdict.json")).get("verdict") == "accepted" else 1)'[0m
+2026-11-30T03:53:34.7901933Z shell: /usr/bin/bash -e {0}
+2026-11-30T03:53:34.7902214Z env:
+2026-11-30T03:53:34.7902410Z   ELAN_HOME: /mnt/oma/elan
+2026-11-30T03:53:34.7902640Z   OMA_FC: /mnt/oma/fc
+2026-11-30T03:53:34.7902849Z ##[endgroup]
+2026-11-30T03:53:34.8164116Z Post job cleanup.
+2026-11-30T03:53:34.8800251Z [command]/usr/bin/git version
+2026-11-30T03:53:34.8832054Z git version 2.56.1
+2026-11-30T03:53:34.8854305Z Temporarily overriding HOME='/home/runner/work/_temp/ead1f93a-83b5-4b95-93c2-6f63166fbee3' before making global git config changes
+2026-11-30T03:53:34.8854748Z Adding repository directory to the temporary git global config as a safe directory
+2026-11-30T03:53:34.8858296Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/open-math-agents/open-math-agents
+2026-11-30T03:53:34.8892063Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-11-30T03:53:34.8920471Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-11-30T03:53:34.9220325Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-11-30T03:53:34.9245409Z http.https://github.com/.extraheader
+2026-11-30T03:53:34.9253812Z [command]/usr/bin/git config --local --unset-all http.https://github.com/.extraheader
+2026-11-30T03:53:34.9287938Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-11-30T03:53:34.9566326Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-11-30T03:53:34.9598248Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-11-30T03:53:35.0011080Z Cleaning up orphan processes
+2026-11-30T03:53:35.0332417Z ##[warning]Node.js 20 is deprecated. The following actions target Node.js 20 but are being forced to run on Node.js 24: actions/cache/restore@v4, actions/checkout@v4, actions/upload-artifact@v4. For more information see: https://github.blog/changelog/2025-09-19-deprecation-of-node-20-on-github-actions-runners/
