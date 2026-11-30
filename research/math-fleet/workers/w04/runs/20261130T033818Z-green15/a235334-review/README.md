@@ -8,6 +8,12 @@ The exact H1 in the pinned reduction is false at u=1, now verified by Lean 4.33.
 
 `A235334H1Counterexample.lean` proves `¬ OMA.R_oeis_a235334_R1.H1` for the exact pinned module. `H1-REFUTATION-VERIFIED.json` records the source digest, actual compiler exit 0, guard, axiom audit, pinned dependencies, run URL and independent scope review. The successful helper ran in a diagnostic job whose later Green14 computation failed; that later failure does not change this completed helper verdict. No catalog disproof submission or parent closure is claimed. Current-main source reconciliation is recorded separately in the verification manifest.
 
+## Further kernel-verified results
+
+- `A235334Normalization.lean` gives the exact quartic parameter with u>=2 from the parent hypotheses. The root-qualified guard, compiler exit 0 and three allowed axioms are recorded in `NORMALIZATION-VERIFIED.json`.
+- `A235334CorrectedReduction.lean` checks the corrected H1 domain u>=2, unchanged H2, and the exact conditional reduction to the original parent. The corrected pure source remains `corrected-reduction.lean`; `CORRECTED-REDUCTION-VERIFIED.json` binds the compiled guarded source and its real CI verdict.
+- These results establish the normalization and repair the conditional reduction. General corrected H1, H2 and the parent theorem still need proofs. No canonical reduction edit or disproof submission has been made.
+
 ## Ordinary proved results
 
 | File | Exact result |

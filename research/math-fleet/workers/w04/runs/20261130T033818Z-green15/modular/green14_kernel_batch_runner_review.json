@@ -1,0 +1,14 @@
+{
+  "runner_sha256": "188f01ef6bb19ba659912509235b7eab0a3ccc06b0395a94acc628c520f8b4e4",
+  "manifest_sha256": "2ae0a6a2f1c3faff9373d653b8ef078cb6508d5aedd63913979adcfc2e462f80",
+  "independent_operational_review": "pass, conditional on authenticated common-object provenance from the surrounding workflow",
+  "checks": [
+    "All 218 exact module files and pinned manifest verified on the actual full generated package, with 16 nonempty batches forming an exact partition of 215.",
+    "Tested axiom parsing against real raw Lean output for a single-line root type and a multiline real declaration; unexpected axioms, sorryAx, duplicate axiom reports, absent type print, or compiler error all stopped validation.",
+    "Tested stale object isolation and restoration with multiple real files, simulated compiler interruption, and partial staging on a nonregular input. Earlier originals were restored intact. Absolute/parent paths and misnamed sidecars were rejected.",
+    "Each cut guard is compiled in the same invocation/output as the exported object. A source-hashed run checks the exact proposed source plus its guard and covers every cut. Assembly rehashes all receipts, logs, objects and source pairs, checks exact coverage, then rebuilds Main in a clean object namespace and independently compiles a root-qualified import guard.",
+    "Receipt matching enforces the manifest, run head, run id, runner fingerprint and exact Common object file set. This binds workers to the same Common object, but authenticating how Common itself was created remains a responsibility of the enclosing trusted workflow.",
+    "The final result sets official_acceptance=false. A missing, failed or otherwise incomplete cut cannot produce the assembler success result through these checks."
+  ],
+  "authorization": "Mock and replay checks only. No new Lean run or GitHub mutation performed by this review."
+}

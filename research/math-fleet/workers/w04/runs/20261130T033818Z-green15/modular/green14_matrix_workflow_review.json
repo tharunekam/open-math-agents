@@ -1,0 +1,15 @@
+{
+  "workflow_sha256": "7860517c0d9ec668ca06c3dbb96ceb4deaf367d47df4340fdd6b3f190dee1e37",
+  "bytes": 16217,
+  "ready_for_controlled_launch": true,
+  "source_review": [
+    "YAML parsed as strings preserving on and two-digit artifact batch tags. All shell bodies parse with bash -n, use strict error propagation and retain both orchestrator pins, unchanged checker and trusted project import path.",
+    "The one historical dependency is artifact ID15350014270 within run46360528950 and own repository. ID-mode merge-multiple=true extracts its contents to the exact path foundation.py expects. Only the 218 pinned source files/manifest are read from that artifact.",
+    "Foundation builds a fresh, separately guarded Common object and uploads only source, manifest, actual Common namespace object parts, guard, receipt and two logs with hidden files included. Foundation consumers download from the current run by name and validate provenance/hash.",
+    "All 16 batch IDs and distinct 00..15 artifact tags are present, fail-fast disabled, maximum eight simultaneous jobs. Success is required by assemble dependency. Partial diagnostic artifacts do not make a failed job pass.",
+    "The unfiltered complete assembly downloads only current-run batch-* artifacts into separate batch-XX directories, exactly as the strict receipt reader expects. Main and the separate root-qualified guard run only after all 215 source/receipt/object/axiom checks. Result artifact name is distinct from batch filter.",
+    "Read-only contents/actions permissions, branch-restricted push and diagnostic cache key are unchanged. This is mathematical kernel verification, not an upstream acceptance job."
+  ],
+  "runner_sha256": "188f01ef6bb19ba659912509235b7eab0a3ccc06b0395a94acc628c520f8b4e4",
+  "foundation_sha256": "d283f2ef2c400204628d401e06ad5a5efa5c20a9e05374610c077ce2c5b00c9a"
+}

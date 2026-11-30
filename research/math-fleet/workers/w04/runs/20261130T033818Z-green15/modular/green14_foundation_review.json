@@ -1,0 +1,13 @@
+{
+  "foundation_sha256": "d283f2ef2c400204628d401e06ad5a5efa5c20a9e05374610c077ce2c5b00c9a",
+  "runner_sha256": "188f01ef6bb19ba659912509235b7eab0a3ccc06b0395a94acc628c520f8b4e4",
+  "source_manifest_sha256": "2ae0a6a2f1c3faff9373d653b8ef078cb6508d5aedd63913979adcfc2e462f80",
+  "scope": "Static and synthetic receipt validation, with no new Lean attestation.",
+  "checks": [
+    "Requires current GitHub run and head, verifies the runner digest before import, checks every source against full pinned manifest. Foundation build copies only those source bytes, explicitly clears the generated object namespace and does not copy any pilot binary.",
+    "Common is compiled from the pinned source augmented only by a root-qualified endpoint type guard and axiom prints for endpoint and replay soundness. A separate Lean process imports the new object, demanding the same type and both axiom reports. Source restoration and exact nonempty Common object fingerprints are checked.",
+    "Install revalidates identity, exact guarded source, import guard bytes, both independently audited compiler records/logs/axioms and compiled object inventory before copying sources and only the verified Common parts.",
+    "Independent synthetic tests exercised valid multi-line guard logs, denied run-ID mismatch, stale Cut082.olean, altered Common object, forbidden axiom in import log and modified import guard. Fresh namespace removal touched only the generated project object namespace."
+  ],
+  "workflow_requirement": "The outer trusted workflow must pin the helper, build outputs in its foundation job and use same-run artifact downloads for all batches and assembly. For immutable pilot provenance, select artifact ID15350014270 with merge-multiple true."
+}
