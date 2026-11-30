@@ -11,14 +11,6 @@
   },
   "events": [
     {
-      "at": "2026-11-30T04:17:03.415000Z",
-      "op": "release_target",
-      "revision": 128,
-      "run_id": "w09-resume-proof-1796010856475",
-      "target": "oeis-a060035.R1.H1",
-      "worker": "w09"
-    },
-    {
       "at": "2026-11-30T04:17:25.876000Z",
       "op": "heartbeat",
       "revision": 129,
@@ -809,9 +801,17 @@
       "run_id": "w05-root-catalog-33b0382d-1c69-4d72-8db3-041ac0ef4e2d",
       "target": null,
       "worker": "w05"
+    },
+    {
+      "at": "2026-11-30T05:28:14Z",
+      "op": "record",
+      "revision": 228,
+      "run_id": "w01-exact-finite-20261130T0520Z",
+      "target": "oeis-a350012.R1.H1",
+      "worker": "w01"
     }
   ],
-  "revision": 227,
+  "revision": 228,
   "schema_version": 1,
   "targets": {
     "Erdos1013.erdos_1013.parts.ii.R2.H1": {
@@ -1667,7 +1667,31 @@
         "worker_generation": 7
       },
       "publish_intent": null,
-      "record": null
+      "record": {
+        "evidence": {
+          "artifact": {
+            "head_sha": "c0c8f0a2e877655544f0a6e1ef127ce04f2746cd",
+            "kind": "exact_target_proof",
+            "path": "proofs/oeis-a350012.R1.H1.lean",
+            "proof_sha256": "90002f795d0a2740d3466c0b792f568350a00d061a20c5b6b7d8fa6d0846dca0",
+            "target_id": "oeis-a350012.R1.H1"
+          },
+          "independent_review": {
+            "proof_sha256": "90002f795d0a2740d3466c0b792f568350a00d061a20c5b6b7d8fa6d0846dca0",
+            "report_ref": "https://github.com/tharunekam/open-math-agents/blob/c0c8f0a2e877655544f0a6e1ef127ce04f2746cd/research/math-fleet/workers/w01/runs/20261130T0520Z/a350012/REVIEW.json",
+            "reviewer_id": "independent-finite-source-review",
+            "verdict": "pass"
+          },
+          "scope": "Exact finite H1 for positive n at most 200; no parent or new numerical-range claim",
+          "verification": {
+            "run_url": "https://github.com/tharunekam/open-math-agents/actions/runs/46359560392",
+            "status": "running"
+          }
+        },
+        "owner": "w01",
+        "stage": "research",
+        "updated_at": "2026-11-30T05:28:14Z"
+      }
     },
     "oeis-a350860.R1.H1": {
       "generation": 1,
@@ -1791,7 +1815,7 @@
       }
     }
   },
-  "updated_at": "2026-11-30T05:27:49Z",
+  "updated_at": "2026-11-30T05:28:14Z",
   "upstream_repository": "lefttosolve2/open-math-agents",
   "workers": {
     "w01": {
