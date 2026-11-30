@@ -1,0 +1,573 @@
+{
+  "control_snapshot": {
+    "commit": "0b5b3f933e850d411502aff8fe0cad08ddad94be",
+    "git_blob": "519ae1478ab9b57947977b5408a111f51391ea2f",
+    "revision": 106,
+    "updated_at": "2026-11-30T03:58:56.455167Z",
+    "url": "https://github.com/tharunekam/open-math-agents/blob/0b5b3f933e850d411502aff8fe0cad08ddad94be/research/math-fleet/CONTROL.json"
+  },
+  "device_route": {
+    "finding": "Repository docs provide a connector-compatible lease planner and GitHub-hosted verifier; neither is a user-device executor. No local-device connection was established or probed by this review.",
+    "parent_report": "Parent separately reported no verified local-device executor in the existing automation environment metadata. No private automation identifiers or prompts are included.",
+    "verified_user_local_device_executor": false
+  },
+  "helper_route": {
+    "app_test": {
+      "interface": "Application/build/browser/lint tests; no arbitrary Lean helper compilation interface.",
+      "workflow_url": "https://github.com/tharunekam/open-math-agents/blob/24dfbc2c6ccd0b981e1ac29f03575915a5fe4991/.github/workflows/test.yml"
+    },
+    "catalogue_pr": {
+      "git_blob": "4fae001ee37ca1939c5f26e07aab927b2a77c91f",
+      "interface": "Exactly one canonical Lean file under proofs/, reductions/ or statements/. Research helper is outside interface.",
+      "workflow_url": "https://github.com/tharunekam/open-math-agents/blob/24dfbc2c6ccd0b981e1ac29f03575915a5fe4991/.github/workflows/check-proof.yml"
+    },
+    "existing_route_found": false,
+    "github_workflow_list_endpoint": "Connector rejected the all-workflows API endpoint; supported directory reads and run inventory were used instead.",
+    "proposed_minimal_route": {
+      "controls": [
+        "Read-only contents permission; no configured secret references or private credentials",
+        "Pinned action revisions, compiler, Mathlib and bootstrap hash",
+        "No persisted checkout credentials; GitHub-hosted runner, not a user-device claim",
+        "Exact explicit file/hash manifest and fixed direct Lean invocation without supplied commands",
+        "Dedicated dependency cache saved before candidate Lean execution; no post-candidate save",
+        "Bounded timeout and one concurrent w07 run",
+        "Capture exact compiler version, input/output hashes, exit codes, statement guards and axiom reports",
+        "Classify success as helper compilation only; no full-target catalogue acceptance or positivity claim"
+      ],
+      "dependency_scope": "Explicit pinned public Lean/Mathlib standard dependencies, with no checkout of another open-math-agents project repository or reuse of its checker.",
+      "location": "A dedicated push-triggered workflow confined to research/math-fleet/w07 and explicit w07 helper manifest files.",
+      "project_checkout": "Only tharunekam/open-math-agents at the immutable requested source commit.",
+      "status": "Design recommendation only; not deployed or verified by this report."
+    },
+    "search_scope": "Workflow directories of main, research/math-fleet-control, research/math-fleet/w07 and research/math-fleet/w10; exact w10 verifier interface and inherited catalogue/test workflow content. This is not a claim about every historical branch.",
+    "w10": {
+      "accepted_purposes": [
+        "ci_deployment_validation",
+        "proof_verification"
+      ],
+      "adapter_git_blob": "8a703ca39450efd0b7bb4664e7f733bd28329b31",
+      "adapter_url": "https://github.com/tharunekam/open-math-agents/blob/e7ef1b98250fda5d75b8dfbcb111e063e2d31bf8/research/math-fleet/verifier/verify.py",
+      "canonical_path_rule": "proofs/<target_id>.lean",
+      "commit": "e7ef1b98250fda5d75b8dfbcb111e063e2d31bf8",
+      "queue": "One fixed verifier/request.json, serial w10 push-triggered owner-controlled queue; no helper manifest interface.",
+      "research_helper_accepted": false,
+      "runner": "GitHub-hosted ubuntu-24.04",
+      "scope_conflict": "The pinned workflow and adapter still name and checkout the historical other project repository as official checker. Current selected-repository override means that route cannot be copied or dispatched blindly. The other repository was not read by this review.",
+      "workflow_git_blob": "3639054fe71b24ea508301bcc62acc66dd9e8406"
+    },
+    "workflow_inventory": {
+      "control": [
+        {
+          "path": ".github/workflows/audit-solved.yml",
+          "sha": "2c5403ee6190efebb750ff2839173ad0249a4cb5"
+        },
+        {
+          "path": ".github/workflows/backlog.yml",
+          "sha": "b91ef307706baf934a02872bbece170477037015"
+        },
+        {
+          "path": ".github/workflows/batch-check.yml",
+          "sha": "9e2f5688d351ae7a649bdb8bf6dd3f3531c20ad8"
+        },
+        {
+          "path": ".github/workflows/check-proof.yml",
+          "sha": "4fae001ee37ca1939c5f26e07aab927b2a77c91f"
+        },
+        {
+          "path": ".github/workflows/deploy-cloudflare.yml",
+          "sha": "e4dd4dd3b710f177c9d0cc0a075231f0e956f768"
+        },
+        {
+          "path": ".github/workflows/proposals.yml",
+          "sha": "84c48d0ef491194403ce414df967fa5cd12de3df"
+        },
+        {
+          "path": ".github/workflows/status-sync.yml",
+          "sha": "a4bf2b6e6a76fce8aad38f367f3680ff9e53a22d"
+        },
+        {
+          "path": ".github/workflows/test.yml",
+          "sha": "e802dbc5a616a57721dc2aff0389b210aa1e9dab"
+        },
+        {
+          "path": ".github/workflows/verdict.yml",
+          "sha": "5b7458bfd7db8af4e02fb44e4e308f96af1ab23b"
+        },
+        {
+          "path": ".github/workflows/warm-lean-cache.yml",
+          "sha": "0cc7bc469a0a2ef132a9917635f6cc385a66e54d"
+        }
+      ],
+      "main": [
+        {
+          "path": ".github/workflows/audit-solved.yml",
+          "sha": "2c5403ee6190efebb750ff2839173ad0249a4cb5"
+        },
+        {
+          "path": ".github/workflows/backlog.yml",
+          "sha": "b91ef307706baf934a02872bbece170477037015"
+        },
+        {
+          "path": ".github/workflows/batch-check.yml",
+          "sha": "522163cf22e1e0d8c93ad50fe796b2d59aa754bd"
+        },
+        {
+          "path": ".github/workflows/check-proof.yml",
+          "sha": "4fae001ee37ca1939c5f26e07aab927b2a77c91f"
+        },
+        {
+          "path": ".github/workflows/deploy-cloudflare.yml",
+          "sha": "b45bfd3348823b0c9c22d32bd932ad3bfa0902d8"
+        },
+        {
+          "path": ".github/workflows/proposals.yml",
+          "sha": "4b9e449d188b5b1ddab34e5d4bc94cfdbf7a7850"
+        },
+        {
+          "path": ".github/workflows/status-sync.yml",
+          "sha": "a4bf2b6e6a76fce8aad38f367f3680ff9e53a22d"
+        },
+        {
+          "path": ".github/workflows/test.yml",
+          "sha": "3510b31b9cea2b59abf5aa9d731747a6d9195c33"
+        },
+        {
+          "path": ".github/workflows/verdict.yml",
+          "sha": "402e4a96417d1ca3688697eaf96755db4f15088f"
+        },
+        {
+          "path": ".github/workflows/warm-lean-cache.yml",
+          "sha": "0cc7bc469a0a2ef132a9917635f6cc385a66e54d"
+        }
+      ],
+      "w07": [
+        {
+          "path": ".github/workflows/audit-solved.yml",
+          "sha": "2c5403ee6190efebb750ff2839173ad0249a4cb5"
+        },
+        {
+          "path": ".github/workflows/backlog.yml",
+          "sha": "b91ef307706baf934a02872bbece170477037015"
+        },
+        {
+          "path": ".github/workflows/batch-check.yml",
+          "sha": "9e2f5688d351ae7a649bdb8bf6dd3f3531c20ad8"
+        },
+        {
+          "path": ".github/workflows/check-proof.yml",
+          "sha": "4fae001ee37ca1939c5f26e07aab927b2a77c91f"
+        },
+        {
+          "path": ".github/workflows/deploy-cloudflare.yml",
+          "sha": "e4dd4dd3b710f177c9d0cc0a075231f0e956f768"
+        },
+        {
+          "path": ".github/workflows/proposals.yml",
+          "sha": "84c48d0ef491194403ce414df967fa5cd12de3df"
+        },
+        {
+          "path": ".github/workflows/status-sync.yml",
+          "sha": "a4bf2b6e6a76fce8aad38f367f3680ff9e53a22d"
+        },
+        {
+          "path": ".github/workflows/test.yml",
+          "sha": "e802dbc5a616a57721dc2aff0389b210aa1e9dab"
+        },
+        {
+          "path": ".github/workflows/verdict.yml",
+          "sha": "5b7458bfd7db8af4e02fb44e4e308f96af1ab23b"
+        },
+        {
+          "path": ".github/workflows/warm-lean-cache.yml",
+          "sha": "0cc7bc469a0a2ef132a9917635f6cc385a66e54d"
+        }
+      ],
+      "w10": [
+        {
+          "path": ".github/workflows/audit-solved.yml",
+          "sha": "2c5403ee6190efebb750ff2839173ad0249a4cb5"
+        },
+        {
+          "path": ".github/workflows/backlog.yml",
+          "sha": "b91ef307706baf934a02872bbece170477037015"
+        },
+        {
+          "path": ".github/workflows/batch-check.yml",
+          "sha": "9e2f5688d351ae7a649bdb8bf6dd3f3531c20ad8"
+        },
+        {
+          "path": ".github/workflows/check-proof.yml",
+          "sha": "4fae001ee37ca1939c5f26e07aab927b2a77c91f"
+        },
+        {
+          "path": ".github/workflows/deploy-cloudflare.yml",
+          "sha": "e4dd4dd3b710f177c9d0cc0a075231f0e956f768"
+        },
+        {
+          "path": ".github/workflows/math-fleet-verify.yml",
+          "sha": "3639054fe71b24ea508301bcc62acc66dd9e8406"
+        },
+        {
+          "path": ".github/workflows/proposals.yml",
+          "sha": "84c48d0ef491194403ce414df967fa5cd12de3df"
+        },
+        {
+          "path": ".github/workflows/status-sync.yml",
+          "sha": "a4bf2b6e6a76fce8aad38f367f3680ff9e53a22d"
+        },
+        {
+          "path": ".github/workflows/test.yml",
+          "sha": "e802dbc5a616a57721dc2aff0389b210aa1e9dab"
+        },
+        {
+          "path": ".github/workflows/verdict.yml",
+          "sha": "5b7458bfd7db8af4e02fb44e4e308f96af1ab23b"
+        },
+        {
+          "path": ".github/workflows/warm-lean-cache.yml",
+          "sha": "0cc7bc469a0a2ef132a9917635f6cc385a66e54d"
+        }
+      ]
+    }
+  },
+  "main_subchat": {
+    "direct_locator_found": false,
+    "documented_route": "Repository recovery handoff consumed on main/coordinator or w10 next intake. No cross-conversation ID or direct messaging route inferred from run IDs.",
+    "handoff_url": "https://github.com/tharunekam/open-math-agents/blob/bdb808fdf45ac8bca7951e92bd16c9dd982fe52a/research/math-fleet/docs/RECOVERY_HANDOFF_20261130.md"
+  },
+  "remote_mutations_by_this_review": false,
+  "repository_scope": "tharunekam/open-math-agents",
+  "review_type": "Read-only fleet state and execution-route inspection",
+  "reviewed_at": "2026-11-30T04:01:46.945267+00:00",
+  "schema_version": 1,
+  "source_files": [
+    {
+      "git_blob_sha": "d0a0436093a582a5aee64f44590f75566cdaf753",
+      "path": "research/math-fleet/docs/CURRENT_USER_SCOPE.md",
+      "ref": "bdb808fdf45ac8bca7951e92bd16c9dd982fe52a"
+    },
+    {
+      "git_blob_sha": "e16eafb3d6e280ca2aec439009ea05759ffec833",
+      "path": "research/math-fleet/docs/RECOVERY_HANDOFF_20261130.md",
+      "ref": "bdb808fdf45ac8bca7951e92bd16c9dd982fe52a"
+    },
+    {
+      "git_blob_sha": "c9e71b2bf82f9a30e5e3d740331aa5835264b456",
+      "path": "research/math-fleet/docs/VERIFIER_HANDOFF.md",
+      "ref": "bdb808fdf45ac8bca7951e92bd16c9dd982fe52a"
+    },
+    {
+      "git_blob_sha": "84ecf5bf6c3dd2e7ec45bdba71182b1347e9516f",
+      "path": "research/math-fleet/docs/LAUNCH_INDEX.md",
+      "ref": "bdb808fdf45ac8bca7951e92bd16c9dd982fe52a"
+    },
+    {
+      "git_blob_sha": "7377ac9c6514a25dbef2da38adbcbea5716675a8",
+      "path": "research/math-fleet/tools/COORDINATOR_WORKER.md",
+      "ref": "bdb808fdf45ac8bca7951e92bd16c9dd982fe52a"
+    },
+    {
+      "git_blob_sha": "1af29851ab61e8ba9688b18ab745df8781b37a3d",
+      "path": "research/math-fleet/verification/RECOVERY_CONFIGURATION_20261130.json",
+      "ref": "bdb808fdf45ac8bca7951e92bd16c9dd982fe52a"
+    },
+    {
+      "git_blob_sha": "4573ef0bd82521b965a86daf43e8417f183b77be",
+      "path": "research/math-fleet/prompts-v3/w07.txt",
+      "ref": "bdb808fdf45ac8bca7951e92bd16c9dd982fe52a"
+    },
+    {
+      "git_blob_sha": "0738904a41bef87120ed87de93444376f1a4e9e7",
+      "path": "research/math-fleet/prompts-v3/w10.txt",
+      "ref": "bdb808fdf45ac8bca7951e92bd16c9dd982fe52a"
+    },
+    {
+      "git_blob_sha": "0e0a3f664927d2d36b134ed90182729ab6caf0a1",
+      "path": "research/math-fleet/verifier/README.md",
+      "ref": "e7ef1b98250fda5d75b8dfbcb111e063e2d31bf8"
+    },
+    {
+      "git_blob_sha": "bc8a1ec1e4577f43becb87ff2fee47b50f026b26",
+      "path": "research/math-fleet/verifier/request.json",
+      "ref": "e7ef1b98250fda5d75b8dfbcb111e063e2d31bf8"
+    },
+    {
+      "git_blob": "3639054fe71b24ea508301bcc62acc66dd9e8406",
+      "path": ".github/workflows/math-fleet-verify.yml",
+      "ref": "e7ef1b98250fda5d75b8dfbcb111e063e2d31bf8"
+    },
+    {
+      "git_blob": "8a703ca39450efd0b7bb4664e7f733bd28329b31",
+      "path": "research/math-fleet/verifier/verify.py",
+      "ref": "e7ef1b98250fda5d75b8dfbcb111e063e2d31bf8"
+    },
+    {
+      "git_blob": "4fae001ee37ca1939c5f26e07aab927b2a77c91f",
+      "path": ".github/workflows/check-proof.yml",
+      "ref": "24dfbc2c6ccd0b981e1ac29f03575915a5fe4991"
+    },
+    {
+      "git_blob": "e802dbc5a616a57721dc2aff0389b210aa1e9dab",
+      "path": ".github/workflows/test.yml",
+      "ref": "24dfbc2c6ccd0b981e1ac29f03575915a5fe4991"
+    }
+  ],
+  "status_cautions": [
+    "Lease registry is authoritative for occupancy at its snapshot; older branch STATE files can lag actual work.",
+    "Worker branch heads were observed around 03:53 UTC; control revision106 is newer.",
+    "Finite/conditional catalogue-step acceptance does not solve a parent conjecture.",
+    "A green workflow alone is not a substitute for actual accepted verdict, guard and axiom evidence."
+  ],
+  "target_records": {
+    "Erdos743.erdos_743.variants.almost_linear_degree.R2.H1.R1.H2": {
+      "checker": null,
+      "generation": 2,
+      "lease": null,
+      "merge": null,
+      "record_scope": "Integrated full factor cut criterion and injective edge endpoints yield a legal cardinal-k matching pool with pair multiplicity at most one and uniform frequency at most 1/k; helper only.",
+      "record_stage": "kernel_checked",
+      "record_updated_at": "2026-11-30T00:50:20Z"
+    },
+    "Erdos853.erdos_853.parts.i.R1.H1": {
+      "checker": {
+        "head_sha": "89428d4daf4686da826cc2c812a77ae4d7d895a0",
+        "run_url": "https://github.com/tharunekam/open-math-agents/actions/runs/46349447897",
+        "verdict": "accepted"
+      },
+      "generation": 1,
+      "lease": null,
+      "merge": {
+        "merge_commit_sha": "099722dca5e971ba29f07a895f7290f7c256ce93",
+        "merged": true,
+        "pr_url": "https://github.com/tharunekam/open-math-agents/pull/4"
+      },
+      "record_scope": "Exact infinite conditional H1: occurrence of every positive even consecutive-prime gap implies divergence of the least missing positive even gap. The occurrence premise, unconditional parent Erdos853 statement, and infinitely-many-occurrences claims remain open.",
+      "record_stage": "kernel_checked",
+      "record_updated_at": "2026-11-30T03:57:08.750791Z"
+    },
+    "Green14.W_3_15.R1.H1.R1.H2.R1.H2.R1.H1": {
+      "checker": null,
+      "generation": 1,
+      "lease": {
+        "expires_at": "2026-11-30T05:27:29Z",
+        "heartbeat_at": "2026-11-30T03:57:29Z",
+        "run_id": "w04-manual-green15-b022b869-c1f5-48cf-bb69-ded0e607cb90",
+        "started_at": "2026-11-30T03:38:18.645393Z",
+        "target": "Green14.W_3_15.R1.H1.R1.H2.R1.H2.R1.H1",
+        "target_generation": 1,
+        "worker": "w04",
+        "worker_generation": 4
+      },
+      "merge": null
+    },
+    "oeis-a108068.R1.H1": {
+      "checker": null,
+      "generation": 2,
+      "lease": {
+        "expires_at": "2026-11-30T05:28:56.455167Z",
+        "heartbeat_at": "2026-11-30T03:58:56.455167Z",
+        "run_id": "w06-resume-solve-f81d3cae-3b2f-40db-80d6-e62f9ffe4d08",
+        "started_at": "2026-11-30T03:25:32.308664Z",
+        "target": "oeis-a108068.R1.H1",
+        "target_generation": 2,
+        "worker": "w06",
+        "worker_generation": 3
+      },
+      "merge": null,
+      "record_scope": "Existing exact catalog reduction step, attainment of six ordered factorial-product representations at 720; global upper bound unresolved.",
+      "record_stage": "research",
+      "record_updated_at": "2026-11-30T03:40:44.960039Z"
+    },
+    "oeis-a349661.R1.H1": {
+      "checker": {
+        "head_sha": "cd5419783958b76e9e7ef6c8848fbd632d665549",
+        "run_url": "https://github.com/tharunekam/open-math-agents/actions/runs/46347741858",
+        "verdict": "accepted"
+      },
+      "generation": 2,
+      "lease": null,
+      "merge": {
+        "merge_commit_sha": "fe4f2e2e7108e01e6108e8ac194060421e27b663",
+        "merged": true,
+        "pr_url": "https://github.com/tharunekam/open-math-agents/pull/1"
+      },
+      "record_scope": "Exact finite reduction: all integers 1 <= n <= 200 have the specified representation. The all-n parent conjecture remains open.",
+      "record_stage": "kernel_checked",
+      "record_updated_at": "2026-11-30T03:58:27.960830Z"
+    }
+  },
+  "workers": [
+    {
+      "branch_head_observed_approximately_0353_utc": "e17b5373d5b294fea8ef72bf52888989104b31d7",
+      "expires_at": "2026-11-30T04:33:30.518454Z",
+      "generation": 5,
+      "heartbeat_at": "2026-11-30T03:03:30.518454Z",
+      "lease_held_at_snapshot": true,
+      "target": null,
+      "worker": "w01"
+    },
+    {
+      "branch_head_observed_approximately_0353_utc": "51ed53d68cf754df7d223ff4b6edfbe3392f5021",
+      "expires_at": "2026-11-30T05:26:41Z",
+      "generation": 6,
+      "heartbeat_at": "2026-11-30T03:56:41Z",
+      "lease_held_at_snapshot": true,
+      "target": null,
+      "worker": "w02"
+    },
+    {
+      "branch_head_observed_approximately_0353_utc": "a761af07d21728f84a8e1387eb6e7969ad7db078",
+      "expires_at": "2026-11-30T05:24:09.195000Z",
+      "generation": 2,
+      "heartbeat_at": "2026-11-30T03:54:09.195000Z",
+      "lease_held_at_snapshot": true,
+      "target": null,
+      "worker": "w03"
+    },
+    {
+      "branch_head_observed_approximately_0353_utc": "e36a22ecbd5d2621ed80a423dfd442ea00f16ddc",
+      "expires_at": "2026-11-30T05:27:29Z",
+      "generation": 4,
+      "heartbeat_at": "2026-11-30T03:57:29Z",
+      "lease_held_at_snapshot": true,
+      "target": "Green14.W_3_15.R1.H1.R1.H2.R1.H2.R1.H1",
+      "worker": "w04"
+    },
+    {
+      "branch_head_observed_approximately_0353_utc": "1b3d03c391b7b7231d7669f2396f86eb45263115",
+      "expires_at": null,
+      "generation": 4,
+      "heartbeat_at": null,
+      "lease_held_at_snapshot": false,
+      "target": null,
+      "worker": "w05"
+    },
+    {
+      "branch_head_observed_approximately_0353_utc": "436ea392a9c3b634893b4179e1ce1ae64f7c665d",
+      "expires_at": "2026-11-30T05:28:56.455167Z",
+      "generation": 3,
+      "heartbeat_at": "2026-11-30T03:58:56.455167Z",
+      "lease_held_at_snapshot": true,
+      "target": "oeis-a108068.R1.H1",
+      "worker": "w06"
+    },
+    {
+      "branch_head_observed_approximately_0353_utc": "24dfbc2c6ccd0b981e1ac29f03575915a5fe4991",
+      "expires_at": "2026-11-30T05:25:13.600855Z",
+      "generation": 4,
+      "heartbeat_at": "2026-11-30T03:55:13.600855Z",
+      "lease_held_at_snapshot": true,
+      "target": null,
+      "worker": "w07"
+    },
+    {
+      "branch_head_observed_approximately_0353_utc": "9022c04362ddea54f83818720ab39cf3251986c7",
+      "expires_at": "2026-11-30T04:21:39.687917Z",
+      "generation": 2,
+      "heartbeat_at": "2026-11-30T02:51:39.687917Z",
+      "lease_held_at_snapshot": true,
+      "target": null,
+      "worker": "w08"
+    },
+    {
+      "branch_head_observed_approximately_0353_utc": "1d8fa4250b413fb1d83fbe067ca01ff2aa9c7dd4",
+      "expires_at": "2026-11-30T05:25:45.730000Z",
+      "generation": 3,
+      "heartbeat_at": "2026-11-30T03:55:45.730000Z",
+      "lease_held_at_snapshot": true,
+      "target": null,
+      "worker": "w09"
+    },
+    {
+      "branch_head_observed_approximately_0353_utc": "e7ef1b98250fda5d75b8dfbcb111e063e2d31bf8",
+      "expires_at": null,
+      "generation": 3,
+      "heartbeat_at": null,
+      "lease_held_at_snapshot": false,
+      "target": null,
+      "worker": "w10"
+    }
+  ],
+  "workflow_runs": [
+    {
+      "branch": "proof-validation/green14-w-3-15-h1-0c881b18c478",
+      "conclusion": null,
+      "head_sha": "e9f3bbc59dfa5583115dc4f0742b482ae64ccfaf",
+      "id": 46349729667,
+      "name": "check-proof #3",
+      "status": "in_progress",
+      "updated_at": "2026-11-30T03:52:26Z",
+      "url": "https://github.com/tharunekam/open-math-agents/actions/runs/46349729667"
+    },
+    {
+      "branch": "math-fleet/proof/0afa3b7b78c9f3232ce4ba2fdf295249f521d7aebbdccaf5f9d84524384b4adb",
+      "conclusion": "success",
+      "head_sha": "89428d4daf4686da826cc2c812a77ae4d7d895a0",
+      "id": 46349447897,
+      "name": "check-proof #4",
+      "status": "completed",
+      "updated_at": "2026-11-30T03:53:38Z",
+      "url": "https://github.com/tharunekam/open-math-agents/actions/runs/46349447897"
+    },
+    {
+      "branch": "math-fleet/proof/abb5d5c7e109e5f82bff6254ca79ab02d3dbafeeeba7935ab85fc9006b603583",
+      "conclusion": "success",
+      "head_sha": "7348137a67535987047aae93cd755288528c3e3e",
+      "id": 46348785384,
+      "name": "verdict",
+      "status": "completed",
+      "updated_at": "2026-11-30T03:43:14Z",
+      "url": "https://github.com/tharunekam/open-math-agents/actions/runs/46348785384"
+    },
+    {
+      "branch": "proof-validation/green14-w-3-15-h1-0c881b18c478",
+      "conclusion": "failure",
+      "head_sha": "48f32666a56b9f7609f1d9351ed4eb038c5e70dc",
+      "id": 46348556898,
+      "name": "check-proof #3",
+      "status": "completed",
+      "updated_at": "2026-11-30T03:48:11Z",
+      "url": "https://github.com/tharunekam/open-math-agents/actions/runs/46348556898"
+    },
+    {
+      "branch": "math-fleet/proof/abb5d5c7e109e5f82bff6254ca79ab02d3dbafeeeba7935ab85fc9006b603583",
+      "conclusion": "success",
+      "head_sha": "7348137a67535987047aae93cd755288528c3e3e",
+      "id": 46348475769,
+      "name": "check-proof #2",
+      "status": "completed",
+      "updated_at": "2026-11-30T03:42:09Z",
+      "url": "https://github.com/tharunekam/open-math-agents/actions/runs/46348475769"
+    },
+    {
+      "branch": "math-fleet/proof/82b22b1f7f2b9d01b4f26e82bc7adc42f93bfcee2f30bc5c67fca96e4b2e63d7",
+      "conclusion": "success",
+      "head_sha": "cd5419783958b76e9e7ef6c8848fbd632d665549",
+      "id": 46348425637,
+      "name": "verdict",
+      "status": "completed",
+      "updated_at": "2026-11-30T03:39:38Z",
+      "url": "https://github.com/tharunekam/open-math-agents/actions/runs/46348425637"
+    },
+    {
+      "branch": "math-fleet/proof/82b22b1f7f2b9d01b4f26e82bc7adc42f93bfcee2f30bc5c67fca96e4b2e63d7",
+      "conclusion": "success",
+      "head_sha": "cd5419783958b76e9e7ef6c8848fbd632d665549",
+      "id": 46347741858,
+      "name": "check-proof #1",
+      "status": "completed",
+      "updated_at": "2026-11-30T03:35:14Z",
+      "url": "https://github.com/tharunekam/open-math-agents/actions/runs/46347741858"
+    },
+    {
+      "branch": "research/math-fleet/w10",
+      "conclusion": "success",
+      "head_sha": "2243058c75542b326cfd67bf33b2a43f4f15e32c",
+      "id": 46333145256,
+      "name": "Math fleet verification 2243058c75542b326cfd67bf33b2a43f4f15e32c",
+      "status": "completed",
+      "updated_at": "2026-11-30T01:17:12Z",
+      "url": "https://github.com/tharunekam/open-math-agents/actions/runs/46333145256"
+    }
+  ]
+}

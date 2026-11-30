@@ -1,0 +1,25 @@
+{
+  "schema_version": 1,
+  "repository": "tharunekam/open-math-agents",
+  "branch": "research/math-fleet/w07",
+  "purpose": "Run the exact reviewed A086811 research bundle on the user device when an existing permitted pinned runtime is connected.",
+  "requested_by": "Current user instruction",
+  "manifest_path": "research/math-fleet/workers/w07/verification/verification_manifest.json",
+  "manifest_sha256": "424cd2a61c5c124d64fe2d58b37724562bcc7d310b282eef90a8d4b5272a6491",
+  "runner_path": "research/math-fleet/workers/w07/verification/verify_lean.py",
+  "runner_sha256": "8b5de84c800ef551d81c202d2e7d7f6bdf93421ad04442f1163613ae41f61ddf",
+  "device_status": "pending_verified_connection_and_runtime",
+  "device_run_observed": false,
+  "scheduled_environment_metadata": "Does not establish a connected local device or past execution location.",
+  "instructions": [
+    "Use only a documented connected project runtime; do not inspect unrelated device folders or repositories.",
+    "Use the pre-existing native Lean4.33.1 runtime and exact Mathlib pin recorded in the manifest.",
+    "Run --validate-only, then --check-environment, then the README verification command with a new evidence directory.",
+    "The device runner performs no install, fetch, upload, Git mutation, or environment dump.",
+    "Keep raw local output on the device. Return only the generated redacted verification.json and compiler/axiom logs.",
+    "A local result is not observed until its compiler exit code, source identities, guards, and axiom reports have been read.",
+    "If no permitted connected runtime is available, record that capability boundary and continue the hosted research check and mathematical work."
+  ],
+  "official_checker_run": false,
+  "parent_target_closed": false
+}

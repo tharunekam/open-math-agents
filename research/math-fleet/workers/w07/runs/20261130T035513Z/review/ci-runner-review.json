@@ -1,0 +1,152 @@
+{
+  "checks": [
+    {
+      "case": "valid_exact_bundle",
+      "declaration_count": 33,
+      "exit_code": 0,
+      "lean_run": false,
+      "status": "bundle_validated"
+    },
+    {
+      "case": "changed_source_hash",
+      "exit_code": 11,
+      "status": "source_changed"
+    },
+    {
+      "case": "source_symlink_rejected",
+      "exit_code": 2,
+      "status": "invalid_bundle"
+    },
+    {
+      "case": "incomplete_declaration_audit_rejected",
+      "exit_code": 2,
+      "status": "invalid_bundle"
+    },
+    {
+      "case": "malformed_root_fails_without_private_traceback",
+      "exit_code": 70,
+      "status": "io_failure"
+    },
+    {
+      "case": "existing_exclusive_runtime_lock_respected",
+      "exit_code": 75,
+      "lean_run": false,
+      "status": "runtime_busy"
+    }
+  ],
+  "exact_files": [
+    {
+      "bytes": 2529,
+      "path": "ci/bootstrap_mathlib.sh",
+      "sha256": "9ed880c43c134881ea1d54a5bab6002d22d9e45209076c2c34f76afba6d1e9e7"
+    },
+    {
+      "bytes": 5148,
+      "path": "ci/w07-research-lean.yml",
+      "sha256": "b25d52aa9e76b02b1bd17a5ff9ccc6b9387b217144f23e86b7bd5dd7982a2041"
+    },
+    {
+      "bytes": 24258,
+      "path": "lean/verify_lean.py",
+      "sha256": "8b5de84c800ef551d81c202d2e7d7f6bdf93421ad04442f1163613ae41f61ddf"
+    },
+    {
+      "bytes": 5699,
+      "path": "lean/verification_manifest.json",
+      "sha256": "424cd2a61c5c124d64fe2d58b37724562bcc7d310b282eef90a8d4b5272a6491"
+    },
+    {
+      "bytes": 5303,
+      "path": "lean/ParityPairing.lean",
+      "sha256": "d3b204b9b6fe8c2dc2cc8b9c8ccea470d82c4c7bae80817f85807fbdce956442"
+    },
+    {
+      "bytes": 5661,
+      "path": "lean/PartitionAlgebra.lean",
+      "sha256": "09fc91f667712ca8798f4b1e64404c7da7a1882c928c60c8964bd991a8db16cd"
+    },
+    {
+      "bytes": 3732,
+      "path": "lean/WeightedNormalization.lean",
+      "sha256": "a1a9319537b1bebf599d01465e96e6bfbe1a38dcd12e9f8a6858a7e4b84be157"
+    },
+    {
+      "bytes": 3745,
+      "path": "lean/CyclotomicBridge.lean",
+      "sha256": "cf92732e34111470ae3b5832874bbf69f66c186f4563db1d34bc6579680f3ee8"
+    },
+    {
+      "bytes": 4357,
+      "path": "lean/DeclarationGuards.lean",
+      "sha256": "a07b8c6d2c252c66ba429f0693429686605c1586868eb71cbb87f40d5225e149"
+    }
+  ],
+  "limits": [
+    "No native Lean compilation, bootstrap download or GitHub execution was performed by this reviewer.",
+    "This is a reviewed fixed public research bundle, not an adversarial arbitrary-code sandbox. Standard GitHub job/service authentication still exists; no private credentials are explicitly injected.",
+    "Source revisions, compiler self-identification and selected build-file hashes are checked; cached build provenance is not cryptographically attested.",
+    "The runner can be used with an explicitly supplied existing runtime, but no live user-device executor has been discovered or connected.",
+    "Positive ordinary mathematical review does not establish native Lean elaboration or an official catalogue verdict."
+  ],
+  "live_bundle_unchanged_by_tests": true,
+  "mathematical_bridge_review": {
+    "path": "cyclotomic-bridge-review.json",
+    "result": "Exact formula match and ordinary algebra pass; kernel compatibility unverified.",
+    "sha256": "d99ae3cb4dfd54a24a1141ab433cb4a4766b707079b62c4758685e13407d1fea",
+    "source_sha256": "cf92732e34111470ae3b5832874bbf69f66c186f4563db1d34bc6579680f3ee8"
+  },
+  "publication_mapping": {
+    "ci/bootstrap_mathlib.sh": "research/math-fleet/workers/w07/verification/bootstrap_mathlib.sh",
+    "ci/w07-research-lean.yml": ".github/workflows/w07-research-lean.yml",
+    "lean/*": "Only the seven explicitly listed manifest, runner and Lean source files under research/math-fleet/workers/w07/verification/"
+  },
+  "remote_mutations_by_this_review": false,
+  "repository_scope": "tharunekam/open-math-agents",
+  "resolved_review_findings": [
+    "Captured setup/validation failures in separate evidence logs.",
+    "Validated exact native compiler and dependency graph before trusted cache save.",
+    "Uploaded nested module/axiom logs and exposed only a fixed curated diagnostic list.",
+    "Preserved the runner requirement that its evidence directory be new.",
+    "Added a literal single-thread setting inside sanitized subprocess environments.",
+    "Replaced malformed-input exception tracebacks with safe failure results."
+  ],
+  "review_type": "Independent static workflow/bootstrap/runner review with bounded local fail-closed interface checks",
+  "reviewed_at": "2026-11-30T04:12:15.016851+00:00",
+  "runner_findings": {
+    "axioms": "After module and root-qualified guard compilation, every named declaration must have exactly one recognized actual axiom report using only propext, Classical.choice and Quot.sound.",
+    "classification": "Successful execution is kernel_checked_helpers with official_checker_run=false. Neither the all-index integrality theorem nor catalogue conjunction nor positivity is claimed.",
+    "compiler": "Native existing Lean 4.33.1 with exact commit819816b2e0a3bf405af45ae5c7af2491d8f5bee6 and core imports; no Elan/Lake invocation by the runner.",
+    "dependencies": "Pinned Mathlib checkout is checked first for exact HEAD and tracked cleanliness, then its own manifest supplies the complete required public dependency graph. Every required checkout is checked; unrelated enclosing-project dependencies are ignored and never imported or listed in evidence.",
+    "fixed_bundle": "Five fixed module names/import lists, exact SHA256 identities, no source symlinks/path escapes, and all 33 named declarations enumerated for axiom reports.",
+    "import_path": "Only fresh copied helper build outputs, available compiled imports from the pinned dependency graph, and native core imports are used. Native library paths point to those supplied toolchain/package library directories. No fallback build or fetch is attempted.",
+    "missing_optional_tool_imports": "Absent compiled directories are recorded and omitted; Mathlib.olean and core Init.olean remain mandatory. If a needed omitted import is used, direct Lean must fail. Actual import completeness remains an execution gate.",
+    "privacy": "Lean and Git subprocess environments are explicitly constructed without inherited credentials or global Git configuration. Error reports omit private exception traces; source diagnostics redact absolute paths. No environment dump, install, network command or upload occurs in the runner.",
+    "runtime_writes": "Existing runtime is held under a nonblocking shared flock and used read-only by this runner; new sources, builds, temporary files and reports are confined to a fresh evidence directory outside the runtime and bundle."
+  },
+  "schema_version": 1,
+  "syntax_checks": {
+    "bootstrap_bash_n": "pass",
+    "runner_ast": "pass",
+    "workflow_yaml_parse": "pass"
+  },
+  "verdict": "pass_for_scoped_ci_execution_pending_actual_compilation",
+  "workflow_findings": {
+    "action_references": "All action revisions are immutable 40-hex commits.",
+    "bounds": "One concurrent workflow group, 45-minute job, 25-minute bootstrap and 15-minute proof step, fixed single-thread Lean subprocess environment. Default GitHub concurrency may replace a pending run; this is not an unbounded durable queue.",
+    "branch": "research/math-fleet/w07",
+    "cache": "Dedicated w07/version/OS/architecture/pin key. Compiler and complete pinned Mathlib dependency graph are validated before cache save. Cache save precedes all candidate Lean execution; no post-candidate cache save.",
+    "checkout_persist_credentials": false,
+    "configured_secret_references": false,
+    "contents_permission": "read",
+    "dependency_scope": "The bootstrap creates a separate minimal Lake project requiring only pinned public Mathlib and its standard public transitive dependencies. No second open-math-agents project/checker repository is fetched.",
+    "evidence": "Setup validation and bootstrap diagnostics go to a separate directory; per-module and axiom logs are included from the nested logs directory. The fixed seven-file curated diagnostic list is echoed into the job log for connector readback. Upload includes only report JSON and setup/compiler logs.",
+    "exact_push_commit_checkout": true,
+    "failure_propagation": "Source and bootstrap pipelines use pipefail; compiler subprocess failures return nonzero. The upload/diagnostic steps use always() without overriding the failed job.",
+    "runner": "GitHub-hosted ubuntu-24.04; not a user-device executor.",
+    "selected_project_only": true,
+    "trigger_paths": [
+      ".github/workflows/w07-research-lean.yml",
+      "research/math-fleet/workers/w07/verification/**"
+    ]
+  }
+}

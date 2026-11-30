@@ -1,0 +1,124 @@
+name: w07-research-lean
+run-name: "W07 research Lean ${{ github.sha }}"
+
+on:
+  push:
+    branches: [research/math-fleet/w07]
+    paths:
+      - .github/workflows/w07-research-lean.yml
+      - research/math-fleet/workers/w07/verification/**
+
+permissions:
+  contents: read
+
+concurrency:
+  group: w07-research-lean
+  cancel-in-progress: false
+
+jobs:
+  research-lemmas:
+    if: github.repository == 'tharunekam/open-math-agents'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    env:
+      LEAN_NUM_THREADS: '1'
+    steps:
+      - name: Checkout exact selected-repository sources
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: ${{ github.sha }}
+          persist-credentials: false
+          sparse-checkout: |
+            research/math-fleet/workers/w07/verification
+
+      - name: Validate source identities before provisioning
+        run: |
+          set -euo pipefail
+          mkdir -p w07_setup_evidence
+          python3 -I research/math-fleet/workers/w07/verification/verify_lean.py \
+            --manifest research/math-fleet/workers/w07/verification/verification_manifest.json \
+            --validate-only 2>&1 | tee w07_setup_evidence/source-validation.log
+
+      - name: Prepare isolated runtime directory
+        run: |
+          mkdir -p "$GITHUB_WORKSPACE/w07_runtime/project"
+          touch "$GITHUB_WORKSPACE/w07_runtime/runtime.lock"
+
+      - name: Restore only this verifier's trusted dependencies
+        id: cache
+        uses: actions/cache/restore@0057852bfaa89a56745cba8c7296529d2fc39830
+        with:
+          path: |
+            ${{ github.workspace }}/w07_runtime/elan
+            ${{ github.workspace }}/w07_runtime/project/.lake
+            ${{ github.workspace }}/w07_runtime/project/lake-manifest.json
+          key: w07-public-mathlib-v1-${{ runner.os }}-${{ runner.arch }}-lean4.33.1-0df444a360eaa60ab8c11dca51a86af692955474
+
+      - name: Prepare the pinned public Lean and Mathlib dependencies
+        timeout-minutes: 25
+        env:
+          W07_CACHE_HIT: ${{ steps.cache.outputs.cache-hit }}
+        run: |
+          set -euo pipefail
+          bash research/math-fleet/workers/w07/verification/bootstrap_mathlib.sh \
+            --ci-runtime "$GITHUB_WORKSPACE/w07_runtime" \
+            2>&1 | tee w07_setup_evidence/bootstrap.log
+
+      - name: Verify compiler and every dependency before saving cache
+        run: |
+          set -euo pipefail
+          python3 -I research/math-fleet/workers/w07/verification/verify_lean.py \
+            --project "$GITHUB_WORKSPACE/w07_runtime/project" \
+            --runtime "$GITHUB_WORKSPACE/w07_runtime" \
+            --lean "$GITHUB_WORKSPACE/w07_runtime/elan/toolchains/leanprover--lean4---v4.33.1/bin/lean" \
+            --manifest research/math-fleet/workers/w07/verification/verification_manifest.json \
+            --check-environment 2>&1 | tee w07_setup_evidence/runtime-validation.log
+
+      # Save before compiling any candidate. Candidate builds never enter this cache.
+      - name: Save trusted dependency cache
+        if: steps.cache.outputs.cache-hit != 'true'
+        uses: actions/cache/save@0057852bfaa89a56745cba8c7296529d2fc39830
+        with:
+          path: |
+            ${{ github.workspace }}/w07_runtime/elan
+            ${{ github.workspace }}/w07_runtime/project/.lake
+            ${{ github.workspace }}/w07_runtime/project/lake-manifest.json
+          key: ${{ steps.cache.outputs.cache-primary-key }}
+
+      - name: Compile exact research lemmas and audit their axioms
+        timeout-minutes: 15
+        run: |
+          python3 -I research/math-fleet/workers/w07/verification/verify_lean.py \
+            --project "$GITHUB_WORKSPACE/w07_runtime/project" \
+            --runtime "$GITHUB_WORKSPACE/w07_runtime" \
+            --lean "$GITHUB_WORKSPACE/w07_runtime/elan/toolchains/leanprover--lean4---v4.33.1/bin/lean" \
+            --manifest research/math-fleet/workers/w07/verification/verification_manifest.json \
+            --output "$GITHUB_WORKSPACE/w07_evidence"
+
+      - name: Expose the redacted proof diagnostics for review
+        if: always()
+        run: |
+          python3 - <<'PY'
+          from pathlib import Path
+          root = Path('w07_evidence')
+          names = ['verification.json'] + ['logs/' + name + '.log' for name in
+              ['ParityPairing', 'PartitionAlgebra', 'WeightedNormalization',
+               'CyclotomicBridge', 'DeclarationGuards', 'AxiomAudit']]
+          for name in names:
+              path = root / name
+              if path.is_file() and not path.is_symlink():
+                  print('W07 EVIDENCE ' + name)
+                  print(path.read_text(encoding='utf-8'))
+          PY
+
+      - name: Preserve actual research-check evidence
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: w07-research-lean-${{ github.sha }}-${{ github.run_attempt }}
+          path: |
+            w07_evidence/*.json
+            w07_evidence/logs/*.log
+            w07_setup_evidence/*.log
+          if-no-files-found: warn
+          retention-days: 30

@@ -1,0 +1,95 @@
+{
+  "author_independence": "Reviewer did not author or edit CyclotomicBridge.lean or the preserved catalogue statement.",
+  "exact_catalogue_statement": {
+    "commit": "528f38f78a24a16b211dc1bb4b27fe3e1b376221",
+    "git_blob": "31c3f3fbfa261b0c95488b7a0810278c0473b284",
+    "path": "statements/oeis-a086811.lean",
+    "repository": "tharunekam/open-math-agents",
+    "sha256": "c913033fa25d2396fc04528348d4ed86ae546885b39a0201975e8b87459df05d",
+    "url": "https://github.com/tharunekam/open-math-agents/blob/528f38f78a24a16b211dc1bb4b27fe3e1b376221/statements/oeis-a086811.lean"
+  },
+  "function_match": {
+    "checked_fields": [
+      "Both arguments are natural numbers and the result is rational.",
+      "The outer factor is the rational cast of n*primorial n.",
+      "The finite summation runs over the natural divisors of n*primorial n.",
+      "The coefficient degree is n in both summands.",
+      "The polynomial indices are d and d*q, over the rationals.",
+      "The denominator is exactly 2*(d:Q)."
+    ],
+    "expansion": "OMA.S_oeis_a086811.M n = n * primorial n",
+    "identity_status": "The definitions agree by direct body comparison after expanding M. This report is not a kernel-checked equality theorem importing the catalogue definition.",
+    "new": "OMA.Research.A086811.scaledCyclotomic n q",
+    "original": "OMA.S_oeis_a086811.b n q"
+  },
+  "kernel_status": {
+    "api_compatibility_unverified": [
+      "Polynomial.coeff_map",
+      "Polynomial.map_cyclotomic_int",
+      "Tactic elaboration and casts in the pinned Lean/Mathlib runtime"
+    ],
+    "lean_executed": false,
+    "next_gate": "Compile the exact bundle, the independent root-qualified statement guards and the full declaration axiom audit."
+  },
+  "limits": [
+    "No all-index Lean integrality theorem is established by this bridge alone.",
+    "The coefficient/partition expansion and prime-toggle implementation remain separate work.",
+    "Nonnegativity and the original catalogue conjunction remain unresolved.",
+    "The preserved catalogue prose is historical; this review concerns its precise formal expression, not its narrative status."
+  ],
+  "mathematical_checks": [
+    {
+      "declaration": "cyclotomic_coeff_int_cast",
+      "reason": "Cyclotomic polynomials commute with the canonical map Z to Q, and extracting a coefficient commutes with polynomial mapping. This includes the convention at index zero.",
+      "verdict": "pass_ordinary"
+    },
+    {
+      "declaration": "scaledCyclotomic_eq_weightedAverage",
+      "reason": "Each rational coefficient pair is the rational cast of cyclotomicPair; the divisor set, factor and denominator agree with weightedAverage.",
+      "verdict": "pass_ordinary"
+    },
+    {
+      "declaration": "two_mul_scaledCyclotomic",
+      "reason": "For every positive divisor d of M, rational M/d equals the cast of natural exact quotient M/d. Thus twice the expression equals the displayed integer weighted numerator. M=0 has an empty divisor sum.",
+      "verdict": "pass_ordinary_conditional_on_normalization_lemma"
+    },
+    {
+      "declaration": "twice_scaledCyclotomic_is_int",
+      "reason": "The displayed integer weighted numerator is an explicit witness for every n,q; the catalogue restrictions are unnecessary for this weaker result.",
+      "verdict": "pass_ordinary"
+    },
+    {
+      "declaration": "scaledCyclotomic_is_int_of_even_numerator",
+      "reason": "If N=2z in the integers and 2b=N in Q, cancellation of nonzero 2 gives b=z.",
+      "verdict": "pass_ordinary"
+    },
+    {
+      "declaration": "scaledCyclotomic_is_int_iff_even_numerator",
+      "reason": "The reverse direction is the preceding implication. Forward, b=z yields cast N=cast(2z); injectivity of the Z-to-Q embedding gives N=2z and hence divisibility by 2.",
+      "verdict": "pass_ordinary"
+    },
+    {
+      "declaration": "scaledCyclotomic_nonneg_iff_numerator_nonneg",
+      "reason": "The ordered embedding of Z in Q preserves nonnegativity, and multiplication by rational 2 is positive. The equation 2b=N therefore gives the equivalence.",
+      "verdict": "pass_ordinary"
+    }
+  ],
+  "proof_structure": {
+    "arbitrary_integer_rounding_used": false,
+    "plain_algebra_reductions_only": true,
+    "universal_evenness_assumed_or_proved": false,
+    "universal_nonnegativity_assumed_or_proved": false,
+    "unresolved_main_imported": false
+  },
+  "remote_mutations_by_this_review": false,
+  "repository_scope": "tharunekam/open-math-agents",
+  "review_scope": "Independent ordinary mathematics, source-statement matching and Lean proof-structure inspection; no native Lean execution.",
+  "reviewed_at": "2026-11-30T04:09:31.366153+00:00",
+  "schema_version": 1,
+  "source": {
+    "bytes": 3745,
+    "path": "CyclotomicBridge.lean",
+    "sha256": "cf92732e34111470ae3b5832874bbf69f66c186f4563db1d34bc6579680f3ee8"
+  },
+  "verdict": "pass_ordinary_mathematics_and_statement_match_pending_kernel"
+}
