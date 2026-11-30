@@ -1,0 +1,86 @@
+{
+  "verdict": "pass",
+  "reviewer": "/root",
+  "scope": "One exact conditional Green14 terminal; ten literal color premises remain.",
+  "run_id": 46366940666,
+  "head_sha": "21c01e9027aa6ebdf444248abd64c84fe4f486a4",
+  "artifact_id": 15354231906,
+  "artifact_sha256": "2f3486a1782aa64027e19d42f810ab640bff6ca05322c87504141b6c6913a59a",
+  "compiled_source_git_blob": "52b6955083b3208f1d5b1e981fed757a8a868ef4",
+  "source_bytes": 170294,
+  "literal_target_matches_registered_H1_after_removing_only_ten_colors": true,
+  "computational_closure_assumptions": 0,
+  "kernel_checked_closures": 383,
+  "kernel_verified_conditional_terminal": true,
+  "official_acceptance": false,
+  "whole_H1_coverage_from_this_run": false,
+  "stages": [
+    {
+      "role": "control",
+      "source": {
+        "bytes": 183982,
+        "sha256": "2cc2eb2583caa56dc4cc5cb3cca82ecbce06b5be280cc1f9917866422d5ecc2e"
+      },
+      "stages": [
+        {
+          "stage": "source",
+          "exit_code": 0,
+          "seconds": 18.457,
+          "rss_kib": 7789024,
+          "allowed_axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "stage": "import-guard",
+          "exit_code": 0,
+          "seconds": 4.375,
+          "rss_kib": 7528612,
+          "allowed_axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        }
+      ]
+    },
+    {
+      "role": "terminal",
+      "source": {
+        "bytes": 170294,
+        "sha256": "431cf41d2a49c014d4b383deba3405da85449ea1a325657a3af89aca225928e6"
+      },
+      "stages": [
+        {
+          "stage": "source",
+          "exit_code": 0,
+          "seconds": 1198.461,
+          "rss_kib": 8612820,
+          "allowed_axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "stage": "import-guard",
+          "exit_code": 0,
+          "seconds": 4.324,
+          "rss_kib": 7528476,
+          "allowed_axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        }
+      ]
+    }
+  ],
+  "limits": [
+    "The other terminal cases and canonical registration require their own checks.",
+    "This audit checks existing actual compiler evidence; it does not rerun Lean.",
+    "Objects were hashed from the original ZIP in memory and discarded."
+  ]
+}

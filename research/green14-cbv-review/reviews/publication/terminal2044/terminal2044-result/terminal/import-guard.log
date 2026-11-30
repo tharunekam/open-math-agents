@@ -1,0 +1,24 @@
+OMA.solution : ∀ (r : Fin 217 → Bool),
+  r (Fin.ofNat 217 74) = false →
+    r (Fin.ofNat 217 77) = false →
+      r (Fin.ofNat 217 80) = false →
+        r (Fin.ofNat 217 83) = false →
+          r (Fin.ofNat 217 86) = false →
+            r (Fin.ofNat 217 89) = false →
+              r (Fin.ofNat 217 92) = false →
+                r (Fin.ofNat 217 95) = false →
+                  r (Fin.ofNat 217 98) = true →
+                    r (Fin.ofNat 217 53) = false →
+                      r 108 = true →
+                        r (Fin.ofNat 217 112) = true →
+                          (∀ (i : Fin 217), 108 < ↑i → ↑i < 112 → r i = false) →
+                            (∀ (a d : Fin 217),
+                                0 < ↑d → ↑a + 2 * ↑d < 217 → ¬∀ (t : Fin 3), r (Fin.ofNat 217 (↑a + ↑t * ↑d)) = true) →
+                              (∀ (a d : Fin 217),
+                                  0 < ↑d →
+                                    ↑a + 14 * ↑d < 217 → ¬∀ (t : Fin 15), r (Fin.ofNat 217 (↑a + ↑t * ↑d)) = false) →
+                                ∃ d, 0 < ↑d ∧ ∀ (t : Fin 2), r (Fin.ofNat 217 (217 - (2 - ↑t) * ↑d)) = true
+Green15Terminal2044Guard.lean:3:0: warning: This file has no module docstring (`/-! ... -/`). Add one after the imports to document the file.
+
+Note: This linter can be disabled with `set_option linter.style.moduleDocstring false`
+'OMA.solution' depends on axioms: [propext, Classical.choice, Quot.sound]
