@@ -11,14 +11,6 @@
   },
   "events": [
     {
-      "at": "2026-11-29T22:51:31.580183Z",
-      "op": "acquire",
-      "revision": 4,
-      "run_id": "w07-dc311dfc-adb7-40d1-9d02-9eee55ceaec1",
-      "target": null,
-      "worker": "w07"
-    },
-    {
       "at": "2026-11-29T22:52:09.188392Z",
       "op": "acquire",
       "revision": 5,
@@ -809,9 +801,17 @@
       "run_id": "w06-resume-solve-f81d3cae-3b2f-40db-80d6-e62f9ffe4d08",
       "target": "oeis-a349661.R1.H1",
       "worker": "w06"
+    },
+    {
+      "at": "2026-11-30T03:58:27.960830Z",
+      "op": "record",
+      "revision": 104,
+      "run_id": "w06-resume-solve-f81d3cae-3b2f-40db-80d6-e62f9ffe4d08",
+      "target": "oeis-a349661.R1.H1",
+      "worker": "w06"
     }
   ],
-  "revision": 103,
+  "revision": 104,
   "schema_version": 1,
   "targets": {
     "Erdos743.erdos_743.variants.almost_linear_degree.R2.H1.R1.H2": {
@@ -1079,40 +1079,80 @@
             "proof_sha256": "7d92e0118a5e797a76ffcad84912582eb0b26227dfaa138839ced14851fb8d1a",
             "target_id": "oeis-a349661.R1.H1"
           },
-          "counts": {
-            "new_accepted_contributions": 0,
-            "new_kernel_checked_proofs": 0
-          },
-          "fork_verification_draft": {
-            "accepted": false,
+          "checker": {
+            "actual_verdict": {
+              "errors": [],
+              "file": "proofs/oeis-a349661.R1.H1.lean",
+              "imports": "OMAReductions.R_oeis_a349661_R1",
+              "kind": "open",
+              "log": "'OMA.solution' depends on axioms: [propext]",
+              "needsReduction": "oeis-a349661.R1",
+              "ok": true,
+              "polarity": "proof",
+              "prerequisite": "reductions/oeis-a349661.R1.lean",
+              "problem": "oeis-a349661.R1.H1",
+              "reason": "kernel accepted; axioms within propext, Classical.choice, Quot.sound",
+              "target": "OMA.R_oeis_a349661_R1.H1",
+              "theorem": "OMA.solution",
+              "type": "step",
+              "verdict": "accepted"
+            },
+            "artifact_id": 15344259793,
+            "artifact_zip_sha256": "928829fe6f6982d62e3ec09317d461f59345b9a0c14933edfce47e2a1dfaab5b",
+            "checker_revision": "528f38f78a24a16b211dc1bb4b27fe3e1b376221",
+            "event": "pull_request",
             "head_sha": "cd5419783958b76e9e7ef6c8848fbd632d665549",
-            "official_verdict": null,
-            "pr_url": "https://github.com/tharunekam/open-math-agents/pull/1",
-            "purpose": "documented_no_local_runtime_check_route",
+            "job_id": 141613929953,
+            "job_log_sha256": "3dfef46a060380a4d1411896b5b7adf59f789d1c0471e45355cb97c93999e842",
+            "repository": "tharunekam/open-math-agents",
+            "run_attempt": 1,
+            "run_id": 46347741858,
             "run_url": "https://github.com/tharunekam/open-math-agents/actions/runs/46347741858",
-            "status": "in_progress",
-            "upstream_submission": false
+            "unmodified": true,
+            "verdict": "accepted",
+            "verdict_file_sha256": "3c9c99406e1e7f34a3fbc09da2484c51cae27cf32215988096eea839b5e1c315"
+          },
+          "coordination_scope_note": "Actual fork checker and merge evidence in tharunekam/open-math-agents only; no submission or acceptance in the registry's separately named upstream repository.",
+          "counts": {
+            "new_exact_catalog_step_in_selected_repository": 1,
+            "new_parent_conjecture_solved": 0,
+            "submission_or_acceptance_in_other_repository": 0
           },
           "independent_review": {
             "proof_sha256": "7d92e0118a5e797a76ffcad84912582eb0b26227dfaa138839ced14851fb8d1a",
             "reviewer_id": "/root/github_status",
-            "verdict": "pass_semantic_code_not_compilation"
+            "verdict": "pass"
           },
-          "local_lint": {
-            "checker_revision": "528f38f78a24a16b211dc1bb4b27fe3e1b376221",
+          "kernel": {
+            "axioms": [
+              "propext"
+            ],
             "exit_code": 0,
-            "unmodified": true
+            "proof_sha256": "7d92e0118a5e797a76ffcad84912582eb0b26227dfaa138839ced14851fb8d1a",
+            "report_ref": "https://github.com/tharunekam/open-math-agents/actions/runs/46347741858",
+            "sorry_ax": false,
+            "statement_guard": true
           },
-          "repository_scope": "tharunekam/open-math-agents only",
-          "scope": "Existing finite catalog reduction step, 1 <= n <= 200; parent all-natural-number conjecture remains unresolved."
+          "merge": {
+            "checked_head_sha": "cd5419783958b76e9e7ef6c8848fbd632d665549",
+            "main_proof_bytes_read_back_equal": true,
+            "main_proof_git_blob": "f79a4ad8e2352fda7322957c4c372ab0a4abdb90",
+            "merge_commit_sha": "fe4f2e2e7108e01e6108e8ac194060421e27b663",
+            "merged": true,
+            "pr_url": "https://github.com/tharunekam/open-math-agents/pull/1"
+          },
+          "repository": "tharunekam/open-math-agents",
+          "scope": "Exact finite reduction: all integers 1 <= n <= 200 have the specified representation. The all-n parent conjecture remains open.",
+          "status": "accepted_by_unmodified_repository_checker_and_merged",
+          "target_id": "oeis-a349661.R1.H1"
         },
         "owner": "w06",
-        "stage": "research",
-        "updated_at": "2026-11-30T03:35:03.430658Z"
+        "stage": "kernel_checked",
+        "updated_at": "2026-11-30T03:58:27.960830Z"
       }
     }
   },
-  "updated_at": "2026-11-30T03:58:19.484132Z",
+  "updated_at": "2026-11-30T03:58:27.960830Z",
   "upstream_repository": "lefttosolve2/open-math-agents",
   "workers": {
     "w01": {
