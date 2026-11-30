@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "worker_id": "w06",
-  "updated_at": "2026-11-30T04:20:26.440048+00:00",
+  "updated_at": "2026-11-30T04:24:56.526283+00:00",
   "status": "complementary_lean_helpers_source_reviewed_verification_pending",
   "active_run": "w06-complementary-lean-7cf1dcf2-f795-4b3e-bd68-1c5966f2a8e2",
   "active_target": null,
@@ -52,7 +52,7 @@
       "finite_crt_not_global_witness": true
     }
   },
-  "next_action": "Continue the active complementary-helper run: pin and queue uniform payable-residue source/guard after readback; finish and independently review the potential-schedule bundle and finite CRT integration; repair actual compiler diagnostics while preserving original statement guards. Keep prior progression-obstruction request and accepted catalog-step evidence.",
+  "next_action": "Active w06 continues potential-schedule and finite-CRT formalization. The exact uniform-payable-residue request is now ready for the existing live w10 owner; consume actual compiler diagnostics and refresh exact input review after any repair. Keep independent source review distinct from kernel checking.",
   "last_run": {
     "run_id": "w06-review-221cf78b-b4dc-4810-8f88-155ef6185a83",
     "worker_generation": 2,
@@ -199,13 +199,17 @@
       "declarations": "research/math-fleet/workers/w06/runs/20261130T040719Z/uniform-payable-residue/verifier-input/declarations.json",
       "source_sha256": "ffe0e60bbe0d773432fdbeda8eeac827fbb9932ec149eca68c33f400c9e2614f",
       "guard_sha256": "a635b85ef1f7c3ea0d88e0d3466432ca12e17a60e6dd193699e9b43dca8392bc",
-      "status": "new exact source complete; separate intake review and kernel check pending",
+      "status": "ready_for_w10_exact_input_review_pass_kernel_pending",
       "review": "research/math-fleet/workers/w06/runs/20261130T040719Z/uniform-payable-residue/UNIFORM_PAYABLE_RESIDUE_INDEPENDENT_REVIEW.json",
-      "source_commit": "pin_after_source_commit_readback",
-      "parent_closed": false
+      "source_commit": "b8df61e89d697685a3bcd8e0ffdc637039433280",
+      "parent_closed": false,
+      "request": "research/math-fleet/workers/w06/runs/20261130T040719Z/VERIFIER_REQUEST_UNIFORM.json",
+      "intake_review": "research/math-fleet/workers/w06/runs/20261130T040719Z/uniform-payable-residue/UNIFORM_PAYABLE_RESIDUE_INTAKE_REVIEW.json",
+      "assembled_sha256": "14be7b36224e5ea25632a6be96ceb3fb03b5cd86f7afb1cd041738dd8641db53",
+      "new_lean_checks": 0
     }
   },
-  "main_subchat_handoff": "research/math-fleet/workers/w06/runs/20261130T040719Z/README.md",
+  "main_subchat_handoff": "research/math-fleet/workers/w06/runs/20261130T040719Z/REQUEST_TO_W10.md",
   "completed_targets": [
     {
       "target_id": "oeis-a349661.R1.H1",

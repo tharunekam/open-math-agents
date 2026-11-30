@@ -1,0 +1,44 @@
+{
+  "schema_version": 1,
+  "repository": "tharunekam/open-math-agents",
+  "source_commit": "b8df61e89d697685a3bcd8e0ffdc637039433280",
+  "verdict": "pass_reviewed_intake_compatible",
+  "kernel_status": "uncompiled",
+  "new_lean_checks": 0,
+  "source_math_review": "UNIFORM_PAYABLE_RESIDUE_INDEPENDENT_REVIEW.json",
+  "verifier_commit": "23d1ce8a6dbfe829ad749cb226b05e92c54b0160",
+  "verifier_blob": "d53a17bf75a46212c8b9df658bfbea31e96bc28f",
+  "files": {
+    "source": {
+      "path": "research/math-fleet/workers/w06/runs/20261130T040719Z/uniform-payable-residue/verifier-input/source.lean",
+      "git_blob": "bd69e86ce691d2d8aad3518a4188033da6ac501e",
+      "sha256": "ffe0e60bbe0d773432fdbeda8eeac827fbb9932ec149eca68c33f400c9e2614f",
+      "bytes": 11989
+    },
+    "guard": {
+      "path": "research/math-fleet/workers/w06/runs/20261130T040719Z/uniform-payable-residue/verifier-input/guard.lean",
+      "git_blob": "e19a9dc4bda81c4428539760704668230e742c03",
+      "sha256": "a635b85ef1f7c3ea0d88e0d3466432ca12e17a60e6dd193699e9b43dca8392bc",
+      "bytes": 1536
+    }
+  },
+  "transformation": {
+    "source": "byte-identical to reviewed standalone source",
+    "guard": "remove exactly eight #print axioms lines; preserve every declaration and type",
+    "removed_lines": [
+      "#print axioms Research.Erdos396.UniformPayableResidue.quotient_successor_payment",
+      "#print axioms Research.Erdos396.UniformPayableResidue.uniform_payable_residue",
+      "#print axioms Research.Erdos396.UniformPayableResidue.uniform_payable_window",
+      "#print axioms Research.Erdos396.UniformPayableResidue.uniform_payable_progression",
+      "#print axioms UniformPayableResidueStatementGuard.quotient_successor_payment_guard",
+      "#print axioms UniformPayableResidueStatementGuard.uniform_payable_residue_guard",
+      "#print axioms UniformPayableResidueStatementGuard.uniform_payable_window_guard",
+      "#print axioms UniformPayableResidueStatementGuard.uniform_payable_progression_guard"
+    ]
+  },
+  "adapter_policy_and_root_reference_check": "pass by pure assembled_bytes invocation",
+  "assembled_sha256": "14be7b36224e5ea25632a6be96ceb3fb03b5cd86f7afb1cd041738dd8641db53",
+  "audit_suffix_sha256": "5358b480ab800d89ba217d8ee2d2c0661104dd2ad626169ac548e6eabee763ec",
+  "expected_axiom_reports": 8,
+  "scope": "Pure input-policy and exact-assembly checks only; no Git command, network action, workflow rerun, or Lean invocation."
+}
