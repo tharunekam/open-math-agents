@@ -11,14 +11,6 @@
   },
   "events": [
     {
-      "at": "2026-11-29T22:59:48.101884Z",
-      "op": "finish",
-      "revision": 10,
-      "run_id": "w01-20261129T2251Z-a1",
-      "target": null,
-      "worker": "w01"
-    },
-    {
       "at": "2026-11-29T23:00:42.564450Z",
       "op": "finish",
       "revision": 11,
@@ -809,11 +801,34 @@
       "run_id": "w03-continuation-20261130T035409194Z-l2nj6ijz7t",
       "target": null,
       "worker": "w03"
+    },
+    {
+      "at": "2026-11-30T03:59:46Z",
+      "op": "take",
+      "revision": 110,
+      "run_id": "w02-erdos1013-20261130T035641Z",
+      "target": "Erdos1013.erdos_1013.parts.ii.R2.H1",
+      "worker": "w02"
     }
   ],
-  "revision": 109,
+  "revision": 110,
   "schema_version": 1,
   "targets": {
+    "Erdos1013.erdos_1013.parts.ii.R2.H1": {
+      "generation": 1,
+      "lease": {
+        "expires_at": "2026-11-30T05:29:46Z",
+        "heartbeat_at": "2026-11-30T03:59:46Z",
+        "run_id": "w02-erdos1013-20261130T035641Z",
+        "started_at": "2026-11-30T03:56:41Z",
+        "target": "Erdos1013.erdos_1013.parts.ii.R2.H1",
+        "target_generation": 1,
+        "worker": "w02",
+        "worker_generation": 6
+      },
+      "publish_intent": null,
+      "record": null
+    },
     "Erdos743.erdos_743.variants.almost_linear_degree.R2.H1.R1.H2": {
       "generation": 2,
       "lease": null,
@@ -1220,7 +1235,7 @@
       }
     }
   },
-  "updated_at": "2026-11-30T03:59:40.363000Z",
+  "updated_at": "2026-11-30T03:59:46Z",
   "upstream_repository": "lefttosolve2/open-math-agents",
   "workers": {
     "w01": {
@@ -1237,11 +1252,11 @@
     "w02": {
       "generation": 6,
       "lease": {
-        "expires_at": "2026-11-30T05:26:41Z",
-        "heartbeat_at": "2026-11-30T03:56:41Z",
+        "expires_at": "2026-11-30T05:29:46Z",
+        "heartbeat_at": "2026-11-30T03:59:46Z",
         "run_id": "w02-erdos1013-20261130T035641Z",
         "started_at": "2026-11-30T03:56:41Z",
-        "target": null,
+        "target": "Erdos1013.erdos_1013.parts.ii.R2.H1",
         "worker_generation": 6
       }
     },
