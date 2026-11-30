@@ -43,10 +43,23 @@ checked merge/source bindings, unchanged gates and post-merge comparison are in
 merge parent; the entire trees are not asserted to be identical.
 
 The owner's [56-leaf submitted-shape verification](https://github.com/tharunekam/open-math-agents/actions/runs/46372047914)
-is running at exact head `395c43b6410b74470a4ffdd0af6e6be0d4bea779`.
-These final sources need their own actual verdicts: the original successful
-terminal2044 pilot is not a substitute for changed source bytes. The owner's
-normal publication is proceeding through the registered case graph.
+completed at exact head `395c43b6410b74470a4ffdd0af6e6be0d4bea779`.
+All 56 final sources compiled, and all 56 separate fresh imports passed their
+exact target and permitted-axiom guards. The collector independently matches all
+16 batch receipts and 56 leaf entries. All 19 connecting reductions and 75 stock
+lints also passed in this pipeline. The authenticated compact packet and second
+independent audit are committed in `submitted56/`.
+
+The packet explicitly records its source-access boundary: seven published PR
+sources were independently rehashed; the remaining source bindings are verified
+through the immutable executed runner and manifest. No unavailable archive is
+represented as independently downloaded. The matrix is kernel verification,
+not ordinary acceptance or a new composed-parent check.
+
+Normal publication remains active under the existing owner. At independently
+audited main `f0a2a46c94c7737d3e1e93aa74ceafa9dcc78763`, 13 of 19 connecting
+reductions and 10 of 56 terminal files were integrated. Additional owner PRs are
+being checked and merged; this immutable snapshot is not a live progress count.
 
 ## Closed cached-convolution experiment
 
@@ -81,11 +94,23 @@ at exact support head `e76a477a28e5f3180e0da953c58d078f2ee756d8`.
 It took 40.456 seconds and reported only the three standard permitted axioms.
 The repair source and reproducible independent audit are committed at that head.
 
-Both finite sources now have successful hosted prechecks. Their clean one-file
-candidate commits are prepared for checks bound to their actual candidate heads,
-followed by normal PR verification and integration. The support-run head is never
-relabeled as a different checked commit. The unbounded H2 statements and parent
-conjectures remain open obligations.
+Both finite sources passed checks bound to their actual clean candidate commits
+in [run 46377365420](https://github.com/tharunekam/open-math-agents/actions/runs/46377365420),
+followed by accepted normal PR checks. Root merged
+[PR62](https://github.com/tharunekam/open-math-agents/pull/62) as
+`8a95228c01bfece5b4f3cc7b4dd32aa6aae57751` and
+[PR80](https://github.com/tharunekam/open-math-agents/pull/80) as
+`941546d0ff53d5016dc43a100c059b22d7c3891e`. Exact merged proof blobs were
+read back, and both original coordinator records now mark these finite steps
+accepted. The actual checks and finalization packets are on the owned w01 branch.
+The unbounded H2 statements and parent conjectures remain open obligations.
+
+The next admitted finite target is A390799 H1, covering 1 through 40. Its exact
+464-byte proof at `b8bc4b8970bd097be0985092c68c3f4b818f2958` passed independent
+source and arithmetic review. Its unchanged checker is now executing in
+[run 46383607048](https://github.com/tharunekam/open-math-agents/actions/runs/46383607048),
+using support revision `5de13dbc6f0cafbf88f7527fcbdada19a7bcf3cd`. No compiler
+acceptance is asserted before its actual result is authenticated.
 
 ## Completion criterion
 
