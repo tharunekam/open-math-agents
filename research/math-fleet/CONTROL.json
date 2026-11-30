@@ -14,14 +14,6 @@
   },
   "events": [
     {
-      "at": "2026-11-30T07:21:58Z",
-      "op": "heartbeat",
-      "revision": 374,
-      "run_id": "w02-pr-cleanup-20261130T0650Z",
-      "target": "oeis-a303429.R1.H1",
-      "worker": "w02"
-    },
-    {
       "at": "2026-11-30T07:22:20Z",
       "op": "take",
       "revision": 375,
@@ -821,9 +813,17 @@
       "run_id": "w02-scheduled-finite-review-20261130T0847Z",
       "target": null,
       "worker": "w02"
+    },
+    {
+      "at": "2026-11-30T08:49:34Z",
+      "op": "record",
+      "revision": 474,
+      "run_id": "w01-finite-continuation-20261130T0740Z",
+      "target": "oeis-a390799.R1.H1",
+      "worker": "w01"
     }
   ],
-  "revision": 473,
+  "revision": 474,
   "schema_version": 1,
   "targets": {
     "Erdos1013.erdos_1013.parts.ii.R2.H1": {
@@ -2720,7 +2720,7 @@
         "proof_sha256": "0658e3a7c4bdbeaa1aa4c41e24a1d2b3ab7afd93c566edf2ae4f1fb4f6939f0e",
         "repair_pr_url": null,
         "run_id": "w01-finite-continuation-20261130T0740Z",
-        "state": "authorized",
+        "state": "reconciled_existing",
         "target": "oeis-a390799.R1.H1",
         "target_generation": 1,
         "worker": "w01",
@@ -2763,11 +2763,17 @@
             "run_url": "https://github.com/tharunekam/open-math-agents/actions/runs/46383607048",
             "support_workflow_head": "5de13dbc6f0cafbf88f7527fcbdada19a7bcf3cd",
             "verdict": "accepted"
+          },
+          "submission": {
+            "head_sha": "b8bc4b8970bd097be0985092c68c3f4b818f2958",
+            "path": "proofs/oeis-a390799.R1.H1.lean",
+            "pr_url": "https://github.com/tharunekam/open-math-agents/pull/104",
+            "proof_sha256": "0658e3a7c4bdbeaa1aa4c41e24a1d2b3ab7afd93c566edf2ae4f1fb4f6939f0e"
           }
         },
         "owner": "w01",
-        "stage": "official_checked",
-        "updated_at": "2026-11-30T08:47:17Z"
+        "stage": "submitted",
+        "updated_at": "2026-11-30T08:49:34Z"
       }
     },
     "opg-stable-set-meeting-all-longest-directed-paths.R2.H1": {
@@ -2814,7 +2820,7 @@
       }
     }
   },
-  "updated_at": "2026-11-30T08:48:58.127000Z",
+  "updated_at": "2026-11-30T08:49:34Z",
   "upstream_repository": "tharunekam/open-math-agents",
   "workers": {
     "w01": {
