@@ -1,35 +1,47 @@
 {
   "schema_version": 1,
-  "request_id": "a086811-generic-rational-integrality-20261130",
+  "request_id": "color-cover-existence-20261130",
   "purpose": "kernel_helper",
   "source_repository": "tharunekam/open-math-agents",
   "helpers": [
     {
-      "id": "a086811-rational-integrality",
+      "id": "color-cover-existence",
       "source": {
-        "commit": "ed343bae2574994e74edf88463531c5eb3459fea",
-        "path": "research/math-fleet/workers/w10/runs/20261130T040152Z/helper-checks/a086811/batch4/RationalIntegrality.lean",
-        "git_blob": "a9a6f1a256e6a4c4aa3e9bdea1458f05c0044b69",
-        "sha256": "5a9509f526f5110e602be360a1869a9980063724f6129a5b03b624bf4d708cb9"
+        "commit": "08424d1a15011fbbe40b53476d4354cd30b25f01",
+        "path": "research/math-fleet/workers/w10/runs/20261130T0711Z-color-cover/ColorCoverExistence.lean",
+        "git_blob": "827ae9012bae4df07de1fb7a6021b660388e8a82",
+        "sha256": "78de585da55569eac78bdfbab7dedf0602f34b35303c8814c3d56dccb7245b66"
       },
       "guard": {
-        "commit": "ed343bae2574994e74edf88463531c5eb3459fea",
-        "path": "research/math-fleet/workers/w10/runs/20261130T040152Z/helper-checks/a086811/batch4/RationalIntegrality.guard.lean",
-        "git_blob": "3639f688a2ed6e49a1ee13a23146cb4cc25ef8c5",
-        "sha256": "5fc3819f0557893d013b246f2851d306fddd1ee6a6ca8e485b427da423fcab85"
+        "commit": "08424d1a15011fbbe40b53476d4354cd30b25f01",
+        "path": "research/math-fleet/workers/w10/runs/20261130T0711Z-color-cover/ColorCoverExistenceGuards.lean",
+        "git_blob": "f40f5d98f06d9e7d4c95ec283f2e4daaa94667ab",
+        "sha256": "ff580329b9e5c1e6c0828a7647cfcb374bf74e15334fbdbb3f1a61c9a005bdf0"
       },
       "declarations": [
         {
-          "name": "OMA.Research.A086811.RationalIntegrality.cyclotomic_coeff_rat_eq_int_cast",
-          "guard_name": "OMA.Research.A086811.RationalIntegrality.Guards.rational_coefficient_cast"
+          "name": "MathFleetColorCover.full_neighborhood_cover",
+          "guard_name": "MathFleetColorCoverAudit.full_neighborhood_cover"
         },
         {
-          "name": "OMA.Research.A086811.RationalIntegrality.cyclotomic_average_eq_weightedAverage",
-          "guard_name": "OMA.Research.A086811.RationalIntegrality.Guards.average_shape"
+          "name": "MathFleetColorCover.full_neighborhood_extension",
+          "guard_name": "MathFleetColorCoverAudit.full_neighborhood_extension"
         },
         {
-          "name": "OMA.Research.A086811.RationalIntegrality.cyclotomic_average_is_int",
-          "guard_name": "OMA.Research.A086811.RationalIntegrality.Guards.generic_rational_integrality"
+          "name": "MathFleetColorCover.independent_cover_card",
+          "guard_name": "MathFleetColorCoverAudit.independent_cover_card"
+        },
+        {
+          "name": "MathFleetColorCover.tau_le_of_independent_cover",
+          "guard_name": "MathFleetColorCoverAudit.tau_le_of_independent_cover"
+        },
+        {
+          "name": "MathFleetColorCover.independent_cover_at_tau",
+          "guard_name": "MathFleetColorCoverAudit.independent_cover_at_tau"
+        },
+        {
+          "name": "MathFleetColorCover.tau_le_card",
+          "guard_name": "MathFleetColorCoverAudit.tau_le_card"
         }
       ]
     }
