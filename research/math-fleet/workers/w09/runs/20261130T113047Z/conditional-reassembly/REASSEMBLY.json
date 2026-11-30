@@ -1,0 +1,69 @@
+{
+  "schema_version": 1,
+  "repository": "tharunekam/open-math-agents",
+  "scope": "statement-preserving reassembly of existing conditional research helper; no new exact-target development",
+  "source_commit": "b1635be56a97a096176bc85bdab95c366476d807",
+  "prior_accepted_helper_pairs": 56,
+  "prior_run": 46376628678,
+  "repair": {
+    "original_standalone_sha256": "b24b96ed83a9bf709cd8c8930a3506093910401f2b3c61d1912a912a4b1e38b1",
+    "repaired_standalone_sha256": "7c4e352f68ffa78fe1c473135181c91cb29f1de04b2b5bddd5e7bd4b4fb86751",
+    "old_expression": "    _ = 2 ^ ((p - 1) * (d * (d + 1))) := by rw [pow_mul]",
+    "new_expression": "    _ = 2 ^ ((p - 1) * (d * (d + 1))) :=\n      (pow_mul 2 (p - 1) (d * (d + 1))).symm",
+    "one_unique_replacement": true,
+    "reverse_substitution_recovers_exact_old_source": true,
+    "all_theorem_headers_unchanged": true,
+    "mathematical_review": "pow_mul states a^(m*n)=(a^m)^n; symmetry at natural base 2 and the explicit exponents closes the equality without expanding the inner exponent. Source-level review only; not independent review or Lean elaboration."
+  },
+  "source_original": {
+    "path": "research/math-fleet/workers/w09/runs/20261130T035545Z/resume2-final-conditional-assembly/FinalConditionalH2.lean",
+    "sha256": "e436403923a6b8187ba426c9fe527d5de2efe3ce15dfdaafe02e12f712fd2fdc",
+    "git_blob": "bbb6c3db2d07410dc0dee2b68b461a69723f56da",
+    "bytes": 256510
+  },
+  "source": {
+    "path": "research/math-fleet/workers/w09/runs/20261130T113047Z/conditional-reassembly/FinalConditionalH2.lean",
+    "sha256": "ec7789d8e8a85e25186185ee2ff06ccfecfa94bb49518126081a72bdb7787a01",
+    "git_blob": "4a79cb2b0b845c408b56f41daae29908e6ebcfa8",
+    "bytes": 256539
+  },
+  "guard_inputs": [
+    {
+      "path": "research/math-fleet/workers/w09/runs/20261130T035545Z/resume2-ci-repair-order-arithmetic/AffineOrderArithmetic.guard.lean",
+      "sha256": "7284a0bb845bd30db6b28f96bd2154883e9c75b41d1d56812f42f262573a8040",
+      "git_blob": "f89e32c85f97b3da6ff2f5a0f18e848df0184cce",
+      "bytes": 1157
+    },
+    {
+      "path": "research/math-fleet/workers/w09/runs/20261130T035545Z/resume2-final-conditional-request/guards/FinalConditionalH2.guard.lean",
+      "sha256": "c4d03fc2c8011be1c367fcdb4958f1c236b3ec2e9d30b1d5e8cba2196a51dfae",
+      "git_blob": "17cb32a9d8e231bd66ffb82f6c90c6c8d5530eb9",
+      "bytes": 4461
+    }
+  ],
+  "guard": {
+    "path": "research/math-fleet/workers/w09/runs/20261130T113047Z/conditional-reassembly/FinalConditionalH2.guard.lean",
+    "sha256": "8d8276b94b4dba865544de33892ca4115397eff67208bf5579718b8c90da601b",
+    "git_blob": "e9be8c5d727838048f2b7790a701d6d660f743a3",
+    "bytes": 5619
+  },
+  "declarations": {
+    "path": "research/math-fleet/workers/w09/runs/20261130T113047Z/conditional-reassembly/declarations.json",
+    "sha256": "fefa2b696307a3bfead518139427069507823a9122de93863ed66c7e4006f87b",
+    "git_blob": "649a5ad7d6514378650758f3999a18322982090e",
+    "bytes": 2777
+  },
+  "pairs": 19,
+  "required_actual_axiom_reports": 38,
+  "source_cap_bytes": 262144,
+  "source_headroom_bytes": 5605,
+  "guard_cap_bytes": 65536,
+  "source_guard_total_bytes": 262158,
+  "remaining_premise": "Exists C, BoundedOrbitStructuralTransfer.FinLargeOrbitTupleBound C",
+  "independent_review_pending": true,
+  "actual_compiler_run": false,
+  "official_checker_run": false,
+  "catalog_closed": false,
+  "remaining_batch_pairs": 45,
+  "next_action": "Bind immutable source and guard commit, 31 elementary theorem and 11 definition pairs and 3 recurrence interfaces with unchanged adapter; independent exact-hash review and actual verifier required. No accepted foundational pair reruns."
+}
