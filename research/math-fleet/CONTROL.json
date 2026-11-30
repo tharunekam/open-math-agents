@@ -11,14 +11,6 @@
   },
   "events": [
     {
-      "at": "2026-11-30T05:04:00.504631Z",
-      "op": "heartbeat",
-      "revision": 191,
-      "run_id": "w08-continue-solve-e6371607-9797-40fa-9bd8-c73fe52e2b8c",
-      "target": "opg-stable-set-meeting-all-longest-directed-paths.R2.H1",
-      "worker": "w08"
-    },
-    {
       "at": "2026-11-30T05:04:07.583000Z",
       "op": "heartbeat",
       "revision": 192,
@@ -809,9 +801,17 @@
       "run_id": "w01-exact-finite-20261130T0520Z",
       "target": "oeis-a338686.R1.H1",
       "worker": "w01"
+    },
+    {
+      "at": "2026-11-30T06:02:07Z",
+      "op": "take",
+      "revision": 291,
+      "run_id": "w01-exact-finite-20261130T0520Z",
+      "target": "Erdos324.erdos_324.R1.H1",
+      "worker": "w01"
     }
   ],
-  "revision": 290,
+  "revision": 291,
   "schema_version": 1,
   "targets": {
     "Erdos1013.erdos_1013.parts.ii.R2.H1": {
@@ -948,8 +948,17 @@
       "record": null
     },
     "Erdos324.erdos_324.R1.H1": {
-      "generation": 1,
-      "lease": null,
+      "generation": 2,
+      "lease": {
+        "expires_at": "2026-11-30T07:32:07Z",
+        "heartbeat_at": "2026-11-30T06:02:07Z",
+        "run_id": "w01-exact-finite-20261130T0520Z",
+        "started_at": "2026-11-30T05:18:24Z",
+        "target": "Erdos324.erdos_324.R1.H1",
+        "target_generation": 2,
+        "worker": "w01",
+        "worker_generation": 7
+      },
       "publish_intent": null,
       "record": {
         "evidence": {
@@ -2042,17 +2051,17 @@
       }
     }
   },
-  "updated_at": "2026-11-30T06:02:02Z",
+  "updated_at": "2026-11-30T06:02:07Z",
   "upstream_repository": "lefttosolve2/open-math-agents",
   "workers": {
     "w01": {
       "generation": 7,
       "lease": {
-        "expires_at": "2026-11-30T07:30:26Z",
-        "heartbeat_at": "2026-11-30T06:00:26Z",
+        "expires_at": "2026-11-30T07:32:07Z",
+        "heartbeat_at": "2026-11-30T06:02:07Z",
         "run_id": "w01-exact-finite-20261130T0520Z",
         "started_at": "2026-11-30T05:18:24Z",
-        "target": null,
+        "target": "Erdos324.erdos_324.R1.H1",
         "worker_generation": 7
       }
     },
