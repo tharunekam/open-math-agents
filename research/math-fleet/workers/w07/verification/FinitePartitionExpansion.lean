@@ -121,7 +121,7 @@ theorem finiteEulerProduct_coeff (n : ℕ) (ν : Fin n → ℤ) :
             ∏ i : Fin n, factorCoeff (ν i) (m i).val else 0 := by
       apply Finset.sum_congr rfl
       intro m hm
-      rw [finite_prod_monomial, Polynomial.coeff_monomial_apply]
+      rw [finite_prod_monomial, Polynomial.coeff_monomial]
       rfl
     _ = ∑ m ∈ partitionVectors n,
         ∏ i : Fin n, factorCoeff (ν i) (m i).val := by

@@ -1,8 +1,8 @@
 {
   "schema_version": 1,
   "worker_id": "w07",
-  "updated_at": "2026-11-30T05:14:04.747401+00:00",
-  "status": "all_even_integrality_kernel_checked_extending_partition_bridge",
+  "updated_at": "2026-11-30T05:20:41.154560+00:00",
+  "status": "all_even_integrality_checked_partition_compiler_repair",
   "active_run": {
     "run_id": "w07-persistent-4437243b-3045-445a-87da-2913911ab8f8",
     "worker_generation": 4,
@@ -71,7 +71,7 @@
     },
     "kernel_checked_scope": "The literal A086811 integrality formula is kernel checked for every even n>=2 and every prime q>n. The n=2 value is exactly3. General odd-index integrality and general nonnegativity remain outside that verified result."
   },
-  "next_action": "Compile and repair the 154-declaration partition bundle, including exact n=3 value6 and unconditional finite Euler-model parity. Complete and separately verify the normalized cyclotomic-to-finite-Euler identity to discharge the explicit remaining hypothesis for n>=5. General nonnegativity remains unresolved.",
+  "next_action": "Re-run the exact repaired candidate through native Lean, literal formula guards and complete axiom audit; preserve every failure and make only compiler-directed repairs. Continue the exact all-index cyclotomic integration.",
   "candidate": {
     "id": "oeis-a086811",
     "shard": 6,
@@ -108,10 +108,10 @@
     "run_path": "research/math-fleet/workers/w07/runs/20261130T035513Z",
     "previous_research_head": "24dfbc2c6ccd0b981e1ac29f03575915a5fe4991",
     "verification_bundle": "research/math-fleet/workers/w07/verification",
-    "manifest_sha256": "30696cb2fcd1a078bc1952704377fe3379d578f5473063c619f424e7470e73f9",
+    "manifest_sha256": "aed9d57111fdff7de6a027d35d52528bf9e1bcd2a3ca33d77aef84e4e72c7807",
     "declaration_count": 154,
     "ci_workflow": ".github/workflows/w07-research-lean.yml",
-    "ci_status": "partition154_candidate_awaiting_exact_head_native_run",
+    "ci_status": "finite_partition_coefficient_API_repair_awaiting_native_run",
     "kernel_checked": false,
     "device_request": "research/math-fleet/workers/w07/runs/20261130T035513Z/DEVICE_REQUEST.json",
     "device_run_observed": false,
@@ -123,20 +123,35 @@
     "repository_scope": "All project reads and writes only in tharunekam/open-math-agents; pinned public Lean library dependencies are standard compilation inputs.",
     "publication_review": "research/math-fleet/workers/w07/runs/20261130T035513Z/review/partition-154-bundle-review.json",
     "last_observed_ci": {
-      "run_id": 46357410448,
-      "head_sha": "e4a884b2acd629840d40532801c87c9a497bd891",
-      "conclusion": "success",
-      "status": "kernel_checked_helpers",
-      "declaration_count": 114,
-      "source_count": 17,
-      "compiler_checks": 18,
-      "full_axiom_audit_completed": true,
-      "unexpected_axioms": [],
-      "manifest_sha256": "24379472803db0b6fb1e3318a855fa241b1912128c87e6c294ef58da44f59635",
-      "evidence": "research/math-fleet/workers/w07/runs/20261130T035513Z/ci/46357410448",
-      "independent_review": "research/math-fleet/workers/w07/runs/20261130T035513Z/review/ci-114-success-review.json"
+      "run_id": 46358322828,
+      "head_sha": "c67c5fbc87b087ff08bea6bb4641153636297f2d",
+      "conclusion": "failure",
+      "status": "compile_failed",
+      "successful_modules": [
+        "ParityPairing",
+        "PartitionAlgebra",
+        "WeightedNormalization",
+        "CyclotomicBridge",
+        "DeclarationGuards",
+        "FiniteInvolution",
+        "OddWeightSlice",
+        "OddPrimeSupply",
+        "ExtensionGuards",
+        "PrimeAvoidance",
+        "PrimorialArithmetic",
+        "TruncatedCyclotomicPair",
+        "DivisorPairing",
+        "CyclotomicNumerator",
+        "SmallIndexTwo",
+        "EvenIntegrality",
+        "EvenGuards"
+      ],
+      "failed_module": "FinitePartitionExpansion",
+      "reason": "Pinned Mathlib has no Polynomial.coeff_monomial_apply; the finite monomial coefficient step needs the supported coefficient lemma and its equality orientation.",
+      "full_axiom_audit_completed": false,
+      "evidence": "research/math-fleet/workers/w07/runs/20261130T035513Z/ci/46358322828"
     },
-    "repair_review": "research/math-fleet/workers/w07/runs/20261130T035513Z/review/small-index-two-repair-review.json",
+    "repair_review": "research/math-fleet/workers/w07/runs/20261130T035513Z/review/finite-partition-expansion-repair-review.json",
     "device_status": "research/math-fleet/workers/w07/runs/20261130T035513Z/DEVICE_STATUS.json",
     "ci_history": [
       {
@@ -265,6 +280,35 @@
         "manifest_sha256": "24379472803db0b6fb1e3318a855fa241b1912128c87e6c294ef58da44f59635",
         "evidence": "research/math-fleet/workers/w07/runs/20261130T035513Z/ci/46357410448",
         "independent_review": "research/math-fleet/workers/w07/runs/20261130T035513Z/review/ci-114-success-review.json"
+      },
+      {
+        "run_id": 46358322828,
+        "head_sha": "c67c5fbc87b087ff08bea6bb4641153636297f2d",
+        "conclusion": "failure",
+        "status": "compile_failed",
+        "successful_modules": [
+          "ParityPairing",
+          "PartitionAlgebra",
+          "WeightedNormalization",
+          "CyclotomicBridge",
+          "DeclarationGuards",
+          "FiniteInvolution",
+          "OddWeightSlice",
+          "OddPrimeSupply",
+          "ExtensionGuards",
+          "PrimeAvoidance",
+          "PrimorialArithmetic",
+          "TruncatedCyclotomicPair",
+          "DivisorPairing",
+          "CyclotomicNumerator",
+          "SmallIndexTwo",
+          "EvenIntegrality",
+          "EvenGuards"
+        ],
+        "failed_module": "FinitePartitionExpansion",
+        "reason": "Pinned Mathlib has no Polynomial.coeff_monomial_apply; the finite monomial coefficient step needs the supported coefficient lemma and its equality orientation.",
+        "full_axiom_audit_completed": false,
+        "evidence": "research/math-fleet/workers/w07/runs/20261130T035513Z/ci/46358322828"
       }
     ],
     "verified_baseline": {

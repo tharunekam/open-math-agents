@@ -1,0 +1,36 @@
+{
+  "change": "Replace the single Polynomial.coeff_monomial_apply reference with Polynomial.coeff_monomial in finiteEulerProduct_coeff. No other source byte changes.",
+  "claim_limits": [
+    "No successful 154-target native or axiom audit is claimed by this source review.",
+    "The cyclotomic coefficient identity remains outside the 154 bundle; its formal model-parity scope is unchanged."
+  ],
+  "failure_run": {
+    "head": "c67c5fbc87b087ff08bea6bb4641153636297f2d",
+    "id": 46358322828,
+    "job_id": 141647520550
+  },
+  "manifest": {
+    "after_sha256": "aed9d57111fdff7de6a027d35d52528bf9e1bcd2a3ca33d77aef84e4e72c7807",
+    "before_sha256": "30696cb2fcd1a078bc1952704377fe3379d578f5473063c619f424e7470e73f9",
+    "only_change_is_source_hash": true,
+    "targets_unchanged": 154
+  },
+  "mathematical_review": "The intended step remains the elementary monomial coefficient identity, selecting the coefficient product exactly when the monomial weighted degree equals n. All definitions, theorem statements, the partition condition and the follow-up proof step are unchanged. Native CI must still confirm this API and the resulting elaboration.",
+  "remote_mutations_by_this_review": false,
+  "repository_scope": "tharunekam/open-math-agents",
+  "review_type": "independent_single_API_reference_repair_review",
+  "reviewed_at": "2026-11-30T05:20:25.349345+00:00",
+  "schema_version": 1,
+  "source": {
+    "after_sha256": "0314cc3d432959c25921ad4b353e9e5a724ae2cacfeb8e51fbc64c5538b6ef2f",
+    "before_sha256": "63d57500e30802c728b818e3adc7ec83c9f5b1a0ccbe23d208060c8b56379481",
+    "exact_reverse_delta_restores_previous_hash": true,
+    "file": "FinitePartitionExpansion.lean"
+  },
+  "unchanged": {
+    "all_guards_and_mathematical_scope_unchanged": true,
+    "other_21_Lean_files_byte_identical": true,
+    "runner_sha256": "1f2c6a11e3e01f3ed7fb4a7be694e80118ba28eaa354ecd98009605b0a90a5ba"
+  },
+  "verdict": "pass_exact_API_name_repair_native_rerun_pending"
+}

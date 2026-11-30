@@ -1,0 +1,15 @@
+SmallIndexTwo.lean:37:2: warning: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+SmallIndexTwo.lean:115:69: warning: This simp argument is unused:
+  Polynomial.coeff_X
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [cyclotomicPair, cyclotomic_four_int, Polynomial.coeff_one, cyclotomic_four_mul_prime_coeff_two hq h2q]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
