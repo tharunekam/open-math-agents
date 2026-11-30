@@ -1,0 +1,181 @@
+{
+  "schema_version": 1,
+  "kind": "independent_helper_verifier_review",
+  "reviewed_at": "2026-11-30T04:11:21Z",
+  "reviewer": {
+    "role": "independent_scope_provenance_and_verification_contract_reviewer",
+    "implemented_adapter": false
+  },
+  "verdict": "approved_for_initial_helper_execution",
+  "blocking_findings_remaining": 0,
+  "repository": "tharunekam/open-math-agents",
+  "deployment_branch": "research/math-fleet/w10",
+  "approved_files": [
+    {
+      "bytes": 5476,
+      "git_blob": "4bc9b37dcad76f7f7b7222e01c9d847cc67b28a2",
+      "path": ".github/workflows/math-fleet-helper.yml",
+      "sha256": "1119fcb0d5ad50b13c6bba44db934475b13ef75126750b830930223e2584072f"
+    },
+    {
+      "bytes": 24604,
+      "git_blob": "d53a17bf75a46212c8b9df658bfbea31e96bc28f",
+      "path": "research/math-fleet/helper-verifier/verify.py",
+      "sha256": "e56a51a15f49fe7b4b234144450a0b0733100d151a8c20820f0b756f2af2afcf"
+    },
+    {
+      "bytes": 17016,
+      "git_blob": "f247d9fd9ccc6ecf05a005f74cd517e6b69cc3de",
+      "path": "research/math-fleet/helper-verifier/test_verify.py",
+      "sha256": "f77823957c22b7d8c1f57eec22d1c5969c78e18ab57c89c55c632eb2af4b640f"
+    },
+    {
+      "bytes": 4322,
+      "git_blob": "ac8f5bf10caf16d5562a0b6286ea2f929f8c60e4",
+      "path": "research/math-fleet/helper-verifier/request.json",
+      "sha256": "4acb2aaa5be9b3636271c062bc8450219765334909076886e991ca37f6fd817c"
+    },
+    {
+      "bytes": 9267,
+      "git_blob": "7e22da90ec765727d5c55675c41aee2c560a1874",
+      "path": "research/math-fleet/helper-verifier/README.md",
+      "sha256": "8cbd560147003a43d55deca009d959f060a2ac3d8e89277857521ee5c04195da"
+    },
+    {
+      "bytes": 759,
+      "git_blob": "f5b2cec2f3a04393ff785e43eaa08f724849ee2a",
+      "path": "research/math-fleet/helper-verifier/runtime-pin-evidence.json",
+      "sha256": "02e0420a160f024dd628e494b0e32b1f06ad26bed03041befd4f9ef5a73a311c"
+    }
+  ],
+  "request": {
+    "path": "research/math-fleet/helper-verifier/request.json",
+    "sha256": "4acb2aaa5be9b3636271c062bc8450219765334909076886e991ca37f6fd817c",
+    "verification_key": "ed15bbd321291da481c1e7fa7f2e8a0843739c9169c4915fa0594df2c17a1297",
+    "source_repository": "tharunekam/open-math-agents",
+    "source_bundle_commit": "cbbaa0db7f2dbe0348617f1d7e875815fdf554ff",
+    "source_declarations": 14,
+    "named_guard_declarations": 14,
+    "required_axiom_reports": 28
+  },
+  "source_and_guard_inputs": [
+    {
+      "path": "research/math-fleet/workers/w10/runs/20261130T040152Z/helper-checks/a086811/ParityPairing.lean",
+      "git_blob": "f3fd52c41ed1b9d565d820d1bd72fe672c837878",
+      "sha256": "d3b204b9b6fe8c2dc2cc8b9c8ccea470d82c4c7bae80817f85807fbdce956442",
+      "mode": "100644"
+    },
+    {
+      "path": "research/math-fleet/workers/w10/runs/20261130T040152Z/helper-checks/a086811/ParityPairing.guard.lean",
+      "git_blob": "8d1b733ccc55a8786a77f90be57ef4dee8d85af4",
+      "sha256": "3ec5033b6f907ec7527c089996b27ed9fda4debf7ba12d260f17af97326c86e9",
+      "mode": "100644"
+    },
+    {
+      "path": "research/math-fleet/workers/w10/runs/20261130T040152Z/helper-checks/a086811/TruncatedCyclotomicPair.lean",
+      "git_blob": "22da3167f7868036af9a0569220cc45988b7ecf2",
+      "sha256": "96b75b483831644613b0962a0b8c2391e02c6df2af302df5c47aaad7941992aa",
+      "mode": "100644"
+    },
+    {
+      "path": "research/math-fleet/workers/w10/runs/20261130T040152Z/helper-checks/a086811/TruncatedCyclotomicPair.guard.lean",
+      "git_blob": "1e70e691aacbcf9049a1fe64d08d1683ffb0af5a",
+      "sha256": "595895a7dec8b28f5384585bea4439393c06dab8801f9a58249e025603bd5f92",
+      "mode": "100644"
+    }
+  ],
+  "input_checks": {
+    "independently_fetched_from_same_repository": true,
+    "all_remote_hashes_and_tree_modes_match": true,
+    "actual_guard_types_manually_reviewed": true,
+    "actual_guards_directly_apply_corresponding_root_qualified_sources": true
+  },
+  "assembled_sources": [
+    {
+      "id": "a086811-parity-pairing",
+      "sha256": "68d2b09f4208a2bd1f9fd67854581ddb3661a7edc77cc8f6a3a98ab3fa90fc42",
+      "expected_axiom_reports": 12
+    },
+    {
+      "id": "a086811-truncated-cyclotomic-pair",
+      "sha256": "75a15c600f6aea0a990bb1c6c153638d35cb5c221f9a43109e2ccabb121c0d32",
+      "expected_axiom_reports": 16
+    }
+  ],
+  "independent_contract_tests": {
+    "command": "python -I -B -m unittest discover -s research/math-fleet/helper-verifier -p test_verify.py -v",
+    "methods": 28,
+    "passed": 28,
+    "failed": 0,
+    "exit_code": 0,
+    "includes_synthetic_evidence_fixtures": true,
+    "includes_real_local_git_tree_fixture": true,
+    "lean_invocations": 0
+  },
+  "corrections_verified": [
+    {
+      "id": "H1",
+      "finding": "Finalizer did not compare the exact copied request bytes with validation.request_sha256.",
+      "resolution": "Exact raw request SHA-256 equality is now enforced; changed commit metadata cannot reuse the semantic key to pass."
+    },
+    {
+      "id": "H2",
+      "finding": "Finalizer did not compare the complete provenance.inputs list.",
+      "resolution": "Exact ordered source, guard, declaration, and assembled-hash entries are reconstructed and compared; missing, duplicate, and changed entries fail."
+    },
+    {
+      "id": "H3",
+      "finding": "A source-reference occurrence inside a string could satisfy the lexical guard check.",
+      "resolution": "Quoted strings are removed before matching root-qualified source references; regression test passes. Semantic guard fidelity remains a reviewed-input boundary."
+    }
+  ],
+  "controls_reviewed": {
+    "owner_repository_allowlist": true,
+    "immutable_source_commit_blob_sha256": true,
+    "regular_nonexecutable_file_mode": true,
+    "canonical_worker_paths_only": true,
+    "request_commands_urls_flags_environment_hooks_refused": true,
+    "fixed_compiler_argv": true,
+    "source_and_named_guard_axioms_required": true,
+    "missing_duplicate_or_unexpected_axiom_reports_refused": true,
+    "allowed_axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "per_helper_timeout_seconds": 600,
+    "job_timeout_minutes": 80,
+    "actions_contents_permission": "read",
+    "persist_credentials": false,
+    "repository_secret_references": false,
+    "cache_mode": "restore_only_exact_trusted_preproof_key",
+    "cache_save": false,
+    "shared_concurrency_group": "math-fleet-verify",
+    "official_checker_fetched_or_invoked": false
+  },
+  "runtime_pins": {
+    "formal_conjectures_commit": "9097e2f90e66d2f6244209cb1c07f7120d17ec53",
+    "mathlib_commit": "0df444a360eaa60ab8c11dca51a86af692955474",
+    "lean_toolchain": "leanprover/lean4:v4.33.1",
+    "lean_commit": "819816b2e0a3bf405af45ae5c7af2491d8f5bee6",
+    "actual_hosted_runtime_still_requires_observation": true
+  },
+  "limits": [
+    "This review approves only the exact hashed implementation and initial immutable request; changed bytes need review.",
+    "Contract tests are not Lean compilation or mathematical verification.",
+    "The lexical input scan is not a hostile-code sandbox; exact source and explicit guard types require independent review.",
+    "The compiler, mathematical dependencies, trusted pre-proof cache, and hosted runner remain trusted execution inputs.",
+    "A successful deployment or workflow trigger is not a positive helper verdict; actual matching compiler, axiom, and provenance evidence is still required.",
+    "No official-checker acceptance, catalogue closure, full A086811 result, or mathematical novelty is established."
+  ],
+  "reviewer_actions": {
+    "github_mutations": 0,
+    "lease_actions": 0,
+    "new_lean_verdicts": 0,
+    "new_official_checks": 0,
+    "new_submissions": 0,
+    "new_acceptances": 0,
+    "new_catalogue_closures": 0
+  }
+}
+

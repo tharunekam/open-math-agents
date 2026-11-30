@@ -1,0 +1,154 @@
+{
+  "schema_version": 1,
+  "repository": "tharunekam/open-math-agents",
+  "mathlib_revision": "0df444a360eaa60ab8c11dca51a86af692955474",
+  "lean_toolchain": "leanprover/lean4:v4.33.1",
+  "status": "CANDIDATE_NOT_COMPILED",
+  "source_sha256": "73033d7932b0e57a21f5c098668b5f42f412087b5a863428511b36f7883780a2",
+  "dependencies": [
+    {
+      "key": "nat_divisors",
+      "url": "https://github.com/leanprover-community/mathlib4/blob/0df444a360eaa60ab8c11dca51a86af692955474/Mathlib/NumberTheory/Divisors.lean",
+      "git_blob": "442b660cf4ab74a220c688e91e59762eb82ad68a"
+    },
+    {
+      "key": "nat_prime_basic",
+      "url": "https://github.com/leanprover-community/mathlib4/blob/0df444a360eaa60ab8c11dca51a86af692955474/Mathlib/Data/Nat/Prime/Basic.lean",
+      "git_blob": "e059d0ae408fdf5dcf90e34afbcc397a2f880a9b"
+    },
+    {
+      "key": "nat_gcd_basic",
+      "url": "https://github.com/leanprover-community/mathlib4/blob/0df444a360eaa60ab8c11dca51a86af692955474/Mathlib/Data/Nat/GCD/Basic.lean",
+      "git_blob": "67090bcc09ac64376fe015eff09fc221ee258eaf"
+    },
+    {
+      "key": "nat_parity",
+      "url": "https://github.com/leanprover-community/mathlib4/blob/0df444a360eaa60ab8c11dca51a86af692955474/Mathlib/Algebra/Ring/Parity.lean",
+      "git_blob": "8672c229f5f79c68409a19d56dec0553366582b3"
+    },
+    {
+      "key": "nat_basic",
+      "url": "https://github.com/leanprover-community/mathlib4/blob/0df444a360eaa60ab8c11dca51a86af692955474/Mathlib/Data/Nat/Basic.lean",
+      "git_blob": "f3999b1119c6277d03fed15593a5bc1e20834922"
+    },
+    {
+      "key": "nat_prime_defs",
+      "url": "https://github.com/leanprover-community/mathlib4/blob/0df444a360eaa60ab8c11dca51a86af692955474/Mathlib/Data/Nat/Prime/Defs.lean",
+      "git_blob": "5a4bb9cd22784d65a0ade53b88c3641f38c19f85"
+    }
+  ],
+  "inspected_api": [
+    {
+      "name": "Nat.mem_divisors",
+      "file": "nat_divisors",
+      "line": 108,
+      "evidence_kind": "declaration",
+      "role": "Finite-set membership is equivalent to exact divisibility and M nonzero."
+    },
+    {
+      "name": "Nat.dvd_of_mem_divisors",
+      "file": "nat_divisors",
+      "line": 114,
+      "evidence_kind": "declaration",
+      "role": "Extract exact divisibility from the fixed finite divisor set."
+    },
+    {
+      "name": "Nat.ne_zero_of_mem_divisors",
+      "file": "nat_divisors",
+      "line": 116,
+      "evidence_kind": "declaration",
+      "role": "Recover M nonzero for the image divisor."
+    },
+    {
+      "name": "Nat.pos_of_mem_divisors",
+      "file": "nat_divisors",
+      "line": 272,
+      "evidence_kind": "declaration",
+      "role": "Representatives are positive; four dividing a representative then gives index greater than one."
+    },
+    {
+      "name": "Nat.mul_div_cancel'",
+      "file": "nat_divisors",
+      "line": 303,
+      "evidence_kind": "pinned usage showing orientation",
+      "role": "M = d*(M/d) when d divides M."
+    },
+    {
+      "name": "Nat.div_mul_cancel",
+      "file": "nat_gcd_basic",
+      "line": 260,
+      "evidence_kind": "pinned usage showing orientation",
+      "role": "Removing and reinserting ell recovers each ell-bearing divisor exactly."
+    },
+    {
+      "name": "Nat.Prime.dvd_mul",
+      "file": "nat_prime_defs",
+      "evidence_kind": "declaration",
+      "role": "Euclid's lemma puts ell in the complementary quotient of an ell-free divisor."
+    },
+    {
+      "name": "Nat.even_or_odd",
+      "file": "nat_parity",
+      "line": 275,
+      "evidence_kind": "declaration",
+      "role": "Every divisor weight falls in the even remainder or odd slice."
+    },
+    {
+      "name": "Nat.odd_mul",
+      "file": "nat_parity",
+      "line": 305,
+      "evidence_kind": "declaration",
+      "role": "Transfer oddness in both directions through the exact weight product."
+    },
+    {
+      "name": "Nat.not_even_iff_odd",
+      "file": "nat_parity",
+      "line": 267,
+      "evidence_kind": "declaration",
+      "role": "Disjointness of the remainder and both odd pair halves."
+    },
+    {
+      "name": "Odd.add_odd",
+      "file": "nat_parity",
+      "line": 116,
+      "evidence_kind": "declaration",
+      "role": "ell + 1 is even."
+    },
+    {
+      "name": "Even.two_dvd",
+      "file": "nat_parity",
+      "line": 82,
+      "evidence_kind": "alias declaration",
+      "role": "Produce natural divisibility witnesses for integer casts."
+    },
+    {
+      "name": "Nat.coprime_two_left",
+      "file": "nat_prime_basic",
+      "line": 145,
+      "evidence_kind": "declaration",
+      "role": "Odd quotient is coprime to two."
+    },
+    {
+      "name": "Nat.Coprime.pow_left",
+      "file": "nat_gcd_basic",
+      "line": 198,
+      "evidence_kind": "pinned usage",
+      "role": "Odd quotient is coprime to four."
+    },
+    {
+      "name": "Nat.Coprime.dvd_of_dvd_mul_right",
+      "file": "nat_gcd_basic",
+      "line": 102,
+      "evidence_kind": "pinned usage confirming orientation",
+      "role": "Four dividing d*(M/d), with the quotient coprime to four, implies four divides d."
+    }
+  ],
+  "ownership": {
+    "current_w07_checkpoint": "research/math-fleet/workers/w07/runs/20261130T032002Z",
+    "checkpoint_state_not_used_as_liveness_evidence": true,
+    "root_supplied_live_control_acquired_at": "2026-11-30T03:55:13Z",
+    "exact_target_claimed": false,
+    "worker_owned_files_modified": false,
+    "scope": "Separate generic arithmetic helper for review under w10; root controls publication and verification."
+  }
+}

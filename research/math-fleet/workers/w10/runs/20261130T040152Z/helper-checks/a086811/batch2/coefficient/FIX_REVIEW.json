@@ -1,0 +1,25 @@
+{
+  "schema_version": 1,
+  "reviewer": {
+    "role": "independent_mathematics_and_pinned_api_reviewer",
+    "authored_source": false
+  },
+  "verdict": "PASS_API_CORRECTION_PENDING_RECOMPILE",
+  "original_source_sha256": "96b75b483831644613b0962a0b8c2391e02c6df2af302df5c47aaad7941992aa",
+  "revised_source_sha256": "b29476ade4d3f05fb58bfce3676a2baf7c83e86b57f79d90efc262f26a5efd54",
+  "guard_sha256": "595895a7dec8b28f5384585bea4439393c06dab8801f9a58249e025603bd5f92",
+  "declaration_manifest_sha256": "dbcf0bddafab24b0f5e2658c22a697084e1d9129b2c4d7906e5e0bf5a77d05af",
+  "exact_single_replacement_verified": true,
+  "original_preserved": true,
+  "statement_changes": false,
+  "additional_proof_changes": false,
+  "pinned_api": {
+    "name": "Finset.HasAntidiagonal.mem_antidiagonal",
+    "mathlib_revision": "0df444a360eaa60ab8c11dca51a86af692955474",
+    "git_blob": "20680f96467c522c8a3d839900bd371e5c81d884",
+    "path": "Mathlib/Algebra/Order/Antidiag/Prod.lean"
+  },
+  "finding": "The fully qualified class field has exactly the iff required for membership in Finset.HasAntidiagonal.antidiagonal k. The prior shorter name selected an unrelated three-argument finite-set antidiagonal theorem under import Mathlib.",
+  "compiled": false,
+  "next_gate": "Recompile corrected source and unchanged guards and audit all selected declarations."
+}

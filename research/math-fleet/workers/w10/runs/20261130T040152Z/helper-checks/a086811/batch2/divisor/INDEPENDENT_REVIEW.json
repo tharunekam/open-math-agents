@@ -1,0 +1,79 @@
+{
+  "schema_version": 1,
+  "reviewer": {
+    "role": "independent_mathematics_and_pinned_api_reviewer",
+    "authored_source": false
+  },
+  "verdict": "PASS_ORDINARY_MATHEMATICS_AND_SOURCE_REVIEW_PENDING_COMPILER",
+  "source": "DivisorPairing.lean",
+  "source_sha256": "73033d7932b0e57a21f5c098668b5f42f412087b5a863428511b36f7883780a2",
+  "guard_sha256": "4adcf7d31e1d0531d7dd33b491cdce7685bcd547ef53dd059c501d617ae35b04",
+  "declarations_sha256": "3dbaad8c907ce907f77837033e580ccdc5cd0a0ca6e0b0214f2a31e14e292e54",
+  "compiled": false,
+  "source_edits": false,
+  "external_mutations": false,
+  "findings": [
+    "Euclid's lemma proves adjoining ell to every representative still gives a divisor; no squarefree-M assumption is used.",
+    "The inverse representative d/ell is exact and ell-free using precisely ell^2 not dividing M.",
+    "M positive implies every relevant divisor is positive, justifying the quotient identity by natural-number cancellation.",
+    "Oddness transfers correctly in both directions; images and representatives are disjoint and both avoid the even-weight rest.",
+    "Coverage is proved in both directions, including the divisor d=M.",
+    "The paired weight sum has explicit factor ell+1 and its natural divisibility witness is correctly cast to integers.",
+    "The four-divisibility lemma uses the correct coprime cancellation orientation, and positive representatives therefore have index greater than one.",
+    "All ten guard types and binder orders match the source declarations; no weakened conclusion or added assumption was found."
+  ],
+  "pinned_apis_independently_checked": [
+    "Nat.mem_divisors and positive divisor facts",
+    "Nat.even_or_odd, Nat.odd_mul, Nat.not_even_iff_odd",
+    "Nat.coprime_two_left",
+    "Nat.Coprime.pow_left usage",
+    "Nat.Coprime.dvd_of_dvd_mul_right orientation"
+  ],
+  "supplementary_finite_check": {
+    "implementation": "Independent inline Python check reported by reviewer; no file was written.",
+    "M_range": [
+      1,
+      500
+    ],
+    "eligible_panels": 665,
+    "pair_orbits": 1320,
+    "divisor_memberships": 4422,
+    "checks": [
+      "coverage",
+      "both disjointness conditions",
+      "injectivity",
+      "exact quotient identity",
+      "even paired weights",
+      "inverse representative",
+      "four-divisibility and index greater than one when 4|M"
+    ],
+    "universal_or_kernel_evidence": false
+  },
+  "missing_hypothesis_counterexamples": [
+    {
+      "omitted": "ell^2 does not divide M",
+      "M": 9,
+      "ell": 3,
+      "failure": "The divisor 9 is missing."
+    },
+    {
+      "omitted": "ell is odd",
+      "M": 2,
+      "ell": 2,
+      "failure": "The divisor 2 is missing."
+    },
+    {
+      "omitted": "ell is prime",
+      "M": 9,
+      "ell": 9,
+      "failure": "The image incorrectly contains 27."
+    },
+    {
+      "omitted": "ell divides M",
+      "M": 1,
+      "ell": 3,
+      "failure": "The image incorrectly contains 3."
+    }
+  ],
+  "next_gate": "Real pinned Lean compilation and source/guard axiom reports."
+}

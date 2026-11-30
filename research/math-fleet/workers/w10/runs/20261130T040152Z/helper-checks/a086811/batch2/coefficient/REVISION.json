@@ -1,0 +1,22 @@
+{
+  "schema_version": 1,
+  "status": "CORRECTION_PENDING_RECOMPILE",
+  "original_source_commit": "cbbaa0db7f2dbe0348617f1d7e875815fdf554ff",
+  "original_source_sha256": "96b75b483831644613b0962a0b8c2391e02c6df2af302df5c47aaad7941992aa",
+  "fixed_source_sha256": "b29476ade4d3f05fb58bfce3676a2baf7c83e86b57f79d90efc262f26a5efd54",
+  "change": "Only source line 71: fully qualify Finset.HasAntidiagonal.mem_antidiagonal instead of the colliding Finset.mem_antidiagonal name.",
+  "statement_or_guard_changes": false,
+  "pinned_api": {
+    "mathlib_revision": "0df444a360eaa60ab8c11dca51a86af692955474",
+    "path": "Mathlib/Algebra/Order/Antidiag/Prod.lean",
+    "git_blob": "20680f96467c522c8a3d839900bd371e5c81d884",
+    "field_line": 69,
+    "declaration": "Finset.HasAntidiagonal.mem_antidiagonal"
+  },
+  "compiler_evidence": {
+    "prior_exit": "error",
+    "effect": "The colliding membership theorem caused a type mismatch and propagated sorryAx to its dependent declarations; no blanket module success is claimed.",
+    "next_batch": "Recompile the corrected coefficient helper with 8 declaration/guard pairs and the separate divisor helper with 10 pairs; do not rerun the already successful original 6 parity declarations.",
+    "log": "research/math-fleet/workers/w10/runs/20261130T040152Z/kernel-evidence/batch1/a086811-truncated-cyclotomic-pair/compile.log"
+  }
+}

@@ -1,0 +1,12 @@
+#print axioms _root_.OMA.Research.A086811.reciprocal_pair_sum_eq
+#print axioms _root_.OMA.Research.A086811.Guards.reciprocal_pair_sum_eq
+#print axioms _root_.OMA.Research.A086811.two_dvd_finset_sum
+#print axioms _root_.OMA.Research.A086811.Guards.two_dvd_finset_sum
+#print axioms _root_.OMA.Research.A086811.two_dvd_weighted_pair
+#print axioms _root_.OMA.Research.A086811.Guards.two_dvd_weighted_pair
+#print axioms _root_.OMA.Research.A086811.two_dvd_paired_sum
+#print axioms _root_.OMA.Research.A086811.Guards.two_dvd_paired_sum
+#print axioms _root_.OMA.Research.A086811.two_dvd_weighted_sum_of_pairing
+#print axioms _root_.OMA.Research.A086811.Guards.two_dvd_weighted_sum_of_pairing
+#print axioms _root_.OMA.Research.A086811.exists_int_of_two_mul_eq_even
+#print axioms _root_.OMA.Research.A086811.Guards.exists_int_of_two_mul_eq_even

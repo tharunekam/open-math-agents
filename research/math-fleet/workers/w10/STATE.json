@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "worker_id": "w10",
-  "updated_at": "2026-11-30T04:03:00Z",
+  "updated_at": "2026-11-30T04:25:00Z",
   "status": "helper_verification_in_progress",
   "active_run": {
     "run_id": "w10-kernel-helper-20261130T035618Z-root",
@@ -330,7 +330,7 @@
       "first_solve_credit_not_inferred_from_pr_count": true
     },
     "a086811_helper_continuation": {
-      "stage": "research",
+      "stage": "partial_kernel_checked_with_changed_source_continuation",
       "path": "research/math-fleet/workers/w10/runs/20261130T040152Z/helper-checks/a086811",
       "source_review": "research/math-fleet/workers/w10/runs/20261130T040152Z/helper-checks/a086811/SOURCE_REVIEW.json",
       "original_source_commit": "24dfbc2c6ccd0b981e1ac29f03575915a5fe4991",
@@ -341,10 +341,30 @@
       "development_owner": "w07",
       "verification_owner": "w10",
       "new_submissions": 0,
-      "new_catalogue_closures": 0
+      "new_catalogue_closures": 0,
+      "kernel_checked_scope": "Original six parity declarations and their six explicit-type guards only; the first coefficient module was rejected.",
+      "new_source_declarations_kernel_checked_this_run": 6,
+      "guarded_declarations_pending_batch2": 18,
+      "first_run": {
+        "run_id": 46351881844,
+        "workflow_commit": "23d1ce8a6dbfe829ad749cb226b05e92c54b0160",
+        "run_url": "https://github.com/tharunekam/open-math-agents/actions/runs/46351881844",
+        "artifact_sha256": "368b30a10e5ba8c1666b5f186d92f2c449a0d8565ecb5069345a25e07e289865",
+        "evidence": "research/math-fleet/workers/w10/runs/20261130T040152Z/kernel-evidence/batch1",
+        "result": "Original parity helper passed; coefficient bridge rejected on one wrong antidiagonal API reference; evidence preserved."
+      },
+      "next_batch": {
+        "path": "research/math-fleet/workers/w10/runs/20261130T040152Z/helper-checks/a086811/batch2",
+        "coefficient_sha256": "b29476ade4d3f05fb58bfce3676a2baf7c83e86b57f79d90efc262f26a5efd54",
+        "divisor_sha256": "73033d7932b0e57a21f5c098668b5f42f412087b5a863428511b36f7883780a2",
+        "coefficient_guard_pairs": 8,
+        "divisor_guard_pairs": 10,
+        "status": "source_reviewed_pending_pinned_compilation",
+        "unchanged_successful_parity_recompiled": false
+      }
     }
   },
-  "next_action": "Under the current w10 worker lease, complete independent review of the isolated helper verifier, compile the hash-pinned A086811 original pairing and new coefficient bridge with explicit type guards and axiom reports, repair from actual compiler diagnostics, and publish exact evidence for w07. Preserve prior completed boundary-carry and countermodel certificates. Restrict all project operations to tharunekam/open-math-agents.",
+  "next_action": "Compile the independently reviewed coefficient API correction and new concrete divisor-pairing module. Preserve actual compiler failures; audit exact source and guard axiom reports. In parallel assemble a separate conditional numerator-parity helper, leaving target-specific specialization and nonnegativity with w07.",
   "exclusions": {
     "path": "research/math-fleet/workers/w10/reviews/20261129/target-exclusions.json",
     "ids": [
