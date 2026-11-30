@@ -1,0 +1,111 @@
+--- a/tools/credit.sh
++++ b/tools/credit.sh
+@@ -3,6 +3,11 @@
+ # It reads the pull request with the workflow's own GitHub token and sends it with an OIDC token that proves to the
+ # site where the request comes from, so the site needs no GitHub API call of its own (anonymous calls are rate-limited).
+ set -euo pipefail
++# Only the canonical repository reports credits to the desk.
++if [[ ${GITHUB_REPOSITORY:-} != lefttosolve2/open-math-agents ]]; then
++  echo '{"status":"skipped","reason":"repository does not publish desk credits"}'
++  exit 0
++fi
+ PR="$1"
+ # An API, payload or authentication error can exit early under set -e.
+ # Keep the PR retryable on every nonterminal exit.
+--- a/tools/ledger_post.sh
++++ b/tools/ledger_post.sh
+@@ -9,6 +9,7 @@
+ #                            replaces ID in ledger_loop.id
+ # State next to $LEDGER_FILE: ledger.sent (lines confirmed), ledger.resent, ledger_loop.id.
+ set -uo pipefail
++[[ ${GITHUB_REPOSITORY:-} == lefttosolve2/open-math-agents ]] || exit 0
+ [ -n "${LEDGER_FILE:-}" ] || exit 0
+ D=$(dirname "$LEDGER_FILE")
+ if [ "${1:-once}" = loop ]; then
+--- a/tools/merger_loop.sh
++++ b/tools/merger_loop.sh
+@@ -456,6 +456,7 @@
+   return 1
+ }
+ publish_pending() {  # the open pull requests, by problem id (their title), to the site: the desk stops handing them out
++  [[ ${GITHUB_REPOSITORY:-} == lefttosolve2/open-math-agents ]] || return 0
+   # only those opened in the last 12 hours and not rejected by this merger: an abandoned or rejected pull request must
+   # not keep a problem away from everyone
+   # Also (prs, queue) every open pull request with its author and what this merger knows of it (check running, checked
+@@ -762,7 +763,8 @@
+       fi
+     fi
+     # credits the site did not record (it answered an error): retry every 10 minutes, at most 5 minutes per pass
+-    if { [ -s "$CREDIT_RETRY_FILE" ] || [ -s "$ROOT/credit_todo.txt" ]; } &&
++    if [[ ${GITHUB_REPOSITORY:-} == lefttosolve2/open-math-agents ]] &&
++       { [ -s "$CREDIT_RETRY_FILE" ] || [ -s "$ROOT/credit_todo.txt" ]; } &&
+        [ $(( NOW - LAST_CREDIT )) -ge 600 ] && { [ -z "$CPID" ] || ! kill -0 "$CPID" 2>/dev/null; }; then
+       LAST_CREDIT=$NOW
+       timeout 300 flock -n "$ROOT/credit-retry.lock" python3 -I "$ROOT/base/tools/credit_retries.py" retry &
+--- a/tests/test_credit_retries.py
++++ b/tests/test_credit_retries.py
+@@ -57,6 +57,30 @@
+             subprocess.run([*cmd, "retry"], env=env, check=True)
+             self.assertEqual(snapshot(), "")
+ 
++    def test_fork_credit_and_ledger_skip_before_any_requests(self):
++        with tempfile.TemporaryDirectory() as tmp:
++            root = Path(tmp)
++            calls = root / "network-calls"
++            for name in ("gh", "curl"):
++                command = root / name
++                command.write_text('#!/bin/sh\nprintf "%s\\n" "$0" >> "$CALLS"\nexit 1\n')
++                command.chmod(0o755)
++            ledger = root / "ledger.jsonl"
++            ledger.write_text('{"pr":17}\n')
++            env = {**os.environ, "GITHUB_REPOSITORY": "tharunekam/open-math-agents",
++                   "REPO": "tharunekam/open-math-agents", "PATH": f"{root}:{os.environ['PATH']}",
++                   "CALLS": str(calls), "LEDGER_FILE": str(ledger),
++                   "ACTIONS_ID_TOKEN_REQUEST_URL": "https://mock.invalid/oidc",
++                   "ACTIONS_ID_TOKEN_REQUEST_TOKEN": "test"}
++            result = subprocess.run(["bash", HELPER.with_name("credit.sh"), "17"],
++                                    cwd=root, env=env, check=True, capture_output=True)
++            self.assertEqual(json.loads(result.stdout)["status"], "skipped")
++            subprocess.run(["bash", HELPER.with_name("ledger_post.sh"), "once"],
++                           cwd=root, env=env, check=True)
++            self.assertFalse(calls.exists())
++            for name in ("credit.json", "ledger_post.json", "ledger.resent"):
++                self.assertFalse((root / name).exists())
++
+     def test_initial_credit_records_a_failed_file_read(self):
+         with tempfile.TemporaryDirectory() as tmp:
+             root = Path(tmp)
+@@ -67,6 +91,7 @@
+             pr.write_text('{"number":17}')
+             inbox = root / "credit_retry.txt"
+             env = {**os.environ, "PATH": f"{root}:{os.environ['PATH']}",
++                   "GITHUB_REPOSITORY": "lefttosolve2/open-math-agents",
+                    "REPO": "owner/repo", "CREDIT_PR": str(pr), "CREDIT_FILES": "",
+                    "CREDIT_RETRY_FILE": str(inbox), "MERGE_SHA": "a" * 40}
+             result = subprocess.run(["bash", HELPER.with_name("credit.sh"), "17"],
+@@ -113,6 +138,7 @@
+             pr = dict(number=17, merged=True, base={"ref": "main"}, head={"sha": head},
+                       merge_commit_sha=sha, changed_files=1, user={"login": "author"})
+             env = {**os.environ, "PATH": f"{root}:{os.environ['PATH']}", "REPO": "owner/repo",
++                   "GITHUB_REPOSITORY": "lefttosolve2/open-math-agents",
+                    "CREDIT_RETRY_FILE": os.devnull, "CREDIT_EXPECT_HEAD": head, "CREDIT_EXPECT_MERGE": sha,
+                    "PULL": str(pull), "FILES": str(files), "POSTED": str(posted)}
+             cmd = ["bash", HELPER.with_name("credit.sh"), "17"]
+--- a/tests/test_pending_publish.sh
++++ b/tests/test_pending_publish.sh
+@@ -8,6 +8,15 @@
+ cp "$repo/tools/pending_states.py" "$ROOT/base/tools/"
+ sed -n '/^list_pending_pulls()/,/^}/p; /^publish_pending()/,/^}/p' "$repo/tools/merger_loop.sh" > publish.sh
+ source publish.sh
++(
++  export GITHUB_REPOSITORY=tharunekam/open-math-agents
++  list_pending_pulls() { touch "$ROOT/unexpected-call"; return 1; }
++  gh() { touch "$ROOT/unexpected-call"; return 1; }
++  curl() { touch "$ROOT/unexpected-call"; return 1; }
++  publish_pending
++  [[ ! -e "$ROOT/unexpected-call" && ! -e pending_post.json && ! -e recover_post.json ]]
++)
++export GITHUB_REPOSITORY=lefttosolve2/open-math-agents
+ iso() { echo '2020-01-01T00:00:00Z'; }
+ gh() {
+   case "$2" in

@@ -1,0 +1,40 @@
+{
+  "owner": "tharunekam/open-math-agents",
+  "commit": "3203d50bc2849586d20b24686804382926d0bab6",
+  "checked_branch": "math-fleet/proof/2526038dd45f4a4cf625f8d113d1a6d438825152f748e209c36e2aae317d5aab",
+  "diff": "Single new canonical proof under proofs/ only",
+  "audited_workflow_blobs": {
+    ".github/workflows/audit-solved.yml": "2c5403ee6190efebb750ff2839173ad0249a4cb5",
+    ".github/workflows/backlog.yml": "b91ef307706baf934a02872bbece170477037015",
+    ".github/workflows/batch-check.yml": "522163cf22e1e0d8c93ad50fe796b2d59aa754bd",
+    ".github/workflows/check-proof.yml": "4fae001ee37ca1939c5f26e07aab927b2a77c91f",
+    ".github/workflows/deploy-cloudflare.yml": "b45bfd3348823b0c9c22d32bd932ad3bfa0902d8",
+    ".github/workflows/proposals.yml": "4b9e449d188b5b1ddab34e5d4bc94cfdbf7a7850",
+    ".github/workflows/status-sync.yml": "a4bf2b6e6a76fce8aad38f367f3680ff9e53a22d",
+    ".github/workflows/test.yml": "3510b31b9cea2b59abf5aa9d731747a6d9195c33",
+    ".github/workflows/verdict.yml": "402e4a96417d1ca3688697eaf96755db4f15088f",
+    ".github/workflows/warm-lean-cache.yml": "0cc7bc469a0a2ef132a9917635f6cc385a66e54d"
+  },
+  "audited_merger_script_blobs": {
+    "tools/credit.sh": "fcc87dd984d5e7675227fac7ae449b503e727c47",
+    "tools/verdict_one.sh": "955fcd82e7a6ef8c109cf74018359859ae2caa63",
+    "tools/merger_loop.sh": "599da4513ab9c06f3acc3d4a50128e93c494c894",
+    "tools/batch_verdicts.sh": "606ee1ea9ff35463732e7d9cc4ca7637e1e5765d",
+    "tools/backlog_pass.sh": "52dc1bf2c95e187039fe85d507744ebadfb5db95"
+  },
+  "new_branch_push_matching_workflows": [],
+  "opening_or_updating_proof_pr_matching_workflows": [
+    "check-proof"
+  ],
+  "check_proof_job_condition": "Runs unless the owner repository variable OMA_CHECK_PROOF is off.",
+  "direct_downstream_workflow_run": [],
+  "pr_closed_and_merged": [
+    "verdict (pull_request_target closed, merged == true)"
+  ],
+  "scheduled_external_effect": "If running, backlog invokes merger_loop.sh to poll open owner PRs and post a pending feed (including title-derived target, PR number, handle, time and status) to OMA_SITE, default lefttosolve.com. A passing PR may be automatically merged.",
+  "merge_external_effect": "credit.sh sends full PR body, handle, PR URL, PR number, base, opening time, merge SHA and file names/status plus audience-specific OIDC to OMA_SITE/api/verdict. The scheduler can also post ledger records.",
+  "public_dependency_downloads": "The proof check downloads public formal-conjectures at catalog commit, optional Lean bootstrap and package cache. On a cold cache its Elan bootstrap script URL tracks master.",
+  "source_and_credentials": "No raw proof file in identified pending and credit JSON payloads. Service-audience OIDC is intentionally sent. Owner GitHub API token and any optional GitHub App private key are not fields in these payloads.",
+  "unknowns": "Operational enablement and current OMA_SITE/other variables were not established. The compiled checker artifacts and independent file hashes are separate from this PR-route review. Third-party installed apps and webhook settings are outside workflow source.",
+  "repo_mutations_by_review": 0
+}

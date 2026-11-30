@@ -1,8 +1,8 @@
 {
   "schema_version": 1,
   "worker_id": "w02",
-  "updated_at": "2026-11-30T04:06:07Z",
-  "status": "exact_erdos1013_candidate_ready_for_hosted_kernel_check",
+  "updated_at": "2026-11-30T04:36:23.093971Z",
+  "status": "exact_erdos1013_leaf_official_checked_owner_pr_checking",
   "active_run": {
     "run_id": "w02-erdos1013-20261130T035641Z",
     "worker_generation": 6,
@@ -30,7 +30,7 @@
   },
   "source_checkpoint": "research/hourly-lean/STATE.json at research/lean-hourly-20261129",
   "evidence": {
-    "stage": "research",
+    "stage": "official_checked",
     "artifact_kind": "complete_exact_catalog_leaf_candidate",
     "target_id": "Erdos1013.erdos_1013.parts.ii.R2.H1",
     "scope": "The eventual pure-natural upper-ratio estimates imply convergence of h3(k+1)/h3(k) to1. R2.H2 and the unconditional parent remain unresolved.",
@@ -41,14 +41,19 @@
     "owner_main": "5423aebc6b1bd7f48c02bf689f5229deb2aee08b",
     "official_lint": "passed_exit0_exact_target_import_and_OMA_solution",
     "independent_source_review": "research/math-fleet/workers/w02/runs/20261130T035641Z/review/INDEPENDENT_REVIEW.json",
-    "kernel_check": "pending_actual_hosted_check",
-    "official_check": "pending_actual_hosted_check",
+    "kernel_check": "passed_exact_guard_and_allowed_axioms",
+    "official_check": "accepted_unmodified_pinned_checker",
     "new_exact_proofs_accepted": 0,
     "new_submissions": 0,
     "parent_target_closed": false,
-    "external_eligibility": "unassessed_under_owner_repository_only_scope_no_external_submission_authorized"
+    "external_eligibility": "unassessed_under_owner_repository_only_scope_no_external_submission_authorized",
+    "source_commit": "74b5efb5646f9b8835085af94ec7289d431e16b0",
+    "verification_report": "research/math-fleet/workers/w02/runs/20261130T035641Z/VERIFICATION.json",
+    "verification_run": "https://github.com/tharunekam/open-math-agents/actions/runs/46351274698",
+    "new_exact_leaf_proofs_kernel_checked": 1,
+    "new_exact_leaf_proofs_official_checked": 1
   },
-  "next_action": "Stay on the exact Erdos1013 R2.H1 candidate through actual hosted Lean verification; inspect guard, transitive axioms and checker verdict, repair any concrete error, and update the exact source review before counting kernel acceptance. Then continue the remaining own-repository mathematical work. Preserve the active worker/target lease and heartbeat. No external repository writes or submissions.",
+  "next_action": "Complete owner PR checks and integration; continue rigorous work on the remaining R2.H2 finite-exception gap.",
   "external_claim_held": false,
   "artifacts": [
     "research/math-fleet/workers/w02/runs/20261130T002805Z/verification/FactorRelationBridgeCheck.lean",
@@ -90,7 +95,31 @@
     "research/math-fleet/workers/w02/verify_erdos1013.py",
     "research/math-fleet/workers/w02/runs/20261130T035641Z/verification/CANDIDATE_PREFLIGHT.json",
     "research/math-fleet/workers/w02/runs/20261130T035641Z/verification/OFFICIAL_LINT.json",
-    "research/math-fleet/workers/w02/runs/20261130T035641Z/CHECKPOINT.md"
+    "research/math-fleet/workers/w02/runs/20261130T035641Z/CHECKPOINT.md",
+    "research/math-fleet/workers/w02/runs/20261130T035641Z/VERIFICATION.json",
+    "research/math-fleet/workers/w02/runs/20261130T035641Z/remaining_core/RATIO_EXCEPTIONS.md",
+    "research/math-fleet/workers/w02/runs/20261130T035641Z/remaining_core/MYCIELSKI_OBSTRUCTION.md",
+    "research/math-fleet/workers/w02/runs/20261130T035641Z/review/OWNER_PR_ROUTE.json",
+    "research/math-fleet/workers/w02/runs/20261130T035641Z/review/REMAINING_CORE_REVIEW.md",
+    "research/math-fleet/workers/w02/runs/20261130T035641Z/verification/hosted/verdict.json",
+    "research/math-fleet/workers/w02/runs/20261130T035641Z/verification/hosted/result.json",
+    "research/math-fleet/workers/w02/runs/20261130T035641Z/verification/hosted/SHA256SUMS",
+    "research/math-fleet/workers/w02/runs/20261130T035641Z/verification/hosted/provenance.json",
+    "research/math-fleet/workers/w02/runs/20261130T035641Z/verification/hosted/lint-exit.json",
+    "research/math-fleet/workers/w02/runs/20261130T035641Z/verification/hosted/validation.json",
+    "research/math-fleet/workers/w02/runs/20261130T035641Z/verification/hosted/proof-invocation.json",
+    "research/math-fleet/workers/w02/runs/20261130T035641Z/verification/hosted/axioms.json",
+    "research/math-fleet/workers/w02/runs/20261130T035641Z/verification/hosted/guard.lean",
+    "research/math-fleet/workers/w02/runs/20261130T035641Z/verification/hosted/build-invocation.json",
+    "research/math-fleet/workers/w02/runs/20261130T035641Z/verification/hosted/checker-exit.json",
+    "research/math-fleet/workers/w02/runs/20261130T035641Z/verification/hosted/proof.log",
+    "research/math-fleet/workers/w02/runs/20261130T035641Z/verification/hosted/compiled-submission.lean",
+    "research/math-fleet/workers/w02/runs/20261130T035641Z/verification/hosted/build.log",
+    "research/math-fleet/workers/w02/runs/20261130T035641Z/verification/hosted/lint.json",
+    "research/math-fleet/workers/w02/runs/20261130T035641Z/verification/hosted/request.json",
+    "research/math-fleet/workers/w02/runs/20261130T035641Z/verification/hosted/INDEPENDENT_AUDIT.json",
+    "research/math-fleet/workers/w02/runs/20261130T035641Z/verification/hosted/environment.json",
+    "research/math-fleet/workers/w02/runs/20261130T035641Z/verification/hosted/source.lean"
   ],
   "current_run_path": "research/math-fleet/workers/w02/runs/20261130T035641Z",
   "last_run": {
@@ -272,9 +301,11 @@
     "driver": "research/math-fleet/workers/w02/verify_erdos1013.py",
     "frozen_verifier_owner_commit": "e7ef1b98250fda5d75b8dfbcb111e063e2d31bf8",
     "checker_owner_commit": "e191f84ed55c2358d609a1160837cbc1397e06bd",
-    "status": "prepared_for_real_run",
+    "status": "accepted",
     "sibling_w10_modified": false,
-    "official_tools_modified": false
+    "official_tools_modified": false,
+    "run_url": "https://github.com/tharunekam/open-math-agents/actions/runs/46351274698",
+    "proof_sha256": "c0262de13ca69107971524225a685e22ae26ee4e72c307e6767b8fb458acb5a3"
   },
   "prior_graph_helper_evidence": {
     "new_exact_proofs_accepted": 0,
@@ -325,5 +356,24 @@
     "private_project_content_in_published_delta": "No recognizable unrelated proprietary code or credentials found in independent bounded audit",
     "audit_report": "research/math-fleet/workers/w02/runs/20261130T035641Z/SCOPE_AUDIT.md",
     "metadata_cleanup": "Internal role labels and historical absolute workspace paths replaced; mathematical source snapshots unchanged."
+  },
+  "owner_integration": {
+    "branch": "math-fleet/proof/2526038dd45f4a4cf625f8d113d1a6d438825152f748e209c36e2aae317d5aab",
+    "head": "c4788cf325065429729806944546e1f17937d267",
+    "same_proof_bytes": true,
+    "changed_files": 1,
+    "pr_created": true,
+    "hold": null,
+    "pr_url": "https://github.com/tharunekam/open-math-agents/pull/8",
+    "pr_number": 8,
+    "status": "open_checking",
+    "reporting_guard_commit": "464c322f13d504bc7e7ab85e8cbb164c9b719615"
+  },
+  "remaining_core_research": {
+    "status": "independently_reviewed_ordinary_math_not_Lean",
+    "ratio_exception_bound": "research/math-fleet/workers/w02/runs/20261130T035641Z/remaining_core/RATIO_EXCEPTIONS.md",
+    "graph_construction_obstruction": "research/math-fleet/workers/w02/runs/20261130T035641Z/remaining_core/MYCIELSKI_OBSTRUCTION.md",
+    "independent_review": "research/math-fleet/workers/w02/runs/20261130T035641Z/review/REMAINING_CORE_REVIEW.md",
+    "exact_R2_H2_solved": false
   }
 }

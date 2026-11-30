@@ -1,0 +1,66 @@
+{
+  "schema_version": 1,
+  "repository": "tharunekam/open-math-agents",
+  "commit": "464c322f13d504bc7e7ab85e8cbb164c9b719615",
+  "parent": "3203d50bc2849586d20b24686804382926d0bab6",
+  "normal_fast_forward": true,
+  "changed_files": {
+    "tools/credit.sh": {
+      "old": "fcc87dd984d5e7675227fac7ae449b503e727c47",
+      "new": "72ccd80873902c5563c78aaf031f9100ae7ccec7",
+      "sha256": "c8f3badf2ed70f6dc4c6319edba4c7b4b972e4a39c6c3f9045b9f6f6abaeea31"
+    },
+    "tools/ledger_post.sh": {
+      "old": "ee172a7c990f75e109593f9f9dbaf1ab99c02f0b",
+      "new": "3e7d37dd0d03c40c191f8cb11654bc17deec1343",
+      "sha256": "c927d8b894a8c49a594ba9bfb277f3791285108e34f079047cd1e3960a7bbe46"
+    },
+    "tools/merger_loop.sh": {
+      "old": "599da4513ab9c06f3acc3d4a50128e93c494c894",
+      "new": "888bbf01839f457008cdadf90c31e6bbc30fb261",
+      "sha256": "8931dd48f1a6edd314b91c8ce6668362aab724793418ad8abc6cd1f683490e60"
+    },
+    "tests/test_credit_retries.py": {
+      "old": "8026b9dfff026d443ab2ed77796669b828ff31dd",
+      "new": "d109837e7c5b240c6d4bee436633f1331ea08b40",
+      "sha256": "b49cb746a42080c411b309e65aae025672d057070eb40825e8a5b4027da17d42"
+    },
+    "tests/test_pending_publish.sh": {
+      "old": "adc46fe1000edf543ea2ee975e04e802ce8809d7",
+      "new": "49e24cbcfed273fac275cbf485ed3346daac3e64",
+      "sha256": "49451ee67d80baeea0781530fdea2db0f95b20b057fb9541f424b1b51d96974e"
+    }
+  },
+  "exact_five_file_delta_checked": true,
+  "original_executable_modes_preserved": true,
+  "independent_review": "pass",
+  "offline_tests": {
+    "credit_and_retry_tests_passed": 8,
+    "pending_publication_suite": "pass",
+    "fail_closed_identity_cases": 3,
+    "canonical_credit_and_ledger_payloads_identical": true,
+    "network_requests_in_tests": 0
+  },
+  "blocked_owner_reporting": [
+    "credit",
+    "pending",
+    "ledger",
+    "scheduled_credit_retries"
+  ],
+  "guards_before": [
+    "report_PR_reads",
+    "report_OIDC_requests",
+    "report_payload_construction"
+  ],
+  "preserved": [
+    "owner_proof_checking",
+    "in_repository_merging",
+    "existing_schedules"
+  ],
+  "remaining_observed_request": "Existing anonymous /solved latency GET contains no PR metadata or OIDC.",
+  "hosted_test_run_url": "https://github.com/tharunekam/open-math-agents/actions/runs/46354055896",
+  "hosted_test_status": "in_progress",
+  "trusted_merge_report_script_source": "owner main",
+  "historical_reporting": "Four observed earlier owner verdict jobs attempted reporting; fail-open steps do not prove remote acceptance.",
+  "scope_limit": "Checks cover this five-file delta and audited owner workflows, not an assertion about all repository history."
+}
