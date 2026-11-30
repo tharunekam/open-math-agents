@@ -1,0 +1,50 @@
+{
+  "status": "single_observed_arithmetic_normalization_repair_prepared_independent_review_and_actual_compile_pending",
+  "changes": [
+    {
+      "old": {
+        "filename": "BoundedClassesBarrierAppend.lean",
+        "bytes": 7416,
+        "sha256": "1f170aa574ced8dd35c92460b3a5b6a95be32f108b9375b093784b6d8cc18e79",
+        "git_blob": "913bf71e8b924074e3333abaa9f7f4f38f0d02b3"
+      },
+      "new": {
+        "filename": "BoundedClassesBarrierRepairAppend.lean",
+        "bytes": 7533,
+        "sha256": "a76f7208f3def6079215d500b9cc33d5a7e1a24e5e4fec7f054be21cacaed161",
+        "git_blob": "1e114a2772ab59a5ed71853b8242fcfd8bf03159"
+      }
+    },
+    {
+      "old": {
+        "filename": "ColorCoverClassBarrier.lean",
+        "bytes": 109391,
+        "sha256": "b539e37c7f24b4dcb7aab7165aca500366ec3a7db028516000d0fd4cfbd90ef8",
+        "git_blob": "71299a43f99d47d9f5f76880836f5707a2396872"
+      },
+      "new": {
+        "filename": "ColorCoverClassBarrierRepair.lean",
+        "bytes": 109508,
+        "sha256": "062a4c7015bb771fbd8fd5e6ea100ea7d20f120d539103d0167aec04cea2e78c",
+        "git_blob": "37bd97e7c8deb20e159443cca9b886dc6d23c01d"
+      }
+    }
+  ],
+  "unchanged_guards": {
+    "filename": "ColorCoverClassBarrierGuards.lean",
+    "bytes": 46734,
+    "sha256": "7f3d98b2a1456fc437c6db42337c5db83b2967e8a72df4ab0fe37e9d9feaa595",
+    "git_blob": "9aeb728c1edde0c130edf48b65a1092280a9a449"
+  },
+  "exactly_one_proof_site_changed": true,
+  "all_65_statement_bytes_preserved": true,
+  "accepted54_prefix_preserved": true,
+  "earlier_reviewed60_prefix_preserved": true,
+  "rejected_originals_preserved": true,
+  "imports_guards_and_other_source_unchanged": true,
+  "observed_remaining_goal": "b + (1 + (1 + (2*order(p+k)+order(k+1)))) = b + (2 + (2*order(p+k)+order(k+1)))",
+  "proof_repair": "Congruence under addition of b applied to the reversed Nat.add_assoc 1 1 X; the closed numeral1+1 definitionally reduces to2.",
+  "actual_failed_batch": "46403451397",
+  "failed_batch_accepted_additions": 0,
+  "actual_kernel_acceptance_claimed": false
+}

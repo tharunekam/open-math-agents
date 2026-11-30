@@ -1,0 +1,135 @@
+/home/runner/work/open-math-agents/open-math-agents/helper-evidence/color-cover-class-barrier/assembled.lean:1802:19: warning: This simp argument is unused:
+  Nat.add_assoc
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [Nat.add_comm, Nat.add_left_comm]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/home/runner/work/open-math-agents/open-math-agents/helper-evidence/color-cover-class-barrier/assembled.lean:2778:19: warning: This simp argument is unused:
+  Nat.add_assoc
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [Nat.add_comm, Nat.add_left_comm]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/home/runner/work/open-math-agents/open-math-agents/helper-evidence/color-cover-class-barrier/assembled.lean:2859:12: warning: This simp argument is unused:
+  Nat.mul_add
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [two_mul, Nat.add_assoc, Nat.add_comm, Nat.add_left_comm]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/home/runner/work/open-math-agents/open-math-agents/helper-evidence/color-cover-class-barrier/assembled.lean:2993:50: warning: This simp argument is unused:
+  Nat.mul_left_comm
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [Nat.mul_assoc, Nat.mul_comm]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/home/runner/work/open-math-agents/open-math-agents/helper-evidence/color-cover-class-barrier/assembled.lean:3062:61: error: unsolved goals
+case e_a
+V : Type u_barrier
+J : Type v_barrier
+G : SimpleGraph V
+I : J → Set V
+S : Set V
+inst✝¹ : Fintype V
+inst✝ : Fintype J
+p k n b : ℕ
+H : SimpleGraph (Fin n)
+hp : 0 < p
+hk : 0 < k
+htriangle : G.CliqueFree 3
+hI : ∀ (j : J), G.IsIndepSet (I j)
+hcover : Covers G I (p + k)
+hS : (SimpleGraph.induce S G).Colorable p
+hHtriangle : H.CliqueFree 3
+hHchromatic : H.chromaticNumber = ↑(p + k)
+horder : Fintype.card V = n + b
+hpartition : n = Nat.card ↑S + Fintype.card J
+order : ℕ → ℕ := fun r => sInf {m | ∃ K, K.CliqueFree 3 ∧ K.chromaticNumber = ↑r}
+A : ℕ := 2 ^ (p - 1)
+M : ℕ := Fintype.card V + Fintype.card J + 1
+hshape : 2 * order (p + k) + order (k + 1) + b + 2 ≤ 2 * M
+hindex : k + 1 + (p - 1) = p + k
+hgrowth : order (p + k) + 1 ≤ A * (order (k + 1) + 1)
+hpow : 2 * A = 2 ^ p
+⊢ b + (1 + (1 + (2 * order (p + k) + order (k + 1)))) = b + (2 + (2 * order (p + k) + order (k + 1)))
+/home/runner/work/open-math-agents/open-math-agents/helper-evidence/color-cover-class-barrier/assembled.lean:3039:48: warning: This simp argument is unused:
+  Nat.add_left_comm
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [Nat.add_assoc, Nat.add_comm]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/home/runner/work/open-math-agents/open-math-agents/helper-evidence/color-cover-class-barrier/assembled.lean:3057:58: warning: This simp argument is unused:
+  Nat.mul_one
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [Nat.add_mul, Nat.mul_add, Nat.one_mul, Nat.mul_assoc, Nat.mul_comm, Nat.mul_left_comm,
+    Nat.add_assoc, Nat.add_comm, Nat.add_left_comm]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/home/runner/work/open-math-agents/open-math-agents/helper-evidence/color-cover-class-barrier/assembled.lean:3068:48: warning: This simp argument is unused:
+  Nat.mul_left_comm
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [Nat.mul_assoc, Nat.mul_comm]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+'MathFleetColorCover.colorable_add_of_colorable_complement' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MathFleetColorCoverAudit.colorable_add_of_colorable_complement' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'MathFleetColorCover.literal_minimum_le_card_colorable_complement' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'MathFleetColorCoverAudit.literal_minimum_le_card_colorable_complement' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'MathFleetColorCover.independent_cover_colorable_set_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MathFleetColorCoverAudit.independent_cover_colorable_set_bound' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'MathFleetColorCover.independent_cover_multiclass_shape_bound' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'MathFleetColorCoverAudit.independent_cover_multiclass_shape_bound' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'MathFleetColorCover.independent_cover_multiclass_extra_vertices_order_bound' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'MathFleetColorCoverAudit.independent_cover_multiclass_extra_vertices_order_bound' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'MathFleetColorCover.colorable_of_covered_by_independent_classes' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'MathFleetColorCoverAudit.colorable_of_covered_by_independent_classes' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'MathFleetColorCover.literal_minimum_succ_le_twice_add_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MathFleetColorCoverAudit.literal_minimum_succ_le_twice_add_one' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'MathFleetColorCover.literal_minimum_iterated_doubling' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MathFleetColorCoverAudit.literal_minimum_iterated_doubling' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MathFleetColorCover.independent_cover_bounded_classes_order_bound' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+'MathFleetColorCoverAudit.independent_cover_bounded_classes_order_bound' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+'MathFleetColorCover.ratio_parameter_lt_of_integral_barrier' depends on axioms: [propext]
+'MathFleetColorCoverAudit.ratio_parameter_lt_of_integral_barrier' depends on axioms: [propext]
+'MathFleetColorCover.independent_cover_target_ratio_requires_many_classes' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+'MathFleetColorCoverAudit.independent_cover_target_ratio_requires_many_classes' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]

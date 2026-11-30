@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "worker_id": "w10",
-  "updated_at": "2026-11-30T10:49:33Z",
+  "updated_at": "2026-11-30T10:56:51Z",
   "status": "active_color_cover_construction_research",
   "active_run": {
     "run_id": "w10-color-cover-recurrence-20261130T0711Z",
@@ -1593,7 +1593,7 @@
       "new_pairs": 11,
       "expected_reports": 22,
       "total_source_guard_pairs": 65,
-      "status": "canonical 11-pair request submitted; actual hosted compilation pending",
+      "status": "rejected whole request: one arithmetic normalization goal; zero accepted additions",
       "accepted54_exact_prefix_preserved": true,
       "no_other_pending_packet_dependency": true,
       "ordinary_result": "For q=p+k, p,k>0 and the actual-cover/input/cardinal shape: (2^p+1)h_q+2^(p-1)(b+1)+1 <= 2^p*output. A target w*output <= (w+1)*h_q requires w<2^p.",
@@ -1732,11 +1732,118 @@
           "git_blob": "17e61e85adf6c49d9d0472df1bfa60d615b587b2"
         }
       },
-      "status": "one proof site repaired and independently reviewed; actual hosted request pending",
+      "status": "actual hosted compilation successful; complete raw artifact audits in progress",
       "new_pairs": 8,
       "expected_reports": 16,
       "theorem_statements_and_full_guards_unchanged": true,
       "accepted54_exact_prefix_preserved": true,
+      "R2_H2_solved": false,
+      "request_commit": "681981755ce8b4a4951979515d7d07fadf1f75dd",
+      "actual_run_id": 46403830136
+    },
+    "class_barrier_rejected_run": {
+      "status": "rejected",
+      "raw_evidence_integrity_pass": true,
+      "run_id": "46403451397",
+      "workflow_commit": "64886d0c3bf3dadd66f0af4e52e5421bdec827d6",
+      "artifact_zip_sha256": "fa9494d84a1ca2ea003a6cbb18f0ca57c8a51cfb80a8ef643ebd0e065ba0108e",
+      "artifact_zip_bytes": 66112,
+      "manifest_entries_verified": 15,
+      "artifact_files_preserved": 16,
+      "exact_request_source_guard_audit_assembly_bindings_verified": true,
+      "within_run_environment_bytes_unchanged": true,
+      "pinned_lean_lake_manifest_and_all_nine_packages_verified": true,
+      "environment_sha256": "b74bfda722641df66901c8e26667904ef1312f796789596253b359c73e49d79b",
+      "elan_manager_version": "elan 4.5.0 (36ddaff58 2026-11-30)",
+      "elan_manager_version_is_recorded_not_pinned_by_driver": true,
+      "elan_installer_script_sha256": "a620ff1641616222c8d37c54845492004bb84d6877cdbc944dd65c1aa685bf53",
+      "request_sha256": "b61a680a5bd4d99c3c128a68817c89911c26c9af71197f0d09a9c12f7d629be2",
+      "verification_key": "7accf30eecbc5c48064f26ae875156052a2ce4fe84ea939548d075cb3428286a",
+      "source_sha256": "b539e37c7f24b4dcb7aab7165aca500366ec3a7db028516000d0fd4cfbd90ef8",
+      "guard_sha256": "7f3d98b2a1456fc437c6db42337c5db83b2967e8a72df4ab0fe37e9d9feaa595",
+      "audit_sha256": "5d17bc36cf0590f7a846a35f2b54503be2785f1bcb6928cfcdfad8df50fcc81e",
+      "assembled_sha256": "31dce89a43626ac440fe55cc9892200e3c8db53fda0d54ff8d987fcabbe0dd91",
+      "manifest_sha256": "c75876384a8a37986b7e5231a01a3fe423f1bc53785cc47608d36a4a27bd6e32",
+      "compile_log_sha256": "53d2bba7e46bfe092824e6f5fea7648a5b0e48fa4ee49c2a86e53b091d3e8ddc",
+      "result_sha256": "acdeadd7aa5460a3fa4d467af70840577ffc8c6568f1543f2f7c8edcc7438f4d",
+      "compiler_exit_code": 1,
+      "timed_out": false,
+      "actual_named_reports": 22,
+      "tainted_reports": [
+        {
+          "name": "MathFleetColorCover.independent_cover_bounded_classes_order_bound",
+          "axioms": [
+            "propext",
+            "sorryAx",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "name": "MathFleetColorCoverAudit.independent_cover_bounded_classes_order_bound",
+          "axioms": [
+            "propext",
+            "sorryAx",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "name": "MathFleetColorCover.independent_cover_target_ratio_requires_many_classes",
+          "axioms": [
+            "propext",
+            "sorryAx",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "name": "MathFleetColorCoverAudit.independent_cover_target_ratio_requires_many_classes",
+          "axioms": [
+            "propext",
+            "sorryAx",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        }
+      ],
+      "errors": [
+        {
+          "line": 3062,
+          "column": 61,
+          "diagnostic": "unsolved goals"
+        }
+      ],
+      "accepted_new_pairs": 0,
+      "official_checked": false,
+      "catalog_acceptance": false,
+      "R2_H2_solved": false,
+      "artifact_id": 15370193065,
+      "artifact_api_digest_size_and_head_matched": true,
+      "actual_verifier_tests_passed": 28,
+      "root_artifact_audit_pass": true,
+      "independent_artifact_audit_pass": true,
+      "evidence_path": "research/math-fleet/workers/w10/runs/20261130T0711Z-color-cover/evidence/46403451397-rejected"
+    },
+    "class_barrier_repair_packet": {
+      "identity": {
+        "source": {
+          "filename": "ColorCoverClassBarrierRepair.lean",
+          "bytes": 109508,
+          "sha256": "062a4c7015bb771fbd8fd5e6ea100ea7d20f120d539103d0167aec04cea2e78c",
+          "git_blob": "37bd97e7c8deb20e159443cca9b886dc6d23c01d"
+        },
+        "guard": {
+          "filename": "ColorCoverClassBarrierGuards.lean",
+          "bytes": 46734,
+          "sha256": "7f3d98b2a1456fc437c6db42337c5db83b2967e8a72df4ab0fe37e9d9feaa595",
+          "git_blob": "9aeb728c1edde0c130edf48b65a1092280a9a449"
+        }
+      },
+      "status": "only diagnosed two-line associativity repair independently reviewed; actual hosted request pending",
+      "new_pairs": 11,
+      "expected_reports": 22,
+      "all_65_statements_and_guards_unchanged": true,
       "R2_H2_solved": false
     }
   }

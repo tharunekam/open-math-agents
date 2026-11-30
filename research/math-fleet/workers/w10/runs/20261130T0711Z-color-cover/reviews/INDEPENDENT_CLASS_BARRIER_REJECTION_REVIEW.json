@@ -1,0 +1,461 @@
+{
+  "acceptance": {
+    "accepted_helper_union_after_this_batch": 60,
+    "accepted_helper_union_before": 60,
+    "actual_reports": 22,
+    "new_pairs_accepted": 0,
+    "new_reports_accepted": 0,
+    "selected_pairs": 11,
+    "tainted_reports": 4,
+    "untainted_reports": 18
+  },
+  "actual_artifact_source_and_guard_bytes_match_frozen_review": true,
+  "adapter_tests": {
+    "count": 28,
+    "joblog_sha256": "42df0cae39b3da62a32b65aabad3436ee398652ae141e55523d25fa69e268b95",
+    "passed": true
+  },
+  "artifact_id": 15370193065,
+  "diagnostics": [
+    {
+      "assembled_line": 3062,
+      "exact_goal": "b + (1 + (1 + (2 * order (p + k) + order (k + 1)))) = b + (2 + (2 * order (p + k) + order (k + 1)))",
+      "message": "After the associative/commutative simp, the two additive units remain nested instead of grouped as the numeral2.",
+      "minimal_repair_suggested": "Apply congrArg (fun z : ℕ => b + z) to (Nat.add_assoc 1 1 (2 * order (p + k) + order (k + 1))).symm; the closed sum1+1 is definitionally2.",
+      "preserve_original_source": true,
+      "repair_author": "recurrence_review",
+      "source_theorem": "MathFleetColorCover.independent_cover_bounded_classes_order_bound"
+    }
+  ],
+  "evidence_preserved_at": "evidence/class-barrier-rejected-independent/",
+  "expected_identities": {
+    "actual_reports_expected": 22,
+    "assembled_bytes": 158030,
+    "assembled_sha256": "31dce89a43626ac440fe55cc9892200e3c8db53fda0d54ff8d987fcabbe0dd91",
+    "audit_bytes": 1901,
+    "audit_sha256": "5d17bc36cf0590f7a846a35f2b54503be2785f1bcb6928cfcdfad8df50fcc81e",
+    "guard_bytes": 46734,
+    "guard_git_blob": "9aeb728c1edde0c130edf48b65a1092280a9a449",
+    "guard_sha256": "7f3d98b2a1456fc437c6db42337c5db83b2967e8a72df4ab0fe37e9d9feaa595",
+    "request_git_blob": "489ae98f7d4ae11ed92881652bad41b324eb874f",
+    "request_sha256": "b61a680a5bd4d99c3c128a68817c89911c26c9af71197f0d09a9c12f7d629be2",
+    "source_bytes": 109391,
+    "source_git_blob": "71299a43f99d47d9f5f76880836f5707a2396872",
+    "source_sha256": "b539e37c7f24b4dcb7aab7165aca500366ec3a7db028516000d0fd4cfbd90ef8",
+    "verification_key": "7accf30eecbc5c48064f26ae875156052a2ce4fe84ea939548d075cb3428286a"
+  },
+  "independent_actual_artifact_audit": {
+    "accepted_report_count": 0,
+    "actual_report_count": 22,
+    "compile_log": "/home/runner/work/open-math-agents/open-math-agents/helper-evidence/color-cover-class-barrier/assembled.lean:1802:19: warning: This simp argument is unused:\n  Nat.add_assoc\n\nHint: Omit it from the simp argument list.\n  [apply] simp only [Nat.add_comm, Nat.add_left_comm]\n\nNote: This linter can be disabled with `set_option linter.unusedSimpArgs false`\n/home/runner/work/open-math-agents/open-math-agents/helper-evidence/color-cover-class-barrier/assembled.lean:2778:19: warning: This simp argument is unused:\n  Nat.add_assoc\n\nHint: Omit it from the simp argument list.\n  [apply] simp only [Nat.add_comm, Nat.add_left_comm]\n\nNote: This linter can be disabled with `set_option linter.unusedSimpArgs false`\n/home/runner/work/open-math-agents/open-math-agents/helper-evidence/color-cover-class-barrier/assembled.lean:2859:12: warning: This simp argument is unused:\n  Nat.mul_add\n\nHint: Omit it from the simp argument list.\n  [apply] simp [two_mul, Nat.add_assoc, Nat.add_comm, Nat.add_left_comm]\n\nNote: This linter can be disabled with `set_option linter.unusedSimpArgs false`\n/home/runner/work/open-math-agents/open-math-agents/helper-evidence/color-cover-class-barrier/assembled.lean:2993:50: warning: This simp argument is unused:\n  Nat.mul_left_comm\n\nHint: Omit it from the simp argument list.\n  [apply] simp only [Nat.mul_assoc, Nat.mul_comm]\n\nNote: This linter can be disabled with `set_option linter.unusedSimpArgs false`\n/home/runner/work/open-math-agents/open-math-agents/helper-evidence/color-cover-class-barrier/assembled.lean:3062:61: error: unsolved goals\ncase e_a\nV : Type u_barrier\nJ : Type v_barrier\nG : SimpleGraph V\nI : J → Set V\nS : Set V\ninst✝¹ : Fintype V\ninst✝ : Fintype J\np k n b : ℕ\nH : SimpleGraph (Fin n)\nhp : 0 < p\nhk : 0 < k\nhtriangle : G.CliqueFree 3\nhI : ∀ (j : J), G.IsIndepSet (I j)\nhcover : Covers G I (p + k)\nhS : (SimpleGraph.induce S G).Colorable p\nhHtriangle : H.CliqueFree 3\nhHchromatic : H.chromaticNumber = ↑(p + k)\nhorder : Fintype.card V = n + b\nhpartition : n = Nat.card ↑S + Fintype.card J\norder : ℕ → ℕ := fun r => sInf {m | ∃ K, K.CliqueFree 3 ∧ K.chromaticNumber = ↑r}\nA : ℕ := 2 ^ (p - 1)\nM : ℕ := Fintype.card V + Fintype.card J + 1\nhshape : 2 * order (p + k) + order (k + 1) + b + 2 ≤ 2 * M\nhindex : k + 1 + (p - 1) = p + k\nhgrowth : order (p + k) + 1 ≤ A * (order (k + 1) + 1)\nhpow : 2 * A = 2 ^ p\n⊢ b + (1 + (1 + (2 * order (p + k) + order (k + 1)))) = b + (2 + (2 * order (p + k) + order (k + 1)))\n/home/runner/work/open-math-agents/open-math-agents/helper-evidence/color-cover-class-barrier/assembled.lean:3039:48: warning: This simp argument is unused:\n  Nat.add_left_comm\n\nHint: Omit it from the simp argument list.\n  [apply] simp only [Nat.add_assoc, Nat.add_comm]\n\nNote: This linter can be disabled with `set_option linter.unusedSimpArgs false`\n/home/runner/work/open-math-agents/open-math-agents/helper-evidence/color-cover-class-barrier/assembled.lean:3057:58: warning: This simp argument is unused:\n  Nat.mul_one\n\nHint: Omit it from the simp argument list.\n  [apply] simp only [Nat.add_mul, Nat.mul_add, Nat.one_mul, Nat.mul_assoc, Nat.mul_comm, Nat.mul_left_comm,\n    Nat.add_assoc, Nat.add_comm, Nat.add_left_comm]\n\nNote: This linter can be disabled with `set_option linter.unusedSimpArgs false`\n/home/runner/work/open-math-agents/open-math-agents/helper-evidence/color-cover-class-barrier/assembled.lean:3068:48: warning: This simp argument is unused:\n  Nat.mul_left_comm\n\nHint: Omit it from the simp argument list.\n  [apply] simp only [Nat.mul_assoc, Nat.mul_comm]\n\nNote: This linter can be disabled with `set_option linter.unusedSimpArgs false`\n'MathFleetColorCover.colorable_add_of_colorable_complement' depends on axioms: [propext, Classical.choice, Quot.sound]\n'MathFleetColorCoverAudit.colorable_add_of_colorable_complement' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'MathFleetColorCover.literal_minimum_le_card_colorable_complement' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'MathFleetColorCoverAudit.literal_minimum_le_card_colorable_complement' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'MathFleetColorCover.independent_cover_colorable_set_bound' depends on axioms: [propext, Classical.choice, Quot.sound]\n'MathFleetColorCoverAudit.independent_cover_colorable_set_bound' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'MathFleetColorCover.independent_cover_multiclass_shape_bound' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'MathFleetColorCoverAudit.independent_cover_multiclass_shape_bound' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'MathFleetColorCover.independent_cover_multiclass_extra_vertices_order_bound' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'MathFleetColorCoverAudit.independent_cover_multiclass_extra_vertices_order_bound' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'MathFleetColorCover.colorable_of_covered_by_independent_classes' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'MathFleetColorCoverAudit.colorable_of_covered_by_independent_classes' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'MathFleetColorCover.literal_minimum_succ_le_twice_add_one' depends on axioms: [propext, Classical.choice, Quot.sound]\n'MathFleetColorCoverAudit.literal_minimum_succ_le_twice_add_one' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'MathFleetColorCover.literal_minimum_iterated_doubling' depends on axioms: [propext, Classical.choice, Quot.sound]\n'MathFleetColorCoverAudit.literal_minimum_iterated_doubling' depends on axioms: [propext, Classical.choice, Quot.sound]\n'MathFleetColorCover.independent_cover_bounded_classes_order_bound' depends on axioms: [propext,\n sorryAx,\n Classical.choice,\n Quot.sound]\n'MathFleetColorCoverAudit.independent_cover_bounded_classes_order_bound' depends on axioms: [propext,\n sorryAx,\n Classical.choice,\n Quot.sound]\n'MathFleetColorCover.ratio_parameter_lt_of_integral_barrier' depends on axioms: [propext]\n'MathFleetColorCoverAudit.ratio_parameter_lt_of_integral_barrier' depends on axioms: [propext]\n'MathFleetColorCover.independent_cover_target_ratio_requires_many_classes' depends on axioms: [propext,\n sorryAx,\n Classical.choice,\n Quot.sound]\n'MathFleetColorCoverAudit.independent_cover_target_ratio_requires_many_classes' depends on axioms: [propext,\n sorryAx,\n Classical.choice,\n Quot.sound]\n",
+    "distinct_source_theorems": 0,
+    "environment": {
+      "fc_manifest_sha256": "c8ffc0d59f492007162fe54c68396e4b9f2f305fcf69210a7fbaf0b18fcd8cd9",
+      "packages": {
+        "Cli": "6130a47896ce867c6a4a55373441e59e565bad0f",
+        "LeanSearchClient": "5f4d51b81cbd3f6b32b156bfad9056621a040404",
+        "Qq": "92c15be17b7caf78c2ad767ec40f89052d908d81",
+        "aesop": "3448c0bcc5ce01b2d1546e483ec3620e32df3d0e",
+        "batteries": "4488d40d070b9700d4d5a6aa342f0d40c31b2a2d",
+        "importGraph": "16f02aa7642864af59f1ff0e384a015994db9118",
+        "mathlib": "0df444a360eaa60ab8c11dca51a86af692955474",
+        "plausible": "b7eb3304aeae834b12dda98993a37f6a41f6f0bb",
+        "proofwidgets": "4be2e3d5087eeb272cf5a8853b8f9dd025ef5957"
+      },
+      "pins": {
+        "formal_conjectures_commit": "9097e2f90e66d2f6244209cb1c07f7120d17ec53",
+        "formal_conjectures_repository": "google-deepmind/formal-conjectures",
+        "lean_commit": "819816b2e0a3bf405af45ae5c7af2491d8f5bee6",
+        "lean_toolchain": "leanprover/lean4:v4.33.1",
+        "mathlib_commit": "0df444a360eaa60ab8c11dca51a86af692955474"
+      },
+      "versions": {
+        "elan": "elan 4.5.0 (36ddaff58 2026-11-30)",
+        "lake": "Lake version 5.0.0-src+819816b (Lean version 4.33.1)",
+        "lean": "Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)"
+      }
+    },
+    "file_hashes": {
+      "SHA256SUMS": "c75876384a8a37986b7e5231a01a3fe423f1bc53785cc47608d36a4a27bd6e32",
+      "color-cover-class-barrier/assembled.lean": "31dce89a43626ac440fe55cc9892200e3c8db53fda0d54ff8d987fcabbe0dd91",
+      "color-cover-class-barrier/audit.lean": "5d17bc36cf0590f7a846a35f2b54503be2785f1bcb6928cfcdfad8df50fcc81e",
+      "color-cover-class-barrier/compile.log": "53d2bba7e46bfe092824e6f5fea7648a5b0e48fa4ee49c2a86e53b091d3e8ddc",
+      "color-cover-class-barrier/guard.lean": "7f3d98b2a1456fc437c6db42337c5db83b2967e8a72df4ab0fe37e9d9feaa595",
+      "color-cover-class-barrier/invocation.json": "744ea7a3d6f6cb591051b9af314d1eb98be9d5f40a9c182032004359774e0b76",
+      "color-cover-class-barrier/source.lean": "b539e37c7f24b4dcb7aab7165aca500366ec3a7db028516000d0fd4cfbd90ef8",
+      "elan-init.sh": "a620ff1641616222c8d37c54845492004bb84d6877cdbc944dd65c1aa685bf53",
+      "environment-after.json": "b74bfda722641df66901c8e26667904ef1312f796789596253b359c73e49d79b",
+      "environment.json": "b74bfda722641df66901c8e26667904ef1312f796789596253b359c73e49d79b",
+      "import-build.log": "0107537495e862670c5c48c4a80fb5fef2241f1a0b22029bd1763df610900fbc",
+      "provenance.json": "0d4ddbf40fb98db19231a63c7e14cb566da8030a9c48a365c0710e8014d45edb",
+      "request.json": "b61a680a5bd4d99c3c128a68817c89911c26c9af71197f0d09a9c12f7d629be2",
+      "result.json": "acdeadd7aa5460a3fa4d467af70840577ffc8c6568f1543f2f7c8edcc7438f4d",
+      "setup.log": "4a390ef0f54cd23f879b8ef4c0a767e3e934eb062639ca7d191a62815a256684",
+      "validation.json": "a9ae625378e924a1de90bc94276d78820dbac1175f1aad2c6fbc9104a94472cd"
+    },
+    "input_binding_verified": true,
+    "invocation": {
+      "argv": [
+        "/home/runner/work/open-math-agents/open-math-agents/.elan/bin/lake",
+        "env",
+        "lean",
+        "/home/runner/work/open-math-agents/open-math-agents/helper-evidence/color-cover-class-barrier/assembled.lean"
+      ],
+      "cwd": "/home/runner/work/open-math-agents/open-math-agents/fc",
+      "exit_code": 1,
+      "timed_out": false,
+      "timeout_seconds": 600
+    },
+    "manifest_checks": 15,
+    "manifest_entries": [
+      {
+        "bytes": 158030,
+        "path": "color-cover-class-barrier/assembled.lean",
+        "sha256": "31dce89a43626ac440fe55cc9892200e3c8db53fda0d54ff8d987fcabbe0dd91"
+      },
+      {
+        "bytes": 1901,
+        "path": "color-cover-class-barrier/audit.lean",
+        "sha256": "5d17bc36cf0590f7a846a35f2b54503be2785f1bcb6928cfcdfad8df50fcc81e"
+      },
+      {
+        "bytes": 6435,
+        "path": "color-cover-class-barrier/compile.log",
+        "sha256": "53d2bba7e46bfe092824e6f5fea7648a5b0e48fa4ee49c2a86e53b091d3e8ddc"
+      },
+      {
+        "bytes": 46734,
+        "path": "color-cover-class-barrier/guard.lean",
+        "sha256": "7f3d98b2a1456fc437c6db42337c5db83b2967e8a72df4ab0fe37e9d9feaa595"
+      },
+      {
+        "bytes": 365,
+        "path": "color-cover-class-barrier/invocation.json",
+        "sha256": "744ea7a3d6f6cb591051b9af314d1eb98be9d5f40a9c182032004359774e0b76"
+      },
+      {
+        "bytes": 109391,
+        "path": "color-cover-class-barrier/source.lean",
+        "sha256": "b539e37c7f24b4dcb7aab7165aca500366ec3a7db028516000d0fd4cfbd90ef8"
+      },
+      {
+        "bytes": 9823,
+        "path": "elan-init.sh",
+        "sha256": "a620ff1641616222c8d37c54845492004bb84d6877cdbc944dd65c1aa685bf53"
+      },
+      {
+        "bytes": 1262,
+        "path": "environment-after.json",
+        "sha256": "b74bfda722641df66901c8e26667904ef1312f796789596253b359c73e49d79b"
+      },
+      {
+        "bytes": 1262,
+        "path": "environment.json",
+        "sha256": "b74bfda722641df66901c8e26667904ef1312f796789596253b359c73e49d79b"
+      },
+      {
+        "bytes": 42,
+        "path": "import-build.log",
+        "sha256": "0107537495e862670c5c48c4a80fb5fef2241f1a0b22029bd1763df610900fbc"
+      },
+      {
+        "bytes": 3734,
+        "path": "provenance.json",
+        "sha256": "0d4ddbf40fb98db19231a63c7e14cb566da8030a9c48a365c0710e8014d45edb"
+      },
+      {
+        "bytes": 3158,
+        "path": "request.json",
+        "sha256": "b61a680a5bd4d99c3c128a68817c89911c26c9af71197f0d09a9c12f7d629be2"
+      },
+      {
+        "bytes": 2991,
+        "path": "result.json",
+        "sha256": "acdeadd7aa5460a3fa4d467af70840577ffc8c6568f1543f2f7c8edcc7438f4d"
+      },
+      {
+        "bytes": 11350,
+        "path": "setup.log",
+        "sha256": "4a390ef0f54cd23f879b8ef4c0a767e3e934eb062639ca7d191a62815a256684"
+      },
+      {
+        "bytes": 401,
+        "path": "validation.json",
+        "sha256": "a9ae625378e924a1de90bc94276d78820dbac1175f1aad2c6fbc9104a94472cd"
+      }
+    ],
+    "manifest_raw": "31dce89a43626ac440fe55cc9892200e3c8db53fda0d54ff8d987fcabbe0dd91  color-cover-class-barrier/assembled.lean\n5d17bc36cf0590f7a846a35f2b54503be2785f1bcb6928cfcdfad8df50fcc81e  color-cover-class-barrier/audit.lean\n53d2bba7e46bfe092824e6f5fea7648a5b0e48fa4ee49c2a86e53b091d3e8ddc  color-cover-class-barrier/compile.log\n7f3d98b2a1456fc437c6db42337c5db83b2967e8a72df4ab0fe37e9d9feaa595  color-cover-class-barrier/guard.lean\n744ea7a3d6f6cb591051b9af314d1eb98be9d5f40a9c182032004359774e0b76  color-cover-class-barrier/invocation.json\nb539e37c7f24b4dcb7aab7165aca500366ec3a7db028516000d0fd4cfbd90ef8  color-cover-class-barrier/source.lean\na620ff1641616222c8d37c54845492004bb84d6877cdbc944dd65c1aa685bf53  elan-init.sh\nb74bfda722641df66901c8e26667904ef1312f796789596253b359c73e49d79b  environment-after.json\nb74bfda722641df66901c8e26667904ef1312f796789596253b359c73e49d79b  environment.json\n0107537495e862670c5c48c4a80fb5fef2241f1a0b22029bd1763df610900fbc  import-build.log\n0d4ddbf40fb98db19231a63c7e14cb566da8030a9c48a365c0710e8014d45edb  provenance.json\nb61a680a5bd4d99c3c128a68817c89911c26c9af71197f0d09a9c12f7d629be2  request.json\nacdeadd7aa5460a3fa4d467af70840577ffc8c6568f1543f2f7c8edcc7438f4d  result.json\n4a390ef0f54cd23f879b8ef4c0a767e3e934eb062639ca7d191a62815a256684  setup.log\na9ae625378e924a1de90bc94276d78820dbac1175f1aad2c6fbc9104a94472cd  validation.json\n",
+    "manifest_sha256": "c75876384a8a37986b7e5231a01a3fe423f1bc53785cc47608d36a4a27bd6e32",
+    "member_count": 16,
+    "packages_verified": 9,
+    "provenance": {
+      "adapter_sha256": "e56a51a15f49fe7b4b234144450a0b0733100d151a8c20820f0b756f2af2afcf",
+      "inputs": [
+        {
+          "assembled_sha256": "31dce89a43626ac440fe55cc9892200e3c8db53fda0d54ff8d987fcabbe0dd91",
+          "declarations": [
+            {
+              "guard_name": "MathFleetColorCoverAudit.colorable_add_of_colorable_complement",
+              "name": "MathFleetColorCover.colorable_add_of_colorable_complement"
+            },
+            {
+              "guard_name": "MathFleetColorCoverAudit.literal_minimum_le_card_colorable_complement",
+              "name": "MathFleetColorCover.literal_minimum_le_card_colorable_complement"
+            },
+            {
+              "guard_name": "MathFleetColorCoverAudit.independent_cover_colorable_set_bound",
+              "name": "MathFleetColorCover.independent_cover_colorable_set_bound"
+            },
+            {
+              "guard_name": "MathFleetColorCoverAudit.independent_cover_multiclass_shape_bound",
+              "name": "MathFleetColorCover.independent_cover_multiclass_shape_bound"
+            },
+            {
+              "guard_name": "MathFleetColorCoverAudit.independent_cover_multiclass_extra_vertices_order_bound",
+              "name": "MathFleetColorCover.independent_cover_multiclass_extra_vertices_order_bound"
+            },
+            {
+              "guard_name": "MathFleetColorCoverAudit.colorable_of_covered_by_independent_classes",
+              "name": "MathFleetColorCover.colorable_of_covered_by_independent_classes"
+            },
+            {
+              "guard_name": "MathFleetColorCoverAudit.literal_minimum_succ_le_twice_add_one",
+              "name": "MathFleetColorCover.literal_minimum_succ_le_twice_add_one"
+            },
+            {
+              "guard_name": "MathFleetColorCoverAudit.literal_minimum_iterated_doubling",
+              "name": "MathFleetColorCover.literal_minimum_iterated_doubling"
+            },
+            {
+              "guard_name": "MathFleetColorCoverAudit.independent_cover_bounded_classes_order_bound",
+              "name": "MathFleetColorCover.independent_cover_bounded_classes_order_bound"
+            },
+            {
+              "guard_name": "MathFleetColorCoverAudit.ratio_parameter_lt_of_integral_barrier",
+              "name": "MathFleetColorCover.ratio_parameter_lt_of_integral_barrier"
+            },
+            {
+              "guard_name": "MathFleetColorCoverAudit.independent_cover_target_ratio_requires_many_classes",
+              "name": "MathFleetColorCover.independent_cover_target_ratio_requires_many_classes"
+            }
+          ],
+          "guard": {
+            "commit": "443638f2748520dfc717ffa46d4fc45f0a4fb27f",
+            "git_blob": "9aeb728c1edde0c130edf48b65a1092280a9a449",
+            "path": "research/math-fleet/workers/w10/runs/20261130T0711Z-color-cover/ColorCoverClassBarrierGuards.lean",
+            "sha256": "7f3d98b2a1456fc437c6db42337c5db83b2967e8a72df4ab0fe37e9d9feaa595"
+          },
+          "id": "color-cover-class-barrier",
+          "source": {
+            "commit": "443638f2748520dfc717ffa46d4fc45f0a4fb27f",
+            "git_blob": "71299a43f99d47d9f5f76880836f5707a2396872",
+            "path": "research/math-fleet/workers/w10/runs/20261130T0711Z-color-cover/ColorCoverClassBarrier.lean",
+            "sha256": "b539e37c7f24b4dcb7aab7165aca500366ec3a7db028516000d0fd4cfbd90ef8"
+          }
+        }
+      ],
+      "pins": {
+        "formal_conjectures_commit": "9097e2f90e66d2f6244209cb1c07f7120d17ec53",
+        "formal_conjectures_repository": "google-deepmind/formal-conjectures",
+        "lean_commit": "819816b2e0a3bf405af45ae5c7af2491d8f5bee6",
+        "lean_toolchain": "leanprover/lean4:v4.33.1",
+        "mathlib_commit": "0df444a360eaa60ab8c11dca51a86af692955474"
+      },
+      "purpose": "kernel_helper",
+      "verification_key": "7accf30eecbc5c48064f26ae875156052a2ce4fe84ea939548d075cb3428286a",
+      "workflow_sha256": "1119fcb0d5ad50b13c6bba44db934475b13ef75126750b830930223e2584072f"
+    },
+    "result": {
+      "catalog_acceptance": false,
+      "finished_at": "2026-11-30T10:51:13.025318+00:00",
+      "helpers": [
+        {
+          "assembled_sha256": "31dce89a43626ac440fe55cc9892200e3c8db53fda0d54ff8d987fcabbe0dd91",
+          "compiler_exit_code": 1,
+          "declarations": [
+            {
+              "guard_name": "MathFleetColorCoverAudit.colorable_add_of_colorable_complement",
+              "name": "MathFleetColorCover.colorable_add_of_colorable_complement"
+            },
+            {
+              "guard_name": "MathFleetColorCoverAudit.literal_minimum_le_card_colorable_complement",
+              "name": "MathFleetColorCover.literal_minimum_le_card_colorable_complement"
+            },
+            {
+              "guard_name": "MathFleetColorCoverAudit.independent_cover_colorable_set_bound",
+              "name": "MathFleetColorCover.independent_cover_colorable_set_bound"
+            },
+            {
+              "guard_name": "MathFleetColorCoverAudit.independent_cover_multiclass_shape_bound",
+              "name": "MathFleetColorCover.independent_cover_multiclass_shape_bound"
+            },
+            {
+              "guard_name": "MathFleetColorCoverAudit.independent_cover_multiclass_extra_vertices_order_bound",
+              "name": "MathFleetColorCover.independent_cover_multiclass_extra_vertices_order_bound"
+            },
+            {
+              "guard_name": "MathFleetColorCoverAudit.colorable_of_covered_by_independent_classes",
+              "name": "MathFleetColorCover.colorable_of_covered_by_independent_classes"
+            },
+            {
+              "guard_name": "MathFleetColorCoverAudit.literal_minimum_succ_le_twice_add_one",
+              "name": "MathFleetColorCover.literal_minimum_succ_le_twice_add_one"
+            },
+            {
+              "guard_name": "MathFleetColorCoverAudit.literal_minimum_iterated_doubling",
+              "name": "MathFleetColorCover.literal_minimum_iterated_doubling"
+            },
+            {
+              "guard_name": "MathFleetColorCoverAudit.independent_cover_bounded_classes_order_bound",
+              "name": "MathFleetColorCover.independent_cover_bounded_classes_order_bound"
+            },
+            {
+              "guard_name": "MathFleetColorCoverAudit.ratio_parameter_lt_of_integral_barrier",
+              "name": "MathFleetColorCover.ratio_parameter_lt_of_integral_barrier"
+            },
+            {
+              "guard_name": "MathFleetColorCoverAudit.independent_cover_target_ratio_requires_many_classes",
+              "name": "MathFleetColorCover.independent_cover_target_ratio_requires_many_classes"
+            }
+          ],
+          "id": "color-cover-class-barrier",
+          "log": "color-cover-class-barrier/compile.log",
+          "reason": "compiler returned nonzero; inspect complete compile.log",
+          "status": "rejected"
+        }
+      ],
+      "new_mathematical_result_claimed": false,
+      "official_checked": false,
+      "purpose": "kernel_helper",
+      "run_attempt": "1",
+      "run_id": "46403451397",
+      "status": "rejected",
+      "verification_key": "7accf30eecbc5c48064f26ae875156052a2ce4fe84ea939548d075cb3428286a",
+      "workflow_commit": "64886d0c3bf3dadd66f0af4e52e5421bdec827d6"
+    },
+    "runtime_unchanged": true,
+    "status": "rejected",
+    "tainted_reports": [
+      "MathFleetColorCover.independent_cover_bounded_classes_order_bound",
+      "MathFleetColorCoverAudit.independent_cover_bounded_classes_order_bound",
+      "MathFleetColorCover.independent_cover_target_ratio_requires_many_classes",
+      "MathFleetColorCoverAudit.independent_cover_target_ratio_requires_many_classes"
+    ],
+    "validation": {
+      "changed_paths": [
+        "research/math-fleet/helper-verifier/request.json"
+      ],
+      "request_sha256": "b61a680a5bd4d99c3c128a68817c89911c26c9af71197f0d09a9c12f7d629be2",
+      "run_attempt": "1",
+      "run_id": "46403451397",
+      "status": "validated",
+      "verification_key": "7accf30eecbc5c48064f26ae875156052a2ce4fe84ea939548d075cb3428286a",
+      "workflow_commit": "64886d0c3bf3dadd66f0af4e52e5421bdec827d6"
+    },
+    "zip_bytes": 66112,
+    "zip_sha256": "fa9494d84a1ca2ea003a6cbb18f0ca57c8a51cfb80a8ef643ebd0e065ba0108e"
+  },
+  "input_and_trigger_checks": {
+    "full65_source_and_guard_composition": true,
+    "independent_immutable_guard_readback": true,
+    "independent_immutable_source_readback": false,
+    "independent_source_commit_metadata_blob_binding": true,
+    "local_source_and_guard_hashes": true,
+    "parent_reported_exact_source_readback": true,
+    "request_commit_blob_matches_frozen_raw_request": true,
+    "request_only_single_parent_trigger_verified": true,
+    "selected_11_exact": true,
+    "source_readback_transport_error": "GitHub contents API429 haproxy queue timeout"
+  },
+  "job_id": 141795575189,
+  "repository": "tharunekam/open-math-agents",
+  "request": {
+    "helpers": [
+      {
+        "declarations": [
+          {
+            "guard_name": "MathFleetColorCoverAudit.colorable_add_of_colorable_complement",
+            "name": "MathFleetColorCover.colorable_add_of_colorable_complement"
+          },
+          {
+            "guard_name": "MathFleetColorCoverAudit.literal_minimum_le_card_colorable_complement",
+            "name": "MathFleetColorCover.literal_minimum_le_card_colorable_complement"
+          },
+          {
+            "guard_name": "MathFleetColorCoverAudit.independent_cover_colorable_set_bound",
+            "name": "MathFleetColorCover.independent_cover_colorable_set_bound"
+          },
+          {
+            "guard_name": "MathFleetColorCoverAudit.independent_cover_multiclass_shape_bound",
+            "name": "MathFleetColorCover.independent_cover_multiclass_shape_bound"
+          },
+          {
+            "guard_name": "MathFleetColorCoverAudit.independent_cover_multiclass_extra_vertices_order_bound",
+            "name": "MathFleetColorCover.independent_cover_multiclass_extra_vertices_order_bound"
+          },
+          {
+            "guard_name": "MathFleetColorCoverAudit.colorable_of_covered_by_independent_classes",
+            "name": "MathFleetColorCover.colorable_of_covered_by_independent_classes"
+          },
+          {
+            "guard_name": "MathFleetColorCoverAudit.literal_minimum_succ_le_twice_add_one",
+            "name": "MathFleetColorCover.literal_minimum_succ_le_twice_add_one"
+          },
+          {
+            "guard_name": "MathFleetColorCoverAudit.literal_minimum_iterated_doubling",
+            "name": "MathFleetColorCover.literal_minimum_iterated_doubling"
+          },
+          {
+            "guard_name": "MathFleetColorCoverAudit.independent_cover_bounded_classes_order_bound",
+            "name": "MathFleetColorCover.independent_cover_bounded_classes_order_bound"
+          },
+          {
+            "guard_name": "MathFleetColorCoverAudit.ratio_parameter_lt_of_integral_barrier",
+            "name": "MathFleetColorCover.ratio_parameter_lt_of_integral_barrier"
+          },
+          {
+            "guard_name": "MathFleetColorCoverAudit.independent_cover_target_ratio_requires_many_classes",
+            "name": "MathFleetColorCover.independent_cover_target_ratio_requires_many_classes"
+          }
+        ],
+        "guard": {
+          "commit": "443638f2748520dfc717ffa46d4fc45f0a4fb27f",
+          "git_blob": "9aeb728c1edde0c130edf48b65a1092280a9a449",
+          "path": "research/math-fleet/workers/w10/runs/20261130T0711Z-color-cover/ColorCoverClassBarrierGuards.lean",
+          "sha256": "7f3d98b2a1456fc437c6db42337c5db83b2967e8a72df4ab0fe37e9d9feaa595"
+        },
+        "id": "color-cover-class-barrier",
+        "source": {
+          "commit": "443638f2748520dfc717ffa46d4fc45f0a4fb27f",
+          "git_blob": "71299a43f99d47d9f5f76880836f5707a2396872",
+          "path": "research/math-fleet/workers/w10/runs/20261130T0711Z-color-cover/ColorCoverClassBarrier.lean",
+          "sha256": "b539e37c7f24b4dcb7aab7165aca500366ec3a7db028516000d0fd4cfbd90ef8"
+        }
+      }
+    ],
+    "purpose": "kernel_helper",
+    "request_id": "color-cover-class-barrier-20261130",
+    "schema_version": 1,
+    "source_repository": "tharunekam/open-math-agents"
+  },
+  "reviewed_at_utc": "2026-11-30 10:54:32 UTC",
+  "reviewer": "verification_continuation",
+  "run_id": 46403451397,
+  "runtime": {
+    "all_pinned_compiler_Lake_package_and_manifest_fields_match": true,
+    "elan_version": "elan 4.5.0 (36ddaff58 2026-11-30)",
+    "exact_installer_script_verified": true,
+    "within_run_before_after_byte_identical": true
+  },
+  "schema_version": 1,
+  "scope": {
+    "R2_H2_solved": false,
+    "catalog_acceptance": false,
+    "finite_certificate_instances_kernel_checked": false,
+    "novelty_claim": false,
+    "official_acceptance": false
+  },
+  "single_parent_commit": "443638f2748520dfc717ffa46d4fc45f0a4fb27f",
+  "status": "rejected_actual_hosted_compile",
+  "workflow_commit": "64886d0c3bf3dadd66f0af4e52e5421bdec827d6"
+}
