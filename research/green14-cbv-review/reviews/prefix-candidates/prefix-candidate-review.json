@@ -1,0 +1,70 @@
+{
+  "previous_run": {
+    "id": 46361398450,
+    "commit": "83f5284ff67c0e4498fea566aced76d58cc029e2",
+    "import_build": "passed",
+    "cut_only": {
+      "compiler_exit": 1,
+      "lean_error": "cut82: simp maximum number of steps exceeded",
+      "elapsed_seconds": 18.08,
+      "maximum_rss_kib": 7798484
+    },
+    "all_five": {
+      "compiler_exit": 1,
+      "lean_errors": [
+        "blankMask checked lemma: maximum recursion depth",
+        "cut82: simp maximum number of steps exceeded"
+      ],
+      "elapsed_seconds": 22.17,
+      "maximum_rss_kib": 7799440
+    },
+    "verdict": "both rejected; no completed finite-subtree proof from these variants"
+  },
+  "evidence_files": {
+    "cut-only.log": "79677374844fe952115f5fea3262e487cade232064787720e227eb1a2d2de421",
+    "all-five.log": "be668292305ae78f2717ef6a01f8cda9abf11d4d63f8c4acbcdd58479def8c61",
+    "cut-only-result.json": "696088b09af06dcbc0e8029d5ca8559251df9610ffff6f2d0cc628525b584db4",
+    "all-five-result.json": "c374e19f7a5f6b7815c27e35f2bb1e92154b4f36c403bf8444aaec46ed9f3a6b",
+    "provenance.json": "396f76ff8e3a7471aa1eee300900bc638c9c2b8353bde2e4d4ab4e767d6f3faf"
+  },
+  "new_variants": {
+    "prefix-three": {
+      "module": "Green14CbvPrefixThree",
+      "replacements": 3,
+      "body_sha256": "148f8fc0fc6b91ad11125316ded1fb7d48d6983dfd7ed8a9fb815ddbb8d816b8",
+      "assembled_sha256": "cbfad987eba9e50f4cd7c2e22aa969f193f3fb9cb7fa4fd3ee02d72b92bf938a",
+      "bytes": 396779
+    },
+    "prefix-four-depth": {
+      "module": "Green14CbvPrefixFourDepth",
+      "replacements": 4,
+      "body_sha256": "636fb13a80bdac5617c76574be6020b20f80ee895f21da37c60b43cfd67097ae",
+      "assembled_sha256": "70b85bae55755a5964c9e8963adbbc84dad13ffc1e11015c6112c7d79b33bd5f",
+      "bytes": 396825
+    }
+  },
+  "rationale": "The first three setup CBV sites produced no errors. Both new variants preserve the previously successful decide+kernel cut82 proof. Prefix-three leaves the recursion-failing blankMask site unchanged. Prefix-four-depth changes that site to CBV with only a locally scoped maxRecDepth30000, which is explicitly allowed by the unchanged pinned linter.",
+  "not_changed": [
+    "cbv.maxSteps",
+    "finite statement or data",
+    "exact target or guards",
+    "axiom allowlist",
+    "runtime pins",
+    "source provenance hashes",
+    "Lean memory/time limits",
+    "official checker files"
+  ],
+  "local_checks": [
+    "fresh exact canonical generation and all final source hashes",
+    "all evaluator-site diffs inspected",
+    "source set_option entries satisfy exact pinned allowlist regex",
+    "valid multiline axiom report case accepted for each newmodule",
+    "nonzero,sorryAx,missing,truncated,duplicate,wrong-name,native-axiom cases rejected"
+  ],
+  "performance_claim": null,
+  "candidate_lean_execution": "not yet run",
+  "complete_target_proved": false,
+  "official_checker_run": false,
+  "driver_sha256": "5e63fb6a1cec37b835981c9355dd8d23530a49ac22a901d86916f9b4db14e1e2",
+  "workflow_sha256": "fab6a6cd86e5a2c426cfb9997d3e3b3c22c12564a5d9b05324e300ca2e394845"
+}

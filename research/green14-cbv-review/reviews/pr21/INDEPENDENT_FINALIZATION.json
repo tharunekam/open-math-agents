@@ -1,0 +1,99 @@
+{
+  "schema_version": 1,
+  "outcome": "PASS_INDEPENDENT_FINALIZATION_RECEIPT",
+  "stage": "accepted_in_owner_repository",
+  "repository": "tharunekam/open-math-agents",
+  "pr": {
+    "number": 21,
+    "url": "https://github.com/tharunekam/open-math-agents/pull/21",
+    "state": "closed",
+    "merged": true,
+    "head_sha": "2573db6932143d4fdac2d5c8a61917ffadff5cdb",
+    "merge_commit_sha": "580adddf5fb8cea937b85b3b4bbec1b20b29b218",
+    "merged_at": "2026-11-30T05:52:15Z",
+    "base": "main"
+  },
+  "run": {
+    "id": 46361120807,
+    "url": "https://github.com/tharunekam/open-math-agents/actions/runs/46361120807",
+    "name": "check-proof #21",
+    "path": ".github/workflows/check-proof.yml",
+    "event": "pull_request",
+    "status": "completed",
+    "conclusion": "success",
+    "head_sha": "2573db6932143d4fdac2d5c8a61917ffadff5cdb",
+    "run_attempt": 1
+  },
+  "artifact": {
+    "id": 15350770766,
+    "bytes": 522,
+    "archive_sha256": "27464f107a01799b4fb5f49092764cea020c28af01fea21d3d66187d3bba62db",
+    "api_digest_matched": true,
+    "payload_sha256": "c5b582f820fb070e2ad758cb871f9e4a260b8f118c5e5d0b9203f338becc4dd0",
+    "payload_bytes": 513,
+    "pr_txt": "21",
+    "zip_members_and_local_files_identical": true
+  },
+  "actual_verdict": {
+    "file": "proofs/oeis-a350012.R1.H1.lean",
+    "type": "step",
+    "problem": "oeis-a350012.R1.H1",
+    "ok": true,
+    "kind": "open",
+    "polarity": "proof",
+    "theorem": "OMA.solution",
+    "imports": "OMAReductions.R_oeis_a350012_R1",
+    "errors": [],
+    "target": "OMA.R_oeis_a350012_R1.H1",
+    "prerequisite": "reductions/oeis-a350012.R1.lean",
+    "needsReduction": "oeis-a350012.R1",
+    "verdict": "accepted",
+    "reason": "kernel accepted; axioms within propext, Classical.choice, Quot.sound",
+    "log": "'OMA.solution' depends on axioms: [propext]"
+  },
+  "actual_axioms": [
+    "propext"
+  ],
+  "lineage": {
+    "checked_merge": {
+      "sha": "146e8ddd963df124ce4fea88c719055ee574a1f8",
+      "tree": "0a063fe7ebbafd436c6f20916e1f0af715a4421f",
+      "parents": [
+        "bd52a2fbaba43da1b990159816cfa1637ca36f15",
+        "2573db6932143d4fdac2d5c8a61917ffadff5cdb"
+      ]
+    },
+    "merged_commit": {
+      "sha": "580adddf5fb8cea937b85b3b4bbec1b20b29b218",
+      "tree": "0a063fe7ebbafd436c6f20916e1f0af715a4421f",
+      "parents": [
+        "bd52a2fbaba43da1b990159816cfa1637ca36f15"
+      ]
+    },
+    "checked_and_merged_entire_trees_identical": true,
+    "checked_blobs": {
+      "proof": "aebaa7f2f530abd987f6960c64892757a44487ad",
+      "checker": "0863c4994bab16c572c45e96c10ce850144e9a47",
+      "linter": "914bb07844255fbc60d56444be5cb9542ddf0823"
+    },
+    "merged_proof_blob": "aebaa7f2f530abd987f6960c64892757a44487ad",
+    "proof_sha256": "90002f795d0a2740d3466c0b792f568350a00d061a20c5b6b7d8fa6d0846dca0",
+    "proof_bytes": 8778
+  },
+  "independent_math_review": {
+    "path": "REPORT.json",
+    "sha256": "6c28faf44b4e97b31ed35565dca62dd0bbd4e5b30ea322e929a0040ebdfe7e5a",
+    "all_200_integer_and_original_rational_equations_verified": true,
+    "n_zero": "vacuous from 0<0",
+    "exact_H1_preserved": true
+  },
+  "scope": "Accepted existing finite H1 only, for 1<=n<=200. H2 for n>200 and the unrestricted parent conjecture remain unresolved. This receipt makes no claim of acceptance in a different upstream repository.",
+  "actions": {
+    "reviewer_remote_mutations": [],
+    "reviewer_merge_performed": false,
+    "root_merge_performed": "none, per root report; concurrent owner finalized before the root final read",
+    "leases_claimed": false,
+    "local_Lean_execution": false
+  },
+  "evidence": "Official artifact bytes, digest, payload and actual axiom line inspected independently. Current PR/run/artifact association, checked-merge parents and blobs, merged proof, and exact checked-versus-merged tree equality independently fetched through GitHub reads."
+}

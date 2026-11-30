@@ -1,0 +1,117 @@
+{
+  "schema_version": 1,
+  "verdict": "PASS_INDEPENDENT_SOURCE_AND_ARITHMETIC_AUDIT",
+  "stage": "research",
+  "repository": "tharunekam/open-math-agents",
+  "pr_number": 21,
+  "pr_url": "https://github.com/tharunekam/open-math-agents/pull/21",
+  "immutable_head": "2573db6932143d4fdac2d5c8a61917ffadff5cdb",
+  "exact_target": "OMA.R_oeis_a350012_R1.H1",
+  "source_identities": {
+    "proof": {
+      "bytes": 8778,
+      "git_blob_sha1": "aebaa7f2f530abd987f6960c64892757a44487ad",
+      "sha256": "90002f795d0a2740d3466c0b792f568350a00d061a20c5b6b7d8fa6d0846dca0",
+      "url": "https://github.com/tharunekam/open-math-agents/blob/2573db6932143d4fdac2d5c8a61917ffadff5cdb/proofs/oeis-a350012.R1.H1.lean"
+    },
+    "reduction": {
+      "bytes": 803,
+      "git_blob_sha1": "2b23eed404b0b044eb8a894913222234756aa213",
+      "sha256": "8baaea9a8924bf054c80b867bc09b04c0ba5005c1d4b4fa2e7365ed1548b93f6",
+      "url": "https://github.com/tharunekam/open-math-agents/blob/2573db6932143d4fdac2d5c8a61917ffadff5cdb/reductions/oeis-a350012.R1.lean"
+    },
+    "statement": {
+      "bytes": 1141,
+      "git_blob_sha1": "590d9b6a04b338a8ef7193478fedad1b17e6ee4c",
+      "sha256": "58f0aeb960f9cc092f13653d165ad12f5c6d3b2b312b904b36c11410785d6217",
+      "url": "https://github.com/tharunekam/open-math-agents/blob/2573db6932143d4fdac2d5c8a61917ffadff5cdb/statements/oeis-a350012.lean"
+    }
+  },
+  "audit_script_sha256": "2d8741cddbd871c7488c394bde3e3fb57acff6df71df45599e66ea4cb9e303e3",
+  "changed_files": [
+    "proofs/oeis-a350012.R1.H1.lean"
+  ],
+  "checks": {
+    "exact_source_blob_identity": true,
+    "pr_head_matches_review_head": true,
+    "single_added_proof_file": true,
+    "exact_unmodified_H1_target": true,
+    "reduction_and_statement_match_prior_source_review": true,
+    "entire_proof_matches_expected_header_and_200_explicit_norm_num_cases": true,
+    "witness_count": 200,
+    "range_inclusive": [
+      1,
+      200
+    ],
+    "all_coordinates_natural_and_nonnegative": true,
+    "all_doubled_integer_equations_verified": true,
+    "all_original_rational_equations_verified": true,
+    "all_required_even_numerators_verified": true,
+    "n_zero": "Vacuous from false premise 0<0; no missing positive case.",
+    "scoped_options": {
+      "maxRecDepth": 4096,
+      "maxHeartbeats": 2000000
+    },
+    "forbidden_proof_source_markers": [],
+    "uses_parent_theorem_as_premise_or_proof": false,
+    "adds_axiom_declarations_or_weakens_statement": false
+  },
+  "boundary_witnesses": {
+    "n_1": {
+      "n": 1,
+      "witness": [
+        0,
+        0,
+        1,
+        0
+      ],
+      "doubled_equation_terms": [
+        0,
+        0,
+        1,
+        1
+      ],
+      "doubled_equation_rhs": 2,
+      "original_exact_rational_value": 1
+    },
+    "n_200": {
+      "n": 200,
+      "witness": [
+        0,
+        0,
+        12,
+        4
+      ],
+      "doubled_equation_terms": [
+        0,
+        0,
+        144,
+        256
+      ],
+      "doubled_equation_rhs": 400,
+      "original_exact_rational_value": 200
+    }
+  },
+  "maximum_used_coordinates": {
+    "x": 1,
+    "y": 12,
+    "z": 19,
+    "w": 4
+  },
+  "source_fidelity": {
+    "prior_packet": "../w01_candidates.json",
+    "primary_source_url": "https://oeis.org/A350012/internal",
+    "prior_statement_blob": "590d9b6a04b338a8ef7193478fedad1b17e6ee4c",
+    "prior_reduction_blob": "2b23eed404b0b044eb8a894913222234756aa213",
+    "note": "Previously inspected official OEIS source matches natural (nonnegative) variables and an exact rational denominator. Both source blobs are unchanged. Numerical verification up to 10^6 is already recorded by OEIS; this is finite formalization."
+  },
+  "scope": "Existing finite H1 for 1<=n<=200. H2 for n>200 and the unrestricted parent conjecture are not established.",
+  "verification_limits": {
+    "lean_compilation_performed": false,
+    "actual_transitive_axiom_report_verified": false,
+    "official_checker_or_exact_head_CI_verified": false,
+    "github_mutations": false,
+    "leases_claimed": false,
+    "note": "This independent source and arithmetic audit supports review. Root separately checks the actual official verdict, compiled source binding, axiom artifact, and current head before any finalization."
+  }
+}

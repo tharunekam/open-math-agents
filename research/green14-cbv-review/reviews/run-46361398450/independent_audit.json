@@ -1,0 +1,147 @@
+{
+  "artifact": {
+    "bytes": 266119,
+    "digest_verified": true,
+    "id": 15351475582,
+    "sha256": "67b92c415a60b5f3202d35dcdd049c1b3aed921baaaa0cd7cd075c1b4acf090b"
+  },
+  "classification": "actual_lean_evaluator_step_and_recursion_limits",
+  "clean_reports_observed": 2,
+  "complete_axiom_reports_observed": 8,
+  "complete_target_proved": false,
+  "head_commit": "83f5284ff67c0e4498fea566aced76d58cc029e2",
+  "import_build_resource_log": "\tCommand being timed: \"timeout --signal=TERM --kill-after=10s 900s lake build OMAReductions.R_Green14_W_3_15_R1_H1_R1_H2_R1_H2_R1\"\n\tUser time (seconds): 456.83\n\tSystem time (seconds): 104.55\n\tPercent of CPU this job got: 288%\n\tElapsed (wall clock) time (h:mm:ss or m:ss): 3:14.48\n\tAverage shared text size (kbytes): 0\n\tAverage unshared data size (kbytes): 0\n\tAverage stack size (kbytes): 0\n\tAverage total size (kbytes): 0\n\tMaximum resident set size (kbytes): 10503288\n\tAverage resident set size (kbytes): 0\n\tMajor (requiring I/O) page faults: 2446\n\tMinor (reclaiming a frame) page faults: 10668234\n\tVoluntary context switches: 221527\n\tInvoluntary context switches: 212245\n\tSwaps: 0\n\tFile system inputs: 366232\n\tFile system outputs: 536416\n\tSocket messages sent: 0\n\tSocket messages received: 0\n\tSignals delivered: 0\n\tPage size (bytes): 4096\n\tExit status: 0\n",
+  "import_build_succeeded": true,
+  "job_id": 141657132042,
+  "official_checker_run": false,
+  "prepared_provenance_matches_review": true,
+  "recommended_next_action": "Repair bounded evaluator step/depth configuration while preserving the statement and audit gates, then repeat actual checking.",
+  "reports_containing_sorryAx": 6,
+  "repository": "tharunekam/open-math-agents",
+  "review_verdict": "both_probes_correctly_rejected",
+  "reviewed_at": "2026-11-30T05:51:23.312806+00:00",
+  "reviewer": "/root/repo_triage",
+  "run_id": 46361398450,
+  "runtime": {
+    "formal_conjectures_commit": "9097e2f90e66d2f6244209cb1c07f7120d17ec53",
+    "lean_commit": "819816b2e0a3bf405af45ae5c7af2491d8f5bee6",
+    "lean_toolchain": "leanprover/lean4:v4.33.1",
+    "lean_version": "Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)",
+    "mathlib_commit": "0df444a360eaa60ab8c11dca51a86af692955474"
+  },
+  "schema_version": 1,
+  "scope": "The conditional cut-only endpoint reports are clean, but its subtree failed. Neither whole candidate is accepted; no full registered target proof is established.",
+  "variants": {
+    "all-five": {
+      "actual_complete_reports": 4,
+      "compiler_errors": [
+        "Green14CbvAllFive.lean:2970:56: error: maximum recursion depth has been reached",
+        "Green14CbvAllFive.lean:3053:38: error: `simp` failed: maximum number of steps exceeded"
+      ],
+      "compiler_exit_code": 1,
+      "independent_verdict": "rejected",
+      "log_sha256": "be668292305ae78f2717ef6a01f8cda9abf11d4d63f8c4acbcdd58479def8c61",
+      "max_rss_kib": 7799440,
+      "reports": {
+        "OMA.Green14CbvReview.conditionalRegisteredTargetGuard": {
+          "actual_text": "'OMA.Green14CbvReview.conditionalRegisteredTargetGuard' depends on axioms: [propext,\n sorryAx,\n Classical.choice,\n Quot.sound]",
+          "axioms": [
+            "propext",
+            "sorryAx",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "within_allowed_set": false
+        },
+        "OMA.W315Gap112.finiteSubtree82Guard": {
+          "actual_text": "'OMA.W315Gap112.finiteSubtree82Guard' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]",
+          "axioms": [
+            "propext",
+            "sorryAx",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "within_allowed_set": false
+        },
+        "OMA.green15_diagnostic": {
+          "actual_text": "'OMA.green15_diagnostic' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]",
+          "axioms": [
+            "propext",
+            "sorryAx",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "within_allowed_set": false
+        },
+        "_private.Green14CbvAllFive.0.OMA.W315Gap112.timedSubtree82": {
+          "actual_text": "'_private.Green14CbvAllFive.0.OMA.W315Gap112.timedSubtree82' depends on axioms: [propext,\n sorryAx,\n Classical.choice,\n Quot.sound]",
+          "axioms": [
+            "propext",
+            "sorryAx",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "within_allowed_set": false
+        }
+      },
+      "resource_log_sha256": "a3b054ac25f488aa98d306130a050b190d9a2b51b7683b33e274c464a50146c6",
+      "source_sha256": "4ad986fa97ec8de543cbb969e7a03ff87e5df9d6ca2df80bad220806f1bd2c82",
+      "time_resource_elapsed": "0:22.17",
+      "wall_seconds": 22.216
+    },
+    "cut-only": {
+      "actual_complete_reports": 4,
+      "compiler_errors": [
+        "Green14CbvCutOnly.lean:3053:38: error: `simp` failed: maximum number of steps exceeded"
+      ],
+      "compiler_exit_code": 1,
+      "independent_verdict": "rejected",
+      "log_sha256": "79677374844fe952115f5fea3262e487cade232064787720e227eb1a2d2de421",
+      "max_rss_kib": 7798484,
+      "reports": {
+        "OMA.Green14CbvReview.conditionalRegisteredTargetGuard": {
+          "actual_text": "'OMA.Green14CbvReview.conditionalRegisteredTargetGuard' depends on axioms: [propext, Classical.choice, Quot.sound]",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "within_allowed_set": true
+        },
+        "OMA.W315Gap112.finiteSubtree82Guard": {
+          "actual_text": "'OMA.W315Gap112.finiteSubtree82Guard' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]",
+          "axioms": [
+            "propext",
+            "sorryAx",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "within_allowed_set": false
+        },
+        "OMA.green15_diagnostic": {
+          "actual_text": "'OMA.green15_diagnostic' depends on axioms: [propext, Classical.choice, Quot.sound]",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "within_allowed_set": true
+        },
+        "_private.Green14CbvCutOnly.0.OMA.W315Gap112.timedSubtree82": {
+          "actual_text": "'_private.Green14CbvCutOnly.0.OMA.W315Gap112.timedSubtree82' depends on axioms: [propext,\n sorryAx,\n Classical.choice,\n Quot.sound]",
+          "axioms": [
+            "propext",
+            "sorryAx",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "within_allowed_set": false
+        }
+      },
+      "resource_log_sha256": "571b4b28f47e814d178acafe099a4e3a9019cba5146bf9a66d16f02392a39c90",
+      "source_sha256": "4fc89a6f8c545a6a9bc3c675a9e7d774e9f2d7395d7fa126333f50055ba04177",
+      "time_resource_elapsed": "0:18.08",
+      "wall_seconds": 18.105
+    }
+  }
+}

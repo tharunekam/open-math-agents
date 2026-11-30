@@ -1,0 +1,75 @@
+{
+  "axiom_reports": {
+    "OMA.Green14CbvReview.conditionalRegisteredTargetGuard": [
+      "propext",
+      "sorryAx",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OMA.W315Gap112.finiteSubtree82Guard": [
+      "propext",
+      "sorryAx",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OMA.green15_diagnostic": [
+      "propext",
+      "sorryAx",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "_private.Green14CbvAllFive.0.OMA.W315Gap112.timedSubtree82": [
+      "propext",
+      "sorryAx",
+      "Classical.choice",
+      "Quot.sound"
+    ]
+  },
+  "command": [
+    "/usr/bin/time",
+    "-v",
+    "-o",
+    "/mnt/oma/fc/cbv-review-output/all-five-resources.log",
+    "timeout",
+    "--signal=TERM",
+    "--kill-after=10s",
+    "300s",
+    "lake",
+    "env",
+    "lean",
+    "-j1",
+    "-DElab.async=false",
+    "-M10000",
+    "Green14CbvAllFive.lean"
+  ],
+  "compiler_returncode": 1,
+  "complete_target_proved": false,
+  "errors": [
+    "compiler process exit was 1",
+    "compiler error or sorryAx present",
+    "unapproved axioms for OMA.green15_diagnostic: ['propext', 'sorryAx', 'Classical.choice', 'Quot.sound']",
+    "unapproved axioms for _private.Green14CbvAllFive.0.OMA.W315Gap112.timedSubtree82: ['propext', 'sorryAx', 'Classical.choice', 'Quot.sound']",
+    "unapproved axioms for OMA.Green14CbvReview.conditionalRegisteredTargetGuard: ['propext', 'sorryAx', 'Classical.choice', 'Quot.sound']",
+    "unapproved axioms for OMA.W315Gap112.finiteSubtree82Guard: ['propext', 'sorryAx', 'Classical.choice', 'Quot.sound']"
+  ],
+  "limits": {
+    "address_space_limit": "not imposed: Lean thread reservations are not resident memory",
+    "kill_grace_seconds": 10,
+    "lean_memory_option_mb": 10000,
+    "timeout_seconds": 300
+  },
+  "log_sha256": "be668292305ae78f2717ef6a01f8cda9abf11d4d63f8c4acbcdd58479def8c61",
+  "official_checker_run": false,
+  "passed": false,
+  "resources_sha256": "a3b054ac25f488aa98d306130a050b190d9a2b51b7683b33e274c464a50146c6",
+  "runtime": {
+    "formal_conjectures_commit": "9097e2f90e66d2f6244209cb1c07f7120d17ec53",
+    "lean_commit": "819816b2e0a3bf405af45ae5c7af2491d8f5bee6",
+    "lean_toolchain": "leanprover/lean4:v4.33.1",
+    "lean_version": "Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)",
+    "mathlib_commit": "0df444a360eaa60ab8c11dca51a86af692955474"
+  },
+  "source_sha256": "4ad986fa97ec8de543cbb969e7a03ff87e5df9d6ca2df80bad220806f1bd2c82",
+  "variant": "all-five",
+  "wall_seconds": 22.216
+}

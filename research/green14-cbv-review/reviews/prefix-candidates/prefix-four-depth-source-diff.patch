@@ -1,0 +1,58 @@
+--- pinned-optimized/Green15TimedSubtree.lean
++++ Green14CbvPrefixFourDepth.lean
+@@ -183,7 +183,7 @@
+ private def base_hit (d : Fin 16) (hd : 0 < d.val) (t : Fin 15) :
+     (bases[d.val-1]!).testBit (stride*(t.val*d.val)) = true := by
+   revert d t
+-  decide +kernel
++  decide_cbv
+ 
+ private def hits {s : State} {c : Nat → Bool} {a d : Nat}
+     (valid : Compatible s c) (h : NoBlueRuns c) (hp : 0 < d)
+@@ -1883,7 +1883,7 @@
+   splitClosed cutState92 21 (cutProof93 evidence) (cutProof94 evidence)
+ 
+ private def cutProof91 (evidence : CutEvidence) : Closed cutState91 :=
+-  forceClosed cutState91 9 13 191 (by decide +kernel) (cutProof92 evidence)
++  forceClosed cutState91 9 13 191 (by decide_cbv) (cutProof92 evidence)
+ 
+ private def cutProof89 (evidence : CutEvidence) : Closed cutState89 :=
+   splitClosed cutState89 165 (cutProof90 evidence) (cutProof91 evidence)
+@@ -2516,7 +2516,7 @@
+   splitClosed cutState301 20 (cutProof302 evidence) (cutProof303 evidence)
+ 
+ private def cutProof300 (evidence : CutEvidence) : Closed cutState300 :=
+-  forceClosed cutState300 32 6 98 (by decide +kernel) (cutProof301 evidence)
++  forceClosed cutState300 32 6 98 (by decide_cbv) (cutProof301 evidence)
+ 
+ private def cutProof298 (evidence : CutEvidence) : Closed cutState298 :=
+   splitClosed cutState298 92 (cutProof299 evidence) (cutProof300 evidence)
+@@ -2967,7 +2967,9 @@
+         by_contra! inside
+         exact Bool.false_ne_true ((hBlue q inside.1 inside.2).symm.trans hq.2)
+       have checked : ∀ t : Fin board, t.val ≤ 108 ∨ 112 ≤ t.val →
+-          blankMask.testBit (stride*t.val) = true := by decide +kernel
++          blankMask.testBit (stride*t.val) = true := by
++        set_option maxRecDepth 30000 in
++          decide_cbv
+       exact checked ⟨q,hq.1⟩ out
+     all_goals simp
+   have h108 : HasRed c 108 := ⟨by decide, hAnchor⟩
+@@ -3053,3 +3055,17 @@
+   check_sound 218 cutState82 3309 (by decide +kernel)
+ #print axioms timedSubtree82
+ end OMA.W315Gap112
++
++/-- The registered target is checked only under the explicit finite evidence input. -/
++theorem OMA.Green14CbvReview.conditionalRegisteredTargetGuard
++    (evidence : _root_.OMA.W315Gap112.CutEvidence) :
++    _root_.OMA.R_Green14_W_3_15_R1_H1_R1_H2_R1_H2_R1.H1 :=
++  _root_.OMA.green15_diagnostic evidence
++
++namespace OMA.W315Gap112
++/-- This guard binds the one independently checked finite subtree. -/
++theorem finiteSubtree82Guard : Closed cutState82 := timedSubtree82
++end OMA.W315Gap112
++
++#print axioms OMA.Green14CbvReview.conditionalRegisteredTargetGuard
++#print axioms OMA.W315Gap112.finiteSubtree82Guard

@@ -1,0 +1,43 @@
+{
+  "schema_version": 1,
+  "repository": "tharunekam/open-math-agents",
+  "pr_number": 21,
+  "pr_url": "https://github.com/tharunekam/open-math-agents/pull/21",
+  "head_sha": "2573db6932143d4fdac2d5c8a61917ffadff5cdb",
+  "base_sha": "bd52a2fbaba43da1b990159816cfa1637ca36f15",
+  "files": {
+    "proof": {
+      "local_file": "proof.lean",
+      "git_blob_sha": "aebaa7f2f530abd987f6960c64892757a44487ad",
+      "url": "https://github.com/tharunekam/open-math-agents/blob/2573db6932143d4fdac2d5c8a61917ffadff5cdb/proofs/oeis-a350012.R1.H1.lean"
+    },
+    "reduction": {
+      "local_file": "reduction.lean",
+      "git_blob_sha": "2b23eed404b0b044eb8a894913222234756aa213",
+      "url": "https://github.com/tharunekam/open-math-agents/blob/2573db6932143d4fdac2d5c8a61917ffadff5cdb/reductions/oeis-a350012.R1.lean"
+    },
+    "statement": {
+      "local_file": "statement.lean",
+      "git_blob_sha": "590d9b6a04b338a8ef7193478fedad1b17e6ee4c",
+      "url": "https://github.com/tharunekam/open-math-agents/blob/2573db6932143d4fdac2d5c8a61917ffadff5cdb/statements/oeis-a350012.lean"
+    }
+  },
+  "pr_metadata": {
+    "state": "open",
+    "base": "main",
+    "head_sha": "2573db6932143d4fdac2d5c8a61917ffadff5cdb",
+    "changed_files": [
+      "proofs/oeis-a350012.R1.H1.lean"
+    ],
+    "additions": 212,
+    "deletions": 0
+  },
+  "source_fidelity_reused": {
+    "prior_packet": "../w01_candidates.json",
+    "primary_source_url": "https://oeis.org/A350012/internal",
+    "prior_statement_blob": "590d9b6a04b338a8ef7193478fedad1b17e6ee4c",
+    "prior_reduction_blob": "2b23eed404b0b044eb8a894913222234756aa213",
+    "note": "Previously inspected official OEIS source matches natural (nonnegative) variables and an exact rational denominator. Both source blobs are unchanged. Numerical verification up to 10^6 is already recorded by OEIS; this is finite formalization."
+  },
+  "review_scope": "Independent source and integer-arithmetic audit of newly submitted exact bytes only. No lease, PR mutation, compiler run, or CI acceptance inference."
+}

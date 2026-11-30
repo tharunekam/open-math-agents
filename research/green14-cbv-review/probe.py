@@ -42,16 +42,19 @@ HASHES = {
     "control": "206c69422c02acc0a8aa26a98fed1a91a90a0febde4d34638690ac7a133e1093",
     "probe": "229b66c3166b56e5b767acf7245fe1a695badfc949843c4f01652243bf029402",
 }
+# Run 46361398450 rejected direct CBV at cut82 and found a recursion-depth
+# limit only at blankMask in the setup prefix. These two follow-up candidates
+# preserve the previously successful kernel evaluator for the actual cut.
 VARIANTS = {
-    "cut-only": {
-        "module": "Green14CbvCutOnly", "replacements": 1,
-        "body_sha256": "c322941c01b4a9899ad4e1e9d2a499ef2326361abb42b49082f45b3eef0d01db",
-        "assembled_sha256": "4fc89a6f8c545a6a9bc3c675a9e7d774e9f2d7395d7fa126333f50055ba04177",
+    "prefix-three": {
+        "module": "Green14CbvPrefixThree", "replacements": 3,
+        "body_sha256": "148f8fc0fc6b91ad11125316ded1fb7d48d6983dfd7ed8a9fb815ddbb8d816b8",
+        "assembled_sha256": "cbfad987eba9e50f4cd7c2e22aa969f193f3fb9cb7fa4fd3ee02d72b92bf938a",
     },
-    "all-five": {
-        "module": "Green14CbvAllFive", "replacements": 5,
-        "body_sha256": "e311a5f2584fdce1a229eb5e110528acc143e903e92ce4933521fc145d7dcfad",
-        "assembled_sha256": "4ad986fa97ec8de543cbb969e7a03ff87e5df9d6ca2df80bad220806f1bd2c82",
+    "prefix-four-depth": {
+        "module": "Green14CbvPrefixFourDepth", "replacements": 4,
+        "body_sha256": "636fb13a80bdac5617c76574be6020b20f80ee895f21da37c60b43cfd67097ae",
+        "assembled_sha256": "70b85bae55755a5964c9e8963adbbc84dad13ffc1e11015c6112c7d79b33bd5f",
     },
 }
 GUARDS = '''
@@ -147,11 +150,23 @@ def assemble(probe, variant):
     require(source.count("decide +kernel") == 5, "expected exactly five original evaluator sites")
     needle = "check_sound 218 cutState82 3309 (by decide +kernel)"
     require(source.count(needle) == 1, "finite subtree82 proof changed")
-    if variant == "cut-only":
-        body = source.replace(needle, needle.replace("decide +kernel", "decide_cbv"))
-    else:
-        require(variant == "all-five", "unknown variant")
-        body = source.replace("decide +kernel", "decide_cbv")
+    require(variant in VARIANTS, "unknown variant")
+    body = source
+    for site in [
+        "  revert d t\n  decide +kernel\n",
+        "forceClosed cutState91 9 13 191 (by decide +kernel)",
+        "forceClosed cutState300 32 6 98 (by decide +kernel)",
+    ]:
+        require(body.count(site) == 1, "setup evaluator site changed")
+        body = body.replace(site, site.replace("decide +kernel", "decide_cbv"))
+    if variant == "prefix-four-depth":
+        blank = "          blankMask.testBit (stride*t.val) = true := by decide +kernel\n"
+        require(body.count(blank) == 1, "blankMask evaluator site changed")
+        body = body.replace(blank,
+            "          blankMask.testBit (stride*t.val) = true := by\n"
+            "        set_option maxRecDepth 30000 in\n"
+            "          decide_cbv\n")
+    require(needle in body, "the successful kernel cut evaluator must remain unchanged")
     spec = VARIANTS[variant]
     require(body.count("decide_cbv") == spec["replacements"], "unexpected CBV site count")
     require(sha(body.encode()) == spec["body_sha256"], "variant body mismatch")
