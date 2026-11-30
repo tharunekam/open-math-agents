@@ -14,14 +14,6 @@
   },
   "events": [
     {
-      "at": "2026-11-30T07:58:22Z",
-      "op": "heartbeat",
-      "revision": 419,
-      "run_id": "w02-finite-cover-20261130T0750Z",
-      "target": null,
-      "worker": "w02"
-    },
-    {
       "at": "2026-11-30T07:58:55Z",
       "op": "heartbeat",
       "revision": 420,
@@ -812,9 +804,17 @@
       "run_id": "w05-root-catalog-33b0382d-1c69-4d72-8db3-041ac0ef4e2d",
       "target": "oeis-a066888.R1.H1",
       "worker": "w05"
+    },
+    {
+      "at": "2026-11-30T10:02:03Z",
+      "op": "release_target",
+      "revision": 519,
+      "run_id": "w05-root-catalog-33b0382d-1c69-4d72-8db3-041ac0ef4e2d",
+      "target": "oeis-a066888.R1.H1",
+      "worker": "w05"
     }
   ],
-  "revision": 518,
+  "revision": 519,
   "schema_version": 1,
   "targets": {
     "Erdos1013.erdos_1013.parts.ii.R2.H1": {
@@ -1746,16 +1746,7 @@
     },
     "oeis-a066888.R1.H1": {
       "generation": 1,
-      "lease": {
-        "expires_at": "2026-11-30T11:20:55Z",
-        "heartbeat_at": "2026-11-30T09:50:55Z",
-        "run_id": "w05-root-catalog-33b0382d-1c69-4d72-8db3-041ac0ef4e2d",
-        "started_at": "2026-11-30T04:05:58.238924Z",
-        "target": "oeis-a066888.R1.H1",
-        "target_generation": 1,
-        "worker": "w05",
-        "worker_generation": 5
-      },
+      "lease": null,
       "publish_intent": {
         "branch": "math-fleet/proof/31674a3ac086c056ccd8d4b3b9333b1f934222126360342810d38598efc0f1e4",
         "expires_at": "2026-11-30T10:09:29Z",
@@ -3069,7 +3060,7 @@
       }
     }
   },
-  "updated_at": "2026-11-30T10:01:01Z",
+  "updated_at": "2026-11-30T10:02:03Z",
   "upstream_repository": "tharunekam/open-math-agents",
   "workers": {
     "w01": {
@@ -3116,7 +3107,7 @@
         "heartbeat_at": "2026-11-30T09:50:55Z",
         "run_id": "w05-root-catalog-33b0382d-1c69-4d72-8db3-041ac0ef4e2d",
         "started_at": "2026-11-30T04:05:58.238924Z",
-        "target": "oeis-a066888.R1.H1",
+        "target": null,
         "worker_generation": 5
       }
     },
