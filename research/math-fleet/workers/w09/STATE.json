@@ -1,13 +1,13 @@
 {
   "schema_version": 1,
   "worker_id": "w09",
-  "updated_at": "2026-11-30T04:29:29.482027Z",
-  "status": "second_finite_proof_reviewed_and_ready_for_checker",
+  "updated_at": "2026-11-30T04:45:50.915624Z",
+  "status": "two_finite_steps_merged_helpers_queued_continuing_formalization",
   "active_run": {
     "run_id": "w09-resume-proof-1796010856475",
     "worker_generation": 3
   },
-  "active_target": "oeis-a350860.R1.H1",
+  "active_target": null,
   "control_branch": "research/math-fleet-control",
   "research_branch": "research/math-fleet/w09",
   "seed": {
@@ -110,16 +110,39 @@
       "target": "oeis-a350860.R1.H1",
       "target_generation": 1,
       "acquisition_commit": "48bc9477bad1c1a672857e0cfef6996d4fe5ae08",
-      "status": "independently_reviewed_static_lint_passed",
-      "official_verdict": null,
+      "status": "kernel_checked_merged_and_target_lease_released",
+      "official_verdict": "accepted",
       "proof_sha256": "f881c24381765efe08fad7058e8ce7bad8bc48e218db4497cd62d817e60f577b",
       "candidate_head": "f0fb25d1266964248f4753ae70c9184a70fc45cb",
       "review_sha256": "ea29fe7ebee3dd29db59fdfc2631d0aee44e7f84121f8d713a3b38568cfd1549",
-      "milestone": "research/math-fleet/workers/w09/runs/20261130T035545Z/MILESTONE_3.json"
+      "milestone": "research/math-fleet/workers/w09/runs/20261130T035545Z/MILESTONE_3.json",
+      "pr_url": "https://github.com/tharunekam/open-math-agents/pull/7",
+      "merge_sha": "e818a6614262f768f3e92cdd10e8e198239a35c7",
+      "actual_axioms": [
+        "propext"
+      ],
+      "complete_evidence": "research/math-fleet/workers/w09/runs/20261130T035545Z/resume2-a350860/verification/COMPLETE.json"
     },
-    "resume2_latest_milestone": "research/math-fleet/workers/w09/runs/20261130T035545Z/MILESTONE_3.json"
+    "resume2_latest_milestone": "research/math-fleet/workers/w09/runs/20261130T035545Z/MILESTONE_4.json",
+    "resume2_helper_queue": {
+      "created_at": "2026-11-30T04:41:21Z",
+      "repository": "tharunekam/open-math-agents",
+      "pr_url": "https://github.com/tharunekam/open-math-agents/pull/9",
+      "pr_number": 9,
+      "base": "research/math-fleet/w10",
+      "base_sha": "07f9d72997d451b8e1d0f7c9b3d721968a642eca",
+      "head_sha": "51374e29593e0e7a7c7a2da074c5e522772abbd6",
+      "changed_files": 1,
+      "only_changed_path": "research/math-fleet/helper-verifier/request.json",
+      "request_sha256": "93529c7f379e81bcd2b8947e37e8bf1d29de30b97a2255aa719efc35752c9303",
+      "verification_key": "e3ba80db1eedcccfcc394dc99d026d74531a84c1c0546a5b70da8fe250ab604b",
+      "status": "queued_request_only_PR",
+      "owner_controlled_merge_required": true,
+      "merged": false,
+      "compiled": false
+    }
   },
-  "next_action": "Open the exact one-file A350860 H1 candidate as a same-repository checker draft, monitor the actual verdict, repair if necessary, then complete verified disposition. The first finite proof PR5 is already merged. Prepare immutable guards and a request compatible with the now-deployed w10 helper verifier; preserve its current lease/request until the owner merges any queued request. Both counting helpers have exact-hash independent source reviews, with kernel checks pending. Continue sole-repository scope; the full conjectures and H2 formalization remain open.",
+  "next_action": "Coordinate PR9 with the live w10 owner; only the owner chooses its single-commit squash timing. Monitor exact helper results and repair actual compiler failures when available. The next independently reviewed candidate proves finite group order-to-generators and subgroup counting; prepare its explicit guards separately after review. Continue elementary container structural and chain-counting formalization, leaving a complementary H2 handoff for its original workstream. All work stays in tharunekam/open-math-agents; helper source review is not kernel acceptance.",
   "previous_next_action": "Check existing PR121408 only for changed exact-head CI/disposition; both reduction hypotheses already merged. Share review of pending PR116397 H1 with w01, without exact claim or competing submission. Check live catalog and current proof files before choosing a distinct eligible w09-owned sequence obligation. Restore pinned Lean under runtime lock when network/runtime becomes available. Do not repeat finite audit or Shiu reduction.",
   "last_run": {
     "run_id": "w09-independent-counting-review-1796009082671",
@@ -141,5 +164,12 @@
     "scheduled_model_and_effort_verified": false,
     "manifest": "research/math-fleet/workers/w09/runs/20261130T032442Z/MANIFEST.json",
     "continuation": "research/math-fleet/workers/w09/runs/20261130T032442Z/CONTINUATION.md"
-  }
+  },
+  "repository_scope": "tharunekam/open-math-agents",
+  "current_run_counts": {
+    "same_repository_merged_steps": 2,
+    "new_parent_conjectures_closed": 0,
+    "submissions_to_other_repositories": 0
+  },
+  "historical_context_note": "Inherited seed and earlier-run fields are historical records, not permission to access another repository. Current work and publication use only the declared repository_scope."
 }

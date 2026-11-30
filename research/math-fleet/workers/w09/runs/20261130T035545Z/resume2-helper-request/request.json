@@ -1,0 +1,114 @@
+{
+  "schema_version": 1,
+  "request_id": "w09-kernel-lifts-coarse-arithmetic-20261130",
+  "purpose": "kernel_helper",
+  "source_repository": "tharunekam/open-math-agents",
+  "helpers": [
+    {
+      "id": "bounded-orbit-kernel-lift-counting",
+      "source": {
+        "commit": "18f3b8c2fa36fcb7fb6352e7424ca46ced77fd11",
+        "path": "research/math-fleet/workers/w09/runs/20261130T035545Z/resume2-counting/KernelLiftCounting.lean",
+        "git_blob": "7ab4100a0e0b0af734ac1375811c711fe1942206",
+        "sha256": "9e98d91b0311de3e3573fc33d8e0f74109069c2f9321257e79bfa64e14148974"
+      },
+      "guard": {
+        "commit": "533b4209d0714ed1e5c212ff5124387b229ccc7b",
+        "path": "research/math-fleet/workers/w09/runs/20261130T035545Z/resume2-helper-request/guards/KernelLiftCounting.guard.lean",
+        "git_blob": "3e48a9aa6d8f3f8f6e69b73193e9bde2b3c5ae49",
+        "sha256": "1f8fb553a0932223530d7adda314214e39944282609b8aec7b210651a2897ee5"
+      },
+      "declarations": [
+        {
+          "name": "BoundedOrbitCounting.eq_inf_ker_sup_of_lifts",
+          "guard_name": "OMA.Research.BoundedOrbitCounting.Guards.eq_inf_ker_sup_of_lifts"
+        },
+        {
+          "name": "BoundedOrbitCounting.eq_inf_ker_sup_of_map_eq",
+          "guard_name": "OMA.Research.BoundedOrbitCounting.Guards.eq_inf_ker_sup_of_map_eq"
+        },
+        {
+          "name": "BoundedOrbitCounting.eq_inf_ker_sup_closure_of_projected_generators",
+          "guard_name": "OMA.Research.BoundedOrbitCounting.Guards.eq_inf_ker_sup_closure_of_projected_generators"
+        },
+        {
+          "name": "BoundedOrbitCounting.exists_lifted_generators",
+          "guard_name": "OMA.Research.BoundedOrbitCounting.Guards.exists_lifted_generators"
+        },
+        {
+          "name": "BoundedOrbitCounting.exists_pad_generating_tuple",
+          "guard_name": "OMA.Research.BoundedOrbitCounting.Guards.exists_pad_generating_tuple"
+        },
+        {
+          "name": "BoundedOrbitCounting.card_family_le_seed_mul_pow",
+          "guard_name": "OMA.Research.BoundedOrbitCounting.Guards.card_family_le_seed_mul_pow"
+        },
+        {
+          "name": "BoundedOrbitCounting.card_family_le_kernel_mul_pow",
+          "guard_name": "OMA.Research.BoundedOrbitCounting.Guards.card_family_le_kernel_mul_pow"
+        },
+        {
+          "name": "BoundedOrbitCounting.inf_secondKer_eq_firstKernel_map",
+          "guard_name": "OMA.Research.BoundedOrbitCounting.Guards.inf_secondKer_eq_firstKernel_map"
+        },
+        {
+          "name": "BoundedOrbitCounting.exists_product_kernel_lift_tuple",
+          "guard_name": "OMA.Research.BoundedOrbitCounting.Guards.exists_product_kernel_lift_tuple"
+        },
+        {
+          "name": "BoundedOrbitCounting.card_product_subgroup_family",
+          "guard_name": "OMA.Research.BoundedOrbitCounting.Guards.card_product_subgroup_family"
+        },
+        {
+          "name": "BoundedOrbitCounting.card_product_subgroup_family_all_kernels",
+          "guard_name": "OMA.Research.BoundedOrbitCounting.Guards.card_product_subgroup_family_all_kernels"
+        },
+        {
+          "name": "BoundedOrbitCounting.card_product_subgroup_family_of_short_generators",
+          "guard_name": "OMA.Research.BoundedOrbitCounting.Guards.card_product_subgroup_family_of_short_generators"
+        }
+      ]
+    },
+    {
+      "id": "coarse-container-arithmetic",
+      "source": {
+        "commit": "7410370fefec79f61127bd15e7ad28d14ca948ee",
+        "path": "research/math-fleet/workers/w09/runs/20261130T035545Z/resume2-counting/CoarseContainerArithmetic.lean",
+        "git_blob": "1f2069a5b4cfe49bf1016c46a7306bb51ada924c",
+        "sha256": "bace6dc2d66c8eb36c1092710da7f474c377baa53625ea05b6ad4864ac116652"
+      },
+      "guard": {
+        "commit": "533b4209d0714ed1e5c212ff5124387b229ccc7b",
+        "path": "research/math-fleet/workers/w09/runs/20261130T035545Z/resume2-helper-request/guards/CoarseContainerArithmetic.guard.lean",
+        "git_blob": "484a6aae03c7896d2e5d50e6a646718a7755f970",
+        "sha256": "9642f562126fe07fc43e059c94d4d9d8a7690cd61230f74eede19edad7834718"
+      },
+      "declarations": [
+        {
+          "name": "CoarseContainerArithmetic.fourth_succ_le_twice",
+          "guard_name": "OMA.Research.CoarseContainerArithmetic.Guards.fourth_succ_le_twice"
+        },
+        {
+          "name": "CoarseContainerArithmetic.fourth_le_64_mul_two_pow_pred",
+          "guard_name": "OMA.Research.CoarseContainerArithmetic.Guards.fourth_le_64_mul_two_pow_pred"
+        },
+        {
+          "name": "CoarseContainerArithmetic.add_le_mul_of_two_le",
+          "guard_name": "OMA.Research.CoarseContainerArithmetic.Guards.add_le_mul_of_two_le"
+        },
+        {
+          "name": "CoarseContainerArithmetic.list_sum_le_prod_of_two_le",
+          "guard_name": "OMA.Research.CoarseContainerArithmetic.Guards.list_sum_le_prod_of_two_le"
+        },
+        {
+          "name": "CoarseContainerArithmetic.pow_sq_le_two_pow_of_fourth_bound",
+          "guard_name": "OMA.Research.CoarseContainerArithmetic.Guards.pow_sq_le_two_pow_of_fourth_bound"
+        },
+        {
+          "name": "CoarseContainerArithmetic.pow_sq_le_two_pow_of_dyadic_bound",
+          "guard_name": "OMA.Research.CoarseContainerArithmetic.Guards.pow_sq_le_two_pow_of_dyadic_bound"
+        }
+      ]
+    }
+  ]
+}

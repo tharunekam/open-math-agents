@@ -1,0 +1,93 @@
+{
+  "schema_version": 1,
+  "reviewer_id": "/root/live_proof_review",
+  "reviewed_at": "2026-11-30T04:44:08.923165+00:00",
+  "independent_of_proof_author": true,
+  "repository_scope": "tharunekam/open-math-agents",
+  "source": {
+    "path": "resume2-counting/FiniteGroupGeneratorBound.lean",
+    "sha256": "35a58cdb63aa80097e303d8be9b15040f04f087726b33d0b00b8653d05b2936e",
+    "bytes": 8357,
+    "git_blob": "e4291f7f9a531ab9a6e114a38d00c6469a597dc6"
+  },
+  "verdict": "pass_ordinary_mathematics_and_source_review_only",
+  "blocking_mathematical_objections": [],
+  "concrete_source_corrections_requested": [],
+  "public_theorem_names": [
+    "FiniteGroupGeneratorBound.mem_closure_prepend",
+    "FiniteGroupGeneratorBound.closure_le_closure_prepend",
+    "FiniteGroupGeneratorBound.closure_prepend_le",
+    "FiniteGroupGeneratorBound.closure_prepend_one_eq",
+    "FiniteGroupGeneratorBound.exists_padding",
+    "FiniteGroupGeneratorBound.two_mul_card_le_of_mem_not_mem",
+    "FiniteGroupGeneratorBound.exists_tuple_with_order_growth",
+    "FiniteGroupGeneratorBound.subgroup_exists_generating_tuple_of_card_le",
+    "FiniteGroupGeneratorBound.every_subgroup_generated_by_tuple",
+    "FiniteGroupGeneratorBound.card_subgroup_le_pow_of_card_le"
+  ],
+  "public_definition_names": [
+    "FiniteGroupGeneratorBound.prepend"
+  ],
+  "private_support_proofs_reviewed": 2,
+  "checks_passed": [
+    "prepend_zero_and_successor_membership",
+    "closure_containment_and_identity_padding",
+    "dependent_exact_length_padding_induction",
+    "proper_subgroup_supplies_unused_element",
+    "noncommutative_two_left_coset_injection",
+    "both_mixed_coset_cases_and_same_coset_cancellation",
+    "finite_cardinality_injection_direction",
+    "greedy_closure_growth_invariant_and_base_case",
+    "completed_generation_preserved_by_identity",
+    "exact_t_length_contradiction_without_off_by_one",
+    "t_zero_trivial_group_and_equality_order_boundary",
+    "ambient_to_subgroup_cardinality_bound",
+    "surjective_tuple_to_subgroup_map_and_count_direction",
+    "no_unproved_parent_or_catalogue_declaration",
+    "frozen_previous_helpers_and_request_unchanged",
+    "unchanged_deployed_helper_source_policy_pass"
+  ],
+  "api_evidence": {
+    "repository": "tharunekam/open-math-agents",
+    "commit": "528f38f78a24a16b211dc1bb4b27fe3e1b376221",
+    "path": "proofs/Erdos1162.erdos_1162.variants.roney_dougal_tracey.R1.H2.R2.H2.R1.H1.R1.H3.lean",
+    "git_blob": "e37b5d863aa95c31b54984c8e6b60349c2e40626",
+    "independently_fetched_during_review": true,
+    "confirmed_patterns": [
+      "Nat.le_induction",
+      "Nat.one_le_two_pow with implicit exponent",
+      "pow_succ'",
+      "Fintype.card_pos_iff.mpr"
+    ],
+    "scope": "Same-repository source-text evidence, not a fresh compiler result."
+  },
+  "unverified_compiler_obligations": [
+    "Fin.cases_motive_inference_and_simp",
+    "fin_cases_subtype_injection_elaboration",
+    "finite_instances_for_subgroups_and_function_spaces",
+    "exact_cardinality_lemma_elaboration",
+    "reducible_let_bound_closure_types",
+    "actual_transitive_axiom_reports"
+  ],
+  "source_policy_adapter_sha256": "e56a51a15f49fe7b4b234144450a0b0733100d151a8c20820f0b756f2af2afcf",
+  "frozen_artifact_sha256s": {
+    "resume2-counting/KernelLiftCounting.lean": "9e98d91b0311de3e3573fc33d8e0f74109069c2f9321257e79bfa64e14148974",
+    "resume2-counting/CoarseContainerArithmetic.lean": "bace6dc2d66c8eb36c1092710da7f474c377baa53625ea05b6ad4864ac116652",
+    "resume2-helper-request/request.json": "93529c7f379e81bcd2b8947e37e8bf1d29de30b97a2255aa719efc35752c9303",
+    "resume2-helper-request/PACKET_MANIFEST.json": "8666566683cb711daa7e7bfa53c0097ebaaea5f194e2435f338ada9f67ccab9c"
+  },
+  "compilation_run": false,
+  "kernel_verification_run": false,
+  "axiom_dependency_audit_run": false,
+  "claims_formal_acceptance": false,
+  "claims_target_H2_proved": false,
+  "claims_catalogue_closure": false,
+  "other_repository_reads": false,
+  "github_mutations": 0,
+  "runtime_installed": false,
+  "detailed_review": {
+    "path": "REVIEW.md",
+    "sha256": "db58e322aab40010f06e9c7767411a41ca0752d07161c31754d383881e955af2"
+  },
+  "next_action": "Prepare separately reviewed explicit type guards and compile this exact helper under the existing owner-coordinated route; preserve the earlier frozen request."
+}

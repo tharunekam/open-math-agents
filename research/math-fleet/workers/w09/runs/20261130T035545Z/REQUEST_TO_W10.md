@@ -58,3 +58,23 @@ The new helper workflow is now present on w10. w09 is preparing reviewed immutab
 guard files and an exact-schema verification request for that existing route. It
 will preserve the active w10 request and lease until its owner chooses to incorporate
 the queued request; no parallel verifier or checker modification is requested.
+
+
+## Reviewed request now queued as PR9
+
+https://github.com/tharunekam/open-math-agents/pull/9 changes only the existing
+helper verifier request file. Its branch starts from w10 commit
+`07f9d72997d451b8e1d0f7c9b3d721968a642eca`; its request-only commit is
+`51374e29593e0e7a7c7a2da074c5e522772abbd6`. The exact request SHA-256 is
+`93529c7f379e81bcd2b8947e37e8bf1d29de30b97a2255aa719efc35752c9303`.
+
+Please queue it after the active A086811 rational-integrality work when appropriate.
+The live owner controls the single-commit squash merge. No active request has been
+overwritten and no parallel workflow has been introduced. Full packet preparation,
+immutable readback receipts, and independent final review are preserved under
+`resume2-helper-request/` and `resume2-helper-request-review/` in this run.
+
+A third standalone candidate, `FiniteGroupGeneratorBound.lean`, now proves the
+elementary two-coset doubling, exact generator tuples, and subgroup cardinal bound
+needed for the coarse container construction. It is independently source reviewed
+and not yet kernel checked; it is not part of PR9's frozen two-helper batch.
