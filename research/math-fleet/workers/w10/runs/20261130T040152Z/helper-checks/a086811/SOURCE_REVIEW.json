@@ -1,0 +1,72 @@
+{
+  "schema_version": 1,
+  "repository": "tharunekam/open-math-agents",
+  "artifact_kind": "independent_mathematical_source_review",
+  "reviewer_role": "independent mathematical reviewer",
+  "reviewed_at": "2026-11-30T04:03:00Z",
+  "verdict": "ordinary_source_review_pass_compilation_pending",
+  "scope": "Conditional finite parity pairing and cyclotomic coefficient bridge; no catalogue target closure.",
+  "source_files": {
+    "ParityPairing.lean": {
+      "sha256": "d3b204b9b6fe8c2dc2cc8b9c8ccea470d82c4c7bae80817f85807fbdce956442",
+      "git_blob": "f3fd52c41ed1b9d565d820d1bd72fe672c837878"
+    },
+    "ParityPairing.guard.lean": {
+      "sha256": "3ec5033b6f907ec7527c089996b27ed9fda4debf7ba12d260f17af97326c86e9",
+      "git_blob": "8d1b733ccc55a8786a77f90be57ef4dee8d85af4"
+    },
+    "ParityPairing.declarations.json": {
+      "sha256": "bb626c90eaa9f9bffaf75d17c2f0cec7c31491ceb3b9846bab5e60ef24d5d2fd",
+      "git_blob": "57ff7bed8aecaba7b73ddb67d0a74e826da782ff"
+    },
+    "TruncatedCyclotomicPair.lean": {
+      "sha256": "96b75b483831644613b0962a0b8c2391e02c6df2af302df5c47aaad7941992aa",
+      "git_blob": "22da3167f7868036af9a0569220cc45988b7ecf2"
+    },
+    "TruncatedCyclotomicPair.guard.lean": {
+      "sha256": "595895a7dec8b28f5384585bea4439393c06dab8801f9a58249e025603bd5f92",
+      "git_blob": "1e70e691aacbcf9049a1fe64d08d1683ffb0af5a"
+    },
+    "TruncatedCyclotomicPair.declarations.json": {
+      "sha256": "dbcf0bddafab24b0f5e2658c22a697084e1d9129b2c4d7906e5e0bf5a77d05af",
+      "git_blob": "7a9e78f65254a776779a911860d666c8ba1d0db1"
+    }
+  },
+  "provenance": {
+    "original_pairing": {
+      "repository": "tharunekam/open-math-agents",
+      "commit": "24dfbc2c6ccd0b981e1ac29f03575915a5fe4991",
+      "path": "research/math-fleet/workers/w07/runs/20261130T032002Z/lean/ParityPairing.lean",
+      "copied_unchanged": true
+    },
+    "coefficient_bridge": "New complementary implementation of the independently reviewed A086811 parity argument.",
+    "inputs": "Public mathematics, the authorized repository, and pinned public Mathlib APIs only.",
+    "mathlib_commit": "0df444a360eaa60ab8c11dca51a86af692955474",
+    "lean_toolchain": "leanprover/lean4:v4.33.1"
+  },
+  "checks": [
+    "Finite coefficient agreement is preserved under addition and multiplication using the coefficient convolution formula.",
+    "Inverse uniqueness uses explicit left/right inverse equations and never assumes cancellation in a ring with zero divisors.",
+    "Expansion support uses n < m*p; the cyclotomic application only needs constant coefficient one, vanishing linear coefficient, and n < 2*ell.",
+    "Divisibility by four implies zero linear cyclotomic coefficient via expansion by two.",
+    "All coprime-prime expansion hypotheses are explicit: ell does not divide d, q does not divide d*ell, and both factors are prime.",
+    "The actual paired cyclotomic coefficient equality follows in any commutative ring; specialization to integers is available.",
+    "Six original pairing declarations and eight bridge declarations have named root-qualified explicit-type guards.",
+    "Published source and guard files contain no new axioms, sorry, native_decide, executable metaprograms, credentials, unrelated project data, or private conversation identifiers."
+  ],
+  "guard_declarations": 14,
+  "compiler_run": false,
+  "official_checker_run": false,
+  "new_catalogue_closures": 0,
+  "remaining": [
+    "Actual pinned Lean compilation and transitive-axiom reports.",
+    "Divisor partition, weight parity and integer/rational normalization.",
+    "Endpoint integration and separate nonnegativity requirement."
+  ],
+  "ownership": {
+    "development_owner": "w07",
+    "verification_owner": "w10",
+    "exact_target_lease": false,
+    "external_claim": false
+  }
+}

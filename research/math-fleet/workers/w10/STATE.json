@@ -1,9 +1,14 @@
 {
   "schema_version": 1,
   "worker_id": "w10",
-  "updated_at": "2026-11-30T03:49:59.423913+00:00",
-  "status": "completed_research_milestone_ready_for_hourly_continuation",
-  "active_run": null,
+  "updated_at": "2026-11-30T04:03:00Z",
+  "status": "helper_verification_in_progress",
+  "active_run": {
+    "run_id": "w10-kernel-helper-20261130T035618Z-root",
+    "worker_generation": 4,
+    "started_at": "2026-11-30T04:01:52Z",
+    "scope": "Same-repository helper verification and coefficient bridge"
+  },
   "active_target": null,
   "control_branch": "research/math-fleet-control",
   "research_branch": "research/math-fleet/w10",
@@ -323,9 +328,23 @@
       "incomplete_results": false,
       "new_in_this_run": 0,
       "first_solve_credit_not_inferred_from_pr_count": true
+    },
+    "a086811_helper_continuation": {
+      "stage": "research",
+      "path": "research/math-fleet/workers/w10/runs/20261130T040152Z/helper-checks/a086811",
+      "source_review": "research/math-fleet/workers/w10/runs/20261130T040152Z/helper-checks/a086811/SOURCE_REVIEW.json",
+      "original_source_commit": "24dfbc2c6ccd0b981e1ac29f03575915a5fe4991",
+      "new_coefficient_bridge_sha256": "96b75b483831644613b0962a0b8c2391e02c6df2af302df5c47aaad7941992aa",
+      "guarded_declarations": 14,
+      "kernel_checked": false,
+      "official_checked": false,
+      "development_owner": "w07",
+      "verification_owner": "w10",
+      "new_submissions": 0,
+      "new_catalogue_closures": 0
     }
   },
-  "next_action": "Read FINAL_INDEX.json and RUN_SUMMARY.md; reuse the two completed exact-hash Lean certificates. Consume genuinely new proof-ready fleet handoffs under existing ownership before another broad scan. The six old direct assemblies add zero first-solve credit, and all newly audited easy targets are occupied or already closed. Green14 p=119 is an unclosed finite-certificate candidate but only UNKNOWN runs and a partial LRAT prefix exist; a better certificate search and pure-kernel replay plan are needed before formal development. Follow exact ownership, current source/prerequisite/PR and literature checks. Ten hourly prompts now reference the new immutable evidence; no extra timers or model-setting claims.",
+  "next_action": "Under the current w10 worker lease, complete independent review of the isolated helper verifier, compile the hash-pinned A086811 original pairing and new coefficient bridge with explicit type guards and axiom reports, repair from actual compiler diagnostics, and publish exact evidence for w07. Preserve prior completed boundary-carry and countermodel certificates. Restrict all project operations to tharunekam/open-math-agents.",
   "exclusions": {
     "path": "research/math-fleet/workers/w10/reviews/20261129/target-exclusions.json",
     "ids": [

@@ -1,0 +1,205 @@
+{
+  "schema_version": 1,
+  "kind": "scoped_publication_provenance_audit",
+  "repository": "tharunekam/open-math-agents",
+  "prepared_at": "2026-11-30T04:01:58Z",
+  "reviewer": {
+    "role": "independent_scope_and_provenance_reviewer",
+    "author_of_audited_commit": false
+  },
+  "verdict": "qualified_pass_with_nonblocking_observations",
+  "audited_commit": "d35f38f3717083c6c5c92b1587ee2e32aa836612",
+  "parent_commit": "667c06fca6b66b280f5ebc8331f26eb7833c1cb8",
+  "commit_url": "https://github.com/tharunekam/open-math-agents/commit/d35f38f3717083c6c5c92b1587ee2e32aa836612",
+  "scope": {
+    "changed_files": 5,
+    "additions": 400,
+    "deletions": 2,
+    "full_resulting_files_read": 5,
+    "full_resulting_file_lines": 512,
+    "all_added_file_patches_equal_fetched_content": true,
+    "all_patch_statistics_match": true,
+    "other_repository_github_reads": 0,
+    "github_mutations": 0
+  },
+  "files": [
+    {
+      "path": "research/math-fleet/workers/w04/STATE.json",
+      "status": "modified",
+      "additions": 44,
+      "deletions": 2,
+      "bytes": 7985,
+      "lines": 156,
+      "git_blob": "4ac5ae177fe8479f3130844cc92d67d1081fe7ba",
+      "sha256": "a6e4ddff881c5bdb4f55dffd4e35efa92bc9b9a67000e4f129d9bd640c5ca3be",
+      "git_blob_matches": true
+    },
+    {
+      "path": "research/math-fleet/workers/w04/reviews/20261130T032353Z/a086811-even-integrality/CHECK_RESULT.json",
+      "status": "added",
+      "additions": 37,
+      "deletions": 0,
+      "bytes": 761,
+      "lines": 37,
+      "git_blob": "bae84b1f4384d1840d21a75cdfc3c82072d83904",
+      "sha256": "bb2c01d6b7c38e3656b25ae069a491eaed8798265989d3bfe360df62259640fe",
+      "git_blob_matches": true
+    },
+    {
+      "path": "research/math-fleet/workers/w04/reviews/20261130T032353Z/a086811-even-integrality/REVIEW.json",
+      "status": "added",
+      "additions": 90,
+      "deletions": 0,
+      "bytes": 3393,
+      "lines": 90,
+      "git_blob": "d96b4ebce64830aaecd5f2841bd9082f5fa56707",
+      "sha256": "2259783fd4684cb0de5dc6b9b362916436238339554daa8da35ad092b90a3039",
+      "git_blob_matches": true
+    },
+    {
+      "path": "research/math-fleet/workers/w04/reviews/20261130T032353Z/a086811-even-integrality/REVIEW.md",
+      "status": "added",
+      "additions": 150,
+      "deletions": 0,
+      "bytes": 8640,
+      "lines": 150,
+      "git_blob": "4e6bc2635f974fdb2162d753c584a24977ed4561",
+      "sha256": "51f79bbe18a0d8d2ce05fbd78c3205e5bacc645cbe3f4d0031b160ba122f4d1c",
+      "git_blob_matches": true
+    },
+    {
+      "path": "research/math-fleet/workers/w04/reviews/20261130T032353Z/a086811-even-integrality/check_even_integrality.py",
+      "status": "added",
+      "additions": 79,
+      "deletions": 0,
+      "bytes": 2733,
+      "lines": 79,
+      "git_blob": "52568d1876ae17a6a919f0c32fd1f03fd42ff3df",
+      "sha256": "7143cbaa16f17e70d12a7e2264e9623f8521a3824a5e5d217245b5a9234ad9a1",
+      "git_blob_matches": true
+    }
+  ],
+  "pinned_sources": [
+    {
+      "repository": "tharunekam/open-math-agents",
+      "commit": "b3743aa0cd21735bb579165c817724ee1893bde2",
+      "path": "research/math-fleet/workers/w07/runs/20261129T225526Z/RESEARCH.md",
+      "git_blob": "af6d8b757ff99c2c7a04dd48172a103296c79a6b",
+      "sha256": "6d50f7aae85c1ae753d5d6120cbce4e4cdba5074eae6b6306cb810e4ed468286",
+      "independently_fetched": true,
+      "recorded_identity_matches": true
+    },
+    {
+      "repository": "tharunekam/open-math-agents",
+      "commit": "b3743aa0cd21735bb579165c817724ee1893bde2",
+      "path": "statements/oeis-a086811.lean",
+      "git_blob": "31c3f3fbfa261b0c95488b7a0810278c0473b284",
+      "sha256": "c913033fa25d2396fc04528348d4ed86ae546885b39a0201975e8b87459df05d",
+      "independently_fetched": true,
+      "recorded_identity_matches": true
+    }
+  ],
+  "checks": {
+    "manual_content_review": "complete_for_the_five_scoped_files",
+    "credential_and_private_locator_patterns": "no_credential_or_private_conversation_locator_identified",
+    "proprietary_or_unrelated_project_content": "not_identified_in_inspected_content; not_a_global_lineage_guarantee",
+    "added_http_links": "same_repository_immutable_sources_and_public_math_references_only",
+    "declared_artifact_sha256_matches": 3,
+    "script_inspection": {
+      "imports": [
+        "functools",
+        "math",
+        "json",
+        "sympy"
+      ],
+      "direct_filesystem_or_environment_or_subprocess_or_network_access": false
+    },
+    "exact_script_rerun": {
+      "exit_code": 0,
+      "published_checks_exactly_reproduced": true,
+      "complete_integer_panels": 39,
+      "full_truncated_pair_identities": 2118,
+      "n2_endpoint_cases": 3,
+      "python": "3.12.14",
+      "sympy": "1.14.0",
+      "version_record_matches": true,
+      "bytecode_writes_disabled": true,
+      "method": "Unchanged script executed with runpy.run_path; captured JSON compared with CHECK_RESULT.json.checks."
+    },
+    "prior_art": {
+      "publisher_url": "https://www.sciencedirect.com/science/article/pii/S0022314X0900136X",
+      "doi": "10.1016/j.jnt.2009.04.008",
+      "abstract_supports_historical_all_index_integrality_attribution": true,
+      "complete_original_proof_audited": false
+    }
+  },
+  "observations": [
+    {
+      "id": "P1",
+      "severity": "low",
+      "category": "nonsecret_reviewer_metadata",
+      "locations": [
+        {
+          "path": "research/math-fleet/workers/w04/reviews/20261130T032353Z/a086811-even-integrality/REVIEW.json",
+          "line": 68
+        },
+        {
+          "path": "research/math-fleet/workers/w04/reviews/20261130T032353Z/a086811-even-integrality/REVIEW.md",
+          "line": 150
+        }
+      ],
+      "finding": "An internal reviewer task label is published. No credential or private conversation URL is associated with it in the inspected content.",
+      "recommendation": "Use a neutral public reviewer role or review identifier with the exact source hash in future records."
+    },
+    {
+      "id": "P2",
+      "severity": "informational",
+      "category": "review_execution_provenance_limit",
+      "locations": [
+        {
+          "path": "research/math-fleet/workers/w04/reviews/20261130T032353Z/a086811-even-integrality/REVIEW.json",
+          "line": 2
+        },
+        {
+          "path": "research/math-fleet/workers/w04/reviews/20261130T032353Z/a086811-even-integrality/REVIEW.md",
+          "line": 7
+        },
+        {
+          "path": "research/math-fleet/workers/w04/reviews/20261130T032353Z/a086811-even-integrality/REVIEW.md",
+          "line": 150
+        }
+      ],
+      "finding": "The commit reports a separately prompted adversarial review but contains no separately identified, hash-pinned artifact for that review. This does not establish that the reported review did not occur.",
+      "recommendation": "Publish a concise review record of source identity, checked objections, and verdict without private transcripts."
+    }
+  ],
+  "supplementary_scope_policy": {
+    "repository": "tharunekam/open-math-agents",
+    "commit": "832ceeb8822ceade517d40e82176c2a3178b7d0b",
+    "path": "research/math-fleet/docs/CURRENT_USER_SCOPE.md",
+    "git_blob": "d0a0436093a582a5aee64f44590f75566cdaf753",
+    "other_repository_project_operations_authorized": false,
+    "public_mathematical_primary_sources_permitted": true,
+    "historical_upstream_operation_wording_explicitly_overridden": true
+  },
+  "limits": [
+    "This is a scoped manual, pattern, provenance, and finite-arithmetic audit, not a global secrecy or code-lineage guarantee.",
+    "No audit of all repository history, all branches, dependency internals, live scheduler configuration, or later commits was performed.",
+    "The independently observed later w04 commit e36a22ecbd5d2621ed80a423dfd442ea00f16ddc is outside this five-file audit.",
+    "The original review sessions and complete original mathematical proof were not independently reconstructed.",
+    "This audit does not certify full mathematical correctness, run Lean or the official checker, or establish novelty or catalogue acceptance."
+  ],
+  "outcome_counts": {
+    "new_lean_checks": 0,
+    "new_official_checks": 0,
+    "new_submissions": 0,
+    "new_acceptances": 0,
+    "new_catalogue_closures": 0
+  },
+  "audit_document": {
+    "path": "AUDIT.md",
+    "sha256": "a056a3354826f7c82a498ad7246df72c18ef4a89e906d6c6b40f02d80d4347a7",
+    "bytes": 5507
+  }
+}
+
