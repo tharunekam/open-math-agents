@@ -1,0 +1,138 @@
+{
+  "schema_version": 1,
+  "status": "pass_exact_source_and_expanded_statement_guards_precompilation",
+  "repository": "tharunekam/open-math-agents",
+  "reviewer_role": "independent mathematical and pinned-API reviewer",
+  "previous_checked_source": {
+    "commit": "d8effeb0081765561a56872267dbde2c8e870aee",
+    "path": "research/math-fleet/workers/w02/runs/20261130T051825Z/color-cover/ColorCoverExactMinimum.lean",
+    "git_blob": "bf8df4708fb2b379458a2e062a80432a29af78ae"
+  },
+  "reviewed_local_appendices": [
+    {
+      "filename": "NeighborhoodCoverAppend.lean",
+      "bytes": 2831,
+      "sha256": "6928740b7613c3c7f72b266ee4746abe2b83a30b3f5b53fb097369822387494f",
+      "git_blob": "7412e379c983cf4cccf3a505fb1d4cc402fefe8b",
+      "theorems": [
+        "full_neighborhood_cover",
+        "full_neighborhood_extension"
+      ]
+    },
+    {
+      "filename": "FiniteCoverMinimumAppend.lean",
+      "bytes": 3092,
+      "sha256": "f4ebfc5377d77ffcc5ab7fda7b7133ec7601fb19628b721c4e11c22a0eb3fd4c",
+      "git_blob": "71c93f0e0fb42501fe13b455321a176de3ed2262",
+      "definitions": [
+        "Covers",
+        "HasIndependentCover",
+        "tau"
+      ],
+      "theorems": [
+        "independent_cover_card",
+        "tau_le_of_independent_cover",
+        "independent_cover_at_tau",
+        "tau_le_card"
+      ]
+    }
+  ],
+  "mathematical_findings": [
+    "The recoloring proof negates the exact cover condition and selects, for each original vertex, an absent neighbor color different from the chosen apex color.",
+    "Only the original apex-color class is recolored; that class is independent by properness of the old coloring.",
+    "All four endpoint recoloring cases are valid. The both-recolored case contradicts the original proper coloring; either mixed case uses the absent-neighbor-color premise; the unchanged case uses the original coloring.",
+    "The recolored proper coloring omits the apex color, contradicting surjectivity of every optimal finite coloring.",
+    "The extension theorem retains hk>0, while the cover theorem correctly permits k=0.",
+    "The family indexed by Fin(card V) uses the inverse Fintype equivalence for neighborhoods and the forward equivalence for existential witnesses.",
+    "Triangle-freeness is used precisely to prove each open neighborhood independent.",
+    "The finite cover-size set is explicitly nonempty, with witness card V, before Nat.sInf_mem is invoked.",
+    "tau_le_of_independent_cover correctly needs only an actual independent cover; no extraneous finiteness or graph-chromatic hypotheses.",
+    "The palette remains explicit in Covers, HasIndependentCover and tau; exact base chromatic number remains present in all finite existence/attainment claims."
+  ],
+  "edge_cases": {
+    "arbitrary_vertex_universe_preserved": true,
+    "neighborhood_cover_k_zero_vacuous": true,
+    "finite_empty_graph_and_zero_palette_allowed": true,
+    "positive_palette_retained_for_extension": true,
+    "no_triangle_free_assumption_on_chromatic_extension": true,
+    "recurrence_base_palette_one_still_excluded": true
+  },
+  "pinned_apis": [
+    {
+      "path": "Mathlib/Combinatorics/SimpleGraph/Coloring/Vertex.lean",
+      "commit": "0df444a360eaa60ab8c11dca51a86af692955474",
+      "git_blob": "8116036b084a495c605567b6888bbf1adfc8bee1",
+      "checked": [
+        "chromaticNumber_le_iff_colorable",
+        "chromaticNumber_eq_iff_forall_surjective"
+      ]
+    },
+    {
+      "path": "Mathlib/Order/Lattice/Nat.lean",
+      "commit": "0df444a360eaa60ab8c11dca51a86af692955474",
+      "git_blob": "a16dcb6fe4b5cfebaf1d74107b55a6f4afe47df1",
+      "checked": [
+        "Nat.sInf_le",
+        "Nat.sInf_mem",
+        "Nat.sInf_empty"
+      ]
+    },
+    {
+      "path": "Mathlib/Combinatorics/SimpleGraph/Maps.lean",
+      "commit": "0df444a360eaa60ab8c11dca51a86af692955474",
+      "git_blob": "f3d3129244c99f620ce228df926c0cad29d716bc",
+      "checked_for_next_steps": [
+        "Iso.map_adj_iff",
+        "overFin",
+        "overFinIso"
+      ]
+    }
+  ],
+  "concrete_mathematical_defect_found": false,
+  "concrete_pinned_api_defect_found": false,
+  "actual_compilation_performed_by_reviewer": false,
+  "independent_full_guard_review": "pass",
+  "remote_mutations": 0,
+  "minimum_cover_recurrence_proved": false,
+  "Erdos1013_R2_H2_solved": false,
+  "novelty_claimed": false,
+  "combined_source": {
+    "filename": "ColorCoverExistence.lean",
+    "bytes": 32426,
+    "sha256": "78de585da55569eac78bdfbab7dedf0602f34b35303c8814c3d56dccb7245b66",
+    "git_blob": "827ae9012bae4df07de1fb7a6021b660388e8a82",
+    "prior_26499_byte_prefix_git_blob": "bf8df4708fb2b379458a2e062a80432a29af78ae"
+  },
+  "combined_guards": {
+    "filename": "ColorCoverExistenceGuards.lean",
+    "bytes": 12406,
+    "sha256": "ff580329b9e5c1e6c0828a7647cfcb374bf74e15334fbdbb3f1a61c9a005bdf0",
+    "git_blob": "f40f5d98f06d9e7d4c95ec283f2e4daaa94667ab",
+    "prior_9400_byte_prefix_git_blob": "2b93272e323d75499b280f39feacaef5cef92463"
+  },
+  "guard_findings": [
+    "All6 complete new statements preserve arbitrary vertex universes and exact palette parameters.",
+    "The chromatic extension alone retains hk>0; the cover and finite minimum statements preserve their valid k=0 cases.",
+    "All4 finite-minimum guards explicitly expand HasIndependentCover and Covers into the full existential family, independence and coloring quantifiers.",
+    "The tau lower-bound guard retains only an actual explicit cover premise; existence and attainment guards retain exact base chromatic number, triangle-freeness and Fintype V.",
+    "All references to source theorems, extension and tau are root-qualified; no invalid _root_.sInf projection was introduced.",
+    "The prior19 source and guard files are exact byte prefixes, independently matched to their immutable Git blob identities."
+  ],
+  "lexical_policy": {
+    "status": "pass",
+    "source": "immutable deployed verifier check_source_policy and stripped_comments functions",
+    "verifier_repository": "tharunekam/open-math-agents",
+    "verifier_commit": "bbd03cf51dffbae70b761c0cd3d89c4d61adaf8c",
+    "verifier_git_blob": "30c9292859b1742cf86e683e12cffccf1b9d50cc",
+    "source_imports": [
+      "Mathlib.Data.Fintype.Option",
+      "Mathlib.Data.Fintype.Sum",
+      "Mathlib.Combinatorics.SimpleGraph.Coloring.Vertex"
+    ],
+    "guard_imports": [],
+    "source_and_guard_size_limits_pass": true
+  },
+  "expected_new_theorem_pairs": 6,
+  "expected_new_actual_axiom_reports": 12,
+  "total_source_and_guard_statements_after_compilation": 25
+}
