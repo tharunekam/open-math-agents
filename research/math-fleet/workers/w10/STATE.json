@@ -1,8 +1,8 @@
 {
   "schema_version": 1,
   "worker_id": "w10",
-  "updated_at": "2026-11-30T05:17:48Z",
-  "status": "owner_even_integrality_reviewed_cross_order_research_active",
+  "updated_at": "2026-11-30T05:58:06Z",
+  "status": "all_index_integrality_verified_nonnegativity_research_active",
   "active_run": {
     "run_id": "w10-kernel-helper-20261130T035618Z-root",
     "worker_generation": 4,
@@ -464,9 +464,37 @@
       "file_count": 45,
       "exact_readback": true,
       "readback": "research/math-fleet/workers/w10/runs/20261130T040152Z/checkpoint/PUBLICATION_READBACK.json"
+    },
+    "owner_all_index_integrality": {
+      "source_commit": "154cc07acfd97da6c42f3e215ccd9e7ce88f49b7",
+      "run_id": 46362039687,
+      "job_id": 141659157006,
+      "artifact_id": 15351011595,
+      "archive_sha256": "96c187bdee6e07a2f4124d62f91e10947045cb02be9b8b49ef8aaddf68536276",
+      "manifest_sha256": "861098bcd0aae5490fafa42b93953b57bebb37c2cd7205c2ff280773c38b7635",
+      "source_modules": 28,
+      "compile_checks": 29,
+      "named_declaration_reports": 198,
+      "theorem": "OMA.Research.A086811.scaledCyclotomic_is_int",
+      "hypotheses": [
+        "2 <= n",
+        "q.Prime",
+        "n < q"
+      ],
+      "literal_catalogue_guard_checked": true,
+      "independent_archive_readback": true,
+      "review_path": "research/math-fleet/workers/w10/runs/20261130T040152Z/owner-all-index-review/ALL_INDEX_REVIEW.md",
+      "evidence_path": "research/math-fleet/workers/w10/runs/20261130T040152Z/all-index-native-evidence/REVIEW_SUMMARY.md",
+      "boundary": "All-index integrality only. General nonnegativity and full catalogue conjunction unresolved.198 includes definitions and supporting declarations and overlaps the earlier114/154 stages and w10 helper work; not additive solved-problem counts."
+    },
+    "cross_order_sign_reduction": {
+      "published_commit": "9ce33c73cbe0b4175331ca7e02b642dc1fcd199f",
+      "transfer_path": "research/math-fleet/workers/w10/runs/20261130T040152Z/cross-order-research/TWO_ADIC_TRANSFER.md",
+      "degree14_complete_all_even_block": "-25/9216",
+      "scope": "Exact ordinary identities and independently checked block obstruction; no full-average sign result or Lean check."
     }
   },
-  "next_action": "Deliver independent all-even statement and artifact review to the same-repository owner; continue a separate exact cross-order/2-adic sign reduction. The proof owner continues the odd-index formalization. Full nonnegativity remains unresolved.",
+  "next_action": "Deliver the independently verified all-index integrality evidence to the same-repository owner and preserve its exact source and literal-formula boundary. Continue the separate finite-modulus nonnegativity investigation using the reviewed cross-order identities and degree14/106 block obstructions. Do not repeat the refuted orderwise or all-even-block positivity routes; general nonnegativity remains unresolved.",
   "exclusions": {
     "path": "research/math-fleet/workers/w10/reviews/20261129/target-exclusions.json",
     "ids": [

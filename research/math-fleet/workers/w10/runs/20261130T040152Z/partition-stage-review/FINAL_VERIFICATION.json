@@ -1,0 +1,915 @@
+{
+  "schema_version": 1,
+  "started_utc": "2026-11-30T05:28:09.548001+00:00",
+  "status": "kernel_checked_helpers",
+  "scope": "A086811 research helpers only; parent theorem unresolved",
+  "manifest_sha256": "23daa53a7b3fecedba4acb2cbd523ac0c2af79f2fb26f22cdfe2f561a7624ad0",
+  "runtime": {
+    "lean_version": "4.33.1",
+    "lean_commit": "819816b2e0a3bf405af45ae5c7af2491d8f5bee6",
+    "lean_binary_sha256": "e8baaa71855a616dc351028f3ad2200051b0671f423a1696a100e809302d5550",
+    "dependencies": {
+      "Cli": "6130a47896ce867c6a4a55373441e59e565bad0f",
+      "LeanSearchClient": "5f4d51b81cbd3f6b32b156bfad9056621a040404",
+      "Qq": "92c15be17b7caf78c2ad767ec40f89052d908d81",
+      "aesop": "3448c0bcc5ce01b2d1546e483ec3620e32df3d0e",
+      "batteries": "4488d40d070b9700d4d5a6aa342f0d40c31b2a2d",
+      "importGraph": "16f02aa7642864af59f1ff0e384a015994db9118",
+      "mathlib": "0df444a360eaa60ab8c11dca51a86af692955474",
+      "plausible": "b7eb3304aeae834b12dda98993a37f6a41f6f0bb",
+      "proofwidgets": "4be2e3d5087eeb272cf5a8853b8f9dd025ef5957"
+    },
+    "prebuilt_import_directories": {
+      "Cli": "absent_directory_omitted",
+      "LeanSearchClient": "available",
+      "Qq": "available",
+      "aesop": "available",
+      "batteries": "available",
+      "importGraph": "available",
+      "mathlib": "available",
+      "plausible": "available",
+      "proofwidgets": "available"
+    },
+    "dependency_policy": "Only pinned Mathlib's exact dependency graph is inspected and imported; additional project dependencies are ignored.",
+    "project_manifest_sha256": "f988a437d24d38fdf162bb91a474b0a39bff89696ca035f2ecbfca4ee7d0767b",
+    "mathlib_root_olean_sha256": "35ab1ec9b0fad25ed6f1f267d045812c90505d81472bcaafb6b93d0e05938ff7",
+    "cache_scope": "Existing prebuilt imports reused; no cache rebuild or origin attestation performed."
+  },
+  "source_hashes": {
+    "ParityPairing.lean": "d3b204b9b6fe8c2dc2cc8b9c8ccea470d82c4c7bae80817f85807fbdce956442",
+    "PartitionAlgebra.lean": "09fc91f667712ca8798f4b1e64404c7da7a1882c928c60c8964bd991a8db16cd",
+    "WeightedNormalization.lean": "62a40cba9f5d79e0a378d2a3d2d0832dbdd0054a9ded977d9f8a7947f2035344",
+    "CyclotomicBridge.lean": "df01d0110329b82044d4202b6949ae3d02e185f9acda1c658559a80c27ec44a0",
+    "DeclarationGuards.lean": "a07b8c6d2c252c66ba429f0693429686605c1586868eb71cbb87f40d5225e149",
+    "FiniteInvolution.lean": "1da0afc98c5a662b684d64812e70740c63f5f04d84b0b2799d136c0941a1015c",
+    "OddWeightSlice.lean": "6aacab534fce4878622715ff6d1e37ae1892948df1c2c50426cb095a6e4ef5ce",
+    "OddPrimeSupply.lean": "49eceb3480e9120d93d5ead6d60067ec81c9ede081950b4e33587a3ccdf49bd5",
+    "ExtensionGuards.lean": "8d2fb4722f394ebfc0fd5e116f7bdecd9c6cb5ad00965f70e6338298977447e3",
+    "PrimeAvoidance.lean": "3f34bdd4ccd1b5040a678775f9abbc4f960a9fb35d54d6a6010a8c81e0bc5462",
+    "PrimorialArithmetic.lean": "73364a196d748caefa3e9678c5ebe617c67728c83c46bd576a949ebbca1f6fa2",
+    "TruncatedCyclotomicPair.lean": "b29476ade4d3f05fb58bfce3676a2baf7c83e86b57f79d90efc262f26a5efd54",
+    "DivisorPairing.lean": "73033d7932b0e57a21f5c098668b5f42f412087b5a863428511b36f7883780a2",
+    "CyclotomicNumerator.lean": "1ec71ac8f703e76430f3a755b3238f29a5b1b1f81a62bad3ac3c4b35d57e6a75",
+    "SmallIndexTwo.lean": "03470363b8ede34c31e35ca2ee5179ea29049ed8b50ae48b2dea672c0232fa97",
+    "EvenIntegrality.lean": "eb244ca9c28b952a5ad47a4a56963e9440df45889e3dfe548b45cc627fc48d32",
+    "EvenGuards.lean": "34345e44453a97029407b46b392b42433e73f23cf540992378c43d6657a7daf0",
+    "FinitePartitionExpansion.lean": "0314cc3d432959c25921ad4b353e9e5a724ae2cacfeb8e51fbc64c5538b6ef2f",
+    "PrimeSupportToggle.lean": "3dbe317319ed00f32cf78a59bdc8c1edd904e03f883d5e59a3fdbe45892190a0",
+    "EulerPartitionParity.lean": "8804a24d19ea3235124addbfda0ecc8999d196f3694c81bc974c0c1fb50c4185",
+    "SmallIndexThree.lean": "7fc6472b397cac07c8f3f31c38c5ba84814bd8fda35d8cc1354c54be1207e933",
+    "PartitionGuards.lean": "06deb68b8b236a2f2990e2ed5e7676241126be033710d7b486d4d4c723afc24b"
+  },
+  "checks": [
+    {
+      "module": "ParityPairing",
+      "exit_code": 0,
+      "log": "logs/ParityPairing.log"
+    },
+    {
+      "module": "PartitionAlgebra",
+      "exit_code": 0,
+      "log": "logs/PartitionAlgebra.log"
+    },
+    {
+      "module": "WeightedNormalization",
+      "exit_code": 0,
+      "log": "logs/WeightedNormalization.log"
+    },
+    {
+      "module": "CyclotomicBridge",
+      "exit_code": 0,
+      "log": "logs/CyclotomicBridge.log"
+    },
+    {
+      "module": "DeclarationGuards",
+      "exit_code": 0,
+      "log": "logs/DeclarationGuards.log"
+    },
+    {
+      "module": "FiniteInvolution",
+      "exit_code": 0,
+      "log": "logs/FiniteInvolution.log"
+    },
+    {
+      "module": "OddWeightSlice",
+      "exit_code": 0,
+      "log": "logs/OddWeightSlice.log"
+    },
+    {
+      "module": "OddPrimeSupply",
+      "exit_code": 0,
+      "log": "logs/OddPrimeSupply.log"
+    },
+    {
+      "module": "ExtensionGuards",
+      "exit_code": 0,
+      "log": "logs/ExtensionGuards.log"
+    },
+    {
+      "module": "PrimeAvoidance",
+      "exit_code": 0,
+      "log": "logs/PrimeAvoidance.log"
+    },
+    {
+      "module": "PrimorialArithmetic",
+      "exit_code": 0,
+      "log": "logs/PrimorialArithmetic.log"
+    },
+    {
+      "module": "TruncatedCyclotomicPair",
+      "exit_code": 0,
+      "log": "logs/TruncatedCyclotomicPair.log"
+    },
+    {
+      "module": "DivisorPairing",
+      "exit_code": 0,
+      "log": "logs/DivisorPairing.log"
+    },
+    {
+      "module": "CyclotomicNumerator",
+      "exit_code": 0,
+      "log": "logs/CyclotomicNumerator.log"
+    },
+    {
+      "module": "SmallIndexTwo",
+      "exit_code": 0,
+      "log": "logs/SmallIndexTwo.log"
+    },
+    {
+      "module": "EvenIntegrality",
+      "exit_code": 0,
+      "log": "logs/EvenIntegrality.log"
+    },
+    {
+      "module": "EvenGuards",
+      "exit_code": 0,
+      "log": "logs/EvenGuards.log"
+    },
+    {
+      "module": "FinitePartitionExpansion",
+      "exit_code": 0,
+      "log": "logs/FinitePartitionExpansion.log"
+    },
+    {
+      "module": "PrimeSupportToggle",
+      "exit_code": 0,
+      "log": "logs/PrimeSupportToggle.log"
+    },
+    {
+      "module": "EulerPartitionParity",
+      "exit_code": 0,
+      "log": "logs/EulerPartitionParity.log"
+    },
+    {
+      "module": "SmallIndexThree",
+      "exit_code": 0,
+      "log": "logs/SmallIndexThree.log"
+    },
+    {
+      "module": "PartitionGuards",
+      "exit_code": 0,
+      "log": "logs/PartitionGuards.log"
+    },
+    {
+      "module": "AxiomAudit",
+      "exit_code": 0,
+      "log": "logs/AxiomAudit.log"
+    }
+  ],
+  "axioms": {
+    "OMA.Research.A086811.reciprocal_pair_sum_eq": [
+      "propext"
+    ],
+    "OMA.Research.A086811.two_dvd_finset_sum": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "OMA.Research.A086811.two_dvd_weighted_pair": [
+      "Quot.sound",
+      "propext"
+    ],
+    "OMA.Research.A086811.two_dvd_paired_sum": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "OMA.Research.A086811.two_dvd_weighted_sum_of_pairing": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "OMA.Research.A086811.exists_int_of_two_mul_eq_even": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "OMA.Research.A086811.factorCoeff": [],
+    "OMA.Research.A086811.factorCoeff_at_zero": [
+      "propext"
+    ],
+    "OMA.Research.A086811.factorCoeff_neg_one": [
+      "propext"
+    ],
+    "OMA.Research.A086811.factorCoeff_zero_of_pos": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "OMA.Research.A086811.factorCoeff_one_at_one": [
+      "propext"
+    ],
+    "OMA.Research.A086811.factorCoeff_one_of_two_le": [
+      "Quot.sound",
+      "propext"
+    ],
+    "OMA.Research.A086811.symmetrizedContribution": [
+      "Quot.sound",
+      "propext"
+    ],
+    "OMA.Research.A086811.symmetrizedContribution_sign_flip": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "OMA.Research.A086811.symmetrizedContribution_eq_zero": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "OMA.Research.A086811.two_dvd_sum_of_sign_pairs": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "OMA.Research.A086811.two_dvd_sum_of_partition_expansion": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "OMA.Research.A086811.weightedAverage": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "OMA.Research.A086811.weightedNumerator": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "OMA.Research.A086811.two_mul_weightedAverage": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "OMA.Research.A086811.twice_weightedAverage_is_int": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "OMA.Research.A086811.weightedAverage_is_int_of_even_numerator": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "OMA.Research.A086811.two_dvd_weighted_sum_of_odd_weights": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "OMA.Research.A086811.two_dvd_weighted_sum_of_odd_slice": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "OMA.Research.A086811.cyclotomicPair": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "OMA.Research.A086811.scaledCyclotomic": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "OMA.Research.A086811.cyclotomic_coeff_int_cast": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "OMA.Research.A086811.scaledCyclotomic_eq_weightedAverage": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "OMA.Research.A086811.two_mul_scaledCyclotomic": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "OMA.Research.A086811.twice_scaledCyclotomic_is_int": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "OMA.Research.A086811.scaledCyclotomic_is_int_of_even_numerator": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "OMA.Research.A086811.scaledCyclotomic_is_int_iff_even_numerator": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "OMA.Research.A086811.scaledCyclotomic_nonneg_iff_numerator_nonneg": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "OMA.Research.A086811.nat_two_dvd_sum_of_involution": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "OMA.Research.A086811.nat_two_dvd_sum_of_involution_eq": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "OMA.Research.A086811.nat_two_dvd_sum_of_admissible_involution": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "OMA.Research.A086811.two_dvd_partition_sum_of_admissible_involution": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "OMA.Research.A086811.evenWeightDivisors": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "OMA.Research.A086811.oddWeightDivisors": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "OMA.Research.A086811.weight_divisor_slices_cover": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "OMA.Research.A086811.weight_divisor_slices_disjoint": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "OMA.Research.A086811.even_weight_two_dvd": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "OMA.Research.A086811.odd_weight_sub_one_two_dvd": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "OMA.Research.A086811.two_dvd_weightedNumerator_of_odd_slice": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "OMA.Research.A086811.cyclotomicOddWeightSum": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "OMA.Research.A086811.scaledCyclotomic_is_int_of_odd_slice": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "OMA.Research.A086811.oddPrimesUpTo": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "OMA.Research.A086811.oddPrimeSum": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "OMA.Research.A086811.oddPrimesUpTo_mono": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "OMA.Research.A086811.oddPrimeSum_mono": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "OMA.Research.A086811.oddPrimeSum_add_prime_le": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "OMA.Research.A086811.lt_oddPrimeSum": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "OMA.Research.A086811.nat_add_le_mul_of_two_le": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "OMA.Research.A086811.nat_finset_sum_le_prod_of_two_le": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "OMA.Research.A086811.sum_primeFactors_le": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "OMA.Research.A086811.exists_odd_prime_avoiding_support": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "OMA.Research.A086811.exists_odd_prime_avoiding_weighted_support": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "OMA.Research.A086811.scaledIndex_pos": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "OMA.Research.A086811.large_prime_not_dvd_scaledIndex": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "OMA.Research.A086811.four_dvd_scaledIndex": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "OMA.Research.A086811.prime_square_not_dvd_scaledIndex": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "OMA.Research.A086811.exists_bertrand_prime_for_even": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "OMA.Research.A086811.exists_even_scaledIndex_pairing_parameters": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "OMA.Research.A086811.Truncated.CoeffEqThrough": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "OMA.Research.A086811.Truncated.CoeffEqThrough.refl": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "OMA.Research.A086811.Truncated.CoeffEqThrough.of_eq": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "OMA.Research.A086811.Truncated.CoeffEqThrough.symm": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "OMA.Research.A086811.Truncated.CoeffEqThrough.trans": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "OMA.Research.A086811.Truncated.CoeffEqThrough.mono": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "OMA.Research.A086811.Truncated.CoeffEqThrough.add": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "OMA.Research.A086811.Truncated.CoeffEqThrough.mul": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "OMA.Research.A086811.Truncated.CoeffEqThrough.inverse_unique": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "OMA.Research.A086811.Truncated.CoeffEqThrough.reciprocal_pair_sum": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "OMA.Research.A086811.Truncated.expand_coeffEqThrough_one_of_gap": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "OMA.Research.A086811.Truncated.expand_coeffEqThrough_one": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "OMA.Research.A086811.Truncated.expand_coeffEqThrough_one_of_linear_zero": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "OMA.Research.A086811.Truncated.cyclotomic_coeff_one_eq_zero_of_four_dvd": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "OMA.Research.A086811.Truncated.cyclotomic_pair_coeffEqThrough": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "OMA.Research.A086811.Truncated.cyclotomic_pair_coeff_eq": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "OMA.Research.A086811.DivisorPairing.evenWeightDivisors": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "OMA.Research.A086811.DivisorPairing.oddWeightRepresentatives": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "OMA.Research.A086811.DivisorPairing.quotientWeight": [],
+    "OMA.Research.A086811.DivisorPairing.mem_evenWeightDivisors": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "OMA.Research.A086811.DivisorPairing.mem_oddWeightRepresentatives": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "OMA.Research.A086811.DivisorPairing.mul_prime_dvd_of_dvd_of_not_dvd": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "OMA.Research.A086811.DivisorPairing.not_dvd_of_mul_dvd_of_square_not_dvd": [
+      "propext"
+    ],
+    "OMA.Research.A086811.DivisorPairing.quotient_weight_relation": [
+      "propext"
+    ],
+    "OMA.Research.A086811.DivisorPairing.mul_mem_divisors_of_mem_representatives": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "OMA.Research.A086811.DivisorPairing.odd_weight_mul_of_mem_representatives": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "OMA.Research.A086811.DivisorPairing.div_mem_representatives": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "OMA.Research.A086811.DivisorPairing.pair_map_injective": [
+      "propext"
+    ],
+    "OMA.Research.A086811.DivisorPairing.representatives_disjoint_image": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "OMA.Research.A086811.DivisorPairing.rest_disjoint_pairs": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "OMA.Research.A086811.DivisorPairing.divisors_eq_partition": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "OMA.Research.A086811.DivisorPairing.pair_weight_sum_eq": [
+      "propext"
+    ],
+    "OMA.Research.A086811.DivisorPairing.pair_weights_two_dvd": [
+      "Quot.sound",
+      "propext"
+    ],
+    "OMA.Research.A086811.DivisorPairing.rest_weight_two_dvd": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "OMA.Research.A086811.DivisorPairing.representative_weights_two_dvd": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "OMA.Research.A086811.DivisorPairing.four_dvd_of_dvd_of_odd_quotient": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "OMA.Research.A086811.DivisorPairing.representative_cyclotomic_index": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "OMA.Research.A086811.DivisorPairing.divisor_pairing_data": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "OMA.Research.A086811.NumeratorParity.coefficient_pair_eq_on_representatives": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "OMA.Research.A086811.NumeratorParity.two_dvd_cyclotomic_numerator": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "OMA.Research.A086811.cyclotomic_prime_coeff_two": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "OMA.Research.A086811.cyclotomic_four_int": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "OMA.Research.A086811.cyclotomic_two_mul_prime_coeff_two": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "OMA.Research.A086811.cyclotomic_four_mul_prime_coeff_two": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "OMA.Research.A086811.cyclotomicPair_two_table": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "OMA.Research.A086811.scaledCyclotomic_two": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "OMA.Research.A086811.scaledCyclotomic_two_is_int": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "OMA.Research.A086811.scaledCyclotomic_two_nonneg": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "OMA.Research.A086811.cyclotomic_numerator_even_of_even_ge_four": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "OMA.Research.A086811.scaledCyclotomic_is_int_of_even_ge_four": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "OMA.Research.A086811.scaledCyclotomic_is_int_of_even": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "OMA.Research.A086811.MultiplicityVector": [],
+    "OMA.Research.A086811.multiplicityWeight": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "OMA.Research.A086811.partitionVectors": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "OMA.Research.A086811.multiplicitySupport": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "OMA.Research.A086811.mem_partitionVectors_iff": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "OMA.Research.A086811.mem_multiplicitySupport_iff": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "OMA.Research.A086811.multiplicity_zero_of_not_mem_support": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "OMA.Research.A086811.partition_weight_on_support": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "OMA.Research.A086811.partition_support_nonempty": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "OMA.Research.A086811.finiteEulerFactor": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "OMA.Research.A086811.finiteEulerProduct": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "OMA.Research.A086811.finite_prod_monomial": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "OMA.Research.A086811.finiteEulerProduct_coeff": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "OMA.Research.A086811.prod_factorCoeff_eq_prod_support": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "OMA.Research.A086811.finiteEulerPair_coeff_partition_sum": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "OMA.Research.A086811.moebiusExponent": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "OMA.Research.A086811.primeRestrictedOddDivisors": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "OMA.Research.A086811.primeSupportToggle": [
+      "propext"
+    ],
+    "OMA.Research.A086811.square_not_dvd_of_not_dvd": [
+      "propext"
+    ],
+    "OMA.Research.A086811.prime_not_dvd_removed_factor": [
+      "propext"
+    ],
+    "OMA.Research.A086811.square_not_dvd_adjoined_prime": [
+      "propext"
+    ],
+    "OMA.Research.A086811.primeSupportToggle_involution": [
+      "propext"
+    ],
+    "OMA.Research.A086811.primeSupportToggle_ne_self": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "OMA.Research.A086811.primeSupportToggle_mem": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "OMA.Research.A086811.moebiusExponent_eq_zero_of_prime_square": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "OMA.Research.A086811.moebiusExponent_mul_prime": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "OMA.Research.A086811.moebiusExponent_toggle": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "OMA.Research.A086811.two_dvd_odd_slice_partition_of_avoiding_prime": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "OMA.Research.A086811.two_dvd_odd_slice_partition": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "OMA.Research.A086811.finiteEulerPairCoefficient": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "OMA.Research.A086811.two_dvd_finiteEulerPair_odd_slice": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "OMA.Research.A086811.scaledCyclotomic_is_int_of_finiteEuler_expansion": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "OMA.Research.A086811.cyclotomic_prime_coeff_three": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "OMA.Research.A086811.cyclotomic_nine_int": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "OMA.Research.A086811.cyclotomic_eighteen_int": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "OMA.Research.A086811.cyclotomic_mul_prime_coeff_three_of_prefix": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "OMA.Research.A086811.cyclotomicPair_three_table": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "OMA.Research.A086811.scaledCyclotomic_three": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "OMA.Research.A086811.scaledCyclotomic_three_is_int": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "OMA.Research.A086811.scaledCyclotomic_three_nonneg": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  },
+  "official_checker_run": false,
+  "network_requested": false,
+  "uploads_performed": false,
+  "generated_axiom_audit_sha256": "8924b35ea88f5769cb5f04880c08b5041e805bf4a6f2c83b179483c319bc33fd",
+  "exit_code": 0,
+  "finished_utc": "2026-11-30T05:29:51.660294+00:00"
+}

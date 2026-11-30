@@ -1,0 +1,83 @@
+W07 EVIDENCE logs/FinitePartitionExpansion.log
+
+W07 EVIDENCE logs/PrimeSupportToggle.log
+
+W07 EVIDENCE logs/EulerPartitionParity.log
+
+W07 EVIDENCE logs/SmallIndexThree.log
+SmallIndexThree.lean:27:2: warning: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+SmallIndexThree.lean:74:36: error: unsolved goals
+q : ℕ
+hq : Nat.Prime q
+h3q : 3 < q
+⊢ 3 * primorial 3 = 18
+SmallIndexThree.lean:93:63: warning: This simp argument is unused:
+  Ne.symm hk4
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [Polynomial.coeff_sub, Polynomial.coeff_X_pow, hk4]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+SmallIndexThree.lean:111:13: warning: This simp argument is unused:
+  Ne.symm hk4
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [Polynomial.coeff_add, Polynomial.coeff_X_pow, hk4, hk5, Ne.symm hk5]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+SmallIndexThree.lean:111:31: warning: This simp argument is unused:
+  Ne.symm hk5
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [Polynomial.coeff_add, Polynomial.coeff_X_pow, hk4, Ne.symm hk4, hk5]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+SmallIndexThree.lean:129:13: warning: This simp argument is unused:
+  Ne.symm hk4
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [Polynomial.coeff_add, Polynomial.coeff_sub, Polynomial.coeff_X_pow, hk4, hk5, Ne.symm hk5]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+SmallIndexThree.lean:129:31: warning: This simp argument is unused:
+  Ne.symm hk5
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [Polynomial.coeff_add, Polynomial.coeff_sub, Polynomial.coeff_X_pow, hk4, Ne.symm hk4, hk5]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+SmallIndexThree.lean:143:63: warning: This simp argument is unused:
+  Ne.symm hk9
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [Polynomial.coeff_sub, Polynomial.coeff_X_pow, hk9]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+SmallIndexThree.lean:156:63: warning: This simp argument is unused:
+  Ne.symm hk9
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [Polynomial.coeff_add, Polynomial.coeff_X_pow, hk9]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+SmallIndexThree.lean:181:36: error: unsolved goals
+q : ℕ
+hq : Nat.Prime q
+h3q : 3 < q
+h1 : cyclotomicPair 3 q 1 = 1
+h2 : cyclotomicPair 3 q 2 = -1
+h3 : cyclotomicPair 3 q 3 = 1
+h6 : cyclotomicPair 3 q 6 = -1
+h9 : cyclotomicPair 3 q 9 = 0
+h18 : cyclotomicPair 3 q 18 = 0
+hdiv : Nat.divisors 18 = {1, 2, 3, 6, 9, 18}
+hN : weightedNumerator 18 (cyclotomicPair 3 q) = 12
+⊢ 3 * primorial 3 = 18
+

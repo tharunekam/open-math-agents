@@ -1,0 +1,27 @@
+{
+  "base": "87fcf235792f97eece913ccd8410bf84ad600317",
+  "head": "f38b0607bfc5c0a95542b3a2054762cd7514f667",
+  "files": [
+    {
+      "path": "research/math-fleet/workers/w07/verification/NormalizedCyclotomicUnits.lean",
+      "git_blob": "15fc042c6e77e9bad13c30f4832e9873891772a7",
+      "patch": "@@ -49,7 +49,7 @@ theorem normalizedCyclotomic_coeff_eq {d n : \u2115} (hn : 2 \u2264 n) :\n     have hn0 : n \u2260 0 := by omega\n     have hn1 : n \u2260 1 := by omega\n     simp [normalizedCyclotomic, Polynomial.coeff_sub, Polynomial.coeff_one,\n-      Polynomial.coeff_X, hn0, hn1]\n+      Polynomial.coeff_X, hn0, hn1, Ne.symm hn1]\n   \u00b7 simp [normalizedCyclotomic, hd]\n \n theorem normalizedCyclotomic_prod {d : \u2115} (hd : 0 < d) :\n@@ -77,7 +77,8 @@ theorem normalizedCyclotomic_prod {d : \u2115} (hd : 0 < d) :\n     _ = -(Polynomial.cyclotomic 1 \u2124 *\n           (\u220f j \u2208 d.divisors.erase 1, Polynomial.cyclotomic j \u2124)) := by\n       rw [hrest]\n-      simp only [normalizedCyclotomic, if_pos rfl, Polynomial.cyclotomic_one]\n+      rw [show normalizedCyclotomic 1 = 1 - (Polynomial.X : \u2124[X]) by rfl,\n+        Polynomial.cyclotomic_one]\n       ring\n     _ = 1 - (Polynomial.X : \u2124[X]) ^ d := by rw [hordinary]; ring\n \n@@ -91,7 +92,7 @@ theorem coe_normalizedCyclotomicUnit (d : \u2115) :\n \n theorem polynomial_coe_finset_prod {\u03b9 : Type*} (s : Finset \u03b9)\n     (f : \u03b9 \u2192 \u2124[X]) :\n-    ((\u220f i \u2208 s, f i) : PowerSeries \u2124) =\n+    (((\u220f i \u2208 s, f i) : \u2124[X]) : PowerSeries \u2124) =\n       \u220f i \u2208 s, (f i : PowerSeries \u2124) := by\n   classical\n   induction s using Finset.induction_on with"
+    },
+    {
+      "path": "research/math-fleet/workers/w07/verification/verification_manifest.json",
+      "git_blob": "b217ecfb4817487ad9ec8ebd4fe2f4eee77cab27",
+      "patch": "@@ -402,7 +402,7 @@\n     {\n       \"module\": \"NormalizedCyclotomicUnits\",\n       \"file\": \"NormalizedCyclotomicUnits.lean\",\n-      \"sha256\": \"b7f7eb5d16db63e6439bd15bde0ab2787a5e208d2d8c300caaa3adf440b1a4fb\",\n+      \"sha256\": \"78487db8b35368f13741a344ec5fe6fdcbef32723c6dd8ef767643f53ad8e347\",\n       \"targets\": [\n         \"OMA.Research.A086811.normalizedCyclotomic\",\n         \"OMA.Research.A086811.normalizedCyclotomic_coeff_zero\","
+    }
+  ],
+  "only_source_hash_change": [
+    "NormalizedCyclotomicUnits.lean",
+    "b7f7eb5d16db63e6439bd15bde0ab2787a5e208d2d8c300caaa3adf440b1a4fb",
+    "78487db8b35368f13741a344ec5fe6fdcbef32723c6dd8ef767643f53ad8e347"
+  ],
+  "same_198_targets": true,
+  "same_runner_sha256": "19f913197b34dd3396fbb679f20dd421d32e9afcd51ab07bdafcbd4ea9ff9ae5",
+  "final_theorem_and_literal_guard_unchanged": true,
+  "review": "Two proof simplifications and a correction to the auxiliary product-coercion type annotation; no final statement or hypotheses changed.",
+  "native_run_id": 46361403146,
+  "native_status_at_recording": "in_progress"
+}

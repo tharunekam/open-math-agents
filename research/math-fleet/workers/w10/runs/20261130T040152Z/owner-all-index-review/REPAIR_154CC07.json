@@ -1,0 +1,27 @@
+{
+  "base": "f38b0607bfc5c0a95542b3a2054762cd7514f667",
+  "head": "154cc07acfd97da6c42f3e215ccd9e7ce88f49b7",
+  "total_commits": 1,
+  "files": [
+    {
+      "path": "research/math-fleet/workers/w07/verification/SeriesEulerFactor.lean",
+      "git_blob": "25d94fe76657762123402904f4270401db79ae7a",
+      "patch": "@@ -48,10 +48,10 @@ theorem finiteEulerFactor_zero_exponent (n j : \u2115) :\n     _ = 1 := by simp [factorCoeff_at_zero]\n \n theorem finiteEulerFactor_one_exponent (n j : \u2115) (hn : 0 < n) :\n-    finiteEulerFactor n j 1 = 1 - (Polynomial.X : \u2124[X]) ^ j := by\n+    finiteEulerFactor n j 1 = 1 - (Polynomial.X : Polynomial \u2124) ^ j := by\n   have hterm : \u2200 k : \u2115, Polynomial.monomial (j * k) (factorCoeff 1 k) =\n-      (if k = 0 then (1 : \u2124[X]) else 0) -\n-        (if k = 1 then (Polynomial.X : \u2124[X]) ^ j else 0) := by\n+      (if k = 0 then (1 : Polynomial \u2124) else 0) -\n+        (if k = 1 then (Polynomial.X : Polynomial \u2124) ^ j else 0) := by\n     intro k\n     by_cases hk0 : k = 0\n     \u00b7 subst k\n@@ -68,19 +68,19 @@ theorem finiteEulerFactor_one_exponent (n j : \u2115) (hn : 0 < n) :\n \n theorem finiteEulerFactor_neg_one_exponent (n j : \u2115) :\n     finiteEulerFactor n j (-1) =\n-      \u2211 k \u2208 Finset.range (n + 1), ((Polynomial.X : \u2124[X]) ^ j) ^ k := by\n+      \u2211 k \u2208 Finset.range (n + 1), ((Polynomial.X : Polynomial \u2124) ^ j) ^ k := by\n   simp only [finiteEulerFactor_eq_sum_range, factorCoeff_neg_one,\n     Polynomial.monomial_one_right_eq_X_pow, pow_mul]\n \n /-- The geometric remainder lies strictly above the requested degree. -/\n theorem finiteEulerFactor_geometric_prefix (n : \u2115) {j : \u2115} (hj : 0 < j) :\n     Truncated.CoeffEqThrough n\n-      ((1 - (Polynomial.X : \u2124[X]) ^ j) * finiteEulerFactor n j (-1)) 1 := by\n+      ((1 - (Polynomial.X : Polynomial \u2124) ^ j) * finiteEulerFactor n j (-1)) 1 := by\n   have hproduct :\n-      (1 - (Polynomial.X : \u2124[X]) ^ j) * finiteEulerFactor n j (-1) =\n-        1 - (Polynomial.X : \u2124[X]) ^ (j * (n + 1)) := by\n+      (1 - (Polynomial.X : Polynomial \u2124) ^ j) * finiteEulerFactor n j (-1) =\n+        1 - (Polynomial.X : Polynomial \u2124) ^ (j * (n + 1)) := by\n     rw [finiteEulerFactor_neg_one_exponent, pow_mul]\n-    exact mul_neg_geom_sum ((Polynomial.X : \u2124[X]) ^ j) (n + 1)\n+    exact mul_neg_geom_sum ((Polynomial.X : Polynomial \u2124) ^ j) (n + 1)\n   rw [hproduct]\n   intro k hk\n   have hbound : n + 1 \u2264 j * (n + 1) := by"
+    },
+    {
+      "path": "research/math-fleet/workers/w07/verification/verification_manifest.json",
+      "git_blob": "571f007e4f7b4782fd22e1b20244de88012f1e9d",
+      "patch": "@@ -418,7 +418,7 @@\n     {\n       \"module\": \"SeriesEulerFactor\",\n       \"file\": \"SeriesEulerFactor.lean\",\n-      \"sha256\": \"3ec84e84bbf4136dbcd6d16bcc5ed8092fcaaed46af3d4882de47dcd6f7fd919\",\n+      \"sha256\": \"e6f7fa28fdeb60643dc3dd3fcdb052c4554c56c285d01ce0f3ecdde70ebdfd4d\",\n       \"targets\": [\n         \"OMA.Research.A086811.finiteEulerFactor_eq_sum_range\",\n         \"OMA.Research.A086811.finiteEulerFactor_at_degree_zero\","
+    }
+  ],
+  "only_source_hash_change": [
+    "SeriesEulerFactor.lean",
+    "3ec84e84bbf4136dbcd6d16bcc5ed8092fcaaed46af3d4882de47dcd6f7fd919",
+    "e6f7fa28fdeb60643dc3dd3fcdb052c4554c56c285d01ce0f3ecdde70ebdfd4d"
+  ],
+  "all_eight_notation_occurrences_replaced": true,
+  "exact_replacement": "\u2124[X] -> Polynomial \u2124",
+  "same_198_targets": true,
+  "same_final_formula_and_guard": true,
+  "same_runner": true
+}

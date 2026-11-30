@@ -1,0 +1,550 @@
+{
+  "schema_version": 1,
+  "reviewed_utc": "2026-11-30T05:31:56.853335+00:00",
+  "repository": "tharunekam/open-math-agents",
+  "reviewer": "Independent mathematical review",
+  "finding": "Finite-partition model and exact n=3 endpoint pass independent source review and observed 154-target native verification. Separate 44-declaration coefficient bridge passes source-interface review only; native all-index verification is not established by this report.",
+  "stage": {
+    "commit": "e58d580d4b9968762a997f25470607a1a381349c",
+    "initial_commit": "c67c5fbc87b087ff08bea6bb4641153636297f2d",
+    "source_module_count": 22,
+    "named_manifest_targets": 154,
+    "new_sources": 5,
+    "new_named_targets": 40,
+    "source_bindings": [
+      {
+        "path": "research/math-fleet/workers/w07/verification/FinitePartitionExpansion.lean",
+        "name": "FinitePartitionExpansion.lean",
+        "commit": "e58d580d4b9968762a997f25470607a1a381349c",
+        "git_blob": "5b8d465a53001826c799bbfc7dec17b6d54249c2",
+        "sha256": "0314cc3d432959c25921ad4b353e9e5a724ae2cacfeb8e51fbc64c5538b6ef2f",
+        "bytes": 6723
+      },
+      {
+        "path": "research/math-fleet/workers/w07/verification/PrimeSupportToggle.lean",
+        "name": "PrimeSupportToggle.lean",
+        "commit": "e58d580d4b9968762a997f25470607a1a381349c",
+        "git_blob": "3d371f55dc0c359a803c739f7d6a08a9e0d51019",
+        "sha256": "3dbe317319ed00f32cf78a59bdc8c1edd904e03f883d5e59a3fdbe45892190a0",
+        "bytes": 10763
+      },
+      {
+        "path": "research/math-fleet/workers/w07/verification/EulerPartitionParity.lean",
+        "name": "EulerPartitionParity.lean",
+        "commit": "e58d580d4b9968762a997f25470607a1a381349c",
+        "git_blob": "a2cb1197c216d2025e4d56e4fae6453874c43191",
+        "sha256": "8804a24d19ea3235124addbfda0ecc8999d196f3694c81bc974c0c1fb50c4185",
+        "bytes": 2690
+      },
+      {
+        "path": "research/math-fleet/workers/w07/verification/SmallIndexThree.lean",
+        "name": "SmallIndexThree.lean",
+        "commit": "e58d580d4b9968762a997f25470607a1a381349c",
+        "git_blob": "7fb827068e7b0216772660841ecba3479ac649b6",
+        "sha256": "7fc6472b397cac07c8f3f31c38c5ba84814bd8fda35d8cc1354c54be1207e933",
+        "bytes": 9507
+      },
+      {
+        "path": "research/math-fleet/workers/w07/verification/PartitionGuards.lean",
+        "name": "PartitionGuards.lean",
+        "commit": "e58d580d4b9968762a997f25470607a1a381349c",
+        "git_blob": "e2a7e42e89d52b42fb0989aca3c0335af506d161",
+        "sha256": "06deb68b8b236a2f2990e2ed5e7676241126be033710d7b486d4d4c723afc24b",
+        "bytes": 3221
+      },
+      {
+        "path": "research/math-fleet/workers/w07/verification/verification_manifest.json",
+        "name": "verification_manifest.json",
+        "commit": "e58d580d4b9968762a997f25470607a1a381349c",
+        "git_blob": "41c5460ab0366eb5fee7787110ea3cad36776711",
+        "sha256": "23daa53a7b3fecedba4acb2cbd523ac0c2af79f2fb26f22cdfe2f561a7624ad0",
+        "bytes": 29447
+      }
+    ],
+    "baseline_continuity": {
+      "repository": "tharunekam/open-math-agents",
+      "source_commit": "e58d580d4b9968762a997f25470607a1a381349c",
+      "baseline_commit": "e4a884b2acd629840d40532801c87c9a497bd891",
+      "method": "Exact directory tree blobs plus manifest SHA256 matches; frozen previous review files were read only.",
+      "unchanged_source_count": 17,
+      "unchanged_sources": [
+        {
+          "file": "ParityPairing.lean",
+          "git_blob": "f3fd52c41ed1b9d565d820d1bd72fe672c837878",
+          "sha256": "d3b204b9b6fe8c2dc2cc8b9c8ccea470d82c4c7bae80817f85807fbdce956442"
+        },
+        {
+          "file": "PartitionAlgebra.lean",
+          "git_blob": "8b457f7ac8e3f4bde0737bfb158d533ad11592b2",
+          "sha256": "09fc91f667712ca8798f4b1e64404c7da7a1882c928c60c8964bd991a8db16cd"
+        },
+        {
+          "file": "WeightedNormalization.lean",
+          "git_blob": "1b027e6c4c3b5e5211b68415592bf1b8413f1df2",
+          "sha256": "62a40cba9f5d79e0a378d2a3d2d0832dbdd0054a9ded977d9f8a7947f2035344"
+        },
+        {
+          "file": "CyclotomicBridge.lean",
+          "git_blob": "de5a088ec24ac7dbd15f1d1838d4cbee462b7506",
+          "sha256": "df01d0110329b82044d4202b6949ae3d02e185f9acda1c658559a80c27ec44a0"
+        },
+        {
+          "file": "DeclarationGuards.lean",
+          "git_blob": "321e38fbb761fe923a71e4b4b44c59a055703ab1",
+          "sha256": "a07b8c6d2c252c66ba429f0693429686605c1586868eb71cbb87f40d5225e149"
+        },
+        {
+          "file": "FiniteInvolution.lean",
+          "git_blob": "056618bca0879f81648c67ac3d38e05f7138302e",
+          "sha256": "1da0afc98c5a662b684d64812e70740c63f5f04d84b0b2799d136c0941a1015c"
+        },
+        {
+          "file": "OddWeightSlice.lean",
+          "git_blob": "a528502cd663ab3d955b3452aa7e05293823707b",
+          "sha256": "6aacab534fce4878622715ff6d1e37ae1892948df1c2c50426cb095a6e4ef5ce"
+        },
+        {
+          "file": "OddPrimeSupply.lean",
+          "git_blob": "0b15d7b3de372e77ad66cddecb7afe80fb2335d9",
+          "sha256": "49eceb3480e9120d93d5ead6d60067ec81c9ede081950b4e33587a3ccdf49bd5"
+        },
+        {
+          "file": "ExtensionGuards.lean",
+          "git_blob": "0ffc9dfca41242470171841fbbcb501c3a0c5562",
+          "sha256": "8d2fb4722f394ebfc0fd5e116f7bdecd9c6cb5ad00965f70e6338298977447e3"
+        },
+        {
+          "file": "PrimeAvoidance.lean",
+          "git_blob": "b545cfd46d92c6b4d7bccad1fb6193d7c6ad411c",
+          "sha256": "3f34bdd4ccd1b5040a678775f9abbc4f960a9fb35d54d6a6010a8c81e0bc5462"
+        },
+        {
+          "file": "PrimorialArithmetic.lean",
+          "git_blob": "c0c23c10e6b89238b3e947af412e43dedf816578",
+          "sha256": "73364a196d748caefa3e9678c5ebe617c67728c83c46bd576a949ebbca1f6fa2"
+        },
+        {
+          "file": "TruncatedCyclotomicPair.lean",
+          "git_blob": "76af280301ec21690784ea9d65f05ab3935a5345",
+          "sha256": "b29476ade4d3f05fb58bfce3676a2baf7c83e86b57f79d90efc262f26a5efd54"
+        },
+        {
+          "file": "DivisorPairing.lean",
+          "git_blob": "dac329ecb378dc65328bf2481ac551ab02bf79a7",
+          "sha256": "73033d7932b0e57a21f5c098668b5f42f412087b5a863428511b36f7883780a2"
+        },
+        {
+          "file": "CyclotomicNumerator.lean",
+          "git_blob": "35b8755150a341270a19b0cdf55871e8ab2f126c",
+          "sha256": "1ec71ac8f703e76430f3a755b3238f29a5b1b1f81a62bad3ac3c4b35d57e6a75"
+        },
+        {
+          "file": "SmallIndexTwo.lean",
+          "git_blob": "4fda92a8355c03fb0ea8a22682ad51820a6b649e",
+          "sha256": "03470363b8ede34c31e35ca2ee5179ea29049ed8b50ae48b2dea672c0232fa97"
+        },
+        {
+          "file": "EvenIntegrality.lean",
+          "git_blob": "e00a778eeb19eb8a2bd96170075f0b5d380b583a",
+          "sha256": "eb244ca9c28b952a5ad47a4a56963e9440df45889e3dfe548b45cc627fc48d32"
+        },
+        {
+          "file": "EvenGuards.lean",
+          "git_blob": "44aaf05402fe5f6f83fb27392debffaf847c6b7c",
+          "sha256": "34345e44453a97029407b46b392b42433e73f23cf540992378c43d6657a7daf0"
+        }
+      ],
+      "new_source_count": 5,
+      "new_named_targets": 40,
+      "total_named_targets": 154,
+      "repair_only_lemma_name": true,
+      "direct_directory_blob_comparison_commit": "d0827b0d3e59b28e98a31c5b8f4caff438c43ebf",
+      "subsequent_commits_only_add_candidate_and_change_new_endpoint_proofs": true
+    },
+    "previous_verification_commit": "d0827b0d3e59b28e98a31c5b8f4caff438c43ebf"
+  },
+  "finite_expansion": {
+    "finding": "pass_source_review",
+    "multiplicity_domain": "Fin n -> Fin (n+1)",
+    "part_size": "i.val + 1",
+    "weight": "sum (i.val+1) * (m i).val = n",
+    "each_multiplicity_partition_counted_once": true,
+    "zero_multiplicity_factors_equal_one": true,
+    "general_integer_exponents_scope": "Exact finite table identity; no generalized-binomial identification asserted."
+  },
+  "toggle": {
+    "finding": "pass_source_review",
+    "prime_can_depend_on_partition": true,
+    "prime_assumptions_derived_from_partition": [
+      "odd prime p<=n",
+      "p avoids every positively supported part",
+      "p divides n*primorial n"
+    ],
+    "domain": "oddWeightDivisors M filtered by not p^2 divides d",
+    "global_p_squared_exclusion_on_M": false,
+    "outside_domain_contribution": "zero because a supported positive multiplicity has zero Mobius exponent",
+    "inside_domain": "closed fixed-point-free involution; every supported Mobius exponent negated; symmetrized contributions equal",
+    "odd_quotient_slice_preserved": true,
+    "squareful_M_example": {
+      "n": 5,
+      "supported_parts": [
+        2,
+        3
+      ],
+      "p": 5,
+      "M": 150,
+      "p_squared_divides_M": true,
+      "odd_weight_slice": [
+        2,
+        6,
+        10,
+        30,
+        50,
+        150
+      ],
+      "admissible_pairs": [
+        [
+          2,
+          10
+        ],
+        [
+          6,
+          30
+        ]
+      ],
+      "zero_remainder": [
+        50,
+        150
+      ]
+    }
+  },
+  "conditional_theorem": {
+    "declaration": "OMA.Research.A086811.scaledCyclotomic_is_int_of_finiteEuler_expansion",
+    "hypotheses": [
+      "n q : Nat",
+      "5 <= n",
+      "forall d in oddWeightDivisors (n * primorial n), cyclotomicPair n q d = finiteEulerPairCoefficient n d"
+    ],
+    "coefficient_bridge_discharged_in_154_stage": false,
+    "unconditional_odd_index_integrality_established_by_154_stage": false,
+    "unconditional_all_index_integrality_established_by_154_stage": false,
+    "kernel_status": "kernel_checked_helpers",
+    "explicit_identity_hypothesis_preserved_after_native_check": true
+  },
+  "endpoint": {
+    "finding": "pass_ordinary_mathematics_source_review",
+    "n": 3,
+    "q_assumptions": [
+      "q.Prime",
+      "3 < q"
+    ],
+    "M": 18,
+    "divisors": [
+      1,
+      2,
+      3,
+      6,
+      9,
+      18
+    ],
+    "coefficient_pairs": [
+      1,
+      -1,
+      1,
+      -1,
+      0,
+      0
+    ],
+    "weights": [
+      18,
+      9,
+      6,
+      3,
+      2,
+      1
+    ],
+    "numerator": 12,
+    "value": 6,
+    "independent_exact_polynomial_prefix_checks": 5,
+    "kernel_status_at_stage_commit": "kernel_checked_helpers"
+  },
+  "candidate": {
+    "commit": "fa72b48cb0952efd84735743f7e7c5915cbb94bc",
+    "source_bindings": [
+      {
+        "path": "research/math-fleet/workers/w07/runs/20261130T035513Z/all-index-candidate/SeriesPrefix.lean",
+        "commit": "fa72b48cb0952efd84735743f7e7c5915cbb94bc",
+        "git_blob": "20b1c1c105e0e92ee70e1648a908f92b9ead2bd2",
+        "sha256": "c79d5406cd41ef4d7e41c3b787cc8c12a10c73ce24cc59f34bfcb44db11e03f2",
+        "bytes": 4985
+      },
+      {
+        "path": "research/math-fleet/workers/w07/runs/20261130T035513Z/all-index-candidate/NormalizedCyclotomicUnits.lean",
+        "commit": "fa72b48cb0952efd84735743f7e7c5915cbb94bc",
+        "git_blob": "da711cca31be1ccb788bd4e0d6aa805b7385151b",
+        "sha256": "b7f7eb5d16db63e6439bd15bde0ab2787a5e208d2d8c300caaa3adf440b1a4fb",
+        "bytes": 5416
+      },
+      {
+        "path": "research/math-fleet/workers/w07/runs/20261130T035513Z/all-index-candidate/SeriesEulerFactor.lean",
+        "commit": "fa72b48cb0952efd84735743f7e7c5915cbb94bc",
+        "git_blob": "6fff1a62ad59999403130aa9e2947115d0154366",
+        "sha256": "3ec84e84bbf4136dbcd6d16bcc5ed8092fcaaed46af3d4882de47dcd6f7fd919",
+        "bytes": 6061
+      },
+      {
+        "path": "research/math-fleet/workers/w07/runs/20261130T035513Z/all-index-candidate/CyclotomicPartitionBridge.lean",
+        "commit": "fa72b48cb0952efd84735743f7e7c5915cbb94bc",
+        "git_blob": "731de1b5b623a86973be440b0c0d705ea1f4e79d",
+        "sha256": "0d1a17f6fccfcf62f8adc33c8ef31ea7c8e7479b3e7e55888a0d7d0c716d3ab5",
+        "bytes": 9619
+      },
+      {
+        "path": "research/math-fleet/workers/w07/runs/20261130T035513Z/all-index-candidate/AllIndexIntegrality.lean",
+        "commit": "fa72b48cb0952efd84735743f7e7c5915cbb94bc",
+        "git_blob": "5efc739ad2582584c5ecc4b82c4d77d906e6462b",
+        "sha256": "0ce82703fee4d1b03d2a9ba91db8667514be1d87e82220a52280ecbd0bd8758f",
+        "bytes": 2274
+      },
+      {
+        "path": "research/math-fleet/workers/w07/runs/20261130T035513Z/all-index-candidate/MANIFEST.json",
+        "commit": "fa72b48cb0952efd84735743f7e7c5915cbb94bc",
+        "git_blob": "a650afebaf733d9878041118a5437b53ee59a01f",
+        "sha256": "cf9a2b290725c570d8bc60fbd377a41b17923fc9cd3bba6fd29d0b1a9474085a",
+        "bytes": 3672
+      },
+      {
+        "path": "research/math-fleet/workers/w07/runs/20261130T035513Z/all-index-candidate/README.md",
+        "commit": "fa72b48cb0952efd84735743f7e7c5915cbb94bc",
+        "git_blob": "3f883bd035d4a63ced20677371f2401b22516304",
+        "sha256": "adc0750bc2ad610c4748bd1e41038f708357fbbaf39a8e19706eab50101860ae",
+        "bytes": 1777
+      }
+    ],
+    "new_named_declarations": 44,
+    "proposed_combined_named_declarations": 198,
+    "native_manifest_included": false,
+    "native_success_established": false,
+    "source_review_finding": "coherent_exact_coefficient_bridge_and_unconditional_integrality_candidate",
+    "final_declaration": "OMA.Research.A086811.scaledCyclotomic_is_int",
+    "final_hypotheses": [
+      "n q : Nat",
+      "2 <= n",
+      "q.Prime",
+      "n < q"
+    ],
+    "final_conclusion": "exists z : Int, scaledCyclotomic n q = (z : Rat)",
+    "remaining_coefficient_or_pairing_assumptions_in_final_type": [],
+    "literal_all_index_guard_in_five_module_checkpoint": false,
+    "normalization": "C1=1-X; Cd=Phi_d otherwise; coefficient agreement with Phi_d used only at n>=2",
+    "key_discharge_checks": [
+      "Mobius exponent range 0,1,-1 proved",
+      "positive Euler factor indices",
+      "negative exponent finite geometric remainder above n",
+      "finite divisor-product Mobius inversion",
+      "nondivisors contribute exponent zero",
+      "high index factors removed only by prefix equality",
+      "q>n gives q avoiding every part <=n",
+      "q not dividing d from d dividing n*primorial n",
+      "coefficient bridge passed to conditional theorem",
+      "n=2,3,4 and n>=5 cover final domain"
+    ]
+  },
+  "native_observation": {
+    "run": {
+      "repository": "tharunekam/open-math-agents",
+      "run_id": 46359691452,
+      "job_id": 141651820741,
+      "head_sha": "e58d580d4b9968762a997f25470607a1a381349c",
+      "head_branch": "research/math-fleet/w07",
+      "event": "push",
+      "status": "completed",
+      "conclusion": "success",
+      "updated_at": "2026-11-30T05:29:54Z",
+      "url": "https://github.com/tharunekam/open-math-agents/actions/runs/46359691452",
+      "artifact_id": 15349373381,
+      "artifact_zip_sha256_reported_by_upload": "ce6642d0e161a825fd4d4dfeb994f087b006b88c0132ad5a4c3b49d963ffb713",
+      "artifact_size_bytes": 13566,
+      "artifact_archive_independently_downloaded": false
+    },
+    "status": "kernel_checked_helpers",
+    "adapter_exit_code": 0,
+    "source_module_count": 22,
+    "modules_plus_axiom_audit_exit_zero": 23,
+    "final_guards_reached": true,
+    "anonymous_new_guards_compiled": 5,
+    "axiom_audit_reached": true,
+    "axiom_report_count": 154,
+    "unique_raw_axiom_report_count": 154,
+    "raw_reports_exact_manifest_and_json_match": true,
+    "missing_reports": [],
+    "extra_reports": [],
+    "allowed_axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "unexpected_axioms": [],
+    "selected_theorem_axioms": {
+      "OMA.Research.A086811.scaledCyclotomic_three": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "OMA.Research.A086811.two_dvd_finiteEulerPair_odd_slice": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "OMA.Research.A086811.scaledCyclotomic_is_int_of_finiteEuler_expansion": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "official_checker_run": false,
+    "reviewer_local_lean_run": false,
+    "manifest_sha256": "23daa53a7b3fecedba4acb2cbd523ac0c2af79f2fb26f22cdfe2f561a7624ad0",
+    "runtime": {
+      "lean_version": "4.33.1",
+      "lean_commit": "819816b2e0a3bf405af45ae5c7af2491d8f5bee6",
+      "lean_binary_sha256": "e8baaa71855a616dc351028f3ad2200051b0671f423a1696a100e809302d5550",
+      "dependencies": {
+        "Cli": "6130a47896ce867c6a4a55373441e59e565bad0f",
+        "LeanSearchClient": "5f4d51b81cbd3f6b32b156bfad9056621a040404",
+        "Qq": "92c15be17b7caf78c2ad767ec40f89052d908d81",
+        "aesop": "3448c0bcc5ce01b2d1546e483ec3620e32df3d0e",
+        "batteries": "4488d40d070b9700d4d5a6aa342f0d40c31b2a2d",
+        "importGraph": "16f02aa7642864af59f1ff0e384a015994db9118",
+        "mathlib": "0df444a360eaa60ab8c11dca51a86af692955474",
+        "plausible": "b7eb3304aeae834b12dda98993a37f6a41f6f0bb",
+        "proofwidgets": "4be2e3d5087eeb272cf5a8853b8f9dd025ef5957"
+      },
+      "prebuilt_import_directories": {
+        "Cli": "absent_directory_omitted",
+        "LeanSearchClient": "available",
+        "Qq": "available",
+        "aesop": "available",
+        "batteries": "available",
+        "importGraph": "available",
+        "mathlib": "available",
+        "plausible": "available",
+        "proofwidgets": "available"
+      },
+      "dependency_policy": "Only pinned Mathlib's exact dependency graph is inspected and imported; additional project dependencies are ignored.",
+      "project_manifest_sha256": "f988a437d24d38fdf162bb91a474b0a39bff89696ca035f2ecbfca4ee7d0767b",
+      "mathlib_root_olean_sha256": "35ab1ec9b0fad25ed6f1f267d045812c90505d81472bcaafb6b93d0e05938ff7",
+      "cache_scope": "Existing prebuilt imports reused; no cache rebuild or origin attestation performed."
+    }
+  },
+  "scope_limits": [
+    "No completed native all-index verdict.",
+    "No general nonnegativity conclusion.",
+    "No official catalogue acceptance.",
+    "No novelty or priority assessment.",
+    "The 154-stage integrality theorem retains its explicit coefficient-identity assumption.",
+    "The separate 44-declaration true bridge is a source candidate, not a native checked result.",
+    "Existing dependency imports were reused; no independent clean rebuild or binary-origin attestation."
+  ],
+  "evidence_hashes": {
+    "SOURCE_INDEX.json": "5585acbdde5b806bdd17c8558e656bb20a36d12d84b17685499e8521e62f4039",
+    "SOURCE_INDEX_D0827B0.json": "b09c5c736297844c35733c0910fa0cf1684cf69f9672399363b86df3314e6f4b",
+    "CANDIDATE_SOURCE_INDEX.json": "62830d071acc9a738d98a2e667eecc820e304b57aef36436edd1cadf2283dd5e",
+    "BASELINE_CONTINUITY.json": "7cf93da7a7bde667883ed2886c116b7123b2c1a50b46c390c4b6b0e3be677cee",
+    "REPAIR_COMPARISON.json": "f6c4ff10bc040cf595c3c48023a239600a77200128ea8a807d841e30589eb927",
+    "ENDPOINT_REPAIR_COMPARISON.json": "85ab6c30fcd33c7a74b25b7ef1fce6e037031313c9ead9058946ccfe60c03728",
+    "INITIAL_DIAGNOSTIC.txt": "2b6b6cbace9fc6ac3dcfcb6951ffaada4d7710c3bb6d055db69a261c3a5d60d5",
+    "SECOND_VERIFICATION.json": "42c75e077fd93648914919f887e70fc4553a5eded3cd4c0b1b192cb8e1c913c3",
+    "SECOND_DIAGNOSTIC.txt": "5d311fc715247efe577c3d45d953a01a0f1cf9815de712527a9be267bf43c4da",
+    "CI_OBSERVATION.json": "a2a422a78990d9d7070bed78782cdb0ff6dc67d621ba8b31d107ba96d2676b64",
+    "FINAL_VERIFICATION.json": "8898ff8e607398681e00fe247ca72ac8b4ab682d0f91d9663c94048c250736d5",
+    "FINAL_AXIOM_AUDIT.log": "d97c14af14c73e9db754b24af0a799f8ded24b89ee5433eaf811f1decb23daf7",
+    "FINAL_CI_OBSERVATION.json": "bf0b543c75f83e415ae29f39d3d31117c7b9d2238be28ae7cf5fde64d82d1c0f",
+    "ENDPOINT_ARITHMETIC.json": "c2a267c77011510473232edcd33921b6ba8027db2115dccebe8ae388056dff3a",
+    "PARTITION_REVIEW.md": "bbc650131a97b0a328b8cdafe0d3468a0a2d146e167d611abd47e11448abd270"
+  },
+  "actions": {
+    "repository_mutations": false,
+    "control_writes": false,
+    "source_repairs": false,
+    "ci_reruns": false,
+    "target_claims": false,
+    "external_project_refresh": false,
+    "frozen_even_review_edited": false
+  },
+  "status": "frozen_154_stage_native_boundary_with_separate_candidate_source_review",
+  "previous_native_observation": {
+    "run": {
+      "repository": "tharunekam/open-math-agents",
+      "run_id": 46358960342,
+      "job_id": 141649504410,
+      "head_sha": "d0827b0d3e59b28e98a31c5b8f4caff438c43ebf",
+      "head_branch": "research/math-fleet/w07",
+      "event": "push",
+      "status": "completed",
+      "conclusion": "failure",
+      "updated_at": "2026-11-30T05:23:33Z",
+      "url": "https://github.com/tharunekam/open-math-agents/actions/runs/46358960342",
+      "artifact_id": 15348809787,
+      "artifact_zip_sha256_reported_by_upload": "f7cd4b75fbcfa2cfe771b3169f85ab4a7eb5930d62b7696ac5c62f4d928c881a",
+      "artifact_archive_independently_downloaded": false
+    },
+    "status": "compile_failed",
+    "adapter_exit_code": 12,
+    "modules_exit_zero": 20,
+    "first_failed_module": "SmallIndexThree",
+    "compiler_exit_code_for_failed_module": 1,
+    "diagnostic_lines": [
+      74,
+      181
+    ],
+    "diagnostic_goal": "3 * primorial 3 = 18",
+    "final_guards_reached": false,
+    "axiom_audit_reached": false,
+    "axiom_report_count": 0,
+    "allowed_axioms_verified_for_new_stage": false,
+    "official_checker_run": false,
+    "reviewer_local_lean_run": false,
+    "runtime": {
+      "lean_version": "4.33.1",
+      "lean_commit": "819816b2e0a3bf405af45ae5c7af2491d8f5bee6",
+      "lean_binary_sha256": "e8baaa71855a616dc351028f3ad2200051b0671f423a1696a100e809302d5550",
+      "dependencies": {
+        "Cli": "6130a47896ce867c6a4a55373441e59e565bad0f",
+        "LeanSearchClient": "5f4d51b81cbd3f6b32b156bfad9056621a040404",
+        "Qq": "92c15be17b7caf78c2ad767ec40f89052d908d81",
+        "aesop": "3448c0bcc5ce01b2d1546e483ec3620e32df3d0e",
+        "batteries": "4488d40d070b9700d4d5a6aa342f0d40c31b2a2d",
+        "importGraph": "16f02aa7642864af59f1ff0e384a015994db9118",
+        "mathlib": "0df444a360eaa60ab8c11dca51a86af692955474",
+        "plausible": "b7eb3304aeae834b12dda98993a37f6a41f6f0bb",
+        "proofwidgets": "4be2e3d5087eeb272cf5a8853b8f9dd025ef5957"
+      },
+      "prebuilt_import_directories": {
+        "Cli": "absent_directory_omitted",
+        "LeanSearchClient": "available",
+        "Qq": "available",
+        "aesop": "available",
+        "batteries": "available",
+        "importGraph": "available",
+        "mathlib": "available",
+        "plausible": "available",
+        "proofwidgets": "available"
+      },
+      "dependency_policy": "Only pinned Mathlib's exact dependency graph is inspected and imported; additional project dependencies are ignored.",
+      "project_manifest_sha256": "f988a437d24d38fdf162bb91a474b0a39bff89696ca035f2ecbfca4ee7d0767b",
+      "mathlib_root_olean_sha256": "35ab1ec9b0fad25ed6f1f267d045812c90505d81472bcaafb6b93d0e05938ff7",
+      "cache_scope": "Existing prebuilt imports reused; no cache rebuild or origin attestation performed."
+    }
+  },
+  "repair_history": [
+    {
+      "source_commit": "d0827b0d3e59b28e98a31c5b8f4caff438c43ebf",
+      "change": "Replace unavailable coeff_monomial_apply with coeff_monomial; statements unchanged."
+    },
+    {
+      "source_commit": "e58d580d4b9968762a997f25470607a1a381349c",
+      "change": "Use ordinary kernel decide for two closed primorial equalities; all eight endpoint theorem signatures unchanged."
+    }
+  ]
+}

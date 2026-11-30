@@ -1,0 +1,170 @@
+{
+  "format_version": 1,
+  "repository_scope": "tharunekam/open-math-agents",
+  "review_status": "source and guard review; actual owner modular success verified; no additional helper request",
+  "prototype": {
+    "status": "known-failing immutable original candidate, preserved as provenance only",
+    "source": {
+      "path": "AllIndexStandalone.lean",
+      "sha256": "324a23a594dfd703782353bef3af506cb4fe0724ee071fe5a03654c79a74e375",
+      "bytes": 148975,
+      "lines": 3445
+    },
+    "guard": {
+      "path": "AllIndexStandalone.guard.lean",
+      "sha256": "0af3af4b1a61008040777473baaa9969fbf0e515c601cc10581e05dadee1f82b",
+      "bytes": 1940
+    },
+    "selected_name_inventory": {
+      "path": "AllIndexStandalone.declarations.json",
+      "sha256": "01a901f710cf64bcca95eefc34cc44feff13886660b12ece8b1d9544cec8d9a5",
+      "count": 3
+    },
+    "input_manifest_sha256": "189c4a6dc5c8ad08092f0fd3b44e258cbe35f662886f5197a28b1913fd6f1e4d",
+    "assembly_manifest_sha256": "a705e18f4cea2d8f521937c6b28773ad2ba45f80e70b3a4b41198f1fc96e375f",
+    "public_module_names_preserved": true,
+    "module_count": 27,
+    "local_imports_resolved": 57,
+    "mathlib_headers_consolidated": 5,
+    "dispatchable_verifier_request_created": false,
+    "verifier_request_queued": false,
+    "repaired_standalone_assembly_created": false,
+    "full_prototype_source_and_component_copies_in_compact_publication": false
+  },
+  "owner_guard": {
+    "commit": "154cc07acfd97da6c42f3e215ccd9e7ce88f49b7",
+    "path": "research/math-fleet/workers/w07/verification/AllIndexGuards.lean",
+    "git_blob": "1573519c550126d1ce8c574afcac065bbc8be658",
+    "sha256": "62327b8ce0c4dd08072d083d8690d81ad34a88db7d10ef3e5f24cf6fe375dcd0",
+    "bytes": 1889,
+    "copy": "owner_reference/AllIndexGuards.lean",
+    "explicit_interfaces": [
+      "normalized polynomial coefficient prefix",
+      "literal integer cyclotomic pair equals finite Euler pair",
+      "fully quantified literal rational integrality formula for n>=2"
+    ],
+    "root_qualified_source_references": true,
+    "separate_ge_five_literal_guard": false
+  },
+  "native_followthrough": [
+    {
+      "run_id": "46360494839",
+      "head": "87fcf235792f97eece913ccd8410bf84ad600317",
+      "job_id": "141654332392",
+      "status": "failed in NormalizedCyclotomicUnits after SeriesPrefix compiled",
+      "diagnostic_sha256": "84baab078ff3bb0d01d8211dfae105bb2b514d543795667f04d03e35459a9681"
+    },
+    {
+      "run_id": "46361403146",
+      "head": "f38b0607bfc5c0a95542b3a2054762cd7514f667",
+      "job_id": "141657147383",
+      "status": "repaired NormalizedCyclotomicUnits compiled; failed later in SeriesEulerFactor notation scope",
+      "diagnostic_sha256": "9715061aed71e2ace49bbc1e461db5449eed07065d8efba703fdd863e6361473"
+    },
+    {
+      "run_id": "46362039687",
+      "job_id": "141659157006",
+      "head": "154cc07acfd97da6c42f3e215ccd9e7ce88f49b7",
+      "status": "kernel_checked_helpers",
+      "exit_code": 0,
+      "source_modules": 28,
+      "compiler_checks_including_audit": 29,
+      "exact_unique_axiom_reports": 198,
+      "final_literal_guard_compiled": true,
+      "manifest_sha256": "861098bcd0aae5490fafa42b93953b57bebb37c2cd7205c2ff280773c38b7635"
+    }
+  ],
+  "owner_repairs": [
+    {
+      "file": "NormalizedCyclotomicUnits.lean",
+      "commit": "f38b0607bfc5c0a95542b3a2054762cd7514f667",
+      "git_blob": "15fc042c6e77e9bad13c30f4832e9873891772a7",
+      "sha256": "78487db8b35368f13741a344ec5fe6fdcbef32723c6dd8ef767643f53ad8e347",
+      "bytes": 5473,
+      "changes": [
+        "add Ne.symm hn1",
+        "explicit normalized index-one rewrite by rfl",
+        "inner polynomial product type ascription"
+      ]
+    },
+    {
+      "file": "SeriesEulerFactor.lean",
+      "commit": "154cc07acfd97da6c42f3e215ccd9e7ce88f49b7",
+      "git_blob": "25d94fe76657762123402904f4270401db79ae7a",
+      "sha256": "e6f7fa28fdeb60643dc3dd3fcdb052c4554c56c285d01ce0f3ecdde70ebdfd4d",
+      "bytes": 6125,
+      "changes": [
+        "exactly eight ℤ[X] to Polynomial ℤ replacements; all other bytes identical"
+      ]
+    }
+  ],
+  "claim_boundaries": {
+    "prototype_kernel_checked": false,
+    "full_nonnegativity_claimed": false,
+    "catalogue_acceptance_claimed": false,
+    "owner_source_or_state_modified": false,
+    "github_or_control_mutations": false,
+    "owner_native_full_198_success_recorded": true,
+    "prototype_or_additional_helper_execution_performed": false,
+    "no_additional_helper_ci_needed_after_verified_owner_success": true
+  },
+  "successful_native_evidence": {
+    "repository": "tharunekam/open-math-agents",
+    "source_commit": "154cc07acfd97da6c42f3e215ccd9e7ce88f49b7",
+    "run_id": "46362039687",
+    "job_id": "141659157006",
+    "artifact_id": "15351011595",
+    "archive_bytes": 16602,
+    "archive_sha256": "96c187bdee6e07a2f4124d62f91e10947045cb02be9b8b49ef8aaddf68536276",
+    "archive_independently_consumed_by_review_coordinator": true,
+    "manifest_sha256": "861098bcd0aae5490fafa42b93953b57bebb37c2cd7205c2ff280773c38b7635",
+    "evidence_files": [
+      {
+        "file": "verification.json",
+        "bytes": 33018,
+        "sha256": "c64cedfd8c5f09836d7d9c8b2a6df66efce77f6b3b7190b47b3d9c85b0654e57"
+      },
+      {
+        "file": "AxiomAudit.log",
+        "bytes": 21862,
+        "sha256": "0e87b981660fe1f4b82ec4aa0b309f7c5454ed0d68bf9734257b6e2a477937bc"
+      },
+      {
+        "file": "OBSERVATION.json",
+        "bytes": 1791,
+        "sha256": "ad9a775aa5f831cc52cc87a6650e5b3cc0fde673fd28580f1a5667ae5c2cb77b"
+      },
+      {
+        "file": "SOURCE_BINDINGS.json",
+        "bytes": 23436,
+        "sha256": "649deaa3d3336ab9e9caf50e8b66adaeeb42888c36b544e2d9dbeb0b2b94f30d"
+      }
+    ],
+    "selected_actual_raw_axioms": {
+      "OMA.Research.A086811.cyclotomicPair_eq_finiteEulerPair": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "OMA.Research.A086811.scaledCyclotomic_is_int_ge_five": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "OMA.Research.A086811.scaledCyclotomic_is_int": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "selected_source_hashes_verified": {
+      "CyclotomicPartitionBridge.lean": "0d1a17f6fccfcf62f8adc33c8ef31ea7c8e7479b3e7e55888a0d7d0c716d3ab5",
+      "AllIndexIntegrality.lean": "0ce82703fee4d1b03d2a9ba91db8667514be1d87e82220a52280ecbd0bd8758f",
+      "NormalizedCyclotomicUnits.lean": "78487db8b35368f13741a344ec5fe6fdcbef32723c6dd8ef767643f53ad8e347",
+      "SeriesEulerFactor.lean": "e6f7fa28fdeb60643dc3dd3fcdb052c4554c56c285d01ce0f3ecdde70ebdfd4d",
+      "AllIndexGuards.lean": "62327b8ce0c4dd08072d083d8690d81ad34a88db7d10ef3e5f24cf6fe375dcd0"
+    },
+    "native_result_attributed_to": "owner full modular run, not the preserved prototype",
+    "official_checker_run": false
+  }
+}

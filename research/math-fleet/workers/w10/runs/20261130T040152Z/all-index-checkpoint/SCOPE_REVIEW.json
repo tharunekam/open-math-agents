@@ -1,0 +1,533 @@
+{
+  "schema_version": 1,
+  "review_status": "pass_scoped_publication_review",
+  "reviewed_at_utc": "2026-11-30T06:03:54Z",
+  "repository": "tharunekam/open-math-agents",
+  "destination_branch": "research/math-fleet/w10",
+  "intended_parent_commit": "9ce33c73cbe0b4175331ca7e02b642dc1fcd199f",
+  "frozen_payload_sha256": "aec4477b93108214f9ec474af8c80ec3fee2a76cd3a76b2ec6e16f0c0dce0d86",
+  "frozen_payload_files": 80,
+  "frozen_content_bytes": 474750,
+  "blocking_findings": [],
+  "destination_scope": {
+    "allowed_run_prefix": "research/math-fleet/workers/w10/runs/20261130T040152Z/",
+    "allowed_state_path": "research/math-fleet/workers/w10/STATE.json",
+    "all_destinations_allowed": true,
+    "control_mutations": false,
+    "owner_branch_mutations": false,
+    "workflow_mutations": false,
+    "verifier_request_mutations": false
+  },
+  "state_delta": {
+    "previous_commit": "9ce33c73cbe0b4175331ca7e02b642dc1fcd199f",
+    "previous_git_blob": "947f4e12452c427f9c769f556db6e864f9cb6ded",
+    "changed_json_paths": [
+      "/evidence/cross_order_sign_reduction",
+      "/evidence/owner_all_index_integrality",
+      "/next_action",
+      "/status",
+      "/updated_at"
+    ],
+    "all_other_values_unchanged": true,
+    "lease_and_ownership_fields_unchanged": true,
+    "prior_historical_fields_not_reclassified_as_new_actions": true
+  },
+  "disclosure_review": {
+    "scanned_new_content_and_exact_state_delta": true,
+    "private_path_or_conversation_identifier_matches": 0,
+    "signed_download_locator_matches": 0,
+    "credential_shape_matches": 0,
+    "url_hosts_in_new_content": [
+      "doi.org",
+      "github.com",
+      "oeis.org"
+    ],
+    "github_repositories_in_new_content": [
+      "tharunekam/open-math-agents"
+    ],
+    "archive_comments_bytes": 0,
+    "archive_entry_comments_or_extra_fields": 0,
+    "proprietary_or_unrelated_project_material_identified": false,
+    "limitation": "Inspection of this exact outgoing payload and its source lineage; not an exhaustive repository-history audit or a universal secrecy guarantee."
+  },
+  "native_evidence": {
+    "payload_sha256": "aec4477b93108214f9ec474af8c80ec3fee2a76cd3a76b2ec6e16f0c0dce0d86",
+    "payload_files": 80,
+    "content_bytes": 474750,
+    "destination_allowlist_passed": true,
+    "frozen_manifests": [
+      {
+        "prefix": "owner-all-index-review/",
+        "payload_files": 10,
+        "sha256": "b65b3f2a9fd4b607e0218f905f82b6299536e67eea021fd2dbcb01d557bf743f"
+      },
+      {
+        "prefix": "all-index-interface-review/",
+        "payload_files": 6,
+        "sha256": "5dde5e653a703bb45c8450c0374a2811e60c336382b8588f25cce3104b6d2596"
+      }
+    ],
+    "archive_sha256": "96c187bdee6e07a2f4124d62f91e10947045cb02be9b8b49ef8aaddf68536276",
+    "archive_bytes": 16602,
+    "archive_files": 33,
+    "archive_matches_all_published_unpacked_bytes": true,
+    "modules": 28,
+    "compiler_checks": 29,
+    "unique_raw_axiom_reports": 198,
+    "all_expected_axioms_only": true,
+    "source_hashes_and_git_blobs_matched": true,
+    "runtime_identity_matched": true,
+    "duplicate_evidence_copies_identical": true
+  },
+  "independent_public_readback": {
+    "run_id": 46362039687,
+    "run_status": "completed",
+    "run_conclusion": "success",
+    "source_commit": "154cc07acfd97da6c42f3e215ccd9e7ce88f49b7",
+    "source_and_head_repository": "tharunekam/open-math-agents",
+    "artifact_id": 15351011595,
+    "artifact_bytes": 16602,
+    "artifact_sha256": "96c187bdee6e07a2f4124d62f91e10947045cb02be9b8b49ef8aaddf68536276",
+    "literal_guard_path": "research/math-fleet/workers/w07/verification/AllIndexGuards.lean",
+    "literal_guard_git_blob": "1573519c550126d1ce8c574afcac065bbc8be658",
+    "literal_guard_sha256": "62327b8ce0c4dd08072d083d8690d81ad34a88db7d10ef3e5f24cf6fe375dcd0",
+    "published_guard_matches": true
+  },
+  "claim_boundaries": {
+    "all_index_integrality_supported": true,
+    "only_final_hypotheses": [
+      "2 <= n",
+      "q.Prime",
+      "n < q"
+    ],
+    "no_even_index_or_coefficient_identity_premise": true,
+    "general_nonnegativity_claimed": false,
+    "complete_catalogue_acceptance_claimed": false,
+    "novelty_claimed": false,
+    "clean_dependency_rebuild_claimed": false,
+    "known_failing_prototype_dispatched": false,
+    "counts_presented_as_solved_problems": false,
+    "earlier_154_targets_subset_of_final_198": true,
+    "additional_unique_targets_over_154": 44,
+    "counts_are_not_additive": true
+  },
+  "classified_reference_material": [
+    {
+      "path": "research/math-fleet/workers/w10/runs/20261130T040152Z/owner-all-index-review/run_46362039687/LiteralStatement.lean",
+      "classification": "Exact public catalogue reference containing its unresolved conjunction and original placeholder; not imported into the successful compiled module set."
+    },
+    {
+      "path": "research/math-fleet/workers/w10/runs/20261130T040152Z/all-index-interface-review/AllIndexStandalone.guard.lean",
+      "classification": "Unexecuted historical prototype guard, explicitly not a verification result or pending request."
+    }
+  ],
+  "consumer_review": {
+    "path": "research/math-fleet/workers/w10/runs/20261130T040152Z/all-index-native-evidence/verify_archive.py",
+    "sha256": "7dcb68ce56b2384cecfd6ffb37c2fa1960b18a7a51f6b59952c8526e46debd89",
+    "operation": "Offline archive/source/metadata consistency check with fixed module and axiom policies; no Lean invocation, process execution, network, or install.",
+    "reviewed_against_actual_frozen_inputs": true
+  },
+  "files": [
+    {
+      "path": "research/math-fleet/workers/w10/STATE.json",
+      "bytes": 29706,
+      "sha256": "8c7e9f1a236414bf5585bac0ae5c414e04291355fe7df6b378746bad68e7c01d"
+    },
+    {
+      "path": "research/math-fleet/workers/w10/runs/20261130T040152Z/all-index-checkpoint/CHECKPOINT.md",
+      "bytes": 4978,
+      "sha256": "d134ec72418f42464b2e4234a1d0b5800394837ffbec0a0f78cf99747c4cd5f3"
+    },
+    {
+      "path": "research/math-fleet/workers/w10/runs/20261130T040152Z/all-index-interface-review/ASSEMBLY_STATEMENT_REVIEW.md",
+      "bytes": 8194,
+      "sha256": "084037b5bf767a4c4f592c6c154744b9956e79f401d6691f0399096d90387916"
+    },
+    {
+      "path": "research/math-fleet/workers/w10/runs/20261130T040152Z/all-index-interface-review/AllIndexStandalone.guard.lean",
+      "bytes": 1940,
+      "sha256": "0af3af4b1a61008040777473baaa9969fbf0e515c601cc10581e05dadee1f82b"
+    },
+    {
+      "path": "research/math-fleet/workers/w10/runs/20261130T040152Z/all-index-interface-review/INPUTS.json",
+      "bytes": 13298,
+      "sha256": "189c4a6dc5c8ad08092f0fd3b44e258cbe35f662886f5197a28b1913fd6f1e4d"
+    },
+    {
+      "path": "research/math-fleet/workers/w10/runs/20261130T040152Z/all-index-interface-review/PUBLICATION_ARTIFACTS.json",
+      "bytes": 1701,
+      "sha256": "5dde5e653a703bb45c8450c0374a2811e60c336382b8588f25cce3104b6d2596"
+    },
+    {
+      "path": "research/math-fleet/workers/w10/runs/20261130T040152Z/all-index-interface-review/REPAIR_FOLLOWTHROUGH.md",
+      "bytes": 8243,
+      "sha256": "6e2fbe02b6fc64c23fabe9110d23c26f52277fc7233e3bb437128b25fdb8ff68"
+    },
+    {
+      "path": "research/math-fleet/workers/w10/runs/20261130T040152Z/all-index-interface-review/REVIEW_PROVENANCE.json",
+      "bytes": 6885,
+      "sha256": "f6376716b933d84a3b5b782108d3773a605a891ae70bec505bfdef6eb966caad"
+    },
+    {
+      "path": "research/math-fleet/workers/w10/runs/20261130T040152Z/all-index-interface-review/owner_reference/AllIndexGuards.lean",
+      "bytes": 1889,
+      "sha256": "62327b8ce0c4dd08072d083d8690d81ad34a88db7d10ef3e5f24cf6fe375dcd0"
+    },
+    {
+      "path": "research/math-fleet/workers/w10/runs/20261130T040152Z/all-index-native-evidence/ARCHIVE_READBACK.json",
+      "bytes": 8222,
+      "sha256": "4d5387a4dcf17a88b99b3861c1c7156b04e1594e2e0d5889d05ee75e6102d40b"
+    },
+    {
+      "path": "research/math-fleet/workers/w10/runs/20261130T040152Z/all-index-native-evidence/CATALOGUE_FORMULA_COMPARISON.json",
+      "bytes": 824,
+      "sha256": "6c207b0c34532e759b6d0f876bd1cb2ccd6c54bda788b0a695d086e731f28fe5"
+    },
+    {
+      "path": "research/math-fleet/workers/w10/runs/20261130T040152Z/all-index-native-evidence/EXPECTED_TARGETS.json",
+      "bytes": 11254,
+      "sha256": "037192df161fcb8401531f449c0450b303f80f4c899c5cf7df34650913b6093a"
+    },
+    {
+      "path": "research/math-fleet/workers/w10/runs/20261130T040152Z/all-index-native-evidence/REVIEW_SUMMARY.md",
+      "bytes": 7909,
+      "sha256": "646350f98b80f611758ac0f5eec2158ea4096dc06772558e3a95d78000306e10"
+    },
+    {
+      "path": "research/math-fleet/workers/w10/runs/20261130T040152Z/all-index-native-evidence/RUN_METADATA.json",
+      "bytes": 6671,
+      "sha256": "285a062d0b511d21e32596809ff6243820a41e468db37ecdfee6ed61bc8dd441"
+    },
+    {
+      "path": "research/math-fleet/workers/w10/runs/20261130T040152Z/all-index-native-evidence/SOURCE_BOUNDARY_CHECK.json",
+      "bytes": 3362,
+      "sha256": "391f6dc54ddf8709cbbcbfc7c3df4c678672b8c7f0c0c4901af79695179fddf2"
+    },
+    {
+      "path": "research/math-fleet/workers/w10/runs/20261130T040152Z/all-index-native-evidence/artifact.zip.base64",
+      "bytes": 22137,
+      "sha256": "f4fd0c8b4b14c628a93a12cfa60a76bd17f3fd7bf99338fa29a556ef1911d4ed"
+    },
+    {
+      "path": "research/math-fleet/workers/w10/runs/20261130T040152Z/all-index-native-evidence/provisioning_review/runner.diff",
+      "bytes": 5746,
+      "sha256": "bd26cc9465953f33f3e575ee6c68cebc1c251eb0d990fafa822c3e8e4a7e2579"
+    },
+    {
+      "path": "research/math-fleet/workers/w10/runs/20261130T040152Z/all-index-native-evidence/provisioning_review/workflow.diff",
+      "bytes": 947,
+      "sha256": "af3a43a4c2ce1c7016a9b812fb99f6857b4cde7c1158413b591aae84b54c36b2"
+    },
+    {
+      "path": "research/math-fleet/workers/w10/runs/20261130T040152Z/all-index-native-evidence/unpacked/w07_evidence/logs/AllIndexGuards.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "research/math-fleet/workers/w10/runs/20261130T040152Z/all-index-native-evidence/unpacked/w07_evidence/logs/AllIndexIntegrality.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "research/math-fleet/workers/w10/runs/20261130T040152Z/all-index-native-evidence/unpacked/w07_evidence/logs/AxiomAudit.log",
+      "bytes": 21862,
+      "sha256": "0e87b981660fe1f4b82ec4aa0b309f7c5454ed0d68bf9734257b6e2a477937bc"
+    },
+    {
+      "path": "research/math-fleet/workers/w10/runs/20261130T040152Z/all-index-native-evidence/unpacked/w07_evidence/logs/CyclotomicBridge.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "research/math-fleet/workers/w10/runs/20261130T040152Z/all-index-native-evidence/unpacked/w07_evidence/logs/CyclotomicNumerator.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "research/math-fleet/workers/w10/runs/20261130T040152Z/all-index-native-evidence/unpacked/w07_evidence/logs/CyclotomicPartitionBridge.log",
+      "bytes": 262,
+      "sha256": "88b79559d94dbd8ecee685f49c6616c085fdcfae5d3e3ae20cc2e19e100493b9"
+    },
+    {
+      "path": "research/math-fleet/workers/w10/runs/20261130T040152Z/all-index-native-evidence/unpacked/w07_evidence/logs/DeclarationGuards.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "research/math-fleet/workers/w10/runs/20261130T040152Z/all-index-native-evidence/unpacked/w07_evidence/logs/DivisorPairing.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "research/math-fleet/workers/w10/runs/20261130T040152Z/all-index-native-evidence/unpacked/w07_evidence/logs/EulerPartitionParity.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "research/math-fleet/workers/w10/runs/20261130T040152Z/all-index-native-evidence/unpacked/w07_evidence/logs/EvenGuards.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "research/math-fleet/workers/w10/runs/20261130T040152Z/all-index-native-evidence/unpacked/w07_evidence/logs/EvenIntegrality.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "research/math-fleet/workers/w10/runs/20261130T040152Z/all-index-native-evidence/unpacked/w07_evidence/logs/ExtensionGuards.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "research/math-fleet/workers/w10/runs/20261130T040152Z/all-index-native-evidence/unpacked/w07_evidence/logs/FiniteInvolution.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "research/math-fleet/workers/w10/runs/20261130T040152Z/all-index-native-evidence/unpacked/w07_evidence/logs/FinitePartitionExpansion.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "research/math-fleet/workers/w10/runs/20261130T040152Z/all-index-native-evidence/unpacked/w07_evidence/logs/NormalizedCyclotomicUnits.log",
+      "bytes": 328,
+      "sha256": "3e9fc1b4d6ab2a5cf21bff09a12009f1ce484c8b3b132622ead27dd9359ee36a"
+    },
+    {
+      "path": "research/math-fleet/workers/w10/runs/20261130T040152Z/all-index-native-evidence/unpacked/w07_evidence/logs/OddPrimeSupply.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "research/math-fleet/workers/w10/runs/20261130T040152Z/all-index-native-evidence/unpacked/w07_evidence/logs/OddWeightSlice.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "research/math-fleet/workers/w10/runs/20261130T040152Z/all-index-native-evidence/unpacked/w07_evidence/logs/ParityPairing.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "research/math-fleet/workers/w10/runs/20261130T040152Z/all-index-native-evidence/unpacked/w07_evidence/logs/PartitionAlgebra.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "research/math-fleet/workers/w10/runs/20261130T040152Z/all-index-native-evidence/unpacked/w07_evidence/logs/PartitionGuards.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "research/math-fleet/workers/w10/runs/20261130T040152Z/all-index-native-evidence/unpacked/w07_evidence/logs/PrimeAvoidance.log",
+      "bytes": 332,
+      "sha256": "1e726f81ec6c18772cfb6bf0e5acbbb72c7d2232ae8869462017759611098094"
+    },
+    {
+      "path": "research/math-fleet/workers/w10/runs/20261130T040152Z/all-index-native-evidence/unpacked/w07_evidence/logs/PrimeSupportToggle.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "research/math-fleet/workers/w10/runs/20261130T040152Z/all-index-native-evidence/unpacked/w07_evidence/logs/PrimorialArithmetic.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "research/math-fleet/workers/w10/runs/20261130T040152Z/all-index-native-evidence/unpacked/w07_evidence/logs/SeriesEulerFactor.log",
+      "bytes": 1196,
+      "sha256": "4ac0a369490186a9cde0ca984738c6882a29223f939345fac985ab088dc4e31f"
+    },
+    {
+      "path": "research/math-fleet/workers/w10/runs/20261130T040152Z/all-index-native-evidence/unpacked/w07_evidence/logs/SeriesPrefix.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "research/math-fleet/workers/w10/runs/20261130T040152Z/all-index-native-evidence/unpacked/w07_evidence/logs/SmallIndexThree.log",
+      "bytes": 2374,
+      "sha256": "af67e2c8038cece3e887eb98f62ac6e53497a55d0fcfc4eaa03a3f096e14de27"
+    },
+    {
+      "path": "research/math-fleet/workers/w10/runs/20261130T040152Z/all-index-native-evidence/unpacked/w07_evidence/logs/SmallIndexTwo.log",
+      "bytes": 670,
+      "sha256": "0bd0a9abd758cc57ad981c17a41b2f8998165e9056a2cc4eae17693b31178810"
+    },
+    {
+      "path": "research/math-fleet/workers/w10/runs/20261130T040152Z/all-index-native-evidence/unpacked/w07_evidence/logs/TruncatedCyclotomicPair.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "research/math-fleet/workers/w10/runs/20261130T040152Z/all-index-native-evidence/unpacked/w07_evidence/logs/WeightedNormalization.log",
+      "bytes": 321,
+      "sha256": "b490489b0c59af5dd018ca3318e8a3ddeb56d54d3f4298c834eee068ee697344"
+    },
+    {
+      "path": "research/math-fleet/workers/w10/runs/20261130T040152Z/all-index-native-evidence/unpacked/w07_evidence/verification.json",
+      "bytes": 33018,
+      "sha256": "c64cedfd8c5f09836d7d9c8b2a6df66efce77f6b3b7190b47b3d9c85b0654e57"
+    },
+    {
+      "path": "research/math-fleet/workers/w10/runs/20261130T040152Z/all-index-native-evidence/unpacked/w07_setup_evidence/bootstrap.log",
+      "bytes": 180,
+      "sha256": "5018255924475df2187711e79cb64dea3acf9d185d55466c46ddbc1c60dbdd71"
+    },
+    {
+      "path": "research/math-fleet/workers/w10/runs/20261130T040152Z/all-index-native-evidence/unpacked/w07_setup_evidence/runtime-validation.log",
+      "bytes": 1492,
+      "sha256": "91d198bf1387aaf8bd245844a94806b63d5400fa71aec35e8cde11bfcf6c8765"
+    },
+    {
+      "path": "research/math-fleet/workers/w10/runs/20261130T040152Z/all-index-native-evidence/unpacked/w07_setup_evidence/source-validation.log",
+      "bytes": 2811,
+      "sha256": "849b442b33f4bf561802033280b4e7575ce16f6aec35c7fc4725e203856c66eb"
+    },
+    {
+      "path": "research/math-fleet/workers/w10/runs/20261130T040152Z/all-index-native-evidence/verify_archive.py",
+      "bytes": 9085,
+      "sha256": "7dcb68ce56b2384cecfd6ffb37c2fa1960b18a7a51f6b59952c8526e46debd89"
+    },
+    {
+      "path": "research/math-fleet/workers/w10/runs/20261130T040152Z/continuation-checkpoint/PUBLICATION_READBACK.json",
+      "bytes": 18226,
+      "sha256": "dda7bd5e8aa03f8fca52b4935a1c6ca7909999e4f9c2f84668a620befe125db7"
+    },
+    {
+      "path": "research/math-fleet/workers/w10/runs/20261130T040152Z/owner-all-index-review/ALL_INDEX_REVIEW.json",
+      "bytes": 19651,
+      "sha256": "a55ef13c6322b6af97b539c2060c98f73799ecc1c5e8b006ada726a084adee82"
+    },
+    {
+      "path": "research/math-fleet/workers/w10/runs/20261130T040152Z/owner-all-index-review/ALL_INDEX_REVIEW.md",
+      "bytes": 7786,
+      "sha256": "2e6dbbeb287ab220e421d7464b4e4e45bca27d9c524cbb9114e08f054a6c0f3c"
+    },
+    {
+      "path": "research/math-fleet/workers/w10/runs/20261130T040152Z/owner-all-index-review/EXPECTED_DECLARATIONS.json",
+      "bytes": 15078,
+      "sha256": "a2122b6748d664daf6e3865f9268baca4874fe831b7badeaf66a65f8922af3e7"
+    },
+    {
+      "path": "research/math-fleet/workers/w10/runs/20261130T040152Z/owner-all-index-review/PUBLICATION_FILES.json",
+      "bytes": 2023,
+      "sha256": "b65b3f2a9fd4b607e0218f905f82b6299536e67eea021fd2dbcb01d557bf743f"
+    },
+    {
+      "path": "research/math-fleet/workers/w10/runs/20261130T040152Z/owner-all-index-review/REPAIR_154CC07.json",
+      "bytes": 3593,
+      "sha256": "8c37d9b29de17c8b24be2d10d8c6acdebe6febd4f9456a938070615bcf7ce5ba"
+    },
+    {
+      "path": "research/math-fleet/workers/w10/runs/20261130T040152Z/owner-all-index-review/REPAIR_F38B060.json",
+      "bytes": 2975,
+      "sha256": "8f0ec732ba6daa29014981913544adf7d52cf3de0a8c926936fcffca7e1d2abe"
+    },
+    {
+      "path": "research/math-fleet/workers/w10/runs/20261130T040152Z/owner-all-index-review/run_46362039687/AxiomAudit.log",
+      "bytes": 21862,
+      "sha256": "0e87b981660fe1f4b82ec4aa0b309f7c5454ed0d68bf9734257b6e2a477937bc"
+    },
+    {
+      "path": "research/math-fleet/workers/w10/runs/20261130T040152Z/owner-all-index-review/run_46362039687/LiteralStatement.lean",
+      "bytes": 1908,
+      "sha256": "c913033fa25d2396fc04528348d4ed86ae546885b39a0201975e8b87459df05d"
+    },
+    {
+      "path": "research/math-fleet/workers/w10/runs/20261130T040152Z/owner-all-index-review/run_46362039687/OBSERVATION.json",
+      "bytes": 1791,
+      "sha256": "ad9a775aa5f831cc52cc87a6650e5b3cc0fde673fd28580f1a5667ae5c2cb77b"
+    },
+    {
+      "path": "research/math-fleet/workers/w10/runs/20261130T040152Z/owner-all-index-review/run_46362039687/SOURCE_BINDINGS.json",
+      "bytes": 23436,
+      "sha256": "649deaa3d3336ab9e9caf50e8b66adaeeb42888c36b544e2d9dbeb0b2b94f30d"
+    },
+    {
+      "path": "research/math-fleet/workers/w10/runs/20261130T040152Z/owner-all-index-review/run_46362039687/verification.json",
+      "bytes": 33018,
+      "sha256": "c64cedfd8c5f09836d7d9c8b2a6df66efce77f6b3b7190b47b3d9c85b0654e57"
+    },
+    {
+      "path": "research/math-fleet/workers/w10/runs/20261130T040152Z/partition-stage-review/BASELINE_CONTINUITY.json",
+      "bytes": 3987,
+      "sha256": "7cf93da7a7bde667883ed2886c116b7123b2c1a50b46c390c4b6b0e3be677cee"
+    },
+    {
+      "path": "research/math-fleet/workers/w10/runs/20261130T040152Z/partition-stage-review/CANDIDATE_SOURCE_INDEX.json",
+      "bytes": 2699,
+      "sha256": "62830d071acc9a738d98a2e667eecc820e304b57aef36436edd1cadf2283dd5e"
+    },
+    {
+      "path": "research/math-fleet/workers/w10/runs/20261130T040152Z/partition-stage-review/CI_OBSERVATION.json",
+      "bytes": 594,
+      "sha256": "a2a422a78990d9d7070bed78782cdb0ff6dc67d621ba8b31d107ba96d2676b64"
+    },
+    {
+      "path": "research/math-fleet/workers/w10/runs/20261130T040152Z/partition-stage-review/ENDPOINT_ARITHMETIC.json",
+      "bytes": 2056,
+      "sha256": "c2a267c77011510473232edcd33921b6ba8027db2115dccebe8ae388056dff3a"
+    },
+    {
+      "path": "research/math-fleet/workers/w10/runs/20261130T040152Z/partition-stage-review/ENDPOINT_REPAIR_COMPARISON.json",
+      "bytes": 2188,
+      "sha256": "85ab6c30fcd33c7a74b25b7ef1fce6e037031313c9ead9058946ccfe60c03728"
+    },
+    {
+      "path": "research/math-fleet/workers/w10/runs/20261130T040152Z/partition-stage-review/FINAL_AXIOM_AUDIT.log",
+      "bytes": 16879,
+      "sha256": "d97c14af14c73e9db754b24af0a799f8ded24b89ee5433eaf811f1decb23daf7"
+    },
+    {
+      "path": "research/math-fleet/workers/w10/runs/20261130T040152Z/partition-stage-review/FINAL_CI_OBSERVATION.json",
+      "bytes": 626,
+      "sha256": "bf0b543c75f83e415ae29f39d3d31117c7b9d2238be28ae7cf5fde64d82d1c0f"
+    },
+    {
+      "path": "research/math-fleet/workers/w10/runs/20261130T040152Z/partition-stage-review/FINAL_VERIFICATION.json",
+      "bytes": 25995,
+      "sha256": "8898ff8e607398681e00fe247ca72ac8b4ab682d0f91d9663c94048c250736d5"
+    },
+    {
+      "path": "research/math-fleet/workers/w10/runs/20261130T040152Z/partition-stage-review/INITIAL_DIAGNOSTIC.txt",
+      "bytes": 477,
+      "sha256": "2b6b6cbace9fc6ac3dcfcb6951ffaada4d7710c3bb6d055db69a261c3a5d60d5"
+    },
+    {
+      "path": "research/math-fleet/workers/w10/runs/20261130T040152Z/partition-stage-review/PARTITION_REVIEW.json",
+      "bytes": 23406,
+      "sha256": "ad848a48a17f7792dbca68421b0c0004b62937374dfcde63c420f93240de8e15"
+    },
+    {
+      "path": "research/math-fleet/workers/w10/runs/20261130T040152Z/partition-stage-review/PARTITION_REVIEW.md",
+      "bytes": 10566,
+      "sha256": "bbc650131a97b0a328b8cdafe0d3468a0a2d146e167d611abd47e11448abd270"
+    },
+    {
+      "path": "research/math-fleet/workers/w10/runs/20261130T040152Z/partition-stage-review/REPAIR_COMPARISON.json",
+      "bytes": 1463,
+      "sha256": "f6c4ff10bc040cf595c3c48023a239600a77200128ea8a807d841e30589eb927"
+    },
+    {
+      "path": "research/math-fleet/workers/w10/runs/20261130T040152Z/partition-stage-review/SECOND_DIAGNOSTIC.txt",
+      "bytes": 3053,
+      "sha256": "5d311fc715247efe577c3d45d953a01a0f1cf9815de712527a9be267bf43c4da"
+    },
+    {
+      "path": "research/math-fleet/workers/w10/runs/20261130T040152Z/partition-stage-review/SECOND_VERIFICATION.json",
+      "bytes": 6681,
+      "sha256": "42c75e077fd93648914919f887e70fc4553a5eded3cd4c0b1b192cb8e1c913c3"
+    },
+    {
+      "path": "research/math-fleet/workers/w10/runs/20261130T040152Z/partition-stage-review/SOURCE_INDEX.json",
+      "bytes": 2487,
+      "sha256": "5585acbdde5b806bdd17c8558e656bb20a36d12d84b17685499e8521e62f4039"
+    },
+    {
+      "path": "research/math-fleet/workers/w10/runs/20261130T040152Z/partition-stage-review/SOURCE_INDEX_D0827B0.json",
+      "bytes": 2409,
+      "sha256": "b09c5c736297844c35733c0910fa0cf1684cf69f9672399363b86df3314e6f4b"
+    }
+  ],
+  "review_operations": "Read-only inspection and independent artifact consistency checks. No GitHub or CONTROL mutation, source repair, additional native proof run, or modification of the frozen payload."
+}

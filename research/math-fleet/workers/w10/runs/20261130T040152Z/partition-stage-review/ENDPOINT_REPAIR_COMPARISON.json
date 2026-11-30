@@ -1,0 +1,19 @@
+{
+  "base": "fa72b48cb0952efd84735743f7e7c5915cbb94bc",
+  "head": "e58d580d4b9968762a997f25470607a1a381349c",
+  "total_commits": 1,
+  "verification_file_changes": [
+    {
+      "path": "research/math-fleet/workers/w07/verification/SmallIndexThree.lean",
+      "git_blob": "7fb827068e7b0216772660841ecba3479ac649b6",
+      "patch": "@@ -71,7 +71,7 @@ theorem cyclotomicPair_three_table {q : \u2115} (hq : q.Prime) (h3q : 3 < q) :\n     cyclotomicPair 3 q 1 = 1 \u2227 cyclotomicPair 3 q 2 = -1 \u2227\n       cyclotomicPair 3 q 3 = 1 \u2227 cyclotomicPair 3 q 6 = -1 \u2227\n       cyclotomicPair 3 q 9 = 0 \u2227 cyclotomicPair 3 q 18 = 0 := by\n-  have hM : 3 * primorial 3 = 18 := by norm_num\n+  have hM : 3 * primorial 3 = 18 := by decide\n   have hq18 : \u00ac q \u2223 18 := by\n     have h := large_prime_not_dvd_scaledIndex (by decide : 0 < (3 : \u2115)) hq h3q\n     rw [hM] at h\n@@ -178,7 +178,7 @@ theorem scaledCyclotomic_three {q : \u2115} (hq : q.Prime) (h3q : 3 < q) :\n   have hdiv : (18 : \u2115).divisors = {1, 2, 3, 6, 9, 18} := by decide\n   have hN : weightedNumerator 18 (cyclotomicPair 3 q) = (12 : \u2124) := by\n     norm_num [weightedNumerator, hdiv, h1, h2, h3, h6, h9, h18]\n-  have hM : 3 * primorial 3 = 18 := by norm_num\n+  have hM : 3 * primorial 3 = 18 := by decide\n   have htwice := two_mul_scaledCyclotomic 3 q\n   rw [hM, hN] at htwice\n   norm_num at htwice"
+    },
+    {
+      "path": "research/math-fleet/workers/w07/verification/verification_manifest.json",
+      "git_blob": "41c5460ab0366eb5fee7787110ea3cad36776711",
+      "patch": "@@ -384,7 +384,7 @@\n     {\n       \"module\": \"SmallIndexThree\",\n       \"file\": \"SmallIndexThree.lean\",\n-      \"sha256\": \"3c1c7103116170a6306e277faffca5d8e111870a5497aaf75c196b0adf2f5354\",\n+      \"sha256\": \"7fc6472b397cac07c8f3f31c38c5ba84814bd8fda35d8cc1354c54be1207e933\",\n       \"targets\": [\n         \"OMA.Research.A086811.cyclotomic_prime_coeff_three\",\n         \"OMA.Research.A086811.cyclotomic_nine_int\","
+    }
+  ],
+  "all_eight_theorem_signatures_unchanged": true,
+  "only_proof_change": "Two identical closed primorial equalities use ordinary decide instead of norm_num."
+}

@@ -1,0 +1,133 @@
+{
+  "repository": "tharunekam/open-math-agents",
+  "source_commit": "154cc07acfd97da6c42f3e215ccd9e7ce88f49b7",
+  "status": "source_inventory_checked_not_native_verdict",
+  "source_modules": 28,
+  "selected_named_declarations": 198,
+  "independent_inventory_sha256": "a2122b6748d664daf6e3865f9268baca4874fe831b7badeaf66a65f8922af3e7",
+  "expected_targets_sha256": "037192df161fcb8401531f449c0450b303f80f4c899c5cf7df34650913b6093a",
+  "imports": {
+    "ParityPairing.lean": [
+      "Mathlib"
+    ],
+    "PartitionAlgebra.lean": [
+      "ParityPairing"
+    ],
+    "WeightedNormalization.lean": [
+      "ParityPairing"
+    ],
+    "CyclotomicBridge.lean": [
+      "WeightedNormalization"
+    ],
+    "DeclarationGuards.lean": [
+      "PartitionAlgebra",
+      "WeightedNormalization",
+      "CyclotomicBridge"
+    ],
+    "FiniteInvolution.lean": [
+      "PartitionAlgebra"
+    ],
+    "OddWeightSlice.lean": [
+      "CyclotomicBridge"
+    ],
+    "OddPrimeSupply.lean": [
+      "Mathlib"
+    ],
+    "ExtensionGuards.lean": [
+      "DeclarationGuards",
+      "FiniteInvolution",
+      "OddWeightSlice",
+      "OddPrimeSupply"
+    ],
+    "PrimeAvoidance.lean": [
+      "OddPrimeSupply"
+    ],
+    "PrimorialArithmetic.lean": [
+      "Mathlib"
+    ],
+    "TruncatedCyclotomicPair.lean": [
+      "Mathlib"
+    ],
+    "DivisorPairing.lean": [
+      "Mathlib"
+    ],
+    "CyclotomicNumerator.lean": [
+      "ParityPairing",
+      "TruncatedCyclotomicPair",
+      "DivisorPairing"
+    ],
+    "SmallIndexTwo.lean": [
+      "CyclotomicBridge",
+      "TruncatedCyclotomicPair"
+    ],
+    "EvenIntegrality.lean": [
+      "CyclotomicBridge",
+      "CyclotomicNumerator",
+      "PrimorialArithmetic",
+      "SmallIndexTwo"
+    ],
+    "EvenGuards.lean": [
+      "ExtensionGuards",
+      "PrimeAvoidance",
+      "PrimorialArithmetic",
+      "TruncatedCyclotomicPair",
+      "DivisorPairing",
+      "CyclotomicNumerator",
+      "SmallIndexTwo",
+      "EvenIntegrality"
+    ],
+    "FinitePartitionExpansion.lean": [
+      "PartitionAlgebra"
+    ],
+    "PrimeSupportToggle.lean": [
+      "FiniteInvolution",
+      "OddWeightSlice",
+      "PrimeAvoidance",
+      "DivisorPairing"
+    ],
+    "EulerPartitionParity.lean": [
+      "FinitePartitionExpansion",
+      "PrimeSupportToggle"
+    ],
+    "SmallIndexThree.lean": [
+      "CyclotomicBridge",
+      "TruncatedCyclotomicPair",
+      "PrimorialArithmetic"
+    ],
+    "PartitionGuards.lean": [
+      "EvenGuards",
+      "FinitePartitionExpansion",
+      "PrimeSupportToggle",
+      "EulerPartitionParity",
+      "SmallIndexThree"
+    ],
+    "SeriesPrefix.lean": [
+      "TruncatedCyclotomicPair"
+    ],
+    "NormalizedCyclotomicUnits.lean": [
+      "SeriesPrefix"
+    ],
+    "SeriesEulerFactor.lean": [
+      "SeriesPrefix",
+      "FinitePartitionExpansion"
+    ],
+    "CyclotomicPartitionBridge.lean": [
+      "NormalizedCyclotomicUnits",
+      "SeriesEulerFactor",
+      "PrimeSupportToggle",
+      "CyclotomicBridge"
+    ],
+    "AllIndexIntegrality.lean": [
+      "CyclotomicPartitionBridge",
+      "EulerPartitionParity",
+      "EvenIntegrality",
+      "SmallIndexThree"
+    ],
+    "AllIndexGuards.lean": [
+      "PartitionGuards",
+      "AllIndexIntegrality"
+    ]
+  },
+  "import_policy": "Only exact same-fork local modules and public Mathlib; no imports from another project repository.",
+  "forbidden_proof_tokens_absent": true
+}

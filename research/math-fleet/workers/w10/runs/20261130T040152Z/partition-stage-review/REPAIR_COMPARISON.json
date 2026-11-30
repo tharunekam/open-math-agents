@@ -1,0 +1,17 @@
+{
+  "base": "c67c5fbc87b087ff08bea6bb4641153636297f2d",
+  "head": "d0827b0d3e59b28e98a31c5b8f4caff438c43ebf",
+  "total_commits": 1,
+  "verification_file_changes": [
+    {
+      "path": "research/math-fleet/workers/w07/verification/FinitePartitionExpansion.lean",
+      "git_blob": "5b8d465a53001826c799bbfc7dec17b6d54249c2",
+      "patch": "@@ -121,7 +121,7 @@ theorem finiteEulerProduct_coeff (n : \u2115) (\u03bd : Fin n \u2192 \u2124) :\n             \u220f i : Fin n, factorCoeff (\u03bd i) (m i).val else 0 := by\n       apply Finset.sum_congr rfl\n       intro m hm\n-      rw [finite_prod_monomial, Polynomial.coeff_monomial_apply]\n+      rw [finite_prod_monomial, Polynomial.coeff_monomial]\n       rfl\n     _ = \u2211 m \u2208 partitionVectors n,\n         \u220f i : Fin n, factorCoeff (\u03bd i) (m i).val := by"
+    },
+    {
+      "path": "research/math-fleet/workers/w07/verification/verification_manifest.json",
+      "git_blob": "2ed59cb5519e0339d1511946bba1ce398d902323",
+      "patch": "@@ -331,7 +331,7 @@\n     {\n       \"module\": \"FinitePartitionExpansion\",\n       \"file\": \"FinitePartitionExpansion.lean\",\n-      \"sha256\": \"63d57500e30802c728b818e3adc7ec83c9f5b1a0ccbe23d208060c8b56379481\",\n+      \"sha256\": \"0314cc3d432959c25921ad4b353e9e5a724ae2cacfeb8e51fbc64c5538b6ef2f\",\n       \"targets\": [\n         \"OMA.Research.A086811.MultiplicityVector\",\n         \"OMA.Research.A086811.multiplicityWeight\","
+    }
+  ]
+}

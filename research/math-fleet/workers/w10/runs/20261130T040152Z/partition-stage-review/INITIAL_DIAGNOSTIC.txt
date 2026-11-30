@@ -1,0 +1,10 @@
+W07 EVIDENCE logs/FinitePartitionExpansion.log
+FinitePartitionExpansion.lean:124:32: error(lean.unknownIdentifier): Unknown constant `Polynomial.coeff_monomial_apply`
+FinitePartitionExpansion.lean:121:63: error: unsolved goals
+n : ℕ
+ν : Fin n → ℤ
+m : MultiplicityVector n
+hm : m ∈ Finset.univ
+⊢ ((monomial (∑ i, (↑i + 1) * ↑(m i))) (∏ i, factorCoeff (ν i) ↑(m i))).coeff n =
+    if multiplicityWeight m = n then ∏ i, factorCoeff (ν i) ↑(m i) else 0
+
