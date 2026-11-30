@@ -1,0 +1,49 @@
+{
+  "status": "independent_source_and_full_guard_review_passed_actual_compilation_pending",
+  "source": {
+    "filename": "TriangleFreeCompressionAppend.lean",
+    "bytes": 1705,
+    "sha256": "e16984fd957a9ca4409c81e3545bc69f1d1d5ef67206a9813706d8297792c56f",
+    "git_blob": "250d07027131be64b611a95690145b191e7d9cbb"
+  },
+  "guards": {
+    "filename": "TriangleFreeCompressionGuardsAppend.lean",
+    "bytes": 1217,
+    "sha256": "ebffc06aef3fed03464e87ae2f016ce58368028bc2dbe1ac8170ec18ee2acae6",
+    "git_blob": "857a604c168a636f4dbc45509006c7d355f77130"
+  },
+  "theorem_guard_pairs": 2,
+  "theorems": [
+    "injective_of_adj_or_three_edges",
+    "card_le_triangle_free_target_of_adj_or_three_edges"
+  ],
+  "mathematical_checks": [
+    "Assume f(u)=f(v) with u distinct from v. A source edge maps to a target loop, contradicted by SimpleGraph.ne_of_adj.",
+    "Otherwise u-x-y-v is a three-edge walk. Its image gives target edges f(u)-f(x), f(x)-f(y), and f(y)-f(u). Target simplicity forces three distinct image vertices, and is3Clique_triple_iff produces the forbidden triangle.",
+    "The local rewrite of f(u) to f(v) has the correct equality orientation, and the tuple supplied to is3Clique_triple_iff is the three required ordered adjacencies.",
+    "The finite cardinal corollary applies the established injectivity directly with Fintype.card_le_of_injective."
+  ],
+  "scope_checks": {
+    "arbitrary_source_and_target_universes": true,
+    "source_need_not_be_triangle_free": true,
+    "source_need_not_be_finite_in_injectivity_theorem": true,
+    "target_need_not_be_finite_in_injectivity_theorem": true,
+    "no_surjectivity_or_embedding_premise": true,
+    "only_adjacency_preservation_required": true,
+    "walk_internal_vertices_need_no_distinctness_premise": true,
+    "finite_cardinality_guard_has_exactly_both_fintype_instances": true,
+    "empty_types_allowed": true,
+    "guards_expand_full_path_and_map_conditions": true,
+    "guards_reference_root_source_theorems": true,
+    "no_weakened_or_added_guard_premise": true
+  },
+  "api_checks": [
+    "SimpleGraph.is3Clique_triple_iff is used in the same three-adjacency orientation already accepted repeatedly in ColorCoverDensity.lean.",
+    "Fintype.card_le_of_injective f hf matches independently inspected pinned Fintype/Card primary source blob882bcfa5829eca220faf26d0bee76bf2f055558f."
+  ],
+  "source_changes_requested": [],
+  "actual_kernel_acceptance_claimed": false,
+  "accepted_helper_count_unchanged_by_review": 54,
+  "specific_finite_graph_compression_certificate_lean_verified": false,
+  "R2_H2_solved": false
+}

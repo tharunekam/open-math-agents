@@ -1,0 +1,52 @@
+{
+  "status": "pass_independent_source_and_full_guard_review_precompilation",
+  "source": {
+    "filename": "IndependentCoverCertificateAppend.lean",
+    "bytes": 3607,
+    "sha256": "9839d302250bfe855820081108d91bd56fbc7ecd15fe0768703cde5d6d3f703b",
+    "git_blob": "acdc82239ecba4936eeef2e0de5a8040d9a61001"
+  },
+  "guards": {
+    "filename": "IndependentCoverCertificateGuardsAppend.lean",
+    "bytes": 2558,
+    "sha256": "858f96dbd98c4c8ed2759135e5ed694604a23eeb1c04c6324349630746995bbf",
+    "git_blob": "33827676809d93b17849fb8891c57de017bbbaba"
+  },
+  "theorems": [
+    "card_le_cover_of_exclusive_requirements",
+    "card_le_tau_of_exclusive_requirements"
+  ],
+  "proof_review": [
+    "An actual hcover witness is chosen for each proper-coloring/apex requirement.",
+    "If two requirements choose the same member, hcomplete contains that independent member in one supplied container. Both hit predicates transfer to that same container.",
+    "Container exclusivity forces equality of the requirement indices, so the pick function is injective.",
+    "Fintype.card_le_of_injective yields the finite cardinal inequality. Its pinned argument order matches the source call.",
+    "The tau corollary explicitly supplies an actual attained independent family indexed by Fin(tau G q); it does not assume attainment for an empty infimum set.",
+    "The equality rewrite pick p = pick r is used in the correct direction to transport second-row membership into the first chosen member."
+  ],
+  "guard_review": [
+    "Full cover, proper-coloring, apex, completeness and exclusivity quantifiers are exposed.",
+    "All root-qualified types, graph predicates, source theorem references and the previously checked tau definition are bound correctly.",
+    "Arbitrary V and container index L, with no finiteness instances, are preserved. Only cover J and requirement K need Fintype; the tau case synthesizes Fin(tau) finiteness.",
+    "Palette q=0 is retained; explicit apex functions then force the requirement index empty when needed.",
+    "Container sets M_l are not required to be independent. Completeness and exclusivity are the exact assumptions used.",
+    "No source assumption has been omitted or an extra guard premise introduced."
+  ],
+  "pinned_api": {
+    "mathlib_commit": "0df444a360eaa60ab8c11dca51a86af692955474",
+    "path": "Mathlib/Data/Fintype/Card.lean",
+    "git_blob": "882bcfa5829eca220faf26d0bee76bf2f055558f",
+    "theorem": "Fintype.card_le_of_injective (f) (hf)",
+    "checked_from_already_retrieved_primary_source": true
+  },
+  "new_imports": [],
+  "mathematical_defect_found": false,
+  "actual_kernel_verification_performed": false,
+  "actual_compilation_status": "pending",
+  "new_pairs_accepted_by_this_review": 0,
+  "pending_pairs": 2,
+  "expected_actual_axiom_reports": 4,
+  "specific_finite_certificate_values_formalized": false,
+  "R2_H2_solved": false,
+  "remote_mutations": 0
+}

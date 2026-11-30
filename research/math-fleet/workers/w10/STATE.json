@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "worker_id": "w10",
-  "updated_at": "2026-11-30T09:57:51Z",
+  "updated_at": "2026-11-30T10:03:52Z",
   "status": "active_color_cover_construction_research",
   "active_run": {
     "run_id": "w10-color-cover-recurrence-20261130T0711Z",
@@ -1454,12 +1454,42 @@
       "source_path": "research/math-fleet/workers/w10/runs/20261130T0711Z-color-cover/ColorCoverThreeRepair.lean",
       "guard_path": "research/math-fleet/workers/w10/runs/20261130T0711Z-color-cover/ColorCoverThreeCompleteGuards.lean",
       "guard_commit": "c8f5947c8cbce0d45addec9dbe58fadf1f8f9f96",
-      "status": "exact two-line repair independently reviewed; pending hosted compilation",
+      "status": "independently reviewed repaired inputs and request; actual hosted run queued",
       "new_pairs": 8,
       "total_source_guard_pairs": 62,
       "expected_reports": 16,
       "statements_and_guards_unchanged": true,
       "accepted54_preserved": true,
+      "R2_H2_solved": false,
+      "source_commit": "0e8625fc5d1f0fe4be80de26948726545f212ec8",
+      "request_commit": "66c17400667428c4269fb8fb8cb08c2da2ad1756",
+      "actual_run_id": 46396129722
+    },
+    "certificate_packet": {
+      "identity": {
+        "source": {
+          "bytes": 96731,
+          "sha256": "36b89ebca4e3063dcb5b49f388594004000d81d4690df5575802c04647f47701",
+          "git_blob": "3a654368241386059e87a00160788c2d11a183c1",
+          "theorems": 60
+        },
+        "guard": {
+          "bytes": 44048,
+          "sha256": "28d9968cf9626d407eac6f8d18ff93b259cbc987dd60e41b6280887ee658944a",
+          "git_blob": "06304f92a0fd3717f02a0e8d6e6f1eef1d9159f8",
+          "theorems": 60
+        }
+      },
+      "source_path": "research/math-fleet/workers/w10/runs/20261130T0711Z-color-cover/ColorCoverCertificates.lean",
+      "guard_path": "research/math-fleet/workers/w10/runs/20261130T0711Z-color-cover/ColorCoverCertificatesGuards.lean",
+      "new_pairs": 6,
+      "expected_reports": 12,
+      "total_source_guard_pairs": 60,
+      "status": "independently reviewed; not yet compiled",
+      "accepted54_exact_prefix_preserved": true,
+      "no_pending_three_color_dependency": true,
+      "scope": "Exclusive and integer-weighted requirement lower bounds on actual covers and attained tau; graph-homomorphism injectivity and cardinal bound from adjacency or three-edge paths.",
+      "finite_certificate_instances_kernel_checked": false,
       "R2_H2_solved": false
     }
   }

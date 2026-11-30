@@ -1,0 +1,65 @@
+{
+  "status": "independent_source_and_full_guard_review_passed_actual_compilation_pending",
+  "source": {
+    "filename": "WeightedCoverCertificateAppend.lean",
+    "bytes": 4444,
+    "sha256": "09964fc70ee225f94b2bfcdf14c6e75d32dd1f9ab07f358271fe5880619cbea5",
+    "git_blob": "b992a86be0f60029de92cf996c7258f115dafae6"
+  },
+  "guards": {
+    "filename": "WeightedCoverCertificateGuardsAppend.lean",
+    "bytes": 2701,
+    "sha256": "a05abb635a5711b756f8d88b6a7a832308f70c2b8f914de4a8fb60c2eac427a2",
+    "git_blob": "e1130e754648eb3a32dd65dcb60c9cf77d9a755f"
+  },
+  "theorem_guard_pairs": 2,
+  "theorems": [
+    "weight_sum_le_cover_mul_capacity",
+    "weight_sum_le_tau_mul_capacity"
+  ],
+  "mathematical_checks": [
+    "Every requirement is an actual proper Fin(q) coloring and an actual apex color. The universal actual-cover premise supplies a member pick(p) meeting it.",
+    "For each family member j, its independence and the complete-container premise give a container M(l) containing the entire member.",
+    "Every requirement in the pick fiber over j is met by M(l), so hsupport puts that fiber in A(l). The support may overapproximate actual eligibility.",
+    "Nonnegative natural weights make the fiber sum no larger than the support sum, which hcapacity bounds by capacity.",
+    "The finite pick fibers partition all requirements. Summing their bounds gives total weight at most card(J)*capacity.",
+    "The tau corollary explicitly supplies an actual independent family indexed by Fin(tau G q) and the complete cover premise; no minimum-attainment theorem is silently assumed."
+  ],
+  "scope_checks": {
+    "arbitrary_vertex_universe": true,
+    "arbitrary_container_universe": true,
+    "no_finite_vertex_or_container_premise": true,
+    "only_J_and_K_fintype_required": true,
+    "no_independence_assumption_on_containers": true,
+    "no_triangle_free_or_exact_chromatic_premise": true,
+    "q_zero_preserved": true,
+    "zero_weights_preserved": true,
+    "capacity_zero_preserved": true,
+    "no_float_or_division_used": true,
+    "duplicate_requirements_permitted": true,
+    "guards_expose_full_cover_and_eligibility_quantifiers": true,
+    "guards_preserve_all_source_premises": true,
+    "source_theorem_and_tau_references_root_qualified_in_guards": true,
+    "argument_order_matches_source_exactly": true
+  },
+  "pinned_primary_api_checks": [
+    {
+      "commit": "0df444a360eaa60ab8c11dca51a86af692955474",
+      "path": "Mathlib/Algebra/BigOperators/Group/Finset/Basic.lean",
+      "blob": "b7faa997208659115d93cbefa5faca923d861a09",
+      "declaration": "Finset.sum_fiberwise_of_maps_to",
+      "check": "Inspected the primary-source multiplicative declaration and its to_additive translation supplied by the source author. Named s,t,g and explicit maps-to proof then weight match the lemma; its orientation is sum of fibers = total."
+    },
+    {
+      "commit": "0df444a360eaa60ab8c11dca51a86af692955474",
+      "path": "Mathlib/Algebra/Order/BigOperators/Group/Finset.lean",
+      "blob": "3745e5cb7ff4b16ad6532357837698f4bf54c4a8",
+      "declaration": "Finset.sum_le_sum_of_subset_of_nonneg",
+      "check": "Inspected the primary-source multiplicative declaration and named to_additive translation supplied by the source author. The subset argument and three-binder nonnegativity function have the exact required types."
+    }
+  ],
+  "source_changes_requested": [],
+  "actual_kernel_acceptance_claimed": false,
+  "accepted_helper_count_unchanged_by_review": 54,
+  "R2_H2_solved": false
+}
