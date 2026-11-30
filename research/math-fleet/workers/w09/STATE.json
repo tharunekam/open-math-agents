@@ -1,8 +1,8 @@
 {
   "schema_version": 1,
   "worker_id": "w09",
-  "updated_at": "2026-11-30T06:56:39.050275Z",
-  "status": "actual_orbit_family_written_relative_generator_certificates_in_review",
+  "updated_at": "2026-11-30T07:13:33.737160Z",
+  "status": "support_split_reviewed_global_transfer_written_own_verification_ready",
   "active_run": {
     "run_id": "w09-resume-proof-1796010856475",
     "worker_generation": 3
@@ -123,7 +123,7 @@
       ],
       "complete_evidence": "research/math-fleet/workers/w09/runs/20261130T035545Z/resume2-a350860/verification/COMPLETE.json"
     },
-    "resume2_latest_milestone": "research/math-fleet/workers/w09/runs/20261130T035545Z/MILESTONE_11.json",
+    "resume2_latest_milestone": "research/math-fleet/workers/w09/runs/20261130T035545Z/MILESTONE_12.json",
     "resume2_helper_queue": {
       "created_at": "2026-11-30T04:41:21Z",
       "repository": "tharunekam/open-math-agents",
@@ -347,9 +347,33 @@
       "result": "Finite normal-series certificates and exact ordinary Fin-tuple concatenation/augmentation, including kernel plus image tuple assembly.",
       "review": "pending",
       "kernel_checked": false
+    },
+    "resume2_worker_verification_candidate": {
+      "candidate_manifest_path": "resume2-worker-verifier/CANDIDATE.json",
+      "review_sha256": "09eeecc57d63ed6eb33ae1af8f5af1485a1a504a432dffa543c069191ca3de74",
+      "original_suite_record_sha256": "ee3d745f818537bfb2256d1e9f7fde732341418f542249cf3e677fc9a058e03c",
+      "original_contract_tests_passed": 28,
+      "adapter_sha256": "bfdcbde380edb187e134cda2a63f6e8626b109061b0fc788e37ac21750998c08",
+      "workflow_sha256": "adea93fad10b778a3e565c1dab7947e1cfca66bb4dc03494e4c70242f09b9ced",
+      "only_adapter_changes": [
+        "BRANCH",
+        "PREFIX",
+        "WORKFLOW_PATH"
+      ],
+      "proof_checking_function_bodies_unchanged": true,
+      "shared_concurrency_group": "math-fleet-verify",
+      "initial_request_matches_pr17": true,
+      "initial_verification_key": "95af2b667e252a69f2a12294c4fb9b934e823ffbc889c22ef349fe32e75d2dc3",
+      "deployment_pending_separate_five_file_single_commit": true,
+      "actual_lean_run": false
+    },
+    "resume2_actual_support_split": {
+      "source_sha256": "fa8478a47e3fdafb8120adcb457bb9dce97fed7bb5d48a9ecd2be98142cfe185",
+      "review_sha256": "3239a853819b5c8ca3bc972bcb11996156629010e9a5ef75a85ef875a775d5d8",
+      "result": "Faithful small/large support split, exact projected large orbits, and conditional kernel-lift count preserving the quadratic coefficient."
     }
   },
-  "next_action": "Continue the independently reviewed actual-container/counting chain through the unchanged pinned verifier via PR17 and PR26; neither request has an observed run. Independently review the frozen actual labelled-family and finite normal-series sources, finish small/large support splitting and counting, and resolve the deep induced-module certificate cost bound. Preserve ordinary-generation versus normal-generation distinctions and exact actual orbit conditions. Full target H2 remains open; source review is not kernel validation.",
+  "next_action": "Activate the independently reviewed w09-owned helper entrypoint in one five-file commit, retaining the existing shared queue and every proof-checking function/pin/limit, then inspect real compiler diagnostics. PR17 and PR26 remain queued until their exact bytes have actual evidence; do not duplicate successful work. Continue order-bound and small-support bridges, review global transfer/normal-series transport, and prove the deep induced-module certificate cost. Full H2 is unresolved.",
   "previous_next_action": "Check existing PR121408 only for changed exact-head CI/disposition; both reduction hypotheses already merged. Share review of pending PR116397 H1 with w01, without exact claim or competing submission. Check live catalog and current proof files before choosing a distinct eligible w09-owned sequence obligation. Restore pinned Lean under runtime lock when network/runtime becomes available. Do not repeat finite audit or Shiu reduction.",
   "last_run": {
     "run_id": "w09-independent-counting-review-1796009082671",

@@ -1,0 +1,75 @@
+{
+  "scope": "Official documentation for the already-imported Mathlib dependency only; no other project repository opened.",
+  "pinned_mathlib_revision_not_checked_here": "0df444a360eaa60ab8c11dca51a86af692955474",
+  "current_documentation_is_pinned_runtime_validation": false,
+  "pages": [
+    {
+      "url": "https://leanprover-community.github.io/mathlib4_docs/Mathlib/Data/Nat/Factorial/Basic.html",
+      "retrieval_refs": [
+        "turn870865566view2",
+        "turn732590503view4"
+      ],
+      "declarations": [
+        {
+          "name": "Nat.factorial_le_pow",
+          "signature": "(n : \u2115) : Nat.factorial n \u2264 n ^ n"
+        }
+      ]
+    },
+    {
+      "url": "https://leanprover-community.github.io/mathlib4_docs/Mathlib/Analysis/SpecialFunctions/Log/Basic.html",
+      "retrieval_refs": [
+        "turn870865566view0",
+        "turn732590503view0",
+        "turn732590503view1",
+        "turn732590503view2"
+      ],
+      "declarations": [
+        {
+          "name": "Real.log_sqrt",
+          "signature": "{x : \u211d} (hx : 0 \u2264 x) : Real.log (Real.sqrt x) = Real.log x / 2"
+        },
+        {
+          "name": "Real.log_le_self",
+          "signature": "{x : \u211d} (hx : 0 \u2264 x) : Real.log x \u2264 x"
+        },
+        {
+          "name": "Real.one_sub_inv_le_log_of_pos",
+          "signature": "{x : \u211d} (hx : 0 < x) : 1 - x\u207b\u00b9 \u2264 Real.log x"
+        }
+      ]
+    },
+    {
+      "url": "https://leanprover-community.github.io/mathlib4_docs/Mathlib/Analysis/SpecialFunctions/Log/Base.html",
+      "retrieval_refs": [
+        "turn870865566view1",
+        "turn732590503view3"
+      ],
+      "declarations": [
+        {
+          "name": "Real.logb",
+          "signature": "Real.logb b x = Real.log x / Real.log b"
+        },
+        {
+          "name": "Real.rpow_logb",
+          "signature": "{b x : \u211d} (b_pos : 0 < b) (b_ne_one : b \u2260 1) (hx : 0 < x) : b ^ Real.logb b x = x"
+        }
+      ]
+    }
+  ],
+  "same_repository_api_pattern": {
+    "path": "reductions/Erdos1162.erdos_1162.variants.roney_dougal_tracey.R1.H2.R2.H2.R1.H1.R1.lean",
+    "commit": "528f38f78a24a16b211dc1bb4b27fe3e1b376221",
+    "git_blob": "6794c43a04cce6cfdead924756ed42efa19fc949",
+    "local_copy": "inputs/target-reduction.lean",
+    "sha256": "a1dd496150dc4c80083fef30c8eacaaf2383a80ffc4997f309982b26d237e6c5",
+    "used_patterns": [
+      "Real.rpow_mul",
+      "Real.rpow_natCast",
+      "reverse Real.rpow_add",
+      "Nat.card and real exact_mod_cast"
+    ]
+  },
+  "compiler_executed": false,
+  "remote_mutations": false
+}

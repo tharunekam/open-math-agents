@@ -2,7 +2,7 @@
 
 ## Outcome and status
 
-`NormalSeriesTupleCertificate.lean` is a complete source candidate with 20 public proof bodies: the two previously reviewed one-layer lemmas, preserved byte for byte, and 18 new lemmas. It is not compiled or kernel-accepted. Independent review is pending. No existing helper, request, target, or remote branch was changed.
+`NormalSeriesTupleCertificate.lean` is a complete source candidate with 20 public proof bodies: the two previously reviewed one-layer lemmas, preserved byte for byte, and 18 new lemmas. It is not compiled or kernel-accepted. Root independent mathematical and source review passed without corrections; its exact report is bound in MANIFEST.json. This review does not establish compilation or kernel acceptance. No existing helper, request, target, or remote branch was changed.
 
 The bundle is exactly the frozen `AbelianLayerAugmentation.lean` followed by `NormalSeriesTupleCertificate.inc`. There is one `import Mathlib` and one copy of the reviewed base. `SOURCE_PREFLIGHT.json` binds the exact bytes and records the unchanged helper adapter's lexical policy check. This does not verify elaboration or axioms.
 

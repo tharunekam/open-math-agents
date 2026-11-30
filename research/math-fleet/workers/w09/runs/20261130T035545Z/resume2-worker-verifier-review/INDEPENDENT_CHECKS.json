@@ -1,0 +1,296 @@
+{
+  "scope": "Independent local exact-byte and relocation review; no network/deployment/Lean invocation",
+  "candidate_sha256": "64d5cb9460866cd14ee6c0fb1461983481558fc1daa082cf9e44bb215c4288c0",
+  "adapter_sha256": "bfdcbde380edb187e134cda2a63f6e8626b109061b0fc788e37ac21750998c08",
+  "workflow_sha256": "adea93fad10b778a3e565c1dab7947e1cfca66bb4dc03494e4c70242f09b9ced",
+  "original_adapter_sha256": "e56a51a15f49fe7b4b234144450a0b0733100d151a8c20820f0b756f2af2afcf",
+  "original_workflow_sha256": "1119fcb0d5ad50b13c6bba44db934475b13ef75126750b830930223e2584072f",
+  "changed_top_level_assignments": [
+    {
+      "name": "BRANCH",
+      "old": "refs/heads/research/math-fleet/w10",
+      "new": "refs/heads/research/math-fleet/w09"
+    },
+    {
+      "name": "PREFIX",
+      "old": "research/math-fleet/helper-verifier/",
+      "new": "research/math-fleet/workers/w09/verification/"
+    },
+    {
+      "name": "WORKFLOW_PATH",
+      "old": ".github/workflows/math-fleet-helper.yml",
+      "new": ".github/workflows/math-fleet-helper-w09.yml"
+    }
+  ],
+  "unchanged_function_and_class_count": 33,
+  "workflow_equals_exact_routing_and_display_replacement": true,
+  "tests_only_root_depth_changed": true,
+  "files": [
+    {
+      "path": ".github/workflows/math-fleet-helper-w09.yml",
+      "bytes": 5566,
+      "sha256": "adea93fad10b778a3e565c1dab7947e1cfca66bb4dc03494e4c70242f09b9ced",
+      "git_blob": "e39c6ca63ccb058e1570984796b9c603fa6b09e9"
+    },
+    {
+      "path": "research/math-fleet/workers/w09/verification/request.json",
+      "bytes": 14516,
+      "sha256": "4ac503295b4aa3c91bc66b24b78b1046ff3cb69acd6f55a161ae50a0b6e43999",
+      "git_blob": "fb73be46701d173321e7fa83b2fa36761e69f647"
+    },
+    {
+      "path": "research/math-fleet/workers/w09/verification/runtime-pin-evidence.json",
+      "bytes": 759,
+      "sha256": "02e0420a160f024dd628e494b0e32b1f06ad26bed03041befd4f9ef5a73a311c",
+      "git_blob": "f5b2cec2f3a04393ff785e43eaa08f724849ee2a"
+    },
+    {
+      "path": "research/math-fleet/workers/w09/verification/test_verify.py",
+      "bytes": 17016,
+      "sha256": "d3b0e971f35c1cde6336dcc216e14d63dc3d5caec4e630476e3e88fdb4b25634",
+      "git_blob": "fef790a9914816b6142ce5d97730f7931cc1afc9"
+    },
+    {
+      "path": "research/math-fleet/workers/w09/verification/verify.py",
+      "bytes": 24617,
+      "sha256": "bfdcbde380edb187e134cda2a63f6e8626b109061b0fc788e37ac21750998c08",
+      "git_blob": "a735f79a036c8fedad1062f2e33380ac54c3d100"
+    }
+  ],
+  "request_sha256": "4ac503295b4aa3c91bc66b24b78b1046ff3cb69acd6f55a161ae50a0b6e43999",
+  "verification_key": "95af2b667e252a69f2a12294c4fb9b934e823ffbc889c22ef349fe32e75d2dc3",
+  "request_equals_frozen_56_pair_packet": true,
+  "helpers": [
+    {
+      "id": "bounded-orbit-kernel-lift-counting",
+      "pairs": 12,
+      "assembled_sha256": "ef380d1f0fb4e0362d9253384bf190ff03055f0e7da93c6cfc916f4cda0d90b7",
+      "audit_sha256": "8e058536979604812be01cb113aa935dd50c15f5248fe4ab5ca6c4a6bc6ac0b9",
+      "actual_reports_required": 24,
+      "source": {
+        "commit": "18f3b8c2fa36fcb7fb6352e7424ca46ced77fd11",
+        "path": "research/math-fleet/workers/w09/runs/20261130T035545Z/resume2-counting/KernelLiftCounting.lean",
+        "git_blob": "7ab4100a0e0b0af734ac1375811c711fe1942206",
+        "sha256": "9e98d91b0311de3e3573fc33d8e0f74109069c2f9321257e79bfa64e14148974"
+      },
+      "guard": {
+        "commit": "533b4209d0714ed1e5c212ff5124387b229ccc7b",
+        "path": "research/math-fleet/workers/w09/runs/20261130T035545Z/resume2-helper-request/guards/KernelLiftCounting.guard.lean",
+        "git_blob": "3e48a9aa6d8f3f8f6e69b73193e9bde2b3c5ae49",
+        "sha256": "1f8fb553a0932223530d7adda314214e39944282609b8aec7b210651a2897ee5"
+      }
+    },
+    {
+      "id": "linear-automorphism-subgroup-bound",
+      "pairs": 26,
+      "assembled_sha256": "8099576d7363806d871395f6549a386ae643d64ff931b9451c548896e5ec3b57",
+      "audit_sha256": "d1b68eabc6cdd2b72e3ee6d332b3a88e650e4732f50d642ee22ab003cf1539f3",
+      "actual_reports_required": 52,
+      "source": {
+        "commit": "b7487bb8baef2445763bf9302d3f9f1dc8d76d9e",
+        "path": "research/math-fleet/workers/w09/runs/20261130T035545Z/resume2-linear-cardinality/LinearAutomorphismSubgroupBound.lean",
+        "git_blob": "bef9d396239af4560ca6c085ca30631b12d7ace6",
+        "sha256": "020c981aaca41ce522290a8fbed4e7545e48da0ca4aea1b58e350ad58e9634d9"
+      },
+      "guard": {
+        "commit": "c0b5570db5ac4f97a8dccfe91f78fdde5d47e420",
+        "path": "research/math-fleet/workers/w09/runs/20261130T035545Z/resume2-container-request/guards/LinearAutomorphismSubgroupBound.guard.lean",
+        "git_blob": "ad2af023480d30f2e8513e8ab768a6ba23a48b05",
+        "sha256": "83320a0277f4e9530053357c187724eed3edac8a67a611f5d13df0ae84788950"
+      }
+    },
+    {
+      "id": "factorization-chain-count",
+      "pairs": 13,
+      "assembled_sha256": "78c70d432fc6f8c9075e4a8a556479d276724a7652d2a378a4c9f59fece29adf",
+      "audit_sha256": "527e902667a50850c7bb39c694156ea5295cf86306ebbe68986b3f08d9365176",
+      "actual_reports_required": 26,
+      "source": {
+        "commit": "b7487bb8baef2445763bf9302d3f9f1dc8d76d9e",
+        "path": "research/math-fleet/workers/w09/runs/20261130T035545Z/resume2-counting/FactorizationChainCount.lean",
+        "git_blob": "a74c6c7956698e470de34a2bc403c48897c42c13",
+        "sha256": "a4277d148c8384f2e61b97e1c3dafc0ff329ca730666f3ecbe756e9322f5830f"
+      },
+      "guard": {
+        "commit": "c0b5570db5ac4f97a8dccfe91f78fdde5d47e420",
+        "path": "research/math-fleet/workers/w09/runs/20261130T035545Z/resume2-container-request/guards/FactorizationChainCount.guard.lean",
+        "git_blob": "867e345eb0bd88bd61773a8a8da443d41dba1e90",
+        "sha256": "f53e7fe7c319a1711e3616d7e7182dc4552d8aa8932ba6d402cdd1f0a3bc0c0f"
+      }
+    },
+    {
+      "id": "bounded-orbit-exponent",
+      "pairs": 5,
+      "assembled_sha256": "89a998fefd2ee7101403754ffd23532ccaa7513ba2573e2159313ff82487c3c2",
+      "audit_sha256": "2b12b0743d1cc55213391571187b03712ec3f194be5f03f2173e4df9b81cccdb",
+      "actual_reports_required": 10,
+      "source": {
+        "commit": "b7487bb8baef2445763bf9302d3f9f1dc8d76d9e",
+        "path": "research/math-fleet/workers/w09/runs/20261130T035545Z/resume2-counting/BoundedOrbitExponent.lean",
+        "git_blob": "cbb48dd0011c99fc9f4a65ea8512cfdaaa138f47",
+        "sha256": "13042841c7038cbb93e0c9095e00b519bd7ac0e0360092fda5a036ba40d0dbb9"
+      },
+      "guard": {
+        "commit": "c0b5570db5ac4f97a8dccfe91f78fdde5d47e420",
+        "path": "research/math-fleet/workers/w09/runs/20261130T035545Z/resume2-container-request/guards/BoundedOrbitExponent.guard.lean",
+        "git_blob": "b44c84aa405cc7cf70300712e7384508670794ef",
+        "sha256": "a416410b646136d4305948635b29866bbbda33739df23b2ba86064e4f6fe0115"
+      }
+    }
+  ],
+  "source_guard_bytes": 64294,
+  "declaration_pairs": 56,
+  "unique_actual_report_names": 112,
+  "event_cases": [
+    {
+      "case": "exact_w09",
+      "accepted": true,
+      "expected": true,
+      "reason": null
+    },
+    {
+      "case": "old_w10_both",
+      "accepted": false,
+      "expected": false,
+      "reason": "wrong workflow branch"
+    },
+    {
+      "case": "pull_request",
+      "accepted": false,
+      "expected": false,
+      "reason": "wrong workflow event"
+    },
+    {
+      "case": "manual_dispatch",
+      "accepted": false,
+      "expected": false,
+      "reason": "wrong workflow event"
+    },
+    {
+      "case": "merge_commit",
+      "accepted": false,
+      "expected": false,
+      "reason": "push must contain exactly one nonmerge commit"
+    },
+    {
+      "case": "multi_commit_push",
+      "accepted": false,
+      "expected": false,
+      "reason": "push must contain exactly one nonmerge commit"
+    },
+    {
+      "case": "branch_creation",
+      "accepted": false,
+      "expected": false,
+      "reason": "push must contain exactly one nonmerge commit"
+    },
+    {
+      "case": "forced_push",
+      "accepted": false,
+      "expected": false,
+      "reason": "forced/deleted push refused"
+    },
+    {
+      "case": "deleted_push",
+      "accepted": false,
+      "expected": false,
+      "reason": "forced/deleted push refused"
+    },
+    {
+      "case": "wrong_repository",
+      "accepted": false,
+      "expected": false,
+      "reason": "wrong workflow repository"
+    },
+    {
+      "case": "wrong_after",
+      "accepted": false,
+      "expected": false,
+      "reason": "workflow/event commit mismatch"
+    }
+  ],
+  "changed_path_cases": [
+    {
+      "case": "exact_initial_five",
+      "accepted": true,
+      "run": true,
+      "expected_accept": true,
+      "expected_run": true,
+      "reason": null
+    },
+    {
+      "case": "request_only",
+      "accepted": true,
+      "run": true,
+      "expected_accept": true,
+      "expected_run": true,
+      "reason": null
+    },
+    {
+      "case": "workflow_only",
+      "accepted": true,
+      "run": true,
+      "expected_accept": true,
+      "expected_run": true,
+      "reason": null
+    },
+    {
+      "case": "adapter_only",
+      "accepted": true,
+      "run": true,
+      "expected_accept": true,
+      "expected_run": true,
+      "reason": null
+    },
+    {
+      "case": "readme_only",
+      "accepted": true,
+      "run": false,
+      "expected_accept": true,
+      "expected_run": false,
+      "reason": null
+    },
+    {
+      "case": "test_only",
+      "accepted": true,
+      "run": false,
+      "expected_accept": true,
+      "expected_run": false,
+      "reason": null
+    },
+    {
+      "case": "w10_request",
+      "accepted": false,
+      "run": null,
+      "expected_accept": false,
+      "expected_run": null,
+      "reason": "request commit changes unrelated paths"
+    },
+    {
+      "case": "w10_workflow",
+      "accepted": false,
+      "run": null,
+      "expected_accept": false,
+      "expected_run": null,
+      "reason": "request commit changes unrelated paths"
+    },
+    {
+      "case": "official_workflow",
+      "accepted": false,
+      "run": null,
+      "expected_accept": false,
+      "expected_run": null,
+      "reason": "request commit changes unrelated paths"
+    },
+    {
+      "case": "new_proof_source",
+      "accepted": false,
+      "run": null,
+      "expected_accept": false,
+      "expected_run": null,
+      "reason": "request commit changes unrelated paths"
+    }
+  ],
+  "source_mode_note": "Offline byte check uses expected100644; actual Git tree mode must still be validated by hosted fetch_blob.",
+  "limits_note": "No candidate policy/limit/dependency/axiom change."
+}

@@ -1,0 +1,45 @@
+{
+  "schema_version": 1,
+  "repository": "tharunekam/open-math-agents",
+  "reviewer": "/root",
+  "source_author": "/root/repository_scope_audit",
+  "independent": true,
+  "reviewed_at": "2026-11-30T07:07:46.177564+00:00",
+  "verdict": "pass_ordinary_mathematical_and_source_review_only",
+  "source": {
+    "path": "resume2-orbit-support-split/OrbitSupportSplit.lean",
+    "sha256": "fa8478a47e3fdafb8120adcb457bb9dce97fed7bb5d48a9ecd2be98142cfe185",
+    "bytes": 220811
+  },
+  "extension": {
+    "sha256": "730b3f2ac6daae554bf1ff7bf9dfe34fcea412225cfa296c11ba59c1f8fb98e7",
+    "bytes": 21141,
+    "public_theorems_reviewed": 34
+  },
+  "exact_dependency_body_assembly": true,
+  "all_new_theorem_bodies_and_definitions_read": true,
+  "mathematical_checks": [
+    "Invariance under a group also gives invariance of the complement by inverse action; the two subtype supports are a genuine disjoint sum.",
+    "Restriction is an actual permutation homomorphism, with the inverse restricted using the same invariance proof.",
+    "Actual subgroup orbit membership on a support is equivalent to ambient orbit membership; surjectivity does not enlarge subgroup orbits.",
+    "The simultaneous restriction into the two actual image groups is faithful, and its map on subgroups is injective.",
+    "The second projection as ambient permutations equals the original subgroup restriction, by explicit nested map witnesses.",
+    "Fiber cardinalities are constant on actual orbits, and the library orbit subtype is explicitly equivalent to the selected partition fiber.",
+    "The small and large support degrees sum to n, including empty supports and n=0, without an implicit nonempty-domain assumption.",
+    "Solubility is transferred through the actual restriction images; small-image orbits are all below C.",
+    "Only admissible subgroups with the designated actual orbit relation are encoded and counted; their second images retain the lower orbit-size bound C.",
+    "The ambient contained-subgroup type is equivalent to actual subgroups of the container with that same-orbit condition.",
+    "The kernel-lift estimate uses precisely these admissible images, with identity padding to a common tuple length k.",
+    "The real exponent step uses the exact degree sum and 32*k<=largeDegree, without requiring g to be nonnegative."
+  ],
+  "explicit_remaining_hypotheses": [
+    "A short ordinary generating tuple for every actual large-orbit subgroup image.",
+    "The small-image subgroup bound, to be obtained by relabelling the exact H2 local premise.",
+    "The product of small/large image orders is at most 2^(2*n)."
+  ],
+  "corrections_requested": [],
+  "unchanged_adapter_source_policy": "pass",
+  "compiler_executed": false,
+  "kernel_checked": false,
+  "actual_axiom_reports_observed": false
+}

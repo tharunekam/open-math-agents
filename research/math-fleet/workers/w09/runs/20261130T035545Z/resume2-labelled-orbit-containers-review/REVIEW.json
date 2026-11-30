@@ -1,0 +1,126 @@
+{
+  "schema_version": 1,
+  "repository": "tharunekam/open-math-agents",
+  "reviewer": "/root/counting_formalization",
+  "new_source_author": "/root/repository_scope_audit",
+  "reviewed_at_utc": "2026-11-30T07:00:20.261744+00:00",
+  "verdict": "pass_ordinary_mathematics_and_source_review_only",
+  "source": {
+    "path": "resume2-labelled-orbit-containers/LabelledOrbitContainers.lean",
+    "sha256": "7eacdf8cb79441ead7d62f02d950bd86ab5f39074ee97ed4bb045d0a45caaafd",
+    "git_blob": "790191c4a7a05df2b8139ace5706f913c36b86d8",
+    "bytes": 184240,
+    "lines": 4536
+  },
+  "extension": {
+    "path": "resume2-labelled-orbit-containers/LabelledOrbitContainers.inc",
+    "sha256": "d6e479b8bd4c02bb45a9d50dd0db0cb38a8dc471d499e2d3e8c0109d77e6c181",
+    "git_blob": "4c22cc39ae721e2526e5bdd3dcd962d81c072498",
+    "bytes": 12407,
+    "lines": 267
+  },
+  "all_18_new_public_theorem_bodies_read": true,
+  "all_four_definitions_read": true,
+  "finite_instance_proof_read": true,
+  "new_public_theorems": [
+    "mem_conjugate_iff",
+    "conjugate_orbit_iff",
+    "localContainer_isSolvable",
+    "localContainer_transitive",
+    "container_isSolvable",
+    "container_orbit_iff",
+    "container_orbitRelation_eq",
+    "card_family_le",
+    "family_isSolvable",
+    "fixed_label_absorbs_equiv",
+    "totalEquiv_orbitRelation",
+    "covers_soluble_exact_partition",
+    "covers_soluble_exact_orbit_relation",
+    "covers_soluble_same_orbits",
+    "family_covers_soluble",
+    "labelled_orbit_container_family",
+    "container_zero_eq_top",
+    "card_family_zero"
+  ],
+  "scope": "All eighteen new theorem bodies, four definitions, one abbreviation, one finite-instance proof, exact dependency interfaces, and independent full-bundle byte assembly.",
+  "independence_boundary": "Reviewer authored the inherited labelled-count source and some earlier structural helpers; root independently reviewed the new counting extension. All new labelled-container construction and proofs were authored by repository_scope_audit and reviewed independently here. No claim of fresh independent review of all inherited declarations.",
+  "corrections_requested": [],
+  "findings": {
+    "coordinate_conjugation_directions": "pass",
+    "subgroup_map_witness_orientations": "pass",
+    "local_groups_are_actual_transitive_soluble_coarse_containers": "pass",
+    "global_group_is_actual_finite_fiber_product_conjugate": "pass",
+    "constructed_orbits_equal_indexed_partition": "pass",
+    "fixed_labels_absorb_equivalences_with_only_counted_permutations": "pass",
+    "generic_Fiber_and_actual_OrbitFiber_definitional_conversion": "pass_source_inspection",
+    "dependent_choose_matches_actual_fiber_cardinalities": "pass_source_inspection",
+    "actual_orbit_images_nonempty_finite_transitive_soluble": "pass",
+    "global_map_back_witness_from_original_subgroup": "pass",
+    "covered_group_and_selected_container_have_exact_same_orbits": "pass",
+    "cardinality_of_actual_family_range": "pass",
+    "n_zero_empty_quotient_no_empty_fiber_coverage_request": "pass",
+    "degree_zero_family_cardinality_one": "pass",
+    "singleton_fibers": "pass",
+    "universal_positive_degree_assumption_added": false,
+    "transitivity_of_arbitrary_container_subgroups_assumed": false
+  },
+  "dependency_reviews": [
+    {
+      "path": "resume2-labelled-orbit-count-review/REVIEW.json",
+      "sha256": "3850c4e684734d01d45c77193c9e9e3429c0616127996fd046cab1df9328244d",
+      "git_blob": "575a5018506de26ffb43f6df7d3d9e4adf92a43c",
+      "bytes": 2584,
+      "lines": 62
+    },
+    {
+      "path": "resume2-orbit-assembly-review/REVIEW.json",
+      "sha256": "6ff7370851e8d6fd94b7f91e513a2643dd442f15369f48f47bfa2e552ae96458",
+      "git_blob": "993fed86ed53916c953e0f1a2550706d48d4e2f3",
+      "bytes": 4845,
+      "lines": 125
+    }
+  ],
+  "narrative_review": {
+    "path": "resume2-labelled-orbit-containers-review/REVIEW.md",
+    "sha256": "5bda016d59ac3a27fc02ef65177eec32fc489cfafef28f8eabbdbeb550bb6e0b",
+    "git_blob": "616356ecc1f2ffd0d2b3741854ab7a30f76eab11",
+    "bytes": 14324,
+    "lines": 113
+  },
+  "byte_and_policy_evidence": {
+    "path": "resume2-labelled-orbit-containers-review/BYTE_AND_POLICY_CHECK.json",
+    "sha256": "5f35906a41bc9beafb2c47a4939d2dcd3e1b9ed0615b71a3516daf9b53688834",
+    "git_blob": "92ce3cf68981720dac4d4cddd9e91e078e1603b9",
+    "bytes": 3934,
+    "lines": 114
+  },
+  "independent_verifier_script": {
+    "path": "resume2-labelled-orbit-containers-review/verify_sources.py",
+    "sha256": "722d5aa259e3f61760efdeb4f71f3cfca1d07ef966daefacf160c02f4cc9ee2d",
+    "git_blob": "93b82a38eceae22a6ce81acf0f6d61cd523fac69",
+    "bytes": 6810,
+    "lines": 144
+  },
+  "source_modified": false,
+  "existing_56_and_58_pair_requests_modified": false,
+  "compiler_executed": false,
+  "kernel_checked": false,
+  "actual_axiom_reports_observed": false,
+  "official_checker_executed": false,
+  "external_reads": false,
+  "other_project_repository_accessed": false,
+  "remote_mutations": false,
+  "remaining_runtime_checks": [
+    "Dependent choice and nested index reduction",
+    "Finite, nonempty and soluble instance inference at actual orbit fibers",
+    "Generic-fiber and actual-orbit-fiber definitional conversion",
+    "Subgroup map/range/coercion elaboration",
+    "Coordinate change and rewrite reductions",
+    "Finite cardinal simplification at degree zero"
+  ],
+  "remaining_mathematical_integration": [
+    "Counting subgroups inside the constructed containers with the exact-orbit restriction",
+    "Large-orbit generator input",
+    "Final quantitative H2 composition"
+  ]
+}

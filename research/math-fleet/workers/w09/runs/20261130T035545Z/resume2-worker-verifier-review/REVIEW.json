@@ -1,0 +1,101 @@
+{
+  "verdict": "pass_exact_bounded_relocation_and_initial_request_review",
+  "reviewer": "repository_scope_audit",
+  "author": "root",
+  "corrections_requested": false,
+  "repository": "tharunekam/open-math-agents",
+  "candidate_path": "resume2-worker-verifier/CANDIDATE.json",
+  "candidate_sha256": "64d5cb9460866cd14ee6c0fb1461983481558fc1daa082cf9e44bb215c4288c0",
+  "adapter_sha256": "bfdcbde380edb187e134cda2a63f6e8626b109061b0fc788e37ac21750998c08",
+  "workflow_sha256": "adea93fad10b778a3e565c1dab7947e1cfca66bb4dc03494e4c70242f09b9ced",
+  "request_sha256": "4ac503295b4aa3c91bc66b24b78b1046ff3cb69acd6f55a161ae50a0b6e43999",
+  "verification_key": "95af2b667e252a69f2a12294c4fb9b934e823ffbc889c22ef349fe32e75d2dc3",
+  "files": [
+    {
+      "path": ".github/workflows/math-fleet-helper-w09.yml",
+      "bytes": 5566,
+      "sha256": "adea93fad10b778a3e565c1dab7947e1cfca66bb4dc03494e4c70242f09b9ced",
+      "git_blob": "e39c6ca63ccb058e1570984796b9c603fa6b09e9"
+    },
+    {
+      "path": "research/math-fleet/workers/w09/verification/request.json",
+      "bytes": 14516,
+      "sha256": "4ac503295b4aa3c91bc66b24b78b1046ff3cb69acd6f55a161ae50a0b6e43999",
+      "git_blob": "fb73be46701d173321e7fa83b2fa36761e69f647"
+    },
+    {
+      "path": "research/math-fleet/workers/w09/verification/runtime-pin-evidence.json",
+      "bytes": 759,
+      "sha256": "02e0420a160f024dd628e494b0e32b1f06ad26bed03041befd4f9ef5a73a311c",
+      "git_blob": "f5b2cec2f3a04393ff785e43eaa08f724849ee2a"
+    },
+    {
+      "path": "research/math-fleet/workers/w09/verification/test_verify.py",
+      "bytes": 17016,
+      "sha256": "d3b0e971f35c1cde6336dcc216e14d63dc3d5caec4e630476e3e88fdb4b25634",
+      "git_blob": "fef790a9914816b6142ce5d97730f7931cc1afc9"
+    },
+    {
+      "path": "research/math-fleet/workers/w09/verification/verify.py",
+      "bytes": 24617,
+      "sha256": "bfdcbde380edb187e134cda2a63f6e8626b109061b0fc788e37ac21750998c08",
+      "git_blob": "a735f79a036c8fedad1062f2e33380ac54c3d100"
+    }
+  ],
+  "checks": {
+    "only_three_routing_assignments_changed": true,
+    "unchanged_functions_and_classes": 33,
+    "workflow_only_routing_and_display_changes": true,
+    "tests_only_root_depth_relocation": true,
+    "same_shared_concurrency_and_read_only_permissions": true,
+    "same_pins_cache_restore_policy_source_policy_axiom_policy_and_failure_gates": true,
+    "immutable_input_bytes_locally_reverified": 8,
+    "input_bytes": 64294,
+    "helpers": 4,
+    "declaration_pairs": 56,
+    "unique_actual_report_names_required": 112,
+    "independent_event_cases": 11,
+    "independent_path_cases": 10,
+    "all_independent_cases_passed": true
+  },
+  "original_suite_author_observation": {
+    "path": "resume2-worker-verifier/ROOT_TEST_RUN.json",
+    "sha256": "ee3d745f818537bfb2256d1e9f7fde732341418f542249cf3e677fc9a058e03c",
+    "exit_code": 0,
+    "tests": 28,
+    "result": "OK",
+    "distinction": "Root record of observed actual execution, not independently rerun and not a Lean result"
+  },
+  "review_artifacts": [
+    {
+      "path": "resume2-worker-verifier-review/INDEPENDENT_CHECKS.json",
+      "sha256": "60e4b5b8cbd5d5887b1d597e907313f3515b77b53d7d91c036333861d6f4791d",
+      "bytes": 10598
+    },
+    {
+      "path": "resume2-worker-verifier-review/REVIEW.md",
+      "sha256": "c9d66d4f52d86320fed7565f53493025690b590a27cc59178c9a074f0160143a",
+      "bytes": 11805
+    }
+  ],
+  "publication_conditions": [
+    "Root refreshes the owned w09 head and live owner coordination.",
+    "The deployment itself is one nonmerge nonforced push whose before equals its sole parent.",
+    "The deployment changes only the five exact reviewed deployment paths; unrelated checkpoint publication is separate.",
+    "Actual source tree modes, immutable remote bytes, runtime identities, compiler status and axiom reports remain mandatory hosted checks."
+  ],
+  "scope_limits": [
+    "No deployment, dispatch, remote write, additional repository read, or current live-lease inspection by reviewer.",
+    "No Lean invocation, kernel acceptance, or catalog acceptance is reported.",
+    "The existing lexical source policy is not a general hostile-code sandbox.",
+    "No new full repository provenance or credential audit is claimed; the exact candidate and request inputs were checked.",
+    "Fixed public mathematical runtime dependencies remain fetched by the existing workflow; no request-defined external dependency or private input is introduced."
+  ],
+  "observed_preserved_behavior": [
+    "Permitted-prefix test-only and documentation-only changes skip compilation but still run adapter tests.",
+    "The semantic verification key is unchanged by the owner-specific routing; separate hosted run evidence must identify the actual workflow commit."
+  ],
+  "official_checker_modified": false,
+  "w10_mutation": false,
+  "math_source_mutation": false
+}

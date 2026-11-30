@@ -1,0 +1,85 @@
+{
+  "schema_version": 1,
+  "repository": "tharunekam/open-math-agents",
+  "updated_at": "2026-11-30T07:13:33.737160Z",
+  "run_id": "w09-resume-proof-1796010856475",
+  "worker_generation": 3,
+  "status": "support_split_reviewed_global_transfer_written_own_verification_ready",
+  "same_repository_merged_steps_this_run": 2,
+  "new_parent_conjectures_closed": 0,
+  "reviewed_math": {
+    "actual_labelled_family": {
+      "source_sha256": "7eacdf8cb79441ead7d62f02d950bd86ab5f39074ee97ed4bb045d0a45caaafd",
+      "review_sha256": "40c3446089ffc570317c801240e3372f57d57352c2a183699a783268307a7c59",
+      "result": "Actual soluble family of at most n^n*n!*2^(65*n), with universal same-orbit coverage."
+    },
+    "actual_support_split": {
+      "source_sha256": "fa8478a47e3fdafb8120adcb457bb9dce97fed7bb5d48a9ecd2be98142cfe185",
+      "review_sha256": "3239a853819b5c8ca3bc972bcb11996156629010e9a5ef75a85ef875a775d5d8",
+      "result": "Faithful small/large support split, exact projected large orbits, and conditional kernel-lift count preserving the quadratic coefficient."
+    },
+    "normal_series": {
+      "source_sha256": "a27b570c4ae822691772e3733d61291d74f0fe256ac285315c4112e34571c240",
+      "review_sha256": "c7e6c3605da2718f5e0a7a1bccba014c2b84cc1e33834dd3bd064da207b89e12",
+      "result": "Actual ordinary generating tuples obtained by descending abelian normal-series augmentation with exact cost."
+    },
+    "recurrence_arithmetic": {
+      "source_sha256": "3dc635abb78f49aaf8d03acd3ef3307668f1a228068abb1cc431a99f62dc06f6",
+      "review_sha256": "7b1d1c1969dfb92a697f9f81e7b0604e40ed57995118db7d08853f774654f6f3",
+      "result": "The conditional 256 recurrence and exact 8192 square-root threshold arithmetic."
+    }
+  },
+  "uncompiled_candidates": {
+    "global_transfer": {
+      "source_sha256": "4762ecfdd6199b03dbdd1d1c8a4e2adf58259b509f77ae574acc3d69958af351",
+      "review": "pending",
+      "result": "Actual global counting with log/factorial overhead, arbitrary-sign g, n=0 handling and exact conditional H2 form with K=73."
+    },
+    "certificate_transport": {
+      "source_sha256": "05923484271c56a24dbdb9dd300349a87453a0ea3dd8635df961c81a3425ea79",
+      "review": "in_progress",
+      "result": "Actual normal-subgroup-restricted pullback and map of certificates preserving ambient conjugation and cost."
+    },
+    "two_projection_bridge": {
+      "source_sha256": "8e8bbf59dda4e8cd9f31f658e88e27550ebea55ef7fe1c1ae55b8ae53f75c45b",
+      "review": "in_progress",
+      "result": "Joint faithfulness gives the actual normal-image certificate assembly needed for orbit recursion."
+    }
+  },
+  "all_new_math_kernel_checked": false,
+  "worker_verification": {
+    "candidate_manifest_path": "resume2-worker-verifier/CANDIDATE.json",
+    "review_sha256": "09eeecc57d63ed6eb33ae1af8f5af1485a1a504a432dffa543c069191ca3de74",
+    "original_suite_record_sha256": "ee3d745f818537bfb2256d1e9f7fde732341418f542249cf3e677fc9a058e03c",
+    "original_contract_tests_passed": 28,
+    "adapter_sha256": "bfdcbde380edb187e134cda2a63f6e8626b109061b0fc788e37ac21750998c08",
+    "workflow_sha256": "adea93fad10b778a3e565c1dab7947e1cfca66bb4dc03494e4c70242f09b9ced",
+    "only_adapter_changes": [
+      "BRANCH",
+      "PREFIX",
+      "WORKFLOW_PATH"
+    ],
+    "proof_checking_function_bodies_unchanged": true,
+    "shared_concurrency_group": "math-fleet-verify",
+    "initial_request_matches_pr17": true,
+    "initial_verification_key": "95af2b667e252a69f2a12294c4fb9b934e823ffbc889c22ef349fe32e75d2dc3",
+    "deployment_pending_separate_five_file_single_commit": true,
+    "actual_lean_run": false
+  },
+  "remaining": [
+    "Deploy the independently reviewed w09 verification entrypoint with only its five allowlisted files, then inspect actual Lean diagnostics and axiom results.",
+    "Review global counting and certificate transport.",
+    "Prove the affine/wreath container order bound and the exact small-support relabelling bridge.",
+    "Prove the induced-module generator bound and the elementary abelian filtration cost.",
+    "Full H2 remains open."
+  ],
+  "scope": {
+    "only_project_repository": "tharunekam/open-math-agents",
+    "new_other_worker_branch_mutation": false,
+    "w10_request_or_workflow_modified": false,
+    "official_checker_modified": false,
+    "public_pinned_dependencies_only": true,
+    "proprietary_or_other_conversation_material_introduced": false,
+    "new_workflow_scope": "Only a candidate w09-owned entrypoint is archived here, under the research prefix; activation is a separate reviewed five-file commit."
+  }
+}

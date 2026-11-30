@@ -1,0 +1,124 @@
+{
+  "schema_version": 1,
+  "reviewer": "/root/live_proof_review",
+  "author": "/root",
+  "verdict": "pass_ordinary_mathematics_and_lean_source_review_only",
+  "source": {
+    "path": "resume2-large-orbit-arithmetic/LargeOrbitCostArithmetic.lean",
+    "bytes": 9082,
+    "sha256": "3dc635abb78f49aaf8d03acd3ef3307668f1a228068abb1cc431a99f62dc06f6",
+    "git_blob": "bf5c6563714f1b9de895152653568cf0acbef2aa"
+  },
+  "extension": {
+    "path": "resume2-large-orbit-arithmetic/LargeOrbitCostExtension.lean",
+    "bytes": 5041,
+    "sha256": "452750fc9c1f179feb81496dcb8bc6c00e68e15a0dcfe8430f6753a8d88dd78b",
+    "git_blob": "2a1ff14090641182914b42cb15bd359a33bbd851"
+  },
+  "preserved_base": {
+    "path": "resume2-counting/CoarseContainerArithmetic.lean",
+    "bytes": 4040,
+    "sha256": "bace6dc2d66c8eb36c1092710da7f474c377baa53625ea05b6ad4864ac116652",
+    "git_blob": "1f2069a5b4cfe49bf1016c46a7306bb51ada924c",
+    "occurrences": 1,
+    "assembly": "exact_base_bytes + one_newline + exact_extension_bytes"
+  },
+  "new_public_theorem_count": 9,
+  "total_public_theorem_count": 15,
+  "reviewed_declarations": [
+    "LargeOrbitCostArithmetic.cubic_le_64_mul_two_pow_pred",
+    "LargeOrbitCostArithmetic.dyadic_primitive_cost",
+    "LargeOrbitCostArithmetic.sqrt_small_relative_to_degree",
+    "LargeOrbitCostArithmetic.sqrt_sum_le_product",
+    "LargeOrbitCostArithmetic.recurrence_256",
+    "LargeOrbitCostArithmetic.recurrence_256_of_dyadic",
+    "LargeOrbitCostArithmetic.primitive_256_of_dyadic",
+    "LargeOrbitCostArithmetic.threshold_square_root",
+    "LargeOrbitCostArithmetic.tuple_budget_at_threshold"
+  ],
+  "corrections_requested": [],
+  "source_modified": false,
+  "independent_arithmetic": {
+    "cubic_base_cases": [
+      {
+        "m": 1,
+        "cubic": 8,
+        "bound": 64
+      },
+      {
+        "m": 2,
+        "cubic": 27,
+        "bound": 128
+      }
+    ],
+    "fourth_minus_cubic_coefficients_ascending": [
+      17,
+      60,
+      42,
+      11,
+      1
+    ],
+    "relative_square_slack": "r*(9*r-16)/16",
+    "smallest_allowed_degree_relative_numerator": 4,
+    "recurrence_constant": "64 + 256*(3/4) = 256",
+    "square_root_argument": 67108864,
+    "nonnegative_square_root": 8192,
+    "tuple_budget_factor": 32,
+    "identities_passed": true
+  },
+  "review_points": [
+    "cubic finite endpoints and positive polynomial coefficients",
+    "natural predecessor exponent with m>=1",
+    "total real square root permits negative x in dyadic and primitive statements",
+    "all order-preserving products have explicit nonnegative factors",
+    "recurrence needs no hidden sign hypothesis on a or r",
+    "no division by a possibly zero square root",
+    "exact rational constant combination 64+256*(3/4)=256",
+    "exact integer threshold and natural cast conversion",
+    "real logarithm inequalities are explicit premises, not silently proved",
+    "group/module/filtration/cost construction remains outside scope"
+  ],
+  "api_evidence": {
+    "kind": "current_official_mathlib_documentation_only",
+    "url": "https://leanprover-community.github.io/mathlib4_docs/Mathlib/Analysis/Real/Sqrt.html",
+    "names": [
+      "Real.sqrt_le_iff",
+      "Real.sqrt_le_sqrt",
+      "Real.sqrt_nonneg",
+      "Real.sqrt_mul",
+      "Real.sqrt_sq_eq_abs"
+    ],
+    "pinned_dependency_verification": false,
+    "other_repository_source_access": false
+  },
+  "artifacts": [
+    {
+      "path": "resume2-large-orbit-arithmetic-review/REVIEW.md",
+      "bytes": 7213,
+      "sha256": "9d95867ce15439b9bcbbc469005321f4b158cbfc93b1d64b9820074d90297bfb"
+    },
+    {
+      "path": "resume2-large-orbit-arithmetic-review/check_arithmetic.py",
+      "bytes": 4171,
+      "sha256": "297baa849caa8dfc05a69e5914906c399d380004295016e279bc21c9d4c76c1c"
+    },
+    {
+      "path": "resume2-large-orbit-arithmetic-review/BYTE_AND_ARITHMETIC_CHECKS.json",
+      "bytes": 2545,
+      "sha256": "87b2c3ab92bbcaf5cae3db4836a6c3fe5bbe28e7d27a18afe7d387f5909ed0ef"
+    }
+  ],
+  "adapter_source_policy": {
+    "path": "resume2-helper-request/adapter/verify.py",
+    "bytes": 24604,
+    "sha256": "e56a51a15f49fe7b4b234144450a0b0733100d151a8c20820f0b756f2af2afcf",
+    "git_blob": "d53a17bf75a46212c8b9df658bfbea31e96bc28f",
+    "policy_result": "pass"
+  },
+  "compiled": false,
+  "kernel_checked": false,
+  "actual_axiom_reports_checked": false,
+  "external_mutations": false,
+  "workflow_or_request_changes": false,
+  "remaining_gate": "Actual pinned Lean compilation and required exact-type guards/axiom reports; separate group-theoretic and logarithm instantiation work."
+}

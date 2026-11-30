@@ -1,0 +1,30 @@
+{
+  "authorized_repository": "https://github.com/tharunekam/open-math-agents",
+  "inputs": [
+    {
+      "role": "labelled_container_family",
+      "path": "resume2-labelled-orbit-containers/LabelledOrbitContainers.lean",
+      "sha256": "7eacdf8cb79441ead7d62f02d950bd86ab5f39074ee97ed4bb045d0a45caaafd",
+      "bytes": 184240,
+      "normalized_body_sha256": "8eb7980b3c9a469b63d892008dcf6da8efe6bde88bb0afa64d7ee05eb5c28190",
+      "normalized_body_occurrences": 1
+    },
+    {
+      "role": "kernel_lift_counting",
+      "path": "resume2-counting/KernelLiftCounting.lean",
+      "sha256": "9e98d91b0311de3e3573fc33d8e0f74109069c2f9321257e79bfa64e14148974",
+      "bytes": 11103,
+      "normalized_body_sha256": "fe788eb91434bee220633b3dd441fd4a2b093fb13266ae7c3df75d95be0a1a12",
+      "normalized_body_occurrences": 1
+    },
+    {
+      "role": "exponent_budget",
+      "path": "resume2-counting/BoundedOrbitExponent.lean",
+      "sha256": "13042841c7038cbb93e0c9095e00b519bd7ac0e0360092fda5a036ba40d0dbb9",
+      "bytes": 4356,
+      "normalized_body_sha256": "cb1d68e88104441a0c533ef6afbaba4b0f28dfac87c5344e8bed0a2117571a5e",
+      "normalized_body_occurrences": 1
+    }
+  ],
+  "assembly": "Remove leading import Mathlib from each standalone input; strip outer whitespace; concatenate listed inputs then new extension with two LF separators, one import Mathlib, and one final LF."
+}

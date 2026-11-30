@@ -1,0 +1,84 @@
+{
+  "package": "Actual orbit support split and conditional kernel-lift reduction",
+  "authorized_repository": "https://github.com/tharunekam/open-math-agents",
+  "status": "frozen source candidate; independent review and compilation pending",
+  "files": [
+    {
+      "path": "resume2-orbit-support-split/OrbitSupportSplit.inc",
+      "sha256": "730b3f2ac6daae554bf1ff7bf9dfe34fcea412225cfa296c11ba59c1f8fb98e7",
+      "bytes": 21141
+    },
+    {
+      "path": "resume2-orbit-support-split/OrbitSupportSplit.lean",
+      "sha256": "fa8478a47e3fdafb8120adcb457bb9dce97fed7bb5d48a9ecd2be98142cfe185",
+      "bytes": 220811
+    },
+    {
+      "path": "resume2-orbit-support-split/INPUTS.json",
+      "sha256": "2df3457516d75d494bf96952cfdc92ab83e956b30c7b8a37b0926f899c665493",
+      "bytes": 1390
+    },
+    {
+      "path": "resume2-orbit-support-split/SOURCE_CHECK.json",
+      "sha256": "6bab745caffd2e608c84132c5672d7446eb8e769cf369d99c8388de0780609b1",
+      "bytes": 2611
+    },
+    {
+      "path": "resume2-orbit-support-split/DEVELOPMENT.md",
+      "sha256": "725d12fced4f77b7d7b4955abb594c2cc04854b557b8e871002c3672e72aebe3",
+      "bytes": 8856
+    }
+  ],
+  "inputs": [
+    {
+      "role": "labelled_container_family",
+      "path": "resume2-labelled-orbit-containers/LabelledOrbitContainers.lean",
+      "sha256": "7eacdf8cb79441ead7d62f02d950bd86ab5f39074ee97ed4bb045d0a45caaafd",
+      "bytes": 184240,
+      "normalized_body_sha256": "8eb7980b3c9a469b63d892008dcf6da8efe6bde88bb0afa64d7ee05eb5c28190",
+      "normalized_body_occurrences": 1
+    },
+    {
+      "role": "kernel_lift_counting",
+      "path": "resume2-counting/KernelLiftCounting.lean",
+      "sha256": "9e98d91b0311de3e3573fc33d8e0f74109069c2f9321257e79bfa64e14148974",
+      "bytes": 11103,
+      "normalized_body_sha256": "fe788eb91434bee220633b3dd441fd4a2b093fb13266ae7c3df75d95be0a1a12",
+      "normalized_body_occurrences": 1
+    },
+    {
+      "role": "exponent_budget",
+      "path": "resume2-counting/BoundedOrbitExponent.lean",
+      "sha256": "13042841c7038cbb93e0c9095e00b519bd7ac0e0360092fda5a036ba40d0dbb9",
+      "bytes": 4356,
+      "normalized_body_sha256": "cb1d68e88104441a0c533ef6afbaba4b0f28dfac87c5344e8bed0a2117571a5e",
+      "normalized_body_occurrences": 1
+    }
+  ],
+  "new_public_theorems": 34,
+  "bundle_bytes": 220811,
+  "verifier_source_cap": 262144,
+  "exact_ambient_family": "{D : Subgroup (Equiv.Perm (Fin n)) // D \u2264 container n i \u2227 orbitRelation D = orbitRelation (container n i)}",
+  "generator_status": "Explicit conditional short-tuple parameter restricted to actual large-orbit permutation images; not proved or assumed as an axiom",
+  "remaining_interfaces": [
+    "Fixed finite-label transport of H2 small-support input",
+    "Fixed finite-label transport of soluble order estimate",
+    "Deep large-orbit generator theorem in the displayed tuple form",
+    "Independent review and pinned Lean verification"
+  ],
+  "request_preservation": [
+    {
+      "path": "resume2-container-request/request.json",
+      "sha256": "4ac503295b4aa3c91bc66b24b78b1046ff3cb69acd6f55a161ae50a0b6e43999",
+      "unchanged": true
+    },
+    {
+      "path": "resume2-structural-request/request.json",
+      "sha256": "c7460606bc59377efcd0c474114095d6262da53cf8c68ebf142b1f0f65e9be2e",
+      "unchanged": true
+    }
+  ],
+  "remote_actions": [],
+  "new_external_reads": [],
+  "compiler_claim": false
+}

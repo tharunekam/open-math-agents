@@ -1,0 +1,112 @@
+--- original/verify.py
++++ research/math-fleet/workers/w09/verification/verify.py
+@@ -11,10 +11,10 @@
+ from datetime import datetime, timezone
+ 
+ REPOSITORY = "tharunekam/open-math-agents"
+-BRANCH = "refs/heads/research/math-fleet/w10"
+-PREFIX = "research/math-fleet/helper-verifier/"
++BRANCH = "refs/heads/research/math-fleet/w09"
++PREFIX = "research/math-fleet/workers/w09/verification/"
+ REQUEST_PATH = PREFIX + "request.json"
+-WORKFLOW_PATH = ".github/workflows/math-fleet-helper.yml"
++WORKFLOW_PATH = ".github/workflows/math-fleet-helper-w09.yml"
+ EXECUTABLE_PATHS = {WORKFLOW_PATH, PREFIX + "verify.py", REQUEST_PATH}
+ PINS = {
+     "formal_conjectures_repository": "google-deepmind/formal-conjectures",
+--- original/workflow.yml
++++ .github/workflows/math-fleet-helper-w09.yml
+@@ -1,12 +1,12 @@
+-name: math-fleet-helper
+-run-name: "Math fleet helper verification ${{ github.sha }}"
++name: math-fleet-helper-w09
++run-name: "W09 helper verification ${{ github.sha }}"
+ 
+ on:
+   push:
+-    branches: [research/math-fleet/w10]
++    branches: [research/math-fleet/w09]
+     paths:
+-      - .github/workflows/math-fleet-helper.yml
+-      - research/math-fleet/helper-verifier/**
++      - .github/workflows/math-fleet-helper-w09.yml
++      - research/math-fleet/workers/w09/verification/**
+ 
+ permissions:
+   contents: read
+@@ -35,16 +35,16 @@
+           fetch-depth: 2
+           persist-credentials: false
+           sparse-checkout: |
+-            .github/workflows/math-fleet-helper.yml
+-            research/math-fleet/helper-verifier
++            .github/workflows/math-fleet-helper-w09.yml
++            research/math-fleet/workers/w09/verification
+           sparse-checkout-cone-mode: false
+ 
+       - name: Check helper adapter contracts before source acquisition
+-        run: python3 -I -m unittest discover -s control/research/math-fleet/helper-verifier -p test_verify.py -v
++        run: python3 -I -m unittest discover -s control/research/math-fleet/workers/w09/verification -p test_verify.py -v
+ 
+       - name: Validate fixed schema, repository, branch and one-commit push
+         id: request
+-        run: python3 -I control/research/math-fleet/helper-verifier/verify.py validate
++        run: python3 -I control/research/math-fleet/workers/w09/verification/verify.py validate
+ 
+       - name: Checkout pinned public mathematical dependency
+         if: steps.request.outputs.run == '1'
+@@ -58,7 +58,7 @@
+       - name: Fetch only requested owner-repository blobs and bind source plus guards
+         if: steps.request.outputs.run == '1'
+         timeout-minutes: 10
+-        run: python3 -I control/research/math-fleet/helper-verifier/verify.py prepare
++        run: python3 -I control/research/math-fleet/workers/w09/verification/verify.py prepare
+ 
+       - name: Restore exact trusted pre-proof compiler and dependency cache
+         if: steps.request.outputs.run == '1'
+@@ -97,7 +97,7 @@
+ 
+       - name: Verify actual compiler and every pinned dependency
+         if: steps.request.outputs.run == '1'
+-        run: python3 -I control/research/math-fleet/helper-verifier/verify.py environment
++        run: python3 -I control/research/math-fleet/workers/w09/verification/verify.py environment
+ 
+       - name: Ensure only the pinned Mathlib imports are built
+         if: steps.request.outputs.run == '1'
+@@ -111,21 +111,21 @@
+       - name: Compile the bounded helper batch with named root-qualified guards
+         if: steps.request.outputs.run == '1'
+         timeout-minutes: 42
+-        run: python3 -I control/research/math-fleet/helper-verifier/verify.py check
++        run: python3 -I control/research/math-fleet/workers/w09/verification/verify.py check
+ 
+       - name: Bind source, guards, compiler exits, dependencies and actual axiom reports
+         if: always()
+-        run: python3 -I control/research/math-fleet/helper-verifier/verify.py finalize
++        run: python3 -I control/research/math-fleet/workers/w09/verification/verify.py finalize
+ 
+       - name: Upload helper-only evidence including failures
+         if: always()
+         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+         with:
+-          name: math-fleet-helper-evidence-${{ github.sha }}-${{ github.run_attempt }}
++          name: math-fleet-helper-w09-evidence-${{ github.sha }}-${{ github.run_attempt }}
+           path: helper-evidence/
+           if-no-files-found: error
+           retention-days: 30
+ 
+       - name: Fail unless every helper was kernel checked or documentation alone changed
+         if: always()
+-        run: python3 -I control/research/math-fleet/helper-verifier/verify.py gate
++        run: python3 -I control/research/math-fleet/workers/w09/verification/verify.py gate
+--- original/test_verify.py
++++ research/math-fleet/workers/w09/verification/test_verify.py
+@@ -13,7 +13,7 @@
+ SPEC = importlib.util.spec_from_file_location("helper_verify", MODULE)
+ v = importlib.util.module_from_spec(SPEC)
+ SPEC.loader.exec_module(v)
+-TEST_ROOT = MODULE.resolve().parents[3]
++TEST_ROOT = MODULE.resolve().parents[5]
+ SOURCE = b"import Mathlib\nnamespace Demo\ntheorem test (n : Nat) : n = n := rfl\nend Demo\n"
+ GUARD = b"theorem DemoGuard.test (n : Nat) : n = n := @_root_.Demo.test n\n"
+ 
