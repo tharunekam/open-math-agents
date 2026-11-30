@@ -1,0 +1,104 @@
+name: W04 Green14 phase diagnostic
+on:
+  push:
+    branches: [proof-diagnostics/green14-h1-a1c993a9]
+permissions:
+  contents: read
+concurrency:
+  group: w04-green14-phase-diagnostic
+  cancel-in-progress: false
+jobs:
+  diagnose:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    env:
+      ELAN_HOME: /mnt/oma/elan
+      OMA_FC: /mnt/oma/fc
+      FILE: proofs/Green14.W_3_15.R1.H1.R1.H2.R1.H2.R1.H1.lean
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 1
+          sparse-checkout: |
+            tools
+            data
+            reductions
+            statements
+      - name: Confirm exact source and unchanged checker
+        run: |
+          set -euo pipefail
+          mkdir -p proofs
+          git show "HEAD:$FILE" > "$FILE"
+          test "$(git hash-object tools/check.sh)" = 0863c4994bab16c572c45e96c10ce850144e9a47
+          test "$(git hash-object "$FILE")" = ebea32ba950d155e4f74a3e5113e8d3d939b824e
+          sha256sum "$FILE" tools/check.sh
+          python3 -I tools/lint.py "$FILE" data/catalog.json
+      - name: Pinned formal-conjectures
+        id: fc
+        run: |
+          set -euo pipefail
+          sudo mkdir -p /mnt/oma && sudo chown "$(id -u):$(id -g)" /mnt/oma
+          PIN=$(python3 -I -c 'import json;print(json.load(open("data/catalog.json"))["meta"]["upstreamCommit"])')
+          echo "commit=$PIN" >> "$GITHUB_OUTPUT"
+          git init -q "$OMA_FC"
+          cd "$OMA_FC"
+          git remote add origin https://github.com/google-deepmind/formal-conjectures
+          git fetch -q --depth 1 origin "$PIN"
+          git checkout -q FETCH_HEAD
+      - uses: actions/cache/restore@v4
+        id: cache
+        with:
+          path: |
+            /mnt/oma/elan
+            /mnt/oma/fc/.lake
+          key: lean-mnt-v1-${{ steps.fc.outputs.commit }}
+      - name: Lean toolchain and Mathlib cache
+        env:
+          HIT: ${{ steps.cache.outputs.cache-hit }}
+        run: |
+          set -euo pipefail
+          echo "$ELAN_HOME/bin" >> "$GITHUB_PATH"
+          if [ "$HIT" = true ]; then exit 0; fi
+          retry() { for i in 1 2 3 4; do "$@" && return 0; sleep $((i * 20)); done; return 1; }
+          if [ ! -x "$ELAN_HOME/bin/lake" ]; then
+            retry curl -sSfL --retry 3 https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh -o /tmp/elan-init.sh
+            retry sh /tmp/elan-init.sh -y --default-toolchain none
+          fi
+          cd "$OMA_FC"
+          retry "$ELAN_HOME/bin/lake" exe cache get
+      - name: Trace unchanged checker and runner resources
+        run: |
+          set -uo pipefail
+          bash -x tools/check.sh "$FILE" diagnostic-verdict.json > >(tee diagnostic-check.log) 2>&1 &
+          checker_pid=$!
+          (
+            while kill -0 "$checker_pid" 2>/dev/null; do
+              date -u +%Y-%m-%dT%H:%M:%SZ
+              free -m
+              df -h /mnt/oma
+              ps -eo pid,ppid,etime,rss,comm --sort=-rss | head -n 12 || true
+              ps -o pid,ppid,etime,rss,args -C lean -C lake || true
+              for metric in memory.current memory.peak memory.events; do
+                if [ -r "/sys/fs/cgroup/$metric" ]; then
+                  echo "$metric"
+                  cat "/sys/fs/cgroup/$metric"
+                fi
+              done
+              sleep 15
+            done
+          ) > >(tee diagnostic-resources.log) 2>&1 &
+          monitor_pid=$!
+          trap 'kill "$monitor_pid" 2>/dev/null || true' EXIT
+          wait "$checker_pid"
+          checker_rc=$?
+          echo "checker_exit=$checker_rc"
+          if [ -f diagnostic-verdict.json ]; then cat diagnostic-verdict.json; fi
+          exit "$checker_rc"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: green14-phase-diagnostic
+          path: |
+            diagnostic-verdict.json
+            diagnostic-check.log
+            diagnostic-resources.log
