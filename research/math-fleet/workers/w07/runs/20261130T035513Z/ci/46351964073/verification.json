@@ -1,0 +1,69 @@
+{
+  "schema_version": 1,
+  "started_utc": "2026-11-30T04:17:01.179840+00:00",
+  "status": "compile_failed",
+  "scope": "A086811 research helpers only; parent theorem unresolved",
+  "manifest_sha256": "424cd2a61c5c124d64fe2d58b37724562bcc7d310b282eef90a8d4b5272a6491",
+  "runtime": {
+    "lean_version": "4.33.1",
+    "lean_commit": "819816b2e0a3bf405af45ae5c7af2491d8f5bee6",
+    "lean_binary_sha256": "e8baaa71855a616dc351028f3ad2200051b0671f423a1696a100e809302d5550",
+    "dependencies": {
+      "Cli": "6130a47896ce867c6a4a55373441e59e565bad0f",
+      "LeanSearchClient": "5f4d51b81cbd3f6b32b156bfad9056621a040404",
+      "Qq": "92c15be17b7caf78c2ad767ec40f89052d908d81",
+      "aesop": "3448c0bcc5ce01b2d1546e483ec3620e32df3d0e",
+      "batteries": "4488d40d070b9700d4d5a6aa342f0d40c31b2a2d",
+      "importGraph": "16f02aa7642864af59f1ff0e384a015994db9118",
+      "mathlib": "0df444a360eaa60ab8c11dca51a86af692955474",
+      "plausible": "b7eb3304aeae834b12dda98993a37f6a41f6f0bb",
+      "proofwidgets": "4be2e3d5087eeb272cf5a8853b8f9dd025ef5957"
+    },
+    "prebuilt_import_directories": {
+      "Cli": "absent_directory_omitted",
+      "LeanSearchClient": "available",
+      "Qq": "available",
+      "aesop": "available",
+      "batteries": "available",
+      "importGraph": "available",
+      "mathlib": "available",
+      "plausible": "available",
+      "proofwidgets": "available"
+    },
+    "dependency_policy": "Only pinned Mathlib's exact dependency graph is inspected and imported; additional project dependencies are ignored.",
+    "project_manifest_sha256": "f988a437d24d38fdf162bb91a474b0a39bff89696ca035f2ecbfca4ee7d0767b",
+    "mathlib_root_olean_sha256": "35ab1ec9b0fad25ed6f1f267d045812c90505d81472bcaafb6b93d0e05938ff7",
+    "cache_scope": "Existing prebuilt imports reused; no cache rebuild or origin attestation performed."
+  },
+  "source_hashes": {
+    "ParityPairing.lean": "d3b204b9b6fe8c2dc2cc8b9c8ccea470d82c4c7bae80817f85807fbdce956442",
+    "PartitionAlgebra.lean": "09fc91f667712ca8798f4b1e64404c7da7a1882c928c60c8964bd991a8db16cd",
+    "WeightedNormalization.lean": "a1a9319537b1bebf599d01465e96e6bfbe1a38dcd12e9f8a6858a7e4b84be157",
+    "CyclotomicBridge.lean": "cf92732e34111470ae3b5832874bbf69f66c186f4563db1d34bc6579680f3ee8",
+    "DeclarationGuards.lean": "a07b8c6d2c252c66ba429f0693429686605c1586868eb71cbb87f40d5225e149"
+  },
+  "checks": [
+    {
+      "module": "ParityPairing",
+      "exit_code": 0,
+      "log": "logs/ParityPairing.log"
+    },
+    {
+      "module": "PartitionAlgebra",
+      "exit_code": 0,
+      "log": "logs/PartitionAlgebra.log"
+    },
+    {
+      "module": "WeightedNormalization",
+      "exit_code": 1,
+      "log": "logs/WeightedNormalization.log"
+    }
+  ],
+  "axioms": {},
+  "official_checker_run": false,
+  "network_requested": false,
+  "uploads_performed": false,
+  "reason": "An allowlisted helper or declaration guard did not compile; see its log.",
+  "exit_code": 12,
+  "finished_utc": "2026-11-30T04:17:13.154964+00:00"
+}

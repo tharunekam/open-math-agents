@@ -27,7 +27,7 @@ No truncating rational-to-integer conversion is used. -/
 theorem two_mul_weightedAverage (M : ℕ) (c : ℕ → ℤ) :
     2 * weightedAverage M c = (weightedNumerator M c : ℚ) := by
   unfold weightedAverage weightedNumerator
-  push_cast
+  simp only [Int.cast_sum, Int.cast_mul, Int.cast_natCast]
   rw [← mul_assoc, Finset.mul_sum]
   apply Finset.sum_congr rfl
   intro d hd

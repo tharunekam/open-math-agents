@@ -1,0 +1,89 @@
+{
+  "schema_version": 1,
+  "reviewed_at": "2026-11-30 04:22:05 UTC",
+  "repository_scope": "tharunekam/open-math-agents",
+  "verdict": "actual_failure_correctly_reported_and_bound_to_exact_head",
+  "source": {
+    "run_id": 46351964073,
+    "head_sha": "c2a72855f8063f233e462326f1d6ca30d9ba7e25",
+    "branch": "research/math-fleet/w07",
+    "event": "push",
+    "job_id": 141627322249,
+    "url": "https://github.com/tharunekam/open-math-agents/actions/runs/46351964073",
+    "conclusion": "failure"
+  },
+  "independently_fetched": [
+    "GitHub run metadata",
+    "GitHub job/step summaries",
+    "Complete selected GitHub job log, with only the curated W07 report extracted into this review"
+  ],
+  "parent_saved_extraction_matches_independent_fetch": true,
+  "manifest_matches_reviewed_bundle": true,
+  "runtime": {
+    "lean_version": "4.33.1",
+    "lean_commit": "819816b2e0a3bf405af45ae5c7af2491d8f5bee6",
+    "lean_binary_sha256": "e8baaa71855a616dc351028f3ad2200051b0671f423a1696a100e809302d5550",
+    "dependencies": {
+      "Cli": "6130a47896ce867c6a4a55373441e59e565bad0f",
+      "LeanSearchClient": "5f4d51b81cbd3f6b32b156bfad9056621a040404",
+      "Qq": "92c15be17b7caf78c2ad767ec40f89052d908d81",
+      "aesop": "3448c0bcc5ce01b2d1546e483ec3620e32df3d0e",
+      "batteries": "4488d40d070b9700d4d5a6aa342f0d40c31b2a2d",
+      "importGraph": "16f02aa7642864af59f1ff0e384a015994db9118",
+      "mathlib": "0df444a360eaa60ab8c11dca51a86af692955474",
+      "plausible": "b7eb3304aeae834b12dda98993a37f6a41f6f0bb",
+      "proofwidgets": "4be2e3d5087eeb272cf5a8853b8f9dd025ef5957"
+    },
+    "prebuilt_import_directories": {
+      "Cli": "absent_directory_omitted",
+      "LeanSearchClient": "available",
+      "Qq": "available",
+      "aesop": "available",
+      "batteries": "available",
+      "importGraph": "available",
+      "mathlib": "available",
+      "plausible": "available",
+      "proofwidgets": "available"
+    },
+    "dependency_policy": "Only pinned Mathlib's exact dependency graph is inspected and imported; additional project dependencies are ignored.",
+    "project_manifest_sha256": "f988a437d24d38fdf162bb91a474b0a39bff89696ca035f2ecbfca4ee7d0767b",
+    "mathlib_root_olean_sha256": "35ab1ec9b0fad25ed6f1f267d045812c90505d81472bcaafb6b93d0e05938ff7",
+    "cache_scope": "Existing prebuilt imports reused; no cache rebuild or origin attestation performed."
+  },
+  "observed_checks": [
+    {
+      "module": "ParityPairing",
+      "exit_code": 0,
+      "log": "logs/ParityPairing.log"
+    },
+    {
+      "module": "PartitionAlgebra",
+      "exit_code": 0,
+      "log": "logs/PartitionAlgebra.log"
+    },
+    {
+      "module": "WeightedNormalization",
+      "exit_code": 1,
+      "log": "logs/WeightedNormalization.log"
+    }
+  ],
+  "remaining_modules_not_run": [
+    "CyclotomicBridge",
+    "DeclarationGuards",
+    "AxiomAudit"
+  ],
+  "status": "compile_failed",
+  "exit_code": 12,
+  "axioms": {},
+  "official_checker_run": false,
+  "conclusions": [
+    "Actual native Lean executed at the pinned version/commit; Mathlib and all required source dependency revisions/cleanliness passed before cache save.",
+    "ParityPairing and PartitionAlgebra compiled with exit0. Their final all-declaration axiom audit was not reached, so this is compilation evidence rather than a completed audited helper-bundle verdict.",
+    "WeightedNormalization failed with an unclosed cast/division goal. The runner exited12 and the job failed, while diagnostics and artifacts were successfully preserved.",
+    "Cli had no compiled import directory and was deliberately omitted. The successful Mathlib imports in the first two modules demonstrate it was not needed for those checks.",
+    "The later restricted-cast repair must receive its own exact-head CI result; no result is carried over by assumption."
+  ],
+  "privacy": "The saved review contains only the fixed public report fields and scoped repository job identifiers. It does not copy environment dumps or private credentials.",
+  "remote_mutations_by_this_review": false
+}
+
