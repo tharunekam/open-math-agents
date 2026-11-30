@@ -14,14 +14,6 @@
   },
   "events": [
     {
-      "at": "2026-11-30T09:50:46.749785Z",
-      "op": "take",
-      "revision": 511,
-      "run_id": "w08-controller-graph-continuation-20261130T0851Z",
-      "target": "oeis-a352632.R1.H1",
-      "worker": "w08"
-    },
-    {
       "at": "2026-11-30T09:50:55Z",
       "op": "heartbeat",
       "revision": 512,
@@ -812,9 +804,17 @@
       "run_id": "w07-proof-continuation-20261130T110457242Z-opio7a4",
       "target": "Erdos1052.erdos_1052.R2.H2.R2.H1.R2.H1.R3.H2.R47.H1",
       "worker": "w07"
+    },
+    {
+      "at": "2026-11-30T12:53:51.653000Z",
+      "op": "observe_acceptance",
+      "revision": 611,
+      "run_id": "w07-proof-continuation-20261130T110457242Z-opio7a4",
+      "target": "Erdos1052.erdos_1052.R2.H2.R2.H1.R2.H1.R3.H2.R47.H1",
+      "worker": "w07"
     }
   ],
-  "revision": 610,
+  "revision": 611,
   "schema_version": 1,
   "targets": {
     "Erdos1013.erdos_1013.parts.ii.R2.H1": {
@@ -1167,6 +1167,18 @@
             "sorry_ax": false,
             "statement_guard": true
           },
+          "merge": {
+            "canonical_branch": "math-fleet/proof/3a32c461f7152479a3607416aa9898ff9b78e299e90e98e70e31906f631f98a0",
+            "head_sha": "b91192d2a0f46937d7fd362c64c38182b3ade1ad",
+            "main_head": "c61163eb4085badd2c9fd8518b3d74c388e057a3",
+            "merge_commit_sha": "c61163eb4085badd2c9fd8518b3d74c388e057a3",
+            "merged": true,
+            "merged_at": "2026-11-30T12:53:05Z",
+            "path": "proofs/Erdos1052.erdos_1052.R2.H2.R2.H1.R2.H1.R3.H2.R47.H1.lean",
+            "pr_url": "https://github.com/tharunekam/open-math-agents/pull/130",
+            "proof_git_blob": "a53f23b2a8ce70db4646e2fd8c19fbc7a2df86ea",
+            "proof_sha256": "ab2bb4cb98b9e7388f2230ef9fdb80aa74775e20b1e0a88ad71319b89908991a"
+          },
           "native_receipt": {
             "artifact_id": 15377815483,
             "environment_qualification": "Elan manager 4.5.0; exact pinned Lean/Lake and all nine dependency revisions match; pre-proof receipt, existing cache-origin limitation.",
@@ -1174,6 +1186,14 @@
             "report_ref": "https://github.com/tharunekam/open-math-agents/blob/0985b8638a5f236efd5692489b49ff955eae08c2/research/math-fleet/workers/w07/runs/20261130T110457Z/native-46409463567/VERIFIED_RESULT.md",
             "run_id": 46409463567,
             "zip_sha256": "e835960c05b9bfe43bfcbe5def1c9740b9af5c5e85f1c40bcf06e794c0f804c0"
+          },
+          "official_ci": {
+            "conclusion": "success",
+            "head_sha": "b91192d2a0f46937d7fd362c64c38182b3ade1ad",
+            "independent_review_ref": "https://github.com/tharunekam/open-math-agents/blob/143f7ab25b048811f561dbcf06f498b8a8a04fa6/research/math-fleet/workers/w07/runs/20261130T110457Z/normal-pr-46420268812/independent_review/TRIAGE_NORMAL_PR_REVIEW.json",
+            "proof_sha256": "ab2bb4cb98b9e7388f2230ef9fdb80aa74775e20b1e0a88ad71319b89908991a",
+            "report_ref": "https://github.com/tharunekam/open-math-agents/blob/143f7ab25b048811f561dbcf06f498b8a8a04fa6/research/math-fleet/workers/w07/runs/20261130T110457Z/normal-pr-46420268812/artifact/verdict.json",
+            "run_url": "https://github.com/tharunekam/open-math-agents/actions/runs/46420268812"
           },
           "official_local": {
             "checker_revision": "e191f84ed55c2358d609a1160837cbc1397e06bd",
@@ -1324,8 +1344,9 @@
           }
         },
         "owner": "w07",
-        "stage": "submitted",
-        "updated_at": "2026-11-30T12:34:52.305000Z"
+        "scope": "intermediate_step",
+        "stage": "accepted",
+        "updated_at": "2026-11-30T12:53:51.653000Z"
       }
     },
     "Erdos324.erdos_324.R1.H1": {
@@ -3941,7 +3962,7 @@
       }
     }
   },
-  "updated_at": "2026-11-30T12:49:09.355000Z",
+  "updated_at": "2026-11-30T12:53:51.653000Z",
   "upstream_repository": "tharunekam/open-math-agents",
   "workers": {
     "w01": {
