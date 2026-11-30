@@ -14,14 +14,6 @@
   },
   "events": [
     {
-      "at": "2026-11-30T10:13:39Z",
-      "op": "heartbeat",
-      "revision": 526,
-      "run_id": "w10-color-cover-recurrence-20261130T0711Z",
-      "target": null,
-      "worker": "w10"
-    },
-    {
       "at": "2026-11-30T10:14:30.672790Z",
       "op": "take",
       "revision": 527,
@@ -812,9 +804,17 @@
       "run_id": "w06-20261130-route-inventory-review",
       "target": null,
       "worker": "w06"
+    },
+    {
+      "at": "2026-11-30T13:21:05Z",
+      "op": "observe_acceptance",
+      "revision": 626,
+      "run_id": "w01-disposition-20261130T1311Z",
+      "target": "oeis-a390799.R1.H1",
+      "worker": "w01"
     }
   ],
-  "revision": 625,
+  "revision": 626,
   "schema_version": 1,
   "targets": {
     "Erdos1013.erdos_1013.parts.ii.R2.H1": {
@@ -3738,6 +3738,20 @@
             "sorry_ax": false,
             "statement_guard": true
           },
+          "merge": {
+            "head_sha": "b8bc4b8970bd097be0985092c68c3f4b818f2958",
+            "merge_commit_sha": "7f73d65f2b8183d5586bd69a1c5c0791d4520ab4",
+            "merged": true,
+            "path": "proofs/oeis-a390799.R1.H1.lean",
+            "pr_url": "https://github.com/tharunekam/open-math-agents/pull/104",
+            "proof_sha256": "0658e3a7c4bdbeaa1aa4c41e24a1d2b3ab7afd93c566edf2ae4f1fb4f6939f0e"
+          },
+          "official_ci": {
+            "conclusion": "success",
+            "head_sha": "b8bc4b8970bd097be0985092c68c3f4b818f2958",
+            "proof_sha256": "0658e3a7c4bdbeaa1aa4c41e24a1d2b3ab7afd93c566edf2ae4f1fb4f6939f0e",
+            "run_url": "https://github.com/tharunekam/open-math-agents/actions/runs/46385105671"
+          },
           "official_local": {
             "checker_git_blob": "0863c4994bab16c572c45e96c10ce850144e9a47",
             "checker_revision": "b8bc4b8970bd097be0985092c68c3f4b818f2958",
@@ -3756,8 +3770,9 @@
           }
         },
         "owner": "w01",
-        "stage": "submitted",
-        "updated_at": "2026-11-30T08:49:34Z"
+        "scope": "intermediate_step",
+        "stage": "accepted",
+        "updated_at": "2026-11-30T13:21:05Z"
       }
     },
     "oeis-a394500.R1.H1": {
@@ -3944,7 +3959,7 @@
       }
     }
   },
-  "updated_at": "2026-11-30T13:19:24.501000Z",
+  "updated_at": "2026-11-30T13:21:05Z",
   "upstream_repository": "tharunekam/open-math-agents",
   "workers": {
     "w01": {
