@@ -1,0 +1,53 @@
+{
+  "reviewer": "independent repository_state agent",
+  "verdict": "pass",
+  "review_stage": "independent exact-source and arithmetic review",
+  "kernel_checked": false,
+  "official_checker_checked": false,
+  "proof_path": "/workspace/scratch/83720da5f220/rolling/a303429/oeis-a303429.R1.H1.lean",
+  "target": "OMA.R_oeis_a303429_R1.H1",
+  "theorem": "OMA.solution",
+  "proof_sha256": "68c2af8daed8e9af1543a5bbcc963f48e56ae3e07fb61e342b02d6cd04e0466a",
+  "proof_git_blob": "b95d9f1e257e3d95102fade0dde09d9045a4b1e7",
+  "proof_bytes": 10342,
+  "source_main": "8f25765fb90e6a449159638d3082a1cd62b03583",
+  "source_reduction_blob": "275fa10c10df88db9f62e21073a5843e18320c70",
+  "source_statement_blob": "245281df6b50529c61692b4dec94df57a5bee3a7",
+  "proof_parse": {
+    "imports": [
+      "import OMAReductions.R_oeis_a303429_R1",
+      "import Mathlib"
+    ],
+    "theorem_declarations": 1,
+    "case_bullets": 201,
+    "vacuous_cases": [
+      0,
+      1
+    ],
+    "witness_cases": 199,
+    "first_witness_n": 2,
+    "last_witness_n": 200,
+    "all_cases_present_once": true,
+    "all_integer_equalities_recomputed": true,
+    "all_witness_coordinates_nonnegative": true,
+    "admitted_parent_main_referenced": false,
+    "explicit_admissions_or_new_axioms": false,
+    "native_decision_or_custom_tactics": false,
+    "extra_commands_or_declarations": false
+  },
+  "arithmetic_statistics": {
+    "max_k": 2,
+    "max_m": 3,
+    "max_x": 9,
+    "max_y": 14,
+    "zero_k_cases": 142,
+    "zero_m_cases": 119,
+    "zero_square_cases": 27
+  },
+  "independent_witness_artifact_sha256": "3fc9563ae1e18d1ac9d16546142ae9537eff495eca69915984c6038782efd675",
+  "method": "Parse tuple literals from exact proof bytes; recompute Python integer powers/squares; do not read generator or author witness data.",
+  "control_flow": "After intro n hn, interval_cases n uses natural lower bound 0 and upper bound 200; the first two implications are vacuous, remaining cases introduce and discharge the exact existential.",
+  "remaining_gate": "Existing unmodified checker must compile these exact bytes, enforce its root-qualified target guard, and report only allowed axioms.",
+  "scope": "Finite H1 only. H2 and the unbounded parent remain unresolved.",
+  "remote_mutations": false
+}

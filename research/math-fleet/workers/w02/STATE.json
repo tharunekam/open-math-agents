@@ -1,10 +1,10 @@
 {
   "schema_version": 1,
   "worker_id": "w02",
-  "updated_at": "2026-11-30T06:55:32Z",
-  "status": "reviewed_pr_integration_in_progress",
+  "updated_at": "2026-11-30T07:14:18Z",
+  "status": "two_proofs_merged_a303429_official_check_pending",
   "active_run": "w02-pr-cleanup-20261130T0650Z",
-  "active_target": null,
+  "active_target": "oeis-a303429.R1.H1",
   "control_branch": "research/math-fleet-control",
   "research_branch": "research/math-fleet/w02",
   "seed": {
@@ -50,7 +50,7 @@
     "new_owner_exact_proofs_integrated": 1,
     "acceptance_counter_scope": "Existing new_exact_proofs_accepted/new_submissions fields refer to upstream catalog publication; no upstream write was made."
   },
-  "next_action": "Integrate independently reviewed exact proof heads in existing PR20 and PR22 under current user merge authorization, verify merged blobs, then reconcile helper-queue proposals. Preserve the graph helper continuation separately.",
+  "next_action": "Inspect actual unchanged checker result for PR27 revision2. Repair only actual diagnostics, then recheck current main inputs and integrate the same accepted proof head. Record exact verdict and merge; preserve active target fence.",
   "external_claim_held": false,
   "artifacts": [
     "research/math-fleet/workers/w02/runs/20261130T002805Z/verification/FactorRelationBridgeCheck.lean",
@@ -688,15 +688,65 @@
   },
   "integration_review": {
     "worker_generation": 8,
-    "control_acquisition_commit": "5ef0192f72a8ce461d0fed998a0edd929a3d5e12",
-    "exact_target_lease": null,
-    "reviewed_prs": [
-      20,
-      22
-    ],
-    "publication_kind": "maintainer_integration_of_existing_checked_prs",
-    "independent_reviews_complete": true,
-    "new_mathematical_authorship": false,
-    "run_path": "research/math-fleet/workers/w02/runs/20261130T0650Z-pr-integration"
+    "run_path": "research/math-fleet/workers/w02/runs/20261130T0650Z-pr-integration",
+    "merged_proofs": {
+      "repository": "tharunekam/open-math-agents",
+      "pr22": {
+        "pr": 22,
+        "url": "https://github.com/tharunekam/open-math-agents/pull/22",
+        "head": "ad4d9539e673da977df06a395ba7cae6e499b42b",
+        "merge_commit": "f25f74ac56485acdad0d952c466b0f1196f51b8f",
+        "merged_at": "2026-11-30T06:56:25Z",
+        "proof_blob": "98eecabc9f891e34ac936ce99af7cb8ff158e98d",
+        "proof_sha256": "219b51c84d333244435aaa98a89aaec558e9f9bcfa41746d54d7cbd206c49ad7",
+        "official_run": 46361912612,
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "merged_blob_verified": true
+      },
+      "pr20": {
+        "pr": 20,
+        "url": "https://github.com/tharunekam/open-math-agents/pull/20",
+        "head": "708dee30bb5c5db7349e78e9986f8e38e10fa036",
+        "merge_commit": "8f25765fb90e6a449159638d3082a1cd62b03583",
+        "merged_at": "2026-11-30T06:57:28Z",
+        "proof_blob": "41b6aa1f743ae8c4347603ae90b63b2b194f8d1a",
+        "proof_sha256": "262dfc6d02ede2419c826dd95d665708a1aae8b15d63d443fc26e138ddf1d1d7",
+        "official_run": 46361814208,
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "merged_blob_verified": true
+      },
+      "proofs_newly_authored_this_pass": 0,
+      "existing_proofs_integrated": 2,
+      "independent_review_checkpoint": "719c3fae0a23c0bd40618690a619f258349210d5",
+      "full_parent_solved": false
+    },
+    "ordinary_geometry_manuscripts_reviewed": true
+  },
+  "current_work": {
+    "target": "oeis-a303429.R1.H1",
+    "stage": "research",
+    "branch": {
+      "base": "8f25765fb90e6a449159638d3082a1cd62b03583",
+      "baseBranch": "proof-validation/base-8f25765f-a303429",
+      "head": "a6d06e84bfb1a1b0840a8e187dda66ca2342bf54",
+      "branch": "proof-validation/w02-a303429-68c2af8daed8",
+      "path": "proofs/oeis-a303429.R1.H1.lean",
+      "proof_blob": "14cd632e725acc6416e50d5c5f5af726077cca7f",
+      "proof_sha256": "92b5611d5ee7aedfe4c543f1c8d1cc8621446801f0a656254c401c8e377b128c",
+      "revision": 2
+    },
+    "pr": 27,
+    "independent_source_review": "pass_revision2",
+    "kernel_checked": false,
+    "official_checked": false,
+    "parent_closed": false
   }
 }

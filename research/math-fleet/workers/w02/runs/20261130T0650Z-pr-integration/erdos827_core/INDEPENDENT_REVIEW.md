@@ -1,0 +1,27 @@
+# Independent mathematical review of the saturated-chord criterion
+
+**Verdict.** The proposition and its counting consequence are correct under their stated hypotheses. I reviewed the exact `SATURATED_CHORDS.md` with SHA-256 `a66abfb4332a3cffb52ce0da94bc2a7cea595b0989da0033a8ee3d306bd6809f`. The revised text explicitly restricts its numerical endpoint application to the no-rainbow branch and the existing retained inequalities. The coordinate criterion itself needs only general position. This is an ordinary proof review, with independent exact calculations.
+
+1. **Radius and conjugation.** For a fixed chord ab, put z=(a−x)/(b−x), so q(x)=z/conj(z)=w_ax/w_bx. Thus q=e^(2iθ), where θ is the directed angle from b−x to a−x. The sine law gives R²=|a−b|²/(2−q−q⁻¹), with no missing factor of four. Noncollinearity ensures the denominator is positive. If q(x)=q(y) then z(x)/z(y) is real, making the four points concyclic or collinear. Both possibilities violate general position. For equal radii the equation q(x)+q(x)⁻¹=q(y)+q(y)⁻¹ factors as (q(x)−q(y))(1−1/(q(x)q(y)))=0. For distinct completions the second factor must vanish. Conversely reciprocal phases give equal radii. This also derives the multiplicity cap of two. The only remaining self-reciprocal phase is −1, the right-angle case, and it has no distinct partner.
+
+2. **Global product and uniqueness.** Because every root of p is simple, its derivative is nonzero there and u_a is the product of the unit phases w_ax over x≠a. Reversing the difference a−b negates the numerator and denominator together, so w_ab=w_ba. The fixed chord cancels from the ratio of endpoint products; the phase product over the other 35 points is u_a/u_b, with no extra minus sign or conjugation. Seventeen doubletons all contribute one. Their remaining singleton c therefore satisfies w_ac/w_bc=u_a/u_b, or equivalently D_ac=D_bc. Injectivity of q bounds the number of such c by one for every chord.
+
+3. **Clique multiplicities.** At a fixed c, equality of D_ca partitions the remaining vertices. A block of size d supplies choose(d,2) distinct point-pairs. Different blocks at that c are vertex-disjoint. Across different centers a pair in two blocks would have two candidate singletons, which injectivity forbids. Thus the complete graphs on the blocks are edge-disjoint across centers; their vertex sets may intersect. Every saturated chord supplies its unique candidate. The sum of the clique edge counts is exactly the number of chords with a candidate. The difference between that count and the number of saturated chords may be positive.
+
+4. **Deficit at the endpoint.** At a single chord the j doubletons contribute 2j ordered distinct pairs of equal-radius triangles with that chord, so its registered deficit is 34−2j=2(17−j). Summation gives at most δ/2 unsaturated chords. Hence the block edge count lies between 666−δ/2 and 666. I fetched the cited immutable endpoint argument, Git blob `d101daa35a079415a16189ddb685aacb44bb13c3`. At K=58 it gives 9x+400δ+4792y+22F≤18882 for nonnegative terms. Thus δ≤47 and parity sharpens this to δ≤46. The proposed lower bound is 666−23=643. If δ=0 the covered pairs form a partition of the edges of the complete graph. Excluding K=58 requires a further geometric obstruction; the criterion alone supplies no incompatible upper bound.
+
+5. **Punctured polynomial.** Factoring p(z)=(z−c)p_c(z) gives p′(a)=(a−c)p_c′(a) for a≠c. Taking the quotient with its conjugate for (a−c)/(p′(a)p′(c)) recovers precisely D_ac. Its equality for a and b is equivalent to p_c′(a)/p_c′(b) being real and nonzero. The same partition can therefore be obtained from just the punctured configuration. The sign of this real ratio is unrestricted.
+
+## Independent exact examples
+
+The accompanying Python script represents points using homogeneous integer coordinates. It constructs points along prescribed directions of t=z/(z−1) for the anchor 0,1, then verifies every triple determinant is nonzero and every lifted four-point circle determinant is nonzero. It computes triangle radii separately from the side-length and area formula. For every chord it compares the observed singleton classes with the candidates obtained from D and with an independently computed array of punctured derivatives. Multiplication of integer complex pairs and rational squared radii avoids numerical tolerances.
+
+| General-position example | Anchor doubleton classes | Anchor candidate | All predicted / all saturated chords |
+|---|---:|---|---:|
+| 37 points, 17 opposite-angle pairs and a right-angle completion | 17 | Unique, and the actual singleton | 1 / 1 |
+| 37 points, 15 opposite-angle pairs and five singleton classes | 15 | Unique, although the chord is unsaturated | 1 / 0 |
+| Seven-point boundary version with four nonsymmetric directions whose product is real | 0 | Unique, although all five radii are distinct | 1 / 0 |
+
+Each 37-point example checks all 7,770 triples, 66,045 four-sets, and 666 chords. The second example verifies directly in the stated size that a predicted pair can be unsaturated. These examples check the general-position criterion and make no assumption about their no-rainbow endpoint status.
+
+Reproduce with `python3 -I independent_rational_check.py`. Script SHA-256 is `d85e78825ec4ed0a7651cc89aca0df7586044638b1e243e723c982cc5f92c965`. Captured output `independent-rational-results.json` has SHA-256 `de83a625908098fed3f4b36b0fd29cd4d6ff85a634416b349a6ae9bbe8f8d2b5`.

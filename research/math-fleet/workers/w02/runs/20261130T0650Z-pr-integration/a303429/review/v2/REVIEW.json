@@ -1,0 +1,69 @@
+{
+  "reviewer": "independent repository_state agent",
+  "verdict": "pass",
+  "review_stage": "independent exact-source review rebound after naming-only repair",
+  "kernel_checked": false,
+  "official_checker_checked": false,
+  "proof_path": "/workspace/scratch/83720da5f220/rolling/a303429/oeis-a303429.R1.H1.lean",
+  "target": "OMA.R_oeis_a303429_R1.H1",
+  "theorem": "OMA.solution",
+  "proof_sha256": "92b5611d5ee7aedfe4c543f1c8d1cc8621446801f0a656254c401c8e377b128c",
+  "proof_git_blob": "14cd632e725acc6416e50d5c5f5af726077cca7f",
+  "proof_bytes": 10322,
+  "source_main": "8f25765fb90e6a449159638d3082a1cd62b03583",
+  "source_reduction_blob": "275fa10c10df88db9f62e21073a5843e18320c70",
+  "source_statement_blob": "245281df6b50529c61692b4dec94df57a5bee3a7",
+  "proof_parse": {
+    "imports": [
+      "import OMAReductions.R_oeis_a303429_R1",
+      "import Mathlib"
+    ],
+    "theorem_declarations": 1,
+    "case_bullets": 201,
+    "vacuous_cases": [
+      0,
+      1
+    ],
+    "witness_cases": 199,
+    "first_witness_n": 2,
+    "last_witness_n": 200,
+    "all_cases_present_once": true,
+    "all_integer_equalities_recomputed": true,
+    "all_witness_coordinates_nonnegative": true,
+    "admitted_parent_main_referenced": false,
+    "explicit_admissions_or_new_axioms": false,
+    "native_decision_or_custom_tactics": false,
+    "extra_commands_or_declarations": false
+  },
+  "arithmetic_statistics": {
+    "max_k": 2,
+    "max_m": 3,
+    "max_x": 9,
+    "max_y": 14,
+    "zero_k_cases": 142,
+    "zero_m_cases": 119,
+    "zero_square_cases": 27
+  },
+  "independent_witness_artifact_sha256": "3fc9563ae1e18d1ac9d16546142ae9537eff495eca69915984c6038782efd675",
+  "method": "Verify exact old/new hashes, compare all proof-body bytes, compare full non-comment code after only namespace removal and theorem qualification, and apply unchanged linter declaration regex. Carry forward prior independent arithmetic audit.",
+  "control_flow": "After intro n hn, interval_cases n uses natural lower bound 0 and upper bound 200; the first two implications are vacuous, remaining cases introduce and discharge the exact existential.",
+  "remaining_gate": "Existing unmodified checker must compile these exact bytes, enforce its root-qualified target guard, and report only allowed axioms.",
+  "scope": "Finite H1 only. H2 and the unbounded parent remain unresolved.",
+  "remote_mutations": false,
+  "inherited_arithmetic_review": {
+    "proof_sha256": "68c2af8daed8e9af1543a5bbcc963f48e56ae3e07fb61e342b02d6cd04e0466a",
+    "review_sha256": "3062380fb62a113fb3b8f2450be05acef816d251fe0731e9c1708ec95a6a1ee0",
+    "all_199_witness_branches_byte_identical": true,
+    "vacuous_case_branches_byte_identical": true,
+    "case_split_byte_identical": true,
+    "mathematical_enumeration_repeated": false
+  },
+  "naming_repair": {
+    "namespace_wrapper_removed": true,
+    "root_level_fully_qualified_theorem": true,
+    "step_theorem_linter_regex_matches": 1,
+    "solution_or_disproof_mentions": 1,
+    "no_other_code_change": true
+  },
+  "reviewed_body_sha256": "38aa6fcd8e62873769ad9daa0c6957d3173dd66992845e81ebd6ef340652f9fb"
+}
