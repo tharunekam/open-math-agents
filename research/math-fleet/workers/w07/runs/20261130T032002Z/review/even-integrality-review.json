@@ -1,0 +1,120 @@
+{
+  "schema_version": 1,
+  "review_scope": "ordinary mathematics",
+  "reviewed_at_utc": "2026-11-30T03:20:48Z",
+  "reviewer_agent": "/root/github_status",
+  "independence": {
+    "original_source_written_by_reviewer": false,
+    "original_source_modified_by_reviewer": false,
+    "review_method": "Independent reconstruction of the divisor partition, prime-power support, truncated cyclotomic identities, weighted parity, and n=2 case from the exact saved source and exact fork statement."
+  },
+  "repository": "tharunekam/open-math-agents",
+  "target_id": "oeis-a086811",
+  "verdict": "pass_ordinary_mathematics_even_index_integrality_only",
+  "source": {
+    "commit": "b3743aa0cd21735bb579165c817724ee1893bde2",
+    "path": "research/math-fleet/workers/w07/runs/20261129T225526Z/RESEARCH.md",
+    "git_blob_sha1": "af6d8b757ff99c2c7a04dd48172a103296c79a6b",
+    "sha256": "6d50f7aae85c1ae753d5d6120cbce4e4cdba5074eae6b6306cb810e4ed468286",
+    "bytes": 7266,
+    "blob_identity_independently_recomputed": true,
+    "url": "https://github.com/tharunekam/open-math-agents/blob/b3743aa0cd21735bb579165c817724ee1893bde2/research/math-fleet/workers/w07/runs/20261129T225526Z/RESEARCH.md",
+    "preserved_local_path": "/workspace/scratch/6872c24ae503/w07_work/review/source/RESEARCH.b3743aa0.md"
+  },
+  "statement": {
+    "commit": "528f38f78a24a16b211dc1bb4b27fe3e1b376221",
+    "path": "statements/oeis-a086811.lean",
+    "git_blob_sha1": "31c3f3fbfa261b0c95488b7a0810278c0473b284",
+    "sha256": "c913033fa25d2396fc04528348d4ed86ae546885b39a0201975e8b87459df05d",
+    "bytes": 1908,
+    "blob_identity_independently_recomputed": true,
+    "namespace": "OMA.S_oeis_a086811",
+    "M_definition": "M(n) = n * primorial(n)",
+    "b_definition": "b(n,q) = M(n) * sum_{d|M(n)} (coeff_n Phi_d + coeff_n Phi_(d*q))/(2*d), over Q",
+    "main_requirement": "For every n >= 2 and prime q > n, b(n,q) is an integer AND b(n,q) >= 0.",
+    "url": "https://github.com/tharunekam/open-math-agents/blob/528f38f78a24a16b211dc1bb4b27fe3e1b376221/statements/oeis-a086811.lean",
+    "preserved_local_path": "/workspace/scratch/6872c24ae503/w07_work/review/source/oeis-a086811.528f38f7.lean"
+  },
+  "reviewed_conclusion": "For every even natural n >= 2 and every prime q > n, there exists z in Z with b(n,q) = z in Q.",
+  "proof_steps": [
+    {
+      "id": "integral_numerator",
+      "conclusion": "2*b(n,q) = S = sum_{d|M} (M/d)*(a_d(n)+a_(dq)(n)) is an integer.",
+      "justification": "M > 0 and all positive divisors d divide M exactly. Integer cyclotomic coefficients transport to the rational definition."
+    },
+    {
+      "id": "odd_weight_slice",
+      "conclusion": "For n = 2^s*r with s >= 1 and r odd, odd M/d is equivalent to v_2(d)=s+1.",
+      "justification": "primorial(n) contains 2 to exponent exactly one. All divisors outside this slice have even integer contribution."
+    },
+    {
+      "id": "bertrand_prime",
+      "conclusion": "For even n >= 4 choose an odd prime ell with n/2 < ell <= n, ell not dividing n, and v_ell(M)=1.",
+      "justification": "Bertrand applies to n/2 >= 2. If ell divided n, n < 2*ell would force n=ell, contradicting even n and odd ell. Primorial contributes one ell."
+    },
+    {
+      "id": "divisor_pairing",
+      "conclusion": "The odd-weight divisor slice partitions into pairs (d,ell*d) indexed by ell not dividing d.",
+      "justification": "v_ell(M)=1 makes multiplication/division by ell a fixed-point-free involution. Since ell is odd it preserves the 2-adic slice. M/d=ell*(M/(ell*d))."
+    },
+    {
+      "id": "sparse_cyclotomic_support",
+      "conclusion": "Phi_d(X)=Phi_(2*u)(X^(2^s)) for d=2^(s+1)*u, u odd. The same sparsity holds for ell*d.",
+      "justification": "Primitive-root orders prove the prime-power expansion identity. Nonconstant exponents are positive multiples of 2^s. Since 2^s*ell > n and q > n, substitution X^ell or X^q has no positive terms through degree n."
+    },
+    {
+      "id": "truncated_product_identities",
+      "conclusion": "In Z[X]/(X^(n+1)), P*Q=P*R=Q*T=1 for P=Phi_d,Q=Phi_(ell*d),R=Phi_(q*d),T=Phi_(ell*q*d).",
+      "justification": "For a prime p not dividing m, Phi_m(X)*Phi_(mp)(X)=Phi_m(X^p). Here ell does not divide d and q divides neither d nor ell*d. All four relevant indices exceed 1, so constant coefficient is 1."
+    },
+    {
+      "id": "coefficient_pair_equality",
+      "conclusion": "Q=R and T=P in the truncated ring, hence a_d(n)+a_(dq)(n)=a_(ell*d)(n)+a_(ell*d*q)(n).",
+      "justification": "A polynomial of constant coefficient 1 is a unit modulo X^(n+1), with a finite geometric inverse; cancellation is valid over Z without passing to a field."
+    },
+    {
+      "id": "paired_parity",
+      "conclusion": "Each pair contributes (ell+1)*(M/(ell*d)) times a common integer coefficient sum, so its contribution is even.",
+      "justification": "ell is odd. Negative coefficient sums cause no difficulty for divisibility. All unpaired terms were already even."
+    },
+    {
+      "id": "n_equals_two",
+      "conclusion": "For every prime q>2, b(2,q)=3.",
+      "justification": "M=4; divisors 1,2,4 have coefficient-pair sums 1,1,0. The weighted numerator is 4+2+0=6. Phi_(2q)=Phi_q(-X), Phi_(4q)=Phi_(2q)(X^2) justify the needed coefficients."
+    }
+  ],
+  "important_formalization_obligations": [
+    "State the theorem with Even n and 2 <= n, plus q.Prime and n < q.",
+    "Reconcile the Q-valued definition of b with an integer numerator before using parity.",
+    "Prove the complete positive-divisor partition and v_ell(M)=1, including the no-ell-in-n argument.",
+    "Use cyclotomic expansion only after establishing oddness of u and all required coprimality conditions.",
+    "Establish truncated-ring or coefficientwise cancellation using constant coefficient 1; cancellation by an arbitrary polynomial would be invalid.",
+    "Prove n=2 separately rather than silently using an odd Bertrand prime.",
+    "Preserve the distinction between integrality and nonnegativity."
+  ],
+  "verification": {
+    "Lean_verified": false,
+    "Lean_executed_by_reviewer": false,
+    "official_checker_executed": false,
+    "new_finite_tests_executed": false,
+    "existing_finite_test_file_read": "research/math-fleet/workers/w07/runs/20261129T225526Z/check_mean.py",
+    "existing_test_scope": "Saved script checks n=2,4,...,22 at q=nextprime(n); this review does not rely on these checks as proof.",
+    "source_and_statement_git_blob_identities_verified": true
+  },
+  "unresolved": {
+    "odd_index_integrality": "Not proved or independently sourced by this review.",
+    "nonnegativity": "Unresolved; no sign argument is supplied for individual or aggregate cyclotomic coefficient sums.",
+    "complete_catalog_conjunction": "Not established.",
+    "exact_target_eligibility": "Not established by ordinary mathematical review; saved source labels live availability unconfirmed.",
+    "novelty_or_priority": "Not assessed; no new-result or originality claim.",
+    "standard_identities_in_pinned_Lean": "Ordinary identities justified mathematically; exact pinned library interfaces still require formal implementation."
+  },
+  "counts": {
+    "new_catalog_obligations_closed": 0,
+    "new_submissions": 0,
+    "new_acceptances": 0,
+    "new_Lean_checks": 0,
+    "independent_ordinary_math_reviews": 1
+  },
+  "summary": "No mathematical defect found in the saved even-index parity route. It proves even-index integrality in ordinary mathematics, including the separately checked n=2 case. It cannot support an exact catalog completion or submission of the full conjunction without additional proof."
+}

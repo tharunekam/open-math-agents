@@ -1,0 +1,133 @@
+{
+  "schema_version": 1,
+  "recorded_utc": "2026-11-30T03:35:36.910425+00:00",
+  "reviewer": "/root/lean_feasibility",
+  "review_kind": "bounded independent source review, metadata reconciliation, and targeted direct-polynomial edge checks",
+  "stage": "research",
+  "verdict": "No blocking defect found for the recorded finite CLI regression scope.",
+  "artifacts": {
+    "source": {
+      "path": "/workspace/scratch/6872c24ae503/w07_work/cyclotomic_audit.py",
+      "sha256": "e40a18e41756d77b0078c3d36396067f7bbc1d92eefdc11ac0321716a27edc05",
+      "bytes": 10372
+    },
+    "results": {
+      "path": "/workspace/scratch/6872c24ae503/w07_work/audit.json",
+      "sha256": "696744f2e824d26ff36e89deadb16f15534d28c0999a384c41d51f58727b3649",
+      "bytes": 13497
+    },
+    "log": {
+      "path": "/workspace/scratch/6872c24ae503/w07_work/audit.log",
+      "sha256": "7476d47972f8ba1e7c47ca16ba8af175f61e88966104913ee76ed61c7c11f9f4",
+      "bytes": 740
+    }
+  },
+  "review_process": {
+    "python_debug": true,
+    "python_optimize_flag": 0,
+    "full_audit_rerun_by_reviewer": false
+  },
+  "author_run_evidence": {
+    "reported_by": "/root",
+    "normal_final_source_run_exit_code": 0,
+    "tool_session_id": 19816,
+    "provenance": "The root agent reported final-source completion; this reviewer read and reconciled the resulting audit.json and audit.log, but did not independently replay the complete audit.",
+    "optimized_cli_run_reported_exit_code": 1,
+    "optimized_cli_guard_confirmed_in_source": true,
+    "optimized_cli_output_absent_reported_by_root": true,
+    "author_runtime_flags_recorded_in_result": false
+  },
+  "scope": {
+    "n_range": [
+      2,
+      32
+    ],
+    "n_cases": 31,
+    "q_cases": 62,
+    "q_selection": "The first two primes strictly greater than each n; independently regenerated from SymPy.",
+    "coefficient_engine_reference_check": "For indices m=1..160, the script constructs SymPy cyclotomic polynomials and compares their coefficient prefix 0..32. It does not compare every coefficient of every full polynomial.",
+    "large_index_engine_limitation": "Higher cyclotomic indices used in divisor sums are evaluated by the same exact truncated Moebius-product engine. They are not all independently compared with full SymPy polynomials.",
+    "counter_semantics": "Counters count assertion events across both q choices. In particular, q-independent odd-stage identities are checked again for each q; counts are not numbers of independent proofs.",
+    "reconciled_counters": {
+      "reciprocal_prefix_checks": 53320,
+      "even_index_pair_orbit_checks": 3972,
+      "paired_coefficient_equalities": 113320,
+      "odd_first_stage_pairs": 4594,
+      "odd_squarefree_pair_checks": 1362
+    }
+  },
+  "checks": [
+    {
+      "name": "Moebius product and truncation",
+      "result": "passed source review",
+      "detail": "For m>1, factors with exponent degree above n cannot affect the prefix. Descending updates multiply by 1-X^e; ascending updates divide by 1-X^e. All prefix arithmetic is integer arithmetic."
+    },
+    {
+      "name": "Phi_1 sign and length",
+      "result": "passed targeted independent execution",
+      "detail": "Direct SymPy checks at n=0,1,2,3 confirmed [-1], [-1,1], [-1,1,0], and [-1,1,0,0]. The d=1 exception is correctly excluded from constant-one reciprocal checks."
+    },
+    {
+      "name": "Exact n=2 and n=3 cases",
+      "result": "passed targeted independent execution",
+      "detail": "Direct SymPy coefficients and Fraction summation give n=2,q=3,5: terms {1:1,2:1,4:0}, b=3; n=3,q=5,7: terms {1:1,2:-1,3:1,6:-1,9:0,18:0}, b=6."
+    },
+    {
+      "name": "Integer division and rational normalization",
+      "result": "passed source review",
+      "detail": "Divisor enumeration uses exact integer factorization and positive divisors. Consequently M//d is exact. L and V divisions in the odd branch are accompanied by divisibility assertions. Fraction is used before checking integrality and before converting b to int."
+    },
+    {
+      "name": "Finite prime arithmetic",
+      "result": "passed source and metadata review",
+      "detail": "Floating square-root primality is used only for small prime candidates in the bounded CLI scope; factorization of large M and d uses integer arithmetic. The recorded primes, M values, and divisor counts were independently reconciled with SymPy."
+    },
+    {
+      "name": "Even pairing coverage",
+      "result": "passed source review",
+      "detail": "The code asserts pair membership, disjointness, complete coverage of odd-weight divisors, truncated product identities, coefficient equality, exact weight relation, and even contribution."
+    },
+    {
+      "name": "Odd indexing and coverage",
+      "result": "passed source review",
+      "detail": "The shifted right-hand tuple has length ell+(n-ell+1)=n+1. Residual degree is n-ell. The code checks the coefficient-one Moebius parity, the first pairing identity, actual numerator parity, squarefree partner membership and complete coverage."
+    },
+    {
+      "name": "Counter and log consistency",
+      "result": "passed independent metadata reconciliation",
+      "detail": "All five event counters match sums reconstructed from case records. audit.log equals audit.json with cases omitted; all 31 n rows and 62 q choices are present."
+    },
+    {
+      "name": "Negative individual summand",
+      "result": "passed targeted independent execution",
+      "detail": "The n=3,q=5,d=2 entry has coefficient sum -1 and weighted numerator contribution -9, while total b=6. The report correctly distinguishes an individual negative term from a negative total."
+    },
+    {
+      "name": "Finite scope and positivity wording",
+      "result": "passed source review",
+      "detail": "The script and report explicitly say finite regression only; all_observed_values_nonnegative records observations and nonnegativity_proven is false."
+    }
+  ],
+  "findings_resolved_during_review": [
+    {
+      "id": "prefix_scope_label",
+      "severity": "reporting",
+      "finding": "The previous full_polynomial_engine_crosschecks label could suggest full-polynomial equality.",
+      "resolution": "Renamed direct_polynomial_prefix_crosschecks. The final report and README explicitly limit comparison to coefficients 0..32."
+    },
+    {
+      "id": "optimized_python_assertions",
+      "severity": "execution precondition",
+      "finding": "The audit uses assert throughout; an optimized CLI run could previously emit passed without executing checks.",
+      "resolution": "The final CLI refuses to run when __debug__ is false. Root reported an optimized run exiting 1 without an output artifact; reviewer confirmed the guard in final source."
+    }
+  ],
+  "remaining_limitations": [
+    "This is finite computational regression and code review, not a proof for all n or all admissible q.",
+    "The mathematical pairing arguments and Lean elaboration/kernel acceptance are outside this code review.",
+    "The expectation/mean-value normalization reuses the same coefficient terms; it checks rational algebra and does not independently establish the Moree-Hommersom theorem or its source interpretation.",
+    "No nonnegativity theorem, claim of novelty, target lease, official checker approval, submission, or acceptance follows from this audit."
+  ],
+  "remote_operations": "None in this review task.",
+  "mutations": "Only this review JSON was written; audited source and result files were not edited by the reviewer."
+}

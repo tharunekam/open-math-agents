@@ -1,0 +1,82 @@
+{
+  "schema_version": 1,
+  "updated_at": "2026-11-30T03:36:53.817329+00:00",
+  "repository": "tharunekam/open-math-agents",
+  "repository_scope": "Only this repository is authorized by the current user instruction; no other GitHub repository was queried or changed.",
+  "worker": "w07",
+  "run_id": "w07-cyclotomic-resume-24636d05-51e0-41a9-9cf2-5df97973e82a",
+  "worker_generation": 3,
+  "worker_acquisition_commit": "5429f01fc3ffcf271fd298014fb79585c4799659",
+  "exact_target": "oeis-a086811",
+  "statement_commit": "528f38f78a24a16b211dc1bb4b27fe3e1b376221",
+  "statement_blob": "31c3f3fbfa261b0c95488b7a0810278c0473b284",
+  "statement_sha256": "c913033fa25d2396fc04528348d4ed86ae546885b39a0201975e8b87459df05d",
+  "target_lease": false,
+  "external_claim": false,
+  "stage": "research",
+  "ordinary_integrality_argument": "complete and independently reviewed for all n>=2 and every prime q>n; known mathematics",
+  "uniform_partition_argument_reviewed": false,
+  "uniform_partition_argument": {
+    "path": "research/math-fleet/workers/w07/runs/20261130T032002Z/odd/PARTITION_INTEGRALITY.md",
+    "sha256": "87b627a0749727f90537748f1a83126bd7c6d8a8fa0a35c18d614c5a5ce73b7a",
+    "prime_input": "Bertrand only; stronger prime-interval lemma not required",
+    "formal_tradeoff": "requires finite coefficient partition expansion and divisor involutions",
+    "lean_verified": false
+  },
+  "known_result": {
+    "author": "Sherry Gong",
+    "year": 2009,
+    "doi": "10.1016/j.jnt.2009.04.008",
+    "normalization": "b(n,q)=e_n*n*product_{p<=n}(p+1)",
+    "confirmation": "Gallot-Moree-Hommersom 2011 published paper, concluding Remark p.204; exact factor from Theorem 4 p.192",
+    "original_full_text_retrieved": false
+  },
+  "lean_draft": {
+    "path": "research/math-fleet/workers/w07/runs/20261130T032002Z/lean/ParityPairing.lean",
+    "sha256": "d3b204b9b6fe8c2dc2cc8b9c8ccea470d82c4c7bae80817f85807fbdce956442",
+    "declarations": 6,
+    "compiled": false,
+    "scope": "conditional generic algebra and finite parity pairing only"
+  },
+  "finite_audit": {
+    "path": "research/math-fleet/workers/w07/runs/20261130T032002Z/audit.json",
+    "exit_code": 0,
+    "source_sha256": "e40a18e41756d77b0078c3d36396067f7bbc1d92eefdc11ac0321716a27edc05",
+    "result_sha256": "696744f2e824d26ff36e89deadb16f15534d28c0999a384c41d51f58727b3649",
+    "n_range": [
+      2,
+      32
+    ],
+    "q_choices_per_n": 2,
+    "direct_polynomial_prefix_crosschecks": 160,
+    "reciprocal_prefix_checks": 53320,
+    "even_pair_orbits": 3972,
+    "odd_first_stage_pairs": 4594,
+    "odd_squarefree_pairs": 1362,
+    "optimized_mode_test_exit_code": 1,
+    "infinite_proof": false
+  },
+  "verification_blocker": "No discoverable Lean/Lake/Elan runtime in approved locations; about 565 MiB free. Existing w10 verifier owner remains separate and was not mutated.",
+  "mathematical_blocker": "Nonnegativity conjunct remains unproved; integrality does not establish sign.",
+  "new_lean_checks": 0,
+  "new_official_checks": 0,
+  "new_submissions": 0,
+  "new_catalog_closures": 0,
+  "new_merges": 0,
+  "controller_handoff": {
+    "recipient_role": "w01 coordinator and live w10 verifier owner",
+    "direct_subchat_contact": false,
+    "reason": "No prior main subchat exists in this collaboration tree; Personal Context returned disabled. No conversation identifier was inferred from worker run IDs.",
+    "next_actions": [
+      "Classify A086811 integrality as known mathematical theorem awaiting formalization; retain nonnegativity as separate unresolved requirement.",
+      "Compile the exact ParityPairing draft under the already available pinned runtime, then capture guards and axioms; do not count static checks as Lean success.",
+      "Choose the reviewed integrality proof route with the smallest formal dependency cost, then implement coefficient normalization and divisor/partition bridges.",
+      "A full catalog proof still needs a substantive nonnegativity argument and current eligible ownership; if unavailable, preserve this known-result formalization handoff and select a distinct eligible tractable obligation in the same authorized repository."
+    ]
+  },
+  "reasoning_configuration": {
+    "user_requested": "highest effort",
+    "new_subagent_override": "ultra",
+    "scheduler_model_or_effort_changed": false
+  }
+}

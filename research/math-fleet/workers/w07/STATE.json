@@ -1,9 +1,13 @@
 {
   "schema_version": 1,
   "worker_id": "w07",
-  "updated_at": "2026-11-29T22:55:26Z",
-  "status": "research_checkpoint",
-  "active_run": null,
+  "updated_at": "2026-11-30T03:36:53.817329+00:00",
+  "status": "ordinary_integrality_reviewed_lean_pending_sign_unresolved",
+  "active_run": {
+    "run_id": "w07-cyclotomic-resume-24636d05-51e0-41a9-9cf2-5df97973e82a",
+    "worker_generation": 3,
+    "scope": "complementary integrality reconstruction and source review; no exact target claim"
+  },
   "active_target": null,
   "control_branch": "research/math-fleet-control",
   "research_branch": "research/math-fleet/w07",
@@ -26,7 +30,7 @@
   "evidence": {
     "new_exact_proofs_accepted": 0,
     "new_submissions": 0,
-    "research_artifact": "research/math-fleet/workers/w07/runs/20261129T225526Z/RESEARCH.md",
+    "research_artifact": "research/math-fleet/workers/w07/runs/20261130T032002Z/README.md",
     "seed_pr": 110615,
     "seed_pr_head": "eec9683c20ff43a837da3e59fba91c56b40ca9e6",
     "seed_pr_workflows": 0,
@@ -34,14 +38,53 @@
     "even_mean_cases_passed": 11,
     "kernel_checked": false,
     "official_checked": false,
-    "independent_review": false
+    "independent_review": true,
+    "review_scope": "ordinary integrality proof only; no Lean or full-conjunction verdict",
+    "integrality_reconstruction": {
+      "stage": "research",
+      "known_result": true,
+      "ordinary_all_indices_reviewed": true,
+      "uniform_partition_argument_reviewed": false,
+      "handoff": "research/math-fleet/workers/w07/runs/20261130T032002Z/HANDOFF.json",
+      "manifest": "research/math-fleet/workers/w07/runs/20261130T032002Z/ARTIFACTS.json",
+      "lean_checked": false,
+      "official_checked": false,
+      "nonnegativity_proved": false,
+      "new_submissions": 0,
+      "new_catalog_closures": 0
+    }
   },
-  "next_action": "Verify A086811 live availability, prior art and descendants; independently review even-index parity pairing and formalize a scoped helper with pinned Lean runtime, then investigate odd integrality and nonnegativity.",
+  "next_action": "Read the hash-bound integrality handoff; use the existing verifier owner for exact draft compilation and complete the missing coefficient/divisor or partition bridges. Integrality is a known theorem, not the remaining sign conjecture. No whole-target submission until nonnegativity and current eligibility are established. Keep repository operations inside tharunekam/open-math-agents.",
   "candidate": {
     "id": "oeis-a086811",
     "shard": 6,
     "availability_confirmed": false,
-    "scope": "even-index integrality candidate argument only",
+    "scope": "complete ordinary integrality reconstruction; nonnegativity unresolved",
     "target_lease": false
+  },
+  "previous_checkpoint": {
+    "branch_head": "b3743aa0cd21735bb579165c817724ee1893bde2",
+    "state_blob": "47bd2c9619c2b6bcef98b47d75ec43d9c37396d1",
+    "updated_at": "2026-11-29T22:55:26Z"
+  },
+  "repository_scope_override": {
+    "repository": "tharunekam/open-math-agents",
+    "source": "Current user explicitly restricted work to this repository",
+    "other_github_repositories_allowed": false,
+    "primary_mathematical_literature_consulted": true
+  },
+  "last_run": {
+    "run_id": "w07-cyclotomic-resume-24636d05-51e0-41a9-9cf2-5df97973e82a",
+    "worker_generation": 3,
+    "run_path": "research/math-fleet/workers/w07/runs/20261130T032002Z",
+    "status": "checkpointed_research",
+    "target_lease": false,
+    "worker_acquisition_commit": "5429f01fc3ffcf271fd298014fb79585c4799659",
+    "ordinary_integrality_independently_reviewed": true,
+    "new_lean_checks": 0,
+    "new_official_checks": 0,
+    "new_submissions": 0,
+    "new_merges": 0,
+    "registry_release": "finish transaction after branch readback"
   }
 }

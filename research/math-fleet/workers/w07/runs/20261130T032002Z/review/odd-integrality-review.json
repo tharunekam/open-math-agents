@@ -1,0 +1,214 @@
+{
+  "schema_version": 1,
+  "review_scope": "ordinary mathematics",
+  "reviewer_agent": "/root/github_status",
+  "reviewed_on_utc_date": "2026-11-30",
+  "independence": {
+    "proof_author_agent": "/root/cyclotomic_integrality",
+    "even_simplification_source_agent": "/root/lean_feasibility",
+    "reviewer_authored_source": false,
+    "reviewer_modified_source": false,
+    "source_frozen_by_author_before_final_review": true,
+    "method": "Independent algebraic reconstruction, boundary-case calculation, direct inspection of the published prime lemma, and verification of source hashes."
+  },
+  "verdict": "pass_odd_index_integrality_and_even_simplification_relative_to_verified_published_prime_lemma",
+  "source": {
+    "local_path": "/workspace/scratch/6872c24ae503/w07_work/odd/ODD_INTEGRALITY.md",
+    "bytes": 11805,
+    "sha256": "9bd88468b7e964dd7d2c3b58cd0580ee235c3232c5cdd124e6619b285a56a557",
+    "git_blob_sha1": "f95f954fb9dcd5b5a05ee5a1638707b57aa86a6a",
+    "exact_hash_independently_recomputed": true,
+    "proof_sections_reviewed": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7
+    ],
+    "normalization_section_reviewed": 8,
+    "source_status_review": "The published 2011 paper's Lemma 10, Theorem 4, modified-coefficient definition, concluding Gong remark, and separate P5 were independently read."
+  },
+  "exact_catalog_statement": {
+    "repository": "tharunekam/open-math-agents",
+    "path": "statements/oeis-a086811.lean",
+    "snapshot_commit": "528f38f78a24a16b211dc1bb4b27fe3e1b376221",
+    "git_blob_sha1": "31c3f3fbfa261b0c95488b7a0810278c0473b284",
+    "sha256": "c913033fa25d2396fc04528348d4ed86ae546885b39a0201975e8b87459df05d",
+    "target": "For all n >= 2 and primes q > n, b(n,q) is an integer and b(n,q) >= 0.",
+    "proven_scope_ordinary_mathematics": "For all n >= 2 and primes q > n, b(n,q) is an integer.",
+    "remaining_conjunct": "b(n,q) >= 0"
+  },
+  "cited_prime_dependency": {
+    "authors": [
+      "Yves Gallot",
+      "Pieter Moree",
+      "Huib Hommersom"
+    ],
+    "title": "Value distribution of cyclotomic polynomial coefficients",
+    "publication": "Uniform Distribution Theory 6 (2011), no. 2, 177-206",
+    "url": "https://pcwww.liv.ac.uk/~karpenk/JournalUDT/vol06/no2/13GaMoHo11-2.pdf",
+    "theorem": "Lemma 10",
+    "printed_page": 186,
+    "statement_paraphrase": "For each k >= 13, some consecutive odd primes p1 < p2 < p3 satisfy p3 <= k < p1+p2.",
+    "independently_retrieved_and_read": true,
+    "application": "Take ell=p2 and r=p1. Then ell<n, 2*ell>n, r<=n, r+ell>n, and the two primes are distinct and odd.",
+    "proof_dependency_boundary": "The cited theorem is a legitimate ordinary mathematical input. This review does not reconstruct its underlying prime-interval theorem or assert its availability in Lean.",
+    "small_cases": [
+      {
+        "n": 5,
+        "ell": 3,
+        "r": 5
+      },
+      {
+        "n": 7,
+        "ell": 5,
+        "r": 3
+      },
+      {
+        "n": 9,
+        "ell": 7,
+        "r": 5
+      },
+      {
+        "n": 11,
+        "ell": 7,
+        "r": 5
+      }
+    ],
+    "all_small_case_hypotheses_checked": true
+  },
+  "checks": [
+    {
+      "id": "integer_numerator",
+      "verdict": "pass",
+      "detail": "N=2*b=sum_{d|M}(M/d)*A_d is integral because M>0, divisors are positive, and cyclotomic coefficients are integers."
+    },
+    {
+      "id": "odd_weight_reduction",
+      "verdict": "pass",
+      "detail": "For odd n, M=2L with L odd. Odd divisors have even weights; even divisors 2u, u|L, have odd weights. Only the congruence N=sum_{u|L}A_(2u) mod2 is claimed."
+    },
+    {
+      "id": "unit_series_boundary",
+      "verdict": "pass",
+      "detail": "f_u=Phi_(2u) has constant1 even at u=1. q>n implies q is coprime to every divisor of M; hence A_(2u) equals coeff_n(f_u+f_u^-1) over Z."
+    },
+    {
+      "id": "linear_coefficient",
+      "verdict": "pass",
+      "detail": "For odd u, coeff_1 Phi_(2u)=-mu(2u)=mu(u), including u=1. Reduction mod2 is exactly the squarefree indicator."
+    },
+    {
+      "id": "first_pairing_domain",
+      "verdict": "pass",
+      "detail": "n/2<ell<n implies ell does not divide n; thus ell has exponent exactly1 in L. The divisors of L are uniquely v and ell*v with v|V=L/ell. r divides V because r is distinct from ell."
+    },
+    {
+      "id": "first_pairing_algebra",
+      "verdict": "pass",
+      "detail": "In F2[X]/(X^(n+1)), E=1+c_v*X^ell satisfies E^2=1 since2*ell>n. Therefore f_(ell*v)=E*f_v^-1, its inverse=E*f_v, and H_v+H_(ell*v)=c_v*X^ell*H_v."
+    },
+    {
+      "id": "squarefree_restriction",
+      "verdict": "pass",
+      "detail": "Extracting coefficient n reduces to coeff_(n-ell) H_v summed only over squarefree divisors of V; nonsquarefree v contribute zero."
+    },
+    {
+      "id": "second_pairing_domain",
+      "verdict": "pass",
+      "detail": "Squarefree divisors of V pair uniquely as w,r*w with r not dividing w. This does not require r to have exponent1 in V. The small case n5 has r5 with higher multiplicity and remains valid."
+    },
+    {
+      "id": "second_pairing_algebra",
+      "verdict": "pass",
+      "detail": "With m=n-ell and r>m, f_w(X^r)=1 modulo X^(m+1). Coprime-prime expansion gives f_(r*w)=f_w^-1 there and H_(r*w)=H_w, so each pair cancels over F2."
+    },
+    {
+      "id": "odd_small_base",
+      "verdict": "pass",
+      "detail": "At n3, M18 and A_d for d1,2,3,6,9,18 equal1,-1,1,-1,0,0 for every prime q>3. Weighted numerator18-9+6-3=12, so b3q=6."
+    },
+    {
+      "id": "even_simplification",
+      "verdict": "pass",
+      "detail": "For even n>=4, 4 divides M. If M/d is odd then4 divides d, and Phi_d(X)=Phi_(d/2)(X^2) since d/2 is even. Its linear coefficient is0. Substitution at ell>n/2 is1 through degree n, so the existing even pairing proof needs no full2-adic valuation decomposition."
+    },
+    {
+      "id": "even_small_base",
+      "verdict": "pass",
+      "detail": "The separate n2 proof is retained unchanged: b2q=3 for every prime q>2."
+    },
+    {
+      "id": "normalization",
+      "verdict": "pass",
+      "detail": "The modified C_1=1-X corrects the index1 inverse-series sign. For n>=2, its positive-power coefficient agrees with Phi1, while inverse coefficient agrees with Phiq for q>n. Theorem4's factor simplifies to f_n=e_n*n*prod_(p<=n)(p+1)=b(n,q)."
+    }
+  ],
+  "independent_review_findings": {
+    "mathematical_defects_found": [],
+    "proof_changes_required": [],
+    "essential_hypotheses_not_to_drop": [
+      "ell<n, so ell cannot divide n and its multiplicity is exactly1 in L.",
+      "r and ell are distinct odd primes; r divides V and r>n-ell.",
+      "The second pairing is over squarefree divisors, not all divisors of V.",
+      "All inverses are of series with constant1; the argument does not cancel an arbitrary nonunit in a truncated ring.",
+      "The first-pairing identity is in characteristic2, while integer weights are discarded only after reducing modulo2.",
+      "n2 and n3 are separate exact base cases."
+    ]
+  },
+  "relation_to_prior_review": {
+    "path": "/workspace/scratch/6872c24ae503/w07_work/review/even-integrality-review.json",
+    "preserved_unchanged": true,
+    "update": "The earlier review's even-n verdict stands. Odd-n integrality was outside that earlier review; it is now supplied by this separately authored and independently reviewed argument. The even simplification is approved."
+  },
+  "finite_audit_scope": {
+    "reviewer_reran_finite_auditor": false,
+    "parent_reported_result": "pass",
+    "parent_reported_range": "n2..32, two primes q per index",
+    "parent_reported_counts": {
+      "full_polynomial_engine_crosschecks": 160,
+      "reciprocal_prefix_checks": 53320,
+      "even_pairs": 3972,
+      "odd_first_stage_pairs": 4594,
+      "odd_squarefree_pairs": 1362
+    },
+    "evidentiary_role": "Supplementary parent-run finite evidence only; not used as the universal proof or a Lean verdict."
+  },
+  "formalization_status": {
+    "Lean_verified": false,
+    "reviewer_invoked_Lean": false,
+    "official_checker_executed": false,
+    "statement_guard_executed": false,
+    "allowed_axiom_audit_executed": false,
+    "additional_required_interfaces": [
+      "Exact integer-numerator to rational b bridge",
+      "Coprime-prime cyclotomic expansion and inversion in truncated rings",
+      "Linear coefficient / Mobius / squarefree parity identity",
+      "Divisor pairing at exact prime multiplicity1",
+      "Squarefree-divisor pairing without requiring multiplicity1",
+      "A formal proof of the two-prime existence input or a verified replacement",
+      "Separate n2 and n3 coefficient computations"
+    ]
+  },
+  "nonnegativity": {
+    "proved": false,
+    "reason": "Parity discards signs and magnitudes; no inequality remains after the reductions.",
+    "negative_summand_example_checked": "n3,q5,d2 contributes -9 to N although total N=12.",
+    "catalog_conjunction_completed": false
+  },
+  "prior_art": {
+    "novelty_claim": false,
+    "independent_published_status_check": "The 2011 paper's concluding remark on p204 attributes all-index integrality in the equivalent normalization to Sherry Gong.",
+    "Gong_original_proof_independently_reviewed": false,
+    "note": "This is a reconstructed proof of known ordinary mathematics, with a future Lean formalization still needed."
+  },
+  "counts": {
+    "new_Lean_checks": 0,
+    "new_catalog_obligations_closed": 0,
+    "new_submissions": 0,
+    "new_acceptances": 0,
+    "independent_ordinary_math_reviews": 1
+  }
+}
