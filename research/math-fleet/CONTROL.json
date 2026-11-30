@@ -14,14 +14,6 @@
   },
   "events": [
     {
-      "at": "2026-11-30T08:08:58Z",
-      "op": "heartbeat",
-      "revision": 429,
-      "run_id": "w02-finite-cover-20261130T0750Z",
-      "target": null,
-      "worker": "w02"
-    },
-    {
       "at": "2026-11-30T08:09:12Z",
       "op": "heartbeat",
       "revision": 430,
@@ -812,9 +804,17 @@
       "run_id": "w03-continuation-20261130T035409194Z-l2nj6ijz7t",
       "target": null,
       "worker": "w03"
+    },
+    {
+      "at": "2026-11-30T10:20:50Z",
+      "op": "record",
+      "revision": 529,
+      "run_id": "w05-root-catalog-33b0382d-1c69-4d72-8db3-041ac0ef4e2d",
+      "target": "oeis-a116943.R1.H1",
+      "worker": "w05"
     }
   ],
-  "revision": 528,
+  "revision": 529,
   "schema_version": 1,
   "targets": {
     "Erdos1013.erdos_1013.parts.ii.R2.H1": {
@@ -2029,7 +2029,66 @@
         "worker_generation": 5
       },
       "publish_intent": null,
-      "record": null
+      "record": {
+        "evidence": {
+          "artifact": {
+            "head_sha": "4a137106944389d015496ca4fcbc4a68621166c5",
+            "kind": "exact_target_proof",
+            "path": "proofs/oeis-a116943.R1.H1.lean",
+            "proof_sha256": "c65e2641f992e7dfdf8b5e913aa735e8be1b081e40f934d431e2680ef1aff144",
+            "scope": "finite_catalog_intermediate_H1",
+            "target_id": "oeis-a116943.R1.H1"
+          },
+          "clean_candidate": {
+            "base": "a2e84e16313577c6f3c368337a65aff55477d991",
+            "bytes": 1624,
+            "git_blob": "bd22a3ebf071dd9573172dbe957852c5b2d7c3c7",
+            "review_ref": "https://github.com/tharunekam/open-math-agents/blob/b6814e044dc1c2f30b997540ba97d890c5ed6ee4/research/math-fleet/workers/w05/runs/20261130T1019Z-a116943/CLEAN-HEAD-REVIEW.json",
+            "sole_changed_path": "proofs/oeis-a116943.R1.H1.lean",
+            "tree": "93e340b8ecc59a904ef5625f676823ac7f3c4cf8"
+          },
+          "final_eligibility": {
+            "all_open_prs": 9,
+            "canonical_branch_absent": true,
+            "checked_filenames": 418,
+            "main": "a2e84e16313577c6f3c368337a65aff55477d991",
+            "matches": 0,
+            "observed_at": "2026-11-30T10:15:54Z",
+            "report_ref": "https://github.com/tharunekam/open-math-agents/blob/b6814e044dc1c2f30b997540ba97d890c5ed6ee4/research/math-fleet/workers/w05/runs/20261130T1019Z-a116943/PREPUBLICATION-1015.json"
+          },
+          "independent_review": {
+            "proof_sha256": "c65e2641f992e7dfdf8b5e913aa735e8be1b081e40f934d431e2680ef1aff144",
+            "report_ref": "https://github.com/tharunekam/open-math-agents/blob/b6814e044dc1c2f30b997540ba97d890c5ed6ee4/research/math-fleet/workers/w05/runs/20261130T1019Z-a116943/OFFICIAL-CLEAN-HEAD-REVIEW.json",
+            "review_sha256": "6685636bd764cc706fe713ea36b0d7059586cb4c1c7548e75b215a2ca0d34543",
+            "reviewer_id": "max_catalog_known",
+            "verdict": "pass"
+          },
+          "kernel": {
+            "axioms": [
+              "propext",
+              "Classical.choice",
+              "Quot.sound"
+            ],
+            "exit_code": 0,
+            "proof_sha256": "c65e2641f992e7dfdf8b5e913aa735e8be1b081e40f934d431e2680ef1aff144",
+            "report_ref": "https://github.com/tharunekam/open-math-agents/blob/b6814e044dc1c2f30b997540ba97d890c5ed6ee4/research/math-fleet/workers/w05/runs/20261130T1019Z-a116943/verdict.json",
+            "sorry_ax": false,
+            "statement_guard": true
+          },
+          "official_local": {
+            "checker_revision": "a2e84e16313577c6f3c368337a65aff55477d991",
+            "head_sha": "4a137106944389d015496ca4fcbc4a68621166c5",
+            "proof_sha256": "c65e2641f992e7dfdf8b5e913aa735e8be1b081e40f934d431e2680ef1aff144",
+            "report_ref": "https://github.com/tharunekam/open-math-agents/blob/b6814e044dc1c2f30b997540ba97d890c5ed6ee4/research/math-fleet/workers/w05/runs/20261130T1019Z-a116943/OFFICIAL-RECEIPT.json",
+            "seconds": 83.141,
+            "verdict": "accepted"
+          },
+          "scope": "All40 exponents9 through48 have a4 or a3 above the units digit in the base5 representation of2^n. The larger-exponent H2 is separate; this is a formalization of known finite values."
+        },
+        "owner": "w05",
+        "stage": "official_checked",
+        "updated_at": "2026-11-30T10:20:50Z"
+      }
     },
     "oeis-a117547": {
       "generation": 1,
@@ -3120,7 +3179,7 @@
       }
     }
   },
-  "updated_at": "2026-11-30T10:18:08Z",
+  "updated_at": "2026-11-30T10:20:50Z",
   "upstream_repository": "tharunekam/open-math-agents",
   "workers": {
     "w01": {
