@@ -1,17 +1,17 @@
 {
   "schema_version": 1,
   "worker_id": "w04",
-  "updated_at": "2026-11-30T04:47:09.589Z",
-  "status": "exact_finite_proof_phase_diagnostics_running",
+  "updated_at": "2026-11-30T05:18:39Z",
+  "status": "finite_target_structural_proof_verified_search_optimization_running",
   "active_run": {
     "worker": "w04",
     "run_id": "w04-manual-green15-b022b869-c1f5-48cf-bb69-ded0e607cb90",
     "worker_generation": 4,
     "target": "Green14.W_3_15.R1.H1.R1.H2.R1.H2.R1.H1",
     "target_generation": 1,
-    "heartbeat_at": "2026-11-30T04:39:15Z",
-    "head": "65b41ad1b3a96b308b4fa75f9b8c26556311fdb1",
-    "control_blob": "8999ba39165bfea2cf583b7d9ecf09aea29bc855"
+    "heartbeat_at": "2026-11-30T05:11:12Z",
+    "head": "2d4c7cbdd3cbed9bdb347fbe2bce42fa19b2c9d2",
+    "control_blob": "6eb5230a159ef1c7cba85ff0420e6c4c7109c757"
   },
   "active_target": "Green14.W_3_15.R1.H1.R1.H2.R1.H2.R1.H1",
   "control_branch": "research/math-fleet-control",
@@ -59,8 +59,8 @@
     "independent_finite_certificate_replay": "pass",
     "independent_source_review": "pass",
     "official_static_lint": "pass",
-    "kernel_check": "pending",
-    "official_check": "pending_after_runner_shutdown",
+    "kernel_check": "not_verified_for_unconditional_catalog_target",
+    "official_check": "pending_full_repaired_source",
     "parent_closed": false,
     "new_exact_proofs_accepted": 0,
     "new_submissions": 0,
@@ -145,11 +145,62 @@
       "commit": "760fae174d3f4f7540152dc1d5a68b88582ed763",
       "run_id": 46355124172,
       "url": "https://github.com/tharunekam/open-math-agents/actions/runs/46355124172",
+      "state": "completed_failure",
+      "scope": "exact import baseline and section markers in conditional control; no unconditional target proof",
+      "errors": [
+        "Kernel memory exhaustion in nextAction_sound/check_sound",
+        "Missing coloring argument in endpoint finiteObstruction application"
+      ]
+    },
+    "abstract_oracle_diagnostic": {
+      "commit": "f571e8dd7d14fd808882cfbbe3f8d60ce3ebecef",
+      "run_id": 46356879926,
+      "job_id": 141642925124,
+      "repaired_full_sha256": "b3e60a2b09b537e2814a3126c3f7bae5969143bff82ba812d213b88c25c4246b",
+      "conditional_control": {
+        "executed_file": "Green15StageControl.lean",
+        "sha256": "a3665120acc49a1cbbb0613bcccdd064c23a215a6a69c73530e66c18a1617332",
+        "exit_code": 0,
+        "seconds": 9.2,
+        "maximum_rss_kib": 7655096,
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "scope": "Exact H1 conditional on all215 CutEvidence hypotheses; not unconditional H1"
+      },
+      "real_cut82": {
+        "sha256": "f8b855cabdaa19a188b13e81aa245f9a828e9ae8341d1c5664b3e6532703b4d7",
+        "exit_code": 1,
+        "seconds": 42.31,
+        "maximum_rss_kib": 10350452,
+        "error": "kernel excessive memory at decide +kernel",
+        "axioms": "sorryAx appeared after failed proof; not accepted"
+      },
+      "review": "research/math-fleet/workers/w04/runs/20261130T033818Z-green15/diagnostics/ci_abstract_control_scope_review.json"
+    },
+    "optimized_diagnostic": {
+      "commit": "a6c662a4ab4827faf6bb90d9157ebcaf84792472",
+      "run_id": 46358126333,
+      "job_id": 141646898537,
+      "url": "https://github.com/tharunekam/open-math-agents/actions/runs/46358126333",
       "state": "in_progress",
-      "scope": "exact import baseline and section markers in conditional control; no unconditional target proof"
+      "proof_sha256": "0583f8a128976e31e04cd0ec87d10dd3a0501f055168cb190b0ed7afc75afee2",
+      "bytes": 394978,
+      "scope": "Four-bit arithmetic, balanced hint blocks and serialized supporting proof definitions; real control/probe plus independent direct replay and solver diagnostics"
+    },
+    "other_worker_reconciliation": {
+      "worker": "w05",
+      "branch": "research/math-fleet/w05",
+      "commit": "454e9e114f3ae927f9a8738620499dc32fbf1324",
+      "scope": "One complete cut82 and conditional endpoint verified against actual imports; remaining214cuts not proved",
+      "source_sha256": "2033788e17ed6b73502cb7810bf2520ae2b9d398877cf478ee5932ee636b8cf0",
+      "reported_seconds": 101.112,
+      "whole_target_verified": false
     }
   },
-  "next_action": "Observe the exact-head official CI result, repair concrete compilation or runtime failure, and re-run on the changed proof only.",
+  "next_action": "Read exact optimized and direct replay compiler results, repair concrete failures, and close all215 obligations before claiming the registered Green14 H1. Reuse w05's verified cut and negative experiments; do not duplicate isolated failed trials.",
   "external_claim_held": false,
   "artifacts": [
     "research/math-fleet/workers/w04/runs/20261129T2356Z/SOURCE_AUDIT.md",
@@ -197,7 +248,23 @@
     "research/math-fleet/workers/w04/runs/20261130T033818Z-green15/a235334-review/A235334-mixed-prime-power-bound.md",
     "research/math-fleet/workers/w04/runs/20261130T033818Z-green15/a235334-review/A235334-twice-prime-power.md",
     "research/math-fleet/workers/w04/runs/20261130T033818Z-green15/a235334-review/A235334-twice-prime-power-verify.py",
-    "research/math-fleet/workers/w04/runs/20261130T033818Z-green15/a235334-review/README.md"
+    "research/math-fleet/workers/w04/runs/20261130T033818Z-green15/a235334-review/README.md",
+    "research/math-fleet/workers/w04/runs/20261130T033818Z-green15/a235334-review/A235334H1Counterexample.lean",
+    "research/math-fleet/workers/w04/runs/20261130T033818Z-green15/a235334-review/H1-REFUTATION-VERIFIED.json",
+    "research/math-fleet/workers/w04/runs/20261130T033818Z-green15/a235334-review/A235334-three-adic-larger-factor.md",
+    "research/math-fleet/workers/w04/runs/20261130T033818Z-green15/a235334-review/a235334_three_adic_larger_factor_review.json",
+    "research/math-fleet/workers/w04/runs/20261130T033818Z-green15/diagnostics/CI-abstract-control.log",
+    "research/math-fleet/workers/w04/runs/20261130T033818Z-green15/diagnostics/ci_abstract_control_scope_review.json",
+    "research/math-fleet/workers/w04/runs/20261130T033818Z-green15/diagnostics/abstract_checker.py",
+    "research/math-fleet/workers/w04/runs/20261130T033818Z-green15/diagnostics/make_abstract_diagnostics.py",
+    "research/math-fleet/workers/w04/runs/20261130T033818Z-green15/diagnostics/green14_abstract_oracle_review.json",
+    "research/math-fleet/workers/w04/runs/20261130T033818Z-green15/diagnostics/optimize_repaired.py",
+    "research/math-fleet/workers/w04/runs/20261130T033818Z-green15/diagnostics/make_optimized_diagnostics.py",
+    "research/math-fleet/workers/w04/runs/20261130T033818Z-green15/diagnostics/optimized-REPRODUCE.json",
+    "research/math-fleet/workers/w04/runs/20261130T033818Z-green15/diagnostics/green14_repaired_optimized_review.json",
+    "research/math-fleet/workers/w04/runs/20261130T033818Z-green15/diagnostics/green14_repaired_optimized_diagnostics_review.json",
+    "research/math-fleet/workers/w04/runs/20261130T033818Z-green15/diagnostics/green14_direct_cut82_review.json",
+    "research/math-fleet/workers/w04/runs/20261130T033818Z-green15/diagnostics/check_direct_cut82.py"
   ],
   "verification_pending": {
     "schema_version": 1,
@@ -372,6 +439,35 @@
       "new_catalog_closures": 0,
       "independent_review_path": "research/math-fleet/workers/w04/runs/20261130T033818Z-green15/a235334-review/a235334_inert_part_root_review.json",
       "independent_review_sha256": "8dc8416238c3e636a041ec8dbd15b23b4aedd35853abbb5576b48ab8ccc4cf6b"
+    },
+    {
+      "kind": "kernel_verified_reduction_refutation",
+      "target_context": "oeis-a235334.R1.H1",
+      "default_owner": "w05",
+      "source_snapshot": "1802130f1dd8e2b387fb77e9475d80218d2ddf04",
+      "proof_path": "research/math-fleet/workers/w04/runs/20261130T033818Z-green15/a235334-review/A235334H1Counterexample.lean",
+      "proof_sha256": "ca393e18c80e97364db16c1e0f1ead7107c2b0c999e7bd54a020783d292bae91",
+      "verification_manifest": "research/math-fleet/workers/w04/runs/20261130T033818Z-green15/a235334-review/H1-REFUTATION-VERIFIED.json",
+      "lean_kernel": "pass",
+      "scope": "The exact H1 definition in the pinned reduction is false at u=1. This does not refute the parent, which assumes n>3. The u>=2 corrected H1 is not proved in full.",
+      "canonical_reduction_modified": false,
+      "new_submissions": 0,
+      "new_acceptances": 0,
+      "new_catalog_closures": 0
+    },
+    {
+      "kind": "independent_ordinary_mathematical_result",
+      "name": "three-adic larger-factor residue profile",
+      "target_context": "oeis-a235334.R1.H2",
+      "default_owner": "w05",
+      "proof_path": "research/math-fleet/workers/w04/runs/20261130T033818Z-green15/a235334-review/A235334-three-adic-larger-factor.md",
+      "proof_sha256": "b0b5c3cc6edaba8707b295ceead91a694feecf9cbaac6f81f5495d29789f24b2",
+      "independent_review_path": "research/math-fleet/workers/w04/runs/20261130T033818Z-green15/a235334-review/a235334_three_adic_larger_factor_review.json",
+      "independent_review_sha256": "b9ca4b6acd735b2ae05e770e779dc3ff1bab14be191744f0a977931878e072f1",
+      "independent_mathematical_review": "pass",
+      "lean_kernel": "not_run",
+      "canonical_reduction_modified": false,
+      "new_catalog_closures": 0
     }
   ],
   "last_complementary_review": {

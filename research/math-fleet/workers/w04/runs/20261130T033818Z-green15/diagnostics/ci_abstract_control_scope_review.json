@@ -1,0 +1,51 @@
+{
+  "workflow_run": 46356879926,
+  "workflow_job": 141642925124,
+  "diagnostics_head": "f571e8dd7d14fd808882cfbbe3f8d60ce3ebecef",
+  "log_sha256": "66afb9f0ea710a7aac0e6479e2967dd59f6ce1a1ad8cc8259603378bb7af43c6",
+  "lean": "4.33.1 release commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6",
+  "steps": [
+    {
+      "compiled_file": "A235334H1Counterexample.lean",
+      "source_sha256": "ca393e18c80e97364db16c1e0f1ead7107c2b0c999e7bd54a020783d292bae91",
+      "declaration": "A235334Review.refute_reduction_H1",
+      "elapsed": "0:03.14",
+      "peak_RSS_KiB": 7170224,
+      "exit": 0,
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "compiled_file": "Green15StageControl.lean",
+      "source_sha256": "a3665120acc49a1cbbb0613bcccdd064c23a215a6a69c73530e66c18a1617332",
+      "declaration": "OMA.green15_diagnostic",
+      "elapsed": "0:09.20",
+      "peak_RSS_KiB": 7655096,
+      "exit": 0,
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "compiled_file": "Green15TimedSubtree.lean",
+      "source_sha256": "f8b855cabdaa19a188b13e81aa245f9a828e9ae8341d1c5664b3e6532703b4d7",
+      "declaration": "timedSubtree82",
+      "elapsed": "0:42.31",
+      "peak_RSS_KiB": 10350452,
+      "exit": 1,
+      "axioms": "Failed declaration printed sorryAx during error recovery."
+    }
+  ],
+  "conditional_control_source_sha256": "3d5924f7ce0dbdf2e1f27ea1d33863c75320f6988d42891fe480c3ddeefc1c8b",
+  "stage_source_comparison": "The successful staged control differs from its separately pinned uninstrumented control only by 34 stage-marking IO commands and accompanying blank lines.",
+  "scope": [
+    "Exact kernel-checked negation of the registered reduction H1 using u=1, n=3. The parent n>3 remains unresolved. No official submission or acceptance is established here.",
+    "Kernel-checked Green14 endpoint and subtree joins under an explicit 215-field CutEvidence hypothesis.",
+    "The genuine nine-bit cut82 with fuel218 and heap index3309 failed during kernel reduction at M10000. Its error-recovery declaration has no proof standing."
+  ]
+}

@@ -1,0 +1,19 @@
+{
+  "frozen_file": "A235334-three-adic-larger-factor.md",
+  "sha256": "b0b5c3cc6edaba8707b295ceead91a694feecf9cbaac6f81f5495d29789f24b2",
+  "bytes": 6711,
+  "verdict": "pass as an ordinary theorem",
+  "dependent_result": "The independently reviewed Cassels application supplies 3|u for every u>=2 with P((2u²−1)(2u²+1)).",
+  "scope": "Let u=3^e k with e>=1, 3 not dividing k, T=3^(2e). Under the full square-sum premise, the complete list of residue profiles is necessary. If Q=2u²+1 is composite, then k²>=20T−11 for odd u and k²>=26T−14 for even u. No primality assumption on 2u²−1 is needed.",
+  "independent_checks": [
+    "For d|Q, summing the two factor-pair square equations gives exactly 2u²(d+c). Removing the smaller common power of 3 leaves a nonzero sum of squares modulo 3. Thus both square roots are divisible by 3^e. The first equation yields d=c mod T and d²=1 mod T.",
+    "Writing d=sigma+aT, the exact identity d x²=d²+4u⁴−1 yields (x/3^e)²=2a mod 3, so a=0 or 2. T>=9 keeps opposite signs distinct.",
+    "Q is squarefree by the two complementary divisor-pair argument. Using T²=0 mod 3T, exact multiplication of the four sign/offset pairs rules out any neutral minus sign with a nonneutral class, two positive nonneutral factors, four negative nonneutral factors or both admissible nonneutral patterns at once. The sign of Q forces an even number of negative classes.",
+    "The condition 2u²=−1 mod q gives (−2/q)=1, and quadratic reciprocity permits at most one prime 3 mod 4. For even u that exceptional prime already divides A.",
+    "Independent CRT enumeration of all 24 coefficient classes gives the six minimal positive offsets in table order, 24,18,8,2,2,20. Distinct primes with both residues fixed are at least 24T apart.",
+    "Direct symbolic products of the four relevant minimal pairs give the bounds 24T+13,96T+16,20T−11,26T−14. These imply the two stated inequalities for T>=9."
+  ],
+  "lean_kernel": "pending",
+  "previously_reviewed_sha256": "702187cadf2b4e72d00df2b66b6112b04505c666fb68f37a17b564b06f2df481",
+  "revision_check": "Reconstructing the original two-sentence reciprocity derivation from the revised source exactly reproduces the original reviewed SHA-256. The change correctly explains the cross-reduction: r|n/q implies q+n/q is the nonzero square class q modulo r, and q|n/r gives the nonzero square class r modulo q. Only distinctness of the primes is used for this argument, which works across A and Q."
+}
