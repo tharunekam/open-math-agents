@@ -1,0 +1,271 @@
+name: W04 Green14 56 self-contained cases
+on:
+  push:
+    branches: [proof-diagnostics/green14-h1-a1c993a9]
+permissions:
+  contents: read
+concurrency:
+  group: w04-green14-canonical650k-leaves
+  cancel-in-progress: false
+jobs:
+  foundation:
+    timeout-minutes: 150
+    runs-on: ubuntu-latest
+    env:
+      ELAN_HOME: /mnt/oma/elan
+      OMA_FC: /mnt/oma/fc
+      PYTHONUNBUFFERED: 1
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 1
+          sparse-checkout: |
+            tools
+            data
+            statements
+            reductions
+            research/math-fleet/workers/w04/diagnostics
+      - name: Confirm the unchanged checker, target and frozen candidate inputs
+        run: |
+          set -euo pipefail
+          test "$(git hash-object reductions/Green14.W_3_15.R1.H1.R1.H2.R1.H2.R1.lean)" = 3c13ae02855a990d0a05c3d0dac4b8d1aaae58c6
+          test "$(git hash-object tools/lint.py)" = 914bb07844255fbc60d56444be5cb9542ddf0823
+          test "$(git hash-object tools/check.sh)" = 0863c4994bab16c572c45e96c10ce850144e9a47
+          cd research/math-fleet/workers/w04/diagnostics
+          sha256sum --check <<'SHA256'
+          188f01ef6bb19ba659912509235b7eab0a3ccc06b0395a94acc628c520f8b4e4  run_kernel_batch.py
+          4f2f5ffd2c5e8484a24abc4995d73500e5d0b23a32c8a746ac981a7f358b3a02  run_canonical650k_leaves.py
+          b1e7eed652f004466925eb5ffc04b302e34becef3a9e5a8780c99979005d9f62  canonical650k-sources.tar.gz
+          SHA256
+      - name: Pinned formal-conjectures
+        id: fc
+        run: |
+          set -euo pipefail
+          sudo mkdir -p /mnt/oma && sudo chown "$(id -u):$(id -g)" /mnt/oma
+          PIN=9097e2f90e66d2f6244209cb1c07f7120d17ec53
+          test "$(python3 -I -c 'import json;print(json.load(open("data/catalog.json"))["meta"]["upstreamCommit"])')" = "$PIN"
+          echo "commit=$PIN" >> "$GITHUB_OUTPUT"
+          git init -q "$OMA_FC"
+          cd "$OMA_FC"
+          git remote add origin https://github.com/google-deepmind/formal-conjectures
+          git fetch -q --depth 1 origin "$PIN"
+          git checkout -q FETCH_HEAD
+      - uses: actions/cache/restore@v4
+        id: cache
+        with:
+          path: |
+            /mnt/oma/elan
+            /mnt/oma/fc/.lake
+          key: w04-green14-diagnostic-base1802130-v1-${{ steps.fc.outputs.commit }}
+      - name: Lean toolchain and Mathlib cache
+        env:
+          HIT: ${{ steps.cache.outputs.cache-hit }}
+        run: |
+          set -euo pipefail
+          echo "$ELAN_HOME/bin" >> "$GITHUB_PATH"
+          if [ "$HIT" = true ]; then exit 0; fi
+          retry() { for i in 1 2 3 4; do "$@" && return 0; sleep $((i * 20)); done; return 1; }
+          if [ ! -x "$ELAN_HOME/bin/lake" ]; then
+            retry curl -sSfL --retry 3 https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh -o /tmp/elan-init.sh
+            retry sh /tmp/elan-init.sh -y --default-toolchain none
+          fi
+          cd "$OMA_FC"
+          retry "$ELAN_HOME/bin/lake" exe cache get
+      - name: Build the exact pinned Green14 reduction import
+        run: |
+          set -euo pipefail
+          python3 - <<'PYCODE'
+          import os,re,shutil
+          from pathlib import Path
+          dst=Path(os.environ['OMA_FC'])
+          for folder,lib,prefix in [('reductions','OMAReductions','R_'),('statements','OMAStatements','S_')]:
+              (dst/lib).mkdir(exist_ok=True)
+              for source in sorted(Path(folder).glob('*.lean')):
+                  module=prefix+re.sub(r'[^A-Za-z0-9]','_',source.stem)+'.lean'
+                  shutil.copyfile(source,dst/lib/module)
+              lake=dst/'lakefile.toml'
+              text=lake.read_text()
+              if 'name = "'+lib+'"' not in text:
+                  with lake.open('a') as f:
+                      f.write('\n[[lean_lib]]\nname = "'+lib+'"\nglobs = ["'+lib+'.+"]\n')
+          PYCODE
+          cd "$OMA_FC"
+          test "$(git rev-parse HEAD)" = 9097e2f90e66d2f6244209cb1c07f7120d17ec53
+          test "$(git -C .lake/packages/mathlib rev-parse HEAD)" = 0df444a360eaa60ab8c11dca51a86af692955474
+          lake env lean --version | tee /mnt/oma/canonical650k-lean-version.txt
+          grep -F 'version 4.33.1,' /mnt/oma/canonical650k-lean-version.txt
+          timeout 1200 lake build OMAReductions.R_Green14_W_3_15_R1_H1_R1_H2_R1_H2_R1
+      - name: Authenticate and unpack the complete source inventory
+        run: |
+          set -euo pipefail
+          BASE=research/math-fleet/workers/w04/diagnostics
+          python3 "$BASE/run_canonical650k_leaves.py" unpack --archive "$BASE/canonical650k-sources.tar.gz" --output /mnt/oma/canonical650k-sources
+      - name: Lint every original candidate and build the 19 exact parent modules
+        run: |
+          set -euo pipefail
+          BASE=research/math-fleet/workers/w04/diagnostics
+          python3 "$BASE/run_canonical650k_leaves.py" foundation --inputs /mnt/oma/canonical650k-sources --auditor "$BASE/run_kernel_batch.py" --project "$OMA_FC" --catalog "$GITHUB_WORKSPACE" --output /mnt/oma/canonical650k-foundation
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: canonical650k-foundation
+          if-no-files-found: warn
+          path: /mnt/oma/canonical650k-foundation
+      - uses: actions/cache/save@v4
+        if: success() && steps.cache.outputs.cache-hit != 'true'
+        with:
+          path: |
+            /mnt/oma/elan
+            /mnt/oma/fc/.lake
+          key: w04-green14-diagnostic-base1802130-v1-${{ steps.fc.outputs.commit }}
+  batch:
+    needs: foundation
+    timeout-minutes: 180
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      max-parallel: 16
+      matrix:
+        batch: ['00', '01', '02', '03', '04', '05', '06', '07', '08', '09', '10', '11', '12', '13', '14', '15']
+    env:
+      ELAN_HOME: /mnt/oma/elan
+      OMA_FC: /mnt/oma/fc
+      PYTHONUNBUFFERED: 1
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 1
+          sparse-checkout: |
+            tools
+            data
+            statements
+            reductions
+            research/math-fleet/workers/w04/diagnostics
+      - name: Confirm the unchanged checker, target and frozen candidate inputs
+        run: |
+          set -euo pipefail
+          test "$(git hash-object reductions/Green14.W_3_15.R1.H1.R1.H2.R1.H2.R1.lean)" = 3c13ae02855a990d0a05c3d0dac4b8d1aaae58c6
+          test "$(git hash-object tools/lint.py)" = 914bb07844255fbc60d56444be5cb9542ddf0823
+          test "$(git hash-object tools/check.sh)" = 0863c4994bab16c572c45e96c10ce850144e9a47
+          cd research/math-fleet/workers/w04/diagnostics
+          sha256sum --check <<'SHA256'
+          188f01ef6bb19ba659912509235b7eab0a3ccc06b0395a94acc628c520f8b4e4  run_kernel_batch.py
+          4f2f5ffd2c5e8484a24abc4995d73500e5d0b23a32c8a746ac981a7f358b3a02  run_canonical650k_leaves.py
+          b1e7eed652f004466925eb5ffc04b302e34becef3a9e5a8780c99979005d9f62  canonical650k-sources.tar.gz
+          SHA256
+      - name: Pinned formal-conjectures
+        id: fc
+        run: |
+          set -euo pipefail
+          sudo mkdir -p /mnt/oma && sudo chown "$(id -u):$(id -g)" /mnt/oma
+          PIN=9097e2f90e66d2f6244209cb1c07f7120d17ec53
+          test "$(python3 -I -c 'import json;print(json.load(open("data/catalog.json"))["meta"]["upstreamCommit"])')" = "$PIN"
+          echo "commit=$PIN" >> "$GITHUB_OUTPUT"
+          git init -q "$OMA_FC"
+          cd "$OMA_FC"
+          git remote add origin https://github.com/google-deepmind/formal-conjectures
+          git fetch -q --depth 1 origin "$PIN"
+          git checkout -q FETCH_HEAD
+      - uses: actions/cache/restore@v4
+        id: cache
+        with:
+          path: |
+            /mnt/oma/elan
+            /mnt/oma/fc/.lake
+          key: w04-green14-diagnostic-base1802130-v1-${{ steps.fc.outputs.commit }}
+      - name: Lean toolchain and Mathlib cache
+        env:
+          HIT: ${{ steps.cache.outputs.cache-hit }}
+        run: |
+          set -euo pipefail
+          echo "$ELAN_HOME/bin" >> "$GITHUB_PATH"
+          if [ "$HIT" = true ]; then exit 0; fi
+          retry() { for i in 1 2 3 4; do "$@" && return 0; sleep $((i * 20)); done; return 1; }
+          if [ ! -x "$ELAN_HOME/bin/lake" ]; then
+            retry curl -sSfL --retry 3 https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh -o /tmp/elan-init.sh
+            retry sh /tmp/elan-init.sh -y --default-toolchain none
+          fi
+          cd "$OMA_FC"
+          retry "$ELAN_HOME/bin/lake" exe cache get
+      - name: Build the exact pinned Green14 reduction import
+        run: |
+          set -euo pipefail
+          python3 - <<'PYCODE'
+          import os,re,shutil
+          from pathlib import Path
+          dst=Path(os.environ['OMA_FC'])
+          for folder,lib,prefix in [('reductions','OMAReductions','R_'),('statements','OMAStatements','S_')]:
+              (dst/lib).mkdir(exist_ok=True)
+              for source in sorted(Path(folder).glob('*.lean')):
+                  module=prefix+re.sub(r'[^A-Za-z0-9]','_',source.stem)+'.lean'
+                  shutil.copyfile(source,dst/lib/module)
+              lake=dst/'lakefile.toml'
+              text=lake.read_text()
+              if 'name = "'+lib+'"' not in text:
+                  with lake.open('a') as f:
+                      f.write('\n[[lean_lib]]\nname = "'+lib+'"\nglobs = ["'+lib+'.+"]\n')
+          PYCODE
+          cd "$OMA_FC"
+          test "$(git rev-parse HEAD)" = 9097e2f90e66d2f6244209cb1c07f7120d17ec53
+          test "$(git -C .lake/packages/mathlib rev-parse HEAD)" = 0df444a360eaa60ab8c11dca51a86af692955474
+          lake env lean --version | tee /mnt/oma/canonical650k-lean-version.txt
+          grep -F 'version 4.33.1,' /mnt/oma/canonical650k-lean-version.txt
+          timeout 1200 lake build OMAReductions.R_Green14_W_3_15_R1_H1_R1_H2_R1_H2_R1
+      - name: Authenticate and unpack the complete source inventory
+        run: |
+          set -euo pipefail
+          BASE=research/math-fleet/workers/w04/diagnostics
+          python3 "$BASE/run_canonical650k_leaves.py" unpack --archive "$BASE/canonical650k-sources.tar.gz" --output /mnt/oma/canonical650k-sources
+      - uses: actions/download-artifact@v4
+        with:
+          name: canonical650k-foundation
+          path: /mnt/oma/canonical650k-foundation
+      - name: Check the exact original proof files and separate imported type guards
+        run: |
+          set -euo pipefail
+          BASE=research/math-fleet/workers/w04/diagnostics
+          python3 "$BASE/run_canonical650k_leaves.py" batch --inputs /mnt/oma/canonical650k-sources --auditor "$BASE/run_kernel_batch.py" --project "$OMA_FC" --foundation /mnt/oma/canonical650k-foundation --batch ${{ matrix.batch }} --output /mnt/oma/batch-${{ matrix.batch }}
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: batch-${{ matrix.batch }}
+          if-no-files-found: warn
+          path: /mnt/oma/batch-${{ matrix.batch }}
+  collect:
+    needs: [foundation, batch]
+    timeout-minutes: 10
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 1
+          sparse-checkout: research/math-fleet/workers/w04/diagnostics
+      - name: Authenticate the collector and complete source bundle
+        run: |
+          set -euo pipefail
+          cd research/math-fleet/workers/w04/diagnostics
+          sha256sum --check <<'SHA256'
+          188f01ef6bb19ba659912509235b7eab0a3ccc06b0395a94acc628c520f8b4e4  run_kernel_batch.py
+          4f2f5ffd2c5e8484a24abc4995d73500e5d0b23a32c8a746ac981a7f358b3a02  run_canonical650k_leaves.py
+          b1e7eed652f004466925eb5ffc04b302e34becef3a9e5a8780c99979005d9f62  canonical650k-sources.tar.gz
+          SHA256
+          python3 run_canonical650k_leaves.py unpack --archive canonical650k-sources.tar.gz --output "$RUNNER_TEMP/canonical650k-sources"
+      - uses: actions/download-artifact@v4
+        with:
+          name: canonical650k-foundation
+          path: foundation
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: batch-*
+          path: batches
+      - name: Require exactly 56 matching successful kernel receipts and fresh imports
+        run: |
+          set -euo pipefail
+          BASE=research/math-fleet/workers/w04/diagnostics
+          python3 "$BASE/run_canonical650k_leaves.py" collect --inputs "$RUNNER_TEMP/canonical650k-sources" --auditor "$BASE/run_kernel_batch.py" --foundation foundation --receipts batches --output canonical650k-verified
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: green14-canonical650k-all56-result
+          if-no-files-found: warn
+          path: canonical650k-verified

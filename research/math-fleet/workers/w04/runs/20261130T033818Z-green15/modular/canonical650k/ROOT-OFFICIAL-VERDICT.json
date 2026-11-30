@@ -1,0 +1,41 @@
+{
+  "archive_sha256": "6cd89ea670007701bf938d77f8b268bad99001d2ad2231f719267a91e1e87ac2",
+  "artifact_bytes": 944,
+  "artifact_id": 15355177303,
+  "claim": "Only the four-child reduction implication was checked by this PR. Unrestricted mathematical H1 was already checked separately in run46362408453.",
+  "head": "b21622c9daece290391ff476b244e7e18c7a6186",
+  "job_id": 141690574673,
+  "job_status": "success",
+  "main_catalog_registration_at_check_time": "PR still open, pending trusted merge",
+  "pr": 28,
+  "raw_verdict_sha256": "32da12d98ef22f126a05c2fceef2834fd2f64e59fa7d10207971b9b65b88c6e9",
+  "repository": "tharunekam/open-math-agents",
+  "run_id": 46371945630,
+  "scope": "Actual own-fork official check-proof accepted a one-file reduction on root PR28; merge not observed at review.",
+  "source_git_blob": "e7eca2d401cd73182a19a5b41e8d4c3421c7c513",
+  "source_sha256": "29d9ae752c7db35fed715c60cf703908d982750ef490740bc5c4e8970dd8302f",
+  "verdict": {
+    "errors": [],
+    "file": "reductions/Green14.W_3_15.R1.H1.R1.H2.R1.H2.R1.H1.R1.lean",
+    "hypotheses": [
+      "\u2200 r : Fin 217 \u2192 Bool,\n    r (Fin.ofNat 217 74) = true \u2192\n    r (Fin.ofNat 217 83) = true \u2192\n    r 108 = true \u2192 r (Fin.ofNat 217 112) = true \u2192\n    (\u2200 i : Fin 217, 108 < i.val \u2192 i.val < 112 \u2192 r i = false) \u2192\n    (\u2200 a d : Fin 217, 0 < d.val \u2192 a.val + 2 * d.val < 217 \u2192\n      \u00ac \u2200 t : Fin 3, r (Fin.ofNat 217 (a.val + t.val * d.val)) = true) \u2192\n    (\u2200 a d : Fin 217, 0 < d.val \u2192 a.val + 14 * d.val < 217 \u2192\n      \u00ac \u2200 t : Fin 15, r (Fin.ofNat 217 (a.val + t.val * d.val)) = false) \u2192\n    \u2203 d : Fin 109, 0 < d.val \u2227 \u2200 t : Fin 2,\n      r (Fin.ofNat 217 (217 - (2 - t.val) * d.val)) = true",
+      "\u2200 r : Fin 217 \u2192 Bool,\n    r (Fin.ofNat 217 74) = true \u2192\n    r (Fin.ofNat 217 83) = false \u2192\n    r 108 = true \u2192 r (Fin.ofNat 217 112) = true \u2192\n    (\u2200 i : Fin 217, 108 < i.val \u2192 i.val < 112 \u2192 r i = false) \u2192\n    (\u2200 a d : Fin 217, 0 < d.val \u2192 a.val + 2 * d.val < 217 \u2192\n      \u00ac \u2200 t : Fin 3, r (Fin.ofNat 217 (a.val + t.val * d.val)) = true) \u2192\n    (\u2200 a d : Fin 217, 0 < d.val \u2192 a.val + 14 * d.val < 217 \u2192\n      \u00ac \u2200 t : Fin 15, r (Fin.ofNat 217 (a.val + t.val * d.val)) = false) \u2192\n    \u2203 d : Fin 109, 0 < d.val \u2227 \u2200 t : Fin 2,\n      r (Fin.ofNat 217 (217 - (2 - t.val) * d.val)) = true",
+      "\u2200 r : Fin 217 \u2192 Bool,\n    r (Fin.ofNat 217 74) = false \u2192\n    r (Fin.ofNat 217 77) = true \u2192\n    r 108 = true \u2192 r (Fin.ofNat 217 112) = true \u2192\n    (\u2200 i : Fin 217, 108 < i.val \u2192 i.val < 112 \u2192 r i = false) \u2192\n    (\u2200 a d : Fin 217, 0 < d.val \u2192 a.val + 2 * d.val < 217 \u2192\n      \u00ac \u2200 t : Fin 3, r (Fin.ofNat 217 (a.val + t.val * d.val)) = true) \u2192\n    (\u2200 a d : Fin 217, 0 < d.val \u2192 a.val + 14 * d.val < 217 \u2192\n      \u00ac \u2200 t : Fin 15, r (Fin.ofNat 217 (a.val + t.val * d.val)) = false) \u2192\n    \u2203 d : Fin 109, 0 < d.val \u2227 \u2200 t : Fin 2,\n      r (Fin.ofNat 217 (217 - (2 - t.val) * d.val)) = true",
+      "\u2200 r : Fin 217 \u2192 Bool,\n    r (Fin.ofNat 217 74) = false \u2192\n    r (Fin.ofNat 217 77) = false \u2192\n    r 108 = true \u2192 r (Fin.ofNat 217 112) = true \u2192\n    (\u2200 i : Fin 217, 108 < i.val \u2192 i.val < 112 \u2192 r i = false) \u2192\n    (\u2200 a d : Fin 217, 0 < d.val \u2192 a.val + 2 * d.val < 217 \u2192\n      \u00ac \u2200 t : Fin 3, r (Fin.ofNat 217 (a.val + t.val * d.val)) = true) \u2192\n    (\u2200 a d : Fin 217, 0 < d.val \u2192 a.val + 14 * d.val < 217 \u2192\n      \u00ac \u2200 t : Fin 15, r (Fin.ofNat 217 (a.val + t.val * d.val)) = false) \u2192\n    \u2203 d : Fin 109, 0 < d.val \u2227 \u2200 t : Fin 2,\n      r (Fin.ofNat 217 (217 - (2 - t.val) * d.val)) = true"
+    ],
+    "imports": "OMAReductions.R_Green14_W_3_15_R1_H1_R1_H2_R1_H2_R1",
+    "kind": "known",
+    "log": "OMASubmission_2799.lean:4:0: warning: This file has no module docstring (`/-! ... -/`). Add one after the imports to document the file.\n\nNote: This linter can be disabled with `set_option linter.style.moduleDocstring false`\n'OMA.R_Green14_W_3_15_R1_H1_R1_H2_R1_H2_R1_H1_R1.main' depends on axioms: [propext]",
+    "module": "OMAReductions.R_Green14_W_3_15_R1_H1_R1_H2_R1_H2_R1_H1_R1",
+    "needsReduction": "Green14.W_3_15.R1.H1.R1.H2.R1.H2.R1",
+    "ok": true,
+    "polarity": "proof",
+    "prerequisite": "reductions/Green14.W_3_15.R1.H1.R1.H2.R1.H2.R1.lean",
+    "problem": "Green14.W_3_15.R1.H1.R1.H2.R1.H2.R1.H1.R1",
+    "reason": "kernel accepted; axioms within propext, Classical.choice, Quot.sound",
+    "target": "OMA.R_Green14_W_3_15_R1_H1_R1_H2_R1_H2_R1.H1",
+    "theorem": "OMA.R_Green14_W_3_15_R1_H1_R1_H2_R1_H2_R1_H1_R1.main",
+    "type": "reduction",
+    "verdict": "accepted"
+  }
+}

@@ -1,31 +1,79 @@
-# Catalog packaging for the gap-112 endpoint theorem
+# Reproduce the 19 gap-112 case reductions and 56 single-file proofs
 
-A concrete partition of the compact checker uses 28 ordinary reductions and 77 terminal proofs. Each terminal has at most 449,625 measured search actions. The public propositions describe original-board colorings and their endpoint witnesses. Generating and checking the individual submissions remains necessary before any catalog closure claim.
+The registered theorem is `OMA.R_Green14_W_3_15_R1_H1_R1_H2_R1_H2_R1.H1`. An independent 215-cut modular proof already passed Lean's kernel at that exact type. This archive packages the same endpoint problem as 19 ordinary coloring reductions and 56 self-contained proof candidates. All 19 reduction implications compiled and passed a fresh combined import check. A standalone proof of the largest terminal by action count compiled in 1,198.461 seconds with peak RSS 8,612,820 KiB. Its fresh import took 4.324 seconds. The proof and import reported exactly `propext`, `Classical.choice` and `Quot.sound`. The 56 source files with their final child names and immediate-parent imports have passed the stock source linter. Their separate kernel matrix is run `46372047914`. [Full theorem](https://github.com/tharunekam/open-math-agents/actions/runs/46362408453) · [19 implications](https://github.com/tharunekam/open-math-agents/actions/runs/46369863443) · [Largest terminal](https://github.com/tharunekam/open-math-agents/actions/runs/46366940666) · [56-file matrix](https://github.com/tharunekam/open-math-agents/actions/runs/46372047914)
 
-## Public case statements
+Each child keeps the registered `Fin 217` coloring, seeds at 108 and 112, three-point blue gap, arithmetic-progression exclusions and endpoint conclusion. It adds explicit original-board color hypotheses. The root considers the color at 74, then at 83 or 77. The 55 binary case splits form 19 reductions with two through four hypotheses. The 56 leaves contain 18,243,243 search actions, divided among 11,376 bounded kernel computations, 11,320 internal two-color splits and 459 forced moves. Each proof file falls between 67,753 and 173,209 bytes. Its guard checks both the named child proposition and the complete literal board statement, then prints the axioms of `OMA.solution`.
 
-Take the exact registered `H1` over `r : Fin 217 → Bool`. At a node, retain its red seeds, blue gap, two progression exclusions and endpoint conclusion. Immediately after the binder for `r`, insert the color conditions for the points on that path. For example, the first split asks whether `r 74 = true` or `r 74 = false`. On the red branch the next split uses point 83. A parent proof case-splits on these Booleans and applies the corresponding child hypothesis to the same coloring. Expanding up to three successive split nodes into a single local decision tree permits two, three or four child propositions in a reduction.
+## Authenticate and extract the exact sources
 
-The measured frontier uses 76 binary splits. Every selected point belongs to `0…216`. The measured size of each selected parent exceeds the sum of its two children by exactly one action, its split. Thus there are no additional forced assignments to hide in the path conditions. The deepest terminal adds 15 color hypotheses. The registered statement body has 504 Unicode characters. Even spelling each inserted premise as `r (Fin.ofNat 217 216) = false → `, repeating a whole three-digit binder on every premise, gives at most 984 characters before optional line breaks. The documented limit is 2,000. All leaf instances still quantify over all original colorings satisfying their hypotheses.
+Start in a checkout of `tharunekam/open-math-agents` containing this research checkpoint. The following commands use Python 3.11 or newer, Git and a new work directory. The archive contains the two manifests, 75 Lean source files and their 75 guards. Its contents are sufficient for kernel checking without generating any native trace. [Source archive](canonical650k/canonical650k-sources.tar.gz) · [Pinned matrix workflow](https://github.com/tharunekam/open-math-agents/blob/395c43b6410b74470a4ffdd0af6e6be0d4bea779/.github/workflows/w04-green14-diagnostic.yml)
 
-## Terminal proof files
+```sh
+set -euo pipefail
+export WORK=$(mktemp -d)
+export PIN=395c43b6410b74470a4ffdd0af6e6be0d4bea779
+RUN=research/math-fleet/workers/w04/runs/20261130T033818Z-green15
+export ARCHIVE="$PWD/$RUN/modular/canonical650k/canonical650k-sources.tar.gz"
+export CAT="$WORK/catalog"
+git fetch origin "$PIN"
+git worktree add --detach "$CAT" "$PIN"
+export TOOLS="$CAT/research/math-fleet/workers/w04/diagnostics"
+printf '%s  %s\n' b1e7eed652f004466925eb5ffc04b302e34becef3a9e5a8780c99979005d9f62 "$ARCHIVE" | sha256sum -c -
+test "$(git hash-object "$ARCHIVE")" = 9ed194cc36e302d87ec2fcd57ec08a826ce38121
+cmp "$ARCHIVE" "$TOOLS/canonical650k-sources.tar.gz"
+python3 "$TOOLS/run_canonical650k_leaves.py" unpack --archive "$ARCHIVE" --output "$WORK/sources"
+```
 
-Each file imports its immediate registered reduction and permitted Mathlib modules. It can define the verified state representation and checker locally. The extension at 217 and the original red/blue avoidance arguments apply on every branch. Initial compatibility propagates through the previously decided colors by `choose_compatible` and `erase_compatible`. The extra branch hypotheses supply the required colors for those points. The terminal file may establish `Closed` for its resulting concrete state via serialized applications of `check_sound` and `decide +kernel`. Inside a file, smaller local state closures can be joined by the previously checked `splitClosed` and `forceClosed` lemmas. These intermediate declarations are ordinary source-level definitions or lemmas.
+The reduction manifest SHA-256 is `5700f7ddafba74a0895f471af995737e117394046964de5cf41eae1591421ea0`. The proof manifest SHA-256 is `69355af01c485109e3c77f9248648225d1c1793878b914e06625d48e3ff9ec11`. `unpack` checks both manifests, the archive digest and its 152 permitted member paths. The later checker rehashes every source and guard. The standalone largest-terminal source has SHA-256 `431cf41d2a49c014d4b383deba3405da85449ea1a325657a3af89aca225928e6`. The corresponding final-import source has SHA-256 `643fdbee7a44fa18e45ec74443120bf541f4e7b8930fb6cdcef3c5b9a9e0c6df`. Its support namespace, its immediate import and the final named declaration identify the precise case in the new reduction tree.
 
-The compact source is 394,978 bytes. Its complete prefix before `cutState0`, including all hint blocks and soundness lemmas, occupies 308,418 UTF-8 bytes. A 512 KiB file therefore has 215,870 bytes after this reusable prefix for the local states, closure declarations, endpoint argument and final theorem. The case-specific implementation should generate one large terminal first, partition its internal computations into small bounded closures, then measure its actual source bytes, resident memory and wall time under the stock checker. Shorthand for original-board conditions needs no lookup tables in a public reduction.
+## Compile and audit
 
-## Measured work and projected runtime
+Use Linux with GNU `/usr/bin/time`, an installed `elan`/`lake`, ample disk space for Mathlib and around 10 GiB of memory per concurrent process. These commands stage the pinned Lean dependency the same way as the matrix. They build only the existing registered parent before the research runner compiles the 19 new parent modules.
 
-The C++ model ran the same four-bit row choice and split guidance as the compact source. It reproduced 18,243,298 actions, including 3,923,739 splits, 10,395,819 forces and 3,923,740 conflicts. Instrumentation recorded subtree size and split point for 53,961 entries at the top of the decision tree. At each of the 76 selected splits, the two branches and the split add to the exact parent count. A bottom-up finite enumeration groups these into 28 reductions with two through four children. The 77 terminals range from 14,619 to 449,625 actions.
+```sh
+export FC="$WORK/formal-conjectures"
+git init -q "$FC"
+git -C "$FC" remote add origin https://github.com/google-deepmind/formal-conjectures
+git -C "$FC" fetch -q --depth 1 origin 9097e2f90e66d2f6244209cb1c07f7120d17ec53
+git -C "$FC" checkout -q FETCH_HEAD
+python3 - <<'PY'
+import os, re, shutil
+from pathlib import Path
+cat, fc = (Path(os.environ[k]) for k in ('CAT', 'FC'))
+for folder, lib, prefix in [('reductions','OMAReductions','R_'), ('statements','OMAStatements','S_')]:
+    (fc/lib).mkdir(exist_ok=True)
+    for source in sorted((cat/folder).glob('*.lean')):
+        module = prefix + re.sub(r'[^A-Za-z0-9]', '_', source.stem) + '.lean'
+        shutil.copyfile(source, fc/lib/module)
+    lake = fc/'lakefile.toml'
+    if f'name = "{lib}"' not in lake.read_text():
+        with lake.open('a') as f:
+            f.write(f'\n[[lean_lib]]\nname = "{lib}"\nglobs = ["{lib}.+"]\n')
+PY
+(
+  cd "$FC"
+  lake exe cache get
+  test "$(git -C .lake/packages/mathlib rev-parse HEAD)" = 0df444a360eaa60ab8c11dca51a86af692955474
+  lake env lean --version | grep -F 'version 4.33.1,'
+  timeout 1200 lake build OMAReductions.R_Green14_W_3_15_R1_H1_R1_H2_R1_H2_R1
+)
+```
 
-In hosted run `46358126333`, the 7,470-action compact cut took 25.44 seconds. The matched conditional control took 11.42 seconds. Linear extrapolation of the 14.02-second difference gives 844 incremental seconds for the largest proposed terminal and 9.51 hours for the whole checker. These are estimates from one cut. Node costs vary, and partitioning introduces fixed costs for each internal closure. Both source size and the default 1,800-second wall limit require an actual submitted-shape test. The same source policy limits import builds to 1,200 seconds. Registering the tree would require each ancestor reduction to merge before proofs or reductions at its children.
+For a local run, use run ID `0` to label its receipts. Run the sixteen batches sequentially to reuse the same project. The hosted workflow gives each concurrent batch its own project. Each proof has a 1,800-second limit, and each fresh-import guard has a 300-second limit.
 
-The existing explicit-trace module graph gives a separate check on scale. Of the 215 complete cut modules, 42 already exceed 512 KiB before any shared logic is inlined. On the exact emitted tree, reserving 124,288 bytes per file for shared logic and the branch adapter yields 349 terminal bodies of at most 399,653 bytes and 129 case reductions. This accounting explains the much larger public tree required for direct byte-for-byte trace replay.
+```sh
+export GITHUB_RUN_ID=0 GITHUB_SHA="$PIN"
+RUNNER="$TOOLS/run_canonical650k_leaves.py"
+AUDITOR="$TOOLS/run_kernel_batch.py"
+python3 "$RUNNER" foundation --inputs "$WORK/sources" --auditor "$AUDITOR" \
+  --project "$FC" --catalog "$CAT" --output "$WORK/foundation"
+for batch in $(seq -w 0 15); do
+  python3 "$RUNNER" batch --inputs "$WORK/sources" --auditor "$AUDITOR" \
+    --project "$FC" --foundation "$WORK/foundation" --batch "$batch" \
+    --output "$WORK/batches/batch-$batch"
+done
+python3 "$RUNNER" collect --inputs "$WORK/sources" --auditor "$AUDITOR" \
+  --foundation "$WORK/foundation" --receipts "$WORK/batches" --output "$WORK/verified"
+```
 
-## Reproduction and source scope
-
-The repository packaging constraints were checked at `1802130f1dd8e2b387fb77e9475d80218d2ddf04`. The quantitative analysis used the repaired compact candidate with SHA-256 `0583f8a128976e31e04cd0ec87d10dd3a0501f055168cb190b0ed7afc75afee2`. The matrix run `46362408453` exercises the separate 215-module proof of the same endpoint theorem. This packaging assessment introduces no catalog submission.
-
-- The native instrumentation and its measured frontier are in [guided_frontier_size.cpp](../guided_frontier_size.cpp) and [guided-frontiers.tsv](../guided-frontiers.tsv). The recorded TSV SHA-256 is `8eff6d50250ef14969aa59c87d6336f65e93b8f576eaa941aec4628a15b49fbe`.
-- The compact partition accounting is in [assess_guided_frontier.py](assess_guided_frontier.py) and [guided-packaging-frontiers.json](guided-packaging-frontiers.json). The explicit byte accounting is in [assess_packaging.py](assess_packaging.py) and [explicit-packaging-frontiers.json](explicit-packaging-frontiers.json).
-- The reusable module proof and its independent policy review are described in [PROOF.md](PROOF.md) and [green14_catalog_packaging_review.json](green14_catalog_packaging_review.json).
+A successful collection writes `verified/result.json` covering all 56 named and literal child types. Catalog registration is tracked by the ordinary per-file PR workflow. Rebuilding the native partition from scratch is a separate operation requiring the compact four-bit Lean source, the original split-guidance bytes, the measured public frontier and the C++17/GMP search generator. The authenticated archive preserves the complete Lean input produced from those materials. [Pinned source and receipt checker](https://github.com/tharunekam/open-math-agents/blob/395c43b6410b74470a4ffdd0af6e6be0d4bea779/research/math-fleet/workers/w04/diagnostics/run_canonical650k_leaves.py)
