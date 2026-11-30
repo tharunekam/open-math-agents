@@ -1,0 +1,21 @@
+{
+  "full_candidate_sha256": "0583f8a128976e31e04cd0ec87d10dd3a0501f055168cb190b0ed7afc75afee2",
+  "generator_sha256": "5940a8bad4e0b5c0456d5ca066aa195b2e4ce62141908f6c1e3f21dbbe0b5c91",
+  "conditional_control": {
+    "sha256": "206c69422c02acc0a8aa26a98fed1a91a90a0febde4d34638690ac7a133e1093",
+    "bytes": 395947
+  },
+  "timed_probe": {
+    "sha256": "229b66c3166b56e5b767acf7245fe1a695badfc949843c4f01652243bf029402",
+    "bytes": 396187
+  },
+  "static_result": "pass",
+  "checks": [
+    "Running the generator in a fresh directory reproduced both diagnostic source byte sequences.",
+    "The complete pre-cut prefix matches the optimized candidate. Exactly the 215 original computational leaf IDs become 215 distinct fields of CutEvidence with exactly matching Closed cutState types. Every corresponding leaf body is its own field projection.",
+    "All 431 original private definition cut identifiers have a single explicit CutEvidence argument. The other 216 nonleaf proof bodies agree after removing just the added evidence arguments on child references. No OMA.solution is asserted in the conditional program.",
+    "The finiteObstruction and endpoint tail agrees with the optimized full proof after removing precisely the finiteObstruction parameter and forwarding, the endpoint evidence parameter and its application to finiteObstruction evidence ext. The public conclusion explicitly takes CutEvidence.",
+    "The probe begins with the entire conditional control, followed only by the original independent leaf 82 calculation as its private definition and an axiom print. It directly calls check_sound on fuel 218, cutState82, index 3309 with decide +kernel and has no evidence argument or reference."
+  ],
+  "kernel_status": "pending for these two optimized diagnostic programs"
+}

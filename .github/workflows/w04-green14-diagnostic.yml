@@ -1,4 +1,4 @@
-name: W04 Green14 phase diagnostic
+name: W04 Green14 optimized diagnostic
 on:
   push:
     branches: [proof-diagnostics/green14-h1-a1c993a9]
@@ -51,7 +51,7 @@ jobs:
           path: |
             /mnt/oma/elan
             /mnt/oma/fc/.lake
-          key: lean-mnt-v1-${{ steps.fc.outputs.commit }}
+          key: w04-green14-diagnostic-base1802130-v1-${{ steps.fc.outputs.commit }}
       - name: Lean toolchain and Mathlib cache
         env:
           HIT: ${{ steps.cache.outputs.cache-hit }}
@@ -66,7 +66,8 @@ jobs:
           fi
           cd "$OMA_FC"
           retry "$ELAN_HOME/bin/lake" exe cache get
-      - name: Prepare exact conditional diagnostics and reduction modules
+      - name: Prepare exact optimized diagnostics and reduction modules
+        id: prepare
         run: |
           set -euo pipefail
           BASE=research/math-fleet/workers/w04/diagnostics
@@ -76,15 +77,27 @@ jobs:
           git show "HEAD:$BASE/abstract_checker.py" > "$BASE/abstract_checker.py"
           git show "HEAD:$BASE/make_abstract_diagnostics.py" > "$BASE/make_abstract_diagnostics.py"
           git show "HEAD:$BASE/phase_abstract_control.py" > "$BASE/phase_abstract_control.py"
-          git show "HEAD:$BASE/A235334H1Counterexample.lean" > "$OMA_FC/A235334H1Counterexample.lean"
+          git show "HEAD:$BASE/optimize_repaired.py" > "$BASE/optimize_repaired.py"
+          git show "HEAD:$BASE/make_optimized_diagnostics.py" > "$BASE/make_optimized_diagnostics.py"
+          git show "HEAD:$BASE/A235334Normalization.lean" > "$OMA_FC/A235334Normalization.lean"
+          git show "HEAD:$BASE/make_green14_h1_cnf.py" > "$BASE/make_green14_h1_cnf.py"
+          git show "HEAD:$BASE/run_green14_h1_cadical.py" > "$BASE/run_green14_h1_cadical.py"
+          git show "HEAD:$BASE/KernelLratSmoke.lean" > "$OMA_FC/KernelLratSmoke.lean"
+          git show "HEAD:$BASE/Green15DirectCut82Standalone.lean" > "$OMA_FC/Green15DirectCut82Standalone.lean"
           python3 "$BASE/abstract_checker.py" "$FILE" "$OMA_FC/Green15AbstractFull.lean"
           python3 "$BASE/make_abstract_diagnostics.py" "$OMA_FC/Green15AbstractFull.lean" "$OMA_FC"
           python3 "$BASE/phase_abstract_control.py" "$OMA_FC/Green15ControlDiagnostic.lean" "$OMA_FC"
+          python3 "$BASE/optimize_repaired.py" "$OMA_FC/Green15AbstractFull.lean" "$OMA_FC/Green15OptimizedFull.lean" "$OMA_FC/optimized-manifest.json"
+          python3 "$BASE/make_optimized_diagnostics.py" "$OMA_FC/Green15OptimizedFull.lean" "$OMA_FC"
+          python3 "$BASE/make_green14_h1_cnf.py" "$OMA_FC/green14-h1-218.cnf"
+          test "$(sha256sum "$OMA_FC/Green15OptimizedFull.lean" | cut -d ' ' -f1)" = 0583f8a128976e31e04cd0ec87d10dd3a0501f055168cb190b0ed7afc75afee2
           test "$(sha256sum "$OMA_FC/Green15AbstractFull.lean" | cut -d ' ' -f1)" = b3e60a2b09b537e2814a3126c3f7bae5969143bff82ba812d213b88c25c4246b
-          test "$(sha256sum "$OMA_FC/Green15ControlDiagnostic.lean" | cut -d ' ' -f1)" = 3d5924f7ce0dbdf2e1f27ea1d33863c75320f6988d42891fe480c3ddeefc1c8b
-          test "$(sha256sum "$OMA_FC/Green15TimedSubtree.lean" | cut -d ' ' -f1)" = f8b855cabdaa19a188b13e81aa245f9a828e9ae8341d1c5664b3e6532703b4d7
+          test "$(sha256sum "$OMA_FC/Green15ControlDiagnostic.lean" | cut -d ' ' -f1)" = 206c69422c02acc0a8aa26a98fed1a91a90a0febde4d34638690ac7a133e1093
+          test "$(sha256sum "$OMA_FC/Green15TimedSubtree.lean" | cut -d ' ' -f1)" = 229b66c3166b56e5b767acf7245fe1a695badfc949843c4f01652243bf029402
           test "$(sha256sum "$OMA_FC/Green15StageControl.lean" | cut -d ' ' -f1)" = a3665120acc49a1cbbb0613bcccdd064c23a215a6a69c73530e66c18a1617332
-          test "$(sha256sum "$OMA_FC/A235334H1Counterexample.lean" | cut -d ' ' -f1)" = ca393e18c80e97364db16c1e0f1ead7107c2b0c999e7bd54a020783d292bae91
+          test "$(sha256sum "$OMA_FC/A235334Normalization.lean" | cut -d ' ' -f1)" = b62bdc2ddb4fd24508e8470b24005878952977cd7e16d4bc8f6fda5c821a372e
+          test "$(sha256sum "$OMA_FC/KernelLratSmoke.lean" | cut -d ' ' -f1)" = 9fad9cae10bf2d56d83de815f526bf763a7729d2a6149fda25912fd670381274
+          test "$(sha256sum "$OMA_FC/Green15DirectCut82Standalone.lean" | cut -d ' ' -f1)" = ee3d3f59cd285c906ba74ff31bfb31ffc6be79f42cc06885944c02dc8a1bf30c
           python3 - <<'PYCODE'
           import os,re,shutil
           from pathlib import Path
@@ -112,24 +125,53 @@ jobs:
           ROOT=$PWD
           cd "$OMA_FC"
           bash "$ROOT/research/math-fleet/workers/w04/diagnostics/monitor-lean-phase.sh" baseline /usr/bin/time -v timeout 120 lake env lean -j1 -DElab.async=false -M10000 Green15PrefixImports.lean
-      - name: Check exact A235334 reduction refutation
+      - name: Check exact A235334 normalization
         id: a235334
         continue-on-error: true
         run: |
           ROOT=$PWD
           cd "$OMA_FC"
-          lake build OMAReductions.R_oeis_a235334_R1
-          bash "$ROOT/research/math-fleet/workers/w04/diagnostics/monitor-lean-phase.sh" a235334 /usr/bin/time -v timeout 180 lake env lean -j1 -DElab.async=false -M10000 A235334H1Counterexample.lean
+          lake build OMAStatements.S_oeis_a235334
+          bash "$ROOT/research/math-fleet/workers/w04/diagnostics/monitor-lean-phase.sh" a235334 /usr/bin/time -v timeout 180 lake env lean -j1 -DElab.async=false -M10000 A235334Normalization.lean
       - name: Check conditional control with synchronous bounded-memory Lean
         run: |
           ROOT=$PWD
           cd "$OMA_FC"
-          bash "$ROOT/research/math-fleet/workers/w04/diagnostics/monitor-lean-phase.sh" control /usr/bin/time -v timeout 300 lake env lean -j1 -DElab.async=false -M10000 Green15StageControl.lean
+          bash "$ROOT/research/math-fleet/workers/w04/diagnostics/monitor-lean-phase.sh" control /usr/bin/time -v timeout 300 lake env lean -j1 -DElab.async=false -M10000 Green15ControlDiagnostic.lean
       - name: Check one finite subtree with synchronous elaboration
         run: |
           ROOT=$PWD
           cd "$OMA_FC"
           bash "$ROOT/research/math-fleet/workers/w04/diagnostics/monitor-lean-phase.sh" probe /usr/bin/time -v timeout 300 lake env lean -j1 -DElab.async=false -M10000 Green15TimedSubtree.lean
+      - name: Check direct replay of the exact finite subtree
+        if: ${{ always() && steps.prepare.outcome == 'success' }}
+        continue-on-error: true
+        run: |
+          ROOT=$PWD
+          cd "$OMA_FC"
+          bash "$ROOT/research/math-fleet/workers/w04/diagnostics/monitor-lean-phase.sh" direct-cut /usr/bin/time -v timeout 180 lake env lean -j1 -DElab.async=false -M10000 Green15DirectCut82Standalone.lean
+      - name: Check constructive LRAT checker integration
+        if: ${{ always() && steps.prepare.outcome == 'success' }}
+        continue-on-error: true
+        run: |
+          ROOT=$PWD
+          cd "$OMA_FC"
+          bash "$ROOT/research/math-fleet/workers/w04/diagnostics/monitor-lean-phase.sh" lrat-smoke /usr/bin/time -v timeout 120 lake env lean -j1 -DElab.async=false -M10000 KernelLratSmoke.lean
+      - name: Measure bundled solver on the exact Green14 formula
+        if: ${{ always() && steps.prepare.outcome == 'success' }}
+        continue-on-error: true
+        run: |
+          ROOT=$PWD
+          cd "$OMA_FC"
+          python3 "$ROOT/research/math-fleet/workers/w04/diagnostics/run_green14_h1_cadical.py" --solver "$(lean --print-prefix)/bin/cadical" --cnf green14-h1-218.cnf --proof green14-h1.blrat --report green14-h1-cadical.json --timeout-seconds 120
+      - uses: actions/cache/save@v4
+        if: ${{ always() && steps.prepare.outcome == 'success' && steps.cache.outputs.cache-hit != 'true' }}
+        continue-on-error: true
+        with:
+          path: |
+            /mnt/oma/elan
+            /mnt/oma/fc/.lake
+          key: w04-green14-diagnostic-base1802130-v1-${{ steps.fc.outputs.commit }}
       - uses: actions/upload-artifact@v4
         if: always()
         with:
@@ -146,3 +188,10 @@ jobs:
             /mnt/oma/fc/control-resources.log
             /mnt/oma/fc/probe.log
             /mnt/oma/fc/probe-resources.log
+            /mnt/oma/fc/optimized-manifest.json
+            /mnt/oma/fc/direct-cut.log
+            /mnt/oma/fc/direct-cut-resources.log
+            /mnt/oma/fc/lrat-smoke.log
+            /mnt/oma/fc/lrat-smoke-resources.log
+            /mnt/oma/fc/green14-h1-cadical.json
+            /mnt/oma/fc/green14-h1.blrat
