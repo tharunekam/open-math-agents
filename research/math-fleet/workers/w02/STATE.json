@@ -1,8 +1,8 @@
 {
   "schema_version": 1,
   "worker_id": "w02",
-  "updated_at": "2026-11-30T05:24:25Z",
-  "status": "active_complementary_color_cover_formalization",
+  "updated_at": "2026-11-30T05:37:47Z",
+  "status": "active_reverse_graph_decomposition_after_verified_color_cover",
   "active_run": {
     "run_id": "w02-color-cover-20261130T051825Z",
     "worker_generation": 7,
@@ -55,7 +55,7 @@
     "new_owner_exact_proofs_integrated": 1,
     "acceptance_counter_scope": "Existing new_exact_proofs_accepted/new_submissions fields refer to upstream catalog publication; no upstream write was made."
   },
-  "next_action": "Independently review the exact color-cover source and eight separately written guards, then compile with the copied pinned helper verifier in the existing w02 lane. Do not claim the minimum-cover recurrence or uniform R2.H2.",
+  "next_action": "Continue the reverse graph decomposition: under an independent neighborhood, prove the canonical graph isomorphism, transfer both coloring criteria, count the finite vertex partition, and establish the closed-neighborhood chromatic bridge under explicit vertex-criticality. Then verify only the new integrated source.",
   "external_claim_held": false,
   "artifacts": [
     "research/math-fleet/workers/w02/runs/20261130T002805Z/verification/FactorRelationBridgeCheck.lean",
@@ -172,8 +172,8 @@
     "native_linking_requires_archive_restore": true,
     "new_cache_module": "Mathlib.Combinatorics.Enumerative.DoubleCounting",
     "historical_record": true,
-    "current_workspace_status": "Recorded runtime directory absent; lean/lake/elan absent on PATH",
-    "current_workspace_checked_at": "2026-11-30T03:25:06Z",
+    "current_workspace_status": "Local execution blocked by exhausted workspace disk and rejected cleanup escalation; verified hosted compiler used.",
+    "current_workspace_checked_at": "2026-11-30T05:37:47Z",
     "duplicate_runtime_installed": false
   },
   "previous_run": {
@@ -452,7 +452,7 @@
   ],
   "prior_current_run_path": "research/math-fleet/workers/w02/runs/20261130T035641Z",
   "color_cover": {
-    "stage": "research",
+    "stage": "kernel_checked",
     "source": "research/math-fleet/workers/w02/runs/20261130T051825Z/color-cover/ColorCover.lean",
     "source_sha256": "27da6da6dfc5ea8ae5967832626b73498fabf722253f791fdbccf4df1705063a",
     "source_git_blob": "4e5756f7173762a8205b1b8f1770e816d27b0173",
@@ -461,10 +461,20 @@
     "guard_git_blob": "d9c35dce234c11fcd80b4f3ac8e6df205b25b7d3",
     "named_source_theorems": 8,
     "expected_axiom_reports": 16,
-    "source_review": "pending",
-    "kernel_check": "not_run",
+    "source_review": "pass_independent_exact_bytes",
+    "kernel_check": "passed",
     "exact_catalog_target_claimed": false,
     "R2_H2_solved": false,
-    "scope": "General coloring and noncolorability equivalences, one-extra-color bound, chromatic-number characterization, and triangle-free equivalence for clone/apex extensions."
+    "scope": "General coloring and noncolorability equivalences, one-extra-color bound, chromatic-number characterization, and triangle-free equivalence for clone/apex extensions.",
+    "actual_named_axiom_reports": 16,
+    "actual_run": 46359889387,
+    "report": "research/math-fleet/workers/w02/runs/20261130T051825Z/VERIFICATION.json",
+    "independent_evidence_review": "pass",
+    "novel_mathematical_discovery_claimed": false
+  },
+  "reverse_decomposition": {
+    "status": "source_development",
+    "exact_catalog_target_claimed": false,
+    "uniform_R2_H2_solved": false
   }
 }

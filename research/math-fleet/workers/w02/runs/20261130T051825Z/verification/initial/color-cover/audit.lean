@@ -1,0 +1,16 @@
+#print axioms _root_.MathFleetColorCover.coloring_exists_iff
+#print axioms _root_.MathFleetColorCoverAudit.coloring_exists_iff
+#print axioms _root_.MathFleetColorCover.not_coloring_exists_iff
+#print axioms _root_.MathFleetColorCoverAudit.not_coloring_exists_iff
+#print axioms _root_.MathFleetColorCover.colorable_iff
+#print axioms _root_.MathFleetColorCoverAudit.colorable_iff
+#print axioms _root_.MathFleetColorCover.not_colorable_iff
+#print axioms _root_.MathFleetColorCoverAudit.not_colorable_iff
+#print axioms _root_.MathFleetColorCover.colorable_succ
+#print axioms _root_.MathFleetColorCoverAudit.colorable_succ
+#print axioms _root_.MathFleetColorCover.chromaticNumber_eq_succ_iff
+#print axioms _root_.MathFleetColorCoverAudit.chromaticNumber_eq_succ_iff
+#print axioms _root_.MathFleetColorCover.cliqueFree_three
+#print axioms _root_.MathFleetColorCoverAudit.cliqueFree_three
+#print axioms _root_.MathFleetColorCover.cliqueFree_three_iff
+#print axioms _root_.MathFleetColorCoverAudit.cliqueFree_three_iff
