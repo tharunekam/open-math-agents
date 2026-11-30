@@ -1,0 +1,103 @@
+{
+  "actual_checks": [
+    {
+      "exit_code": 0,
+      "log": "logs/ParityPairing.log",
+      "module": "ParityPairing"
+    },
+    {
+      "exit_code": 0,
+      "log": "logs/PartitionAlgebra.log",
+      "module": "PartitionAlgebra"
+    },
+    {
+      "exit_code": 0,
+      "log": "logs/WeightedNormalization.log",
+      "module": "WeightedNormalization"
+    },
+    {
+      "exit_code": 0,
+      "log": "logs/CyclotomicBridge.log",
+      "module": "CyclotomicBridge"
+    },
+    {
+      "exit_code": 0,
+      "log": "logs/DeclarationGuards.log",
+      "module": "DeclarationGuards"
+    },
+    {
+      "exit_code": 0,
+      "log": "logs/FiniteInvolution.log",
+      "module": "FiniteInvolution"
+    },
+    {
+      "exit_code": 0,
+      "log": "logs/OddWeightSlice.log",
+      "module": "OddWeightSlice"
+    },
+    {
+      "exit_code": 0,
+      "log": "logs/OddPrimeSupply.log",
+      "module": "OddPrimeSupply"
+    },
+    {
+      "exit_code": 0,
+      "log": "logs/ExtensionGuards.log",
+      "module": "ExtensionGuards"
+    },
+    {
+      "exit_code": 1,
+      "log": "logs/PrimeAvoidance.log",
+      "module": "PrimeAvoidance"
+    }
+  ],
+  "actual_failures": [
+    {
+      "kind": "unknownIdentifier",
+      "line": 49,
+      "message": "Unknown constant Finset.single_le_prod.",
+      "module": "PrimeAvoidance"
+    },
+    {
+      "kind": "type_mismatch",
+      "line": 88,
+      "message": "Finset.single_le_sum cannot infer the indicator summand at the existing invocation; specify its f explicitly.",
+      "module": "PrimeAvoidance"
+    }
+  ],
+  "artifact_zip_sha256": "0e59abfaf26ae9a7d7aa3924ef0128075c9bd77d2d322d810154fa7a57eeb7c1",
+  "manifest": {
+    "both_independently_recomputed": true,
+    "git_blob": "5bf9beb79f7be995e543c1e1811aae908a448f60",
+    "sha256": "39985593485923b7f89bfb99a4177aa8f49e433cab3d188bd0d21fe86bedc654",
+    "target_count": 114
+  },
+  "next_step": "Repair only the reported API application failures, preserve the mathematical statements, update the exact source hash in the manifest and rerun native CI.",
+  "nonblocking_warning": "push_neg deprecation only; it is not one of the failures.",
+  "raw_failure_log_sha256": "57f296893a8b6437f08f941eb941876236bc5db1e6ecefaeaea08a5cef053301",
+  "remote_mutations_by_this_review": false,
+  "repository_scope": "tharunekam/open-math-agents",
+  "review_type": "independent_actual_native_failure_evidence_review",
+  "reviewed_at": "2026-11-30T04:59:03.020157+00:00",
+  "run": {
+    "head": "d9b77c24f0dd730517741ce0a29b9c6dd5d95ce2",
+    "id": 46356322064,
+    "job_id": 141641139471,
+    "status": "failure",
+    "url": "https://github.com/tharunekam/open-math-agents/actions/runs/46356322064"
+  },
+  "runtime_identity_checks": {
+    "lean_commit": "819816b2e0a3bf405af45ae5c7af2491d8f5bee6",
+    "lean_version": "4.33.1",
+    "mathlib_commit": "0df444a360eaa60ab8c11dca51a86af692955474"
+  },
+  "schema_version": 1,
+  "scope": {
+    "final_axiom_audit_attempted": false,
+    "later_modules_attempted": false,
+    "new_PrimeAvoidance_file_passed": false,
+    "nine_baseline_modules_compile_again": true,
+    "no_new_bundle_success_claim": true
+  },
+  "verdict": "actual_compile_failure_new_universal_even_theorem_not_yet_checked"
+}

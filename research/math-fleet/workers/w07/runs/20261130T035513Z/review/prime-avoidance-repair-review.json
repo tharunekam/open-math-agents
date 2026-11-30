@@ -1,0 +1,43 @@
+{
+  "changes": [
+    {
+      "review": "Replace the unavailable product API with b <= sum(s) via single_le_sum using the explicit identity summand, followed by the already available induction hypothesis sum(s) <= product(s). No premise or conclusion changes.",
+      "site": "nat_finset_sum_le_prod_of_two_le"
+    },
+    {
+      "review": "Specify exactly the existing indicator summand as the f argument of single_le_sum. This resolves elaboration without changing the inequality.",
+      "site": "exists_odd_prime_avoiding_support"
+    }
+  ],
+  "claim_limits": [
+    "This is source review of the reported repair, not a claim that it has compiled.",
+    "No inference of success for not-yet-reached PrimorialArithmetic, SmallIndexTwo, EvenIntegrality or the final 114-declaration axiom audit."
+  ],
+  "failure_run": {
+    "head": "d9b77c24f0dd730517741ce0a29b9c6dd5d95ce2",
+    "id": 46356322064
+  },
+  "manifest": {
+    "after_sha256": "391b048d3f2fc81e397566e3413ebe6d5f4c70feb0cb919e9e019da8b419f277",
+    "before_sha256": "39985593485923b7f89bfb99a4177aa8f49e433cab3d188bd0d21fe86bedc654",
+    "only_change_is_source_hash": true,
+    "targets_unchanged": 114
+  },
+  "remote_mutations_by_this_review": false,
+  "repository_scope": "tharunekam/open-math-agents",
+  "review_type": "independent_two_site_proof_repair_delta_review",
+  "reviewed_at": "2026-11-30T05:00:04.298322+00:00",
+  "schema_version": 1,
+  "source": {
+    "after_sha256": "3f34bdd4ccd1b5040a678775f9abbc4f960a9fb35d54d6a6010a8c81e0bc5462",
+    "before_sha256": "ec1ecb538f86fdce5924647059718f19eca937074fa3523d8b9a91a5e34d1403",
+    "exact_reverse_delta_restores_before_hash": true,
+    "file": "PrimeAvoidance.lean"
+  },
+  "unchanged": {
+    "all_statements_and_guards_unchanged": true,
+    "other_16_Lean_files_byte_identical": true,
+    "runner_sha256": "f924d751ead55873a43c1e020e74dc6e60c36b8066acf80c8db444b4920125cc"
+  },
+  "verdict": "pass_mathematically_equivalent_narrow_repair_native_rerun_pending"
+}

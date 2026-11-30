@@ -1,0 +1,14 @@
+PrimeAvoidance.lean:49:40: error(lean.unknownIdentifier): Unknown constant `Finset.single_le_prod`
+PrimeAvoidance.lean:73:2: warning: `push_neg` has been deprecated. Prefer using `push Not` instead.
+If you'd rather continue using `push_neg` in your project, you can implement it as follows:
+```
+open Lean.Parser.Tactic in
+macro "push_neg" cfg:optConfig loc:(location)? : tactic =>
+  `(tactic| push $cfg:optConfig Not $[$loc]?)
+```
+PrimeAvoidance.lean:88:10: error: Type mismatch
+  Finset.single_le_sum (fun k hk => Nat.zero_le (?m.219 k)) hj
+has type
+  ?m.219 j ≤ ∑ x ∈ J, ?m.219 x
+but is expected to have type
+  (if p ∈ (t j).primeFactors then p else 0) ≤ ∑ k ∈ J, if p ∈ (t k).primeFactors then p else 0

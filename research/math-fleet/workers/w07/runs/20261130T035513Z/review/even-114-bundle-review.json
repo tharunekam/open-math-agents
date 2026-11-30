@@ -178,5 +178,22 @@
     "older_w10_environment_not_adopted": true
   },
   "verdict": "pass_for_scoped_native_CI_exact_114_bundle_uncompiled",
-  "workflow_note": "The setup/compiler workflow is covered by the prior review. Parent is adding only the eight new fixed module names to the curated diagnostic list; that final workflow-byte delta is reviewed separately."
+  "workflow_delta": {
+    "added_log_names": [
+      "PrimeAvoidance",
+      "PrimorialArithmetic",
+      "TruncatedCyclotomicPair",
+      "DivisorPairing",
+      "CyclotomicNumerator",
+      "SmallIndexTwo",
+      "EvenIntegrality",
+      "EvenGuards"
+    ],
+    "after_sha256": "d9f566d8f9ecc48cb06762d2e5b8995518585ccf5157e73bb8aef3713f46afad",
+    "baseline_git_blob": "d5a35f9112a7c5f611b64763e8f053a1115c1d3b",
+    "before_sha256": "e26bfb1df4547f5dc46dc9dbd46342d8fec4cc7ee667d4a2ee1105add7ec5486",
+    "only_change": "Eight new fixed module log names added to curated already-redacted diagnostic readback.",
+    "reverse_delta_restores_checked_workflow_hash": true,
+    "unchanged": "Checkout and action pins, repository condition, permissions, compiler bootstrap, dependency cache ordering, timeouts, concurrency, evidence paths and artifact retention."
+  }
 }

@@ -46,7 +46,9 @@ theorem nat_finset_sum_le_prod_of_two_le (s : Finset ℕ)
           intro p hp
           have hp2 := hs p hp
           omega
-        have hbprod : b ≤ ∏ p ∈ s, p := Finset.single_le_prod hone hb
+        have hbprod : b ≤ ∏ p ∈ s, p :=
+          (Finset.single_le_sum (f := fun p : ℕ => p)
+            (fun k hk => Nat.zero_le k) hb).trans (ih hs)
         have hprod : 2 ≤ ∏ p ∈ s, p := (hs b hb).trans hbprod
         rw [Finset.sum_insert ha, Finset.prod_insert ha]
         exact (Nat.add_le_add_left (ih hs) a).trans
@@ -85,7 +87,9 @@ theorem exists_odd_prime_avoiding_support {ι : Type*}
           exact Nat.mem_primeFactors.mpr ⟨hprime, hdiv, Nat.ne_of_gt (hpos j hj)⟩
         have hsingle : (if p ∈ (t j).primeFactors then p else 0) ≤
             ∑ k ∈ J, if p ∈ (t k).primeFactors then p else 0 := by
-          exact Finset.single_le_sum (fun k hk => Nat.zero_le _) hj
+          exact Finset.single_le_sum
+            (f := fun k => if p ∈ (t k).primeFactors then p else 0)
+            (fun k hk => Nat.zero_le _) hj
         simpa only [if_pos hmember] using hsingle
       _ = ∑ j ∈ J, ∑ p ∈ oddPrimesUpTo n,
             if p ∈ (t j).primeFactors then p else 0 := by
