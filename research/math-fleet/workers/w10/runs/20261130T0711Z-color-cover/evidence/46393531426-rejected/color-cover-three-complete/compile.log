@@ -1,0 +1,99 @@
+/home/runner/work/open-math-agents/open-math-agents/helper-evidence/color-cover-three-complete/assembled.lean:1802:19: warning: This simp argument is unused:
+  Nat.add_assoc
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [Nat.add_comm, Nat.add_left_comm]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/home/runner/work/open-math-agents/open-math-agents/helper-evidence/color-cover-three-complete/assembled.lean:2687:12: warning: This simp argument is unused:
+  Nat.mul_add
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [two_mul, Nat.add_assoc, Nat.add_comm, Nat.add_left_comm]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/home/runner/work/open-math-agents/open-math-agents/helper-evidence/color-cover-three-complete/assembled.lean:2909:24: error: unsolved goals
+V : Type u_three_colors
+G : SimpleGraph V
+S : Set V
+hchromatic : G.chromaticNumber = 3
+c : G.Coloring (Fin 3)
+d : { x // x ∉ S } → Fin 3
+a z : Fin 3
+hT : G.IsIndepSet (nonneighborsOutside G S)
+hScolor : ∀ s ∈ S, c s ≠ z
+hapex : ∀ (v : { x // x ∉ S }), d v ≠ a
+hold : ∀ (v : { x // x ∉ S }) (x : V), G.Adj (↑v) x → d v ≠ c x
+hnew : ∀ (v : { x // x ∉ S }), ↑v ∈ nonneighborsOutside G S → d v ≠ z
+haz : a ≠ z
+e : Fin 3 → Fin 3 := fun b => if b = a then 0 else if b = z then 2 else 1
+hfinite : ∀ (a z : Fin 3), a ≠ z → Function.Injective fun b => if b = a then 0 else if b = z then 2 else 1
+he : Function.Injective e
+hea : e a = 0
+⊢ (if True then 2 else 1) = 2
+/home/runner/work/open-math-agents/open-math-agents/helper-evidence/color-cover-three-complete/assembled.lean:2909:58: warning: This simp argument is unused:
+  if_pos rfl
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [e, if_neg haz.symm]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/home/runner/work/open-math-agents/open-math-agents/helper-evidence/color-cover-three-complete/assembled.lean:3171:6: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  SimpleGraph.chromaticNumber ?m.58 = ↑?m.59 + 1
+in the target expression
+  (partialClone G S).chromaticNumber = 3 + 1 ↔ ¬∃ f, ∀ (v : { x // x ∉ S }), ↑v ∈ nonneighborsOutside G S → f v = 0
+
+V : Type u_partial
+G : SimpleGraph V
+S : Set V
+hchromatic : G.chromaticNumber = 3
+hS : G.IsIndepSet S
+hT : G.IsIndepSet (nonneighborsOutside G S)
+hc : G.Colorable 3
+⊢ (partialClone G S).chromaticNumber = 3 + 1 ↔ ¬∃ f, ∀ (v : { x // x ∉ S }), ↑v ∈ nonneighborsOutside G S → f v = 0
+'MathFleetColorCover.independent_cover_complement_shape_bound' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'MathFleetColorCoverAudit.independent_cover_complement_shape_bound' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'MathFleetColorCover.independent_cover_extra_vertices_order_bound' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'MathFleetColorCoverAudit.independent_cover_extra_vertices_order_bound' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'MathFleetColorCover.partial_clone_three_normalized_extension' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'MathFleetColorCoverAudit.partial_clone_three_normalized_extension' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'MathFleetColorCover.partial_clone_three_extension_of_colors' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+'MathFleetColorCoverAudit.partial_clone_three_extension_of_colors' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+'MathFleetColorCover.partial_clone_colorable_three_iff' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+'MathFleetColorCoverAudit.partial_clone_colorable_three_iff' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+'MathFleetColorCover.partial_clone_colorable_succ' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MathFleetColorCoverAudit.partial_clone_colorable_succ' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MathFleetColorCover.partial_clone_cliqueFree_three' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MathFleetColorCoverAudit.partial_clone_cliqueFree_three' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MathFleetColorCover.partial_clone_chromaticNumber_four_iff' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+'MathFleetColorCoverAudit.partial_clone_chromaticNumber_four_iff' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
