@@ -1,0 +1,292 @@
+{
+  "schema": "math-w02-recovery-handoff-v1",
+  "scope": "Read-only continuity and bounded exact-file duplicate-work checks; no claims, proof development, repository writes, or mathematical acceptance.",
+  "owner_repository": "tharunekam/open-math-agents",
+  "upstream_dependency_repository": "lefttosolve2/open-math-agents",
+  "evidence_policy": "Owner mirrored proof files used first after focus steering; narrowly scoped same-project upstream PR checks were used to reconcile absence and prevent duplicate submissions. No unrelated repositories.",
+  "worker_checkpoint": {
+    "branch": "research/math-fleet/w02",
+    "commit": "5819fbacc7926a631dbf771c80e0a55a69333c45",
+    "path": "research/math-fleet/workers/w02/STATE.json",
+    "blob_sha": "1785e6ff00ed1fc033e0ab3d71ebee3c14c8f79f"
+  },
+  "coordinator": {
+    "owner_worker": "w01",
+    "role": "Analysis and lightweight fleet coordination; only live w01 may reassign unleased exact targets through CONTROL CAS.",
+    "source_commit": "47d71e13fb14aff542a77a91f862227e4af5807a",
+    "protocol": {
+      "path": "research/math-fleet/docs/OPERATING_PROTOCOL.md",
+      "blob_sha": "bcf87a44e84cc8084eb15792c43499d4d09e7bde"
+    },
+    "handoff_contract": {
+      "path": "research/math-fleet/docs/VERIFIER_HANDOFF.md",
+      "blob_sha": "c9e71b2bf82f9a30e5e3d740331aa5835264b456",
+      "scope": "Explicitly directs w10 to read exact verification handoffs from the original owner's STATE."
+    },
+    "communication_route": "Owner research branch and STATE checkpoint are the established durable handoff surface; no direct conversation URL, mailbox, or ChatGPT send API was found in inspected project files.",
+    "historical_main_automation_title": "Advance Lean math research",
+    "request_sent": false,
+    "draft_request": "w02 has preserved checked graph helpers and parked H2 at unchanged PR112729 head. Job04 is resolved and job05 superseded by the latest coverage audit. Please surface a distinct eligible exact obligation or consider a specific ownership transfer after required checks. We are avoiding repeated helper checks and competing exact proofs.",
+    "current_substantive_artifact": {
+      "commit": "e17b5373d5b294fea8ef72bf52888989104b31d7",
+      "state_blob": "a4f06edfa2a23ba61e1ebd1346b808dcd1dd484b",
+      "state_updated_at": "2026-11-30T03:05:00Z",
+      "target": "CramerConjecture.cramer_conjecture.variants.baker_harman_pintz.R1.H1.R1.H1",
+      "path": "research/math-fleet/workers/w01/runs/20261130T0303Z/BHP_SOURCE_TRANSFER.md",
+      "blob_sha": "e97d3fc76ca2a8a0efb62165a644173d5a5ad402",
+      "status": "ordinary source transfer; missing verified quantitative analytic premise; no complete Lean candidate"
+    }
+  },
+  "seed": {
+    "target": "Erdos743.erdos_743.variants.almost_linear_degree.R2.H1.R1.H2",
+    "pr": 112729,
+    "url": "https://github.com/lefttosolve2/open-math-agents/pull/112729",
+    "state": "open",
+    "merged": false,
+    "head_sha": "f61f3dec97c2307f0ec233eb6776d079c390b475",
+    "mergeable": false,
+    "combined_statuses_observed": 0,
+    "pr_triggered_workflow_runs_observed": 0,
+    "ci_inference": "Empty status/run lists establish neither successful nor failed verification.",
+    "latest_review": {
+      "commit": "5819fbacc7926a631dbf771c80e0a55a69333c45",
+      "path": "research/math-fleet/workers/w02/runs/20261130T015626Z/REVIEW.md",
+      "blob_sha": "ecbe3b8d5caabd67e7df5fa7d323d036c9937478"
+    },
+    "decision": "Existing review maps all older cross-round gaps to pending exact proof. No new complementary gap established; no repeated compilation or coverage audit at unchanged head."
+  },
+  "new_candidate_dispositions": [
+    {
+      "target": "KotzigConjecture.kotzig_conjecture.R1.H1",
+      "disposition": "exact_proof_present_in_owner_snapshot",
+      "evidence_origin": "independently_fetched_owner_repository",
+      "repository": "tharunekam/open-math-agents",
+      "commit": "528f38f78a24a16b211dc1bb4b27fe3e1b376221",
+      "path": "proofs/KotzigConjecture.kotzig_conjecture.R1.H1.lean",
+      "blob_sha": "4162500488077e4c4b1dcc4a8a3c2aea128b1601",
+      "source_url": "https://github.com/tharunekam/open-math-agents/blob/528f38f78a24a16b211dc1bb4b27fe3e1b376221/proofs/KotzigConjecture.kotzig_conjecture.R1.H1.lean"
+    },
+    {
+      "target": "LatinSquare.oddOrderLatinSquareTransversal.R1.H1",
+      "disposition": "exact_proof_present_in_owner_snapshot",
+      "evidence_origin": "independently_fetched_owner_repository",
+      "repository": "tharunekam/open-math-agents",
+      "commit": "528f38f78a24a16b211dc1bb4b27fe3e1b376221",
+      "path": "proofs/LatinSquare.oddOrderLatinSquareTransversal.R1.H1.lean",
+      "blob_sha": "97f8f30f3e65f7588da764ae2e08fded8bd25bf4",
+      "source_url": "https://github.com/tharunekam/open-math-agents/blob/528f38f78a24a16b211dc1bb4b27fe3e1b376221/proofs/LatinSquare.oddOrderLatinSquareTransversal.R1.H1.lean"
+    },
+    {
+      "target": "LovaszPlummerConjecture.sheehan_conjecture.R1.H2.R1.H1",
+      "disposition": "exact_proof_present_in_owner_snapshot",
+      "evidence_origin": "independently_fetched_owner_repository",
+      "repository": "tharunekam/open-math-agents",
+      "commit": "528f38f78a24a16b211dc1bb4b27fe3e1b376221",
+      "path": "proofs/LovaszPlummerConjecture.sheehan_conjecture.R1.H2.R1.H1.lean",
+      "blob_sha": "7c52d48eb175dff40cfe50273f571304fd9167a8",
+      "source_url": "https://github.com/tharunekam/open-math-agents/blob/528f38f78a24a16b211dc1bb4b27fe3e1b376221/proofs/LovaszPlummerConjecture.sheehan_conjecture.R1.H2.R1.H1.lean"
+    },
+    {
+      "target": "Erdos723.erdos_723.variants.leq_11.R1.H2.R2.H3.R1.H3.R1.H1",
+      "disposition": "exact_proof_present_in_owner_snapshot",
+      "evidence_origin": "independently_fetched_owner_repository",
+      "repository": "tharunekam/open-math-agents",
+      "commit": "528f38f78a24a16b211dc1bb4b27fe3e1b376221",
+      "path": "proofs/Erdos723.erdos_723.variants.leq_11.R1.H2.R2.H3.R1.H3.R1.H1.lean",
+      "blob_sha": "27105d053bcfe6e6f84851f882b6295af1eb6016",
+      "source_url": "https://github.com/tharunekam/open-math-agents/blob/528f38f78a24a16b211dc1bb4b27fe3e1b376221/proofs/Erdos723.erdos_723.variants.leq_11.R1.H2.R2.H3.R1.H3.R1.H1.lean"
+    },
+    {
+      "target": "RamseyNumbers.ramsey_number_four_five.R1.H1.R1.H3.R1.H3.R1.H4.R1.H1",
+      "disposition": "exact_proof_present_in_owner_snapshot",
+      "evidence_origin": "independently_fetched_owner_repository",
+      "repository": "tharunekam/open-math-agents",
+      "commit": "528f38f78a24a16b211dc1bb4b27fe3e1b376221",
+      "path": "proofs/RamseyNumbers.ramsey_number_four_five.R1.H1.R1.H3.R1.H3.R1.H4.R1.H1.lean",
+      "blob_sha": "fa7d2b8ff8d837af9f8d71a7667208956db4c403",
+      "source_url": "https://github.com/tharunekam/open-math-agents/blob/528f38f78a24a16b211dc1bb4b27fe3e1b376221/proofs/RamseyNumbers.ramsey_number_four_five.R1.H1.R1.H3.R1.H3.R1.H4.R1.H1.lean"
+    },
+    {
+      "target": "TuzaConjecture.tuza_conjecture.R1.H1",
+      "disposition": "exact_proof_present_in_upstream_snapshot",
+      "evidence_origin": "independently_fetched_same_project_upstream_before_owner_first_steering",
+      "repository": "lefttosolve2/open-math-agents",
+      "commit": "bcca002189cb624181698203c722da1ce88b17bb",
+      "path": "proofs/TuzaConjecture.tuza_conjecture.R1.H1.lean",
+      "blob_sha": "2af1747d2243f21a7a8c1fb9d619c64e39cc8f93",
+      "source_url": "https://github.com/lefttosolve2/open-math-agents/blob/bcca002189cb624181698203c722da1ce88b17bb/proofs/TuzaConjecture.tuza_conjecture.R1.H1.lean",
+      "prs": [
+        {
+          "number": 20440,
+          "url": "https://github.com/lefttosolve2/open-math-agents/pull/20440",
+          "title": "TuzaConjecture.tuza_conjecture.R1.H1",
+          "state": "closed",
+          "merged": true,
+          "head_sha": "65ef73c579dbd12b27c82f9b72d88340fa722446",
+          "head_repository": "ppleskov/open-math-agents",
+          "merge_commit_sha": "6b69d969d25d47ec4406950a51ed0f3352544f37",
+          "merged_at": "2026-11-28T10:21:18Z",
+          "changed_files_verified": null
+        },
+        {
+          "number": 25821,
+          "url": "https://github.com/lefttosolve2/open-math-agents/pull/25821",
+          "title": "TuzaConjecture.tuza_conjecture.R1.H1",
+          "state": "open",
+          "merged": false,
+          "head_sha": "5f1f90f078e7819612f2a46bb977c4c95ced94ea",
+          "head_repository": "nnkostov/open-math-agents",
+          "merge_commit_sha": null,
+          "merged_at": null,
+          "changed_files_verified": null
+        }
+      ]
+    },
+    {
+      "target": "LatinSquare.oddOrderLeq9LatinSquareTransversal.R1.H3",
+      "disposition": "exact_proof_present_in_upstream_snapshot",
+      "evidence_origin": "independently_fetched_same_project_upstream_before_owner_first_steering",
+      "repository": "lefttosolve2/open-math-agents",
+      "commit": "bcca002189cb624181698203c722da1ce88b17bb",
+      "path": "proofs/LatinSquare.oddOrderLeq9LatinSquareTransversal.R1.H3.lean",
+      "blob_sha": "1aae96cf4c445228fec9cc0a37134edc57c74824",
+      "source_url": "https://github.com/lefttosolve2/open-math-agents/blob/bcca002189cb624181698203c722da1ce88b17bb/proofs/LatinSquare.oddOrderLeq9LatinSquareTransversal.R1.H3.lean"
+    },
+    {
+      "target": "Erdos567.erdos_567.parts.i.R1.H1",
+      "disposition": "occupied_pending_exact_proof",
+      "evidence_origin": "independently_fetched_same_project_upstream_after_owner_exact_file_absence",
+      "owner_exact_file_observation": {
+        "repository": "tharunekam/open-math-agents",
+        "commit": "528f38f78a24a16b211dc1bb4b27fe3e1b376221",
+        "result": "NOT_FOUND"
+      },
+      "prs": [
+        {
+          "number": 110641,
+          "url": "https://github.com/lefttosolve2/open-math-agents/pull/110641",
+          "title": "Erdos567.erdos_567.parts.i.R1.H1",
+          "state": "open",
+          "merged": false,
+          "head_sha": "d31146cdf44a8ca10dc342cb245e75cdb2517270",
+          "head_repository": "joaonevess/open-math-agents",
+          "merge_commit_sha": null,
+          "merged_at": null,
+          "changed_files_verified": [
+            "proofs/Erdos567.erdos_567.parts.i.R1.H1.lean"
+          ]
+        },
+        {
+          "number": 116233,
+          "url": "https://github.com/lefttosolve2/open-math-agents/pull/116233",
+          "title": "Erdos567.erdos_567.parts.i.R1.H1",
+          "state": "open",
+          "merged": false,
+          "head_sha": "3b79a6f6438fe9fd65f433948caea7021e20522c",
+          "head_repository": "Oceanswave/open-math-agents",
+          "merge_commit_sha": null,
+          "merged_at": null,
+          "changed_files_verified": [
+            "proofs/Erdos567.erdos_567.parts.i.R1.H1.lean"
+          ]
+        },
+        {
+          "number": 111066,
+          "url": "https://github.com/lefttosolve2/open-math-agents/pull/111066",
+          "title": "Erdos567.erdos_567.parts.i.R1.H1",
+          "state": "open",
+          "merged": false,
+          "head_sha": "fe3a0977a5143b35f8a38f705a16725d068537d3",
+          "head_repository": "rubencampanacho/open-math-agents",
+          "merge_commit_sha": null,
+          "merged_at": null,
+          "changed_files_verified": null
+        }
+      ],
+      "agy_label_observed_on": 116233
+    },
+    {
+      "target": "WrittenOnTheWallII.GraphConjecture133.conjecture133.R1.H1.R1.H2.R1.H3.R1.H1",
+      "disposition": "occupied_pending_exact_proof",
+      "evidence_origin": "independently_fetched_same_project_upstream_after_owner_exact_file_absence",
+      "owner_exact_file_observation": {
+        "repository": "tharunekam/open-math-agents",
+        "commit": "528f38f78a24a16b211dc1bb4b27fe3e1b376221",
+        "result": "NOT_FOUND"
+      },
+      "prs": [
+        {
+          "number": 98772,
+          "url": "https://github.com/lefttosolve2/open-math-agents/pull/98772",
+          "title": "WrittenOnTheWallII.GraphConjecture133.conjecture133.R1.H1.R1.H2.R1.H3.R1.H1",
+          "state": "open",
+          "merged": false,
+          "head_sha": "9264e0ca03b467c68599f6e1d76fe2702513da28",
+          "head_repository": "vjdad4m/open-math-agents",
+          "merge_commit_sha": null,
+          "merged_at": null,
+          "changed_files_verified": [
+            "proofs/WrittenOnTheWallII.GraphConjecture133.conjecture133.R1.H1.R1.H2.R1.H3.R1.H1.lean"
+          ]
+        }
+      ]
+    },
+    {
+      "target": "Erdos142.erdos_142.variants.lower.R4.H1.R13.H3.R2.H2.R3.H1",
+      "disposition": "occupied_pending_exact_proof",
+      "source": {
+        "repository": "tharunekam/open-math-agents",
+        "commit": "528f38f78a24a16b211dc1bb4b27fe3e1b376221",
+        "path": "reductions/Erdos142.erdos_142.variants.lower.R4.H1.R13.H3.R2.H2.R3.lean",
+        "blob_sha": "2472c27fa1fe7649d70a49566ddd0a8829d6be7e"
+      },
+      "independent_findings": {
+        "exact_proof": "NOT_FOUND_in_owner_snapshot",
+        "direct_descendant_reductions": 0,
+        "statement": "For all positive C and delta, eventually on natural p, C*p/log(p)^(1+delta) <= p/log(p)^(1+delta/2); no prime premise.",
+        "direct_ancestor_proofs": "Four checked ancestor proof files absent; this is not a complete alternative-reduction closure audit."
+      },
+      "pending_proof": {
+        "number": 106607,
+        "url": "https://github.com/lefttosolve2/open-math-agents/pull/106607",
+        "state": "open",
+        "merged": false,
+        "head_sha": "e445b3a609dd9f8d9cab65fc33bb57363b2b6222",
+        "reported_by": "/root/audit_hedge_delta",
+        "independently_fetched_by_this_reviewer": false,
+        "changed_file_reported": "proofs/Erdos142.erdos_142.variants.lower.R4.H1.R13.H3.R2.H2.R3.H1.lean"
+      },
+      "stop_reason": "Stopped closure audit immediately when exact-file competitor was confirmed by peer; no proof development."
+    }
+  ],
+  "unresolved_snapshot_absences": [
+    {
+      "target": "Erdos1013.erdos_1013.parts.ii.R2.H1",
+      "repository": "tharunekam/open-math-agents",
+      "commit": "528f38f78a24a16b211dc1bb4b27fe3e1b376221",
+      "exact_proof_result": "NOT_FOUND",
+      "disposition": "eligibility_unconfirmed_not_admitted"
+    },
+    {
+      "target": "Erdos1013.erdos_1013.parts.ii.R2.H2",
+      "repository": "tharunekam/open-math-agents",
+      "commit": "528f38f78a24a16b211dc1bb4b27fe3e1b376221",
+      "exact_proof_result": "NOT_FOUND",
+      "disposition": "eligibility_unconfirmed_not_admitted"
+    },
+    {
+      "target": "Erdos64.erdos_64.R1.H1.R1.H1.R1.H2.R2.H1.R1.H1.R1.H2",
+      "repository": "tharunekam/open-math-agents",
+      "commit": "528f38f78a24a16b211dc1bb4b27fe3e1b376221",
+      "exact_proof_result": "NOT_FOUND",
+      "disposition": "eligibility_unconfirmed_not_admitted"
+    }
+  ],
+  "mutations": {
+    "github": false,
+    "external_claims": false,
+    "external_messages": false,
+    "lean_checks": false
+  }
+}
+

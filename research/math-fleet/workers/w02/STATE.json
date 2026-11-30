@@ -1,8 +1,8 @@
 {
   "schema_version": 1,
   "worker_id": "w02",
-  "updated_at": "2026-11-30T01:57:48Z",
-  "status": "pending_exact_proof_coverage_audited_no_competing_development",
+  "updated_at": "2026-11-30T03:25:06Z",
+  "status": "independent_bhp_source_and_transfer_review_complete",
   "active_run": null,
   "active_target": null,
   "control_branch": "research/math-fleet-control",
@@ -15,7 +15,7 @@
     "seed_kind": "helper_verification",
     "live_availability_verified": false,
     "external_claim_held": false,
-    "first_action": "Read the live checkpoint and reuse its exact independently reviewed integrated cut-to-matching-pool artifact. Refresh PR112729 before further exact-target work; follow INTEGRATION_MAP.md for complementary counting/scheduling gaps and retain recorded candidate exclusions.",
+    "first_action": "Read the latest independent BHP review and eligibility ledger. Reuse checked graph helper hashes; do not repeat unchanged PR112729 coverage or excluded exact-file candidates. Select only a named live-eligible owned leaf or a materially new independent review.",
     "required_output": "A material proof/review/research artifact with exact scope, checked evidence where available, committed checkpoint, and concrete next action; status-only scans are insufficient when useful work remains.",
     "caveats": [
       "The full H2 target had external proof #112729 pending.",
@@ -47,7 +47,7 @@
     "run_lease_generation": 3,
     "target_lease_generation": 2
   },
-  "next_action": "Do not repeat H2 helper checks or coverage review at unchanged head. Park PR112729 until changed/disposed; choose a distinct eligible owned catalog leaf after full live availability, claims, reductions, prior art and AGY checks. If needed, use the documented subpool seam only as complementary research or after eligibility changes. Current desk brief inaccessible.",
+  "next_action": "Main w01: incorporate exact-hash BHP source/endpoint/cutoff review, keeping the quantitative analytic theorem as an undischarged Lean prerequisite. For w02: obtain a named tractable eligible exact target or specific unleased reassignment; reuse the new exclusions. Do not repeat unchanged H2/helper/source audits. Take a target lease before proof development.",
   "external_claim_held": false,
   "artifacts": [
     "research/math-fleet/workers/w02/runs/20261130T002805Z/verification/FactorRelationBridgeCheck.lean",
@@ -60,18 +60,36 @@
     "research/math-fleet/workers/w02/runs/20261130T002805Z/review/continuation-candidates.json",
     "research/math-fleet/workers/w02/runs/20261130T015626Z/REVIEW.md",
     "research/math-fleet/workers/w02/runs/20261130T015626Z/audit.py",
-    "research/math-fleet/workers/w02/runs/20261130T015626Z/audit.log"
+    "research/math-fleet/workers/w02/runs/20261130T015626Z/audit.log",
+    "research/math-fleet/workers/w02/runs/20261130T031901Z/CHECKPOINT.md",
+    "research/math-fleet/workers/w02/runs/20261130T031901Z/SOURCE_AUDIT.md",
+    "research/math-fleet/workers/w02/runs/20261130T031901Z/REVIEW.md",
+    "research/math-fleet/workers/w02/runs/20261130T031901Z/REVIEW.json",
+    "research/math-fleet/workers/w02/runs/20261130T031901Z/ELIGIBILITY.json",
+    "research/math-fleet/workers/w02/runs/20261130T031901Z/MANIFEST.json",
+    "research/math-fleet/workers/w02/runs/20261130T031901Z/recovery/HANDOFF.md",
+    "research/math-fleet/workers/w02/runs/20261130T031901Z/recovery/continuity_and_exclusions.json",
+    "research/math-fleet/workers/w02/runs/20261130T031901Z/recovery/BHP_CUTOFF_QUANTIFIER_REVIEW.md",
+    "research/math-fleet/workers/w02/runs/20261130T031901Z/recovery/BHP_CUTOFF_QUANTIFIER_REVIEW.json",
+    "research/math-fleet/workers/w02/runs/20261130T031901Z/source/BHP_SOURCE_TRANSFER.md",
+    "research/math-fleet/workers/w02/runs/20261130T031901Z/source/EVIDENCE.json",
+    "research/math-fleet/workers/w02/runs/20261130T031901Z/source/TargetReduction.lean"
   ],
-  "current_run_path": "research/math-fleet/workers/w02/runs/20261130T015626Z",
+  "current_run_path": "research/math-fleet/workers/w02/runs/20261130T031901Z",
   "last_run": {
-    "run_id": "w02-review-f3ed17cd-c630-4504-80ac-3ea413a77e80",
-    "worker_generation": 4,
-    "worker_acquisition_commit": "81903e4bf2a780d173415fb66ecadc3e232763d2",
-    "scope": "read_only_review",
+    "run_id": "w02-resume-20261130-f4e2a6c31b1c",
+    "worker_generation": 5,
+    "worker_acquisition_commit": "994edbfc3db5ac68fe31f79fdb2e64ce824e0640",
+    "worker_last_heartbeat_commit": "6f70ccd68c6969ed72fe90b09a2dc9db56d0c6bc",
+    "target": null,
+    "scope": "independent_source_and_ordinary_mathematical_review",
+    "new_lean_checks": 0,
+    "new_official_checks": 0,
     "new_submissions": 0,
     "new_acceptances": 0,
-    "checkpoint_path": "research/math-fleet/workers/w02/runs/20261130T015626Z/REVIEW.md",
-    "release_protocol": "CONTROL authoritative; finish via coordinator after checkpoint readback"
+    "checkpoint_path": "research/math-fleet/workers/w02/runs/20261130T031901Z/CHECKPOINT.md",
+    "checkpoint_completed_at": "2026-11-30T03:25:06Z",
+    "release_protocol": "Research checkpoint complete; CONTROL is authoritative. Finish through the coordinator after checkpoint commit and readback; do not infer lease release from STATE alone."
   },
   "blockers": [
     {
@@ -88,6 +106,12 @@
         "research/math-fleet/workers/w02/runs/20261130T002805Z/review/continuation-candidates.json"
       ],
       "restart_condition": "A substantive tractable w02 catalog leaf passes live solved/closure/pending/claims/AGY audit."
+    },
+    {
+      "target": "CramerConjecture.cramer_conjecture.variants.baker_harman_pintz.R1.H1.R1.H1",
+      "kind": "review_complete_formal_analytic_input_missing",
+      "evidence": "research/math-fleet/workers/w02/runs/20261130T031901Z/SOURCE_AUDIT.md",
+      "restart_condition": "An actual allowed-axiom quantitative BHP theorem becomes available, or an independently justified formalization plan advances that exact input."
     }
   ],
   "runtime": {
@@ -109,7 +133,11 @@
     ],
     "optional_native_and_editor_bytes_removed": 502533033,
     "native_linking_requires_archive_restore": true,
-    "new_cache_module": "Mathlib.Combinatorics.Enumerative.DoubleCounting"
+    "new_cache_module": "Mathlib.Combinatorics.Enumerative.DoubleCounting",
+    "historical_record": true,
+    "current_workspace_status": "Recorded runtime directory absent; lean/lake/elan absent on PATH",
+    "current_workspace_checked_at": "2026-11-30T03:25:06Z",
+    "duplicate_runtime_installed": false
   },
   "previous_run": {
     "worker": "w02",
@@ -130,26 +158,41 @@
     "title": "Math 02 Graphs",
     "enabled_readback": true,
     "timezone": "America/Chicago",
-    "minute": 47,
+    "minute": 51,
     "recurrence": "hourly",
     "settings_receipt": "research/math-fleet/workers/w02/runs/20261130T002805Z/HOURLY_TASK.json",
     "prompt": "research/math-fleet/workers/w02/runs/20261130T002805Z/HOURLY_PROMPT.txt",
     "duplicate_task_created": false,
     "model_selection_verified": false,
     "notify_only_confirmed_exact_completion": true,
-    "announced_acceptances": []
+    "announced_acceptances": [],
+    "settings_observed_at": "2026-11-30T03:25:06Z",
+    "reasoning_effort_selection_verified": false,
+    "settings_modified_this_run": false
   },
   "candidate_queue": {
-    "newly_audited": 6,
-    "already_proved": 5,
-    "occupied_exact_file": 1,
-    "new_eligible_certified": 0,
-    "active_claim_lookup": "inconclusive; not permission to publish",
-    "current_report": "research/math-fleet/workers/w02/runs/20261130T002805Z/review/continuation-candidates.json",
+    "prior_queue_summary": {
+      "newly_audited": 6,
+      "already_proved": 5,
+      "occupied_exact_file": 1,
+      "new_eligible_certified": 0,
+      "active_claim_lookup": "inconclusive; not permission to publish",
+      "current_report": "research/math-fleet/workers/w02/runs/20261130T002805Z/review/continuation-candidates.json",
+      "prior_reports": [
+        "research/math-fleet/workers/w02/runs/20261130T000458Z/eligibility.md",
+        "research/math-fleet/workers/w02/runs/20261130T000458Z/review/eligibility-supplement.md"
+      ]
+    },
+    "current_report": "research/math-fleet/workers/w02/runs/20261130T031901Z/ELIGIBILITY.json",
+    "independent_report": "research/math-fleet/workers/w02/runs/20261130T031901Z/recovery/continuity_and_exclusions.json",
     "prior_reports": [
       "research/math-fleet/workers/w02/runs/20261130T000458Z/eligibility.md",
-      "research/math-fleet/workers/w02/runs/20261130T000458Z/review/eligibility-supplement.md"
-    ]
+      "research/math-fleet/workers/w02/runs/20261130T000458Z/review/eligibility-supplement.md",
+      "research/math-fleet/workers/w02/runs/20261130T002805Z/review/continuation-candidates.json"
+    ],
+    "new_eligible_certified": 0,
+    "active_claim_lookup": "unknown; unavailable desk/agent endpoints do not establish availability",
+    "restart_policy": "Reuse exclusions; avoid another broad scan at unchanged source pins."
   },
   "coverage_review": {
     "target": "Erdos743.erdos_743.variants.almost_linear_degree.R2.H1.R1.H2",
@@ -166,5 +209,55 @@
     "audit_sha256": "49c74a6ea08918590dc808dde97a289af2221f1e8c3d4d893955898536f0058e",
     "log_sha256": "f6076e588f75be34babea578f80821e0d8d8a8d6593b8c1386dfe4af5c92d126",
     "new_lean_checks": 0
+  },
+  "prior_review_run": {
+    "run_id": "w02-review-f3ed17cd-c630-4504-80ac-3ea413a77e80",
+    "worker_generation": 4,
+    "worker_acquisition_commit": "81903e4bf2a780d173415fb66ecadc3e232763d2",
+    "scope": "read_only_review",
+    "new_submissions": 0,
+    "new_acceptances": 0,
+    "checkpoint_path": "research/math-fleet/workers/w02/runs/20261130T015626Z/REVIEW.md",
+    "release_protocol": "CONTROL authoritative; finish via coordinator after checkpoint readback"
+  },
+  "review_milestone": {
+    "stage": "research_reviewed",
+    "target_id": "CramerConjecture.cramer_conjecture.variants.baker_harman_pintz.R1.H1.R1.H1",
+    "target_owner": "w01",
+    "source_commit": "e17b5373d5b294fea8ef72bf52888989104b31d7",
+    "source_blob": "e97d3fc76ca2a8a0efb62165a644173d5a5ad402",
+    "source_sha256": "6b0c9e0cc5048f441a9d7e52aa08ed608444a703d352a7c2f6b66b4735cd780a",
+    "statement_blob": "945460178d1ff7392be9766048fe906f6a5c1b8c",
+    "verdict": "ordinary_mathematical_transfer_pass_with_primary_source_support",
+    "constant": "3/100",
+    "elementary_cutoff": 64,
+    "primary_source": "research/math-fleet/workers/w02/runs/20261130T031901Z/SOURCE_AUDIT.md",
+    "independent_review": "research/math-fleet/workers/w02/runs/20261130T031901Z/REVIEW.json",
+    "second_cutoff_review": "research/math-fleet/workers/w02/runs/20261130T031901Z/recovery/BHP_CUTOFF_QUANTIFIER_REVIEW.json",
+    "missing_formal_input": "Legitimate kernel-checked quantitative BHP prime-count lower bound at exponent21/40; source correspondence is not its formal proof.",
+    "lean_verified": false,
+    "official_verified": false,
+    "parent_target_closed": false
+  },
+  "coordinator_handoffs": [
+    {
+      "to_worker": "w01",
+      "channel": "owner_research_branch_and_STATE",
+      "status": "published_for_discovery_no_acknowledgment_claimed",
+      "report": "research/math-fleet/workers/w02/runs/20261130T031901Z/CHECKPOINT.md",
+      "request": "Incorporate the BHP independent source/endpoint review. If no checked analytic input is available, surface a named tractable exact obligation or consider a specific unleased-target reassignment to w02.",
+      "direct_chat_delivery": false
+    }
+  ],
+  "verification_route": {
+    "owner_worker": "w10",
+    "run_url": "https://github.com/tharunekam/open-math-agents/actions/runs/46333145256",
+    "observed_status": "completed_success",
+    "head_sha": "2243058c75542b326cfd67bf33b2a43f4f15e32c",
+    "report_ref": "https://github.com/tharunekam/open-math-agents/blob/e784ff6eac2f81e9071c72bacabace0afc78d522/research/math-fleet/workers/w10/reviews/20261130/hosted/RESULT.json",
+    "scope": "Prior deployment validation, not a new accepted target or a check of this review",
+    "current_adapter": "complete_exact_proof_files_only",
+    "request_modified": false,
+    "workflow_dispatched": false
   }
 }

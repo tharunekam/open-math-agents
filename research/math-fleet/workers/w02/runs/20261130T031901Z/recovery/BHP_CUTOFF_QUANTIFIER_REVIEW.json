@@ -1,0 +1,36 @@
+{
+  "schema": "math-w02-bhp-cutoff-quantifier-review-v1",
+  "reviewer": "/root/recover_workspace",
+  "scope": "Independent scrutiny of the explicit elementary cutoff and eventual-quantifier passage only; no Lean or official checker.",
+  "reviewed_file": "math_w02_bhp_review/REVIEW.md",
+  "reviewed_sha256": "091bd88039bd75cafe9d9918aa8256ac62eb309019e6d01721e715449777d9a2",
+  "target_source_sha256": "0ec9db82e8c1c6e4fe19f18b0e3f913a915c0815d9296e7386a09ae8e12739af",
+  "source_note_sha256": "6b0c9e0cc5048f441a9d7e52aa08ed608444a703d352a7c2f6b66b4735cd780a",
+  "verdict": "PASS_with_explicit_threshold_convention_normalization",
+  "findings": {
+    "exponent": "theta=21/40 exactly",
+    "elementary_cutoff": "For every natural a>=64, A=a^(21/40)>=2 and 6*A<=a.",
+    "exact_base_checks": {
+      "a21": "85070591730234615865843651857942052864",
+      "two40": "1099511627776",
+      "a19": "20769187434139310514121985316880384",
+      "six40": "13367494538843734067838845976576",
+      "both_comparisons": true
+    },
+    "all_a_extension": "The positive powers a^21 and a^19 are monotone for a>=64. With A^40=a^21 and positive a, the two integer comparisons imply A>=2 and 6*A<=a for every such a.",
+    "eventual_threshold": "Choose a natural N >= max(64, ceil(X0))+1. Then a>=N and x=L-1>=a imply x>X0, covering both x>X0 and x>=X0 source conventions.",
+    "assessment_of_original": "The reviewed text is correct under its explicitly stated x>=X0 normalization. Adding +1 removes reliance on that convention without changing c or theta.",
+    "theorem_constant": "c=3/100 is fixed independently of a and of the analytic threshold.",
+    "analytic_input": "The non-strict lower bound pi(x+x^theta)-pi(x) >= (9/100)*x^theta/log(x) is already sufficient. Root reports that the primary paper states the stronger strict bound.",
+    "no_promotion": "64 controls elementary transfer inequalities only. It is not an explicit effective BHP threshold and supplies no verified Lean analytic premise."
+  },
+  "execution": {
+    "kind": "trusted_local_Python_integer_arithmetic_and_SHA256_only",
+    "repository_code_executed": false,
+    "lean": false,
+    "official_checker": false,
+    "github_writes": false
+  },
+  "publication_note": "If REVIEW.md is edited after this review, preserve this reviewed hash and bind the combined report to the final file hashes; this note does not certify changed bytes automatically."
+}
+

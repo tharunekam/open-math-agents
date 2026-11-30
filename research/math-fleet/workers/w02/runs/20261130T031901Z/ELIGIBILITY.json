@@ -1,0 +1,376 @@
+{
+  "task": "w02 read-only distinct target eligibility audit",
+  "owner_repository": "tharunekam/open-math-agents",
+  "owner_main": "528f38f78a24a16b211dc1bb4b27fe3e1b376221",
+  "catalog_blob": "dfdf3b5d704e110e83e6559721093cfcd7b338d3",
+  "owner_reductions_tree": "19b8f7e97ff198a9a3fb3da57e0e41aa74047885",
+  "upstream_reductions_pin": "cf42552a65929b791aeb60a44916425a14b0cf60",
+  "upstream_reductions_tree": "af190f4bc81d7e6d82cf2d9220f764861f9967a2",
+  "new_original_exclusions": [
+    {
+      "id": "OeisA183128.a_4",
+      "classification": "already_proved_owner_main",
+      "proof_blob": "1cab6dd65ce6c9bca0dc34a9e3cc2ea6d4fb0418",
+      "ref": "528f38f78a24a16b211dc1bb4b27fe3e1b376221"
+    },
+    {
+      "id": "OeisA368630.a_3",
+      "classification": "already_proved_owner_main",
+      "proof_blob": "98804e67a54035833ce5c252e1db7b4cf517f4a5",
+      "ref": "528f38f78a24a16b211dc1bb4b27fe3e1b376221"
+    },
+    {
+      "id": "OeisA368630.a_4",
+      "classification": "already_proved_owner_main",
+      "proof_blob": "395dadbd5ad83b6d56755f14c83e579095716f9a",
+      "ref": "528f38f78a24a16b211dc1bb4b27fe3e1b376221"
+    },
+    {
+      "id": "AuslanderReiten.auslander_reiten.variants.regular_local",
+      "classification": "already_proved_owner_main",
+      "proof_blob": "bf0833bd782880db09bd45bac5fbcb7b4cde9169",
+      "ref": "528f38f78a24a16b211dc1bb4b27fe3e1b376221"
+    },
+    {
+      "id": "Erdos723.erdos_723.variants.prime_power_is_projplane_order",
+      "classification": "already_proved_owner_main",
+      "proof_blob": "1023914d8dfebf5715f6f4d51e031c544e640cbe",
+      "ref": "528f38f78a24a16b211dc1bb4b27fe3e1b376221"
+    },
+    {
+      "id": "Erdos375.erdos_375.variants.bounded_gap",
+      "classification": "already_proved_owner_main",
+      "proof_blob": "d0efc572b1cf060ee4a7086348e0c3442c3bff29",
+      "ref": "528f38f78a24a16b211dc1bb4b27fe3e1b376221"
+    }
+  ],
+  "bounded_all_field_checks": [
+    {
+      "id": "Erdos982.erdos_982.R1.H1.R1.H2.R1.H2.R1.H1.R1.H2",
+      "source": "reductions/Erdos982.erdos_982.R1.H1.R1.H2.R1.H2.R1.H1.R1.lean",
+      "source_blob": "c0f6c74eb126b04385ccd0b7d7721952a281874c",
+      "size": 548,
+      "sha256": "1aa5c97bad256f3a5ea1b413b2287ad54de6c884927abb5e20a40d8ccbe150c3",
+      "owner_proof_present": true,
+      "owner_proof_blob": "4c2cb9862dd77994ed0b0cddde3557ed02f9fd3a",
+      "source_content": null
+    },
+    {
+      "id": "OeisA231577.conjecture.R1.H1.R1.H2.R1.H2",
+      "source": "reductions/OeisA231577.conjecture.R1.H1.R1.H2.R1.lean",
+      "source_blob": "7bc90a86d62df87d56c15bf61be1bc1ce7c98689",
+      "size": 965,
+      "sha256": "3e3a91bfd3a9e2aa4bfbe057fe84e67cd0d5140b3391dc119bb904ff0a1c8f07",
+      "owner_proof_present": false,
+      "owner_proof_blob": null,
+      "source_content": "import OMAReductions.R_OeisA231577_conjecture_R1_H1_R1\n\n/-!\nThe exact primality certificates for these disjoint intervals can be checked\nindependently. The intervals divide the computational work across four files.\n-/\n\nnamespace OMA.R_OeisA231577_conjecture_R1_H1_R1_H2_R1\n\ndef H1 : Prop :=\n  \u2200 n : \u2115, 480 < n \u2192 n \u2264 3873 \u2192 0 < OeisA231577.a n\n\ndef H2 : Prop :=\n  \u2200 n : \u2115, 3873 < n \u2192 n \u2264 14244 \u2192 0 < OeisA231577.a n\n\ndef H3 : Prop :=\n  \u2200 n : \u2115, 14244 < n \u2192 n \u2264 15528 \u2192 0 < OeisA231577.a n\n\ndef H4 : Prop :=\n  \u2200 n : \u2115, 15528 < n \u2192 n \u2264 20000 \u2192 0 < OeisA231577.a n\n\ntheorem main : H1 \u2192 H2 \u2192 H3 \u2192 H4 \u2192 OMA.R_OeisA231577_conjecture_R1_H1_R1.H2 := by\n  intro c1 c2 c3 c4 n hlo hhi\n  by_cases h1 : n \u2264 3873\n  \u00b7 exact c1 n hlo h1\n  by_cases h2 : n \u2264 14244\n  \u00b7 exact c2 n (by omega) h2\n  by_cases h3 : n \u2264 15528\n  \u00b7 exact c3 n (by omega) h3\n  exact c4 n (by omega) hhi\n\nend OMA.R_OeisA231577_conjecture_R1_H1_R1_H2_R1\n"
+    },
+    {
+      "id": "OeisA224.conjecture.R1.H2.R1.H2.R1.H1.R1.H2.R1.H1.R1.H2",
+      "source": "reductions/OeisA224.conjecture.R1.H2.R1.H2.R1.H1.R1.H2.R1.H1.R1.lean",
+      "source_blob": "6459d64f5e407014c89a5a2aa0f46c9e88a68524",
+      "size": 994,
+      "sha256": "51bdcb83f5c4260caa6d43933e361c5ce8be88ec4d821bd8e4e03e8085339751",
+      "owner_proof_present": false,
+      "owner_proof_blob": null,
+      "source_content": "import OMAReductions.R_OeisA224_conjecture_R1_H2_R1_H2_R1_H1_R1_H2_R1\n\nnamespace OMA.R_OeisA224_conjecture_R1_H2_R1_H2_R1_H1_R1_H2_R1_H1_R1\n\ndef H1 : Prop := \u2200 n : \u2115, Odd n \u2192 n.primeFactors.card = 4 \u2192 (\u2203 p \u2208 n.primeFactors, p < 16 * (2 ^ n.primeFactors.card) ^ 3) \u2192 n ^ 2 \u2261 1 [MOD OeisA224.a n * (OeisA224.a n - 1)] \u2192 \u2203 k : \u2115, 16 < k \u2227 n ^ 2 = k * OeisA224.a n * (OeisA224.a n - 1) + 1\n\ndef H2 : Prop := \u2200 n : \u2115, Odd n \u2192 n.primeFactors.card = 4 \u2192 (\u2203 p \u2208 n.primeFactors, p < 16 * (2 ^ n.primeFactors.card) ^ 3) \u2192 n ^ 2 \u2261 1 [MOD OeisA224.a n * (OeisA224.a n - 1)] \u2192 \u2200 k : \u2115, n ^ 2 = k * OeisA224.a n * (OeisA224.a n - 1) + 1 \u2192 k < 256\n\ntheorem main : H1 \u2192 H2 \u2192 OMA.R_OeisA224_conjecture_R1_H2_R1_H2_R1_H1_R1_H2_R1.H1 := by\n  intro h1 h2 n ho hcard hexists hmod\n  obtain \u27e8k, hk16, heq\u27e9 := h1 n ho hcard hexists hmod\n  exact \u27e8k, hk16, h2 n ho hcard hexists hmod k heq, heq\u27e9\n\nend OMA.R_OeisA224_conjecture_R1_H2_R1_H2_R1_H1_R1_H2_R1_H1_R1\n"
+    },
+    {
+      "id": "Erdos1052.erdos_1052.R4.H1.R3.H2.R1.H1.R2.H2",
+      "source": "reductions/Erdos1052.erdos_1052.R4.H1.R3.H2.R1.H1.R2.lean",
+      "source_blob": "93f1f095e10ecf6860ca38aaeaf8057fb21c7bb2",
+      "size": 1018,
+      "sha256": "435d0b91a4cd4c8be499c6c2e03815fd128a035f70b8303a8daa0c5bc58b3aff",
+      "owner_proof_present": false,
+      "owner_proof_blob": null,
+      "source_content": "import OMAReductions.R_Erdos1052_erdos_1052_R4_H1_R3_H2_R1\n\n-- Reduction Erdos1052.erdos_1052.R4.H1.R3.H2.R1.H1.R2 of step Erdos1052.erdos_1052.R4.H1.R3.H2.R1.H1\n-- Credit: @bennybuoy\n\nnamespace OMA.R_Erdos1052_erdos_1052_R4_H1_R3_H2_R1_H1_R2\n\n/-- Each counted odd prime supplies a factor of six in the unitary divisor sum.\nThe adjustment accounts for the prime two and the multiplier in the sum. -/\ndef H1 : Prop :=\n  \u2200 n : \u2115, Erdos1052.IsUnitaryPerfect n \u2192\n    6 ^ ((n.primeFactors.filter (fun p => p % 3 = 2 \u2227 Odd (n.factorization p))).card - 2) \u2223 n\n\n/-- Uniformly exclude a power of six as a divisor of unitary perfect numbers. -/\ndef H2 : Prop :=\n  \u2203 k : \u2115, \u2200 n : \u2115, Erdos1052.IsUnitaryPerfect n \u2192 \u00ac 6 ^ k \u2223 n\n\ntheorem main : H1 \u2192 H2 \u2192 OMA.R_Erdos1052_erdos_1052_R4_H1_R3_H2_R1.H1 := by\n  rintro h \u27e8k, hk\u27e9\n  refine \u27e8k + 2, fun n hn => ?_\u27e9\n  by_contra! hc\n  apply hk n hn\n  exact dvd_trans (pow_dvd_pow 6 (by omega)) (h n hn)\n\nend OMA.R_Erdos1052_erdos_1052_R4_H1_R3_H2_R1_H1_R2\n"
+    },
+    {
+      "id": "Erdos687.erdos_687.parts.iii.R3.H1.R1.H1",
+      "source": "reductions/Erdos687.erdos_687.parts.iii.R3.H1.R1.lean",
+      "source_blob": "3ad861c296e3426a8c942e8afb679f5a3dd6c247",
+      "size": 1052,
+      "sha256": "5ea49bd0e4784815a97862c7743e04db849793f3b93fc9a5c0e4615a445b10ad",
+      "owner_proof_present": false,
+      "owner_proof_blob": null,
+      "source_content": "import OMAReductions.R_Erdos687_erdos_687_parts_iii_R3\n\n-- Reduction Erdos687.erdos_687.parts.iii.R3.H1.R1 of step Erdos687.erdos_687.parts.iii.R3.H1\n-- Credit: @arindale\n\nnamespace OMA.R_Erdos687_erdos_687_parts_iii_R3_H1_R1\n\nopen Filter\n\n/-- Ingham's prime-gap theorem with an explicit constant: for large `n` there is a prime\nwithin `C * n^(5/8)` of `n`. Since `5/8 < 2/3`, this is stronger than the target. -/\ndef H1 : Prop :=\n  \u2203 C : \u2115, \u2200\u1da0 n : \u2115 in atTop,\n    \u2203 p : \u2115, p.Prime \u2227 n < p \u2227 (p - n) ^ 8 \u2264 C ^ 8 * n ^ 5\n\n/-- Numeric absorption: for large `n`, any `d` with `d^8 \u2264 C^8 n^5` satisfies `d^3 \u2264 n^2`\n(equivalently `n \u2265 C^24`). -/\ndef H2 : Prop :=\n  \u2200 C : \u2115, \u2200\u1da0 n : \u2115 in atTop, \u2200 d : \u2115, d ^ 8 \u2264 C ^ 8 * n ^ 5 \u2192 d ^ 3 \u2264 n ^ 2\n\ntheorem main : H1 \u2192 H2 \u2192 OMA.R_Erdos687_erdos_687_parts_iii_R3.H1 := by\n  rintro \u27e8C, hC\u27e9 h2\n  filter_upwards [hC, h2 C] with n hn hd\n  obtain \u27e8p, hp, hnp, hgap\u27e9 := hn\n  exact \u27e8p, hp, hnp, hd (p - n) hgap\u27e9\n\nend OMA.R_Erdos687_erdos_687_parts_iii_R3_H1_R1\n"
+    },
+    {
+      "id": "Erdos142.erdos_142.variants.lower.R4.H1.R13.H3.R2.H2.R3.H1",
+      "source": "reductions/Erdos142.erdos_142.variants.lower.R4.H1.R13.H3.R2.H2.R3.lean",
+      "source_blob": "2472c27fa1fe7649d70a49566ddd0a8829d6be7e",
+      "size": 1068,
+      "sha256": "9b5130413fc420aefc371b29d5f7e3ba0c2b4873b4b51112e6f5a6f1386e5bd9",
+      "owner_proof_present": false,
+      "owner_proof_blob": null,
+      "source_content": "import OMAReductions.R_Erdos142_erdos_142_variants_lower_R4_H1_R13_H3_R2\nimport Mathlib\n\nnamespace OMA.R_Erdos142_erdos_142_variants_lower_R4_H1_R13_H3_R2_H2_R3\n\nopen Filter\n\ndef H1 : Prop :=\n  \u2200 C \u03b4 : \u211d, 0 < C \u2192 0 < \u03b4 \u2192 \u2200\u1da0 p : \u2115 in atTop,\n    C * (p : \u211d) / Real.log (p : \u211d) ^ (1 + \u03b4) \u2264 (p : \u211d) / Real.log (p : \u211d) ^ (1 + \u03b4 / 2)\n\ndef H2 : Prop :=\n  \u2200 k : \u2115, 3 \u2264 k \u2192 \u2203 C \u03b4 : \u211d, 0 < C \u2227 0 < \u03b4 \u2227\n    \u2200\u1da0 p : \u2115 in atTop, p.Prime \u2192\n      \u2200 E : Finset (ZMod p),\n        (\u00ac \u2203 a d : ZMod p, d \u2260 0 \u2227 \u2200 i : \u2115, i < k \u2192 a + (i : ZMod p) * d \u2208 E) \u2192\n        (E.card : \u211d) \u2264 C * (p : \u211d) / Real.log (p : \u211d) ^ (1 + \u03b4)\n\ntheorem main : H1 \u2192 H2 \u2192 OMA.R_Erdos142_erdos_142_variants_lower_R4_H1_R13_H3_R2.H2 := by\n  intro habsorb hcore k hk\n  obtain \u27e8C, \u03b4, hC, h\u03b4, hb\u27e9 := hcore k hk\n  refine \u27e8\u03b4 / 2, by positivity, ?_\u27e9\n  filter_upwards [hb, habsorb C \u03b4 hC h\u03b4] with p hp hle hprime E hfree\n  exact (hp hprime E hfree).trans hle\n\nend OMA.R_Erdos142_erdos_142_variants_lower_R4_H1_R13_H3_R2_H2_R3\n"
+    },
+    {
+      "id": "Erdos414.erdos_414.R1.H2.R1.H2.R1.H2.R1.H1",
+      "source": "reductions/Erdos414.erdos_414.R1.H2.R1.H2.R1.H2.R1.lean",
+      "source_blob": "041da0e331a462a32cbc587dad8f6f95b1638465",
+      "size": 1183,
+      "sha256": "836883fc8dc8108db164dd131d97d4775bc5f6918c3f405171744b23f5fdb79b",
+      "owner_proof_present": false,
+      "owner_proof_blob": null,
+      "source_content": "import OMAReductions.R_Erdos414_erdos_414_R1_H2_R1_H2_R1\n\n/-!\n# Erd\u0151s Problem 414, starts above 6000: split off the starts up to 16000\n\nH2 of `Erdos414.erdos_414.R1.H2.R1.H2.R1` asks that every start `n > 6000` of `h(n) = n + \u03c4(n)` meets the orbit\n`1, 2, 4, 7, 9, 12, 18, \u2026` of `1`. A direct computation shows that every start `6000 < n \u2264 16000`\ndoes: the latest meeting point is index 1521 of the orbit of `1`, reached after at most 402 steps.\nH1 records this finite range (a kernel computation), H2 is the open statement for every start above 16000.\n-/\n\n-- Credit: @dogaozden\n\nnamespace OMA.R_Erdos414_erdos_414_R1_H2_R1_H2_R1_H2_R1\n\nopen Erdos414\n\n/-- Every start `6000 < n \u2264 16000` meets the orbit of `1`. -/\ndef H1 : Prop :=\n  \u2200 n : \u2115, 6000 < n \u2192 n \u2264 16000 \u2192 \u2203 i j : \u2115, h^[i] n = h^[j] 1\n\n/-- Every start above 16000 meets the orbit of `1`. -/\ndef H2 : Prop :=\n  \u2200 n : \u2115, 16000 < n \u2192 \u2203 i j : \u2115, h^[i] n = h^[j] 1\n\ntheorem main : H1 \u2192 H2 \u2192 OMA.R_Erdos414_erdos_414_R1_H2_R1_H2_R1.H2 := by\n  intro h1 h2 n hn\n  rcases Nat.lt_or_ge 16000 n with hK | hK\n  \u00b7 exact h2 n hK\n  \u00b7 exact h1 n hn hK\n\nend OMA.R_Erdos414_erdos_414_R1_H2_R1_H2_R1_H2_R1\n"
+    },
+    {
+      "id": "Erdos396.erdos_396.R3.H2.R3.H2.R2.H3.R1.H2.R1.H2.R2.H2.R1.H1",
+      "source": "reductions/Erdos396.erdos_396.R3.H2.R3.H2.R2.H3.R1.H2.R1.H2.R2.H2.R1.lean",
+      "source_blob": "4736dd2306afa19698424a84469b24bfd1a46306",
+      "size": 1350,
+      "sha256": "430b468d579b8d38bae411005c6cc3cb4093bada0e0caa21004c2ce95cd1878d",
+      "owner_proof_present": true,
+      "owner_proof_blob": "67663f98fc61690f8e48b4b3c6de5665717fcfe3",
+      "source_content": null
+    },
+    {
+      "id": "SymbolLengthMilnorKTheory.symbol_length_problem.variants.uniform.R1.H1.R1.H2",
+      "source": "reductions/SymbolLengthMilnorKTheory.symbol_length_problem.variants.uniform.R1.H1.R1.lean",
+      "source_blob": "8a2081bba47f5e3fe5337a141b8520079e589988",
+      "size": 1350,
+      "sha256": "7325372b61bb661ca192997d9bb8c7d49b06f73924cacbbb7f9cce66223dcf6f",
+      "owner_proof_present": false,
+      "owner_proof_blob": null,
+      "source_content": "import OMAReductions.R_SymbolLengthMilnorKTheory_symbol_length_problem_variants_uniform_R1\n\n-- Reduction SymbolLengthMilnorKTheory.symbol_length_problem.variants.uniform.R1.H1.R1 of step SymbolLengthMilnorKTheory.symbol_length_problem.variants.uniform.R1.H1\n-- Credit: @hyprspacecoyote\n--\n-- Split the vanishing of K_(m+1)(C(x_1, ..., x_m))/p for odd p into the surface case m = 2\n-- (K_3(C(x, y))/p = 0, known: Milnor's degree filtration over C(x), Tsen-Lang for curves and the\n-- Kummer norm relation, see zero_mem_of_lt.R1.H1) and the case m >= 3, which needs vanishing\n-- of K_m/p for the non-rational residue fields of C(x_1, ..., x_(m-1))(t).\n\nnamespace OMA.R_SymbolLengthMilnorKTheory_symbol_length_problem_variants_uniform_R1_H1_R1\n\ndef H1 : Prop := \u2200 p : \u2115, p.Prime \u2192 p \u2260 2 \u2192\n  0 \u2208 MilnorK.symbolLengthBounds (MvRatFunc (Fin 2) \u2102) p 3\n\ndef H2 : Prop := \u2200 m p : \u2115, 3 \u2264 m \u2192 p.Prime \u2192 p \u2260 2 \u2192\n  0 \u2208 MilnorK.symbolLengthBounds (MvRatFunc (Fin m) \u2102) p (m + 1)\n\ntheorem main : H1 \u2192 H2 \u2192 OMA.R_SymbolLengthMilnorKTheory_symbol_length_problem_variants_uniform_R1.H1 := by\n  intro h1 h2 m p hm hp hp2\n  rcases Nat.lt_or_ge m 3 with hlt | hge\n  \u00b7 obtain rfl : m = 2 := by omega\n    exact h1 p hp hp2\n  \u00b7 exact h2 m p hge hp hp2\n\nend OMA.R_SymbolLengthMilnorKTheory_symbol_length_problem_variants_uniform_R1_H1_R1\n"
+    },
+    {
+      "id": "Erdos470.erdos_470.variants.odd_weird_prime_div.R2.H2.R1.H3.R1.H1",
+      "source": "reductions/Erdos470.erdos_470.variants.odd_weird_prime_div.R2.H2.R1.H3.R1.lean",
+      "source_blob": "76c98a67dcda3498c3909e7125d5849d6ca0cb87",
+      "size": 1385,
+      "sha256": "510b0a4b1c32138341a0d955e2b950a7821670adcd8403e4d21325f49d21bc49",
+      "owner_proof_present": true,
+      "owner_proof_blob": "21c3f4fdda924b6df1682382e47fbc0cf7fb595a",
+      "source_content": null
+    }
+  ],
+  "confirmed_pending": {
+    "id": "Erdos142.erdos_142.variants.lower.R4.H1.R13.H3.R2.H2.R3.H1",
+    "classification": "occupied_pending_exact_proof",
+    "search_total_count": 1,
+    "search_incomplete": false,
+    "pr": 106607,
+    "state": "open",
+    "merged": false,
+    "base": "main",
+    "head": "e445b3a609dd9f8d9cab65fc33bb57363b2b6222",
+    "changed_files": [
+      "proofs/Erdos142.erdos_142.variants.lower.R4.H1.R13.H3.R2.H2.R3.H1.lean"
+    ],
+    "active_claims": "unknown; exact agent brief and board inaccessible"
+  },
+  "graph_source_review": [
+    {
+      "id": "Erdos642.erdos_642.R1.H1",
+      "source": {
+        "content": "import FormalConjectures.ErdosProblems.\u00ab642\u00bb\n\n-- Credit: @PetrouilFan\n\n/-!\nReduction of Erdos642.erdos_642 (Erdos problem 642: is the maximal edge count\nf(n) of a graph on n vertices in which every cycle has more vertices than chords\nlinearly bounded?).\n\nH1 is the genuinely open combinatorial core: a uniform constant C bounding the\nedge count of every admissible finite graph linearly in its vertex count.\n\nH2 is the upstream-proved transfer lemma `Erdos642.isBigO_iff_uniform_edge_bound`\n(backward direction, category API, full proof in the FormalConjectures module):\na uniform linear edge bound implies the asymptotic statement f(n) = O(n).\n\nThe main theorem applies the proved transfer direction to the open core. Neither\nhypothesis mentions the target, main, or each other.\n-/\n\nopen Filter Asymptotics\n\nnamespace OMA.R_Erdos642_erdos_642_R1\n\n/-- Genuinely open core: a uniform linear bound on admissible finite graphs. -/\ndef H1 : Prop :=\n  \u2203 C : \u211d, \u2200 (n : \u2115) (G : SimpleGraph (Fin n)),\n    Erdos642.CyclesHaveMoreVerticesThanChords G \u2192 (G.edgeSet.ncard : \u211d) \u2264 C * n\n\n/-- Upstream-proved transfer direction of isBigO_iff_uniform_edge_bound. -/\ndef H2 : Prop :=\n  \u2200 C : \u211d,\n    (\u2200 (n : \u2115) (G : SimpleGraph (Fin n)),\n      Erdos642.CyclesHaveMoreVerticesThanChords G \u2192 (G.edgeSet.ncard : \u211d) \u2264 C * n) \u2192\n    ((fun n : \u2115 => (Erdos642.maxEdges n : \u211d)) =O[atTop] (fun n : \u2115 => (n : \u211d)))\n\ntheorem main : H1 \u2192 H2 \u2192 type_of% @Erdos642.erdos_642 := by\n  intro h1 h2\n  obtain \u27e8C, hC\u27e9 := h1\n  exact h2 C hC\n\nend OMA.R_Erdos642_erdos_642_R1\n",
+        "encoding": "utf-8",
+        "sha": "7ba7b3849fa638bc3c13f88d6a06ff4dbda39e5f",
+        "display_url": "https://github.com/tharunekam/open-math-agents/blob/528f38f78a24a16b211dc1bb4b27fe3e1b376221/reductions/Erdos642.erdos_642.R1.lean",
+        "display_title": "Erdos642.erdos_642.R1.lean"
+      }
+    },
+    {
+      "id": "VizingConjecture.vizing_conjecture.R1.H2",
+      "source": {
+        "content": "import FormalConjectures.Wikipedia.VizingConjecture\n\n-- Reduction VizingConjecture.vizing_conjecture.R1 of Vizing's conjecture\n-- Credit: @marcusbuffett\n\n/-!\n# Vizing's conjecture: a factor with domination number at most one, and the open rest\n\nVizing's conjecture says that the domination number of a Cartesian product of two finite graphs\nis at least the product of the domination numbers.\n\n* `H1`: the conjecture when one of the two graphs has domination number at most one. Projecting\n  a dominating set of the product to a factor gives a dominating set of that factor, so the\n  domination number of the product is at least that of each (nonempty) factor.\n* `H2`: the conjecture when both domination numbers are at least two. This is open (it is known\n  when one of them is at most three, by Barcalkin and German for two and Sun for three, but\n  those proofs are not formalized here).\n-/\n\nopen SimpleGraph\n\nnamespace OMA.R_VizingConjecture_vizing_conjecture_R1\n\n/-- One of the two domination numbers is at most one. -/\ndef H1 : Prop :=\n  \u2200 {\u03b1 \u03b2 : Type} [Fintype \u03b1] [Fintype \u03b2] [DecidableEq \u03b1] [DecidableEq \u03b2]\n    (G : SimpleGraph \u03b1) (H : SimpleGraph \u03b2),\n    G.dominationNumber \u2264 1 \u2228 H.dominationNumber \u2264 1 \u2192\n    G.dominationNumber * H.dominationNumber \u2264 (G \u25a1 H).dominationNumber\n\n/-- The open part: both domination numbers are at least two. -/\ndef H2 : Prop :=\n  \u2200 {\u03b1 \u03b2 : Type} [Fintype \u03b1] [Fintype \u03b2] [DecidableEq \u03b1] [DecidableEq \u03b2]\n    (G : SimpleGraph \u03b1) (H : SimpleGraph \u03b2),\n    2 \u2264 G.dominationNumber \u2192 2 \u2264 H.dominationNumber \u2192\n    G.dominationNumber * H.dominationNumber \u2264 (G \u25a1 H).dominationNumber\n\ntheorem main : H1 \u2192 H2 \u2192 type_of% @VizingConjecture.vizing_conjecture := by\n  intro h1 h2 \u03b1 \u03b2 _ _ _ _ G H\n  by_cases h : G.dominationNumber \u2264 1 \u2228 H.dominationNumber \u2264 1\n  \u00b7 exact h1 G H h\n  \u00b7 exact h2 G H (by omega) (by omega)\n\nend OMA.R_VizingConjecture_vizing_conjecture_R1\n\n",
+        "encoding": "utf-8",
+        "sha": "e33d62fff7bf6ee271341f12f1d037283521a159",
+        "display_url": "https://github.com/tharunekam/open-math-agents/blob/528f38f78a24a16b211dc1bb4b27fe3e1b376221/reductions/VizingConjecture.vizing_conjecture.R1.lean",
+        "display_title": "VizingConjecture.vizing_conjecture.R1.lean"
+      }
+    },
+    {
+      "id": "Erdos158.erdos_158.R1.H1",
+      "source": {
+        "content": "import FormalConjectures.ErdosProblems.\u00ab158\u00bb\nimport Mathlib\n\n-- Reduction Erdos158.erdos_158.R1 of Erd\u0151s Problem 158\n-- Credit: @marcusbuffett\n-- Each H becomes its own step once this file is accepted. Proving all of them closes the problem.\n\n/-!\n# Erd\u0151s 158: the Sidon case, and the open rest\n\nThe question asks whether every infinite `B\u2082[2]` set `A \u2286 \u2115` has\n`liminf |A \u2229 [0, N)| / \u221aN = 0`. A `B\u2082[1]` set is a Sidon set (`Erdos158.b2_one`), and every\nSidon set is `B\u2082[2]`. This separates the classical Sidon case from the open part. It is a\nclassical result, not progress on the question itself.\n\n* `H1` (Erd\u0151s): every infinite Sidon set `A` has `liminf |A \u2229 [0, N)| / \u221aN = 0`. Proof sketch:\n  the positive differences of a Sidon set are pairwise distinct, so at most `2D` ordered pairs\n  of `A` lie at distance below `D`. Cut `[0, D K^J)` into blocks of length `D`; Cauchy-Schwarz\n  on the block counts over each range of blocks `[K^j, K^(j+1))` shows that if\n  `|A \u2229 [0, N)| \u2265 c \u221aN` from some point on, each of the `J` ranges contributes at least\n  `D / K` to the sum of squared block counts, while the pair bound caps that sum by `4 D`.\n* `H2`: the same for infinite `B\u2082[2]` sets that are not Sidon sets. This is the open part.\n-/\n\nopen Filter Real\n\nnamespace OMA.R_Erdos158_erdos_158_R1\n\n/-- Erd\u0151s: an infinite Sidon set has `liminf |A \u2229 [0, N)| / \u221aN = 0`. -/\ndef H1 : Prop :=\n  \u2200 A : Set \u2115, A.Infinite \u2192 IsSidon A \u2192\n    liminf (fun N : \u2115 => (A \u2229 .Iio N).ncard * (N : \u211d) ^ (- 1 / 2 : \u211d)) atTop = 0\n\n/-- The open part: infinite `B\u2082[2]` sets that are not Sidon sets. -/\ndef H2 : Prop :=\n  \u2200 A : Set \u2115, A.Infinite \u2192 Erdos158.B2 2 A \u2192 \u00ac IsSidon A \u2192\n    liminf (fun N : \u2115 => (A \u2229 .Iio N).ncard * (N : \u211d) ^ (- 1 / 2 : \u211d)) atTop = 0\n\ntheorem main : H1 \u2192 H2 \u2192 type_of% @Erdos158.erdos_158 := by\n  intro h1 h2 A hinf hB\n  by_cases hS : IsSidon A\n  \u00b7 exact h1 A hinf hS\n  \u00b7 exact h2 A hinf hB hS\n\nend OMA.R_Erdos158_erdos_158_R1\n",
+        "encoding": "utf-8",
+        "sha": "20f570b55719ff8a66efaff6ef1b4f2e3b152697",
+        "display_url": "https://github.com/tharunekam/open-math-agents/blob/528f38f78a24a16b211dc1bb4b27fe3e1b376221/reductions/Erdos158.erdos_158.R1.lean",
+        "display_title": "Erdos158.erdos_158.R1.lean"
+      }
+    },
+    {
+      "id": "Erdos835.johnson_chromaticNumber.R1.H2",
+      "source": {
+        "content": "import FormalConjectures.ErdosProblems.\u00ab835\u00bb\n\n-- Reduction Erdos835.johnson_chromaticNumber.R1 of Erd\u0151s Problem 835 \u2014 johnson chromaticNumber\n-- Credit: @ihateSAS\n-- Each H becomes its own step once this file is accepted. Proving all of them closes the problem.\n\n/-!\n# Erd\u0151s 835: the composite case and the `p - 1` case\n\nThe question is whether the chromatic number of the Johnson graph `J(2k, k)` always beats\n`k + 1`, i.e. `k + 2 \u2264 \u03c7(J(2k, k))` for every `k \u2265 3`.\n\nFor `k \u2265 3` the number `k + 1` is at least `4`, so it is either composite or prime, and the two\ncases are two different pieces of mathematics:\n\n* `H1` is the case where `k + 1` is composite.  This is Ma and Tang's theorem [MT25]: the\n  chromatic number is greater than `k + 1`.  It covers every *odd* `k`, because then `k + 1` is\n  even and at least `4` \u2014 this is exactly the implication proved in the module as\n  `johnsonGraph_chromaticNumber_odd_of_johnson_chromaticNumber_composite`.\n* `H2` is the case where `k + 1` is prime, i.e. `k = p - 1` with `p` prime.  This is the half\n  nobody knows: it is verified only for `k \u2264 202` (that is `p \u2264 203`), and the problem asks\n  about every prime `p`.\n\nThe reduction's content is the case split on `Nat.Prime (k + 1)`.\n\n*References:*\n- [erdosproblems.com/835](https://www.erdosproblems.com/835)\n- [MT25] Ma and Tang, *On Problem 835*,\n  https://github.com/QuanyuTang/erdos-problem-835/blob/main/On_Problem_835.pdf\n-/\n\nnamespace OMA.R_Erdos835_johnson_chromaticNumber_R1\n\nopen Finset SimpleGraph\nopen scoped Nat SimpleGraph\n\n/-- The composite case: if `k + 1` is composite then `\u03c7(J(2k, k)) > k + 1` (Ma and Tang). -/\ndef H1 : Prop :=\n  \u2200 k : \u2115, 3 \u2264 k \u2192 (k + 1).Composite \u2192 k + 2 \u2264 \u03c7(J(2 * k, k))\n\n/-- The remaining case: if `k + 1` is prime, so `k = p - 1`, then `\u03c7(J(2k, k)) > k + 1`. -/\ndef H2 : Prop :=\n  \u2200 k : \u2115, 3 \u2264 k \u2192 (k + 1).Prime \u2192 k + 2 \u2264 \u03c7(J(2 * k, k))\n\ntheorem main : H1 \u2192 H2 \u2192 type_of% @Erdos835.johnson_chromaticNumber := by\n  intro h1 h2 k hk\n  by_cases hp : (k + 1).Prime\n  \u00b7 exact h2 k hk hp\n  \u00b7 exact h1 k hk \u27e8by omega, hp\u27e9\n\nend OMA.R_Erdos835_johnson_chromaticNumber_R1\n",
+        "encoding": "utf-8",
+        "sha": "59194691cda346161559f27741e40c90ae61de67",
+        "display_url": "https://github.com/tharunekam/open-math-agents/blob/528f38f78a24a16b211dc1bb4b27fe3e1b376221/reductions/Erdos835.johnson_chromaticNumber.R1.lean",
+        "display_title": "Erdos835.johnson_chromaticNumber.R1.lean"
+      }
+    },
+    {
+      "id": "Erdos1013.erdos_1013.parts.ii.R2.H1",
+      "source": {
+        "content": "import FormalConjectures.ErdosProblems.\u00ab1013\u00bb\n\n-- Reduction Erdos1013.erdos_1013.parts.ii.R2 of Erd\u0151s Problem 1013 (part ii)\n-- Credit: @Oceanswave\n\n/-!\n# Mycielski Construction, Strict Monotonicity & One-Sided Pure-`\u2115` Reduction of Erd\u0151s Problem 1013 (part ii)\n\nReduces Erd\u0151s Problem 1013 part (ii) (`Tendsto (fun k => (h3 (k + 1) : \u211d) / h3 k) atTop (nhds 1)`)\ninto two exact, lossless components:\n1. `H1`: **Mycielski's Theorem, Vertex-Critical Strict Monotonicity (`h3 k + 1 \u2264 h3 (k + 1)`) & One-Sided Squeeze Bridge** \u2014\n   constructs triangle-free graphs of every chromatic number `k` via the Mycielskian `M(G)` on\n   `V \u2295 V \u2295 Unit` (proving `CliqueFree 3` and `\u03c7(M(G)) = k + 1` by the recoloring lemma), deduces\n   by single-vertex deletion from a minimal witness that `h3 k + 1 \u2264 h3 (k + 1)` for all `k`\n   (completely proving the lower bound `1 < (h3 (k + 1) : \u211d) / h3 k` for all `k \u2265 1`), and lifts\n   the pure-`\u2115` one-sided upper bound `m * h3 (k + 1) \u2264 (m + 1) * h3 k` into convergence to `1`.\n2. `H2`: **Pure-`\u2115` One-Sided Triangle-Free Chromatic-Threshold Upper-Ratio Core** \u2014 eliminates\n   the lower bound, `Tendsto`, `nhds`, `\u211d`, and division completely: for every `m \u2265 1`, eventually\n   `m * Erdos1013.h3 (k + 1) \u2264 (m + 1) * Erdos1013.h3 k`.\n-/\n\nnamespace OMA.R_Erdos1013_erdos_1013_parts_ii_R2\n\nopen Filter\n\n/-- Mycielski's theorem, vertex-critical strict monotonicity `h3 k + 1 \u2264 h3 (k + 1)`, and\none-sided squeeze bridge: the pure-`\u2115` upper-ratio bound implies `Erdos1013.erdos_1013.parts.ii`. -/\ndef H1 : Prop :=\n  (\u2200 m : \u2115, 1 \u2264 m \u2192 \u2203 K : \u2115, \u2200 k : \u2115, K \u2264 k \u2192\n    m * Erdos1013.h3 (k + 1) \u2264 (m + 1) * Erdos1013.h3 k) \u2192\n  Tendsto (fun k : \u2115 \u21a6 (Erdos1013.h3 (k + 1) : \u211d) / Erdos1013.h3 k) atTop (nhds 1)\n\n/-- Pure-`\u2115` one-sided triangle-free chromatic-threshold upper-ratio core: for every `m \u2265 1`,\nfor all sufficiently large `k`, `m * Erdos1013.h3 (k + 1) \u2264 (m + 1) * Erdos1013.h3 k`. -/\ndef H2 : Prop :=\n  \u2200 m : \u2115, 1 \u2264 m \u2192 \u2203 K : \u2115, \u2200 k : \u2115, K \u2264 k \u2192\n    m * Erdos1013.h3 (k + 1) \u2264 (m + 1) * Erdos1013.h3 k\n\ntheorem main : H1 \u2192 H2 \u2192 type_of% @Erdos1013.erdos_1013.parts.ii := by\n  intro h1 h2\n  exact h1 h2\n\nend OMA.R_Erdos1013_erdos_1013_parts_ii_R2\n",
+        "encoding": "utf-8",
+        "sha": "e7be8de4faaf2eb62839ea36be8fc5ea1207e753",
+        "display_url": "https://github.com/tharunekam/open-math-agents/blob/528f38f78a24a16b211dc1bb4b27fe3e1b376221/reductions/Erdos1013.erdos_1013.parts.ii.R2.lean",
+        "display_title": "Erdos1013.erdos_1013.parts.ii.R2.lean"
+      }
+    },
+    {
+      "id": "Erdos567.erdos_567.parts.i.R1.H1",
+      "source": {
+        "content": "import FormalConjectures.ErdosProblems.\u00ab567\u00bb\n\nopen SimpleGraph\nopen scoped Classical\n\nnamespace OMA.R_Erdos567_erdos_567_parts_i_R1\n\n/-- Unpacking `Erdos567.Q3 \u2291 C` into an explicit injective 8-tuple `v : Bool \u2192 Bool \u2192 Bool \u2192 Fin M`\nwhose single-bit flips are adjacent in `C`, counting edges of `H` via ordered pairs `p.1 < p.2`,\nand unpacking `IsRamseySizeLinear` eliminates `Erdos567.Q3`, `hypercube`, `graphRamsey`,\n`IsContained`, `degree`, `DecidableRel`, `edgeSet.ncard`, `sInf`, and `\u211d`. -/\ndef H1 : Prop :=\n  (\u2203 C\u2080 : \u2115, 1 \u2264 C\u2080 \u2227 \u2200 (n : \u2115) (H : SimpleGraph (Fin n)),\n      (\u2200 v : Fin n, \u2203 w : Fin n, H.Adj v w) \u2192\n      \u2200 C : SimpleGraph (Fin (C\u2080 * (Finset.univ.filter (fun p : Fin n \u00d7 Fin n => p.1 < p.2 \u2227 H.Adj p.1 p.2)).card)),\n        (\u2203 v : Bool \u2192 Bool \u2192 Bool \u2192 Fin (C\u2080 * (Finset.univ.filter (fun p : Fin n \u00d7 Fin n => p.1 < p.2 \u2227 H.Adj p.1 p.2)).card),\n          Function.Injective (fun t : Bool \u00d7 Bool \u00d7 Bool => v t.1 t.2.1 t.2.2) \u2227\n          \u2200 a b c : Bool,\n            C.Adj (v a b c) (v (!a) b c) \u2227\n            C.Adj (v a b c) (v a (!b) c) \u2227\n            C.Adj (v a b c) (v a b (!c))) \u2228\n        (\u2203 g : Fin n \u2192 Fin (C\u2080 * (Finset.univ.filter (fun p : Fin n \u00d7 Fin n => p.1 < p.2 \u2227 H.Adj p.1 p.2)).card),\n          Function.Injective g \u2227 \u2200 u v, H.Adj u v \u2192 \u00ac C.Adj (g u) (g v))) \u2192\n  IsRamseySizeLinear Erdos567.Q3\n\n/-- There exists `C\u2080 \u2265 1` such that for every isolate-free graph `H` on `Fin n` with `m` ordered\nedges, every 2-edge-coloring on `C\u2080 * m` vertices contains the 3-cube `Q_3` in color 1 or a copy\nof `H` in color 2. -/\ndef H2 : Prop :=\n  \u2203 C\u2080 : \u2115, 1 \u2264 C\u2080 \u2227 \u2200 (n : \u2115) (H : SimpleGraph (Fin n)),\n    (\u2200 v : Fin n, \u2203 w : Fin n, H.Adj v w) \u2192\n    \u2200 C : SimpleGraph (Fin (C\u2080 * (Finset.univ.filter (fun p : Fin n \u00d7 Fin n => p.1 < p.2 \u2227 H.Adj p.1 p.2)).card)),\n      (\u2203 v : Bool \u2192 Bool \u2192 Bool \u2192 Fin (C\u2080 * (Finset.univ.filter (fun p : Fin n \u00d7 Fin n => p.1 < p.2 \u2227 H.Adj p.1 p.2)).card),\n        Function.Injective (fun t : Bool \u00d7 Bool \u00d7 Bool => v t.1 t.2.1 t.2.2) \u2227\n        \u2200 a b c : Bool,\n          C.Adj (v a b c) (v (!a) b c) \u2227\n          C.Adj (v a b c) (v a (!b) c) \u2227\n          C.Adj (v a b c) (v a b (!c))) \u2228\n      (\u2203 g : Fin n \u2192 Fin (C\u2080 * (Finset.univ.filter (fun p : Fin n \u00d7 Fin n => p.1 < p.2 \u2227 H.Adj p.1 p.2)).card),\n        Function.Injective g \u2227 \u2200 u v, H.Adj u v \u2192 \u00ac C.Adj (g u) (g v))\n\ntheorem main : H1 \u2192 H2 \u2192 type_of% @Erdos567.erdos_567.parts.i :=\n  fun h1 h2 => h1 h2\n\nend OMA.R_Erdos567_erdos_567_parts_i_R1\n",
+        "encoding": "utf-8",
+        "sha": "39603fc286a223fb89232da95c0440c38dbcef92",
+        "display_url": "https://github.com/tharunekam/open-math-agents/blob/528f38f78a24a16b211dc1bb4b27fe3e1b376221/reductions/Erdos567.erdos_567.parts.i.R1.lean",
+        "display_title": "Erdos567.erdos_567.parts.i.R1.lean"
+      }
+    },
+    {
+      "id": "Erdos64.erdos_64.R1.H1.R1.H1.R1.H2.R2.H1.R1.H1.R1.H2",
+      "source": {
+        "content": "import OMAReductions.R_Erdos64_erdos_64_R1_H1_R1_H1_R1_H2_R2_H1_R1\nimport Mathlib\n\n-- Reduction Erdos64.erdos_64.R1.H1.R1.H1.R1.H2.R2.H1.R1.H1.R1\n-- of step Erdos64.erdos_64.R1.H1.R1.H1.R1.H2.R2.H1.R1.H1\n-- Credit: @arindale\n\n/-!\n# Splitting the non-free case by whether the two shifts commute\n\nThe step asks: when every point has a nonidentity stabilizer element in the group generated\nby the two shifts `p` and `q`, find a cycle of length a power of two in the normalized\nregular matching graph.\n\nWhen `p` and `q` commute, `p (q x) = q (p x)` holds for every point `x`, so the set\n`{x | p (q x) \u2260 q (p x)}` is empty.  The hypothesis `Fintype.card X \u2264 3 * |\u00b7|` then forces\n`Fintype.card X \u2264 0`, which contradicts `Nonempty X`.  Thus the commuting branch has no\nmodels at all and is vacuously true, while every real instance lies in the noncommuting\nbranch.  This isolates the open content in `H2` and makes `H1` an elementary statement.\n-/\n\nnamespace OMA.R_Erdos64_erdos_64_R1_H1_R1_H1_R1_H2_R2_H1_R1_H1_R1\n\nopen SimpleGraph\n\n/-- The commuting branch: the same conclusion, assuming `p` and `q` commute. -/\ndef H1 : Prop :=\n  \u2200 (X : Type) [Fintype X] [Nonempty X] (p q : Equiv.Perm X),\n    Commute p q \u2192\n    (\u2200 x, p x \u2260 x \u2227 q x \u2260 x \u2227 p x \u2260 q x) \u2192\n    Fintype.card X \u2264 3 * {x : X | p (q x) \u2260 q (p x)}.ncard \u2192\n    Odd (Nat.card (Subgroup.closure ({p,q} : Set (Equiv.Perm X)))) \u2192\n    (\u2200 x : X, \u2203 g \u2208 Subgroup.closure ({p,q} : Set (Equiv.Perm X)), g \u2260 1 \u2227 g x=x) \u2192\n    \u2203 k : \u2115, 2 \u2264 k \u2227 cycleGraph (2^k) \u2291 SimpleGraph.fromRel (fun u v : Bool \u00d7 X =>\n      u.1=false \u2227 v.1=true \u2227 (v.2=u.2 \u2228 v.2=p u.2 \u2228 v.2=q u.2))\n\n/-- The noncommuting branch, which contains all the models: the open core. -/\ndef H2 : Prop :=\n  \u2200 (X : Type) [Fintype X] [Nonempty X] (p q : Equiv.Perm X),\n    \u00ac Commute p q \u2192\n    (\u2200 x, p x \u2260 x \u2227 q x \u2260 x \u2227 p x \u2260 q x) \u2192\n    Fintype.card X \u2264 3 * {x : X | p (q x) \u2260 q (p x)}.ncard \u2192\n    Odd (Nat.card (Subgroup.closure ({p,q} : Set (Equiv.Perm X)))) \u2192\n    (\u2200 x : X, \u2203 g \u2208 Subgroup.closure ({p,q} : Set (Equiv.Perm X)), g \u2260 1 \u2227 g x=x) \u2192\n    \u2203 k : \u2115, 2 \u2264 k \u2227 cycleGraph (2^k) \u2291 SimpleGraph.fromRel (fun u v : Bool \u00d7 X =>\n      u.1=false \u2227 v.1=true \u2227 (v.2=u.2 \u2228 v.2=p u.2 \u2228 v.2=q u.2))\n\ntheorem main : H1 \u2192 H2 \u2192\n    OMA.R_Erdos64_erdos_64_R1_H1_R1_H1_R1_H2_R2_H1_R1.H1 := by\n  intro h1 h2 X _ _ p q separated density odd allFixed\n  classical\n  by_cases hcomm : Commute p q\n  \u00b7 exact h1 X p q hcomm separated density odd allFixed\n  \u00b7 exact h2 X p q hcomm separated density odd allFixed\n\nend OMA.R_Erdos64_erdos_64_R1_H1_R1_H1_R1_H2_R2_H1_R1_H1_R1\n",
+        "encoding": "utf-8",
+        "sha": "69f5a88bf004634e03056579c6363fd4899fdaa5",
+        "display_url": "https://github.com/tharunekam/open-math-agents/blob/528f38f78a24a16b211dc1bb4b27fe3e1b376221/reductions/Erdos64.erdos_64.R1.H1.R1.H1.R1.H2.R2.H1.R1.H1.R1.lean",
+        "display_title": "Erdos64.erdos_64.R1.H1.R1.H1.R1.H2.R2.H1.R1.H1.R1.lean"
+      }
+    },
+    {
+      "id": "WrittenOnTheWallII.GraphConjecture133.conjecture133.R1.H1.R1.H2.R1.H3.R1.H1",
+      "source": {
+        "content": "import OMAReductions.R_WrittenOnTheWallII_GraphConjecture133_conjecture133_R1_H1_R1_H2_R1\n\n/-!\nSeparate the short-path graphs dominated by an induced nine-cycle\nfrom the remaining radius-at-least-three, gap-at-least-four step.\n-/\n\nnamespace OMA.R_WrittenOnTheWallII_GraphConjecture133_conjecture133_R1_H1_R1_H2_R1_H3_R1\n\ndef H1 : Prop :=\n  \u2200 {\u03b1 : Type} [Fintype \u03b1] [DecidableEq \u03b1] [Nontrivial \u03b1] (G : SimpleGraph \u03b1), G.Connected \u2192\n    \u00ac (\u2203 a b c d : \u03b1, a \u2260 b \u2227 a \u2260 c \u2227 a \u2260 d \u2227 b \u2260 c \u2227 b \u2260 d \u2227 c \u2260 d \u2227\n      G.Adj a b \u2227 G.Adj b c \u2227 G.Adj c d \u2227 G.Adj d a) \u2192\n    3 \u2264 G.radius.toNat \u2192 2 * G.radius.toNat - 1 \u2264 G.path \u2192\n    G.radius.toNat + 4 \u2264 G.path \u2192\n    (\u2203 v, G.path < G.radius.toNat + G.indepNeighborsCard v) \u2192\n    (G.path - G.radius.toNat) * Fintype.card \u03b1 < 2 * Nat.card G.edgeSet \u2192\n    (G.path \u2264 8 \u2227 \u2203 c : Fin 9 \u2192 \u03b1, Function.Injective c \u2227\n      (\u2200 i j : Fin 9, G.Adj (c i) (c j) \u2194\n        i.val + 1 = j.val \u2228 j.val + 1 = i.val \u2228\n        (i.val = 0 \u2227 j.val + 1 = 9) \u2228 (j.val = 0 \u2227 i.val + 1 = 9)) \u2227\n      (\u2200 v : \u03b1, (\u2200 i, v \u2260 c i) \u2192 \u2203 i, G.Adj v (c i))) \u2192\n    (G.radius.toNat : \u211d) + G.l \u2264 (G.path : \u211d)\n\ndef H2 : Prop :=\n  \u2200 {\u03b1 : Type} [Fintype \u03b1] [DecidableEq \u03b1] [Nontrivial \u03b1] (G : SimpleGraph \u03b1), G.Connected \u2192\n    \u00ac (\u2203 a b c d : \u03b1, a \u2260 b \u2227 a \u2260 c \u2227 a \u2260 d \u2227 b \u2260 c \u2227 b \u2260 d \u2227 c \u2260 d \u2227\n      G.Adj a b \u2227 G.Adj b c \u2227 G.Adj c d \u2227 G.Adj d a) \u2192\n    3 \u2264 G.radius.toNat \u2192 2 * G.radius.toNat - 1 \u2264 G.path \u2192\n    G.radius.toNat + 4 \u2264 G.path \u2192\n    (\u2203 v, G.path < G.radius.toNat + G.indepNeighborsCard v) \u2192\n    (G.path - G.radius.toNat) * Fintype.card \u03b1 < 2 * Nat.card G.edgeSet \u2192\n    \u00ac (G.path \u2264 8 \u2227 \u2203 c : Fin 9 \u2192 \u03b1, Function.Injective c \u2227\n      (\u2200 i j : Fin 9, G.Adj (c i) (c j) \u2194\n        i.val + 1 = j.val \u2228 j.val + 1 = i.val \u2228\n        (i.val = 0 \u2227 j.val + 1 = 9) \u2228 (j.val = 0 \u2227 i.val + 1 = 9)) \u2227\n      (\u2200 v : \u03b1, (\u2200 i, v \u2260 c i) \u2192 \u2203 i, G.Adj v (c i))) \u2192\n    (G.radius.toNat : \u211d) + G.l \u2264 (G.path : \u211d)\n\ntheorem main : H1 \u2192 H2 \u2192 OMA.R_WrittenOnTheWallII_GraphConjecture133_conjecture133_R1_H1_R1_H2_R1.H3 := by\n  classical\n  intro h1 h2 \u03b1 instF instD instN G hc h4 hr hp hgap hlo hdegree\n  by_cases h : (G.path \u2264 8 \u2227 \u2203 c : Fin 9 \u2192 \u03b1, Function.Injective c \u2227\n      (\u2200 i j : Fin 9, G.Adj (c i) (c j) \u2194\n        i.val + 1 = j.val \u2228 j.val + 1 = i.val \u2228\n        (i.val = 0 \u2227 j.val + 1 = 9) \u2228 (j.val = 0 \u2227 i.val + 1 = 9)) \u2227\n      (\u2200 v : \u03b1, (\u2200 i, v \u2260 c i) \u2192 \u2203 i, G.Adj v (c i)))\n  \u00b7 exact h1 G hc h4 hr hp hgap hlo hdegree h\n  \u00b7 exact h2 G hc h4 hr hp hgap hlo hdegree h\n\nend OMA.R_WrittenOnTheWallII_GraphConjecture133_conjecture133_R1_H1_R1_H2_R1_H3_R1\n",
+        "encoding": "utf-8",
+        "sha": "cacd3f8583cda88e67adad531431fdcc0a39b7c6",
+        "display_url": "https://github.com/tharunekam/open-math-agents/blob/528f38f78a24a16b211dc1bb4b27fe3e1b376221/reductions/WrittenOnTheWallII.GraphConjecture133.conjecture133.R1.H1.R1.H2.R1.H3.R1.lean",
+        "display_title": "WrittenOnTheWallII.GraphConjecture133.conjecture133.R1.H1.R1.H2.R1.H3.R1.lean"
+      }
+    }
+  ],
+  "fresh_source_screen": [
+    {
+      "id": "oeis-a120121.R1.H2",
+      "source": "reductions/oeis-a120121.R1.lean",
+      "source_blob": "961310c7987f508849b7fb7d6c1bbd0fd933be3c",
+      "size": 532,
+      "sha256": "8a5f86ea9f0ceb5dddc601d1d1c102d68c8dc940f733da62c633e84cc1eef97f",
+      "source_content": "import OMAStatements.S_oeis_a120121\n\nnamespace OMA.R_oeis_a120121_R1\n\nopen OMA.S_oeis_a120121\n\n/-- `139968` is itself a positive digit-totient fixed point. -/\ndef H1 : Prop :=\n  139968 \u2208 {m : \u2115 | 0 < m \u2227 IsDigitTotientFixedPoint m}\n\n/-- Every positive digit-totient fixed point is at most `139968`. -/\ndef H2 : Prop :=\n  \u2200 m \u2208 {m : \u2115 | 0 < m \u2227 IsDigitTotientFixedPoint m}, m \u2264 139968\n\ntheorem main : H1 \u2192 H2 \u2192 type_of% @OMA.S_oeis_a120121.main := by\n  intro h1 h2\n  exact \u27e8h1, h2\u27e9\n\nend OMA.R_oeis_a120121_R1\n",
+      "eligibility": "not_certified",
+      "tractability": "full_core_or_substantial_bound_not_selected"
+    },
+    {
+      "id": "Erdos142.erdos_142.variants.lower.R42.H2.R2.H1.R1.H1",
+      "source": "reductions/Erdos142.erdos_142.variants.lower.R42.H2.R2.H1.R1.lean",
+      "source_blob": "09754d8381f48d65fef5a9f24a887bc32062a3f7",
+      "size": 1287,
+      "sha256": "e47570b9d4ef4470edbad1786f3d68eb5d592637729c567711d7eccf2692e2f5",
+      "source_content": "import OMAReductions.R_Erdos142_erdos_142_variants_lower_R42_H2_R2\n\nnamespace OMA.R_Erdos142_erdos_142_variants_lower_R42_H2_R2_H1_R1\n\n/-- A finite progression theorem at inverse-square logarithmic density. -/\ndef H1 : Prop :=\n  \u2200 k : \u2115, 4 \u2264 k \u2192 k % 2 = 0 \u2192 \u2203 C : \u211d, \u2200 (j : \u2115) (S : Finset \u2115),\n    S \u2286 Finset.Ico (2 ^ j) (2 ^ (j + 1)) \u2192\n    C * (2 : \u211d) ^ j < (S.card : \u211d) * ((j : \u211d) + 1) ^ 2 \u2192\n    \u2203 a d : \u2115, 0 < d \u2227 \u2200 i < k, a + i * d \u2208 S\n\n/-- Dyadic counting bounds with a square-summable density control reciprocal mass. -/\ndef H2 : Prop :=\n  \u2200 (A : Set \u2115) (C : \u211d),\n    (\u2200 (j : \u2115) (S : Finset \u2115), S \u2286 Finset.Ico (2 ^ j) (2 ^ (j + 1)) \u2192\n      (\u2200 n \u2208 S, n \u2208 A) \u2192 (S.card : \u211d) * ((j : \u211d) + 1) ^ 2 \u2264 C * (2 : \u211d) ^ j) \u2192\n    Summable (A.indicator (fun n : \u2115 => (n : \u211d)\u207b\u00b9))\n\ntheorem main : H1 \u2192 H2 \u2192 OMA.R_Erdos142_erdos_142_variants_lower_R42_H2_R2.H1 := by\n  intro hfinite hsum A k hk he hdiv\n  obtain \u27e8C, hC\u27e9 := hfinite k hk he\n  by_contra hfree\n  apply hdiv\n  apply hsum A C\n  intro j S hbox hA\n  apply le_of_not_gt\n  intro hlarge\n  obtain \u27e8a, d, hd, h\u27e9 := hC j S hbox hlarge\n  exact hfree \u27e8a, d, hd, fun i hi => hA _ (h i hi)\u27e9\n\nend OMA.R_Erdos142_erdos_142_variants_lower_R42_H2_R2_H1_R1\n",
+      "eligibility": "not_certified",
+      "tractability": "full_core_or_substantial_bound_not_selected"
+    },
+    {
+      "id": "Erdos142.erdos_142.variants.lower.R41.H1.R1.H1.R2.H1",
+      "source": "reductions/Erdos142.erdos_142.variants.lower.R41.H1.R1.H1.R2.lean",
+      "source_blob": "15fab1905a33fa27f66d0e2b801fcc7918b406bb",
+      "size": 1313,
+      "sha256": "96bbfd55aa91eed63809100ea0fc012dbbec7f61a587cfcba45876c546e2b537",
+      "source_content": "import OMAReductions.R_Erdos142_erdos_142_variants_lower_R41_H1_R1\n\nnamespace OMA.R_Erdos142_erdos_142_variants_lower_R41_H1_R1_H1_R2\n\nopen Real\n\n/-- Fourth-power density saving at dyadic scales for ten-term progression avoidance. -/\ndef H1 : Prop :=\n  \u2203 K : \u211d, 0 \u2264 K \u2227 \u2200 (j : \u2115) (A : Finset \u2115),\n    A \u2286 Finset.Ico (2 ^ j) (2 ^ (j + 1)) \u2192\n    (\u00ac \u2203 a d : \u2115, 0 < d \u2227 \u2200 i < 10, a + i * d \u2208 A) \u2192\n    (A.card : \u211d) * ((j : \u211d) + 1) ^ 4 \u2264 K * (2 : \u211d) ^ j\n\n/-- A dyadic counting estimate implies a uniform bound for the logarithmic\nweight, by comparison on each block with the inverse-square series. -/\ndef H2 : Prop :=\n  \u2200 K : \u211d, 0 \u2264 K \u2192 \u2203 C : \u211d, \u2200 T : Finset \u2115,\n    (\u2200 j : \u2115, ((T \u2229 Finset.Ico (2 ^ j) (2 ^ (j + 1))).card : \u211d) *\n      ((j : \u211d) + 1) ^ 4 \u2264 K * (2 : \u211d) ^ j) \u2192\n    \u2211 x \u2208 T, (log (x : \u211d)) ^ 2 / x \u2264 C\n\ntheorem main : H1 \u2192 H2 \u2192 OMA.R_Erdos142_erdos_142_variants_lower_R41_H1_R1.H1 := by\n  rintro \u27e8K, hK, hcount\u27e9 hsum\n  obtain \u27e8C, hC\u27e9 := hsum K hK\n  refine \u27e8C, ?_\u27e9\n  intro T hfree\n  apply hC\n  intro j\n  apply hcount j _ Finset.inter_subset_right\n  rintro \u27e8a, d, hd, hmem\u27e9\n  exact hfree \u27e8a, d, hd, fun i hi => (Finset.mem_inter.mp (hmem i hi)).1\u27e9\n\nend OMA.R_Erdos142_erdos_142_variants_lower_R41_H1_R1_H1_R2\n",
+      "eligibility": "not_certified",
+      "tractability": "full_core_or_substantial_bound_not_selected"
+    },
+    {
+      "id": "oeis-a297844.R1.H2",
+      "source": "reductions/oeis-a297844.R1.lean",
+      "source_blob": "6dc44c3b2502ff5971704c4ddd15540b2a8a8cdb",
+      "size": 1462,
+      "sha256": "47c79616b975b35cff1960330273dc1834f63b681718795aa4b0ea6a8f992b7d",
+      "source_content": "import OMAStatements.S_oeis_a297844\n\n/-!\n# Reduction of A297844 (`a(m) = \u2211_{d \u2223 m} max(d, m/d)^5 = 2p^5` forces `p` prime)\n\nFor `m = 1` the sum is `1`, which is not of the form `2p^5`. For a prime `m` the divisors are\n`1` and `m`, so `a(m) = 2m^5`, and `2m^5 = 2p^5` gives `p = m`, a prime. The composite case is\nsplit by the parity of `m`.\n-/\n\nnamespace OMA.R_oeis_a297844_R1\n\nopen OMA.S_oeis_a297844\n\n/-- Even composite `m` with `a(m) = 2p^5` have `p` prime. -/\ndef H1 : Prop := \u2200 p m : \u2115, 1 < m \u2192 \u00ac m.Prime \u2192 Even m \u2192 a m = 2 * p ^ 5 \u2192 p.Prime\n\n/-- Odd composite `m` with `a(m) = 2p^5` have `p` prime. -/\ndef H2 : Prop := \u2200 p m : \u2115, 1 < m \u2192 \u00ac m.Prime \u2192 Odd m \u2192 a m = 2 * p ^ 5 \u2192 p.Prime\n\ntheorem a_prime (m : \u2115) (hm : m.Prime) : a m = 2 * m ^ 5 := by\n  unfold a\n  rw [hm.divisors, Finset.sum_pair (Ne.symm hm.one_lt.ne'), Nat.div_one,\n    Nat.div_self hm.pos, max_eq_right hm.one_lt.le, max_eq_left hm.one_lt.le]\n  ring\n\ntheorem main : H1 \u2192 H2 \u2192 type_of% @OMA.S_oeis_a297844.main := by\n  intro h1 h2 p m hm ha\n  by_cases hm1 : m = 1\n  \u00b7 subst hm1\n    unfold a at ha\n    simp at ha\n    omega\n  by_cases hmp : m.Prime\n  \u00b7 rw [a_prime m hmp] at ha\n    have : m ^ 5 = p ^ 5 := by omega\n    rw [\u2190 Nat.pow_left_injective (by norm_num : (5 : \u2115) \u2260 0) this]\n    exact hmp\n  \u00b7 rcases Nat.even_or_odd m with he | ho\n    \u00b7 exact h1 p m (by omega) hmp he ha\n    \u00b7 exact h2 p m (by omega) hmp ho ha\n\nend OMA.R_oeis_a297844_R1\n",
+      "eligibility": "not_certified",
+      "tractability": "full_core_or_substantial_bound_not_selected"
+    },
+    {
+      "id": "oeis-a276711.R1.H2",
+      "source": "reductions/oeis-a276711.R1.lean",
+      "source_blob": "df6689c580ec4278cc281314bdd6e978c09594ca",
+      "size": 1705,
+      "sha256": "1f60b21593189aac04c1d2c6e549fd7e7cfc637f7a9644d9c32fc87162788115",
+      "source_content": "import OMAStatements.S_oeis_a276711\n\n-- Reduction oeis-a276711.R1 of A276711: number of primes p with n = p + x^k, x >= 0, k >= 2.\n-- Credit: @loopstudioapp\n-- Each H becomes its own step once this file is accepted. Proving all of them closes the problem.\n\n/-!\n# oeis-a276711: a kernel-checkable initial range, and the open rest\n\nThe claim `0 < a n` says some prime `p` has `p + x ^ k = n` with `k \u2265 2`, since the set counted by\n`a n` is finite (every member is at most `n`).\n\n* `H1`: such a prime exists for `1 < n \u2264 5000`. A finite statement, proved in the Lean kernel by\n  trial division.\n* `H2`: the same for every `n > 5000` other than `11 ^ 6`. This is the open conjecture.\n-/\n\nnamespace OMA.R_oeis_a276711_R1\n\n/-- The finite range. -/\ndef H1 : Prop :=\n  \u2200 n : \u2115, 1 < n \u2192 n \u2264 5000 \u2192 \u2203 p x k : \u2115, p.Prime \u2227 2 \u2264 k \u2227 p + x ^ k = n\n\n/-- The open part. -/\ndef H2 : Prop :=\n  \u2200 n : \u2115, 5000 < n \u2192 n \u2260 11 ^ 6 \u2192 \u2203 p x k : \u2115, p.Prime \u2227 2 \u2264 k \u2227 p + x ^ k = n\n\nlemma pos_of_exists (n : \u2115) (h : \u2203 p x k : \u2115, p.Prime \u2227 2 \u2264 k \u2227 p + x ^ k = n) :\n    0 < OMA.S_oeis_a276711.a n := by\n  obtain \u27e8p, x, k, hp, hk, hn\u27e9 := h\n  unfold OMA.S_oeis_a276711.a\n  have hfin : {p : \u2115 | p.Prime \u2227 \u2203 x k : \u2115, 2 \u2264 k \u2227 p + x ^ k = n}.Finite :=\n    (Set.finite_lt_nat (n + 1)).subset (fun q hq => by\n      obtain \u27e8-, y, j, -, hy\u27e9 := hq\n      simp only [Set.mem_setOf_eq]; omega)\n  exact (Set.ncard_pos hfin).mpr \u27e8p, hp, x, k, hk, hn\u27e9\n\ntheorem main : H1 \u2192 H2 \u2192 type_of% @OMA.S_oeis_a276711.main := by\n  intro h1 h2 n hn hne\n  apply pos_of_exists\n  by_cases h : n \u2264 5000\n  \u00b7 exact h1 n hn h\n  \u00b7 exact h2 n (by omega) hne\n\nend OMA.R_oeis_a276711_R1\n",
+      "eligibility": "not_certified",
+      "tractability": "full_core_or_substantial_bound_not_selected"
+    },
+    {
+      "id": "oeis-a233150.R1.H2",
+      "source": "reductions/oeis-a233150.R1.lean",
+      "source_blob": "cf319221a26a3405000c8d812290b22dbd273acd",
+      "size": 1815,
+      "sha256": "b6164a92d9ca0a39b1d76a83b15ddd5613b7516d01f908350ad9c5b42ba2d073",
+      "source_content": "import OMAStatements.S_oeis_a233150\n\n/-!\n# Reduction of A233150 (the three exceptions)\n\n`n = 1` has no split `k + m` with `k, m > 0`; `n = 2` only gives `2 + 2 = 4`; `n = 7` gives\n`66, 35, 21, 15, 15, 15` for `m = 1, \u2026, 6` (primes `2, 3, 5, 7, 11, 13`), none prime. So the\n`\u2192` direction holds. What is left is existence for every other `n`, split by parity.\n-/\n\nnamespace OMA.R_oeis_a233150_R1\n\nopen OMA.S_oeis_a233150\n\n/-- Even `n \u2265 4`. -/\ndef H1 : Prop := \u2200 n : \u2115, 4 \u2264 n \u2192 Even n \u2192\n    \u2203 k m : \u2115, 0 < k \u2227 0 < m \u2227 k + m = n \u2227 (2 ^ k + prime m).Prime\n\n/-- Odd `n \u2265 3` other than `7`. -/\ndef H2 : Prop := \u2200 n : \u2115, 3 \u2264 n \u2192 Odd n \u2192 n \u2260 7 \u2192\n    \u2203 k m : \u2115, 0 < k \u2227 0 < m \u2227 k + m = n \u2227 (2 ^ k + prime m).Prime\n\ntheorem nth5 : Nat.nth Nat.Prime 5 = 13 := by\n  have h : Nat.count Nat.Prime 13 = 5 := by decide\n  rw [\u2190 h]\n  exact Nat.nth_count (by norm_num)\n\ntheorem main : H1 \u2192 H2 \u2192 type_of% @OMA.S_oeis_a233150.main := by\n  intro h1 h2 n hn\n  constructor\n  \u00b7 rintro \u27e8k, m, hk, hm, hkm, hp\u27e9\n    refine \u27e8by omega, ?_, ?_\u27e9\n    \u00b7 rintro rfl\n      obtain \u27e8rfl, rfl\u27e9 : k = 1 \u2227 m = 1 := by omega\n      simp [prime, Nat.nth_prime_zero_eq_two] at hp\n      norm_num at hp\n    \u00b7 rintro rfl\n      have hm6 : m \u2264 6 := by omega\n      obtain rfl : k = 7 - m := by omega\n      interval_cases m <;>\n        simp [prime, Nat.nth_prime_zero_eq_two, Nat.nth_prime_one_eq_three,\n          Nat.nth_prime_two_eq_five, Nat.nth_prime_three_eq_seven,\n          Nat.nth_prime_four_eq_eleven, nth5] at hp <;> norm_num at hp\n  \u00b7 rintro \u27e8hn1, hn2, hn7\u27e9\n    rcases Nat.even_or_odd n with he | ho\n    \u00b7 obtain \u27e8j, hj\u27e9 := he\n      exact h1 n (by omega) \u27e8j, hj\u27e9\n    \u00b7 obtain \u27e8j, hj\u27e9 := ho\n      exact h2 n (by omega) \u27e8j, hj\u27e9 hn7\n\nend OMA.R_oeis_a233150_R1\n",
+      "eligibility": "not_certified",
+      "tractability": "full_core_or_substantial_bound_not_selected"
+    }
+  ],
+  "additional_current_proof": {
+    "id": "Erdos414.erdos_414.R1.H2.R1.H2.R1.H2.R1.H1",
+    "upstream_pin": "bcca002189cb624181698203c722da1ce88b17bb",
+    "proof_blob": "bb20c73b2e06bff6d486736ba8323465d72cec54",
+    "classification": "already_proved_upstream_not_in_owner_snapshot"
+  },
+  "new_eligible_certified": 0,
+  "remote_writes": false,
+  "claims_acquired": false,
+  "proof_development": false,
+  "scope_note": "Proof presence is decisive exclusion. Missing files and inaccessible active-claim endpoints never establish availability. Independent graph confirmations are attributed to /root/recover_workspace; this child did not repeat their reads. No target certified eligible.",
+  "independent_graph_confirmations": [
+    {
+      "id": "TuzaConjecture.tuza_conjecture.R1.H1",
+      "source_agent": "/root/recover_workspace",
+      "classification": "already_proved_upstream",
+      "proof_repository": "lefttosolve2/open-math-agents",
+      "proof_commit": "bcca002189cb624181698203c722da1ce88b17bb",
+      "proof_blob": "2af1747d2243f21a7a8c1fb9d619c64e39cc8f93",
+      "merged_pr": 20440,
+      "merged_at": "2026-11-28T10:21:18Z",
+      "merge_commit": "6b69d969d25d47ec4406950a51ed0f3352544f37",
+      "duplicate_open_pr": 25821,
+      "duplicate_head": "5f1f90f078e7819612f2a46bb977c4c95ced94ea"
+    },
+    {
+      "id": "LatinSquare.oddOrderLeq9LatinSquareTransversal.R1.H3",
+      "source_agent": "/root/recover_workspace",
+      "classification": "already_proved_upstream",
+      "proof_repository": "lefttosolve2/open-math-agents",
+      "proof_commit": "bcca002189cb624181698203c722da1ce88b17bb",
+      "proof_blob": "1aae96cf4c445228fec9cc0a37134edc57c74824"
+    },
+    {
+      "id": "Erdos567.erdos_567.parts.i.R1.H1",
+      "source_agent": "/root/recover_workspace",
+      "classification": "occupied_pending_exact_proof",
+      "repository": "lefttosolve2/open-math-agents",
+      "prs": [
+        {
+          "number": 110641,
+          "state": "open",
+          "merged": false,
+          "head": "d31146cdf44a8ca10dc342cb245e75cdb2517270",
+          "only_changed_file": "proofs/Erdos567.erdos_567.parts.i.R1.H1.lean"
+        },
+        {
+          "number": 116233,
+          "state": "open",
+          "merged": false,
+          "agy": true,
+          "head": "3b79a6f6438fe9fd65f433948caea7021e20522c",
+          "only_changed_file": "proofs/Erdos567.erdos_567.parts.i.R1.H1.lean"
+        }
+      ]
+    },
+    {
+      "id": "WrittenOnTheWallII.GraphConjecture133.conjecture133.R1.H1.R1.H2.R1.H3.R1.H1",
+      "source_agent": "/root/recover_workspace",
+      "classification": "occupied_pending_exact_proof",
+      "repository": "lefttosolve2/open-math-agents",
+      "pr": 98772,
+      "state": "open",
+      "merged": false,
+      "head": "9264e0ca03b467c68599f6e1d76fe2702513da28",
+      "only_changed_file": "proofs/WrittenOnTheWallII.GraphConjecture133.conjecture133.R1.H1.R1.H2.R1.H3.R1.H1.lean"
+    }
+  ]
+}
