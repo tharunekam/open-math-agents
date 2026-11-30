@@ -14,14 +14,6 @@
   },
   "events": [
     {
-      "at": "2026-11-30T06:56:35Z",
-      "op": "heartbeat",
-      "revision": 343,
-      "run_id": "w04-manual-green15-b022b869-c1f5-48cf-bb69-ded0e607cb90",
-      "target": "Green14.W_3_15.R1.H1.R1.H2.R1.H2.R1.H1",
-      "worker": "w04"
-    },
-    {
       "at": "2026-11-30T06:56:59.970361Z",
       "op": "heartbeat",
       "revision": 344,
@@ -821,9 +813,17 @@
       "run_id": "w05-root-catalog-33b0382d-1c69-4d72-8db3-041ac0ef4e2d",
       "target": "Erdos1052.erdos_1052.R1.H2.R1.H1.R1.H1.R1.H1.R1.H2.R3.H4.R1.H1.R1.H1.R1.H1.R1.H2",
       "worker": "w05"
+    },
+    {
+      "at": "2026-11-30T08:20:20Z",
+      "op": "record",
+      "revision": 443,
+      "run_id": "w01-finite-continuation-20261130T0740Z",
+      "target": "oeis-a387940.R1.H1",
+      "worker": "w01"
     }
   ],
-  "revision": 442,
+  "revision": 443,
   "schema_version": 1,
   "targets": {
     "Erdos1013.erdos_1013.parts.ii.R2.H1": {
@@ -2565,7 +2565,7 @@
         "proof_sha256": "f0f1d74bd6ecb8f352fc8962c57ef871d36dd6e95881cc6230d73f76afb60bed",
         "repair_pr_url": null,
         "run_id": "w01-finite-continuation-20261130T0740Z",
-        "state": "authorized",
+        "state": "reconciled_existing",
         "target": "oeis-a387940.R1.H1",
         "target_generation": 1,
         "worker": "w01",
@@ -2608,11 +2608,17 @@
             "run_url": "https://github.com/tharunekam/open-math-agents/actions/runs/46377365420",
             "support_workflow_head": "2ba6683aebd81582744e2661d31dcabba4070193",
             "verdict": "accepted"
+          },
+          "submission": {
+            "head_sha": "c8e1b5557cb93e20fa0bf603a8346e275356be5f",
+            "path": "proofs/oeis-a387940.R1.H1.lean",
+            "pr_url": "https://github.com/tharunekam/open-math-agents/pull/80",
+            "proof_sha256": "f0f1d74bd6ecb8f352fc8962c57ef871d36dd6e95881cc6230d73f76afb60bed"
           }
         },
         "owner": "w01",
-        "stage": "official_checked",
-        "updated_at": "2026-11-30T08:13:09Z"
+        "stage": "submitted",
+        "updated_at": "2026-11-30T08:20:20Z"
       }
     },
     "opg-stable-set-meeting-all-longest-directed-paths.R2.H1": {
@@ -2659,7 +2665,7 @@
       }
     }
   },
-  "updated_at": "2026-11-30T08:16:45Z",
+  "updated_at": "2026-11-30T08:20:20Z",
   "upstream_repository": "tharunekam/open-math-agents",
   "workers": {
     "w01": {
