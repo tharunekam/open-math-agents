@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "worker_id": "w10",
-  "updated_at": "2026-11-30T08:52:00Z",
+  "updated_at": "2026-11-30T09:02:16Z",
   "status": "active_color_cover_construction_research",
   "active_run": {
     "run_id": "w10-color-cover-recurrence-20261130T0711Z",
@@ -583,7 +583,7 @@
       "present_day_global_openness_claim": false
     }
   },
-  "next_action": "Complete and kernel-check the actual-cover unpruned construction order barrier; finish the corrected palette-three iff and certify the nonvacuous palette-four counterexample. Then pursue a substantially pruned or different construction that can evade the roughly3/2 barrier.54 helper pairs are complete; R2.H2 remains unsolved.",
+  "next_action": "Consume the next actual2-pair budget run; complete normalized palette-three recoloring kernel proof and full transport. The 22-vertex witness lower boundτ>=15 has an independently verified15-requirement packing; finish its portable certificate and seek exactτ or a fully verified small uppercover. Do not infer uniform asymptotic control.",
   "exclusions": {
     "path": "research/math-fleet/workers/w10/reviews/20261129/target-exclusions.json",
     "ids": [
@@ -1099,6 +1099,52 @@
       "finite_max_cycle_order": 19,
       "criterion": "output chromatic number3 iff odd S–S arc has length3, otherwise4",
       "kernel_checked": false
+    },
+    "budget_packet": {
+      "identity": {
+        "source": {
+          "bytes": 91054,
+          "sha256": "5f2f88b556bbab6c49d1a7ef26e6106ac5e329da665c848d28aa2e43d1cc09ef",
+          "git_blob": "8f082c5446e5a7e5d7c6462a7bf0a386c17b3a5a"
+        },
+        "guard": {
+          "bytes": 39883,
+          "sha256": "ef0228674ceb3778fd1ea859af1a453c67a13d476368dd0c05eb32edc738999d",
+          "git_blob": "e6638880c4c7a2d4a86f7978c7503bbd5059b3f7"
+        }
+      },
+      "source_path": "research/math-fleet/workers/w10/runs/20261130T0711Z-color-cover/ColorCoverBudget.lean",
+      "guard_path": "research/math-fleet/workers/w10/runs/20261130T0711Z-color-cover/ColorCoverBudgetGuards.lean",
+      "source_review": "independent pass",
+      "compiler_status": "pending_request",
+      "new_pairs": 2,
+      "expected_reports": 4,
+      "total_source_guard_pairs": 56,
+      "scope": "Actual-cover graph inequality for any b>=0 added original vertices and one independent deleted set: h<=2r+b and3h+b+2<=2output.",
+      "R2_H2_solved": false
+    },
+    "nonvacuous_partial_clone_counterexample": {
+      "status": "complete_ordinary_finite_proof_independently_verified",
+      "input_vertices": 12,
+      "input_chromatic_number": 4,
+      "output_vertices": 24,
+      "output_edges": 76,
+      "output_chromatic_number": 4,
+      "T_is_two_colorable": true,
+      "common_neighbors": [
+        1,
+        3
+      ],
+      "G_minus_S_three_colorings": 126,
+      "no_T_two_coloring_extends": true,
+      "path": "research/math-fleet/workers/w10/runs/20261130T0711Z-color-cover/gadgets/NONVACUOUS_PARTIAL_CLONE_COUNTEREXAMPLE.md",
+      "kernel_checked": false
+    },
+    "palette_three_criterion": {
+      "status": "complete_general_ordinary_proof",
+      "path": "research/math-fleet/workers/w10/runs/20261130T0711Z-color-cover/gadgets/PARTIAL_CLONE_K3_NONVACUITY_PROOF.md",
+      "normalized_Lean_core_in_progress": true,
+      "scope": "For any independent S and independent T, exact3-chromatic G gives output3-colorable iff G-S has a2-coloring monochromatic onT; output otherwise exactly4."
     }
   }
 }

@@ -1,0 +1,96 @@
+{
+  "R2_H2_solved": false,
+  "accepted_additions": 0,
+  "accepted_prefix": {
+    "accepted_pairs": 54,
+    "guard_sha256": "73d09c0c8eac39d763438f87f4a99e1aa7325b24b3fb2a931015b75b0d057969",
+    "independent_review_sha256": "585ab61ee417e6859a2246323b32c2e845a3d4ceb25c8a32bec0d82bd7511049",
+    "run_id": 46383885139,
+    "source_and_guard_prefixes_preserved_byte_for_byte": true,
+    "source_sha256": "f75ce6db0127ff748be55d5e25b00a6efa7d25fe0163c0337a56107d02e7906b"
+  },
+  "candidate_additions": 2,
+  "catalog_acceptance": false,
+  "checks": {
+    "expected_reports": 4,
+    "guard_exact_prefix_and_append": true,
+    "guard_theorems": 56,
+    "no_forbidden_tokens": true,
+    "selected_pairs": 2,
+    "selected_root_refs": true,
+    "source_exact_prefix_and_append": true,
+    "source_theorems": 56
+  },
+  "combined_packet": {
+    "assembled_bytes": 131287,
+    "assembled_sha256": "9f84773756d43b2fd505b1cd5707ff4275fc5d0fdb5487031384bb6863ab9680",
+    "audit_bytes": 346,
+    "audit_sha256": "aaabfa0ec5064ce6ec4a4cc3fcf5dcdc63cb3b2ed0bc85517f9649db43990be4",
+    "guard_blob": "e6638880c4c7a2d4a86f7978c7503bbd5059b3f7",
+    "guard_bytes": 39883,
+    "guard_sha256": "ef0228674ceb3778fd1ea859af1a453c67a13d476368dd0c05eb32edc738999d",
+    "source_blob": "8f082c5446e5a7e5d7c6462a7bf0a386c17b3a5a",
+    "source_bytes": 91054,
+    "source_sha256": "5f2f88b556bbab6c49d1a7ef26e6106ac5e329da665c848d28aa2e43d1cc09ef"
+  },
+  "expected_audit": "#print axioms _root_.MathFleetColorCover.independent_cover_complement_shape_bound\n#print axioms _root_.MathFleetColorCoverAudit.independent_cover_complement_shape_bound\n#print axioms _root_.MathFleetColorCover.independent_cover_extra_vertices_order_bound\n#print axioms _root_.MathFleetColorCoverAudit.independent_cover_extra_vertices_order_bound\n",
+  "guard_append": {
+    "bytes": 2315,
+    "content": "namespace MathFleetColorCoverAudit\n\nuniverse u_shape_guard v_shape_guard\n\ntheorem independent_cover_complement_shape_bound\n    {V : Type u_shape_guard}\n    {J : Type v_shape_guard}\n    (G : _root_.SimpleGraph V)\n    (I : J → _root_.Set V)\n    (S : _root_.Set V)\n    [_root_.Fintype V]\n    [_root_.Fintype J]\n    {k b : _root_.Nat}\n    (hk : 0 < k)\n    (htriangle : G.CliqueFree 3)\n    (hI : ∀ j : J, G.IsIndepSet (I j))\n    (hcover :\n      ∀ c : G.Coloring (_root_.Fin (k + 1)),\n        ∀ a : _root_.Fin (k + 1),\n          ∃ j : J, ∀ d : _root_.Fin (k + 1), d ≠ a →\n            ∃ x : V, x ∈ I j ∧ c x = d)\n    (hS : G.IsIndepSet S)\n    (hshape : _root_.Fintype.card V =\n      _root_.Nat.card S + _root_.Fintype.card J + b) :\n    (_root_.InfSet.sInf {n : _root_.Nat |\n      ∃ H : _root_.SimpleGraph (_root_.Fin n),\n        H.CliqueFree 3 ∧ H.chromaticNumber = (k : ℕ∞) + 1}) ≤\n      2 * _root_.Fintype.card J + b :=\n  _root_.MathFleetColorCover.independent_cover_complement_shape_bound\n    G I S hk htriangle hI hcover hS hshape\n\ntheorem independent_cover_extra_vertices_order_bound\n    {V : Type u_shape_guard}\n    {J : Type v_shape_guard}\n    (G : _root_.SimpleGraph V)\n    (I : J → _root_.Set V)\n    (S : _root_.Set V)\n    [_root_.Fintype V]\n    [_root_.Fintype J]\n    {k n b : _root_.Nat}\n    (H : _root_.SimpleGraph (_root_.Fin n))\n    (hk : 0 < k)\n    (htriangle : G.CliqueFree 3)\n    (hI : ∀ j : J, G.IsIndepSet (I j))\n    (hcover :\n      ∀ c : G.Coloring (_root_.Fin (k + 1)),\n        ∀ a : _root_.Fin (k + 1),\n          ∃ j : J, ∀ d : _root_.Fin (k + 1), d ≠ a →\n            ∃ x : V, x ∈ I j ∧ c x = d)\n    (hS : G.IsIndepSet S)\n    (hHtriangle : H.CliqueFree 3)\n    (hHchromatic : H.chromaticNumber = (k : ℕ∞) + 1)\n    (horder : _root_.Fintype.card V = n + b)\n    (hpartition : n = _root_.Nat.card S + _root_.Fintype.card J) :\n    3 * (_root_.InfSet.sInf {m : _root_.Nat |\n      ∃ K : _root_.SimpleGraph (_root_.Fin m),\n        K.CliqueFree 3 ∧ K.chromaticNumber = (k : ℕ∞) + 1}) + b + 2 ≤\n      2 * (_root_.Fintype.card V + _root_.Fintype.card J + 1) :=\n  _root_.MathFleetColorCover.independent_cover_extra_vertices_order_bound\n    G I S H hk htriangle hI hcover hS hHtriangle hHchromatic horder hpartition\n\nend MathFleetColorCoverAudit\n",
+    "git_blob": "e75ce42c8ae4691cf46f4cb81c83bf3f9b8602db",
+    "name": "PartialCloneBudgetGuardsAppend.lean",
+    "sha256": "7251b486fc44c4bc57a2c809b7957d78ae8e1263223d68e0223dba7d7831c04f"
+  },
+  "kernel_checked": false,
+  "new_mathematical_result_claimed": false,
+  "novelty_claimed": false,
+  "official_checked": false,
+  "reviewed_at": "2026-11-30 09:00:05 UTC",
+  "reviewer": "verification_continuation",
+  "schema_version": 1,
+  "scope": "Two candidate graph-level output-shape obstructions, with b arbitrary including zero. They do not establish R2.H2 or prohibit pruning/additional constructions.",
+  "selected_declarations": [
+    {
+      "guard_name": "MathFleetColorCoverAudit.independent_cover_complement_shape_bound",
+      "name": "MathFleetColorCover.independent_cover_complement_shape_bound"
+    },
+    {
+      "guard_name": "MathFleetColorCoverAudit.independent_cover_extra_vertices_order_bound",
+      "name": "MathFleetColorCover.independent_cover_extra_vertices_order_bound"
+    }
+  ],
+  "source_append": {
+    "bytes": 4083,
+    "content": "/-!\n# A finite budget obstruction for the partial-clone shape\n\nAn actual independent cover cannot have an independent original set\nwhose complement consists of only the clone count plus b extra\nvertices unless twice the clone count plus b reaches the preceding\nliteral minimum.  An explicit preceding-level input witness then\ngives a lower bound on the total extension order, including b = 0.\n-/\n\nnamespace MathFleetColorCover\n\nuniverse u_shape v_shape\n\nvariable {V : Type u_shape} {J : Type v_shape}\n\n/--\nFor an actual independent cover, if the base order is independent-set\nsize plus clone count plus b, the preceding minimum is at most\ntwice the clone count plus b.\n-/\ntheorem independent_cover_complement_shape_bound\n    (G : SimpleGraph V)\n    (I : J → Set V)\n    (S : Set V)\n    [Fintype V]\n    [Fintype J]\n    {k b : ℕ}\n    (hk : 0 < k)\n    (htriangle : G.CliqueFree 3)\n    (hI : ∀ j : J, G.IsIndepSet (I j))\n    (hcover : Covers G I (k + 1))\n    (hS : G.IsIndepSet S)\n    (hshape :\n      Fintype.card V = Nat.card S + Fintype.card J + b) :\n    (sInf {n : ℕ |\n      ∃ H : SimpleGraph (Fin n),\n        H.CliqueFree 3 ∧ H.chromaticNumber = (k : ℕ∞) + 1}) ≤\n      2 * Fintype.card J + b := by\n  have hbound :=\n    independent_cover_independent_set_bound G I S hk htriangle hI hcover hS\n  have hbound' :\n      Nat.card S +\n        (sInf {n : ℕ |\n          ∃ H : SimpleGraph (Fin n),\n            H.CliqueFree 3 ∧ H.chromaticNumber = (k : ℕ∞) + 1}) ≤\n      Nat.card S + (Fintype.card J + Fintype.card J + b) := by\n    simpa only [hshape, Nat.add_assoc, Nat.add_comm, Nat.add_left_comm] using hbound\n  have hcancel := Nat.le_of_add_le_add_left hbound'\n  simpa only [two_mul] using hcancel\n\n/--\nAn actual cover with the partial-clone cardinal shape, built on b\nmore vertices than an explicit preceding-level input, has twice its\nextension order at least three times the preceding literal minimum\nplus b plus two.  The conclusion is entirely integral.\n-/\ntheorem independent_cover_extra_vertices_order_bound\n    (G : SimpleGraph V)\n    (I : J → Set V)\n    (S : Set V)\n    [Fintype V]\n    [Fintype J]\n    {k n b : ℕ}\n    (H : SimpleGraph (Fin n))\n    (hk : 0 < k)\n    (htriangle : G.CliqueFree 3)\n    (hI : ∀ j : J, G.IsIndepSet (I j))\n    (hcover : Covers G I (k + 1))\n    (hS : G.IsIndepSet S)\n    (hHtriangle : H.CliqueFree 3)\n    (hHchromatic : H.chromaticNumber = (k : ℕ∞) + 1)\n    (horder : Fintype.card V = n + b)\n    (hpartition : n = Nat.card S + Fintype.card J) :\n    3 * (sInf {m : ℕ |\n      ∃ K : SimpleGraph (Fin m),\n        K.CliqueFree 3 ∧ K.chromaticNumber = (k : ℕ∞) + 1}) + b + 2 ≤\n      2 * (Fintype.card V + Fintype.card J + 1) := by\n  have hminimum :\n      (sInf {m : ℕ |\n        ∃ K : SimpleGraph (Fin m),\n          K.CliqueFree 3 ∧ K.chromaticNumber = (k : ℕ∞) + 1}) ≤ n :=\n    Nat.sInf_le ⟨H, hHtriangle, hHchromatic⟩\n  have hshape :\n      Fintype.card V = Nat.card S + Fintype.card J + b :=\n    horder.trans (congrArg (fun m : ℕ => m + b) hpartition)\n  have hclones :=\n    independent_cover_complement_shape_bound\n      G I S hk htriangle hI hcover hS hshape\n  have hsum :\n      3 * (sInf {m : ℕ |\n        ∃ K : SimpleGraph (Fin m),\n          K.CliqueFree 3 ∧ K.chromaticNumber = (k : ℕ∞) + 1}) ≤\n        2 * n + (2 * Fintype.card J + b) := by\n    calc\n      _ = 2 * (sInf {m : ℕ |\n          ∃ K : SimpleGraph (Fin m),\n            K.CliqueFree 3 ∧ K.chromaticNumber = (k : ℕ∞) + 1}) +\n          (sInf {m : ℕ |\n            ∃ K : SimpleGraph (Fin m),\n              K.CliqueFree 3 ∧ K.chromaticNumber = (k : ℕ∞) + 1}) :=\n        Nat.succ_mul 2 _\n      _ ≤ 2 * n + (2 * Fintype.card J + b) :=\n        Nat.add_le_add (Nat.mul_le_mul_left 2 hminimum) hclones\n  calc\n    _ ≤ (2 * n + (2 * Fintype.card J + b)) + b + 2 :=\n      Nat.add_le_add_right (Nat.add_le_add_right hsum b) 2\n    _ = 2 * (Fintype.card V + Fintype.card J + 1) := by\n      rw [horder]\n      simp [Nat.mul_add, two_mul, Nat.add_assoc, Nat.add_comm, Nat.add_left_comm]\n\nend MathFleetColorCover\n\n",
+    "git_blob": "fdb637c06c54c70a7bf7a47bdd575926ad7be08a",
+    "name": "PartialCloneBudgetAppend.lean",
+    "sha256": "ff2210e047083b1dd337ae99b63f9e757aba1fb50d03bc999b679c114f4a48a9"
+  },
+  "source_review": {
+    "all_actual_cover_quantifiers_expanded": true,
+    "all_graph_hypotheses_and_explicit_H_witness_and_n_partition_preserved": true,
+    "arbitrary_b_including_zero_preserved": true,
+    "final_arithmetic": "2n+(2r+b)+b+2 = 2(n+b+r+1), with two_mul explicitly normalizing b+b.",
+    "guard": {
+      "bytes": 2315,
+      "git_blob": "e75ce42c8ae4691cf46f4cb81c83bf3f9b8602db",
+      "sha256": "7251b486fc44c4bc57a2c809b7957d78ae8e1263223d68e0223dba7d7831c04f"
+    },
+    "kernel_checked": false,
+    "mathematics": "M≤2r+b follows by independent-set deletion and additive cancellation; 3M+b+2≤2(|V|+r+1) adds 2M≤2n and M≤2r+b, then b+2, using |V|=n+b.",
+    "no_forbidden_tokens": true,
+    "no_new_imports": true,
+    "only_revision_since_general_source_review": "Add two_mul to final simp list.",
+    "source": {
+      "bytes": 4083,
+      "git_blob": "fdb637c06c54c70a7bf7a47bdd575926ad7be08a",
+      "sha256": "ff2210e047083b1dd337ae99b63f9e757aba1fb50d03bc999b679c114f4a48a9"
+    },
+    "status": "independent_full_source_and_guard_review_passed_kernel_pending",
+    "theorems": [
+      "independent_cover_complement_shape_bound",
+      "independent_cover_extra_vertices_order_bound"
+    ]
+  },
+  "status": "independent_source_and_full_guard_review_passed_kernel_pending"
+}

@@ -1,0 +1,592 @@
+{
+  "R2_H2_solved": false,
+  "author_proof_review": {
+    "exact_construction_and_all_listed_neighborhoods_checked": true,
+    "explicit_input_and_output_four_colorings_checked": true,
+    "forced_nonextension_argument_checked": true,
+    "no_claim_of_kernel_verification": true,
+    "ordinary_scope_correct": true
+  },
+  "catalog_acceptance": false,
+  "certificate_files": [
+    {
+      "bytes": 7062,
+      "git_blob": "e4a726f7a0cca4b143dbb61a912a53be6cf1615d",
+      "name": "NONVACUOUS_PARTIAL_CLONE_COUNTEREXAMPLE.md",
+      "sha256": "e4cb6fb7ad04b1b685791327c89648a6fc44e9659b505be6e1f4998a740a4a54"
+    },
+    {
+      "bytes": 2100,
+      "git_blob": "531c96f87ca42d9f5d26a6332bb70318366205aa",
+      "name": "NONVACUOUS_PARTIAL_CLONE_COUNTEREXAMPLE.json",
+      "sha256": "f98ea9c8ea0c7b25f799dbb1373b0c61c59ec4a61c1969ecea1cf6d067832744"
+    },
+    {
+      "bytes": 4462,
+      "git_blob": "8059a437e3b2e95ac72aeccbe1dbd62967f050c3",
+      "name": "verify_nonvacuous_partial_clone_counterexample.py",
+      "sha256": "3ff8be0c9c2d60d1a6f114254ecf56de6ebe794ac59bb4b7dcd5cc802c972211"
+    },
+    {
+      "bytes": 868,
+      "git_blob": "275b1e01de00da7d85fbd4b84ae76a366a258217",
+      "name": "nonvacuous_partial_clone_counterexample_verified.json",
+      "sha256": "8c8742160aec76b035c84285b581c439ffea58fba5228b6a84194671b46cf168"
+    }
+  ],
+  "certificate_sha256": "f98ea9c8ea0c7b25f799dbb1373b0c61c59ec4a61c1969ecea1cf6d067832744",
+  "chromatic_lower_bound": {
+    "all_three_color_assignments_checked": 177147,
+    "input_and_output_contain_this_graph": true,
+    "proper_three_colorings": 0,
+    "retained_Mycielski_edges": 20,
+    "retained_Mycielski_vertices": 11
+  },
+  "independent_checker": {
+    "bytes": 4859,
+    "filename": "independent_nonvacuous_partial_clone_check.py",
+    "git_blob": "f226e538109fc470828e5bb975f3757f86be3f1e",
+    "invocation": "python3 independent_nonvacuous_partial_clone_check.py NONVACUOUS_PARTIAL_CLONE_COUNTEREXAMPLE.json",
+    "method": "Independently rebuild edge sets from the five-cycle, verify all edge/color incidences, exhaust all three-colorings of G-S and retained M(C5), and verify the quantified color-cover failure. The author's checker was not imported or executed.",
+    "sha256": "d28e9505be9a5b1081bb9a29a874bcc87d8af8c1298154aa1d5824fada722c9a"
+  },
+  "input": {
+    "S": [
+      2,
+      7
+    ],
+    "S_independent": true,
+    "S_size_less_than_palette": true,
+    "chromatic_number": 4,
+    "common_neighbors": [
+      1,
+      3
+    ],
+    "edges": 22,
+    "triangle_count": 0,
+    "vertices": 12
+  },
+  "input_not_vertex_critical": true,
+  "kernel_checked": false,
+  "nonextension": {
+    "R_vertices": [
+      0,
+      1,
+      3,
+      4,
+      5,
+      6,
+      8,
+      9,
+      10,
+      11
+    ],
+    "T": [
+      0,
+      4,
+      5,
+      9,
+      11
+    ],
+    "T_induced_path": [
+      9,
+      0,
+      4,
+      5,
+      11
+    ],
+    "all_three_color_assignments_R_checked": 59049,
+    "proper_three_coloring_R_witness": {
+      "0": 0,
+      "1": 1,
+      "10": 2,
+      "11": 2,
+      "3": 0,
+      "4": 1,
+      "5": 0,
+      "6": 1,
+      "8": 0,
+      "9": 1
+    },
+    "proper_three_colorings_R": 126,
+    "proper_three_colorings_R_using_at_most_two_colors_on_T": 0,
+    "proper_two_colorings_T": [
+      {
+        "0": 0,
+        "11": 1,
+        "4": 1,
+        "5": 0,
+        "9": 1
+      },
+      {
+        "0": 1,
+        "11": 0,
+        "4": 0,
+        "5": 1,
+        "9": 0
+      }
+    ],
+    "strengthening": "G-S itself has proper three-colorings, but each uses all three colors on T; this independently proves non-extension for every two-coloring of T."
+  },
+  "novelty_claimed": false,
+  "official_checked": false,
+  "ordinary_finite_check": true,
+  "output": {
+    "all_clone_neighborhoods_independent": true,
+    "all_edges": [
+      [
+        0,
+        1
+      ],
+      [
+        0,
+        4
+      ],
+      [
+        0,
+        6
+      ],
+      [
+        0,
+        9
+      ],
+      [
+        0,
+        14
+      ],
+      [
+        0,
+        16
+      ],
+      [
+        0,
+        18
+      ],
+      [
+        0,
+        20
+      ],
+      [
+        1,
+        2
+      ],
+      [
+        1,
+        5
+      ],
+      [
+        1,
+        7
+      ],
+      [
+        1,
+        13
+      ],
+      [
+        1,
+        17
+      ],
+      [
+        2,
+        3
+      ],
+      [
+        2,
+        6
+      ],
+      [
+        2,
+        8
+      ],
+      [
+        2,
+        12
+      ],
+      [
+        2,
+        14
+      ],
+      [
+        2,
+        15
+      ],
+      [
+        2,
+        18
+      ],
+      [
+        2,
+        19
+      ],
+      [
+        3,
+        4
+      ],
+      [
+        3,
+        7
+      ],
+      [
+        3,
+        9
+      ],
+      [
+        3,
+        16
+      ],
+      [
+        3,
+        20
+      ],
+      [
+        4,
+        5
+      ],
+      [
+        4,
+        8
+      ],
+      [
+        4,
+        13
+      ],
+      [
+        4,
+        15
+      ],
+      [
+        4,
+        17
+      ],
+      [
+        4,
+        19
+      ],
+      [
+        5,
+        10
+      ],
+      [
+        5,
+        11
+      ],
+      [
+        5,
+        14
+      ],
+      [
+        5,
+        16
+      ],
+      [
+        5,
+        21
+      ],
+      [
+        5,
+        22
+      ],
+      [
+        6,
+        10
+      ],
+      [
+        6,
+        11
+      ],
+      [
+        6,
+        13
+      ],
+      [
+        6,
+        21
+      ],
+      [
+        6,
+        22
+      ],
+      [
+        7,
+        10
+      ],
+      [
+        7,
+        12
+      ],
+      [
+        7,
+        14
+      ],
+      [
+        7,
+        15
+      ],
+      [
+        7,
+        21
+      ],
+      [
+        8,
+        10
+      ],
+      [
+        8,
+        16
+      ],
+      [
+        8,
+        21
+      ],
+      [
+        9,
+        10
+      ],
+      [
+        9,
+        13
+      ],
+      [
+        9,
+        15
+      ],
+      [
+        9,
+        21
+      ],
+      [
+        10,
+        17
+      ],
+      [
+        10,
+        18
+      ],
+      [
+        10,
+        19
+      ],
+      [
+        10,
+        20
+      ],
+      [
+        11,
+        17
+      ],
+      [
+        11,
+        18
+      ],
+      [
+        12,
+        13
+      ],
+      [
+        12,
+        16
+      ],
+      [
+        12,
+        17
+      ],
+      [
+        12,
+        20
+      ],
+      [
+        12,
+        22
+      ],
+      [
+        13,
+        23
+      ],
+      [
+        14,
+        23
+      ],
+      [
+        15,
+        23
+      ],
+      [
+        16,
+        23
+      ],
+      [
+        17,
+        23
+      ],
+      [
+        18,
+        23
+      ],
+      [
+        19,
+        23
+      ],
+      [
+        20,
+        23
+      ],
+      [
+        21,
+        23
+      ],
+      [
+        22,
+        23
+      ]
+    ],
+    "apex_edges": 10,
+    "chromatic_number": 4,
+    "clone_indices": [
+      0,
+      1,
+      3,
+      4,
+      5,
+      6,
+      8,
+      9,
+      10,
+      11
+    ],
+    "clone_neighborhoods": [
+      [
+        1,
+        4,
+        6,
+        9,
+        12
+      ],
+      [
+        0,
+        2,
+        5,
+        7
+      ],
+      [
+        2,
+        4,
+        7,
+        9
+      ],
+      [
+        0,
+        3,
+        5,
+        8,
+        12
+      ],
+      [
+        1,
+        4,
+        10,
+        11,
+        12
+      ],
+      [
+        0,
+        2,
+        10,
+        11
+      ],
+      [
+        2,
+        4,
+        10
+      ],
+      [
+        0,
+        3,
+        10,
+        12
+      ],
+      [
+        5,
+        6,
+        7,
+        8,
+        9
+      ],
+      [
+        5,
+        6,
+        12
+      ]
+    ],
+    "edges": 76,
+    "every_edge_coloring_verified": true,
+    "missing_required_colors": [
+      [
+        1
+      ],
+      [
+        2,
+        3
+      ],
+      [
+        1,
+        3
+      ],
+      [
+        2
+      ],
+      [
+        1
+      ],
+      [
+        2
+      ],
+      [
+        1
+      ],
+      [
+        2
+      ],
+      [
+        3
+      ],
+      [
+        1
+      ]
+    ],
+    "original_clone_edges": 42,
+    "original_edges": 24,
+    "proper_four_coloring": [
+      1,
+      2,
+      0,
+      1,
+      2,
+      0,
+      2,
+      0,
+      1,
+      0,
+      3,
+      3,
+      3,
+      1,
+      2,
+      1,
+      2,
+      1,
+      2,
+      1,
+      2,
+      3,
+      1,
+      0
+    ],
+    "triangle_count": 0,
+    "vertices": 24
+  },
+  "reviewed_at": "2026-11-30 09:00:05 UTC",
+  "reviewer": "verification_continuation",
+  "schema_version": 1,
+  "scope": "Counterexample to this exact partial-clone transformation even with a two-colorable connected T, common neighbors for S, and three-colorable G-S. It does not refute a separate vertex-critical-input repair, any existential order bound, or R2.H2.",
+  "status": "independently_verified"
+}
