@@ -1,0 +1,175 @@
+{
+  "recommendation": "Retain the original optimized kernel proof as the performance preference; preserve prefix-three only as a valid alternative diagnostic. Do not run a fourth evaluator-budget experiment.",
+  "review_status": "actual remote evidence independently re-audited locally; no complete registered-target acceptance",
+  "positive_result": {
+    "run_id": 46363030362,
+    "job_id": 141662283513,
+    "commit": "b654605ad38f06a208a0e4e3b0e407e07d52e025",
+    "variant": "prefix-three",
+    "compiler_exit": 0,
+    "expected_complete_axiom_reports": 4,
+    "allowed_axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "wall_seconds": 33.54,
+    "maximum_rss_kib": 9949528
+  },
+  "baseline": {
+    "run_id": 46358126333,
+    "job_id": 141646898537,
+    "commit": "a6c662a4ab4827faf6bb90d9157ebcaf84792472",
+    "source_sha256": "229b66c3166b56e5b767acf7245fe1a695badfc949843c4f01652243bf029402",
+    "compiler_exit": 0,
+    "wall_seconds": 25.44,
+    "maximum_rss_kib": 9957644
+  },
+  "comparison": {
+    "elapsed_delta_seconds": 8.1,
+    "elapsed_delta_percent": 31.8396,
+    "rss_delta_kib": -8116,
+    "rss_delta_percent": -0.0815,
+    "conclusion": "No demonstrated speed or meaningful memory improvement. Single-run observations; the new diagnostic includes two extra guards and axiom reports."
+  },
+  "negative_results": [
+    {
+      "run_id": 46360447769,
+      "stage": "imports",
+      "failure": "failed to create thread; SIGABRT; probe stages skipped",
+      "elapsed_seconds": 68.38,
+      "maximum_rss_kib": 994776
+    },
+    {
+      "run_id": 46361398450,
+      "variant": "cut-only",
+      "failure": "cut82 CBV maximum steps exceeded",
+      "compiler_exit": 1,
+      "wall_seconds": 18.08,
+      "maximum_rss_kib": 7798484
+    },
+    {
+      "run_id": 46361398450,
+      "variant": "all-five",
+      "failure": "blankMask recursion depth limit and cut82 CBV maximum steps",
+      "compiler_exit": 1,
+      "wall_seconds": 22.17,
+      "maximum_rss_kib": 7799440
+    },
+    {
+      "run_id": 46363030362,
+      "variant": "prefix-four-depth",
+      "failure": "blankMask/force112 default200000 heartbeat budget; subsequent unknown force112 is cascading from the aborted declaration",
+      "compiler_exit": 1,
+      "wall_seconds": 45.74,
+      "maximum_rss_kib": 9959720
+    }
+  ],
+  "execution_fix": {
+    "commit": "83f5284ff67c0e4498fea566aced76d58cc029e2",
+    "change": "Removed only newly added14GiB virtual-address-space caps from import build and probe launcher",
+    "result": "The same pinned import build then passed in runs46361398450 and46363030362",
+    "preserved": [
+      "900s import cap",
+      "300s per-probe plus10s kill grace",
+      "Lean-j1/Elab.asyncfalse/-M10000",
+      "all pins/sourcehashes/guards/allowedaxiom gates"
+    ],
+    "primary_source": "https://github.com/leanprover/lean4/blob/819816b2e0a3bf405af45ae5c7af2491d8f5bee6/src/runtime/thread.cpp"
+  },
+  "scope": {
+    "target": "OMA.R_Green14_W_3_15_R1_H1_R1_H2_R1_H2_R1.H1",
+    "proved_in_successful_variant": [
+      "Closed cutState82",
+      "CutEvidence -> exact registered H1"
+    ],
+    "required_cut_evidence_fields": 215,
+    "complete_target_proved": false,
+    "official_checker_run": false,
+    "PR3_ready_or_merge_recommended": false
+  },
+  "runtime": {
+    "formal_conjectures_commit": "9097e2f90e66d2f6244209cb1c07f7120d17ec53",
+    "lean_commit": "819816b2e0a3bf405af45ae5c7af2491d8f5bee6",
+    "mathlib_commit": "0df444a360eaa60ab8c11dca51a86af692955474"
+  },
+  "actual_run3_reaudit": {
+    "prefix-three": {
+      "source_sha256": "cbfad987eba9e50f4cd7c2e22aa969f193f3fb9cb7fa4fd3ee02d72b92bf938a",
+      "recomputed_audit": {
+        "passed": true,
+        "errors": [],
+        "axiom_reports": {
+          "OMA.green15_diagnostic": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "_private.Green14CbvPrefixThree.0.OMA.W315Gap112.timedSubtree82": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "OMA.Green14CbvReview.conditionalRegisteredTargetGuard": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "OMA.W315Gap112.finiteSubtree82Guard": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        "compiler_returncode": 0,
+        "complete_target_proved": false,
+        "official_checker_run": false
+      },
+      "result_sha256": "82e4f7981dee14e7029dd30e73773925cbc4bc76cf18847a4331c40c4351c4f6",
+      "log_sha256": "0ae95143d608621c593c063de24a43822d45f933af1d5484535c8e2c83c67537"
+    },
+    "prefix-four-depth": {
+      "source_sha256": "70b85bae55755a5964c9e8963adbbc84dad13ffc1e11015c6112c7d79b33bd5f",
+      "recomputed_audit": {
+        "passed": false,
+        "errors": [
+          "compiler process exit was 1",
+          "compiler error or sorryAx present",
+          "unapproved axioms for OMA.green15_diagnostic: ['propext', 'sorryAx', 'Classical.choice', 'Quot.sound']",
+          "unapproved axioms for OMA.Green14CbvReview.conditionalRegisteredTargetGuard: ['propext', 'sorryAx', 'Classical.choice', 'Quot.sound']"
+        ],
+        "axiom_reports": {
+          "OMA.green15_diagnostic": [
+            "propext",
+            "sorryAx",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "_private.Green14CbvPrefixFourDepth.0.OMA.W315Gap112.timedSubtree82": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "OMA.Green14CbvReview.conditionalRegisteredTargetGuard": [
+            "propext",
+            "sorryAx",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "OMA.W315Gap112.finiteSubtree82Guard": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        "compiler_returncode": 1,
+        "complete_target_proved": false,
+        "official_checker_run": false
+      },
+      "result_sha256": "59287307f2daaef22443dc1c428705bd1f8402fa1f2198a946c7a08cade898ce",
+      "log_sha256": "066e289768c77fe2d7f35f9b621bc77848d26f7be1ce4d62eb61f73d063dc53f"
+    }
+  },
+  "official_checker_modified": false,
+  "cbv_maxSteps_changed": false
+}

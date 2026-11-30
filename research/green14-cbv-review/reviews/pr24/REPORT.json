@@ -1,0 +1,114 @@
+{
+  "boundaries": {
+    "n0": "The antecedent 0<n is false, so the case is vacuous. interval_cases uses the positive lower bound and n<=200.",
+    "n1": "(x,y,z)=(0,1,2): 0+1+floor(4/7)=1.",
+    "n200": "(x,y,z)=(0,5,35): 0+25+floor(1225/7)=200.",
+    "n201_and_above": "Outside H1. H2 and the full conjecture remain unproved by this PR."
+  },
+  "division_semantics": "All operands are natural numbers. Python divmod and floor of an exact Fraction were independently compared for every z^2/7. All quotients satisfy 7*q <= z^2 < 7*(q+1). The 170 nonzero-remainder cases preserve a substantive floor, rather than asserting exact rational equality.",
+  "exact_target": "OMA.R_oeis_a338686_R1.H1",
+  "exhaustive_checks": {
+    "explicit_witnesses": 200,
+    "first": {
+      "exact_equation": true,
+      "floor_of_exact_fraction": 0,
+      "lhs": 1,
+      "n": 1,
+      "natural_quotient": 0,
+      "remainder": 4,
+      "x": 0,
+      "x_fifth_power": 0,
+      "y": 1,
+      "y_ge_1": true,
+      "y_squared": 1,
+      "z": 2,
+      "z_ge_2": true,
+      "z_squared": 4
+    },
+    "last": {
+      "exact_equation": true,
+      "floor_of_exact_fraction": 175,
+      "lhs": 200,
+      "n": 200,
+      "natural_quotient": 175,
+      "remainder": 0,
+      "x": 0,
+      "x_fifth_power": 0,
+      "y": 5,
+      "y_ge_1": true,
+      "y_squared": 25,
+      "z": 35,
+      "z_ge_2": true,
+      "z_squared": 1225
+    },
+    "lower_bounds_verified": true,
+    "maximum_coordinates": {
+      "x": 2,
+      "y": 14,
+      "z": 37
+    },
+    "nonzero_division_remainders": 170,
+    "range": [
+      1,
+      200
+    ],
+    "remainder_counts": {
+      "0": 30,
+      "1": 55,
+      "2": 61,
+      "4": 54
+    },
+    "verified_equations": 200
+  },
+  "head": "3e2801c242201774443efbffd8eb31c42dfcb235",
+  "merged_commit": "04ed0fa875d29820eba49c1a95f8ff835764b2af",
+  "merged_tree_equals_checked_tree": true,
+  "no_new_lean_run": true,
+  "no_remote_mutations_by_reviewer": true,
+  "official_verification": {
+    "actual_axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "artifact_id": 15350768913,
+    "errors": [],
+    "event": "pull_request",
+    "head": "3e2801c242201774443efbffd8eb31c42dfcb235",
+    "run": 46363522763,
+    "verdict": "accepted",
+    "verdict_json_bytes": 543,
+    "verdict_json_sha256": "49a0d3e6f7141f68512a3d80d9a99eb5e2449ef1f19d2336f90f5eaa3909a304",
+    "zip_bytes": 524,
+    "zip_sha256": "71c159eded69b788e06a7683e2339aea7a8ab78a64fb859df90f854a69609ef0"
+  },
+  "pr": 24,
+  "proof_structure": "The complete noncomment proof is one exact-target theorem, two scoped resource options, introductions, the definitionally equal bound hlow:1<=n from hpos:0<n, interval_cases n, and exactly 200 ordered explicit triples discharged by norm_num. No target definition, extra hypothesis or forbidden proof construct occurs.",
+  "reduction_and_statement_unchanged": true,
+  "repository": "tharunekam/open-math-agents",
+  "result": "pass",
+  "reviewer": "/root/audit_pr15",
+  "schema": "independent-pr24-arithmetic-source-review-v1",
+  "scope": "Every natural n with 1 <= n <= 200 has natural x,y,z with y>=1,z>=2 and x^5+y^2+floor(z^2/7)=n.",
+  "source_changed_files": [
+    "proofs/oeis-a338686.R1.H1.lean"
+  ],
+  "sources": {
+    "proof.lean": {
+      "bytes": 8295,
+      "git_blob_sha1": "28235733a303e2b2c1c92563b0fee613e6ce4416",
+      "sha256": "499b8cd61355648de1c2c0dca6cfd56294cecdba5aa6ba1481cf7655f0d9d613"
+    },
+    "reduction.lean": {
+      "bytes": 807,
+      "git_blob_sha1": "54a2796d66575e4f0744bc6e41a3844321eb8850",
+      "sha256": "8c3ebb65968fa81c5fad99fa708a818a618616e151f54aeb0b3b0bbcb59b556d"
+    },
+    "statement.lean": {
+      "bytes": 1143,
+      "git_blob_sha1": "218856d4087550b5615b4f3b034e5e771f9966cd",
+      "sha256": "12df7bdac8dfc80fda5a189f183374e51f99be079d8e67fa22ffbe7e0f9545aa"
+    }
+  },
+  "statement_placeholder": "The unchanged statement file has the catalogue's preexisting sorry. This proof uses H1, not that theorem body. The actual transitive axiom log has no sorryAx."
+}

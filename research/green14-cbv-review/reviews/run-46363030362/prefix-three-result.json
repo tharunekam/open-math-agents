@@ -1,0 +1,64 @@
+{
+  "axiom_reports": {
+    "OMA.Green14CbvReview.conditionalRegisteredTargetGuard": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OMA.W315Gap112.finiteSubtree82Guard": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OMA.green15_diagnostic": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "_private.Green14CbvPrefixThree.0.OMA.W315Gap112.timedSubtree82": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
+  },
+  "command": [
+    "/usr/bin/time",
+    "-v",
+    "-o",
+    "/mnt/oma/fc/cbv-review-output/prefix-three-resources.log",
+    "timeout",
+    "--signal=TERM",
+    "--kill-after=10s",
+    "300s",
+    "lake",
+    "env",
+    "lean",
+    "-j1",
+    "-DElab.async=false",
+    "-M10000",
+    "Green14CbvPrefixThree.lean"
+  ],
+  "compiler_returncode": 0,
+  "complete_target_proved": false,
+  "errors": [],
+  "limits": {
+    "address_space_limit": "not imposed: Lean thread reservations are not resident memory",
+    "kill_grace_seconds": 10,
+    "lean_memory_option_mb": 10000,
+    "timeout_seconds": 300
+  },
+  "log_sha256": "0ae95143d608621c593c063de24a43822d45f933af1d5484535c8e2c83c67537",
+  "official_checker_run": false,
+  "passed": true,
+  "resources_sha256": "9922d28558ac88aad78751f4e763d24812430f7b325da5b53794be5b51244022",
+  "runtime": {
+    "formal_conjectures_commit": "9097e2f90e66d2f6244209cb1c07f7120d17ec53",
+    "lean_commit": "819816b2e0a3bf405af45ae5c7af2491d8f5bee6",
+    "lean_toolchain": "leanprover/lean4:v4.33.1",
+    "lean_version": "Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)",
+    "mathlib_commit": "0df444a360eaa60ab8c11dca51a86af692955474"
+  },
+  "source_sha256": "cbfad987eba9e50f4cd7c2e22aa969f193f3fb9cb7fa4fd3ee02d72b92bf938a",
+  "variant": "prefix-three",
+  "wall_seconds": 33.581
+}

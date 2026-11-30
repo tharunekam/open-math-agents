@@ -1,0 +1,156 @@
+{
+  "aggregate_failure_correct": true,
+  "artifact": {
+    "bytes": 266515,
+    "digest_verified": true,
+    "id": 15351223495,
+    "sha256": "ede72c802192a5703eb6d7b9436d7129908c730733019068b773534f4d9d151b"
+  },
+  "clean_reports_observed": 6,
+  "complete_axiom_reports_observed": 8,
+  "complete_target_proved": false,
+  "head_commit": "b654605ad38f06a208a0e4e3b0e407e07d52e025",
+  "import_build_succeeded": true,
+  "job_id": 141662283513,
+  "no_new_parent_conjecture_claim": true,
+  "official_checker_run": false,
+  "prepared_provenance_matches_review": true,
+  "prior_optimized_baseline_comparison": {
+    "limitation": "Different hosted runs and one sample per candidate; a small RSS difference does not establish meaningful memory improvement.",
+    "performance_improvement_established": false,
+    "prefix_three_max_rss_kib": 9949528,
+    "prefix_three_resource_elapsed_seconds": 33.54,
+    "prior_max_rss_kib": 9957644,
+    "prior_probe_source_sha256": "229b66c3166b56e5b767acf7245fe1a695badfc949843c4f01652243bf029402",
+    "prior_run_id": 46358126333,
+    "prior_wall_seconds": 25.44
+  },
+  "reports_containing_sorryAx": 2,
+  "repository": "tharunekam/open-math-agents",
+  "review_verdict": "prefix_three_guarded_diagnostic_passes_prefix_four_depth_rejected",
+  "reviewed_at": "2026-11-30T06:07:18.624908+00:00",
+  "reviewer": "/root/repo_triage",
+  "run_conclusion": "failure",
+  "run_id": 46363030362,
+  "runtime": {
+    "formal_conjectures_commit": "9097e2f90e66d2f6244209cb1c07f7120d17ec53",
+    "lean_commit": "819816b2e0a3bf405af45ae5c7af2491d8f5bee6",
+    "lean_toolchain": "leanprover/lean4:v4.33.1",
+    "lean_version": "Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)",
+    "mathlib_commit": "0df444a360eaa60ab8c11dca51a86af692955474"
+  },
+  "schema_version": 1,
+  "scope": "Prefix-three is one successfully checked conditional target plus one finite subtree with explicit guards. The conditional target still requires 215 finite evidence fields. No full registered target or parent conjecture is proved.",
+  "variants": {
+    "prefix-four-depth": {
+      "actual_complete_reports": 4,
+      "compiler_errors": [
+        "Green14CbvPrefixFourDepth.lean:2972:10: error: (deterministic) timeout at `whnf`, maximum number of heartbeats (200000) has been reached",
+        "Green14CbvPrefixFourDepth.lean:2965:4: error: (deterministic) timeout at `\u00abtactic execution\u00bb`, maximum number of heartbeats (200000) has been reached",
+        "Green14CbvPrefixFourDepth.lean:2965:4: error: (deterministic) timeout at `whnf`, maximum number of heartbeats (200000) has been reached",
+        "Green14CbvPrefixFourDepth.lean:2944:90: error: (deterministic) timeout at `whnf`, maximum number of heartbeats (200000) has been reached",
+        "Green14CbvPrefixFourDepth.lean:2999:10: error(lean.unknownIdentifier): Unknown identifier `force112`"
+      ],
+      "compiler_exit_code": 1,
+      "full_target_proved": false,
+      "independent_guarded_diagnostic_pass": false,
+      "log_sha256": "066e289768c77fe2d7f35f9b621bc77848d26f7be1ce4d62eb61f73d063dc53f",
+      "max_rss_kib": 9959720,
+      "reports": {
+        "OMA.Green14CbvReview.conditionalRegisteredTargetGuard": {
+          "actual_text": "'OMA.Green14CbvReview.conditionalRegisteredTargetGuard' depends on axioms: [propext,\n sorryAx,\n Classical.choice,\n Quot.sound]",
+          "axioms": [
+            "propext",
+            "sorryAx",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "within_allowed_set": false
+        },
+        "OMA.W315Gap112.finiteSubtree82Guard": {
+          "actual_text": "'OMA.W315Gap112.finiteSubtree82Guard' depends on axioms: [propext, Classical.choice, Quot.sound]",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "within_allowed_set": true
+        },
+        "OMA.green15_diagnostic": {
+          "actual_text": "'OMA.green15_diagnostic' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]",
+          "axioms": [
+            "propext",
+            "sorryAx",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "within_allowed_set": false
+        },
+        "_private.Green14CbvPrefixFourDepth.0.OMA.W315Gap112.timedSubtree82": {
+          "actual_text": "'_private.Green14CbvPrefixFourDepth.0.OMA.W315Gap112.timedSubtree82' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "within_allowed_set": true
+        }
+      },
+      "resource_elapsed": "0:45.74",
+      "resource_log_sha256": "e5534c3e39d1e0ddae45fcc06e1f945db8e15005bd92a267f8105390329af828",
+      "source_sha256": "70b85bae55755a5964c9e8963adbbc84dad13ffc1e11015c6112c7d79b33bd5f",
+      "wall_seconds": 45.749
+    },
+    "prefix-three": {
+      "actual_complete_reports": 4,
+      "compiler_errors": [],
+      "compiler_exit_code": 0,
+      "full_target_proved": false,
+      "independent_guarded_diagnostic_pass": true,
+      "log_sha256": "0ae95143d608621c593c063de24a43822d45f933af1d5484535c8e2c83c67537",
+      "max_rss_kib": 9949528,
+      "reports": {
+        "OMA.Green14CbvReview.conditionalRegisteredTargetGuard": {
+          "actual_text": "'OMA.Green14CbvReview.conditionalRegisteredTargetGuard' depends on axioms: [propext, Classical.choice, Quot.sound]",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "within_allowed_set": true
+        },
+        "OMA.W315Gap112.finiteSubtree82Guard": {
+          "actual_text": "'OMA.W315Gap112.finiteSubtree82Guard' depends on axioms: [propext, Classical.choice, Quot.sound]",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "within_allowed_set": true
+        },
+        "OMA.green15_diagnostic": {
+          "actual_text": "'OMA.green15_diagnostic' depends on axioms: [propext, Classical.choice, Quot.sound]",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "within_allowed_set": true
+        },
+        "_private.Green14CbvPrefixThree.0.OMA.W315Gap112.timedSubtree82": {
+          "actual_text": "'_private.Green14CbvPrefixThree.0.OMA.W315Gap112.timedSubtree82' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "within_allowed_set": true
+        }
+      },
+      "resource_elapsed": "0:33.54",
+      "resource_log_sha256": "9922d28558ac88aad78751f4e763d24812430f7b325da5b53794be5b51244022",
+      "source_sha256": "cbfad987eba9e50f4cd7c2e22aa969f193f3fb9cb7fa4fd3ee02d72b92bf938a",
+      "wall_seconds": 33.581
+    }
+  }
+}

@@ -1,0 +1,645 @@
+{
+  "schema": "green14-independent-coordination-source-review-v1",
+  "reviewer": "/root/audit_pr15",
+  "observed_utc": "2026-11-30T06:03:15Z",
+  "repository": "tharunekam/open-math-agents",
+  "target": "Green14.W_3_15.R1.H1.R1.H2.R1.H2.R1.H1",
+  "canonical_lean_target": "OMA.R_Green14_W_3_15_R1_H1_R1_H2_R1_H2_R1.H1",
+  "verdict": "Successful one-cut modular pilot with 214 explicit remaining assumptions; complete owner-run modular certificate in progress; no official acceptance observed.",
+  "exact_scope": "For a Boolean coloring of Fin 217 having red 108 and 112, blue 109..111, no red length-3 AP and no blue length-15 AP, produce d in Fin 109 with d>0 and red sites 217-2*d and 217-d. This is the existing registered H1 leaf, not the whole Green14 problem.",
+  "ownership": {
+    "control_commit": "b175aa303b41cd18b21802301b22b3c85b5f7d28",
+    "control_blob": "a5e2587a22f3e39e622cacb91d41cff77f286cdb",
+    "revision": 274,
+    "control_url": "https://github.com/tharunekam/open-math-agents/blob/b175aa303b41cd18b21802301b22b3c85b5f7d28/research/math-fleet/CONTROL.json",
+    "w04": {
+      "generation": 4,
+      "run_id": "w04-manual-green15-b022b869-c1f5-48cf-bb69-ded0e607cb90",
+      "active_target": "Green14.W_3_15.R1.H1.R1.H2.R1.H2.R1.H1",
+      "heartbeat_utc": "2026-11-30T05:53:03Z",
+      "expires_utc": "2026-11-30T07:23:03Z",
+      "state_commit": "6829b2e6f487392594392d6abbf8a0ea6a61df12",
+      "state_blob": "c13a54888d72ed2efabaffcd37e4e89c002e8da2",
+      "state_updated_utc": "2026-11-30T05:18:39Z",
+      "note": "STATE lags current owned workflow; full assembly is actively owned."
+    },
+    "w05": {
+      "generation": 5,
+      "run_id": "w05-root-catalog-33b0382d-1c69-4d72-8db3-041ac0ef4e2d",
+      "active_target": "Erdos1052.erdos_1052.R1.H2.R1.H1.R1.H1.R1.H1.R1.H2.R3.H4.R1.H1.R1.H1.R1.H1.R1.H2",
+      "heartbeat_utc": "2026-11-30T05:50:36Z",
+      "expires_utc": "2026-11-30T07:20:36Z",
+      "state_commit": "0a6fafa59a6536857d0b38f36bd27d0d592d3624",
+      "state_blob": "46992be0bae8b4baf031b7c81ade5a9b3798c2e7",
+      "note": "Moved to its own Erdos target; Green14 work remains complementary handoff."
+    }
+  },
+  "pilot": {
+    "run_id": 46360528950,
+    "job_id": 141654442706,
+    "head": "cf6e3f21a82369208117061cfe3a7ad8d17f8131",
+    "conclusion": "success",
+    "url": "https://github.com/tharunekam/open-math-agents/actions/runs/46360528950",
+    "generator_sha256": "57506d755c5326b284cfdefc5b98df76d4eab142f58de0f4b6764fd7552586d2",
+    "full_generated_manifest_sha256": "2ae0a6a2f1c3faff9373d653b8ef078cb6508d5aedd63913979adcfc2e462f80",
+    "emitted_module_count": 218,
+    "emitted_source_bytes": 75726798,
+    "compiled_modules": [
+      "Common",
+      "Cut082",
+      "Pilot"
+    ],
+    "unconditional_cuts_checked": [
+      82
+    ],
+    "remaining_cut_hypotheses": 214,
+    "source_bytes_sha256": {
+      "Common": {
+        "bytes": 68035,
+        "sha256": "d08033552cfb28043ac8ad819e91b9d53e4701ad6b1504ad6c0d79d5fc8b3ae4",
+        "matches_actual_pilot_log": true
+      },
+      "Pilot": {
+        "bytes": 54804,
+        "sha256": "1b92c64a90fbc38888313ce236536ee525e7821c2bf957df524fb98b190db8ff",
+        "matches_actual_pilot_log": true
+      },
+      "Main": {
+        "bytes": 41128,
+        "sha256": "95ac2f58f70a52fc53d75413489bc6a47bf3464b6b3cb2c03467b2d251af1b61",
+        "matches_actual_pilot_log": true
+      },
+      "Cut082": {
+        "bytes": 37988,
+        "sha256": "5ad3ddb3a49e0278bbffc8141d83e353c8e570e992ff613973f476b5a053a2a7",
+        "independently_reconstructed": false
+      }
+    },
+    "actual_compile_exit": {
+      "Common": 0,
+      "Cut082": 0,
+      "Pilot": 0
+    },
+    "actual_wall_seconds": {
+      "Common": 7.18,
+      "Cut082": 10.62,
+      "Pilot": 5.22
+    },
+    "actual_peak_rss_kib": {
+      "Common": 7259808,
+      "Cut082": 7578456,
+      "Pilot": 7197708
+    },
+    "actual_root_guard_types": [
+      "OMA.Green15H1Cert.Cut082.verified : OMA.Green15H1Cert.Closed OMA.Green15H1Cert.cutState82",
+      "OMA.Green15H1Cert.Pilot.result : OMA.Green15H1Cert.Pilot.RemainingCuts → OMA.R_Green14_W_3_15_R1_H1_R1_H2_R1_H2_R1.H1"
+    ],
+    "actual_transitive_axiom_reports": {
+      "OMA.Green15H1Cert.replayAt_sound": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "OMA.Green15H1Cert.Cut082.verified": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "OMA.Green15H1Cert.Pilot.result": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    "artifact": {
+      "id": 15350014270,
+      "zip_bytes": 197469140,
+      "digest": "5b5db4cc5c3f85cb65df015ac64dacdc8efee33e68783e4877a5bc75826bb359",
+      "downloaded_by_this_review": false
+    },
+    "source_reconstruction": {
+      "method": "Independently reconstructed Common plus outer Pilot/Main source from pinned repaired source, direct checker fragment and DFS of original cut dependency graph; no native trace replay and no Lean run.",
+      "total_cut_ids": 215,
+      "split_nodes": 214,
+      "force_nodes": 2,
+      "all_outer_states": 431,
+      "pilot_unconditional_cuts": [
+        82
+      ],
+      "pilot_assumed_cuts": [
+        3,
+        5,
+        7,
+        9,
+        11,
+        12,
+        15,
+        17,
+        19,
+        21,
+        22,
+        25,
+        27,
+        29,
+        31,
+        32,
+        35,
+        37,
+        39,
+        41,
+        42,
+        45,
+        47,
+        49,
+        50,
+        52,
+        54,
+        56,
+        57,
+        62,
+        64,
+        66,
+        67,
+        70,
+        71,
+        73,
+        76,
+        78,
+        80,
+        84,
+        86,
+        88,
+        90,
+        93,
+        95,
+        96,
+        99,
+        100,
+        102,
+        104,
+        105,
+        108,
+        110,
+        112,
+        114,
+        115,
+        117,
+        120,
+        122,
+        123,
+        126,
+        127,
+        129,
+        132,
+        135,
+        137,
+        138,
+        140,
+        141,
+        143,
+        145,
+        146,
+        150,
+        152,
+        154,
+        156,
+        158,
+        159,
+        162,
+        164,
+        166,
+        167,
+        170,
+        172,
+        174,
+        175,
+        177,
+        180,
+        182,
+        184,
+        185,
+        188,
+        191,
+        193,
+        194,
+        195,
+        197,
+        199,
+        201,
+        202,
+        206,
+        208,
+        210,
+        212,
+        213,
+        216,
+        218,
+        220,
+        222,
+        224,
+        225,
+        228,
+        230,
+        232,
+        235,
+        236,
+        237,
+        241,
+        242,
+        244,
+        246,
+        248,
+        250,
+        251,
+        254,
+        256,
+        258,
+        260,
+        262,
+        263,
+        266,
+        268,
+        271,
+        273,
+        275,
+        277,
+        278,
+        281,
+        282,
+        284,
+        286,
+        287,
+        290,
+        292,
+        294,
+        295,
+        297,
+        299,
+        302,
+        304,
+        305,
+        309,
+        311,
+        312,
+        315,
+        317,
+        319,
+        320,
+        323,
+        325,
+        327,
+        329,
+        330,
+        332,
+        334,
+        337,
+        338,
+        339,
+        343,
+        345,
+        346,
+        349,
+        351,
+        352,
+        354,
+        357,
+        359,
+        360,
+        363,
+        364,
+        367,
+        369,
+        370,
+        373,
+        374,
+        376,
+        377,
+        381,
+        382,
+        384,
+        386,
+        388,
+        389,
+        392,
+        394,
+        396,
+        398,
+        400,
+        401,
+        404,
+        406,
+        408,
+        410,
+        412,
+        414,
+        415,
+        418,
+        420,
+        422,
+        423,
+        426,
+        428,
+        429,
+        430
+      ],
+      "main_direct_cut_references": 215,
+      "main_evidence_mentions": 0,
+      "common_has_finite_obstruction": false,
+      "sources": {
+        "Common": {
+          "bytes": 68035,
+          "sha256": "d08033552cfb28043ac8ad819e91b9d53e4701ad6b1504ad6c0d79d5fc8b3ae4",
+          "matches_actual_pilot_log": true
+        },
+        "Pilot": {
+          "bytes": 54804,
+          "sha256": "1b92c64a90fbc38888313ce236536ee525e7821c2bf957df524fb98b190db8ff",
+          "matches_actual_pilot_log": true
+        },
+        "Main": {
+          "bytes": 41128,
+          "sha256": "95ac2f58f70a52fc53d75413489bc6a47bf3464b6b3cb2c03467b2d251af1b61",
+          "matches_actual_pilot_log": true
+        }
+      }
+    },
+    "limitation": "Actual logs were read. Common, Pilot and Main hashes were independently reconstructed; no new Lean invocation. Generated Main was not compiled by this pilot. The 214 assumed cuts are proposition fields, not axioms, and remain real unproved premises at this stage."
+  },
+  "full_attempt": {
+    "run_id": 46362408453,
+    "head": "8afe98ba8bb11677423b6ebf3de8a5b2ab9ded1f",
+    "url": "https://github.com/tharunekam/open-math-agents/actions/runs/46362408453",
+    "observed_job_counts": {
+      "foundation_success": 1,
+      "batches_checking": 8,
+      "batches_queued": 8,
+      "batches_completed": 0
+    },
+    "run_level_status": "queued",
+    "note": "Run-level status lags active job metadata. No finished batch receipt or final result observed.",
+    "jobs": [
+      {
+        "id": 141660302751,
+        "name": "foundation",
+        "status": "completed",
+        "conclusion": "success",
+        "active_step": null
+      },
+      {
+        "id": 141661080398,
+        "name": "verify (11, 11)",
+        "status": "queued",
+        "conclusion": null,
+        "active_step": null
+      },
+      {
+        "id": 141661080423,
+        "name": "verify (10, 10)",
+        "status": "queued",
+        "conclusion": null,
+        "active_step": null
+      },
+      {
+        "id": 141661080434,
+        "name": "verify (4, 04)",
+        "status": "in_progress",
+        "conclusion": null,
+        "active_step": "Kernel-check every terminal assigned to this batch"
+      },
+      {
+        "id": 141661080438,
+        "name": "verify (1, 01)",
+        "status": "in_progress",
+        "conclusion": null,
+        "active_step": "Kernel-check every terminal assigned to this batch"
+      },
+      {
+        "id": 141661080445,
+        "name": "verify (3, 03)",
+        "status": "in_progress",
+        "conclusion": null,
+        "active_step": "Kernel-check every terminal assigned to this batch"
+      },
+      {
+        "id": 141661080451,
+        "name": "verify (7, 07)",
+        "status": "in_progress",
+        "conclusion": null,
+        "active_step": "Kernel-check every terminal assigned to this batch"
+      },
+      {
+        "id": 141661080452,
+        "name": "verify (6, 06)",
+        "status": "in_progress",
+        "conclusion": null,
+        "active_step": "Kernel-check every terminal assigned to this batch"
+      },
+      {
+        "id": 141661080464,
+        "name": "verify (2, 02)",
+        "status": "in_progress",
+        "conclusion": null,
+        "active_step": "Kernel-check every terminal assigned to this batch"
+      },
+      {
+        "id": 141661080470,
+        "name": "verify (0, 00)",
+        "status": "in_progress",
+        "conclusion": null,
+        "active_step": "Kernel-check every terminal assigned to this batch"
+      },
+      {
+        "id": 141661080488,
+        "name": "verify (9, 09)",
+        "status": "queued",
+        "conclusion": null,
+        "active_step": null
+      },
+      {
+        "id": 141661080493,
+        "name": "verify (8, 08)",
+        "status": "queued",
+        "conclusion": null,
+        "active_step": null
+      },
+      {
+        "id": 141661080517,
+        "name": "verify (14, 14)",
+        "status": "queued",
+        "conclusion": null,
+        "active_step": null
+      },
+      {
+        "id": 141661080543,
+        "name": "verify (15, 15)",
+        "status": "queued",
+        "conclusion": null,
+        "active_step": null
+      },
+      {
+        "id": 141661080549,
+        "name": "verify (5, 05)",
+        "status": "in_progress",
+        "conclusion": null,
+        "active_step": "Kernel-check every terminal assigned to this batch"
+      },
+      {
+        "id": 141661080611,
+        "name": "verify (13, 13)",
+        "status": "queued",
+        "conclusion": null,
+        "active_step": null
+      },
+      {
+        "id": 141661080623,
+        "name": "verify (12, 12)",
+        "status": "queued",
+        "conclusion": null,
+        "active_step": null
+      }
+    ],
+    "resource_design": {
+      "batch_count": 16,
+      "max_parallel": 8,
+      "per_lean_invocation_timeout_seconds": 1800,
+      "lean_flags": [
+        "-j1",
+        "-DElab.async=false",
+        "-M10000"
+      ],
+      "configured_lean_memory_megabytes": 10000,
+      "batch_job_timeout_minutes": 60,
+      "foundation_job_timeout_minutes": 20,
+      "assembly_job_timeout_minutes": 20,
+      "external_rss_kill_limit_seen": false
+    },
+    "source_and_object_binding": [
+      "Pinned full manifest validates all 218 regular source files and exact namespace/target; 16 nonempty batches partition precisely 215 distinct cut IDs.",
+      "Foundation rebuilds Common from pinned source and clears generated object namespace; it does not trust pilot .olean files. Root-qualified endpoint and soundness axiom reports are required at compilation and fresh import.",
+      "Foundation installation checks same current run/head/helper/runner/manifest, exact source and guard bytes, compiler logs and Common object fingerprints.",
+      "Each cut is freshly compiled with its root-qualified Closed cutStateN type guard and transitive axiom report, and exports hashed compiled objects and source/log receipts.",
+      "Assembly requires all 16 exact receipts, per-cut source/guard/object/log hashes, current run provenance, allowed axioms and exact coverage. It builds Main then a separate root-qualified import guard for OMA.solution.",
+      "Successful result.json is explicitly marked kernel_verified_H1=true and official_acceptance=false."
+    ],
+    "required_final_guard": "import Green15H1.Main\\n#check (_root_.OMA.solution : _root_.OMA.R_Green14_W_3_15_R1_H1_R1_H2_R1_H2_R1.H1)\\n#print axioms _root_.OMA.solution",
+    "independent_actual_full_axiom_log_read": false,
+    "all_215_checked": false
+  },
+  "publication": {
+    "official_checker_blob": "0863c4994bab16c572c45e96c10ce850144e9a47",
+    "official_linter_blob": "914bb07844255fbc60d56444be5cb9542ddf0823",
+    "unchanged_original_one_file_proof_blob": "ebea32ba950d155e4f74a3e5113e8d3d939b824e",
+    "unchanged_original_one_file_proof_sha256": "a1c993a940d28b5bf7618d2ba599607e9d26a9bd2ff3e38eeb8965ca6b61ef89",
+    "distinction": "Linting the unchanged original proof at job setup does not lint or accept the generated modular Main certificate.",
+    "constraints": [
+      "Proof first import must be exact canonical OMAReductions module; only Mathlib imports may follow. Main imports Green15H1.Common plus 215 generated cut modules and prints axioms, so it is not a legal ordinary proof file as generated.",
+      "Official check.sh prepares only reductions and statements, builds the canonical import, then compiles a single submission under 1800 seconds with a root-qualified exact-type guard and axiom audit.",
+      "An ordinary reduction must contain 2..4 H definitions, each at most 2000 characters, and no other def/abbrev/structure/inductive/class/instance. Its hypotheses cannot alias the target, another H or main. Merely relocating the generated Common/cut library into a reduction is not a conforming publication route.",
+      "A portable one-file proof or genuinely small semantic reduction would need separate unchanged official verification. No permission to weaken checker gates is inferred."
+    ],
+    "pr3": {
+      "base": "proof-validation/base-1802130f1dd8-0c881b18c478",
+      "head": "56f9ecb03a771e05ab00605a881f604ddc0e4874",
+      "scope": "validation-only; not a main-bound publication PR"
+    },
+    "main_bound_green14_pr_seen": false
+  },
+  "complementary_results": {
+    "w05_fixed_unit_lrat": {
+      "source_sha256": "52ef0b17bc0bcba4efc7a1f1189170c17ed38096fc1bd9b9c69bfd26c10281c9",
+      "source_bytes": 3046,
+      "reported_local_exit": 0,
+      "reported_seconds": 2.017,
+      "actual_log_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "scope": "Two opposite unit clauses and one addEmpty LRAT step; multi-literal input normalization and real cut82/full LRAT are unverified.",
+      "review_url": "https://github.com/tharunekam/open-math-agents/blob/0a6fafa59a6536857d0b38f36bd27d0d592d3624/research/math-fleet/workers/w05/reviews/20261130T0406Z/green14-gap112/sat/HOSTED-SMOKE-REVIEW.json"
+    },
+    "w05_std_cnf_bridge": {
+      "source_sha256": "cb2ff4569d96ac32478fb3689ed6b32856c23753e5a0a6b90d51cef49f764164",
+      "scope": "Generic conditional closedOfStdCnfUnsat and synthetic smoke; actual cut82 unsat premise is unproved by this route.",
+      "review_url": "https://github.com/tharunekam/open-math-agents/blob/0a6fafa59a6536857d0b38f36bd27d0d592d3624/research/math-fleet/workers/w05/reviews/20261130T0406Z/green14-gap112/sat/TYPED_SOURCE_CNF_INDEPENDENT_REVIEW.json"
+    }
+  },
+  "next_independent_review_obligation": "Read the completed owner run's small result/receipts/actual guard logs, authenticate 215-cut coverage and transitive axioms, then separately inspect any new main-bound portable proof and official verdict. Full assembly development/execution remains owned by w04.",
+  "sources": [
+    {
+      "key": "modular_generator",
+      "commit": "cf6e3f21a82369208117061cfe3a7ad8d17f8131",
+      "path": "research/math-fleet/workers/w04/diagnostics/modular_generate.py",
+      "blob": "68af0951ffd78ef4a8be424761af90b589181060",
+      "url": "https://github.com/tharunekam/open-math-agents/blob/cf6e3f21a82369208117061cfe3a7ad8d17f8131/research/math-fleet/workers/w04/diagnostics/modular_generate.py"
+    },
+    {
+      "key": "direct_pilot_source",
+      "commit": "cf6e3f21a82369208117061cfe3a7ad8d17f8131",
+      "path": "research/math-fleet/workers/w04/diagnostics/Green15DirectCut82Standalone.lean",
+      "blob": "96edb3ec95a4ed984ffb256c8a2b4e45fbef5eb5",
+      "url": "https://github.com/tharunekam/open-math-agents/blob/cf6e3f21a82369208117061cfe3a7ad8d17f8131/research/math-fleet/workers/w04/diagnostics/Green15DirectCut82Standalone.lean"
+    },
+    {
+      "key": "abstract_pilot_generator",
+      "commit": "cf6e3f21a82369208117061cfe3a7ad8d17f8131",
+      "path": "research/math-fleet/workers/w04/diagnostics/abstract_checker.py",
+      "blob": "279f313d7767dd25a48e7969924e6a0a8d713f34",
+      "url": "https://github.com/tharunekam/open-math-agents/blob/cf6e3f21a82369208117061cfe3a7ad8d17f8131/research/math-fleet/workers/w04/diagnostics/abstract_checker.py"
+    },
+    {
+      "key": "exact_pilot_reduction",
+      "commit": "cf6e3f21a82369208117061cfe3a7ad8d17f8131",
+      "path": "reductions/Green14.W_3_15.R1.H1.R1.H2.R1.H2.R1.lean",
+      "blob": "3c13ae02855a990d0a05c3d0dac4b8d1aaae58c6",
+      "url": "https://github.com/tharunekam/open-math-agents/blob/cf6e3f21a82369208117061cfe3a7ad8d17f8131/reductions/Green14.W_3_15.R1.H1.R1.H2.R1.H2.R1.lean"
+    },
+    {
+      "key": "pilot_workflow_source",
+      "commit": "cf6e3f21a82369208117061cfe3a7ad8d17f8131",
+      "path": ".github/workflows/w04-green14-diagnostic.yml",
+      "blob": "918ea6e5fbf4e8c26381f5b7ec3501ce61056beb",
+      "url": "https://github.com/tharunekam/open-math-agents/blob/cf6e3f21a82369208117061cfe3a7ad8d17f8131/.github/workflows/w04-green14-diagnostic.yml"
+    },
+    {
+      "key": "full_workflow_source",
+      "commit": "8afe98ba8bb11677423b6ebf3de8a5b2ab9ded1f",
+      "path": ".github/workflows/w04-green14-diagnostic.yml",
+      "blob": "94bf85cc2155ea7e8bf6847c4a091ffda5426b33",
+      "url": "https://github.com/tharunekam/open-math-agents/blob/8afe98ba8bb11677423b6ebf3de8a5b2ab9ded1f/.github/workflows/w04-green14-diagnostic.yml"
+    },
+    {
+      "key": "batch_runner",
+      "commit": "8afe98ba8bb11677423b6ebf3de8a5b2ab9ded1f",
+      "path": "research/math-fleet/workers/w04/diagnostics/run_kernel_batch.py",
+      "blob": "6b18a44778b6af2ad06d99d59cd39a8a322c7e54",
+      "url": "https://github.com/tharunekam/open-math-agents/blob/8afe98ba8bb11677423b6ebf3de8a5b2ab9ded1f/research/math-fleet/workers/w04/diagnostics/run_kernel_batch.py"
+    },
+    {
+      "key": "foundation_source",
+      "commit": "8afe98ba8bb11677423b6ebf3de8a5b2ab9ded1f",
+      "path": "research/math-fleet/workers/w04/diagnostics/foundation.py",
+      "blob": "a28d00af94ea79891c07d6cc8473f3bfa136c94a",
+      "url": "https://github.com/tharunekam/open-math-agents/blob/8afe98ba8bb11677423b6ebf3de8a5b2ab9ded1f/research/math-fleet/workers/w04/diagnostics/foundation.py"
+    },
+    {
+      "key": "official_checker",
+      "commit": "8afe98ba8bb11677423b6ebf3de8a5b2ab9ded1f",
+      "path": "tools/check.sh",
+      "blob": "0863c4994bab16c572c45e96c10ce850144e9a47",
+      "url": "https://github.com/tharunekam/open-math-agents/blob/8afe98ba8bb11677423b6ebf3de8a5b2ab9ded1f/tools/check.sh"
+    },
+    {
+      "key": "official_linter",
+      "commit": "8afe98ba8bb11677423b6ebf3de8a5b2ab9ded1f",
+      "path": "tools/lint.py",
+      "blob": "914bb07844255fbc60d56444be5cb9542ddf0823",
+      "url": "https://github.com/tharunekam/open-math-agents/blob/8afe98ba8bb11677423b6ebf3de8a5b2ab9ded1f/tools/lint.py"
+    }
+  ],
+  "no_remote_mutations": true,
+  "no_leases_claimed": true,
+  "no_new_lean_run": true,
+  "no_large_artifacts_downloaded": true
+}
+

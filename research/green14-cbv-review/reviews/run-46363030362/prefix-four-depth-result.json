@@ -1,0 +1,71 @@
+{
+  "axiom_reports": {
+    "OMA.Green14CbvReview.conditionalRegisteredTargetGuard": [
+      "propext",
+      "sorryAx",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OMA.W315Gap112.finiteSubtree82Guard": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OMA.green15_diagnostic": [
+      "propext",
+      "sorryAx",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "_private.Green14CbvPrefixFourDepth.0.OMA.W315Gap112.timedSubtree82": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
+  },
+  "command": [
+    "/usr/bin/time",
+    "-v",
+    "-o",
+    "/mnt/oma/fc/cbv-review-output/prefix-four-depth-resources.log",
+    "timeout",
+    "--signal=TERM",
+    "--kill-after=10s",
+    "300s",
+    "lake",
+    "env",
+    "lean",
+    "-j1",
+    "-DElab.async=false",
+    "-M10000",
+    "Green14CbvPrefixFourDepth.lean"
+  ],
+  "compiler_returncode": 1,
+  "complete_target_proved": false,
+  "errors": [
+    "compiler process exit was 1",
+    "compiler error or sorryAx present",
+    "unapproved axioms for OMA.green15_diagnostic: ['propext', 'sorryAx', 'Classical.choice', 'Quot.sound']",
+    "unapproved axioms for OMA.Green14CbvReview.conditionalRegisteredTargetGuard: ['propext', 'sorryAx', 'Classical.choice', 'Quot.sound']"
+  ],
+  "limits": {
+    "address_space_limit": "not imposed: Lean thread reservations are not resident memory",
+    "kill_grace_seconds": 10,
+    "lean_memory_option_mb": 10000,
+    "timeout_seconds": 300
+  },
+  "log_sha256": "066e289768c77fe2d7f35f9b621bc77848d26f7be1ce4d62eb61f73d063dc53f",
+  "official_checker_run": false,
+  "passed": false,
+  "resources_sha256": "e5534c3e39d1e0ddae45fcc06e1f945db8e15005bd92a267f8105390329af828",
+  "runtime": {
+    "formal_conjectures_commit": "9097e2f90e66d2f6244209cb1c07f7120d17ec53",
+    "lean_commit": "819816b2e0a3bf405af45ae5c7af2491d8f5bee6",
+    "lean_toolchain": "leanprover/lean4:v4.33.1",
+    "lean_version": "Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)",
+    "mathlib_commit": "0df444a360eaa60ab8c11dca51a86af692955474"
+  },
+  "source_sha256": "70b85bae55755a5964c9e8963adbbc84dad13ffc1e11015c6112c7d79b33bd5f",
+  "variant": "prefix-four-depth",
+  "wall_seconds": 45.749
+}
