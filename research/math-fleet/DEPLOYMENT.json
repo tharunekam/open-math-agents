@@ -1,11 +1,11 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-11-30T01:11:11.532Z",
-  "status": "active_ten_owner_fleet_with_25_job_roadmap_and_verified_handoffs",
+  "updated_at": "2026-11-30T01:37:54.670Z",
+  "status": "active_ten_owner_fleet_with_observed_hosted_lean_verification",
   "requested_workers": 10,
   "configured_workers": 10,
   "scheduled_workers": 10,
-  "observed_running_workers": 0,
+  "observed_running_workers": null,
   "web_session_launch": "blocked_by_browser_host_security_policy",
   "browser_policy_note": "ChatGPT navigation was denied; no alternative browser path was attempted. Manual session prompts are provided.",
   "unrelated_active_automations_preserved": 4,
@@ -31,7 +31,7 @@
       "branch": "research/math-fleet/w02",
       "timer_status": "enabled",
       "timer_title": "Math 02 Graphs",
-      "next_scheduled_run": "2026-11-29T18:51:00-06:00",
+      "next_scheduled_run": "2026-11-29T19:51:00-06:00",
       "immediate_run_status": "not_requested",
       "web_session_status": "manual_launch_required",
       "observed_run_status": "completed",
@@ -46,7 +46,7 @@
       "branch": "research/math-fleet/w03",
       "timer_status": "enabled",
       "timer_title": "Math 03 Groups",
-      "next_scheduled_run": "2026-11-29T18:57:00-06:00",
+      "next_scheduled_run": "2026-11-29T19:57:00-06:00",
       "immediate_run_status": "not_requested",
       "web_session_status": "manual_launch_required",
       "observed_run_status": "completed",
@@ -61,7 +61,7 @@
       "branch": "research/math-fleet/w04",
       "timer_status": "enabled",
       "timer_title": "Math 04 Enumeration",
-      "next_scheduled_run": "2026-11-29T19:03:00-06:00",
+      "next_scheduled_run": "2026-11-29T20:03:00-06:00",
       "immediate_run_status": "not_requested",
       "web_session_status": "manual_launch_required",
       "observed_run_status": "completed",
@@ -76,7 +76,7 @@
       "branch": "research/math-fleet/w05",
       "timer_status": "enabled",
       "timer_title": "Math 05 Geometry",
-      "next_scheduled_run": "2026-11-29T19:09:00-06:00",
+      "next_scheduled_run": "2026-11-29T20:09:00-06:00",
       "immediate_run_status": "not_requested",
       "web_session_status": "manual_launch_required",
       "observed_run_status": "completed",
@@ -91,7 +91,7 @@
       "branch": "research/math-fleet/w06",
       "timer_status": "enabled",
       "timer_title": "Math 06 Divisibility",
-      "next_scheduled_run": "2026-11-29T19:15:00-06:00",
+      "next_scheduled_run": "2026-11-29T20:15:00-06:00",
       "immediate_run_status": "not_requested",
       "web_session_status": "manual_launch_required",
       "observed_run_status": "completed",
@@ -174,7 +174,7 @@
   "all_worker_branches_created": true,
   "observed_completed_workers": 10,
   "observed_first_runs": 10,
-  "observation_note": "Ten latest recorded scheduler runs were completed at the timestamp above; this does not establish current manual-session liveness. All statuses are observations, not uptime guarantees.",
+  "observation_note": "Ten earlier recorded scheduler runs completed at last_scheduler_run_status_observed_at. The later configuration audit confirms all ten enabled prompts/schedules, not current manual-session liveness or continuous execution.",
   "known_execution_gaps": [
     {
       "workers": [
@@ -189,7 +189,7 @@
         "w09",
         "w10"
       ],
-      "issue": "Recorded scheduled runs report no executable Lean; inherited environment details and saved model are unavailable. Inspect capability in each run."
+      "issue": "At the last recorded run-content inspection, scheduled workers reported no executable Lean/coordinator; inherited environment details and saved model were unavailable. The hosted Lean verifier now has an observed accepted run, but each future worker must inspect its own capabilities and obey the existing lease protocol. Automatic scheduled-to-verifier dispatch is not yet observed."
     },
     {
       "workers": [
@@ -200,7 +200,7 @@
         "w08",
         "w10"
       ],
-      "issue": "Recorded runs encountered GitHub HTTP429. Hourly wake-ups are staggered; reuse immutable evidence and respect backoff."
+      "issue": "Earlier runs encountered GitHub HTTP429. Hourly wake-ups are staggered; respect backoff and reuse immutable Git-data evidence. An unavailable/rate-limited read is not evidence of absence."
     },
     {
       "issue": "Root runtime has about640MB free. Reuse one pinned compiler/dependency installation and runtime.lock."
@@ -218,15 +218,12 @@
   ],
   "new_accepted_math_proofs_confirmed": 0,
   "live_control_observation": {
-    "revision": 7,
+    "observed_at": "2026-11-30T01:37:54.670Z",
+    "revision": 46,
     "ready": true,
-    "active_worker_leases": [
-      "w01",
-      "w06",
-      "w07",
-      "w08"
-    ],
-    "control_updated_at": "2026-11-29T22:54:12.973537Z"
+    "recorded_unexpired_worker_leases": [],
+    "w10_review_run_released": true,
+    "note": "Lease records are coordination state, not proof of a currently executing process. Other workers were not released or modified."
   },
   "last_scheduler_run_status_observed_at": "2026-11-30T00:45:23Z",
   "prompt_policy": {
@@ -240,11 +237,12 @@
     "preserved_worker_specific_latest_prompts": true
   },
   "verification_handoff": {
-    "completed_at": "2026-11-30T01:01:50.435Z",
+    "completed_at": "2026-11-30T01:37:54.670Z",
     "review_branch": "research/math-fleet/w10",
     "review_commits": [
       "cd735c3477186f9e0d2d985dab499663dc93c049",
-      "281dbeb2099a3c1db8b582b20607402a065d7d05"
+      "281dbeb2099a3c1db8b582b20607402a065d7d05",
+      "bb3fa192430a40b6051f0614d9b061c81cb77c60"
     ],
     "hilbert_h2": "research/math-fleet/workers/w10/reviews/20261130/hilbert-h2/INDEX.json",
     "continuations": "research/math-fleet/workers/w10/reviews/20261130/continuations/INDEX.json",
@@ -254,7 +252,10 @@
     "new_submissions": 0,
     "new_upstream_merges_observed": 0,
     "new_catalog_obligations_closed": 0,
-    "no_full_Hilbert5_or_Green65_or_A398769_claim": true
+    "no_full_Hilbert5_or_Green65_or_A398769_claim": true,
+    "final_index": "research/math-fleet/workers/w10/reviews/20261130/final/INDEX.json",
+    "mathematical_audit": "research/math-fleet/workers/w10/reviews/20261130/final/FINAL_MATH_AUDIT.json",
+    "hosted_verifier_report": "research/math-fleet/workers/w10/reviews/20261130/hosted/RESULT.json"
   },
   "requested_scale": {
     "canonical_owner_count": 10,
@@ -296,9 +297,9 @@
     "stop_date": null
   },
   "verifier_pipeline": {
-    "status": "deployed_awaiting_observed_hosted_result",
+    "status": "observed_accepted_for_initial_exact_request",
     "deployed": true,
-    "observed_successful_run": false,
+    "observed_successful_run": true,
     "branch": "research/math-fleet/w10",
     "commit": "2243058c75542b326cfd67bf33b2a43f4f15e32c",
     "workflow": ".github/workflows/math-fleet-verify.yml",
@@ -307,6 +308,52 @@
     "concurrency_running": 1,
     "concurrency_pending_limit": 100,
     "job_timeout_minutes": 95,
-    "offline_independent_tests_passed": 12
+    "offline_independent_tests_passed": 12,
+    "implementation_commit": "2243058c75542b326cfd67bf33b2a43f4f15e32c",
+    "evidence_checkpoint_commit": "bb3fa192430a40b6051f0614d9b061c81cb77c60",
+    "run_url": "https://github.com/tharunekam/open-math-agents/actions/runs/46333145256",
+    "job_url": "https://github.com/tharunekam/open-math-agents/actions/runs/46333145256/job/141567348279",
+    "run_attempt": 1,
+    "completed_at": "2026-11-30T01:17:11Z",
+    "official_checker_verdict": "accepted",
+    "checker_exit_code": 0,
+    "proof_exit_code": 0,
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "source_proof_sha256": "92402afbb3df0f1a50a28b4c7b4722c73e0e85e556d92efd7c54a6eb4c9b3c0e",
+    "compiled_submission_sha256": "1596a9b81183cbde2ed53edc9de1d6b9852102aa80b8ee326efcd3ff38feef65",
+    "verification_key": "0b742c48147a347875e6c2587d352b8c784298ecd1f54000c19544b0d73b86e6",
+    "artifact_id": 15339136682,
+    "artifact_sha256": "5cda7c6ca8b81004fe872c1a8b3b795197bc90130fa7dd300a828809e6d80267",
+    "artifact_checksums_verified": 22,
+    "evidence_report": "research/math-fleet/workers/w10/reviews/20261130/hosted/RESULT.json",
+    "evidence_archive": "research/math-fleet/workers/w10/reviews/20261130/hosted/math-fleet-evidence-2243058.zip",
+    "independent_review_packet": "research/math-fleet/workers/w10/reviews/20261130/verifier/PACKET_MANIFEST.json",
+    "operating_handoff": "research/math-fleet/docs/VERIFIER_HANDOFF.md",
+    "new_catalog_obligations_closed": 0,
+    "upstream_acceptance_observed": false,
+    "future_request_success_guaranteed": false
+  },
+  "last_scheduler_configuration_observed_at": "2026-11-30T01:25:58.874Z",
+  "scheduler_configuration_evidence": "research/math-fleet/roadmaps/20261130/FINAL_SCHEDULER_OBSERVATION.json",
+  "manual_sessions": {
+    "user_reports_launching": true,
+    "liveness_independently_observed": false,
+    "ownership_contract": "existing ten identities shared with their timers"
+  },
+  "continuation": {
+    "owner_map_unchanged": true,
+    "canonical_owner_count": 10,
+    "internal_concurrency_limit_including_root": 4,
+    "roadmap_jobs": 25,
+    "completed_roadmap_jobs": 4,
+    "remaining_advisory_jobs": 21,
+    "no_new_timers_added": true,
+    "all_ten_prompts_revision_3_confirmed": true,
+    "model_selection_verified": false,
+    "next_action": "Owners resolve concrete missing inputs/eligibility, finish complete exact obligations, and send new pinned candidates to the existing w10 verifier owner. Reuse completed evidence and do not rerun deployment validation. Follow upstream CI and merge separately."
   }
 }
