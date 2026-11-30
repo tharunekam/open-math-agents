@@ -11,14 +11,6 @@
   },
   "events": [
     {
-      "at": "2026-11-30T02:26:06.164777Z",
-      "op": "acquire",
-      "revision": 50,
-      "run_id": "w06-review-221cf78b-b4dc-4810-8f88-155ef6185a83",
-      "target": null,
-      "worker": "w06"
-    },
-    {
       "at": "2026-11-30T02:27:00.995445Z",
       "op": "finish",
       "revision": 51,
@@ -809,9 +801,17 @@
       "run_id": "w08-continue-solve-e6371607-9797-40fa-9bd8-c73fe52e2b8c",
       "target": "Erdos850.erdos_850.R1.H1",
       "worker": "w08"
+    },
+    {
+      "at": "2026-11-30T04:33:01.732297Z",
+      "op": "take",
+      "revision": 150,
+      "run_id": "w08-continue-solve-e6371607-9797-40fa-9bd8-c73fe52e2b8c",
+      "target": "VizingConjecture.vizing_conjecture.R2.H1",
+      "worker": "w08"
     }
   ],
-  "revision": 149,
+  "revision": 150,
   "schema_version": 1,
   "targets": {
     "Erdos1013.erdos_1013.parts.ii.R2.H1": {
@@ -1165,6 +1165,21 @@
         "updated_at": "2026-11-30T04:12:25Z"
       }
     },
+    "VizingConjecture.vizing_conjecture.R2.H1": {
+      "generation": 1,
+      "lease": {
+        "expires_at": "2026-11-30T06:03:01.732297Z",
+        "heartbeat_at": "2026-11-30T04:33:01.732297Z",
+        "run_id": "w08-continue-solve-e6371607-9797-40fa-9bd8-c73fe52e2b8c",
+        "started_at": "2026-11-30T04:22:24.484345Z",
+        "target": "VizingConjecture.vizing_conjecture.R2.H1",
+        "target_generation": 1,
+        "worker": "w08",
+        "worker_generation": 3
+      },
+      "publish_intent": null,
+      "record": null
+    },
     "oeis-a060035.R1.H1": {
       "generation": 1,
       "lease": null,
@@ -1476,7 +1491,7 @@
       }
     }
   },
-  "updated_at": "2026-11-30T04:32:52.765553Z",
+  "updated_at": "2026-11-30T04:33:01.732297Z",
   "upstream_repository": "lefttosolve2/open-math-agents",
   "workers": {
     "w01": {
@@ -1559,11 +1574,11 @@
     "w08": {
       "generation": 3,
       "lease": {
-        "expires_at": "2026-11-30T06:01:16.049759Z",
-        "heartbeat_at": "2026-11-30T04:31:16.049759Z",
+        "expires_at": "2026-11-30T06:03:01.732297Z",
+        "heartbeat_at": "2026-11-30T04:33:01.732297Z",
         "run_id": "w08-continue-solve-e6371607-9797-40fa-9bd8-c73fe52e2b8c",
         "started_at": "2026-11-30T04:22:24.484345Z",
-        "target": null,
+        "target": "VizingConjecture.vizing_conjecture.R2.H1",
         "worker_generation": 3
       }
     },
