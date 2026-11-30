@@ -14,14 +14,6 @@
   },
   "events": [
     {
-      "at": "2026-11-30T09:21:04Z",
-      "op": "heartbeat",
-      "revision": 493,
-      "run_id": "w05-root-catalog-33b0382d-1c69-4d72-8db3-041ac0ef4e2d",
-      "target": "Erdos1052.erdos_1052.R1.H2.R1.H1.R1.H1.R1.H1.R1.H2.R3.H4.R1.H1.R1.H1.R1.H1.R1.H2",
-      "worker": "w05"
-    },
-    {
       "at": "2026-11-30T09:26:17.912000Z",
       "op": "heartbeat",
       "revision": 494,
@@ -812,9 +804,17 @@
       "run_id": "w08-controller-graph-continuation-20261130T0851Z",
       "target": "oeis-a275656.R1.H1",
       "worker": "w08"
+    },
+    {
+      "at": "2026-11-30T12:02:52.825301Z",
+      "op": "release_target",
+      "revision": 593,
+      "run_id": "w08-controller-graph-continuation-20261130T0851Z",
+      "target": "oeis-a275656.R1.H1",
+      "worker": "w08"
     }
   ],
-  "revision": 592,
+  "revision": 593,
   "schema_version": 1,
   "targets": {
     "Erdos1013.erdos_1013.parts.ii.R2.H1": {
@@ -2351,16 +2351,7 @@
     },
     "oeis-a275656.R1.H1": {
       "generation": 1,
-      "lease": {
-        "expires_at": "2026-11-30T13:20:07.268262Z",
-        "heartbeat_at": "2026-11-30T11:50:07.268262Z",
-        "run_id": "w08-controller-graph-continuation-20261130T0851Z",
-        "started_at": "2026-11-30T08:52:56.132286Z",
-        "target": "oeis-a275656.R1.H1",
-        "target_generation": 1,
-        "worker": "w08",
-        "worker_generation": 5
-      },
+      "lease": null,
       "publish_intent": null,
       "record": {
         "evidence": {
@@ -3758,7 +3749,7 @@
       }
     }
   },
-  "updated_at": "2026-11-30T12:02:17.114794Z",
+  "updated_at": "2026-11-30T12:02:52.825301Z",
   "upstream_repository": "tharunekam/open-math-agents",
   "workers": {
     "w01": {
@@ -3838,7 +3829,7 @@
         "heartbeat_at": "2026-11-30T11:50:07.268262Z",
         "run_id": "w08-controller-graph-continuation-20261130T0851Z",
         "started_at": "2026-11-30T08:52:56.132286Z",
-        "target": "oeis-a275656.R1.H1",
+        "target": null,
         "worker_generation": 5
       }
     },
