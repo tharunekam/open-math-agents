@@ -11,14 +11,6 @@
   },
   "events": [
     {
-      "at": "2026-11-30T05:53:10Z",
-      "op": "record",
-      "revision": 269,
-      "run_id": "w01-exact-finite-20261130T0520Z",
-      "target": "oeis-a108069.R1.H1",
-      "worker": "w01"
-    },
-    {
       "at": "2026-11-30T05:53:26Z",
       "op": "heartbeat",
       "revision": 270,
@@ -809,9 +801,17 @@
       "run_id": "w04-manual-green15-b022b869-c1f5-48cf-bb69-ded0e607cb90",
       "target": "Green14.W_3_15.R1.H1.R1.H2.R1.H2.R1.H1",
       "worker": "w04"
+    },
+    {
+      "at": "2026-11-30T07:17:32Z",
+      "op": "record",
+      "revision": 369,
+      "run_id": "w02-pr-cleanup-20261130T0650Z",
+      "target": "oeis-a303429.R1.H1",
+      "worker": "w02"
     }
   ],
-  "revision": 368,
+  "revision": 369,
   "schema_version": 1,
   "targets": {
     "Erdos1013.erdos_1013.parts.ii.R2.H1": {
@@ -1791,31 +1791,63 @@
       "publish_intent": null,
       "record": {
         "evidence": {
+          "actual_verdict_artifact": {
+            "bytes": 524,
+            "id": 15354318625,
+            "pr": 27,
+            "sha256": "cee53182d94fe9665009c1e1681ea3ef40e7248ec1168483746f21a174116bfc"
+          },
           "artifact": {
-            "head_sha": "679d774213828b1f7b20ff2ec64948d891ec1ca0",
+            "head_sha": "a6d06e84bfb1a1b0840a8e187dda66ca2342bf54",
             "kind": "exact_target_proof",
             "path": "proofs/oeis-a303429.R1.H1.lean",
-            "proof_sha256": "68c2af8daed8e9af1543a5bbcc963f48e56ae3e07fb61e342b02d6cd04e0466a",
+            "proof_sha256": "92b5611d5ee7aedfe4c543f1c8d1cc8621446801f0a656254c401c8e377b128c",
             "target_id": "oeis-a303429.R1.H1"
           },
-          "report_ref": "https://github.com/tharunekam/open-math-agents/blob/679d774213828b1f7b20ff2ec64948d891ec1ca0/proofs/oeis-a303429.R1.H1.lean",
-          "scope": "Explicit witnesses for 2<=n<=200; n=0,1 vacuous. The n>200 parent tail remains unresolved.",
+          "independent_review": {
+            "proof_sha256": "92b5611d5ee7aedfe4c543f1c8d1cc8621446801f0a656254c401c8e377b128c",
+            "report_ref": "https://github.com/tharunekam/open-math-agents/blob/3f2a075895d23002d4b2b53692da86082dbcbdcc/research/math-fleet/workers/w02/runs/20261130T0650Z-pr-integration/a303429/review/v2/REVIEW.json",
+            "review_sha256": "9cf58cbe89937a7635c00ae516fcf53aa56c8aa151b814b47930985234ff25b4",
+            "reviewer_id": "independent-source-arithmetic-reviewer",
+            "verdict": "pass"
+          },
+          "kernel": {
+            "axioms": [
+              "propext",
+              "Classical.choice",
+              "Quot.sound"
+            ],
+            "exit_code": 0,
+            "proof_sha256": "92b5611d5ee7aedfe4c543f1c8d1cc8621446801f0a656254c401c8e377b128c",
+            "report_ref": "https://github.com/tharunekam/open-math-agents/actions/runs/46371970653/job/141690655788",
+            "sorry_ax": false,
+            "statement_guard": true
+          },
+          "official_local": {
+            "checker_revision": "8f25765fb90e6a449159638d3082a1cd62b03583",
+            "head_sha": "a6d06e84bfb1a1b0840a8e187dda66ca2342bf54",
+            "proof_sha256": "92b5611d5ee7aedfe4c543f1c8d1cc8621446801f0a656254c401c8e377b128c",
+            "report_ref": "https://github.com/tharunekam/open-math-agents/actions/runs/46371970653",
+            "verdict": "accepted"
+          },
+          "scope": "Registered finite leaf for 2<=n<=200, with n=0,1 vacuous. H2 for n>200 and the unrestricted parent remain unresolved.",
+          "selected_repository_validation": {
+            "base_sha": "8f25765fb90e6a449159638d3082a1cd62b03583",
+            "draft": true,
+            "head_sha": "a6d06e84bfb1a1b0840a8e187dda66ca2342bf54",
+            "ordinary_user_authorization": "Current explicit request to solve, clean up PRs, and merge ready results; no operation in another repository.",
+            "pr": 27,
+            "repository": "tharunekam/open-math-agents"
+          },
           "source": {
-            "main": "8f25765fb90e6a449159638d3082a1cd62b03583",
+            "proof_blob": "14cd632e725acc6416e50d5c5f5af726077cca7f",
             "reduction_blob": "275fa10c10df88db9f62e21073a5843e18320c70",
             "statement_blob": "245281df6b50529c61692b4dec94df57a5bee3a7"
-          },
-          "validation": {
-            "base_branch": "proof-validation/base-8f25765f-a303429",
-            "branch": "proof-validation/w02-a303429-68c2af8daed8",
-            "generator_equations_checked": 199,
-            "independent_review": "in_progress",
-            "status": "candidate_for_unchanged_official_checker"
           }
         },
         "owner": "w02",
-        "stage": "research",
-        "updated_at": "2026-11-30T07:05:38Z"
+        "stage": "official_checked",
+        "updated_at": "2026-11-30T07:17:32Z"
       }
     },
     "oeis-a338686.R1.H1": {
@@ -2227,7 +2259,7 @@
       }
     }
   },
-  "updated_at": "2026-11-30T07:16:45Z",
+  "updated_at": "2026-11-30T07:17:32Z",
   "upstream_repository": "lefttosolve2/open-math-agents",
   "workers": {
     "w01": {
