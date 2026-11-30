@@ -14,14 +14,6 @@
   },
   "events": [
     {
-      "at": "2026-11-30T08:00:48.273000Z",
-      "op": "heartbeat",
-      "revision": 424,
-      "run_id": "w03-continuation-20261130T035409194Z-l2nj6ijz7t",
-      "target": null,
-      "worker": "w03"
-    },
-    {
       "at": "2026-11-30T08:01:41Z",
       "op": "record",
       "revision": 425,
@@ -812,9 +804,17 @@
       "run_id": "w05-root-catalog-33b0382d-1c69-4d72-8db3-041ac0ef4e2d",
       "target": "oeis-a116943.R1.H1",
       "worker": "w05"
+    },
+    {
+      "at": "2026-11-30T10:12:16.005411Z",
+      "op": "record",
+      "revision": 524,
+      "run_id": "w08-controller-graph-continuation-20261130T0851Z",
+      "target": "oeis-a352632.R1.H1",
+      "worker": "w08"
     }
   ],
-  "revision": 523,
+  "revision": 524,
   "schema_version": 1,
   "targets": {
     "Erdos1013.erdos_1013.parts.ii.R2.H1": {
@@ -2880,7 +2880,46 @@
         "worker_generation": 5
       },
       "publish_intent": null,
-      "record": null
+      "record": {
+        "evidence": {
+          "artifact": {
+            "head_sha": "d98a7773040110c6919231dd0a0d5f8b86dfcd6a",
+            "kind": "exact_target_proof",
+            "path": "proofs/oeis-a352632.R1.H1.lean",
+            "proof_sha256": "c601888ba2ab0c390f4d023c885794ffaeda629ca6eeae4a1d26f046b5d0c258",
+            "target_id": "oeis-a352632.R1.H1"
+          },
+          "hosted_request": {
+            "jobs_started": 0,
+            "observed_at": "2026-11-30T10:09:34Z",
+            "proof_source_commit_S": "d98a7773040110c6919231dd0a0d5f8b86dfcd6a",
+            "run_status": "pending",
+            "run_url": "https://github.com/tharunekam/open-math-agents/actions/runs/46396742067",
+            "verification_key": "0a1dd2d7dda22c9bee597bf7bd703290ff92912a379ca974aa39b059d45ce4fc",
+            "workflow_commit_W": "1122ab2fa2e14952970db3f722d1341078370d31"
+          },
+          "independent_review": {
+            "proof_sha256": "c601888ba2ab0c390f4d023c885794ffaeda629ca6eeae4a1d26f046b5d0c258",
+            "report_ref": "https://github.com/tharunekam/open-math-agents/blob/1122ab2fa2e14952970db3f722d1341078370d31/research/math-fleet/workers/w08/runs/20261130T0851Z/a352632/review/REVIEW.json",
+            "reviewer_id": "review_erdos386",
+            "verdict": "pass"
+          },
+          "next_action": "Retake this exact target under live w08 fences when its hosted artifact is ready; audit the actual unmodified-checker result before publication. Do not infer kernel success from this research checkpoint.",
+          "ordinary_proof": {
+            "report_ref": "https://github.com/tharunekam/open-math-agents/blob/1122ab2fa2e14952970db3f722d1341078370d31/research/math-fleet/workers/w08/runs/20261130T0851Z/a352632/proof/ORDINARY_PROOF.md",
+            "witness_count": 200,
+            "witness_sha256": "c0b26304e3664983672a2836ea0940f726b326297bb7a2651f77b698b831bdc9"
+          },
+          "scope": "Exact finite H1 candidate: all 200 positive inputs; actual kernel and official acceptance pending",
+          "static_lint": {
+            "exit_code": 0,
+            "report_ref": "https://github.com/tharunekam/open-math-agents/blob/1122ab2fa2e14952970db3f722d1341078370d31/research/math-fleet/workers/w08/runs/20261130T0851Z/a352632/proof/LINT.json"
+          }
+        },
+        "owner": "w08",
+        "stage": "research",
+        "updated_at": "2026-11-30T10:12:16.005411Z"
+      }
     },
     "oeis-a387940.R1.H1": {
       "generation": 1,
@@ -3075,7 +3114,7 @@
       }
     }
   },
-  "updated_at": "2026-11-30T10:11:16Z",
+  "updated_at": "2026-11-30T10:12:16.005411Z",
   "upstream_repository": "tharunekam/open-math-agents",
   "workers": {
     "w01": {
