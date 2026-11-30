@@ -2681,9 +2681,60 @@ private theorem fourColors_eq_omissions (Q : Finset α) (col : Finset α → ℝ
   funext i
   rw [fourColors, dif_pos hQ, faceEquiv_val]
 
-/- An abstract enumeration keeps the geometric proof independent of the
-implementation of the equivalence that chose the four vertices. -/
-set_option maxHeartbeats 1600000 in
+private theorem erase_of_four_members (Q : Finset α)
+    (u b c d : α) (ub : u ≠ b) (uc : u ≠ c) (ud : u ≠ d)
+    (order : ∀ x, x ∈ Q ↔ x = u ∨ x = b ∨ x = c ∨ x = d) :
+    Q.erase u = {b,c,d} := by
+  ext x
+  simp only [mem_erase, order, mem_insert, mem_singleton]
+  constructor
+  · rintro ⟨n, hu | rest⟩
+    · exact False.elim (n hu)
+    · exact rest
+  · intro rest
+    refine ⟨?_, Or.inr rest⟩
+    rintro rfl
+    exact rest.elim ub (fun h => h.elim uc ud)
+
+/- The omitted-vertex table is a finite-set identity for arbitrary points. -/
+set_option maxHeartbeats 4000000 in
+private theorem omissions_colors (Q : Finset α) (v : Fin 4 → α)
+    (vinj : Function.Injective v) (henum : Q = {v 0, v 1, v 2, v 3})
+    (col : Finset α → ℝ) :
+    (fun i => col (Q.erase (v i))) =
+      ![col {v 3,v 2,v 1}, col {v 3,v 2,v 0},
+        col {v 3,v 1,v 0}, col {v 2,v 1,v 0}] := by
+  have n01 : v 0 ≠ v 1 := fun h => (by decide : (0 : Fin 4) ≠ 1) (vinj h)
+  have n02 : v 0 ≠ v 2 := fun h => (by decide : (0 : Fin 4) ≠ 2) (vinj h)
+  have n03 : v 0 ≠ v 3 := fun h => (by decide : (0 : Fin 4) ≠ 3) (vinj h)
+  have n12 : v 1 ≠ v 2 := fun h => (by decide : (1 : Fin 4) ≠ 2) (vinj h)
+  have n13 : v 1 ≠ v 3 := fun h => (by decide : (1 : Fin 4) ≠ 3) (vinj h)
+  have n23 : v 2 ≠ v 3 := fun h => (by decide : (2 : Fin 4) ≠ 3) (vinj h)
+  have hpoint (x : α) : x ∈ Q ↔
+      x = v 0 ∨ x = v 1 ∨ x = v 2 ∨ x = v 3 := by
+    rw [henum]
+    simp only [mem_insert, mem_singleton]
+  have e0 := erase_of_four_members Q (v 0) (v 3) (v 2) (v 1) n03 n02 n01
+    (fun x => by rw [hpoint]; tauto)
+  have e1 := erase_of_four_members Q (v 1) (v 3) (v 2) (v 0) n13 n12 n01.symm
+    (fun x => by rw [hpoint]; tauto)
+  have e2 := erase_of_four_members Q (v 2) (v 3) (v 1) (v 0) n23 n12.symm n02.symm
+    (fun x => by rw [hpoint]; tauto)
+  have e3 := erase_of_four_members Q (v 3) (v 2) (v 1) (v 0) n23.symm n13.symm n03.symm
+    (fun x => by rw [hpoint]; tauto)
+  funext i
+  fin_cases i
+  · exact congrArg col e0
+  · exact congrArg col e1
+  · exact congrArg col e2
+  · exact congrArg col e3
+
+private theorem transfer_noThreeOne (f g : Fin 4 → ℝ) (hfg : f = g)
+    (hg : W08FourFaces.NoThreeOne g) : W08FourFaces.NoThreeOne f := by
+  subst f
+  exact hg
+
+set_option maxHeartbeats 4000000 in
 private theorem noThreeOne_omissions (X Q : Finset ℝ²)
     (gp : InGeneralPosition (X : Set ℝ²)) (col : Finset ℝ² → ℝ)
     (track : ∀ T ⊆ X, T.card = 3 → ∀ r,
@@ -2692,57 +2743,18 @@ private theorem noThreeOne_omissions (X Q : Finset ℝ²)
     (henum : Q = {v 0, v 1, v 2, v 3}) :
     W08FourFaces.NoThreeOne (fun i => col (Q.erase (v i))) := by
   classical
-  have n01 : v 0 ≠ v 1 := fun h => (by decide : (0 : Fin 4) ≠ 1) (vinj h)
-  have n02 : v 0 ≠ v 2 := fun h => (by decide : (0 : Fin 4) ≠ 2) (vinj h)
-  have n03 : v 0 ≠ v 3 := fun h => (by decide : (0 : Fin 4) ≠ 3) (vinj h)
-  have n12 : v 1 ≠ v 2 := fun h => (by decide : (1 : Fin 4) ≠ 2) (vinj h)
-  have n13 : v 1 ≠ v 3 := fun h => (by decide : (1 : Fin 4) ≠ 3) (vinj h)
-  have n23 : v 2 ≠ v 3 := fun h => (by decide : (2 : Fin 4) ≠ 3) (vinj h)
-  have hrev : ({v 3, v 2, v 1, v 0} : Finset ℝ²) = Q := by
+  have hmem : ({v 3,v 2,v 1,v 0} : Finset ℝ²) ⊆ X := by
+    intro x hx
+    apply hQX
     rw [henum]
-    ext x
-    simp only [mem_insert, mem_singleton]
+    simp only [mem_insert, mem_singleton] at hx ⊢
     tauto
-  have hmem : ({v 3, v 2, v 1, v 0} : Finset ℝ²) ⊆ X := by
-    rw [hrev]
-    exact hQX
-  have hclosed :=
-    W08GeometricFaces.no_three_one gp col track hmem
-      n23.symm n13.symm n03.symm n12.symm n02.symm n01.symm
-  have hpoint (x : ℝ²) : x ∈ Q ↔
-      x = v 0 ∨ x = v 1 ∨ x = v 2 ∨ x = v 3 := by
-    rw [henum]
-    simp only [mem_insert, mem_singleton]
-  have erase_spec (u b c d : ℝ²) (ub : u ≠ b) (uc : u ≠ c) (ud : u ≠ d)
-      (order : ∀ x, x ∈ Q ↔ x = u ∨ x = b ∨ x = c ∨ x = d) :
-      Q.erase u = {b,c,d} := by
-    ext x
-    simp only [mem_erase, order, mem_insert, mem_singleton]
-    constructor
-    · rintro ⟨n, hu | rest⟩
-      · exact False.elim (n hu)
-      · exact rest
-    · intro rest
-      refine ⟨?_, Or.inr rest⟩
-      rintro rfl
-      exact rest.elim ub (fun h => h.elim uc ud)
-  have e0 := erase_spec (v 0) (v 3) (v 2) (v 1) n03 n02 n01
-    (fun x => by rw [hpoint]; tauto)
-  have e1 := erase_spec (v 1) (v 3) (v 2) (v 0) n13 n12 n01.symm
-    (fun x => by rw [hpoint]; tauto)
-  have e2 := erase_spec (v 2) (v 3) (v 1) (v 0) n23 n12.symm n02.symm
-    (fun x => by rw [hpoint]; tauto)
-  have e3 := erase_spec (v 3) (v 2) (v 1) (v 0) n23.symm n13.symm n03.symm
-    (fun x => by rw [hpoint]; tauto)
-  have hcolors : (fun i => col (Q.erase (v i))) =
-      W08GeometricFaces.faceColors col (v 3) (v 2) (v 1) (v 0) := by
-    funext i
-    fin_cases i
-    · exact congrArg col e0
-    · exact congrArg col e1
-    · exact congrArg col e2
-    · exact congrArg col e3
-  exact Eq.mpr (congrArg (fun f : Fin 4 → ℝ => W08FourFaces.NoThreeOne f) hcolors) hclosed
+  apply transfer_noThreeOne _ (W08GeometricFaces.faceColors col (v 3) (v 2) (v 1) (v 0))
+  · exact omissions_colors Q v vinj henum col
+  · have ne (i j : Fin 4) (hij : i ≠ j) : v i ≠ v j := fun e => hij (vinj e)
+    exact W08GeometricFaces.no_three_one (a := v 3) (b := v 2) (c := v 1) (d := v 0)
+      gp col track hmem (ne 3 2 (by decide)) (ne 3 1 (by decide)) (ne 3 0 (by decide))
+        (ne 2 1 (by decide)) (ne 2 0 (by decide)) (ne 1 0 (by decide))
 
 theorem fourColors_noThreeOne (X : Finset ℝ²)
     (gp : InGeneralPosition (X : Set ℝ²))
