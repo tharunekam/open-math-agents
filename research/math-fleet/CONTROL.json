@@ -11,14 +11,6 @@
   },
   "events": [
     {
-      "at": "2026-11-30T04:05:58.238924Z",
-      "op": "acquire",
-      "revision": 115,
-      "run_id": "w05-root-catalog-33b0382d-1c69-4d72-8db3-041ac0ef4e2d",
-      "target": null,
-      "worker": "w05"
-    },
-    {
       "at": "2026-11-30T04:07:19.557413Z",
       "op": "acquire",
       "revision": 116,
@@ -809,9 +801,17 @@
       "run_id": "w02-color-cover-20261130T051825Z",
       "target": null,
       "worker": "w02"
+    },
+    {
+      "at": "2026-11-30T05:20:35Z",
+      "op": "take",
+      "revision": 215,
+      "run_id": "w01-exact-finite-20261130T0520Z",
+      "target": "oeis-a350012.R1.H1",
+      "worker": "w01"
     }
   ],
-  "revision": 214,
+  "revision": 215,
   "schema_version": 1,
   "targets": {
     "Erdos1013.erdos_1013.parts.ii.R2.H1": {
@@ -1625,6 +1625,21 @@
         "updated_at": "2026-11-30T03:58:27.960830Z"
       }
     },
+    "oeis-a350012.R1.H1": {
+      "generation": 1,
+      "lease": {
+        "expires_at": "2026-11-30T06:50:35Z",
+        "heartbeat_at": "2026-11-30T05:20:35Z",
+        "run_id": "w01-exact-finite-20261130T0520Z",
+        "started_at": "2026-11-30T05:18:24Z",
+        "target": "oeis-a350012.R1.H1",
+        "target_generation": 1,
+        "worker": "w01",
+        "worker_generation": 7
+      },
+      "publish_intent": null,
+      "record": null
+    },
     "oeis-a350860.R1.H1": {
       "generation": 1,
       "lease": null,
@@ -1747,17 +1762,17 @@
       }
     }
   },
-  "updated_at": "2026-11-30T05:18:56Z",
+  "updated_at": "2026-11-30T05:20:35Z",
   "upstream_repository": "lefttosolve2/open-math-agents",
   "workers": {
     "w01": {
       "generation": 7,
       "lease": {
-        "expires_at": "2026-11-30T06:48:24Z",
-        "heartbeat_at": "2026-11-30T05:18:24Z",
+        "expires_at": "2026-11-30T06:50:35Z",
+        "heartbeat_at": "2026-11-30T05:20:35Z",
         "run_id": "w01-exact-finite-20261130T0520Z",
         "started_at": "2026-11-30T05:18:24Z",
-        "target": null,
+        "target": "oeis-a350012.R1.H1",
         "worker_generation": 7
       }
     },
