@@ -1,8 +1,8 @@
 {
   "schema_version": 1,
   "worker_id": "w10",
-  "updated_at": "2026-11-30T03:13:51.417867+00:00",
-  "status": "two_research_certificates_complete_prioritizing_catalog_completion",
+  "updated_at": "2026-11-30T03:44:56.742664+00:00",
+  "status": "catalog_target_selection_after_completed_research_reviews",
   "active_run": {
     "run_id": "w10-root-complete-target-96e5a14c-b440-4790-bebe-1fe1272bdafd",
     "worker_generation": 3,
@@ -270,7 +270,8 @@
         "ready_proof_handoffs",
         "eligible_algebra_target (factorial identities)"
       ],
-      "independent_reviewer": "eligible_sequence_target"
+      "independent_reviewer": "eligible_sequence_target",
+      "commit": "c5d8bcb83f815fd6bb5e8e19ae830681c58f075d"
     },
     "w06_boundary_math_review": {
       "source_commit": "22fbf6cc7ca84c55611d67d75489ba2bc5c9b8dd",
@@ -290,14 +291,33 @@
       "schedule_changes": false
     },
     "structural_route_review": {
-      "status": "in_progress_ordinary_research",
+      "status": "ordinary_mathematical_route_reviewed_not_formalized",
       "source": "research/math-fleet/workers/w10/reviews/20261130T0226/w05-structural-route/SCHEDULED-HANDOFF.md",
       "exact_catalog_target": "Erdos101.erdos_101.R1.H2.R1.H1.R2.H1",
       "catalog_claim_held": false,
-      "lean_proof_development_started": false
-    }
+      "lean_proof_development_started": false,
+      "report": "research/math-fleet/workers/w10/reviews/20261130T0226/w05-structural-route/SYNTHESIS.json",
+      "catalog_target_completed": false
+    },
+    "six_submission_credit_audit": {
+      "report": "research/math-fleet/workers/w10/reviews/20261130T0226/max-submission-followthrough/SUBMISSION_AUDIT.json",
+      "as_of": "2026-11-30T03:33:00Z",
+      "prs": [
+        89623,
+        121181,
+        121408,
+        121596,
+        121832,
+        121933
+      ],
+      "all_exact_targets_previously_closed_by_children": true,
+      "expected_new_first_solve_credit": 0,
+      "exclude_from_active_first_solve_work": true,
+      "remote_pr_mutations": false
+    },
+    "current_feasible_exclusions": "research/math-fleet/workers/w10/reviews/20261130T0226/THREE_FEASIBLE_EXCLUSIONS.json"
   },
-  "next_action": "Reuse both independently kernel-checked research certificates without recompiling unchanged bytes. The user prioritizes accepted merged catalog proofs and nonredundant commits over research counts. Finish the bounded primary-source audit of the new monodromy/RSZ route; identify exact remaining formal inputs. In parallel, prioritize genuinely eligible tractable catalog leaves and follow through existing submissions, respecting current shard ownership, claims, existing proofs and prerequisite merges. The research results do not increase catalog solved or leaderboard credit counts. Explicit max reasoning is requested for new agent spawns; current session has only three concurrent subagent slots, and the automation interface exposes no model/effort setting.",
+  "next_action": "Reuse completed independent research and existing-PR audits without rerunning unchanged Lean artifacts. Exclude all three newly audited easy H1 candidates: each has an open exact-file proof PR. Continue bounded availability assessment of new genuinely feasible catalog leaves, including Sumner directed paths and finite lcm covering transfer, then claim an eligible exact target before development. Green14 p=119 remains an unsolved finite certificate route with no demonstrated kernel budget fit; default bv_decide uses a forbidden native axiom in this pinned Lean. Do not pursue six old direct assemblies as new first-solve credit.",
   "exclusions": {
     "path": "research/math-fleet/workers/w10/reviews/20261129/target-exclusions.json",
     "ids": [
@@ -320,6 +340,12 @@
     "completed_research_certificates": [
       "symmetric_abstract_block_countermodel",
       "universal_boundary_carry_identity"
+    ],
+    "completed_ordinary_research_audits": [
+      "monodromy_global_proper_triples",
+      "RSZ_exact_H1_transfer",
+      "bounded_Lean_interface_audit",
+      "six_existing_PR_credit_reconciliation"
     ]
   },
   "previous_run": {

@@ -1,0 +1,110 @@
+{
+  "schema_version": 1,
+  "reviewer": "eligible_sequence_target",
+  "recorded_at_utc": "2026-11-30T03:18:27.735942+00:00",
+  "status": "conditional_transfer_pass",
+  "verdict": "The scalar RSZ primal-curve transfer proves the exact H1 filters once a single globally covering irreducible scalar hypersurface with bounded degree, nonzero partials, and the proper local-sheet lift is established. Generic-cover irreducibility alone is not a sufficiently specified input.",
+  "exact_target": "Erdos101.erdos_101.R1.H2.R1.H1.R2.H1",
+  "exact_definition": "OMA.R_Erdos101_erdos_101_R1_H2_R1_H1_R2.H1",
+  "exact_source_sha256": "04419cf4e0939b768258969e6ea2296e7c99c3cdc57ff3a40d929cfc95c7e0ea",
+  "scheduled_handoff_sha256": "ab63ab5bbb926c6d0b7267a33a0ed3d681e3a3f18af38a21725e38fff1159de0",
+  "report_sha256": "692e211e16c68cfc6286391564547930652f40d09bce42f69cd9a6730e6c66e0",
+  "primary_sources": [
+    {
+      "url": "https://arxiv.org/abs/1504.05012v1",
+      "title": "Polynomials vanishing on Cartesian products: The Elekes-Szabo Theorem revisited",
+      "authors": [
+        "Orit E. Raz",
+        "Micha Sharir",
+        "Frank de Zeeuw"
+      ],
+      "version": "v1, 20 April 2015"
+    },
+    {
+      "url": "https://arxiv.org/pdf/1504.05012v1#page=7",
+      "location": "Equation (1), Lemma 2.3; printed page 7"
+    },
+    {
+      "url": "https://arxiv.org/pdf/1504.05012v1#page=8",
+      "location": "Definition 2.4, Proposition 2.5; printed page 8"
+    },
+    {
+      "url": "https://arxiv.org/pdf/1504.05012v1#page=9",
+      "location": "Definition 2.7, subsequent (D^6,D^4) argument, footnotes 4-5; printed page 9"
+    },
+    {
+      "url": "https://arxiv.org/pdf/1504.05012v1#page=27",
+      "location": "Theorem 6.1; printed pages 27-29; local projection and analytic lift on page 28"
+    },
+    {
+      "url": "https://arxiv.org/pdf/1504.05012v1#page=33",
+      "location": "Appendix A.3-A.4; printed pages 33-35; degree, finite-grid, projection tools"
+    }
+  ],
+  "coordinate_assignment": {
+    "X": "shared collinearity witness",
+    "Y": "parameter-pair endpoint",
+    "Z": "neighbor-pair endpoint"
+  },
+  "semantics_passed": {
+    "full_original_neighbor_domain": true,
+    "self_in_partner_filter": true,
+    "different_witnesses_across_two_Q_relations": true,
+    "parameter_multiplicity_preserved": true,
+    "duplicate_curve_shapes_retained": true,
+    "no_dual_neighbor_exception_removal_needed": true,
+    "scalar_extra_branches_safe_for_one_way_upper_bound": true
+  },
+  "conditional_constants": {
+    "degree_scope": "d>=4; otherwise target degree assumptions are inconsistent",
+    "scalar_degree_bound_D0": "2*d^3",
+    "curve_degree_bound": "D^2",
+    "intersection_threshold": "D^4",
+    "partner_count_bound": "D^6",
+    "M": "(2*d^3)^6 = 64*d^18",
+    "B": "Uniform integer bound for the RSZ exceptional variety, including degrees and isolated points; B(D0)=O(D0^11)",
+    "K": "2*B(2*d^3)",
+    "Bad_card": "<=K(d)*n",
+    "N": "max(1, ceil(K(d)/eta), ceil(d^4/eta))",
+    "numerical_absolute_RSZ_constant_claimed": false,
+    "uniform_over_curve_coefficients_projection_and_input_set": true
+  },
+  "geometric_input_gates": [
+    {
+      "id": "G1",
+      "requirement": "All proper triples, including exceptional line sections, belong to one closed irreducible surface T, not merely an irreducible generic cover.",
+      "proposed_justification": "Purity of the proper determinant locus plus finite fibers of the proper-triple-to-line map; every component meets the generic ordered-triple cover.",
+      "status": "conditional; separate monodromy audit"
+    },
+    {
+      "id": "G2",
+      "requirement": "Finite scalar projection injective on S, image an irreducible 2D hypersurface, degree <=2*d^3, and all three partial derivatives nonzero.",
+      "proposed_justification": "Generic finite real projection, Bezout and degree monotonicity, dominance of all endpoint-pair projections.",
+      "status": "conditional geometric packet"
+    },
+    {
+      "id": "G3",
+      "requirement": "At a proper regular triple, the local product-projection sheet fills the smooth scalar hypersurface, so a scalar group law lifts to actual collinearity.",
+      "proposed_justification": "Choose a generic proper smooth point away from ramification/branch loci; use local analytic coordinate inverses and equality of local hypersurface germs.",
+      "status": "conditional geometric packet; arbitrary separate preimages do not suffice"
+    },
+    {
+      "id": "G4",
+      "requirement": "Handle real irreducible polynomials that split over C.",
+      "proposed_justification": "Real zeros lie in the intersection of distinct conjugate factors; <=d^2 points by Bezout; delete all S^2 using the stated N.",
+      "status": "ordinary argument outlined; not Lean formalized"
+    }
+  ],
+  "special_fiber_caution": "Coordinate-pair projections need only be dominant/generically finite. Positive-dimensional singular diagonal fibers may remain; only lambda^3:T->W is globally finite. RSZ handles exceptional pair parameters.",
+  "group_alternative_exclusion": "Conditional local lift yields m^2 proper collinear triples on three disjoint analytic neighborhoods with O(m) points, contradicting Theorem 6.1 for a degree>=4 irreducible curve.",
+  "full_H1_proof_claimed": false,
+  "monodromy_proof_authored_here": false,
+  "lean_development": false,
+  "new_lean_checks": 0,
+  "catalog_claims": 0,
+  "pull_requests": 0,
+  "submissions": 0,
+  "acceptances": 0,
+  "accepted_artifacts_modified": false,
+  "next_action": "Combine with the separately audited geometric packet; assess formalization and exact catalog admission before development. No broad algebraic-geometry implementation started by this review."
+}

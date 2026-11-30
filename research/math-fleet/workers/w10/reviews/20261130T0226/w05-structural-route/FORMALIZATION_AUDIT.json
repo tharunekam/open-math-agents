@@ -1,0 +1,309 @@
+{
+  "schema_version": 1,
+  "reviewed_at_utc": "2026-11-30 03:17:59 UTC",
+  "reviewer": "/root/eligible_algebra_target",
+  "scope": "Bounded adversarial finite-input and pinned-Mathlib formalization audit; monodromy and RSZ paper-specific review delegated separately.",
+  "verdict": "research_route_only_major_uniform_transfer_and_formalization_gates_open",
+  "source": {
+    "handoff_path": "progress/continue-20261130T0226/w05-structural-route/SCHEDULED-HANDOFF.md",
+    "handoff_sha256": "ab63ab5bbb926c6d0b7267a33a0ed3d681e3a3f18af38a21725e38fff1159de0",
+    "exact_h1_path": "progress/continue-20261130T0226/w05-independent-review/exact-reduction.lean",
+    "exact_h1_sha256": "04419cf4e0939b768258969e6ea2296e7c99c3cdc57ff3a40d929cfc95c7e0ea",
+    "exact_h1_blob": "b2be563e833e0ab1756ce8efc9a33f92f3b3a287",
+    "target_id": "Erdos101.erdos_101.R1.H2.R1.H1.R2.H1",
+    "mathlib_commit": "0df444a360eaa60ab8c11dca51a86af692955474"
+  },
+  "exact_target_semantics": {
+    "quantifiers": "For d and eta>0, choose M,N before n,S,F. A projection may depend on S,F, but all final bounds must be uniform in those choices.",
+    "partners": "Good=(S×S)\\Bad",
+    "common_neighbors": "full untrimmed S×S",
+    "includes_self": true,
+    "same_threshold_and_partner_bound": true,
+    "exception_budget": "|Bad| <= eta*n^2 with |S| <= n"
+  },
+  "adversarial_findings": [
+    {
+      "id": "A1",
+      "status": "permitted_with_uniformity_gate",
+      "issue": "Input-dependent linear projection",
+      "detail": "Finite injectivity exclusions are compatible with the H1 quantifier order. Need simultaneous nonempty generic projection conditions and degree bounds independent of S, coefficients, and the selected projection."
+    },
+    {
+      "id": "A2",
+      "status": "open_gate",
+      "issue": "Projection parameter family",
+      "detail": "A common projection on all three coordinates is a restricted diagonal family. Genericity for three independent projections does not by itself establish genericity for that family."
+    },
+    {
+      "id": "A3",
+      "status": "open_gate",
+      "issue": "Real versus absolute irreducibility",
+      "detail": "H1 has real irreducibility; the proposed monodromy route uses complex irreducibility. The bounded-real-point branch must be proved and charged uniformly."
+    },
+    {
+      "id": "A4",
+      "status": "open_gate",
+      "issue": "Exceptional sections and arbitrary finite input",
+      "detail": "Generic proper triples need not cover all relevant finite triples by assertion. Prove main-closure coverage or uniformly control omitted exceptional fibers; arbitrary S need not avoid them."
+    },
+    {
+      "id": "A5",
+      "status": "open_gate",
+      "issue": "Irreducible scalar image is not enough",
+      "detail": "Need dimension two, a single irreducible defining polynomial of bounded degree, dependence on each scalar coordinate, and all required derivative/branch hypotheses."
+    },
+    {
+      "id": "A6",
+      "status": "open_gate",
+      "issue": "Extra scalar lifts",
+      "detail": "Injectivity on S does not make scalar-image membership equivalent to collinearity of the selected S-points. A cover may suffice, but all bounds must apply to the enlarged projected correspondence."
+    },
+    {
+      "id": "A7",
+      "status": "critical_semantic_gate",
+      "issue": "Untrimmed common-neighbor universe",
+      "detail": "Discarding exceptional input points from every domain changes H1. Need a uniform per-good-parameter bound B(d) on genuine neighbors absent from the scalar cover, not merely a global aggregate error."
+    },
+    {
+      "id": "A8",
+      "status": "conditionally_repairable",
+      "issue": "Finite exceptional point sets",
+      "detail": "For endpoints outside a bounded E, no-five-collinear gives constant choices on each relevant line. Neighbors with a specified exceptional endpoint or witness are bounded per parameter. This does not automatically handle a positive-dimensional exceptional family."
+    },
+    {
+      "id": "A9",
+      "status": "existing_counting_tool_after_geometric_gate",
+      "issue": "Exceptional parameter curves",
+      "detail": "A nonzero degree-K bivariate polynomial has at most K*|A| zeros on A×A via Schwartz–Zippel; the uniformly bounded nonzero exceptional polynomial still must be produced."
+    },
+    {
+      "id": "A10",
+      "status": "critical_semantic_gate",
+      "issue": "Parameter multiplicity",
+      "detail": "Multiplicity must count surviving original parameter pairs, including identical geometric curves and self. A count of distinct curves is insufficient."
+    }
+  ],
+  "available_machinery": [
+    {
+      "ingredient": "Full permutation action on ordered distinct tuples",
+      "path": "Mathlib/GroupTheory/GroupAction/MultipleTransitivity.lean",
+      "declarations": [
+        "Equiv.Perm.isMultiplyPretransitive",
+        "Equiv.Perm.exists_smul_eq_embedding"
+      ],
+      "limit": "Does not identify the geometric sectional monodromy group."
+    },
+    {
+      "ingredient": "Topological monodromy",
+      "path": "Mathlib/Topology/Homotopy/Lifting.lean",
+      "declarations": [
+        "IsCoveringMap.monodromyPerm",
+        "IsCoveringMap.fundamentalGroupMulAction"
+      ],
+      "limit": "Requires construction of the actual covering and a comparison with algebraic irreducibility."
+    },
+    {
+      "ingredient": "Irreducible image and closure",
+      "path": "Mathlib/Topology/Irreducible.lean",
+      "declarations": [
+        "IsIrreducible.image",
+        "IsIrreducible.closure"
+      ],
+      "limit": "Use a Zariski/scheme model. No image-dimension, equation, or degree guarantee."
+    },
+    {
+      "ingredient": "Qualitative finite fibers",
+      "path": "Mathlib/AlgebraicGeometry/Morphisms/QuasiFinite.lean",
+      "declarations": [
+        "Scheme.Hom.finite_preimage_singleton"
+      ],
+      "limit": "LocallyQuasiFinite and QuasiCompact hypotheses; no uniform numerical fiber bound."
+    },
+    {
+      "ingredient": "Qualitative finite components",
+      "path": "Mathlib/Topology/NoetherianSpace.lean",
+      "declarations": [
+        "TopologicalSpace.NoetherianSpace.finite_irreducibleComponents"
+      ],
+      "limit": "No degree bound or parameter-multiplicity control."
+    },
+    {
+      "ingredient": "Polynomial algebra and vanishing ideals",
+      "paths": [
+        "Mathlib/RingTheory/Nullstellensatz.lean",
+        "Mathlib/Algebra/MvPolynomial/Degrees.lean",
+        "Mathlib/RingTheory/Polynomial/Resultant/Basic.lean"
+      ],
+      "declarations": [
+        "MvPolynomial.vanishingIdeal_zeroLocus_eq_radical",
+        "MvPolynomial.totalDegree_add",
+        "MvPolynomial.totalDegree_mul"
+      ],
+      "limit": "Foundations do not supply the complete quantitative geometric transfer."
+    },
+    {
+      "ingredient": "Finite-grid exceptional-set count",
+      "path": "Mathlib/Algebra/MvPolynomial/SchwartzZippel.lean",
+      "declarations": [
+        "MvPolynomial.schwartz_zippel_totalDegree"
+      ],
+      "limit": "Needs a nonzero exceptional polynomial with degree already bounded uniformly."
+    }
+  ],
+  "missing_major_inputs": [
+    "Sectional monodromy of a complex irreducible plane curve is the full symmetric group, with exact hypotheses and singular-curve treatment.",
+    "A precise bridge from transitive ordered-triple monodromy to the chosen algebraic correspondence and coverage of special proper triples.",
+    "The proper-collinearity classification excluding the group-related alternative.",
+    "RSZ popularity/component-multiplicity theorem and its valid scalar-to-original transfer.",
+    "Quantitative projection/image/intersection/component degree and exceptional-fiber bounds suitable for the uniform finite-input theorem."
+  ],
+  "non_substitutes": [
+    {
+      "path": "Mathlib/RingTheory/Bezout.lean",
+      "reason": "Bézout rings, not the algebraic-curve intersection-degree theorem."
+    },
+    {
+      "path": "Mathlib/RingTheory/Polynomial/HilbertPoly.lean",
+      "reason": "Rational power-series coefficient polynomial. The file explicitly lists graded-module Hilbert polynomials as TODO; this is not an available general geometric degree package."
+    },
+    {
+      "ingredient": "General irreducible image",
+      "reason": "Does not permit applying algebraic irreducibility in the ordinary Hausdorff topology on complex points."
+    }
+  ],
+  "completion_gates": [
+    {
+      "id": "G1",
+      "statement": "Uniform proper-collinearity correspondence, absolute-irreducibility branch, exceptional coverage, and exact monodromy-to-irreducibility bridge.",
+      "status": "open"
+    },
+    {
+      "id": "G2",
+      "statement": "Suitable scalar projection and irreducible scalar equation with degree controlled only by d and all required theorem hypotheses.",
+      "status": "open"
+    },
+    {
+      "id": "G3",
+      "statement": "Bad parameter set of size <=K(d)n; pure curve cover with degree <=D(d); at most B(d) uncovered genuine neighbors per retained original parameter in full S².",
+      "status": "open"
+    },
+    {
+      "id": "G4",
+      "statement": "Each component belongs to at most L(d) retained parameter-indexed curves, after justified classification/RSZ transfer.",
+      "status": "open"
+    },
+    {
+      "id": "G5",
+      "statement": "Quantitative intersection and exact finite-counting bridge: if no shared component implies at most D² covered common neighbors, choose M>=max(B+D²,DL,1), and N large enough for exception budgets.",
+      "status": "conditional_bridge_only"
+    }
+  ],
+  "search_scope": {
+    "method": "rg filename inventory and bounded targeted theorem/keyword searches, followed by exact declaration/comment excerpts.",
+    "exact_specialized_terms": [
+      "sectional monodromy",
+      "geometric monodromy",
+      "Elekes",
+      "Szabó/Szabo",
+      "Sharir",
+      "de Zeeuw",
+      "proper collinear",
+      "plane curve",
+      "Bézout/Bezout theorem"
+    ],
+    "general_terms": [
+      "monodromy",
+      "IsIrreducible.image",
+      "finite_irreducibleComponents",
+      "MultipleTransitivity",
+      "finite_preimage_singleton",
+      "Hilbert polynomial",
+      "Schwartz-Zippel",
+      "totalDegree",
+      "Nullstellensatz"
+    ],
+    "boundaries": "Pinned Mathlib only; no absence claim about external Lean projects. All negative conclusions are limited to the targeted source audit.",
+    "paper_revalidation": "Not duplicated; other agents handle the monodromy and RSZ primary papers.",
+    "direct_decl_excerpt_sources": [
+      "Topology/Irreducible.lean",
+      "Topology/Homotopy/Lifting.lean",
+      "Topology/NoetherianSpace.lean",
+      "GroupTheory/GroupAction/MultipleTransitivity.lean",
+      "AlgebraicGeometry/Morphisms/QuasiFinite.lean",
+      "RingTheory/Polynomial/HilbertPoly.lean",
+      "RingTheory/Nullstellensatz.lean",
+      "Algebra/MvPolynomial/Degrees.lean",
+      "Algebra/MvPolynomial/SchwartzZippel.lean"
+    ]
+  },
+  "source_fingerprints": [
+    {
+      "path": "Mathlib/Topology/Irreducible.lean",
+      "sha256": "ded5de134a176d1ca7003c224bbbf52381d696df2181850400f65ff4819f5512"
+    },
+    {
+      "path": "Mathlib/Topology/Homotopy/Lifting.lean",
+      "sha256": "ba1922a82e3c5627d9a6bcb5ff028639e6c711e39226be76bf48e7156abc7aa8"
+    },
+    {
+      "path": "Mathlib/Topology/NoetherianSpace.lean",
+      "sha256": "282d740d9386e826321e4d714e6eb425b81b7671cfd14e69916fb40971b1499a"
+    },
+    {
+      "path": "Mathlib/GroupTheory/GroupAction/MultipleTransitivity.lean",
+      "sha256": "99a743da15752600502dcc94e5377b9764fed7a6029f0bef38e04cd2ecc9cb34"
+    },
+    {
+      "path": "Mathlib/AlgebraicGeometry/Morphisms/QuasiFinite.lean",
+      "sha256": "2e0d7404a96f2b70f8a2db7a16e74ca1e91892a5f052586a82ef19218c2415d8"
+    },
+    {
+      "path": "Mathlib/AlgebraicGeometry/Morphisms/Finite.lean",
+      "sha256": "d5c76611665b4acb036a21a16d7bba417ab9c0e2f544912e10e80aed1461c398"
+    },
+    {
+      "path": "Mathlib/AlgebraicGeometry/Morphisms/Etale.lean",
+      "sha256": "4571c2d2890e655f6133bedf30d74cdb076400ed73e88397063148fb948713c5"
+    },
+    {
+      "path": "Mathlib/RingTheory/Polynomial/HilbertPoly.lean",
+      "sha256": "36623e0800859a99b015a652f90b45bf4f3a795cea1cce2353d4224fbc490c60"
+    },
+    {
+      "path": "Mathlib/RingTheory/Nullstellensatz.lean",
+      "sha256": "4cff1e3d1983296280326087593b18b6a055088727c9b5e768291a0459f24ee1"
+    },
+    {
+      "path": "Mathlib/RingTheory/Polynomial/Resultant/Basic.lean",
+      "sha256": "ab641bcdd531033d02d6a36372af630f03907456d63d1facbb1d84efe95cdcd3"
+    },
+    {
+      "path": "Mathlib/Algebra/MvPolynomial/Degrees.lean",
+      "sha256": "c4f88ea611febdeea94242cc949607463e1dd083444b4c7e8eae79a12aca95fb"
+    },
+    {
+      "path": "Mathlib/RingTheory/Bezout.lean",
+      "sha256": "a0481bb8dc41fb3245afde920cbaf2d622f1f1a89f7d55de2863ab461f1c3dde"
+    },
+    {
+      "path": "Mathlib/Algebra/MvPolynomial/SchwartzZippel.lean",
+      "sha256": "c8430c74c8f84ea5c97d8171bec22c5424ddba5d2bf2b7b16752e414db2a4993"
+    }
+  ],
+  "actions": {
+    "lean_source_edits": 0,
+    "accepted_readme_edits": 0,
+    "compiler_checks": 0,
+    "old_tests": 0,
+    "implementation_started": false,
+    "target_claims": 0,
+    "prs": 0,
+    "submissions": 0,
+    "remote_mutations": 0
+  },
+  "credit": {
+    "accepted_or_merged_catalog_solves": 0,
+    "new_kernel_checked_theorems": 0,
+    "formalization_audits_completed": 1
+  }
+}

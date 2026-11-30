@@ -1,0 +1,81 @@
+{
+  "reviewed_at_utc": "2026-11-30T03:18:30.930380+00:00",
+  "scope": "Independent ordinary mathematical review of monodromy, proper-triple irreducibility, exceptional sections/fibers, and scalar projection only.",
+  "verdict": "passes_with_explicit_generic_to_global_argument; not a complete H1 proof or Lean certificate",
+  "inputs": {
+    "scheduled_handoff_sha256": "ab63ab5bbb926c6d0b7267a33a0ed3d681e3a3f18af38a21725e38fff1159de0",
+    "exact_reduction_sha256": "04419cf4e0939b768258969e6ea2296e7c99c3cdc57ff3a40d929cfc95c7e0ea"
+  },
+  "primary_sources": [
+    {
+      "url": "https://arxiv.org/pdf/1809.07293",
+      "doi": "10.1112/jlms.12375",
+      "version": "v4",
+      "locators": [
+        "Proposition 1.1, p.1",
+        "Lemma 2.1, p.3",
+        "Remark 3.5, p.9"
+      ],
+      "relevant_hypotheses": "Algebraically closed characteristic-zero field; integral nondegenerate proper curve. No smoothness assumption.",
+      "web_refs": [
+        "turn994608372view0",
+        "turn201121175view0",
+        "turn201121175view1"
+      ]
+    },
+    {
+      "url": "https://londmathsoc.onlinelibrary.wiley.com/doi/full/10.1112/jlms.12699",
+      "scope": "Corrigendum affects characteristic-7 trinomial classification only, not characteristic-zero Proposition 1.1.",
+      "web_refs": [
+        "turn994608372view1"
+      ]
+    },
+    {
+      "url": "https://arxiv.org/pdf/1504.05012",
+      "version": "v1",
+      "locators": [
+        "Lemma A.1, p.33",
+        "Theorem A.2, p.34",
+        "Lemma A.8, p.35"
+      ],
+      "web_refs": [
+        "turn326685494view3",
+        "turn326685494view4",
+        "turn201121175view4"
+      ]
+    }
+  ],
+  "approved_deductions": [
+    "Full symmetric sectional monodromy for singular or smooth absolutely irreducible complex plane curves of degree at least four.",
+    "Ordered distinct generic triple cover is irreducible.",
+    "The entire locally closed proper-triple locus is irreducible: purity plus finite line fibers rules out components supported over the bad-line locus.",
+    "Every proper triple belongs to one closed two-dimensional surface T, including tangent/singular-section triples.",
+    "degree(T) <= 2*d^3.",
+    "A real scalar coordinate can simultaneously be finite on C and injective on finite S.",
+    "The product projection sends T finitely onto a closed irreducible surface Y with degree <= 2*d^3 and point fibers <= d^3.",
+    "All three scalar coordinate-pair projections are dominant; therefore all three defining partial derivatives are nonzero.",
+    "There is a coherent regular proper local sheet for the separate group-alternative pullback."
+  ],
+  "warnings": [
+    "The full determinant variety includes pairwise diagonal components; proper-locus saturation/removal is necessary.",
+    "Bad lines are not a finite set in general.",
+    "Arbitrary finite S is not assumed generic.",
+    "Coordinate-pair projections of T/Y can have positive-dimensional exceptional fibers, despite the full three-coordinate projection being finite.",
+    "Real irreducibility in H1 does not by itself imply absolute complex irreducibility."
+  ],
+  "remaining_obligations": [
+    "Separate group-related alternative exclusion.",
+    "Exact Proposition 2.5 curve-family and parameter-multiplicity transfer with full-universe common neighbors.",
+    "Real versus absolute irreducibility case split.",
+    "Uniform M,N and exceptional-pair budget accounting from d and eta.",
+    "Any required Lean formalization of this algebraic geometry."
+  ],
+  "lean_checks_performed": 0,
+  "completed_certificate_edits": 0,
+  "remote_claims_or_prs": 0,
+  "catalog_solve_credit": 0,
+  "report": {
+    "path": "/workspace/scratch/4b675341ef51/progress/continue-20261130T0226/w05-structural-route/MONODROMY_REVIEW.md",
+    "sha256": "2549ff204a9dcec1e888c5c339521db7c4c93f4973f714f767502bcf317c36fb"
+  }
+}

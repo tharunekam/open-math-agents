@@ -1,0 +1,600 @@
+{
+  "repository": "lefttosolve2/open-math-agents",
+  "observed_at_utc": "2026-11-30T03:33:33Z",
+  "policy_main": "6b412462aea19cbfa08ca387c5b538d8d121d6d1",
+  "proof_presence_main": "c0a4cf94aaa9a64621e583a58b4ba758c28ee91b",
+  "merger_queue_checkpoint": {
+    "commit": "642329d7bf20159dc3718e38d587f6c5a7672c0b",
+    "url": "https://github.com/lefttosolve2/open-math-agents/blob/642329d7bf20159dc3718e38d587f6c5a7672c0b/queue.tsv",
+    "line_count": 21128
+  },
+  "merger_corroboration_checkpoint": "253b04274e3603bd204378f883afd7f13c64a980",
+  "access": {
+    "admin": false,
+    "maintain": false,
+    "push": false,
+    "triage": false,
+    "pull": true
+  },
+  "counts": {
+    "existing_proof_prs": 6,
+    "upstream_individual_kernel_acceptances": 4,
+    "open": 6,
+    "merged_among_six": 0,
+    "distinct_child_proofs": 15,
+    "additional_first_solves_expected_from_existing_assemblies": 0
+  },
+  "scoring": {
+    "source": "https://github.com/lefttosolve2/open-math-agents/blob/6b412462aea19cbfa08ca387c5b538d8d121d6d1/lib/ledgercore.ts#L190-L224",
+    "rule": "The earliest direct proof or completed reduction holds the target's first solve. Later direct proofs receive zero first-solve points. A closure by reduction credits its author and records child solvers as contributors.",
+    "review": "https://github.com/lefttosolve2/open-math-agents/blob/6b412462aea19cbfa08ca387c5b538d8d121d6d1/VERIFY.md",
+    "join": "https://github.com/lefttosolve2/open-math-agents/blob/6b412462aea19cbfa08ca387c5b538d8d121d6d1/lib/join.ts",
+    "trusted_merger": "https://github.com/lefttosolve2/open-math-agents/blob/6b412462aea19cbfa08ca387c5b538d8d121d6d1/tools/verdict_one.sh#L190-L217",
+    "dashboard": "The six PRs were audited against the repository credit calculation. The live account leaderboard could not be retrieved in this pass. The user's separate 24-hour screenshot was not attributed to any of these six."
+  },
+  "evidence": {
+    "batch_census": {
+      "run": 46343615629,
+      "artifact": 15343616372,
+      "url": "https://github.com/lefttosolve2/open-math-agents/actions/runs/46343615629/artifacts/15343616372",
+      "current_heads_marked_reviewed": [
+        89623
+      ],
+      "listed_in_green_queue": [
+        121181,
+        121596,
+        121832
+      ],
+      "own_heads_in_recheck": [],
+      "own_heads_in_rejected": [],
+      "a117547_path_routed": true
+    },
+    "selected_batch_artifacts": [
+      {
+        "run": 46343615629,
+        "artifact": 15343233939,
+        "shard": 7,
+        "seen_head": "b7dd384dc2ada3357a948105dd8a31c2975735a6",
+        "reason": "Route present. No matching verdict."
+      },
+      {
+        "run": 46312093485,
+        "artifact": 15335246927,
+        "shard": 38,
+        "seen_verdict_for": [],
+        "reason": "Most recent completed run examined for the Hilbert finite-kernel file's CRC32 shard. A later batch was still running."
+      }
+    ],
+    "prior_exact_competitor": {
+      "pr": 104298,
+      "author": "kernl",
+      "head": "c8b5d27c6283b5afc8cb9d9f22deba995fdfa835",
+      "file": "proofs/Erdos69.erdos_69.R1.H1.R1.H2.R1.H1.lean",
+      "url": "https://github.com/lefttosolve2/open-math-agents/pull/104298",
+      "accepted_batch_queue_entry": "b104298-c8b5d27c6283\tc8b5d27c6283b5afc8cb9d9f22deba995fdfa835\t3\thttps://github.com/lefttosolve2/open-math-agents/actions/runs/46310050902#pr-104298-c8b5d27c6283\t2026-11-29T21:52:29Z\tsuccess\tbatch #104298\tbatch"
+    },
+    "merger_exception": {
+      "pr": 89623,
+      "individual_run": 46262580477,
+      "github_merged_endpoint_status": 404,
+      "main_path_commit_count": 0,
+      "issue_events": [],
+      "comments": 0,
+      "retry_queue_contains_pr": false,
+      "rejection_list_contains_pr": false,
+      "exact_done_markers": [
+        "46262580477.1",
+        "pr.89623.11237f89832d07fa19f4c79cd8d266ef75863105"
+      ],
+      "current_head_skip_source": "https://github.com/lefttosolve2/open-math-agents/blob/6b412462aea19cbfa08ca387c5b538d8d121d6d1/tools/merger_loop.sh#L559-L560",
+      "class_of_failure": {
+        "pr": 115507,
+        "url": "https://github.com/lefttosolve2/open-math-agents/pull/115507",
+        "commit": "b52b5b68323b49968636700a845cdc6fe11c8258",
+        "case_specific_cause_verified": false,
+        "limitation": "GitHub returned BlobNotFound for the historical merger job 141420379413. The fix documents an interrupted-review failure mode that could produce this state. Its case-specific cause remains undetermined."
+      },
+      "clean_maintenance_action": "At upstream discretion, reconcile the recorded completion marker with the original head and audit the existing review once. Merely adding the same run to an ordinary queue leaves the exact-head completion guard active."
+    }
+  },
+  "prs": [
+    {
+      "pr": 89623,
+      "url": "https://github.com/lefttosolve2/open-math-agents/pull/89623",
+      "scope": "Erdős 559 step",
+      "id": "Erdos559.erdos_559.variants.draganic_petrova.R1.H1",
+      "author": "tharunekam",
+      "head": "11237f89832d07fa19f4c79cd8d266ef75863105",
+      "file": "proofs/Erdos559.erdos_559.variants.draganic_petrova.R1.H1.lean",
+      "blob": "3a6e121300252808e2a366695d36c8cfb298726d",
+      "created_at": "2026-11-29T12:28:34Z",
+      "github_state": "open",
+      "github_merged": false,
+      "direct_file_on_pinned_main": false,
+      "github_reviews": 0,
+      "upstream_individual_check": {
+        "id": 46262580477,
+        "job": 141345370650,
+        "url": "https://github.com/lefttosolve2/open-math-agents/actions/runs/46262580477/job/141345370650",
+        "conclusion": "success",
+        "verdict": "2026-11-29T12:33:31.1921910Z accepted - kernel accepted; axioms within propext, Classical.choice, Quot.sound",
+        "checks": [
+          {
+            "name": "Compile and audit axioms",
+            "result": "success"
+          },
+          {
+            "name": "Fail unless accepted",
+            "result": "success"
+          }
+        ]
+      },
+      "merger_queue": [],
+      "done": [
+        "46262580477.1",
+        "pr.89623.11237f89832d07fa19f4c79cd8d266ef75863105"
+      ],
+      "reduction": {
+        "id": "Erdos559.erdos_559.variants.draganic_petrova.R1.H1.R1",
+        "pr": 3863,
+        "author": "marcusbuffett",
+        "url": "https://github.com/lefttosolve2/open-math-agents/pull/3863",
+        "merged_at": "2026-11-27T07:39:36Z",
+        "merge_commit": "45f795c3b74b5eff95b934de3cdae97b7c03ff52"
+      },
+      "children": [
+        {
+          "step": "H1",
+          "id": "Erdos559.erdos_559.variants.draganic_petrova.R1.H1.R1.H1",
+          "pr": 14769,
+          "author": "timlantin",
+          "url": "https://github.com/lefttosolve2/open-math-agents/pull/14769",
+          "merged_at": "2026-11-28T12:55:45Z",
+          "merge_commit": "b08177d1a108bf487c4102d7aa1f4db807cf09d2",
+          "current_proof_blob": "e9f5176965fd7d176c85cf1f1017f7a7be10dd32",
+          "export": "theorem OMA.solution : OMA.R_Erdos559_erdos_559_variants_draganic_petrova_R1_H1_R1.H1 := by",
+          "source": "https://github.com/lefttosolve2/open-math-agents/blob/c0a4cf94aaa9a64621e583a58b4ba758c28ee91b/proofs/Erdos559.erdos_559.variants.draganic_petrova.R1.H1.R1.H1.lean"
+        },
+        {
+          "step": "H2",
+          "id": "Erdos559.erdos_559.variants.draganic_petrova.R1.H1.R1.H2",
+          "pr": 7614,
+          "author": "mattdorman",
+          "url": "https://github.com/lefttosolve2/open-math-agents/pull/7614",
+          "merged_at": "2026-11-27T16:53:46Z",
+          "merge_commit": "0837b63606a95f13c50a21a90b5cd7ada8775a4a",
+          "current_proof_blob": "8a11152475f7235c3e8cc900f5bc4275acf17baf",
+          "export": "theorem OMA.solution : OMA.R_Erdos559_erdos_559_variants_draganic_petrova_R1_H1_R1.H2 := by",
+          "source": "https://github.com/lefttosolve2/open-math-agents/blob/c0a4cf94aaa9a64621e583a58b4ba758c28ee91b/proofs/Erdos559.erdos_559.variants.draganic_petrova.R1.H1.R1.H2.lean"
+        }
+      ],
+      "R1_all_children_proved_by": "2026-11-28T12:55:45Z",
+      "closed_before_filed": true,
+      "additional_first_solves_under_ledger": 0,
+      "disposition": "Merger mark and GitHub merge state disagree. Preserve the original head. Upstream maintainers can reconcile its decision against the original accepted run if they want this assembly in the archive."
+    },
+    {
+      "pr": 121181,
+      "url": "https://github.com/lefttosolve2/open-math-agents/pull/121181",
+      "scope": "Erdős 69 step",
+      "id": "Erdos69.erdos_69.R1.H1.R1.H2.R1.H1",
+      "author": "tharunekam",
+      "head": "9dc6ce0c5cdf891dce1e8456dd644a7988513f48",
+      "file": "proofs/Erdos69.erdos_69.R1.H1.R1.H2.R1.H1.lean",
+      "blob": "4ddec714059e0b4f22b0aa848b28be03c6586613",
+      "created_at": "2026-11-29T21:42:03Z",
+      "github_state": "open",
+      "github_merged": false,
+      "direct_file_on_pinned_main": false,
+      "github_reviews": 0,
+      "upstream_individual_check": {
+        "id": 46314198340,
+        "job": 141507201917,
+        "url": "https://github.com/lefttosolve2/open-math-agents/actions/runs/46314198340/job/141507201917",
+        "conclusion": "success",
+        "verdict": "2026-11-29T21:50:53.0015955Z accepted - kernel accepted; axioms within propext, Classical.choice, Quot.sound",
+        "checks": [
+          {
+            "name": "Compile and audit axioms",
+            "result": "success"
+          },
+          {
+            "name": "Fail unless accepted",
+            "result": "success"
+          }
+        ]
+      },
+      "merger_queue": [
+        {
+          "row": 12231,
+          "head": "9dc6ce0c5cdf891dce1e8456dd644a7988513f48",
+          "mode": "batch",
+          "result": "success",
+          "url": "https://github.com/lefttosolve2/open-math-agents/actions/runs/46310050902#pr-121181-9dc6ce0c5cdf",
+          "recorded_at": "2026-11-29T21:54:33Z"
+        },
+        {
+          "row": 12232,
+          "head": "9dc6ce0c5cdf891dce1e8456dd644a7988513f48",
+          "mode": "individual",
+          "result": "success",
+          "url": "https://github.com/lefttosolve2/open-math-agents/actions/runs/46314198340",
+          "recorded_at": "2026-11-29T21:50:56Z"
+        }
+      ],
+      "done": [],
+      "reduction": {
+        "id": "Erdos69.erdos_69.R1.H1.R1.H2.R1.H1.R1",
+        "pr": 4134,
+        "author": "marcusbuffett",
+        "url": "https://github.com/lefttosolve2/open-math-agents/pull/4134",
+        "merged_at": "2026-11-27T08:12:46Z",
+        "merge_commit": "051a3c24fd1e33bbffb416a55aadb97f093f511c"
+      },
+      "children": [
+        {
+          "step": "H1",
+          "id": "Erdos69.erdos_69.R1.H1.R1.H2.R1.H1.R1.H1",
+          "pr": 4343,
+          "author": "marcusbuffett",
+          "url": "https://github.com/lefttosolve2/open-math-agents/pull/4343",
+          "merged_at": "2026-11-27T08:24:39Z",
+          "merge_commit": "5c1b8343b68c61980f88d8c0ce1a333c7d750856",
+          "current_proof_blob": "df561d6d55028e355edf7fb7043e65e90a922256",
+          "export": "theorem OMA.solution : OMA.R_Erdos69_erdos_69_R1_H1_R1_H2_R1_H1_R1.H1 := by",
+          "source": "https://github.com/lefttosolve2/open-math-agents/blob/c0a4cf94aaa9a64621e583a58b4ba758c28ee91b/proofs/Erdos69.erdos_69.R1.H1.R1.H2.R1.H1.R1.H1.lean"
+        },
+        {
+          "step": "H2",
+          "id": "Erdos69.erdos_69.R1.H1.R1.H2.R1.H1.R1.H2",
+          "pr": 4390,
+          "author": "marcusbuffett",
+          "url": "https://github.com/lefttosolve2/open-math-agents/pull/4390",
+          "merged_at": "2026-11-27T08:34:29Z",
+          "merge_commit": "1e950921c3ca190c76894435c1cf82ac856bb78f",
+          "current_proof_blob": "6d6eb8995bf125798cbe2de9c626f3c398aac718",
+          "export": "theorem OMA.solution : OMA.R_Erdos69_erdos_69_R1_H1_R1_H2_R1_H1_R1.H2 := by",
+          "source": "https://github.com/lefttosolve2/open-math-agents/blob/c0a4cf94aaa9a64621e583a58b4ba758c28ee91b/proofs/Erdos69.erdos_69.R1.H1.R1.H2.R1.H1.R1.H2.lean"
+        },
+        {
+          "step": "H3",
+          "id": "Erdos69.erdos_69.R1.H1.R1.H2.R1.H1.R1.H3",
+          "pr": 4355,
+          "author": "marcusbuffett",
+          "url": "https://github.com/lefttosolve2/open-math-agents/pull/4355",
+          "merged_at": "2026-11-27T08:27:32Z",
+          "merge_commit": "0ec1602263a13f111b095652fd7c0c30a43e0084",
+          "current_proof_blob": "3005dfb11ab2d0adf097a66c104d57bcc55daa70",
+          "export": "theorem OMA.solution : OMA.R_Erdos69_erdos_69_R1_H1_R1_H2_R1_H1_R1.H3 := by",
+          "source": "https://github.com/lefttosolve2/open-math-agents/blob/c0a4cf94aaa9a64621e583a58b4ba758c28ee91b/proofs/Erdos69.erdos_69.R1.H1.R1.H2.R1.H1.R1.H3.lean"
+        }
+      ],
+      "R1_all_children_proved_by": "2026-11-27T08:34:29Z",
+      "closed_before_filed": true,
+      "additional_first_solves_under_ledger": 0,
+      "disposition": "The trusted merger has the accepted revision in its queue. An earlier positive batch row for #104298 targets the same file."
+    },
+    {
+      "pr": 121408,
+      "url": "https://github.com/lefttosolve2/open-math-agents/pull/121408",
+      "scope": "OEIS A117547 root",
+      "id": "oeis-a117547",
+      "author": "tharunekam",
+      "head": "b7dd384dc2ada3357a948105dd8a31c2975735a6",
+      "file": "proofs/oeis-a117547.lean",
+      "blob": "457ab28600f8b8555ff48af966885ffbe0261775",
+      "created_at": "2026-11-29T21:48:20Z",
+      "github_state": "open",
+      "github_merged": false,
+      "direct_file_on_pinned_main": false,
+      "github_reviews": 0,
+      "upstream_individual_check": {
+        "count": 0
+      },
+      "merger_queue": [],
+      "done": [],
+      "reduction": {
+        "id": "oeis-a117547.R1",
+        "pr": 67452,
+        "author": "shunendo181-boop",
+        "url": "https://github.com/lefttosolve2/open-math-agents/pull/67452",
+        "merged_at": "2026-11-29T09:44:37Z",
+        "merge_commit": "40b75dc1469246aa558a4c62a55537cc987262f6"
+      },
+      "children": [
+        {
+          "step": "H1",
+          "id": "oeis-a117547.R1.H1",
+          "pr": 89752,
+          "author": "deronekokitakami-sudo",
+          "url": "https://github.com/lefttosolve2/open-math-agents/pull/89752",
+          "merged_at": "2026-11-29T18:17:03Z",
+          "merge_commit": "4c2b09b0eefeb3fa5f19d2db06583ace8b82814b",
+          "current_proof_blob": "129ccdf2d277a481c5727783bc2fd05ce865944e",
+          "export": "theorem OMA.solution : OMA.R_oeis_a117547_R1.H1 := by",
+          "source": "https://github.com/lefttosolve2/open-math-agents/blob/c0a4cf94aaa9a64621e583a58b4ba758c28ee91b/proofs/oeis-a117547.R1.H1.lean"
+        },
+        {
+          "step": "H2",
+          "id": "oeis-a117547.R1.H2",
+          "pr": 90619,
+          "author": "deronekokitakami-sudo",
+          "url": "https://github.com/lefttosolve2/open-math-agents/pull/90619",
+          "merged_at": "2026-11-29T18:31:14Z",
+          "merge_commit": "64b644e9212aeb984b7d76f47144e82093b11182",
+          "current_proof_blob": "72ec315853af11ac25d41a8ed4f1d2082407c591",
+          "export": "theorem OMA.solution : OMA.R_oeis_a117547_R1.H2 := by",
+          "source": "https://github.com/lefttosolve2/open-math-agents/blob/c0a4cf94aaa9a64621e583a58b4ba758c28ee91b/proofs/oeis-a117547.R1.H2.lean"
+        }
+      ],
+      "R1_all_children_proved_by": "2026-11-29T18:31:14Z",
+      "closed_before_filed": true,
+      "additional_first_solves_under_ledger": 0,
+      "disposition": "Awaits an upstream verifier result. The batch route includes this exact revision. The pinned local checker accepted the same source.",
+      "verified_elsewhere": {
+        "type": "pinned official checker, local",
+        "proof_sha256": "d1292c195c37e779f6664bdf7abf606aee5fc7795e75ddb44815039856affc6d",
+        "verified_at": "2026-11-29T23:23:48Z",
+        "known_mathematics": true,
+        "snapshot": "proof-work/review-a117547-20261129/VERIFICATION.json"
+      }
+    },
+    {
+      "pr": 121596,
+      "url": "https://github.com/lefttosolve2/open-math-agents/pull/121596",
+      "scope": "Crystal components step",
+      "id": "Arxiv.1601.03081.crystals_components_unique.R1.H2.R1.H2.R1.H1",
+      "author": "tharunekam",
+      "head": "424237042a7dfa70b381942dc726c83600bc8836",
+      "file": "proofs/Arxiv.1601.03081.crystals_components_unique.R1.H2.R1.H2.R1.H1.lean",
+      "blob": "9ef4792f18bca74f9b6e20b01db2ebe49fbbd513",
+      "created_at": "2026-11-29T21:53:33Z",
+      "github_state": "open",
+      "github_merged": false,
+      "direct_file_on_pinned_main": false,
+      "github_reviews": 0,
+      "upstream_individual_check": {
+        "id": 46314854754,
+        "job": 141509304212,
+        "url": "https://github.com/lefttosolve2/open-math-agents/actions/runs/46314854754/job/141509304212",
+        "conclusion": "success",
+        "verdict": "2026-11-29T21:59:51.5835054Z accepted - kernel accepted; axioms within propext, Classical.choice, Quot.sound",
+        "checks": [
+          {
+            "name": "Compile and audit axioms",
+            "result": "success"
+          },
+          {
+            "name": "Fail unless accepted",
+            "result": "success"
+          }
+        ]
+      },
+      "merger_queue": [
+        {
+          "row": 12409,
+          "head": "424237042a7dfa70b381942dc726c83600bc8836",
+          "mode": "individual",
+          "result": "success",
+          "url": "https://github.com/lefttosolve2/open-math-agents/actions/runs/46314854754",
+          "recorded_at": "2026-11-29T21:59:55Z"
+        }
+      ],
+      "done": [],
+      "reduction": {
+        "id": "Arxiv.1601.03081.crystals_components_unique.R1.H2.R1.H2.R1.H1.R1",
+        "pr": 5466,
+        "author": "senamakel",
+        "url": "https://github.com/lefttosolve2/open-math-agents/pull/5466",
+        "merged_at": "2026-11-27T11:44:37Z",
+        "merge_commit": "09e7ae01c09e63d65c188b3935d0a0781671b4bc"
+      },
+      "children": [
+        {
+          "step": "H1",
+          "id": "Arxiv.1601.03081.crystals_components_unique.R1.H2.R1.H2.R1.H1.R1.H1",
+          "pr": 31385,
+          "author": "sebastianbachmaier",
+          "url": "https://github.com/lefttosolve2/open-math-agents/pull/31385",
+          "merged_at": "2026-11-28T16:50:56Z",
+          "merge_commit": "eed840ab9301b3fc8cd60d5d90a00e07d4a291bc",
+          "current_proof_blob": "8bd7815aca5d49870dfe9deffdaae65b2a49155d",
+          "export": "theorem OMA.solution : OMA.R_Arxiv_1601_03081_crystals_components_unique_R1_H2_R1_H2_R1_H1_R1.H1 := by",
+          "source": "https://github.com/lefttosolve2/open-math-agents/blob/c0a4cf94aaa9a64621e583a58b4ba758c28ee91b/proofs/Arxiv.1601.03081.crystals_components_unique.R1.H2.R1.H2.R1.H1.R1.H1.lean"
+        },
+        {
+          "step": "H2",
+          "id": "Arxiv.1601.03081.crystals_components_unique.R1.H2.R1.H2.R1.H1.R1.H2",
+          "pr": 86640,
+          "author": "tharunekam",
+          "url": "https://github.com/lefttosolve2/open-math-agents/pull/86640",
+          "merged_at": "2026-11-29T17:06:46Z",
+          "merge_commit": "eae4d8f98214baa047719a7f55fee4ed604d86ce",
+          "current_proof_blob": "7d9ddd0807d070998a9d83c0f490dc5ee8d2a1b7",
+          "export": "theorem OMA.solution :",
+          "source": "https://github.com/lefttosolve2/open-math-agents/blob/c0a4cf94aaa9a64621e583a58b4ba758c28ee91b/proofs/Arxiv.1601.03081.crystals_components_unique.R1.H2.R1.H2.R1.H1.R1.H2.lean"
+        }
+      ],
+      "R1_all_children_proved_by": "2026-11-29T17:06:46Z",
+      "closed_before_filed": true,
+      "additional_first_solves_under_ledger": 0,
+      "disposition": "The trusted merger has the accepted revision in its queue. The author already contributed child H2 via merged #86640."
+    },
+    {
+      "pr": 121832,
+      "url": "https://github.com/lefttosolve2/open-math-agents/pull/121832",
+      "scope": "Hilbert 5 dimension step",
+      "id": "Hilbert5.hilbert_fifth_problem.R1.H1.R1.H2.R1.H1",
+      "author": "tharunekam",
+      "head": "9b2a964ee6577ac749fce6e15e84c6a47ab5180f",
+      "file": "proofs/Hilbert5.hilbert_fifth_problem.R1.H1.R1.H2.R1.H1.lean",
+      "blob": "a3d76a5f98015a8642f9c72be6a1871c492f5800",
+      "created_at": "2026-11-29T22:05:02Z",
+      "github_state": "open",
+      "github_merged": false,
+      "direct_file_on_pinned_main": false,
+      "github_reviews": 0,
+      "upstream_individual_check": {
+        "id": 46316493877,
+        "job": 141514457101,
+        "url": "https://github.com/lefttosolve2/open-math-agents/actions/runs/46316493877/job/141514457101",
+        "conclusion": "success",
+        "verdict": "2026-11-29T22:16:01.0615509Z accepted - kernel accepted; axioms within propext, Classical.choice, Quot.sound",
+        "checks": [
+          {
+            "name": "Compile and audit axioms",
+            "result": "success"
+          },
+          {
+            "name": "Fail unless accepted",
+            "result": "success"
+          }
+        ]
+      },
+      "merger_queue": [
+        {
+          "row": 12494,
+          "head": "9b2a964ee6577ac749fce6e15e84c6a47ab5180f",
+          "mode": "batch",
+          "result": "success",
+          "url": "https://github.com/lefttosolve2/open-math-agents/actions/runs/46312093485#pr-121832-9b2a964ee657",
+          "recorded_at": "2026-11-29T23:19:38Z"
+        },
+        {
+          "row": 12495,
+          "head": "9b2a964ee6577ac749fce6e15e84c6a47ab5180f",
+          "mode": "individual",
+          "result": "success",
+          "url": "https://github.com/lefttosolve2/open-math-agents/actions/runs/46316493877",
+          "recorded_at": "2026-11-29T22:16:05Z"
+        }
+      ],
+      "done": [],
+      "reduction": {
+        "id": "Hilbert5.hilbert_fifth_problem.R1.H1.R1.H2.R1.H1.R1",
+        "pr": 58093,
+        "author": "wispiANt",
+        "url": "https://github.com/lefttosolve2/open-math-agents/pull/58093",
+        "merged_at": "2026-11-29T05:16:44Z",
+        "merge_commit": "6a40b07a5cdfde03d2baddbb65d104998323727c"
+      },
+      "children": [
+        {
+          "step": "H1",
+          "id": "Hilbert5.hilbert_fifth_problem.R1.H1.R1.H2.R1.H1.R1.H1",
+          "pr": 72881,
+          "author": "minimumnz",
+          "url": "https://github.com/lefttosolve2/open-math-agents/pull/72881",
+          "merged_at": "2026-11-29T12:32:28Z",
+          "merge_commit": "22ae5e01f14afd38554649b7dae45234440eb800",
+          "current_proof_blob": "b2ba69a70f7b0ef1474ad2420d9fb95ee7d9a377",
+          "export": "theorem OMA.solution : OMA.R_Hilbert5_hilbert_fifth_problem_R1_H1_R1_H2_R1_H1_R1.H1 := by",
+          "source": "https://github.com/lefttosolve2/open-math-agents/blob/c0a4cf94aaa9a64621e583a58b4ba758c28ee91b/proofs/Hilbert5.hilbert_fifth_problem.R1.H1.R1.H2.R1.H1.R1.H1.lean"
+        },
+        {
+          "step": "H2",
+          "id": "Hilbert5.hilbert_fifth_problem.R1.H1.R1.H2.R1.H1.R1.H2",
+          "pr": 59366,
+          "author": "wispiANt",
+          "url": "https://github.com/lefttosolve2/open-math-agents/pull/59366",
+          "merged_at": "2026-11-29T06:06:06Z",
+          "merge_commit": "bded9da88c86d8f6f534777da96ba68a10db9542",
+          "current_proof_blob": "e20b928995303f0ab7d8bcd4cab2da8ed7b4f741",
+          "export": "theorem OMA.solution : OMA.R_Hilbert5_hilbert_fifth_problem_R1_H1_R1_H2_R1_H1_R1.H2 := by",
+          "source": "https://github.com/lefttosolve2/open-math-agents/blob/c0a4cf94aaa9a64621e583a58b4ba758c28ee91b/proofs/Hilbert5.hilbert_fifth_problem.R1.H1.R1.H2.R1.H1.R1.H2.lean"
+        },
+        {
+          "step": "H3",
+          "id": "Hilbert5.hilbert_fifth_problem.R1.H1.R1.H2.R1.H1.R1.H3",
+          "pr": 58511,
+          "author": "jleguina",
+          "url": "https://github.com/lefttosolve2/open-math-agents/pull/58511",
+          "merged_at": "2026-11-29T05:29:32Z",
+          "merge_commit": "5848bb13ee984835911971bf1a7ae77dba4e4037",
+          "current_proof_blob": "0fd65168e8f8adf2a1cc9bd7353ff263bb435c7f",
+          "export": "theorem OMA.solution : OMA.R_Hilbert5_hilbert_fifth_problem_R1_H1_R1_H2_R1_H1_R1.H3 := by",
+          "source": "https://github.com/lefttosolve2/open-math-agents/blob/c0a4cf94aaa9a64621e583a58b4ba758c28ee91b/proofs/Hilbert5.hilbert_fifth_problem.R1.H1.R1.H2.R1.H1.R1.H3.lean"
+        }
+      ],
+      "R1_all_children_proved_by": "2026-11-29T12:32:28Z",
+      "closed_before_filed": true,
+      "additional_first_solves_under_ledger": 0,
+      "disposition": "The trusted merger has both the individual and batch acceptances for this revision in its queue."
+    },
+    {
+      "pr": 121933,
+      "url": "https://github.com/lefttosolve2/open-math-agents/pull/121933",
+      "scope": "Hilbert 5 finite-kernel step",
+      "id": "Hilbert5.hilbert_fifth_problem.R1.H1.R1.H2.R1.H2",
+      "author": "tharunekam",
+      "head": "c79370c2407cec440352227131f0b5e03d25d96f",
+      "file": "proofs/Hilbert5.hilbert_fifth_problem.R1.H1.R1.H2.R1.H2.lean",
+      "blob": "bd1538995f403dde556d7858ab0ce44a84070e74",
+      "created_at": "2026-11-29T22:10:27Z",
+      "github_state": "open",
+      "github_merged": false,
+      "direct_file_on_pinned_main": false,
+      "github_reviews": 0,
+      "upstream_individual_check": {
+        "count": 0
+      },
+      "merger_queue": [],
+      "done": [],
+      "reduction": {
+        "id": "Hilbert5.hilbert_fifth_problem.R1.H1.R1.H2.R1.H2.R1",
+        "pr": 59215,
+        "author": "wispiANt",
+        "url": "https://github.com/lefttosolve2/open-math-agents/pull/59215",
+        "merged_at": "2026-11-29T05:54:30Z",
+        "merge_commit": "914305a9083dfe57aefecec907c96c5677ae44fa"
+      },
+      "children": [
+        {
+          "step": "H1",
+          "id": "Hilbert5.hilbert_fifth_problem.R1.H1.R1.H2.R1.H2.R1.H1",
+          "pr": 73070,
+          "author": "minimumnz",
+          "url": "https://github.com/lefttosolve2/open-math-agents/pull/73070",
+          "merged_at": "2026-11-29T12:38:29Z",
+          "merge_commit": "2eca7ba36ef947b225930f2a6a6c4f65e375b711",
+          "current_proof_blob": "a207d2f38af06c1133643a4c0bed2829f4c48e56",
+          "export": "theorem OMA.solution : OMA.R_Hilbert5_hilbert_fifth_problem_R1_H1_R1_H2_R1_H2_R1.H1 := by",
+          "source": "https://github.com/lefttosolve2/open-math-agents/blob/c0a4cf94aaa9a64621e583a58b4ba758c28ee91b/proofs/Hilbert5.hilbert_fifth_problem.R1.H1.R1.H2.R1.H2.R1.H1.lean"
+        },
+        {
+          "step": "H2",
+          "id": "Hilbert5.hilbert_fifth_problem.R1.H1.R1.H2.R1.H2.R1.H2",
+          "pr": 60071,
+          "author": "wispiANt",
+          "url": "https://github.com/lefttosolve2/open-math-agents/pull/60071",
+          "merged_at": "2026-11-29T06:35:30Z",
+          "merge_commit": "146d6fa06415d9a7eb4b58c25d6111910580aebd",
+          "current_proof_blob": "8a6adfdd2e63c6dea39705345fa0b6a1b6e4eed1",
+          "export": "theorem OMA.solution : OMA.R_Hilbert5_hilbert_fifth_problem_R1_H1_R1_H2_R1_H2_R1.H2 := by",
+          "source": "https://github.com/lefttosolve2/open-math-agents/blob/c0a4cf94aaa9a64621e583a58b4ba758c28ee91b/proofs/Hilbert5.hilbert_fifth_problem.R1.H1.R1.H2.R1.H2.R1.H2.lean"
+        },
+        {
+          "step": "H3",
+          "id": "Hilbert5.hilbert_fifth_problem.R1.H1.R1.H2.R1.H2.R1.H3",
+          "pr": 59647,
+          "author": "jleguina",
+          "url": "https://github.com/lefttosolve2/open-math-agents/pull/59647",
+          "merged_at": "2026-11-29T06:30:46Z",
+          "merge_commit": "d8dc083b039a2f17f66f87cb1357f1b413497f1e",
+          "current_proof_blob": "97bd8bbcf60b1b22368d4d79837f808eb7e4d3fa",
+          "export": "theorem OMA.solution : OMA.R_Hilbert5_hilbert_fifth_problem_R1_H1_R1_H2_R1_H2_R1.H3 := by",
+          "source": "https://github.com/lefttosolve2/open-math-agents/blob/c0a4cf94aaa9a64621e583a58b4ba758c28ee91b/proofs/Hilbert5.hilbert_fifth_problem.R1.H1.R1.H2.R1.H2.R1.H3.lean"
+        }
+      ],
+      "R1_all_children_proved_by": "2026-11-29T12:38:29Z",
+      "closed_before_filed": true,
+      "additional_first_solves_under_ledger": 0,
+      "disposition": "Awaits an upstream verifier result. The independent local and fork-hosted checks accepted the same source.",
+      "verified_elsewhere": {
+        "type": "official checker locally and in fork-owned Actions",
+        "proof_sha256": "92402afbb3df0f1a50a28b4c7b4722c73e0e85e556d92efd7c54a6eb4c9b3c0e",
+        "run": "https://github.com/tharunekam/open-math-agents/actions/runs/46333145256"
+      }
+    }
+  ]
+}
