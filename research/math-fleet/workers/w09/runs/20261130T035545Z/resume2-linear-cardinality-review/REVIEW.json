@@ -1,0 +1,120 @@
+{
+  "schema_version": 1,
+  "reviewer_id": "/root/live_proof_review",
+  "reviewed_at": "2026-11-30T05:02:55.547364+00:00",
+  "new_component_author": "/root/repository_scope_audit",
+  "independent_of_new_component_author": true,
+  "independent_of_all_copied_dependency_authors": false,
+  "dependency_review_scope": "Reviewer authored the earlier arithmetic dependency; its separately recorded independent review is by the current linear-component author. New seven base and three composition theorems reviewed independently.",
+  "repository_scope": "tharunekam/open-math-agents",
+  "verdict": "pass_ordinary_mathematics_and_source_review_only",
+  "sources": [
+    {
+      "path": "resume2-linear-cardinality/LinearAutomorphismCardinality.lean",
+      "sha256": "f90aa43de639418ce8dedf5e0d85865c090302c07246caf3398d4452806b53a1",
+      "git_blob": "937fbb62c6f108aa8331fe64e1eb6aeeea646a58",
+      "bytes": 5203,
+      "public_theorems": 7
+    },
+    {
+      "path": "resume2-linear-cardinality/LinearAutomorphismSubgroupBound.lean",
+      "sha256": "020c981aaca41ce522290a8fbed4e7545e48da0ca4aea1b58e350ad58e9634d9",
+      "git_blob": "bef9d396239af4560ca6c085ca30631b12d7ace6",
+      "bytes": 20751,
+      "public_theorems_including_dependencies": 26,
+      "new_composition_theorems": 3
+    }
+  ],
+  "new_public_declarations": [
+    "LinearAutomorphismCardinality.card_linearEquiv_le_card_fun",
+    "LinearAutomorphismCardinality.two_le_card_field",
+    "LinearAutomorphismCardinality.card_linearMap_eq_pow_finrank_sq",
+    "LinearAutomorphismCardinality.card_linearEquiv_le_pow_finrank_sq",
+    "LinearAutomorphismCardinality.exponent_le_of_pow_le_two_pow",
+    "LinearAutomorphismCardinality.exists_dyadic_bracket",
+    "LinearAutomorphismCardinality.card_linearEquiv_le_two_pow_sq",
+    "LinearAutomorphismSubgroupBound.card_subgroup_linearEquiv_le_of_dyadic",
+    "LinearAutomorphismSubgroupBound.card_subgroup_linearEquiv_le_of_card_eq",
+    "LinearAutomorphismSubgroupBound.card_subgroup_linearEquiv_le"
+  ],
+  "blocking_mathematical_objections": [],
+  "concrete_source_corrections_requested": [],
+  "checks_passed": [
+    "all_ten_new_statements_and_proofs_read",
+    "function_and_linear_map_injections",
+    "finite_codomain_cardinality_directions",
+    "zero_one_field_injection",
+    "linear_map_dimension_and_cardinality",
+    "explicit_finite_and_finite_dimensional_assumptions",
+    "scalar_vector_universes_and_field_only_section_variables",
+    "dyadic_exponent_comparison",
+    "dyadic_induction_base_successor_and_positive_q_conversion",
+    "q_one_dimension_zero_and_exact_power_of_two_endpoints",
+    "natural_exponent_chain",
+    "actual_subgroup_count_with_no_subgroup_bound_premise",
+    "internally_chosen_positive_dyadic_index",
+    "exact_frozen_dependency_bodies_once_each",
+    "complete_bundle_reconstructed_without_executing_builder",
+    "both_sources_pass_unchanged_adapter_policy",
+    "prior_requests_and_guard_unchanged"
+  ],
+  "source_api_evidence": {
+    "repository": "tharunekam/open-math-agents",
+    "commit": "528f38f78a24a16b211dc1bb4b27fe3e1b376221",
+    "path": "proofs/Erdos1162.erdos_1162.variants.roney_dougal_tracey.R1.H2.R2.H2.R1.H1.R1.H3.lean",
+    "git_blob": "e37b5d863aa95c31b54984c8e6b60349c2e40626",
+    "access": "Previously fetched exact same-repository source re-read from tool-result cache.",
+    "observed_patterns": [
+      "Finite.of_injective DFunLike.coe DFunLike.coe_injective",
+      "Module.card_eq_pow_finrank",
+      "Module.finrank_linearMap",
+      "Nat.card_eq_fintype_card",
+      "Nat.card_le_card_of_injective",
+      "Nat.pow_le_pow_left",
+      "Nat.pow_le_pow_right",
+      "Nat.one_le_two_pow"
+    ],
+    "compiler_evidence": false
+  },
+  "prior_dependency_reviews": [
+    {
+      "path": "resume2-generator-review/REVIEW.json",
+      "sha256": "e0a5f13a18677333d700c6c7ed77a18974d924475c46f69a6c0fe136c2b1e373",
+      "independent_review_exists": true
+    },
+    {
+      "path": "resume2-arithmetic-review/REVIEW.json",
+      "sha256": "0d83088655524c291d12621c9808686a9fb86515213b2f5dd4929b7b5ffba7cd",
+      "independent_review_exists": true
+    }
+  ],
+  "byte_and_policy_checks": {
+    "path": "BYTE_AND_POLICY_CHECK.json",
+    "sha256": "edb82849213d44b837c24384be90c750d515a8ca13ebb6a27909f0ab04ba6e25"
+  },
+  "detailed_review": {
+    "path": "REVIEW.md",
+    "sha256": "5c65f0f91205002f3889ea92770e9fd880f86238b24e57f1e1117e54c39a88c0"
+  },
+  "unverified_compiler_obligations": [
+    "generic_module_cardinality_universe_and_typeclass_inference",
+    "DFunLike_LinearEquiv_coercion_and_injection",
+    "finite_automorphism_and_group_instances",
+    "Bool_field_simplification",
+    "natural_power_argument_inference",
+    "omega_and_rewrite_elaboration",
+    "copied_dependency_elaboration",
+    "actual_transitive_axiom_reports"
+  ],
+  "compilation_run": false,
+  "kernel_verification_run": false,
+  "actual_axiom_dependency_audit_run": false,
+  "claims_formal_acceptance": false,
+  "claims_affine_or_wreath_container_construction": false,
+  "claims_large_orbit_generator_theorem": false,
+  "claims_full_H2_target": false,
+  "new_remote_fetches": 0,
+  "other_repository_access": false,
+  "github_mutations": 0,
+  "runtime_installed": false
+}

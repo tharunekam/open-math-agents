@@ -78,3 +78,18 @@ A third standalone candidate, `FiniteGroupGeneratorBound.lean`, now proves the
 elementary two-coset doubling, exact generator tuples, and subgroup cardinal bound
 needed for the coarse container construction. It is independently source reviewed
 and not yet kernel checked; it is not part of PR9's frozen two-helper batch.
+
+
+## Next generator batch: PR14
+
+https://github.com/tharunekam/open-math-agents/pull/14 queues the independently
+reviewed finite-group order-to-generators and subgroup-count helper. It changes
+only the existing request file. Its exact request SHA-256 is
+`2a2ee50a839ab0b5fd4288bf0727480b42473c0ea905527ef2cbd7e390d6625f`.
+Ten fully explicit theorem guards require twenty actual axiom reports. The live
+owner chooses timing and a single-commit squash, coordinating with PR9.
+
+Further candidates now cover the actual ordered-factorization chain bound,
+finite-linear subgroup bound, and real exponent arithmetic. Their exact source
+status and independent reviews are in MILESTONE_5.json. None is claimed kernel
+checked. Affine/wreath constructions and the large-orbit generator theorem remain.

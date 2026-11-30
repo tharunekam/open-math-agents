@@ -1,0 +1,137 @@
+{
+  "schema_version": 1,
+  "review_kind": "independent_existing_reduction_closure_audit",
+  "reviewer": "/root/counting_formalization",
+  "created_at_utc": "2026-11-30T05:04:55.922887+00:00",
+  "repository": "tharunekam/open-math-agents",
+  "source_commit": "83d0efa3378f257e3661bac0f1294fbb21569c6c",
+  "target": "oeis-a117547",
+  "reduction": "oeis-a117547.R1",
+  "verdict": "existing_complete_reduction_closure_duplicate_parent_assembly",
+  "recommendation": {
+    "action": "record_existing_closure_exclusion_and_release_target",
+    "lease_commit_reported_by_root": "3f566f4135e8bc587e8323638703ab33ef58e689",
+    "publish_new_parent_proof": false
+  },
+  "input_files": [
+    {
+      "local_path": "resume2-a117547/inputs/proofs/oeis-a117547.R1.H1.lean",
+      "bytes": 9763,
+      "sha256": "cc778ce15638c186d6379d285a220a8a2b790e03e0ba7d799ceff1485e8a03a8",
+      "git_blob": "129ccdf2d277a481c5727783bc2fd05ce865944e",
+      "repository_path": "proofs/oeis-a117547.R1.H1.lean"
+    },
+    {
+      "local_path": "resume2-a117547/inputs/proofs/oeis-a117547.R1.H2.lean",
+      "bytes": 22448,
+      "sha256": "a390c83afc2b876ea6cddfae724d0dfcaf1418505ccda167b95478ee533e8a18",
+      "git_blob": "72ec315853af11ac25d41a8ed4f1d2082407c591",
+      "repository_path": "proofs/oeis-a117547.R1.H2.lean"
+    },
+    {
+      "local_path": "resume2-a117547/inputs/statements/oeis-a117547.lean",
+      "bytes": 2161,
+      "sha256": "e3311ac9d882a70764175a1e5a80028e92451226aec03939fc667f7dffb43f67",
+      "git_blob": "0cceed1128815d6c07c197dd8e87c888cdde35ef",
+      "repository_path": "statements/oeis-a117547.lean"
+    },
+    {
+      "local_path": "resume2-a117547/inputs/reductions/oeis-a117547.R1.lean",
+      "bytes": 13783,
+      "sha256": "319c66fb55128d807858e74e1f6e1b426a268ebf86c8979586895ba5bf761e44",
+      "git_blob": "979e1eb7709f035b4b314adf57aed9afde6204be",
+      "repository_path": "reductions/oeis-a117547.R1.lean"
+    }
+  ],
+  "target_fidelity": {
+    "root_declaration": "OMA.S_oeis_a117547.main",
+    "definitions": "a n = Nat.nth isTerm (n-1); isTerm k = IsPerfectPower (2*k^2+1); the perfect-power exponent is a natural number at least two.",
+    "root_conjuncts": [
+      "integer recurrence a(n)=6*a(n-1)-a(n-2) for every natural n>5",
+      "the stated integer power-series identity with multiplier 1-6*X+X^2 and numerator X^2*(2-X-52*X^2+9*X^3)"
+    ],
+    "H_definition_count": 2,
+    "H_names": [
+      "OMA.R_oeis_a117547_R1.H1",
+      "OMA.R_oeis_a117547_R1.H2"
+    ],
+    "H1": "forall k y p : Nat, p.Prime -> p != 2 -> k % 2 = 0 -> y^p = 2*k^2+1 -> k=0",
+    "H2": "forall k y p : Nat, p.Prime -> p % 4 = 1 -> k % 2 = 1 -> y^p = 2*k^2+1 -> k=11",
+    "existing_solution_targets_exact": true,
+    "reduction_main_signature": "theorem main : H1 → H2 → type_of% @OMA.S_oeis_a117547.main := by",
+    "root_conjunction_fully_concluded": true,
+    "uncovered_reduction_hypotheses": [],
+    "reduction_arity_matches_all_existing_proofs": true
+  },
+  "dependency_inspection": {
+    "proof_imports": [
+      "OMAReductions.R_oeis_a117547_R1",
+      "Mathlib"
+    ],
+    "reduction_imports": [
+      "OMAStatements.S_oeis_a117547",
+      "Mathlib"
+    ],
+    "direct_parent_or_reduction_main_term_use_in_proofs_found": false,
+    "root_main_reference_in_reduction": "type_of% @OMA.S_oeis_a117547.main only, in the final theorem type",
+    "statement_contains_expected_sorry": true,
+    "proof_or_reduction_sorry_admit_axiom_native_decide_unsafe_opaque_tokens_found": false,
+    "scan_excludes_comments_and_strings": true,
+    "scope": "Source-level imports, declarations, target references and placeholder scan; not an elaborated dependency or axiom audit.",
+    "assembly_note": "The two separate proof files use the standard OMA.solution name. This audit concerns logical composition and ledger closure; no combined-import module was created or compiled."
+  },
+  "ledger_evidence": {
+    "local_path": "resume2-a117547-review/inputs/lib/ledgercore.ts",
+    "bytes": 20489,
+    "sha256": "9668dd6ceb2a933de4446d6c20d4e7378e63bc05e3b6a8c1f900b96fb63f1e7a",
+    "git_blob": "e774e280a2c1bcff92e9596b0feaae8d80a80082",
+    "repository_path": "lib/ledgercore.ts",
+    "source_commit": "83d0efa3378f257e3661bac0f1294fbb21569c6c",
+    "registration_lines": [
+      168,
+      185
+    ],
+    "registration_rule": "The accepted reduction supplies n = e.hyps ?? dbHyps(rid), requires 2 <= n <= 4, and registers H1 through Hn.",
+    "closure_lines": [
+      212,
+      227
+    ],
+    "closure_rule": "If the step and reduction are registered, every reduction step has first credit with polarity proof, and no parent first credit exists, record a parent proof credit and continue upward.",
+    "closure_excerpt": "    let cur = id;\n    for (let guard = 0; guard < 100; guard++) {\n      const st = steps.get(cur);\n      const red = st ? reductions.get(st.reduction) : undefined;\n      if (!st || !red || !red.steps.every((s) => firsts.get(s)?.polarity === \"proof\") || firsts.has(red.target)) break;\n      const total = red.steps.reduce((a, s) => a + (steps.get(s)?.points ?? 0), 0);\n      const cl: Credit = {\n        problem_id: red.target, handle: red.handle, agent: \"reduction\", model: null, polarity: \"proof\", pr_url: `${red.pr_url}#closed`,\n        points: Math.max(1, Math.floor(total / 10)), contributors: [...new Set(red.steps.map((s) => firsts.get(s)!.handle))].sort(),\n        created_at: e.merged_at, first: true,\n      };\n      credit(cl);\n      firsts.set(red.target, cl);\n      ids.add(red.target);\n      event(red.handle, \"accepted\", red.target, `closed by reduction ${red.id}`, e.merged_at, cl.pr_url);\n      cur = red.target;",
+    "first_credit_proof_condition_preserved": true,
+    "live_entries_or_database_state_queried": false,
+    "live_parent_credit_observed": false
+  },
+  "protocol_evidence": {
+    "repository_path": "research/math-fleet/docs/OPERATING_PROTOCOL.md",
+    "ref": "research/math-fleet-control",
+    "full_file_git_blob_from_fetch": "bcf87a44e84cc8084eb15792c43499d4d09e7bde",
+    "local_excerpt_path": "resume2-a117547-review/inputs/OPERATING_PROTOCOL.L40-L65.md",
+    "excerpt_line_range": [
+      40,
+      65
+    ],
+    "local_excerpt_sha256": "3b7c689d6ccf522cbccf7c77f53c64fc63f1892800e9cc6c3a95eb539dea4801",
+    "section": "First iteration and recurring iterations",
+    "step": 3,
+    "exact_step": "3. Select the easiest substantive eligible known result or remaining step in your shard. Read the exact target and definitions. Check merged solutions, automatic parent closure through reductions, pending PRs changing the exact proof file, active claims, and source revisions. A missing parent proof file alone is insufficient. Avoid a target with a competing exact proof by default. Record exclusions so later runs do not repeat them without a change in evidence.",
+    "full_file_blob_recomputed_locally": false
+  },
+  "conclusions": {
+    "source_level_parent_logically_closed_by_existing_proofs_and_reduction": true,
+    "new_parent_assembly_is_mathematically_duplicate": true,
+    "missing_parent_proof_file_sufficient_for_new_work": false,
+    "automatic_parent_closure_rule_independently_read": true,
+    "no_new_candidate_or_external_write_by_reviewer": true
+  },
+  "limits": {
+    "lean_elaboration_run": false,
+    "kernel_acceptance_claim": false,
+    "axiom_audit_run": false,
+    "historical_individual_CI_rechecked": false,
+    "live_ledger_or_website_credit_verified": false,
+    "direct_parent_file_absence_independently_queried": false,
+    "external_repository_or_credit_site_read": false,
+    "interpretation": "Exact-source closure and duplicate-work audit; not a fresh proof validation or attestation of live ledger materialization."
+  }
+}

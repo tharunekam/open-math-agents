@@ -1,0 +1,103 @@
+{
+  "schema_version": 1,
+  "reviewer_id": "/root/live_proof_review",
+  "reviewed_at": "2026-11-30T04:51:08.202336+00:00",
+  "independent_of_proof_author": true,
+  "repository_scope": "tharunekam/open-math-agents",
+  "source": {
+    "path": "resume2-counting/BoundedOrbitExponent.lean",
+    "sha256": "13042841c7038cbb93e0c9095e00b519bd7ac0e0360092fda5a036ba40d0dbb9",
+    "git_blob": "cbb48dd0011c99fc9f4a65ea8512cfdaaa138f47",
+    "bytes": 4356
+  },
+  "verdict": "pass_ordinary_mathematics_and_source_review_only_after_correction",
+  "blocking_mathematical_objections": [],
+  "outstanding_concrete_source_corrections": [],
+  "public_theorem_names": [
+    "BoundedOrbitExponent.degree_square_budget",
+    "BoundedOrbitExponent.small_large_exponent_budget",
+    "BoundedOrbitExponent.count_of_kernel_lifts",
+    "BoundedOrbitExponent.container_overhead_exponent",
+    "BoundedOrbitExponent.absorb_container_overhead"
+  ],
+  "revision_history": [
+    {
+      "original_sha256": "9b03d211a25e713c6573f5492b43c74d23a43c3cd4c1383165153b023da2a70d",
+      "original_git_blob": "3e3cdb6613aade33d2b10bb1195051f59103b1e4",
+      "original_bytes": 4352,
+      "finding": "Forward rpow_add rewrite can match the inner exponent sum of the left factor first.",
+      "correction": "Reverse the rpow_add rewrite to combine the complete product.",
+      "author_applied": true,
+      "exact_only_byte_change_verified": true,
+      "corrected_sha256": "13042841c7038cbb93e0c9095e00b519bd7ac0e0360092fda5a036ba40d0dbb9",
+      "compiler_failure_observed": false
+    }
+  ],
+  "checks_passed": [
+    "all_five_full_statements_and_proofs_read",
+    "quadratic_gap_exactly_d1_times_d2",
+    "tuple_coefficient_32_matches_quadratic_denominator_16",
+    "monotone_error_without_sign_assumption",
+    "natural_to_real_count_cast",
+    "nonnegative_base_power_monotonicity",
+    "explicit_rpow_mul_and_natCast_conversion",
+    "corrected_reverse_rpow_add_whole_product",
+    "positive_base_exponent_monotonicity",
+    "zero_n_k_and_zero_count_endpoints_where_admitted",
+    "sqrt_one_lower_bound_under_one_le_n",
+    "container_coefficients_8_plus_65_equal_73",
+    "arbitrary_real_l_and_scalar_g",
+    "no_structural_or_catalogue_target_claim",
+    "unchanged_adapter_source_policy_pass",
+    "frozen_prior_artifacts_unchanged"
+  ],
+  "api_evidence": {
+    "repository": "tharunekam/open-math-agents",
+    "commit": "528f38f78a24a16b211dc1bb4b27fe3e1b376221",
+    "path": "reductions/Erdos1162.erdos_1162.variants.roney_dougal_tracey.R1.H2.R2.H2.R1.H1.R1.lean",
+    "local_path": "fleet-resume/target-reduction.lean",
+    "git_blob": "6794c43a04cce6cfdead924756ed42efa19fc949",
+    "sha256": "a1dd496150dc4c80083fef30c8eacaaf2383a80ffc4997f309982b26d237e6c5",
+    "patterns_observed": [
+      "Real.sqrt_le_sqrt",
+      "pow_le_pow_left\u2080",
+      "Real.rpow_mul",
+      "Real.rpow_natCast",
+      "Real.rpow_le_rpow_of_exponent_le",
+      "mul_le_mul",
+      "rw [\u2190 Real.rpow_add"
+    ],
+    "scope": "Same-repository pinned source text, not a fresh compiler result."
+  },
+  "unverified_compiler_obligations": [
+    "coercion_and_natural_real_power_inference",
+    "exact_mod_cast_elaboration",
+    "sqrt_monotonicity_and_simp",
+    "power_lemma_elaboration",
+    "nlinarith_and_linarith_tactic_acceptance",
+    "actual_transitive_axiom_reports"
+  ],
+  "source_policy_adapter_sha256": "e56a51a15f49fe7b4b234144450a0b0733100d151a8c20820f0b756f2af2afcf",
+  "frozen_artifact_sha256s": {
+    "resume2-counting/KernelLiftCounting.lean": "9e98d91b0311de3e3573fc33d8e0f74109069c2f9321257e79bfa64e14148974",
+    "resume2-counting/CoarseContainerArithmetic.lean": "bace6dc2d66c8eb36c1092710da7f474c377baa53625ea05b6ad4864ac116652",
+    "resume2-helper-request/request.json": "93529c7f379e81bcd2b8947e37e8bf1d29de30b97a2255aa719efc35752c9303",
+    "resume2-helper-request/PACKET_MANIFEST.json": "8666566683cb711daa7e7bfa53c0097ebaaea5f194e2435f338ada9f67ccab9c",
+    "resume2-generator-request/guards/FiniteGroupGeneratorBound.guard.lean": "b856aca7f6eb1de28dda0ef987f1bc1b9d104ba144f951b2971a6e025bcfda21",
+    "resume2-generator-request/request.template.json": "57acbfad853f54c8a528e83b52309d52c66c848616215bbebe88e132c4fda582"
+  },
+  "detailed_review": {
+    "path": "REVIEW.md",
+    "sha256": "842fb14e06b658d1a81ba3bb1f899e8071d800b1efb27c28bee7bfc046fd049e"
+  },
+  "compilation_run": false,
+  "kernel_verification_run": false,
+  "actual_axiom_dependency_audit_run": false,
+  "claims_formal_acceptance": false,
+  "claims_target_H2_proved": false,
+  "claims_container_construction": false,
+  "claims_large_orbit_generator_theorem": false,
+  "other_repository_access": false,
+  "github_mutations": 0,
+  "runtime_installed": false
+}

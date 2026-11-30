@@ -1,0 +1,107 @@
+{
+  "schema_version": 1,
+  "repository": "tharunekam/open-math-agents",
+  "status": "independent_mathematical_and_source_review_passed_no_compilation",
+  "compiled": false,
+  "kernel_verified": false,
+  "official_problem_acceptance": false,
+  "remote_writes_by_author": false,
+  "files": [
+    {
+      "path": "LinearAutomorphismCardinality.lean",
+      "sha256": "f90aa43de639418ce8dedf5e0d85865c090302c07246caf3398d4452806b53a1",
+      "git_blob": "937fbb62c6f108aa8331fe64e1eb6aeeea646a58",
+      "bytes": 5203,
+      "lines": 131
+    },
+    {
+      "path": "LinearAutomorphismSubgroupBound.lean",
+      "sha256": "020c981aaca41ce522290a8fbed4e7545e48da0ca4aea1b58e350ad58e9634d9",
+      "git_blob": "bef9d396239af4560ca6c085ca30631b12d7ace6",
+      "bytes": 20751,
+      "lines": 535
+    },
+    {
+      "path": "build_bundle.py",
+      "sha256": "a58d1a979a0ee7928c1d7608d8ce561b42f9d71c325fdf095065fefe1aa6cb29",
+      "git_blob": "dc1f20585bd26edde31e8662be0b6b2a370ad54e",
+      "bytes": 4194,
+      "lines": 104
+    },
+    {
+      "path": "DEVELOPMENT.md",
+      "sha256": "c5c7381f7f5255850ea856340411a7b54ba65522ea7a0517d93925901f877301",
+      "git_blob": "a5e29697e953c365f5772ced8236557cbfcc0c09",
+      "bytes": 9546,
+      "lines": 111
+    },
+    {
+      "path": "ASSEMBLY_CHECKS.json",
+      "sha256": "0ebb0c8d57aa077805f1ac8a31feeaa7c98a8599af3dc759bf18a94630b50498",
+      "git_blob": "abaccf055daeca0551cc1d7c6602d8c32a028bb4",
+      "bytes": 1150,
+      "lines": 27
+    }
+  ],
+  "dependencies": [
+    {
+      "path": "../resume2-counting/FiniteGroupGeneratorBound.lean",
+      "sha256": "35a58cdb63aa80097e303d8be9b15040f04f087726b33d0b00b8653d05b2936e",
+      "commit": "82b4a15a2ecf7415c8ffa126478f9facdb4edcc6",
+      "unchanged": true,
+      "assembly_transform": "remove exact first import Mathlib line only; preserve remaining bytes"
+    },
+    {
+      "path": "../resume2-counting/CoarseContainerArithmetic.lean",
+      "sha256": "bace6dc2d66c8eb36c1092710da7f474c377baa53625ea05b6ad4864ac116652",
+      "commit": "7410370fefec79f61127bd15e7ad28d14ca948ee",
+      "unchanged": true,
+      "assembly_transform": "remove exact first import Mathlib line only; preserve remaining bytes"
+    }
+  ],
+  "source_pattern": {
+    "repository": "tharunekam/open-math-agents",
+    "commit": "528f38f78a24a16b211dc1bb4b27fe3e1b376221",
+    "git_blob": "e37b5d863aa95c31b54984c8e6b60349c2e40626",
+    "path": "proofs/Erdos1162.erdos_1162.variants.roney_dougal_tracey.R1.H2.R2.H2.R1.H1.R1.H3.lean"
+  },
+  "standalone_public_theorems": 7,
+  "new_composition_theorems": 3,
+  "final_statement": "Nat.card (Subgroup (V \u2243\u2097[F] V)) \u2264 2 ^ (64 * (Nat.card F) ^ (Module.finrank F V))",
+  "explicit_typeclass_hypotheses": [
+    "Field F",
+    "AddCommGroup V",
+    "Module F V",
+    "Finite F",
+    "Finite V",
+    "FiniteDimensional F V"
+  ],
+  "special_case_dimension_zero": "included via positive dyadic bracket for q=1",
+  "separate_runtime_required": true,
+  "independent_review": {
+    "reviewer": "/root/live_proof_review",
+    "scope": "seven new base theorems and three composition theorems; ordinary mathematics and source only",
+    "independent_of_new_component_author": true,
+    "independent_of_all_dependency_authors": false,
+    "dependency_review_note": "Reviewer authored the earlier arithmetic body; that body has a separate independent review by the current component author.",
+    "verdict": "pass_ordinary_mathematics_and_source_review_only",
+    "corrections_requested": [],
+    "files": [
+      {
+        "path": "../resume2-linear-cardinality-review/REVIEW.json",
+        "sha256": "2a5361e1e67053eb3e85fa74a9fec0f7086a66c13883082830d59a0ff12e1f58",
+        "bytes": 5230
+      },
+      {
+        "path": "../resume2-linear-cardinality-review/REVIEW.md",
+        "sha256": "5c65f0f91205002f3889ea92770e9fd880f86238b24e57f1e1117e54c39a88c0",
+        "bytes": 11418
+      },
+      {
+        "path": "../resume2-linear-cardinality-review/BYTE_AND_POLICY_CHECK.json",
+        "sha256": "edb82849213d44b837c24384be90c750d515a8ca13ebb6a27909f0ab04ba6e25",
+        "bytes": 2750
+      }
+    ]
+  }
+}

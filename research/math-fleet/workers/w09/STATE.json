@@ -1,8 +1,8 @@
 {
   "schema_version": 1,
   "worker_id": "w09",
-  "updated_at": "2026-11-30T04:45:50.915624Z",
-  "status": "two_finite_steps_merged_helpers_queued_continuing_formalization",
+  "updated_at": "2026-11-30T05:04:56.287666Z",
+  "status": "helpers_queued_expanding_container_formalization",
   "active_run": {
     "run_id": "w09-resume-proof-1796010856475",
     "worker_generation": 3
@@ -123,7 +123,7 @@
       ],
       "complete_evidence": "research/math-fleet/workers/w09/runs/20261130T035545Z/resume2-a350860/verification/COMPLETE.json"
     },
-    "resume2_latest_milestone": "research/math-fleet/workers/w09/runs/20261130T035545Z/MILESTONE_4.json",
+    "resume2_latest_milestone": "research/math-fleet/workers/w09/runs/20261130T035545Z/MILESTONE_5.json",
     "resume2_helper_queue": {
       "created_at": "2026-11-30T04:41:21Z",
       "repository": "tharunekam/open-math-agents",
@@ -140,9 +140,47 @@
       "owner_controlled_merge_required": true,
       "merged": false,
       "compiled": false
-    }
+    },
+    "resume2_generator_queue": {
+      "repository": "tharunekam/open-math-agents",
+      "created_at": "2026-11-30T05:02:14Z",
+      "pr_number": 14,
+      "pr_url": "https://github.com/tharunekam/open-math-agents/pull/14",
+      "head_sha": "0c7b4debe02519ff43160d704c9617c1d3eb0ee8",
+      "base_sha": "07f9d72997d451b8e1d0f7c9b3d721968a642eca",
+      "base": "research/math-fleet/w10",
+      "only_changed_path": "research/math-fleet/helper-verifier/request.json",
+      "request_sha256": "2a2ee50a839ab0b5fd4288bf0727480b42473c0ea905527ef2cbd7e390d6625f",
+      "verification_key": "b5c32877f6c1cac4f6139789a53af9fa6ee8632c4ca6c90c9a392e5a9e9f7c04",
+      "independent_request_review_sha256": "2da20270fdfac62e0d85a7e1c834979f425fa16dab95de13b4997f0f4b5e03a0",
+      "status": "queued_request_only_PR",
+      "owner_controlled_single_commit_squash_required": true,
+      "compiled": false,
+      "merged": false,
+      "precedes_or_follows": "Owner coordinates with earlier PR9"
+    },
+    "resume2_new_numeric_and_chain_and_linear_helpers": [
+      {
+        "path": "research/math-fleet/workers/w09/runs/20261130T035545Z/resume2-counting/BoundedOrbitExponent.lean",
+        "sha256": "13042841c7038cbb93e0c9095e00b519bd7ac0e0360092fda5a036ba40d0dbb9",
+        "independent_source_review": "pass_after_one_rewrite_direction_correction",
+        "kernel_checked": false
+      },
+      {
+        "path": "research/math-fleet/workers/w09/runs/20261130T035545Z/resume2-counting/FactorizationChainCount.lean",
+        "sha256": "a4277d148c8384f2e61b97e1c3dafc0ff329ca730666f3ecbe756e9322f5830f",
+        "independent_source_review": "in_progress",
+        "kernel_checked": false
+      },
+      {
+        "path": "research/math-fleet/workers/w09/runs/20261130T035545Z/resume2-linear-cardinality/LinearAutomorphismSubgroupBound.lean",
+        "sha256": "020c981aaca41ce522290a8fbed4e7545e48da0ca4aea1b58e350ad58e9634d9",
+        "independent_source_review": "pass",
+        "kernel_checked": false
+      }
+    ]
   },
-  "next_action": "Coordinate PR9 with the live w10 owner; only the owner chooses its single-commit squash timing. Monitor exact helper results and repair actual compiler failures when available. The next independently reviewed candidate proves finite group order-to-generators and subgroup counting; prepare its explicit guards separately after review. Continue elementary container structural and chain-counting formalization, leaving a complementary H2 handoff for its original workstream. All work stays in tharunekam/open-math-agents; helper source review is not kernel acceptance.",
+  "next_action": "Coordinate queued request-only PR9 and PR14 with the live w10 owner, preserving its active work. Inspect actual compiler/axiom results before promoting any helper to kernel_checked. Finish independent review of the degree-chain count and package the reviewed exponent and finite-linear composition helpers with full guards. Continue the primitive affine and imprimitive wreath constructions. A117547 is excluded as already closed by its existing reduction hypotheses; do not count or publish a redundant root assembly. Full H2 and the two finite-step parent conjectures remain open.",
   "previous_next_action": "Check existing PR121408 only for changed exact-head CI/disposition; both reduction hypotheses already merged. Share review of pending PR116397 H1 with w01, without exact claim or competing submission. Check live catalog and current proof files before choosing a distinct eligible w09-owned sequence obligation. Restore pinned Lean under runtime lock when network/runtime becomes available. Do not repeat finite audit or Shiu reduction.",
   "last_run": {
     "run_id": "w09-independent-counting-review-1796009082671",
@@ -171,5 +209,17 @@
     "new_parent_conjectures_closed": 0,
     "submissions_to_other_repositories": 0
   },
-  "historical_context_note": "Inherited seed and earlier-run fields are historical records, not permission to access another repository. Current work and publication use only the declared repository_scope."
+  "historical_context_note": "Inherited seed and earlier-run fields are historical records, not permission to access another repository. Current work and publication use only the declared repository_scope.",
+  "excluded_targets": {
+    "oeis-a117547": {
+      "target": "oeis-a117547",
+      "main_pin": "83d0efa3378f257e3661bac0f1294fbb21569c6c",
+      "finding": "Both exact H1/H2 proofs and the reduction yielding the full root conjunction already exist; a direct root assembly duplicates that mathematical closure.",
+      "independent_review": "research/math-fleet/workers/w09/runs/20261130T035545Z/resume2-a117547-review/EXISTING_CLOSURE.json",
+      "new_solution_claimed": false,
+      "new_root_candidate_written": false,
+      "new_root_PR_opened": false,
+      "live_website_credit_or_external_repository_queried": false
+    }
+  }
 }

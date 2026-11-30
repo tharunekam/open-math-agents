@@ -1,0 +1,26 @@
+{
+  "status": "provisional_review_packet_not_ready_for_submission",
+  "required_next_steps": [
+    "Independently review the frozen ten explicit guards and source-review binding.",
+    "Commit the unchanged guard under the canonical w09 worker path.",
+    "Read back the exact guard commit and path, checking SHA256 and Git blob; no remote guard existence is claimed before this step.",
+    "Replace only the guard commit placeholder with the actual read-back immutable commit and validate the final request with the unchanged deployed adapter.",
+    "Record immutable readback and final request hash in a final packet manifest.",
+    "Refresh current w10 owner lease and branch tip; coordinate any new request with that owner and the existing first request.",
+    "If authorized by the owner, propose a clean request-only PR based on current w10; only research/math-fleet/helper-verifier/request.json may change.",
+    "Owner-coordinated squash merge must produce one nonmerge commit whose sole parent equals push-before; no normal merge commit or mixed-path history.",
+    "Evaluate actual pinned compiler exit status and all 20 actual theorem axiom reports before claiming formal helper verification."
+  ],
+  "intended_request_path": "research/math-fleet/helper-verifier/request.json",
+  "intended_pr_base": "research/math-fleet/w10",
+  "intended_pr_changed_paths": [
+    "research/math-fleet/helper-verifier/request.json"
+  ],
+  "earlier_packet_modified": false,
+  "source_and_guard_must_be_pinned_independently_of_eventual_request_merge_commit": true,
+  "new_verifier_or_workflow_changes": false,
+  "manual_dispatch_requested": false,
+  "request_scope_repository": "tharunekam/open-math-agents",
+  "current_w10_tip_or_lease_refreshed": false,
+  "public_runtime_dependencies": "Inherited fixed public pins from the existing adapter; this request introduces no repository, command, runtime, or dependency selector."
+}

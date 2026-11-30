@@ -1,0 +1,106 @@
+{
+  "format": "final_offline_packet_inputs_not_an_adapter_request",
+  "repository": "tharunekam/open-math-agents",
+  "request_id": "w09-finite-group-generators-20261130",
+  "status": "source_and_guard_commits_bound_pending_independent_request_review",
+  "adapter": {
+    "commit": "a868b1b36b8a454cede7e0b803dce14e944a251a",
+    "path": "research/math-fleet/helper-verifier/verify.py",
+    "git_blob": "d53a17bf75a46212c8b9df658bfbea31e96bc28f",
+    "sha256": "e56a51a15f49fe7b4b234144450a0b0733100d151a8c20820f0b756f2af2afcf",
+    "local_path": "../resume2-helper-request/adapter/verify.py",
+    "unchanged": true
+  },
+  "source": {
+    "commit": "82b4a15a2ecf7415c8ffa126478f9facdb4edcc6",
+    "path": "research/math-fleet/workers/w09/runs/20261130T035545Z/resume2-counting/FiniteGroupGeneratorBound.lean",
+    "git_blob": "e4291f7f9a531ab9a6e114a38d00c6469a597dc6",
+    "sha256": "35a58cdb63aa80097e303d8be9b15040f04f087726b33d0b00b8653d05b2936e"
+  },
+  "source_local": "../resume2-counting/FiniteGroupGeneratorBound.lean",
+  "guard": {
+    "commit": "2ac16b5d14d973cf47e7846500d8e116e28927fe",
+    "path": "research/math-fleet/workers/w09/runs/20261130T035545Z/resume2-generator-request/guards/FiniteGroupGeneratorBound.guard.lean",
+    "git_blob": "37951c604361fb67989af647941b7acf6296039c",
+    "sha256": "b856aca7f6eb1de28dda0ef987f1bc1b9d104ba144f951b2971a6e025bcfda21"
+  },
+  "guard_local": "guards/FiniteGroupGeneratorBound.guard.lean",
+  "source_review": {
+    "commit": "82b4a15a2ecf7415c8ffa126478f9facdb4edcc6",
+    "path": "research/math-fleet/workers/w09/runs/20261130T035545Z/resume2-generator-review/REVIEW.json",
+    "git_blob": "8d3c8b1144c0b3c2b140fc3850512f7590a3ab31",
+    "sha256": "e0a5f13a18677333d700c6c7ed77a18974d924475c46f69a6c0fe136c2b1e373",
+    "local_path": "../resume2-generator-review/REVIEW.json",
+    "verdict": "pass_ordinary_mathematics_and_source_review_only"
+  },
+  "detailed_source_review": {
+    "commit": "82b4a15a2ecf7415c8ffa126478f9facdb4edcc6",
+    "path": "research/math-fleet/workers/w09/runs/20261130T035545Z/resume2-generator-review/REVIEW.md",
+    "git_blob": "864c01ac2a013887d184193e189c7c0ff85662d7",
+    "sha256": "db58e322aab40010f06e9c7767411a41ca0752d07161c31754d383881e955af2",
+    "local_path": "../resume2-generator-review/REVIEW.md"
+  },
+  "guard_review": {
+    "commit": "2ac16b5d14d973cf47e7846500d8e116e28927fe",
+    "path": "research/math-fleet/workers/w09/runs/20261130T035545Z/resume2-generator-request/GUARD_REVIEW.json",
+    "git_blob": "fbb0a1b4bdca9b46bfe557387a4d2f828235ce44",
+    "sha256": "77a0865dc68539e430ebfc8eb2fe0d5732f921c1303d07313bb3fa78a47d24d0"
+  },
+  "guard_review_local": "GUARD_REVIEW.json",
+  "immutable_readback_provenance": "FINAL_READBACK_PROVENANCE.json",
+  "declarations": [
+    {
+      "name": "FiniteGroupGeneratorBound.mem_closure_prepend",
+      "guard_name": "OMA.Research.FiniteGroupGeneratorBound.Guards.mem_closure_prepend"
+    },
+    {
+      "name": "FiniteGroupGeneratorBound.closure_le_closure_prepend",
+      "guard_name": "OMA.Research.FiniteGroupGeneratorBound.Guards.closure_le_closure_prepend"
+    },
+    {
+      "name": "FiniteGroupGeneratorBound.closure_prepend_le",
+      "guard_name": "OMA.Research.FiniteGroupGeneratorBound.Guards.closure_prepend_le"
+    },
+    {
+      "name": "FiniteGroupGeneratorBound.closure_prepend_one_eq",
+      "guard_name": "OMA.Research.FiniteGroupGeneratorBound.Guards.closure_prepend_one_eq"
+    },
+    {
+      "name": "FiniteGroupGeneratorBound.exists_padding",
+      "guard_name": "OMA.Research.FiniteGroupGeneratorBound.Guards.exists_padding"
+    },
+    {
+      "name": "FiniteGroupGeneratorBound.two_mul_card_le_of_mem_not_mem",
+      "guard_name": "OMA.Research.FiniteGroupGeneratorBound.Guards.two_mul_card_le_of_mem_not_mem"
+    },
+    {
+      "name": "FiniteGroupGeneratorBound.exists_tuple_with_order_growth",
+      "guard_name": "OMA.Research.FiniteGroupGeneratorBound.Guards.exists_tuple_with_order_growth"
+    },
+    {
+      "name": "FiniteGroupGeneratorBound.subgroup_exists_generating_tuple_of_card_le",
+      "guard_name": "OMA.Research.FiniteGroupGeneratorBound.Guards.subgroup_exists_generating_tuple_of_card_le"
+    },
+    {
+      "name": "FiniteGroupGeneratorBound.every_subgroup_generated_by_tuple",
+      "guard_name": "OMA.Research.FiniteGroupGeneratorBound.Guards.every_subgroup_generated_by_tuple"
+    },
+    {
+      "name": "FiniteGroupGeneratorBound.card_subgroup_le_pow_of_card_le",
+      "guard_name": "OMA.Research.FiniteGroupGeneratorBound.Guards.card_subgroup_le_pow_of_card_le"
+    }
+  ],
+  "public_definition_prepend": {
+    "directly_listed_for_axiom_report": false,
+    "source_definition_reviewed": true,
+    "root_qualified_type_occurrences": 4,
+    "note": "The ten theorem guards refer to the original public definition wherever it occurs; no local replacement definition is introduced."
+  },
+  "prior_provisional_manifest_sha256": "e768b925348733e288e58968b3189907bd904799da60ec5c4f64bf4a5874f402",
+  "frozen_previous_artifacts_sha256": {
+    "resume2-counting/KernelLiftCounting.lean": "9e98d91b0311de3e3573fc33d8e0f74109069c2f9321257e79bfa64e14148974",
+    "resume2-counting/CoarseContainerArithmetic.lean": "bace6dc2d66c8eb36c1092710da7f474c377baa53625ea05b6ad4864ac116652",
+    "resume2-helper-request/request.json": "93529c7f379e81bcd2b8947e37e8bf1d29de30b97a2255aa719efc35752c9303",
+    "resume2-helper-request/PACKET_MANIFEST.json": "8666566683cb711daa7e7bfa53c0097ebaaea5f194e2435f338ada9f67ccab9c"
+  }
+}
