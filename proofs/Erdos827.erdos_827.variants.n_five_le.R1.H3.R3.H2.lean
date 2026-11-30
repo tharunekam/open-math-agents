@@ -2348,21 +2348,21 @@ def equalPairs (f : Fin 4 → β) : Finset (Fin 4 × Fin 4) :=
 
 def pairCount (f : Fin 4 → β) : ℕ := (equalPairs f).card
 
-def HasCollision (f : Fin 4 → β) : Prop :=
+abbrev HasCollision (f : Fin 4 → β) : Prop :=
   f 0 = f 1 ∨ f 0 = f 2 ∨ f 0 = f 3 ∨
   f 1 = f 2 ∨ f 1 = f 3 ∨ f 2 = f 3
 
 /-- Exactly two color classes, each containing two indices. -/
-def TwoPairs (f : Fin 4 → β) : Prop :=
+abbrev TwoPairs (f : Fin 4 → β) : Prop :=
   (f 0 = f 1 ∧ f 2 = f 3 ∧ f 0 ≠ f 2) ∨
   (f 0 = f 2 ∧ f 1 = f 3 ∧ f 0 ≠ f 1) ∨
   (f 0 = f 3 ∧ f 1 = f 2 ∧ f 0 ≠ f 1)
 
-def AllFour (f : Fin 4 → β) : Prop :=
+abbrev AllFour (f : Fin 4 → β) : Prop :=
   f 0 = f 1 ∧ f 0 = f 2 ∧ f 0 = f 3
 
 /-- Any three equal colors force the fourth. -/
-def NoThreeOne (f : Fin 4 → β) : Prop :=
+abbrev NoThreeOne (f : Fin 4 → β) : Prop :=
   (f 0 = f 1 → f 0 = f 2 → f 0 = f 3) ∧
   (f 0 = f 1 → f 0 = f 3 → f 0 = f 2) ∧
   (f 0 = f 2 → f 0 = f 3 → f 0 = f 1) ∧
@@ -2397,7 +2397,8 @@ theorem allFour_iff_constant (f : Fin 4 → β) :
 /- Exact classification of the four actual finite index colors.
 The forbidden (3,1) pattern is ruled out by NoThreeOne, not assumed away
 as an arithmetic bound. -/
-set_option maxHeartbeats 2400000 in
+set_option maxHeartbeats 8000000 in
+set_option maxRecDepth 16384 in
 theorem four_color_classification (f : Fin 4 → β) (h : NoThreeOne f) :
     pairCount f =
       2 * (if HasCollision f then 1 else 0) +
@@ -2406,35 +2407,51 @@ theorem four_color_classification (f : Fin 4 → β) (h : NoThreeOne f) :
     (6 ≤ pairCount f ↔ AllFour f) ∧
     (pairCount f = 4 ↔ TwoPairs f) ∧
     (0 < pairCount f ↔ HasCollision f) := by
-  classical
-  have huniv : (univ : Finset (Fin 4)) = {0, 1, 2, 3} := by
-    ext i
-    fin_cases i <;> simp
-  have count : pairCount f = ∑ i : Fin 4, ∑ j : Fin 4,
-      (if i ≠ j ∧ f i = f j then 1 else 0 : ℕ) := by
-    unfold pairCount equalPairs
-    rw [card_filter, sum_product]
-  simp only [count, huniv]
-  clear count huniv
-  have e10 : f 1 = f 0 ↔ f 0 = f 1 := eq_comm
-  have e20 : f 2 = f 0 ↔ f 0 = f 2 := eq_comm
-  have e30 : f 3 = f 0 ↔ f 0 = f 3 := eq_comm
-  have e21 : f 2 = f 1 ↔ f 1 = f 2 := eq_comm
-  have e31 : f 3 = f 1 ↔ f 1 = f 3 := eq_comm
-  have e32 : f 3 = f 2 ↔ f 2 = f 3 := eq_comm
-  rcases h with ⟨h012, h013, h023, h123⟩
-  by_cases h01 : f 0 = f 1 <;>
-    by_cases h02 : f 0 = f 2 <;>
-    by_cases h03 : f 0 = f 3 <;>
-    by_cases h12 : f 1 = f 2 <;>
-    by_cases h13 : f 1 = f 3 <;>
-    by_cases h23 : f 2 = f 3
-  all_goals
-    first
-    | solve | simp [HasCollision, TwoPairs, AllFour, e10, e20, e30, e21, e31, e32,
-        h01, h02, h03, h12, h13, h23]
-    | exfalso
-      grind
+  have table : ∀ a b c d : Fin 4,
+      let g : Fin 4 → Fin 4 := ![a,b,c,d]
+      NoThreeOne g →
+        pairCount g =
+          2 * (if HasCollision g then 1 else 0) +
+          2 * (if TwoPairs g then 1 else 0) +
+          10 * (if AllFour g then 1 else 0) ∧
+        (6 ≤ pairCount g ↔ AllFour g) ∧
+        (pairCount g = 4 ↔ TwoPairs g) ∧
+        (0 < pairCount g ↔ HasCollision g) := by
+    decide
+  let rank (x : β) : Fin 4 :=
+    if x = f 0 then 0 else if x = f 1 then 1 else if x = f 2 then 2 else 3
+  let g : Fin 4 → Fin 4 := fun i => rank (f i)
+  have lift (i : Fin 4) : f (g i) = f i := by
+    dsimp only [g, rank]
+    split_ifs with h0 h1 h2
+    · exact h0.symm
+    · exact h1.symm
+    · exact h2.symm
+    · fin_cases i
+      · exact False.elim (h0 rfl)
+      · exact False.elim (h1 rfl)
+      · exact False.elim (h2 rfl)
+      · rfl
+  have eqv (i j : Fin 4) : g i = g j ↔ f i = f j := by
+    constructor
+    · intro e
+      exact (lift i).symm.trans ((congrArg f e).trans (lift j))
+    · exact congrArg rank
+  have vector_eq : (![g 0, g 1, g 2, g 3] : Fin 4 → Fin 4) = g := by
+    funext i
+    fin_cases i <;> rfl
+  have no_three : NoThreeOne g := by
+    simpa only [NoThreeOne, eqv] using h
+  have checked := table (g 0) (g 1) (g 2) (g 3)
+  dsimp only at checked
+  rw [vector_eq] at checked
+  have result := checked no_three
+  have count : pairCount g = pairCount f := by
+    unfold pairCount
+    apply congrArg Finset.card
+    ext ij
+    simp only [equalPairs, mem_filter, eqv]
+  simpa only [count, HasCollision, TwoPairs, AllFour, eqv] using result
 
 /-- Sum the exact local classification over any finite family of four-faces.
 All counts are defined by finite color predicates. -/
@@ -3643,8 +3660,9 @@ theorem sum_colorFiber_card (s : Finset α) (c : α → β) :
   have h := sum_by_color_fibers s c (fun _ => 1)
   simpa only [Finset.sum_const, smul_eq_mul, mul_one] using h.symm
 
-/-- The universal 6894+864K bound for actual color fibers of 630 items.
+/- The universal 6894+864K bound for actual color fibers of 630 items.
 The left side is the item-indexed partner count used by the original source. -/
+omit [DecidableEq α] in
 theorem fiber_partner_bound (s : Finset α) (c : α → β)
     (hcard : s.card = 630)
     (hcap : ∀ r ∈ s.image c, (colorFiber s c r).card ≤ 36) :
