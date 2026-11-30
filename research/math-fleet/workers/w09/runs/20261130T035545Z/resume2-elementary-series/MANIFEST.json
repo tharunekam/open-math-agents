@@ -1,0 +1,93 @@
+{
+  "repository": "tharunekam/open-math-agents",
+  "status": "frozen_for_independent_review_uncompiled",
+  "created_at": "2026-11-30T07:41:19.007992+00:00",
+  "source": {
+    "path": "resume2-elementary-series/ElementaryNormalSeries.lean",
+    "sha256": "323239183d7a315301f24a8db30919d58999d9ac18f44465d1c09351085d1869",
+    "git_blob": "1c77d5e470244cc538500b45600f1a91b88b1028",
+    "bytes": 26138,
+    "remote_commit": null
+  },
+  "new_theorem_bodies": 28,
+  "exact_reused_theorem_bodies": 3,
+  "explicit_definitions": 11,
+  "structures": 1,
+  "inductive_families": 1,
+  "main_conclusion": "Actual G-normal elementary-factor chain; exact product of factor orders; each stored dimension equals actual prime-field finrank; 2^(sum dimensions) <= Nat.card G; affine-order dimension budget conditional only on the stated order bound.",
+  "induced_module_generator_saving_proved": false,
+  "independent_review": {
+    "status": "pending"
+  },
+  "validation": {
+    "assembly_checks": "ASSEMBLY_CHECKS.json",
+    "unchanged_adapter_policy": "pass",
+    "lean_compiled": false,
+    "kernel_checked": false,
+    "actual_axiom_reports": null
+  },
+  "dependencies": [
+    {
+      "path": "resume2-primitive/PrimitiveSolubleRegular.lean",
+      "sha256": "7a0fef8590b57e91ddf096ccdb246db5feff654360ccf43d93fd09ec87bb4604",
+      "extracted_declarations": [
+        "PrimitiveSolubleAction.exists_normal_elem_abelian"
+      ]
+    },
+    {
+      "path": "resume2-large-orbit-transport/NormalSeriesTransport.inc",
+      "sha256": "817f7e4d956197f02815d4b4a2c97bbda1cebc0d3c04e397bc9a13534ca81f0d",
+      "extracted_declarations": [
+        "LargeOrbitTransport.normal_comap_explicit",
+        "LargeOrbitTransport.comap_top_eq_top"
+      ]
+    }
+  ],
+  "files": [
+    {
+      "path": "ElementaryNormalSeries.lean",
+      "sha256": "323239183d7a315301f24a8db30919d58999d9ac18f44465d1c09351085d1869",
+      "bytes": 26138
+    },
+    {
+      "path": "ReviewedNormalInputs.inc",
+      "sha256": "aa7746ff2284eb565d4ba15be438db9762a7d7d712af3fea94635b36e662104d",
+      "bytes": 3561
+    },
+    {
+      "path": "ElementaryFactorSeries.inc",
+      "sha256": "4eb40cd51c0ec04fac19acfd5ee40b092fbaa07bafea6db77e783a1297601826",
+      "bytes": 10593
+    },
+    {
+      "path": "ElementaryFactorInterpretation.inc",
+      "sha256": "63f6a068dd58d6d225cc164a688b806666945ff0171549223d9300152504d759",
+      "bytes": 5265
+    },
+    {
+      "path": "ElementarySeriesExistence.inc",
+      "sha256": "7fc5fb545b7e635fb375b17cf5dadff18053dccd6fdd2660e9605427114dcc0c",
+      "bytes": 6700
+    },
+    {
+      "path": "assemble.py",
+      "sha256": "58f121cd59d57782ca7240e82b7618ed1020f0a39aade71fda21bbac40b8082e",
+      "bytes": 4098
+    },
+    {
+      "path": "ASSEMBLY_CHECKS.json",
+      "sha256": "c7630dc14a2d142ce8a28492617697e4390b214b150ed7909a092fb9fbe121bd",
+      "bytes": 2785
+    },
+    {
+      "path": "DEVELOPMENT.md",
+      "sha256": "89c5438f2935e6b02119bde69ea2c99c622852fb73f24dd612c3791699f07dcf",
+      "bytes": 7783
+    },
+    {
+      "path": "API_EVIDENCE.md",
+      "sha256": "943aac12f8ea8cbce26ff868b12d2a376c53d2eeffc2e6f0e87f69a594819764",
+      "bytes": 3403
+    }
+  ]
+}

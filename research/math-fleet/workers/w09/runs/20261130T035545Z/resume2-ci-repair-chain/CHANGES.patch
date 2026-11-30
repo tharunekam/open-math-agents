@@ -1,0 +1,12 @@
+--- resume2-counting/FactorizationChainCount.lean
++++ resume2-ci-repair-chain/FactorizationChainCount.lean
+@@ -226,7 +226,8 @@
+   have hinjective : Function.Injective toPositive := by
+     intro l m heq
+     apply Subtype.ext
+-    exact congrArg Subtype.val heq
++    exact congrArg
++      (fun z : {l : List ℕ // (∀ a ∈ l, 0 < a) ∧ l.sum ≤ n} => z.1) heq
+   let _ : Finite {l : List ℕ // (∀ a ∈ l, 0 < a) ∧ l.sum ≤ n} :=
+     finite_bounded_positive_lists n
+   let _ : Finite {l : List ℕ // (∀ a ∈ l, 2 ≤ a) ∧ l.prod = n} :=

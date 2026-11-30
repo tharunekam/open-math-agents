@@ -1,0 +1,52 @@
+{
+  "repository": "tharunekam/open-math-agents",
+  "reviewed_at": "2026-11-30T07:38:29.903562+00:00",
+  "actual_diagnostic_run": 46372248995,
+  "repairs": [
+    {
+      "id": "linear-automorphism-subgroup-bound",
+      "source_author": "/root/repository_scope_audit",
+      "reviewer": "/root",
+      "independent": true,
+      "original_sha256": "020c981aaca41ce522290a8fbed4e7545e48da0ca4aea1b58e350ad58e9634d9",
+      "repaired_sha256": "52714416471ba4c96f7b48b7da6ef6202e57545fdd2a374ad13feebd8f7735da",
+      "guard_sha256": "83320a0277f4e9530053357c187724eed3edac8a67a611f5d13df0ae84788950",
+      "guard_bytes_unchanged": true,
+      "all_statement_headers_unchanged": true,
+      "public_theorems": 26,
+      "all_edits_and_complete_compiler_diagnostics_reviewed": true,
+      "checks": [
+        "All three originating errors are applications of the closure characterization without its explicit target subgroup.",
+        "The repaired application supplies that subgroup through the goal, preserving the same set-containment proof.",
+        "The only other edit updates the embedded generator provenance hash to the actual repaired standalone source."
+      ],
+      "unrelated_code_changes": false,
+      "corrections_requested": [],
+      "verdict": "pass_minimal_repair_source_review_only",
+      "new_kernel_checked": false
+    },
+    {
+      "id": "factorization-chain-count",
+      "source_author": "/root/counting_formalization",
+      "reviewer": "/root",
+      "independent": true,
+      "original_sha256": "a4277d148c8384f2e61b97e1c3dafc0ff329ca730666f3ecbe756e9322f5830f",
+      "repaired_sha256": "919c815cffb460cf738aeeb50ff7b5aaf63960d52cc5d9503cbc1c984d1bc300",
+      "guard_sha256": "f53e7fe7c319a1711e3616d7e7182dc4552d8aa8932ba6d402cdd1f0a3bc0c0f",
+      "guard_bytes_unchanged": true,
+      "all_statement_headers_unchanged": true,
+      "public_theorems": 13,
+      "all_edits_and_complete_compiler_diagnostics_reviewed": true,
+      "checks": [
+        "The one originating diagnostic is an ambiguous Subtype.val domain in injectivity of toPositive.",
+        "The repaired projection explicitly uses the codomain subtype of bounded positive lists.",
+        "The projection reduces to the original list on both sides, so Subtype.ext proves the same injectivity statement."
+      ],
+      "unrelated_code_changes": false,
+      "corrections_requested": [],
+      "verdict": "pass_minimal_repair_source_review_only",
+      "new_kernel_checked": false
+    }
+  ],
+  "next_action": "Immutable source binding, guarded hosted compilation, and review of actual compiler/axiom evidence."
+}

@@ -1,0 +1,61 @@
+{
+  "status": "minimal source repair; pending independent review and hosted rerun",
+  "original_source_sha256": "020c981aaca41ce522290a8fbed4e7545e48da0ca4aea1b58e350ad58e9634d9",
+  "repaired_source_sha256": "52714416471ba4c96f7b48b7da6ef6202e57545fdd2a374ad13feebd8f7735da",
+  "original_generator_sha256": "35a58cdb63aa80097e303d8be9b15040f04f087726b33d0b00b8653d05b2936e",
+  "repaired_generator_sha256": "13e71b206a61a0b0d03f27dccdfd3c49a6d23d474a94db0993bf716f1f2442a9",
+  "source_bytes": 20763,
+  "generator_bytes": 8369,
+  "source_git_blob": "bda9a220757c950d56cd875cfd61da3c1e7c3f43",
+  "generator_git_blob": "c9a88a45d7cea4eca75ed90284cf03b43bf952e4",
+  "changes": {
+    "proof_sites": 3,
+    "old_expression": "apply Subgroup.closure_le.mpr",
+    "new_expression": "apply (Subgroup.closure_le _).mpr",
+    "other_code_changes": 0,
+    "provenance_comment": "Embedded exact-generator SHA updated to the repaired standalone copy."
+  },
+  "statement_preservation": {
+    "public_theorems": 26,
+    "all_code_except_three_proof_expressions_identical": true,
+    "all_guard_bytes_unchanged": true,
+    "guard_sha256": "83320a0277f4e9530053357c187724eed3edac8a67a611f5d13df0ae84788950",
+    "guard_git_blob": "ad2af023480d30f2e8513e8ab768a6ba23a48b05"
+  },
+  "observed_ci": {
+    "run_id": 46372248995,
+    "compile_log_sha256": "365441108a541647c7af5b9b5c0d87ec4e53278bf7c7c3e45cd3f3f540743911",
+    "invocation_sha256": "439661707de6c645d7751a03e49a2c6975543b12a01e2b0dbb7d1cbbefd8599e",
+    "exit_code": 1,
+    "timed_out": false,
+    "originating_errors": 3,
+    "cascading_no_goals_errors": 3,
+    "error_lines": [
+      "/home/runner/work/open-math-agents/open-math-agents/helper-evidence/linear-automorphism-subgroup-bound/assembled.lean:40:8: error(lean.unknownIdentifier): Unknown constant `Subgroup.closure_le.mpr`",
+      "/home/runner/work/open-math-agents/open-math-agents/helper-evidence/linear-automorphism-subgroup-bound/assembled.lean:41:2: error: No goals to be solved",
+      "/home/runner/work/open-math-agents/open-math-agents/helper-evidence/linear-automorphism-subgroup-bound/assembled.lean:47:8: error(lean.unknownIdentifier): Unknown constant `Subgroup.closure_le.mpr`",
+      "/home/runner/work/open-math-agents/open-math-agents/helper-evidence/linear-automorphism-subgroup-bound/assembled.lean:48:2: error: No goals to be solved",
+      "/home/runner/work/open-math-agents/open-math-agents/helper-evidence/linear-automorphism-subgroup-bound/assembled.lean:151:14: error(lean.unknownIdentifier): Unknown constant `Subgroup.closure_le.mpr`",
+      "/home/runner/work/open-math-agents/open-math-agents/helper-evidence/linear-automorphism-subgroup-bound/assembled.lean:152:8: error: No goals to be solved"
+    ]
+  },
+  "API_evidence": {
+    "provided_by": "root",
+    "kind": "pinned Mathlib primary source read",
+    "commit": "0df444a360eaa60ab8c11dca51a86af692955474",
+    "path": "Mathlib/Algebra/Group/Subgroup/Lattice.lean",
+    "observation": "Subgroup.closure_le takes the target subgroup K explicitly, so use (Subgroup.closure_le _).mpr."
+  },
+  "offline_assembly": {
+    "assembled_sha256": "a84ac62e6e4fadfb24a6fc109bcceb1d14bedcb6bbb0f881f3d56bafa1c41aff",
+    "assembled_bytes": 33355,
+    "audit_sha256": "d1b68eabc6cdd2b72e3ee6d332b3a88e650e4732f50d642ee22ab003cf1539f3",
+    "declaration_pairs": 26,
+    "actual_axiom_reports_required": 52,
+    "source_policy": "pass unchanged adapter",
+    "new_request_bound": false
+  },
+  "no_new_Lean_compilation": true,
+  "no_remote_actions": true,
+  "frozen_originals_unchanged": true
+}

@@ -1,0 +1,79 @@
+{
+  "verdict": "pass independent full-type guard source review; no correction requested",
+  "scope": "Six new AffineOrderArithmetic guard theorems only; final 57-pair request is not yet bound.",
+  "reviewer": "repository_scope_audit",
+  "guard_author": "root",
+  "independence": "Reviewer did not author these guards. Reviewer previously modified the arithmetic proof source; this report is independent guard review, not a new independent mathematics review of that source.",
+  "source": {
+    "path": "resume2-container-order/AffineOrderArithmetic.lean",
+    "sha256": "b24b96ed83a9bf709cd8c8930a3506093910401f2b3c61d1912a912a4b1e38b1",
+    "bytes": 2698,
+    "git_blob": "6e4a5c7f833c9baa579f49c767fbca6601b842ad"
+  },
+  "guard": {
+    "path": "resume2-ci-repair-request/guards/AffineOrderArithmetic.guard.lean",
+    "sha256": "7284a0bb845bd30db6b28f96bd2154883e9c75b41d1d56812f42f262573a8040",
+    "bytes": 1157,
+    "git_blob": "f89e32c85f97b3da6ff2f5a0f18e848df0184cce"
+  },
+  "adapter": {
+    "path": "resume2-helper-request-review/adapter.snapshot.py",
+    "sha256": "e56a51a15f49fe7b4b234144450a0b0733100d151a8c20820f0b756f2af2afcf",
+    "bytes": 24604,
+    "git_blob": "d53a17bf75a46212c8b9df658bfbea31e96bc28f"
+  },
+  "declarations": [
+    {
+      "name": "ContainerOrderArithmetic.succ_le_two_pow",
+      "guard_name": "OMA.Research.ContainerOrderArithmetic.Guards.succ_le_two_pow"
+    },
+    {
+      "name": "ContainerOrderArithmetic.le_two_pow_pred",
+      "guard_name": "OMA.Research.ContainerOrderArithmetic.Guards.le_two_pow_pred"
+    },
+    {
+      "name": "ContainerOrderArithmetic.geometric_identity",
+      "guard_name": "OMA.Research.ContainerOrderArithmetic.Guards.geometric_identity"
+    },
+    {
+      "name": "ContainerOrderArithmetic.quadratic_le_two_geometric",
+      "guard_name": "OMA.Research.ContainerOrderArithmetic.Guards.quadratic_le_two_geometric"
+    },
+    {
+      "name": "ContainerOrderArithmetic.affine_exponent_le",
+      "guard_name": "OMA.Research.ContainerOrderArithmetic.Guards.affine_exponent_le"
+    },
+    {
+      "name": "ContainerOrderArithmetic.affine_parameter_bound",
+      "guard_name": "OMA.Research.ContainerOrderArithmetic.Guards.affine_parameter_bound"
+    }
+  ],
+  "checks": {
+    "six_public_source_theorems_exactly_covered": true,
+    "all_explicit_binders_and_full_result_types_match": true,
+    "no_hidden_section_variables_or_universe_binders": true,
+    "all_endpoints_root_qualified": true,
+    "exact_argument_order_preserved": true,
+    "both_open_BigOperators_scope": true,
+    "no_guard_imports": true,
+    "unchanged_adapter_source_and_guard_policy": "pass",
+    "six_unique_source_names": true,
+    "six_unique_guard_names": true,
+    "all_twelve_actual_axiom_print_names_present": true,
+    "offline_assembled_sha256": "30b8e26f70d90ac8b1ffda7072bc9b7d2b43e75d27e370b842fb35e673dd3097",
+    "offline_assembled_bytes": 4771,
+    "audit_sha256": "ff578c268ac1d29f80cd462cc0a2daed671aba891858556b6556c17f3e08c859",
+    "source_byte_cap": 262144,
+    "guard_byte_cap": 65536,
+    "within_input_caps": true
+  },
+  "boundary": {
+    "no_Lean_compilation": true,
+    "no_actual_axiom_result": true,
+    "no_immutable_guard_ref_checked_yet": true,
+    "no_final_request_review": true,
+    "no_remote_actions": true,
+    "source_and_guard_unchanged": true
+  },
+  "provenance": "Only explicit same-project local source, guard, and the previously pinned unchanged adapter were read; no new external read."
+}
