@@ -1,8 +1,8 @@
 {
   "schema_version": 1,
   "worker_id": "w06",
-  "updated_at": "2026-11-29T23:00:21.754Z",
-  "status": "research_draft_review_ready_no_claim",
+  "updated_at": "2026-11-30T02:27:20Z",
+  "status": "complementary_research_review_ready_no_target_claim",
   "active_run": null,
   "active_target": null,
   "control_branch": "research/math-fleet-control",
@@ -34,10 +34,66 @@
   "source_checkpoint": "research/hourly-lean/STATE.json at research/lean-hourly-20261129",
   "evidence": {
     "new_exact_proofs_accepted": 0,
-    "new_submissions": 0
+    "new_submissions": 0,
+    "prior_independent_helper_verification": {
+      "source_head": "dad8c9f928e0d091c18d91ec62e23e2c8785f936",
+      "review_commit": "bb3fa192430a40b6051f0614d9b061c81cb77c60",
+      "review_blob": "f0fe8809c9f6d32018326221e36c029b9b29a6a5",
+      "verified_helper_declarations": 4,
+      "reused_older_declarations": 2,
+      "scope": "existing exact helper bytes only"
+    },
+    "block_carry_review": {
+      "stage": "research",
+      "path": "research/math-fleet/workers/w06/runs/20261130T022606Z/REVIEW.md",
+      "identity": "V_p(p^e*q+j)=V_p(j)+V_p(q)+floor(2*j/p^e)*v_p(2*q+1), p prime, j<p^e",
+      "new_lean_verification": false,
+      "independent_review_pending": true,
+      "finite_crt_not_global_witness": true
+    }
   },
-  "next_action": "Review and compile exact draft artifacts using pinned runtime and shared lock. Then formalize quotient carry-count equality by splitting Kummer's Finset.Ico at e and translating high indices, using oversized common cutoff. Integrate exact large-prime payment criterion without assuming squarefreeness. Refresh pending reductions and live eligibility; no external PR until official check, independent review and authorization. Do not repeat old endpoint scan.",
+  "next_action": "Reuse prior independent checks; review the new universal boundary-carry identity and translate the explicit finite-set decomposition only after exact-target eligibility. R4.H2 simultaneous unbounded-prime witness remains unresolved; no duplicate of PR117277. Prefer a different tractable eligible known result in w06's shard if the global witness route stays blocked. Do not rerun old endpoint scan or treat finite CRT as a full witness.",
   "last_run": {
+    "run_id": "w06-review-221cf78b-b4dc-4810-8f88-155ef6185a83",
+    "worker_generation": 2,
+    "registry_acquisition_commit": "766fa2a09f4ac6f585fd92124f5581f86cb78af5",
+    "scope": "complementary paper review; no exact-target lease",
+    "artifacts": [
+      {
+        "path": "research/math-fleet/workers/w06/runs/20261130T022606Z/REVIEW.md",
+        "kind": "research"
+      },
+      {
+        "path": "research/math-fleet/workers/w06/runs/20261130T022606Z/block_carry_audit.py",
+        "sha256": "f4279aeecb732bb24df70eb1773dafc18b6ab10f4125e5a8ad067f48054b3e5f",
+        "git_blob": "f6935ce999a0b5993124289c14e6c8a9a0197b15"
+      },
+      {
+        "path": "research/math-fleet/workers/w06/runs/20261130T022606Z/audit.log",
+        "sha256": "2871a3cb3a0af3994ae12de32448b6cc3b433ac250362d9ff943aed86f489c49",
+        "git_blob": "a38f73b06d37ffd4badfbd6c98a2a0bd1d95a0b8",
+        "exit_code": 0
+      }
+    ],
+    "counts": {
+      "block_identity_tests": 104579,
+      "positive_boundary_bonus": 5799,
+      "direct_binomial_checks": 2800,
+      "finite_crt_checks": 120
+    },
+    "new_lean_checks": 0,
+    "new_submissions": 0,
+    "new_acceptances": 0,
+    "actual_model_selector_verified": false,
+    "blockers": [
+      "no local Lean runtime",
+      "exact target eligibility not established",
+      "simultaneous global prime payment unresolved",
+      "new research not independently reviewed"
+    ],
+    "registry_release": "separate finish transaction required"
+  },
+  "previous_run": {
     "id": "w06-20261129-2254-52313aa8d8ba",
     "worker_generation": 1,
     "scope": "complementary helper research",
@@ -88,5 +144,25 @@
     ],
     "upstream_reduction_blob": "dc5d6dd8b3463f8d5600dea352d6ee35bd440c63",
     "actual_model_selector_verified": false
-  }
+  },
+  "candidate_backlog": [
+    {
+      "target_id": "Erdos396.erdos_396.R1.H2.R1.H3",
+      "default_owner": "w06",
+      "status": "research_only_global_existence_unresolved",
+      "source_revision": "5402a0b54a4f3148edcad90700f64d4c86187020",
+      "parent_reduction_blob": "6e0015883a70e81bbe20a9e373064e5e9c6267e8",
+      "r4_blob": "dc5d6dd8b3463f8d5600dea352d6ee35bd440c63",
+      "related_open_prs": [
+        95863,
+        117262,
+        97855,
+        117277,
+        117285
+      ],
+      "active_claim_and_agy_status": "unverified",
+      "literature": "https://www.erdosproblems.com/396",
+      "restart_condition": "Eligibility confirmed and substantive global witness construction, or distinct eligible formalization target. No duplicate pending child proof."
+    }
+  ]
 }
