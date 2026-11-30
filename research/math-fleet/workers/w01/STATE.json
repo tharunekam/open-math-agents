@@ -1,8 +1,8 @@
 {
   "schema_version": 1,
   "worker_id": "w01",
-  "updated_at": "2026-11-30T00:14:30.601393Z",
-  "status": "independent_source_review_complete_blocked_runtime_and_eligibility",
+  "updated_at": "2026-11-30T00:38:17.590134Z",
+  "status": "hourly_continuation_configured_realpart_review_complete_blocked_runtime_and_eligibility",
   "active_run": null,
   "active_target": null,
   "control_branch": "research/math-fleet-control",
@@ -52,10 +52,10 @@
     "current_run_new_kernel_checks": 0,
     "current_run_new_official_checks": 0,
     "current_run_reviews": [
-      "research/math-fleet/workers/w01/runs/20261130T0003Z/reviews/abel_zero_support_review.json",
-      "research/math-fleet/workers/w01/runs/20261130T0003Z/source-review/REVIEW.json"
+      "research/math-fleet/workers/w01/runs/20261130T0031Z/realpart-review/REVIEW.json",
+      "research/math-fleet/workers/w01/runs/20261130T0031Z/source-correspondence/EVIDENCE.json"
     ],
-    "source_review_scope": "Unchanged ZeroSupportDraft and existing conditional analytic argument; not an exact-target proof",
+    "source_review_scope": "Existing real-part Fourier integration and precise source-definition correspondence; no new exact-target proof",
     "accepted_weight_dependency": {
       "target": "Green65.green_65.variants.prime_minus_one.R1.H1",
       "pr": 47444,
@@ -65,11 +65,55 @@
     "eliminated_subtasks": [
       "Proving pole analyticOrderAt=0 for the exact primitive-character sum: 1 is not a zero index.",
       "Rebuilding finite character support: Mathlib already supplies DirichletCharacter.fintype.",
-      "Rebuilding Proposition12.1 weight analysis: merged upstream H1 supplies it."
+      "Rebuilding Proposition12.1 weight analysis: merged upstream H1 supplies it.",
+      "Separate real-valuedness proof of LambdaSharp solely for the H2 Fourier error bound: use the reviewed two-frequency symmetrization; formal integration still required."
+    ],
+    "realpart_integration": {
+      "result": "Frequency-uniform complex Fourier bound transfers to Re(error) with the same constant via eta and -eta; no separate reality lemma is required solely for this step.",
+      "stage": "research",
+      "review": "research/math-fleet/workers/w01/runs/20261130T0031Z/realpart-review/REVIEW.json",
+      "reviewed_pending_proof_sha256": "22a1fcdbc13ab8929e386fd2b5b248b0f773624779287c8a75fdc74d3fd36f55",
+      "formalized": false
+    }
+  },
+  "next_action": "Read this run's review and exclusions. If a legitimate pinned runtime with common runtime.lock becomes available, compile unchanged ZeroSupportDraft using prepared guards and axiom audit, consuming existing Abel/H1 results. For H2 error integration use the same-constant eta/-eta real-part identity; retain complex approximation, zero-density, finite multiplicities and endpoint obligations. Do not repeat the merged-weight or excluded-root reviews. Before any new exact proof development, establish eligibility and acquire the exact-target lease. If seed evidence remains unchanged and runtime remains blocked, investigate one of the recorded uninspected IDs or a genuinely new source/prerequisite, not the same excluded scan. No target in this checkpoint is certified publishable.",
+  "last_run": {
+    "run_id": "w01-hourly-436a8125-6384-4b8f-adbb-bf8bcbe2f0af",
+    "worker_generation": 4,
+    "started_at": "2026-11-30T00:31:34.681202Z",
+    "checkpoint_at": "2026-11-30T00:38:17.590134Z",
+    "control_acquire_revision": 34,
+    "control_acquire_commit": "59f3be8d11cc33e7ea43ee0d8d15086ddf06defd",
+    "worker_lease_at_checkpoint": "held; coordinated finish follows this commit; CONTROL.json is authoritative",
+    "exact_target_lease": null,
+    "external_claim": false,
+    "new_exact_obligations_closed": 0,
+    "new_kernel_checks": 0,
+    "new_official_checks": 0,
+    "new_submissions": 0,
+    "new_acceptances": 0,
+    "upstream_main": "e191f84ed55c2358d609a1160837cbc1397e06bd",
+    "new_exact_proof_exclusions": 16,
+    "model_selection_verified": false,
+    "timer_updated_in_place": true,
+    "timer_authority": "Latest user explicitly requested recursive hourly continuation",
+    "immediate_trigger": "inline_run executed in this session",
+    "blockers": [
+      "Pinned Lean runtime is not accessible in this workspace; PATH has no lean/lake/elan; no duplicate bootstrap attempted.",
+      "Seed exact-file PR18378 remains open; proposed children depend on unmerged PR110759 and hash to w05/w08.",
+      "Live claims, full closure and AGY checks remain inconclusive.",
+      "Uniform complex Fourier approximation and quantitative zero-density inputs remain unproved in Lean; exact rendered arXiv-v3 coefficient typography remains unresolved."
+    ],
+    "artifacts": [
+      "research/math-fleet/workers/w01/runs/20261130T0031Z/RUN.md",
+      "research/math-fleet/workers/w01/runs/20261130T0031Z/VERIFICATION.json",
+      "research/math-fleet/workers/w01/runs/20261130T0031Z/realpart-review/REVIEW.json",
+      "research/math-fleet/workers/w01/runs/20261130T0031Z/source-correspondence/EVIDENCE.json",
+      "research/math-fleet/workers/w01/runs/20261130T0031Z/candidates/DISCOVERY.json",
+      "research/math-fleet/workers/w01/runs/20261130T0031Z/continuation-policy.txt"
     ]
   },
-  "next_action": "Restore access to the existing pinned Lean runtime with its common runtime.lock, then compile unchanged ZeroSupportDraft plus the supplied original-statement guards and axiom audit. Reuse prior Abel evidence. Before any new proof development, refresh PR18378/PR110759, solved and live-claim evidence, then acquire an eligible exact-target lease. Proposed child H1 hashes to w05 and child H2 to w08; w01 needs a recorded transfer. The substantive inputs remain uniform Prop4.6 Fourier approximation and Prop5.1 multiplicity bounds, plus exact source correspondence; do not repeat merged H1 weight analysis.",
-  "last_run": {
+  "previous_run": {
     "run_id": "w01-fa8e5de1-ef0d-4111-aed8-6bce9118006e",
     "worker_generation": 3,
     "started_at": "2026-11-30T00:03:24.460608Z",
@@ -119,37 +163,61 @@
     "model_selection_verified": false,
     "timers_changed": false
   },
-  "previous_run": {
-    "run_id": "w01-20261129T2353Z-31387a8c4a3f",
-    "worker_generation": 2,
-    "control_revision": 17,
-    "source_prs": [
-      {
-        "number": 110759,
-        "head": "c15056ab4aeb960e8d1c92321cf4e34958d09781",
-        "state": "open",
-        "merged": false,
-        "kind": "reduction"
-      },
-      {
-        "number": 18378,
-        "head": "5754e3f864117a029003f4bc72ef4f33f9ecf2b2",
-        "state": "open",
-        "merged": false,
-        "kind": "older proof of changed statement"
-      }
-    ],
-    "blocker": "Lean runtime unavailable; current desk brief inaccessible; pending proofs/reduction; no exact target lease",
-    "artifacts": [
-      "green65/AbelPrefix.lean",
-      "green65/ZeroSupportDraft.lean",
-      "runs/20261129T2353Z/RESEARCH.md"
-    ]
-  },
   "exclusions": {
     "seed": "open exact-file PR18378; not available for new submission by default",
     "proposed_children": "unmerged PR110759; default owners w05/w08",
     "fallback": "Green35.variants.c_inf_upper_ae25 already merged by PR1146",
-    "report": "research/math-fleet/workers/w01/runs/20261130T0003Z/lineage/EVIDENCE.json"
+    "report": "research/math-fleet/workers/w01/runs/20261130T0003Z/lineage/EVIDENCE.json",
+    "new_exact_proof_count": 16,
+    "new_report": "research/math-fleet/workers/w01/runs/20261130T0031Z/candidates/DISCOVERY.json",
+    "new_exact_ids": [
+      "Erdos556.erdos_556.variants.odd_lower_bound",
+      "Erdos672.erdos_672.variants.oblath",
+      "Erdos617.erdos_617.variants.r2",
+      "Erdos292.erdos_292.variants.two_mul",
+      "Erdos507.erdos_507.variants.lower_erdos",
+      "Erdos507.erdos_507.variants.upper_trivial",
+      "Bugeaud53.problem_10_53.variants.uncountable",
+      "Erdos1000.erdos_1000.variants.liminf_eq_zero",
+      "Erdos1084.erdos_1084.variants.triangular_optimal_d2",
+      "Erdos1186.erdos_1186.variants.probabilistic",
+      "Erdos200.erdos_200.variants.upper",
+      "Erdos245.erdos_245.variants.two",
+      "Erdos302.erdos_302.variants.lower_five_eighths",
+      "Erdos329.erdos_329.variants.lower_bound",
+      "Erdos338.erdos_338.variants.squares",
+      "Erdos373.erdos_373.variants.of_lower_bound"
+    ]
+  },
+  "candidate_backlog": {
+    "status": "No new candidate certified eligible or tractable",
+    "source": "research/math-fleet/workers/w01/runs/20261130T0031Z/candidates/DISCOVERY.json",
+    "uninspected_exact_ids": [
+      "Erdos1182.erdos_1182.variants.nikiforov_rousseau",
+      "Erdos145.erdos_145.variants.le_two",
+      "Erdos210.erdos_210.variants.csima_sawyer",
+      "Erdos214.erdos_214.variants.csizmadia_toth",
+      "Erdos22.erdos_22.variants.bollobas_erdos_lower",
+      "Erdos299.erdos_299.variants.density",
+      "Erdos325.erdos_325.variants.wooley",
+      "Erdos399.erdos_399.variants.erdos_oblath",
+      "Erdos436.erdos_436.variants.seven_two"
+    ],
+    "deep_leads": [
+      "CramerConjecture.cramer_conjecture.variants.baker_harman_pintz.R1.H1.R1.H1",
+      "Erdos1081.erdos_1081.variants.blomer_granville.R1.H1"
+    ],
+    "deep_lead_restart": "Require a reusable verified analytic theorem or a concrete prerequisite formalization plan; absence of a root proof file is insufficient."
+  },
+  "continuation_policy": {
+    "title": "Math 01 Analysis",
+    "enabled_readback_confirmed": true,
+    "timezone": "America/Chicago",
+    "cadence": "hourly at :45",
+    "policy_path": "research/math-fleet/workers/w01/runs/20261130T0031Z/continuation-policy.txt",
+    "policy_sha256": "3d3c00b9ff774685254fb10b901d835c3664af215d5a81db0b06a6610ca90126",
+    "schedule_evidence": "research/math-fleet/workers/w01/runs/20261130T0031Z/schedule-evidence.json",
+    "private_ids_committed": false,
+    "other_tasks_changed": false
   }
 }

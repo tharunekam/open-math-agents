@@ -1,0 +1,136 @@
+{
+  "schema_version": 1,
+  "reviewer_id": "/root/abel_review",
+  "review_kind": "independent read-only review of the existing real-part Fourier integration",
+  "reviewed_at_utc": "2026-11-30T00:35:40Z",
+  "verdict": "real-part caution discharged at the finite-algebra and paper-argument level under the stated uniform complex Fourier hypothesis",
+  "scope": {
+    "proof_edits": false,
+    "new_catalog_claim": false,
+    "lean_execution": false,
+    "axiom_audit": false,
+    "official_checker": false,
+    "submission": false,
+    "formal_completion": false
+  },
+  "reviewed_artifacts": [
+    {
+      "path": "w01-run/sources/Green65.H2.R1.pending.lean",
+      "sha256": "22a1fcdbc13ab8929e386fd2b5b248b0f773624779287c8a75fdc74d3fd36f55",
+      "repository": "lefttosolve2/open-math-agents",
+      "source_commit": "c15056ab4aeb960e8d1c92321cf4e34958d09781",
+      "git_blob_sha": "11b32b28b5da5f6029f557aef39350bca9f3101d"
+    },
+    {
+      "path": "w01-run/source-review/SOURCE_FIDELITY.md",
+      "sha256": "4702b29c5db14e5f102e80b9392d26f028b0ae6a214b79674e3b67311f0d5d68"
+    }
+  ],
+  "definitions": {
+    "phase": "e(t)=exp(2*pi*i*t)",
+    "complex_error": "E_T(m)=(LambdaPrime(m):C)-LambdaSharp_T(m)",
+    "real_error": "R_T(m)=Re E_T(m)=LambdaPrime(m)-Re LambdaSharp_T(m)",
+    "transform": "F_E,L(eta)=sum_{j=1}^L E_T(j)*e(eta*j)",
+    "real_transform": "G_L(eta)=sum_{j=1}^L (R_T(j):C)*e(eta*j)"
+  },
+  "exact_identities": [
+    "G_L(eta)=(F_E,L(eta)+conj(F_E,L(-eta)))/2",
+    "sum_{n=1}^k (R_T(n+1):C)*e(eta*n)=e(-eta)*(G_{k+1}(eta)-(R_T(1):C)*e(eta))",
+    "(f(n)*cos(2*pi*theta*n):C)=(1/4)*sum_{alpha in s}[b(alpha)*e((alpha+theta)*n)+b(alpha)*e((alpha-theta)*n)+conj(b(alpha))*e((-alpha+theta)*n)+conj(b(alpha))*e((-alpha-theta)*n)]"
+  ],
+  "bounds": [
+    "If norm(F_E,L(eta)) <= B_L for every real eta, then norm(G_L(eta)) <= B_L for every real eta, with no loss of constant.",
+    "The shifted transform has norm <= B_{k+1}+abs(R_T(1)) <= B_{k+1}+norm(E_T(1)).",
+    "The four tagged coefficients per alpha have total norm exactly norm(b(alpha)); total tagged mass equals A=sum_alpha norm(b(alpha)). Collisions require no deduplication; collected mass can only decrease.",
+    "The real polynomial-cosine prefix has absolute value <= A*(B_{k+1}+norm(E_T(1)))."
+  ],
+  "quantifier_conditions": [
+    "The bound must hold at both eta and -eta. Uniformity over all real frequencies is sufficient.",
+    "The same cutoff, length, constant and threshold are retained by the real-part conversion.",
+    "The original uniform order forall delta>0 exists C,L0 forall L>=L0 forall admissible T forall eta must still be proved.",
+    "For prefixes k>=ceil(sqrt(N)), T<=N^(1/120) implies T<=(k+1)^(1/48); eventual N ensures k+1>=L0.",
+    "Endpoint absorption is still required: a bound norm(E_T(1))=O(T^3) compares with k*T^(-1/6) using T^(19/6)<=k.",
+    "The trigonometric expansion uses arbitrary finite s, arbitrary complex b, arbitrary real theta and no frequency-separation assumption."
+  ],
+  "boundary_cases": [
+    "k=0: the shifted identity cancels exactly.",
+    "s empty or A=0: the expanded polynomial prefix vanishes.",
+    "T=1: no step divides by T-1 or requires T>1."
+  ],
+  "mathlib_pin": "0df444a360eaa60ab8c11dca51a86af692955474",
+  "verified_source_apis": [
+    {
+      "file": "Mathlib/Data/Complex/Basic.lean",
+      "blob_sha": "05d0f1c424d5d04e267109290b2ad0ae657b6f00",
+      "declarations": [
+        "Complex.re_eq_add_conj",
+        "Complex.conj_ofReal",
+        "Complex.conj_I"
+      ]
+    },
+    {
+      "file": "Mathlib/Analysis/Complex/Circle.lean",
+      "blob_sha": "fd426d4f6c2ebc783c2cbb11b83eceb3ba1083db",
+      "declarations": [
+        "Circle.star_addChar",
+        "Circle.starRingEnd_addChar",
+        "Circle.norm_coe",
+        "Real.fourierChar_apply"
+      ]
+    },
+    {
+      "file": "Mathlib/Algebra/Star/BigOperators.lean",
+      "blob_sha": "eb273c10b5b329d2614e7161e991ca8e1a0aa1f7",
+      "declarations": [
+        "star_sum"
+      ]
+    },
+    {
+      "file": "Mathlib/Data/Complex/BigOperators.lean",
+      "blob_sha": "aa914de1ebf12b04303a4c03f71b113420195239",
+      "declarations": [
+        "Complex.ofReal_sum",
+        "Complex.re_sum"
+      ]
+    },
+    {
+      "file": "Mathlib/Analysis/Complex/Norm.lean",
+      "blob_sha": "0898fb3ad035a87ee89ce2093780486e857cc5ff",
+      "declarations": [
+        "Complex.norm_conj",
+        "Complex.abs_re_le_norm",
+        "Complex.norm_real"
+      ]
+    },
+    {
+      "file": "Mathlib/Analysis/Complex/Exponential.lean",
+      "blob_sha": "b5c9a8950bdd3dd513d39b5aa01738cc7e472a80",
+      "declarations": [
+        "Complex.exp_conj",
+        "Complex.exp_add"
+      ]
+    },
+    {
+      "file": "Mathlib/Analysis/Complex/Trigonometric.lean",
+      "blob_sha": "3d37f9aa071a00ec1837ddb8084275676bb30ea2",
+      "declarations": [
+        "Complex.exp_ofReal_mul_I_re",
+        "Complex.norm_exp_ofReal_mul_I",
+        "Complex.cos_add_sin_I",
+        "Complex.cos_sub_sin_I"
+      ]
+    }
+  ],
+  "remaining_gaps": [
+    "The uniform complex Fourier estimate is still an unproved analytic input in Lean.",
+    "The actual complex sharp approximant must still be identified with the source definition, including Gauss-sum conventions, finite support and multiplicity.",
+    "The pointwise endpoint bound and zero-density estimate remain necessary.",
+    "No independent reality proof of LambdaSharp is needed solely for this real-part Fourier transfer.",
+    "All listed APIs were inspected as source at the pin; no Lean proof or guard was executed."
+  ],
+  "actual_checks": {
+    "command": "sha256sum w01-run/sources/Green65.H2.R1.pending.lean w01-run/source-review/SOURCE_FIDELITY.md",
+    "cwd": "/workspace/scratch/fce18874c970",
+    "exit_code": 0
+  }
+}
