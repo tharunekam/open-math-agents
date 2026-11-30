@@ -1,0 +1,113 @@
+{
+  "schema": "math-fleet-capacity-audit-v1",
+  "measurement": {
+    "observed_at": "2026-11-30T00:40:55.966005+00:00",
+    "workspace": "/workspace/scratch/4b675341ef51",
+    "disk": {
+      "total_bytes": 20957446144,
+      "used_bytes": 19206352896,
+      "available_bytes": 660574208
+    },
+    "mathlib_archives": {
+      "path": "/workspace/scratch/4b675341ef51/lean-runtime/cache/mathlib",
+      "file_count": 8690,
+      "logical_bytes": 443418400,
+      "allocated_bytes": 460926976
+    },
+    "duplicate_review_data": [
+      {
+        "path": "/workspace/scratch/4b675341ef51/proof-work/review-a117547-20261129/data/catalog.json",
+        "canonical_path": "/workspace/scratch/4b675341ef51/lean-runtime/open-math-agents/data/catalog.json",
+        "bytes": 3584589,
+        "allocated_bytes": 3588096,
+        "sha256": "ecb4877fc0a9c2e52f39d7cc76260a4a6370ce9fb2335839422d1422086a357f",
+        "identical_to_canonical": true
+      },
+      {
+        "path": "/workspace/scratch/4b675341ef51/proof-work/review-a117547-20261129/data/extra.json",
+        "canonical_path": "/workspace/scratch/4b675341ef51/lean-runtime/open-math-agents/data/extra.json",
+        "bytes": 444626,
+        "allocated_bytes": 446464,
+        "sha256": "e48871bb7f1b00596561f85b02328f17b5991562b57fbbd0fe9cc932d7a56a0a",
+        "identical_to_canonical": true
+      },
+      {
+        "path": "/workspace/scratch/4b675341ef51/proof-work/review-a117547-20261129/data/extra2.json",
+        "canonical_path": "/workspace/scratch/4b675341ef51/lean-runtime/open-math-agents/data/extra2.json",
+        "bytes": 12249106,
+        "allocated_bytes": 12251136,
+        "sha256": "d85c52385b56273779f8a604937baa91146000713cdc61dbe7c27d3895c04a7b",
+        "identical_to_canonical": true
+      },
+      {
+        "path": "/workspace/scratch/4b675341ef51/proof-work/review-a117547-20261129/data/extra3.json.gz",
+        "canonical_path": "/workspace/scratch/4b675341ef51/lean-runtime/open-math-agents/data/extra3.json.gz",
+        "bytes": 14029524,
+        "allocated_bytes": 14032896,
+        "sha256": "4e11e7ac496237d2d45725701ddd92ea9cf95a5b8938934182d0796018724a84",
+        "identical_to_canonical": true
+      },
+      {
+        "path": "/workspace/scratch/4b675341ef51/proof-work/review-a117547-20261129/data/placeholders.json",
+        "canonical_path": "/workspace/scratch/4b675341ef51/lean-runtime/open-math-agents/data/placeholders.json",
+        "bytes": 16891,
+        "allocated_bytes": 20480,
+        "sha256": "98184f51c141da93a807c219b9a73241229e1c4ef1ec610260dbd4278b18be50",
+        "identical_to_canonical": true
+      }
+    ]
+  },
+  "read_only_audit": true,
+  "deletions_performed": false,
+  "prior_workspace_du_snapshot": {
+    "timing": "Earlier in the same session; not a fresh measurement of changing proof outputs.",
+    "allocated_bytes": {
+      "workspace": 13159526400,
+      "lean_runtime": 13113978880,
+      "formal_conjectures": 8466100224,
+      "lean_installation": 3082686464,
+      "open_math_agents": 529559552,
+      "proof_work": 34299904
+    },
+    "conclusion": "One shared runtime dominates storage; no ten duplicated runtimes were found."
+  },
+  "conditional_reclamation": [
+    {
+      "path": "/workspace/scratch/4b675341ef51/lean-runtime/cache/mathlib",
+      "allocated_bytes": 460926976,
+      "kind": "Downloaded Mathlib .ltar archive cache",
+      "safe_to_delete_now_confirmed": false,
+      "conditions": [
+        "Confirm all imports required by current queue are already extracted.",
+        "Hold existing exclusive runtime lock; no concurrent bootstrap/cache/build/checker.",
+        "Preserve pins and a credible redownload/reconstruction route."
+      ],
+      "risk": "Removing archives can impair offline recovery under restricted network access.",
+      "source": "Local mathlib Cache/Main.lean clean!/clean dispatch and Cache/IO.lean cleanCache; clean! deletes .ltar cache archives only."
+    },
+    {
+      "path": "/workspace/scratch/4b675341ef51/proof-work/review-a117547-20261129/data",
+      "allocated_bytes": 30339072,
+      "kind": "Five byte-identical copies of canonical runtime data",
+      "safe_to_delete_now_confirmed": false,
+      "conditions": [
+        "Preserve immutable source identities and exact hashes in review evidence.",
+        "Provide a reconstruction/restoration path before removing historical copies.",
+        "Do not hardlink historical evidence to a mutable working checkout."
+      ],
+      "risk": "Review scripts may depend on the historical local paths."
+    }
+  ],
+  "total_conditional_reclamation_bytes": 491266048,
+  "available_after_all_conditional_reclamation_bytes": 1151840256,
+  "preserve": [
+    "Installed Lean toolchain",
+    "Compiled imports and extracted Mathlib build products",
+    "Official checker and catalogs/reductions",
+    "Proof candidates and statement guards",
+    "Verification/audit logs and source manifests"
+  ],
+  "outside_workspace_inspection": false,
+  "decision": "Do not clone more runtimes or start new toolchain/cache installations. Queue research/review work and serialize full checks. No cleanup was authorized or performed by this audit."
+}
+

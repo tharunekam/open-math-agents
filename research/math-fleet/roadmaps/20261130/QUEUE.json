@@ -1,0 +1,1093 @@
+{
+  "schema": "math-fleet-advisory-roadmap-v1",
+  "roadmap_id": "scale-20261130-25-jobs",
+  "created_at": "2026-11-30T00:58:43.837536Z",
+  "mode": "published_advisory_snapshot",
+  "source": "Reconciled live owner evidence, immutable source hashes, completed independent reviews, and scheduler observations.",
+  "publication": {
+    "branch": "research/math-fleet-control",
+    "path": "research/math-fleet/roadmaps/20261130/QUEUE.json",
+    "activation": "Readable after confirmed commit; does not itself acquire or assign leases."
+  },
+  "job_count": 25,
+  "counts_effect": "No solved-problem, verification-stage, submission or acceptance counter changes are authorized by this roadmap.",
+  "ownership": {
+    "canonical_workers": [
+      "w01",
+      "w02",
+      "w03",
+      "w04",
+      "w05",
+      "w06",
+      "w07",
+      "w08",
+      "w09",
+      "w10"
+    ],
+    "target_mapping": "SHA256(exact case-sensitive target ID) modulo 10; existing explicit registry overrides still apply.",
+    "change_control_schema": false,
+    "add_timers": false,
+    "change_existing_leases": false
+  },
+  "capacity": {
+    "internal_concurrent_agents_including_root": 4,
+    "full_checker_or_build_slots_per_shared_runtime": 1,
+    "backlog_size": 25,
+    "may_expand_backlog_to": [
+      50,
+      100
+    ],
+    "simultaneous_execution_claimed": false,
+    "scheduled_runtime_available": null,
+    "scheduled_runtime_observation": "Ten recorded scheduled environments reported no executable Lean; the root shared runtime performed the verified checks. Future execution environment must be inspected."
+  },
+  "execution_contract": {
+    "authoritative_progress": "Existing owner worker STATE.json and normal CONTROL leases; this immutable roadmap is not a second lease service.",
+    "owner_state_path_template": "research/math-fleet/workers/{owner_worker}/STATE.json",
+    "read_latest_before_dispatch": true,
+    "require_same_live_owner_run_for_assignment_and_acceptance": true,
+    "helpers_publish": false,
+    "source_and_review_hashes_must_match": true,
+    "execution_key_rule": "SHA256(canonical JSON containing job_id, exact target when known, deliverable scope, sorted exact source/proof hashes and runtime/checker pins). Null inputs prevent execution-key finalization.",
+    "stale_results": "Preserve as research, mark superseded or awaiting revalidation, and do not promote target status.",
+    "queue_progress": "Owner records roadmap ref, job_id, execution key, parent run/fencing tokens, status, artifact hashes and next action in its existing STATE checkpoint; no additional global heartbeat.",
+    "verification": "Use unmodified pinned runtime/checker; prove exact statement; audit axioms; obtain independent exact-hash review; preserve accepted and checked baseline evidence.",
+    "submission": "Only canonical owner may publish after existing authorization/reconciliation gates; one existing canonical PR per exact target.",
+    "rate_limit": "Respect Retry-After/backoff, reuse immutable source reads, and avoid concurrent duplicate polling."
+  },
+  "preserved_baselines": [
+    {
+      "id": "w01-abel-prefix",
+      "owner": "w01",
+      "status": "kernel_checked_independently_reviewed",
+      "proof_sha256": "c096ed0c0bec6cf80219df3e160e1bed89f707972c9bb0b43d327cb1f2b76282",
+      "scope": "Three public Abel-prefix helper lemmas after identifier-only prefixSum repair; repair reportedly adopted by latest w01 run.",
+      "counts_as_parent_solution": false
+    },
+    {
+      "id": "w02-hall-factor",
+      "owner": "w02",
+      "status": "kernel_checked_independently_reviewed",
+      "source_commit": "c9a5bb9bdf502734b4fd3c946533999497e6a5da",
+      "proof_sha256": "9cb1030106d4b9dd0e9b080eea64136b5a20aafe977e805f2e79b6676db1f808",
+      "artifact_name": "HallFactor",
+      "do_not_reenqueue_unchanged_verification": true,
+      "counts_as_parent_solution": false
+    },
+    {
+      "id": "w02-factor-cut",
+      "owner": "w02",
+      "status": "kernel_checked_independently_reviewed",
+      "source_commit": "c9a5bb9bdf502734b4fd3c946533999497e6a5da",
+      "proof_sha256": "9f04858a754f7e42d5b8cf11cb566b8cc6734d86a32841b2e86b528f64d81b3a",
+      "artifact_name": "FactorCutArithmetic",
+      "do_not_reenqueue_unchanged_verification": true,
+      "counts_as_parent_solution": false
+    },
+    {
+      "id": "w05-witness-certificates",
+      "owner": "w05",
+      "status": "kernel_checked_independently_reviewed",
+      "source_commit": "28e289d6d33e9c4127cad5273422a58e3d131d31",
+      "proof_sha256": "bdfa8239996491fd014543ca07c04efd95d5b6bfeab27b49c3f192e05d893288",
+      "scope": "Four witness/fiber helper lemmas; aggregate bound and Euclidean improvement are separate.",
+      "counts_as_parent_solution": false
+    },
+    {
+      "id": "w06-threshold",
+      "owner": "w06",
+      "status": "kernel_checked_independently_reviewed",
+      "source_commit": "dad8c9f928e0d091c18d91ec62e23e2c8785f936",
+      "proof_sha256": "8b3d458cdf8cb7281f3460aec3deb44dfeb7df6926fd661263094638f075e0ef",
+      "scope": "Prime-power threshold helpers, including two older reused lemmas.",
+      "counts_as_parent_solution": false
+    },
+    {
+      "id": "w06-high-block",
+      "owner": "w06",
+      "status": "kernel_checked_independently_reviewed",
+      "source_commit": "dad8c9f928e0d091c18d91ec62e23e2c8785f936",
+      "proof_sha256": "7c9e7f0f0b51f2c86df46e48dcdfdc89e44920130a461e169def74db52912a1a",
+      "scope": "high_block_mod and high_block_carry_iff; not the full carry-count cardinality theorem.",
+      "counts_as_parent_solution": false
+    },
+    {
+      "id": "w08-corrected-count",
+      "owner": "w08",
+      "status": "parent_reports_w10_mathematical_review_validated_corrected_argument",
+      "source_commit": null,
+      "proof_sha256": null,
+      "scope": "Corrected argument includes shared-edge collisions: B5 <= sum(choose(e,2)+(n-6)/2*w). Reported degree<=2 and edge<=7 bound at n=37 gives 431235 versus choose(37,5)=435897. w10 reports an improved wedge bound sum w<=2*choose(n,2)*floor((n-2)/2), leaving14985 instead of4662.",
+      "required_reconciliation": "Retrieve exact committed corrected artifact, assumptions and w10 review before formalization. Do not label the corrected w08 argument as having the original paper's shared-edge omission.",
+      "lean_verification_claimed": false
+    },
+    {
+      "id": "a117547-existing-full-proof",
+      "owner": "w09",
+      "status": "official_checked_locally_independently_reviewed_existing_pr",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/121408",
+      "head": "b7dd384dc2ada3357a948105dd8a31c2975735a6",
+      "proof_sha256": "d1292c195c37e779f6664bdf7abf606aee5fc7795e75ddb44815039856affc6d",
+      "latest_remote_status_requires_refresh": true
+    },
+    {
+      "id": "a117547-reduction-closure",
+      "owner": "w09",
+      "status": "parent_reports_both_children_merged_mathematical_closure",
+      "child_merge_commits": [
+        "60102f2d075eb6277de41061e9d23a0e9d36a194",
+        "c660a4958e35e2778cb7211c79abe11ac2427626"
+      ],
+      "required_reconciliation": "Match each exact child ID and accepted evidence from the latest checkpoint. Do not start a redundant root proof.",
+      "new_solution_by_this_queue": false
+    }
+  ],
+  "exclusions": [
+    {
+      "target": "oeis-a293715",
+      "reason": "Recorded settled elsewhere; do not restart an unchanged candidate."
+    },
+    {
+      "target": "Erdos1171.erdos_1171.variants.mono_k",
+      "reason": "Recorded settled/refuted or already occupied; preserve exclusion until fresh contrary evidence."
+    },
+    {
+      "target": "Erdos23.erdos_23.variants.n1",
+      "reason": "Recorded already proved/occupied; no redundant submission."
+    },
+    {
+      "target": "OeisA158110.a_1",
+      "reason": "Recorded already proved with shortening work pending."
+    },
+    {
+      "target": "Erdos142.erdos_142.variants.lower.R20.H2",
+      "reason": "Exact refutation already kernel checked; step-disproof submission policy blocks publication. Do not change checker/feature flags or retry unchanged."
+    }
+  ],
+  "jobs": [
+    {
+      "job_id": "scale-20261130-01-w01-zero-support",
+      "owner_worker": "w01",
+      "kind": "verification",
+      "scope": "Verify and independently review the current three ZeroSupportDraft candidates; reuse the adopted Abel-prefix repair.",
+      "exact_target": "Green65.green_65.variants.prime_minus_one.R1.H2",
+      "target_context": "Green65.green_65.variants.prime_minus_one.R1.H2",
+      "status": "completed",
+      "dispatch_eligible": false,
+      "assignee": "/root/submission_progress",
+      "priority": "P0",
+      "inputs": [
+        {
+          "repository": "tharunekam/open-math-agents",
+          "commit": "ede12cf5a968c2e56c470a0a9b03223061a18843",
+          "path": "research/math-fleet/workers/w01/green65/ZeroSupportDraft.lean",
+          "sha256": "379cf71c65fb39773532395d19a22b201dab99cd561722b60d015d86caded0d2",
+          "provenance": "Independently fetched unchanged source; guarded compilation exit0 at00:52:38Z.",
+          "blob": "73be1796ad90db08637a154c37ff6474979f8fb1"
+        }
+      ],
+      "baseline_dependencies": [
+        "w01-abel-prefix"
+      ],
+      "depends_on": [],
+      "blockers": [],
+      "next_input_discovery": "Consume the exact-hash published result. Reopen only for changed input/policy or a concrete identified defect.",
+      "completion_evidence": [
+        "Exact source SHA256",
+        "Compilation exit0",
+        "Exact statement guards and axiom report",
+        "Independent review of those bytes",
+        "Retain failure evidence if any candidate fails"
+      ],
+      "counts_as_solved_problem": false,
+      "execution_key": "e01e934570a1206875f0ba86da1b8d62ac3ee5c0415792e7ea84769b85083985",
+      "output": {
+        "status": "kernel_checked_three_helpers",
+        "report_url": "https://github.com/tharunekam/open-math-agents/blob/281dbeb2099a3c1db8b582b20607402a065d7d05/research/math-fleet/workers/w10/reviews/20261130/continuations/w01-zero-support/VERIFICATION.json",
+        "report_sha256": "e3ed37aff0dc79b4982718c44da875276d415a49482bfc95133891c0bfce13c6",
+        "new_submission": false,
+        "new_parent_problem_solution": false
+      },
+      "completed_under": {
+        "review_worker": "w10",
+        "run_id": "w10-root-h2-review-0817d0ce-16a6-45d0-9dfa-9e57a19c572a",
+        "worker_generation": 2,
+        "review_only": true
+      }
+    },
+    {
+      "job_id": "scale-20261130-02-w01-shifted-prefix",
+      "owner_worker": "w01",
+      "kind": "proof",
+      "scope": "Prove shifted-prefix transfer for the precise finite-support/zero-support hypotheses established by the current draft.",
+      "exact_target": "Green65.green_65.variants.prime_minus_one.R1.H2",
+      "target_context": "Green65.green_65.variants.prime_minus_one.R1.H2",
+      "status": "blocked_target_eligibility",
+      "dispatch_eligible": false,
+      "assignee": null,
+      "priority": "P1",
+      "inputs": [],
+      "baseline_dependencies": [
+        "w01-abel-prefix"
+      ],
+      "depends_on": [
+        "scale-20261130-01-w01-zero-support"
+      ],
+      "blockers": [
+        "Zero-support verification is complete; first establish a genuinely missing eligible continuation from current w01 checkpoint.",
+        "Exact Green65 H2 is occupied; proposed smaller children are unmerged and have different owners."
+      ],
+      "next_input_discovery": "Read current w01 STATE and review handoff; reuse checked zero support. Pin the actual missing statement and ownership before any development.",
+      "completion_evidence": [
+        "Exact theorem and source hashes",
+        "Lean exit code0 in pinned runtime",
+        "Root-qualified statement guard",
+        "Allowed-axiom audit without sorryAx",
+        "Independent exact-hash semantic review",
+        "Scope stated without promoting a helper to its parent problem"
+      ],
+      "counts_as_solved_problem": false,
+      "execution_key": null
+    },
+    {
+      "job_id": "scale-20261130-03-w01-analytic-bridge",
+      "owner_worker": "w01",
+      "kind": "research",
+      "scope": "Map the checked discrete Abel/shifted-prefix results to the exact current Green65 analytic obligation and identify remaining hypotheses.",
+      "exact_target": "Green65.green_65.variants.prime_minus_one.R1.H2",
+      "target_context": "Green65.green_65.variants.prime_minus_one.R1.H2",
+      "status": "blocked_dependencies",
+      "dispatch_eligible": false,
+      "assignee": null,
+      "priority": "P1",
+      "inputs": [],
+      "baseline_dependencies": [],
+      "depends_on": [
+        "scale-20261130-02-w01-shifted-prefix"
+      ],
+      "blockers": [
+        "Current external target occupancy and statement revision need refresh.",
+        "Conditional weighted-prefix inequalities do not establish the full analytic target."
+      ],
+      "next_input_discovery": "Refresh exact Green65 statement and pending PRs110759/18378, then compare the analytic hypotheses against the checked discrete statements.",
+      "completion_evidence": [
+        "Exact statement/source pins",
+        "Hypothesis-to-lemma mapping",
+        "Explicit remaining analytic obligations",
+        "Novelty/duplicate disposition and one concrete next step"
+      ],
+      "counts_as_solved_problem": false,
+      "execution_key": null
+    },
+    {
+      "job_id": "scale-20261130-04-w02-cross-round-gap",
+      "owner_worker": "w02",
+      "kind": "research",
+      "scope": "Identify the actual cross-round graph-packing obligation left after the already checked HallFactor and FactorCutArithmetic results.",
+      "exact_target": "Erdos743.erdos_743.variants.almost_linear_degree.R2.H1.R1.H2",
+      "target_context": "Erdos743.erdos_743.variants.almost_linear_degree.R2.H1.R1.H2",
+      "status": "blocked_inputs",
+      "dispatch_eligible": false,
+      "assignee": null,
+      "priority": "P0",
+      "inputs": [
+        {
+          "repository": "tharunekam/open-math-agents",
+          "commit": "c9a5bb9bdf502734b4fd3c946533999497e6a5da",
+          "path": null,
+          "sha256": null,
+          "provenance": "Parent-reported live checkpoint; retrieve and verify exact bytes before dispatch."
+        }
+      ],
+      "baseline_dependencies": [
+        "w02-hall-factor",
+        "w02-factor-cut"
+      ],
+      "depends_on": [],
+      "blockers": [
+        "Competing exact-target PR112729 remains reported pending.",
+        "The parent H2 is unresolved; completed helper checks must not be repeated as unfinished work."
+      ],
+      "next_input_discovery": "Read current w02 STATE, the exact target statement and competing PR112729; identify what is absent from both the checked helpers and existing submission.",
+      "completion_evidence": [
+        "Exact current target/PR head",
+        "Residual cross-round statement and proof dependency table",
+        "Free-versus-occupied decision",
+        "No new submission or claimed parent completion"
+      ],
+      "counts_as_solved_problem": false,
+      "execution_key": null
+    },
+    {
+      "job_id": "scale-20261130-05-w02-cross-round-obligation",
+      "owner_worker": "w02",
+      "kind": "proof",
+      "scope": "Finish one genuinely missing cross-round obligation using the checked factor helpers, if the residual work is unoccupied.",
+      "exact_target": "Erdos743.erdos_743.variants.almost_linear_degree.R2.H1.R1.H2",
+      "target_context": "Erdos743.erdos_743.variants.almost_linear_degree.R2.H1.R1.H2",
+      "status": "blocked_target_eligibility",
+      "dispatch_eligible": false,
+      "assignee": null,
+      "priority": "P1",
+      "inputs": [],
+      "baseline_dependencies": [
+        "w02-hall-factor",
+        "w02-factor-cut"
+      ],
+      "depends_on": [
+        "scale-20261130-04-w02-cross-round-gap"
+      ],
+      "blockers": [
+        "Exact missing statement is not yet pinned.",
+        "No competing complete proof may occupy the same exact deliverable."
+      ],
+      "next_input_discovery": "Use job04's residual statement; if PR112729 already supplies it, mark this card superseded and select another eligible exact obligation without duplicating H2.",
+      "completion_evidence": [
+        "Exact theorem and source hashes",
+        "Lean exit code0 in pinned runtime",
+        "Root-qualified statement guard",
+        "Allowed-axiom audit without sorryAx",
+        "Independent exact-hash semantic review",
+        "Scope stated without promoting a helper to its parent problem"
+      ],
+      "counts_as_solved_problem": false,
+      "execution_key": null
+    },
+    {
+      "job_id": "scale-20261130-06-w03-generation-input",
+      "owner_worker": "w03",
+      "kind": "research",
+      "scope": "Identify and validate the structural generation theorem required by the bounded-orbit target, including correspondence to the published finite-group result.",
+      "exact_target": "Erdos1162.erdos_1162.variants.roney_dougal_tracey.R1.H2.R2.H2.R1.H1.R1.H1",
+      "target_context": "Erdos1162.erdos_1162.variants.roney_dougal_tracey.R1.H2.R2.H2.R1.H1.R1.H1",
+      "status": "blocked_inputs",
+      "dispatch_eligible": false,
+      "assignee": null,
+      "priority": "P1",
+      "inputs": [],
+      "baseline_dependencies": [],
+      "depends_on": [],
+      "blockers": [
+        "Exact current artifact/source hashes are unavailable.",
+        "A bounded-orbit counting result does not supply the missing structural generation theorem by itself."
+      ],
+      "next_input_discovery": "Retrieve current w03 bounded-orbit checkpoint, exact reduction statement, relevant Roney-Dougal\u2013Tracey source and merged contribution85229.",
+      "completion_evidence": [
+        "Exact reduction/source pins",
+        "Explicit structural-generation statement with all hypotheses",
+        "Inventory of existing Lean declarations and missing bridge",
+        "Prior-art and duplicate disposition"
+      ],
+      "counts_as_solved_problem": false,
+      "execution_key": null
+    },
+    {
+      "job_id": "scale-20261130-07-w03-generation-bridge",
+      "owner_worker": "w03",
+      "kind": "proof",
+      "scope": "Prove the precisely identified structural generation bridge, or establish a concrete mathematical obstruction to that route.",
+      "exact_target": "Erdos1162.erdos_1162.variants.roney_dougal_tracey.R1.H2.R2.H2.R1.H1.R1.H1",
+      "target_context": "Erdos1162.erdos_1162.variants.roney_dougal_tracey.R1.H2.R2.H2.R1.H1.R1.H1",
+      "status": "blocked_dependencies",
+      "dispatch_eligible": false,
+      "assignee": null,
+      "priority": "P1",
+      "inputs": [],
+      "baseline_dependencies": [],
+      "depends_on": [
+        "scale-20261130-06-w03-generation-input"
+      ],
+      "blockers": [
+        "The structural theorem is substantive and no complete proof is currently claimed.",
+        "No weakening or assumed generation hypothesis may be reported as a solution of the bounded-orbit target."
+      ],
+      "next_input_discovery": "Select the exact unproved generation lemma from job06 and verify its target ownership and feasibility before development.",
+      "completion_evidence": [
+        "Exact theorem and source hashes",
+        "Lean exit code0 in pinned runtime",
+        "Root-qualified statement guard",
+        "Allowed-axiom audit without sorryAx",
+        "Independent exact-hash semantic review",
+        "Scope stated without promoting a helper to its parent problem"
+      ],
+      "counts_as_solved_problem": false,
+      "execution_key": null
+    },
+    {
+      "job_id": "scale-20261130-08-w04-deficit-helper",
+      "owner_worker": "w04",
+      "kind": "verification",
+      "scope": "Determine whether DeficitFromUniformBound is already checked; if not, verify its unchanged conditional arithmetic statements.",
+      "exact_target": "Erdos1160.erdos_1160.variants.sum.R3.H1",
+      "target_context": "Erdos1160.erdos_1160.variants.sum.R3.H1",
+      "status": "blocked_inputs",
+      "dispatch_eligible": false,
+      "assignee": null,
+      "priority": "P1",
+      "inputs": [
+        {
+          "repository": "tharunekam/open-math-agents",
+          "commit": "06f71e2ce148492d7529192acf22e7ed8b6f069c",
+          "path": null,
+          "sha256": null,
+          "provenance": "Parent-reported live checkpoint; retrieve and verify exact bytes before dispatch."
+        }
+      ],
+      "baseline_dependencies": [],
+      "depends_on": [],
+      "blockers": [
+        "Current proof path/hash and verification state need reconciliation.",
+        "The conditional arithmetic helper cannot replace the uniform enumeration theorem."
+      ],
+      "next_input_discovery": "Read latest w04 STATE and locate the current DeficitFromUniformBound artifact and review evidence; if already checked, reuse that evidence and supersede this verification card.",
+      "completion_evidence": [
+        "Exact artifact hash or existing matching verification reference",
+        "Statement/axiom/Lean reports when new verification is necessary",
+        "Explicit conditional scope"
+      ],
+      "counts_as_solved_problem": false,
+      "execution_key": null
+    },
+    {
+      "job_id": "scale-20261130-09-w04-enumeration-transfer",
+      "owner_worker": "w04",
+      "kind": "research",
+      "scope": "Extend the October2026 enumeration audit into an exact theorem-to-Lean hypothesis map and identify the remaining uniform-bound transfer.",
+      "exact_target": "Erdos1160.erdos_1160.variants.sum.R3.H1",
+      "target_context": "Erdos1160.erdos_1160.variants.sum.R3.H1",
+      "status": "blocked_inputs",
+      "dispatch_eligible": false,
+      "assignee": null,
+      "priority": "P1",
+      "inputs": [
+        {
+          "repository": "tharunekam/open-math-agents",
+          "commit": "06f71e2ce148492d7529192acf22e7ed8b6f069c",
+          "path": null,
+          "sha256": null,
+          "provenance": "Parent-reported live checkpoint; retrieve and verify exact bytes before dispatch."
+        }
+      ],
+      "baseline_dependencies": [],
+      "depends_on": [],
+      "blockers": [
+        "Primary version, exact theorem reference and source hashes must be retrieved.",
+        "Do not repeat a first-discovery search or claim novelty for the parent result."
+      ],
+      "next_input_discovery": "Retrieve the existing October2026 source audit and its cited primary version; compare quantifiers, thresholds and finite exceptions to exact R3.H1 and the conditional deficit helper.",
+      "completion_evidence": [
+        "Versioned primary-source citations",
+        "Exact hypotheses/finite-exception comparison",
+        "Formalized versus missing inputs",
+        "One eligible independent transfer obligation or documented blockage"
+      ],
+      "counts_as_solved_problem": false,
+      "execution_key": null
+    },
+    {
+      "job_id": "scale-20261130-10-w05-equal-witness-encoding",
+      "owner_worker": "w05",
+      "kind": "proof",
+      "scope": "Build the equal-witness finite encoding and prove its multiplicity bound from the checked witness certificates.",
+      "exact_target": "Erdos101.erdos_101.R1.H2.R1.H1.R2.H1",
+      "target_context": "Erdos101.erdos_101.R1.H2.R1.H1.R2.H1",
+      "status": "blocked_inputs",
+      "dispatch_eligible": false,
+      "assignee": null,
+      "priority": "P1",
+      "inputs": [
+        {
+          "repository": "tharunekam/open-math-agents",
+          "commit": "28e289d6d33e9c4127cad5273422a58e3d131d31",
+          "path": "research/math-fleet/workers/w05/erdos101/OverlapWitnessDraft.lean",
+          "sha256": "bdfa8239996491fd014543ca07c04efd95d5b6bfeab27b49c3f192e05d893288",
+          "provenance": "Parent-reported live checkpoint; retrieve and verify exact bytes before dispatch."
+        }
+      ],
+      "baseline_dependencies": [
+        "w05-witness-certificates"
+      ],
+      "depends_on": [],
+      "blockers": [
+        "Exact latest counting definitions must be pinned.",
+        "Existing witness uniqueness/certificate/fiber lemmas are already checked and should be imported."
+      ],
+      "next_input_discovery": "Retrieve latest w05 counting notes and confirm this encoding is still absent; pin explicit record and fiber types.",
+      "completion_evidence": [
+        "Exact theorem and source hashes",
+        "Lean exit code0 in pinned runtime",
+        "Root-qualified statement guard",
+        "Allowed-axiom audit without sorryAx",
+        "Independent exact-hash semantic review",
+        "Scope stated without promoting a helper to its parent problem"
+      ],
+      "counts_as_solved_problem": false,
+      "execution_key": null
+    },
+    {
+      "job_id": "scale-20261130-11-w05-different-witness-encoding",
+      "owner_worker": "w05",
+      "kind": "proof",
+      "scope": "Build the different-witness finite encoding and prove its distinct multiplicity bound.",
+      "exact_target": "Erdos101.erdos_101.R1.H2.R1.H1.R2.H1",
+      "target_context": "Erdos101.erdos_101.R1.H2.R1.H1.R2.H1",
+      "status": "blocked_inputs",
+      "dispatch_eligible": false,
+      "assignee": null,
+      "priority": "P1",
+      "inputs": [
+        {
+          "repository": "tharunekam/open-math-agents",
+          "commit": "28e289d6d33e9c4127cad5273422a58e3d131d31",
+          "path": "research/math-fleet/workers/w05/erdos101/OverlapWitnessDraft.lean",
+          "sha256": "bdfa8239996491fd014543ca07c04efd95d5b6bfeab27b49c3f192e05d893288",
+          "provenance": "Parent-reported live checkpoint; retrieve and verify exact bytes before dispatch."
+        }
+      ],
+      "baseline_dependencies": [
+        "w05-witness-certificates"
+      ],
+      "depends_on": [],
+      "blockers": [
+        "Latest exact counting definitions must be reconciled.",
+        "Do not duplicate job10's equal-witness encoding."
+      ],
+      "next_input_discovery": "Pin the different-witness record type and encode its choices using the checked four-rich certificate.",
+      "completion_evidence": [
+        "Exact theorem and source hashes",
+        "Lean exit code0 in pinned runtime",
+        "Root-qualified statement guard",
+        "Allowed-axiom audit without sorryAx",
+        "Independent exact-hash semantic review",
+        "Scope stated without promoting a helper to its parent problem"
+      ],
+      "counts_as_solved_problem": false,
+      "execution_key": null
+    },
+    {
+      "job_id": "scale-20261130-12-w05-row-aggregation",
+      "owner_worker": "w05",
+      "kind": "proof",
+      "scope": "Assemble the disjoint cases and row bound24*P4(a)+12*P4(b); distinguish the O(n) row bound from its O(n^3) global aggregation limitation.",
+      "exact_target": "Erdos101.erdos_101.R1.H2.R1.H1.R2.H1",
+      "target_context": "Erdos101.erdos_101.R1.H2.R1.H1.R2.H1",
+      "status": "blocked_dependencies",
+      "dispatch_eligible": false,
+      "assignee": null,
+      "priority": "P1",
+      "inputs": [],
+      "baseline_dependencies": [],
+      "depends_on": [
+        "scale-20261130-10-w05-equal-witness-encoding",
+        "scale-20261130-11-w05-different-witness-encoding"
+      ],
+      "blockers": [
+        "Both finite encodings must be available and checked.",
+        "This aggregate estimate is only O(n^3) and does not finish the parent H1."
+      ],
+      "next_input_discovery": "Read the latest aggregate statement and define case partition, coordinate transfer and pencil sums without changing coefficients.",
+      "completion_evidence": [
+        "Exact theorem and source hashes",
+        "Lean exit code0 in pinned runtime",
+        "Root-qualified statement guard",
+        "Allowed-axiom audit without sorryAx",
+        "Independent exact-hash semantic review",
+        "Scope stated without promoting a helper to its parent problem"
+      ],
+      "counts_as_solved_problem": false,
+      "execution_key": null
+    },
+    {
+      "job_id": "scale-20261130-13-w05-euclidean-improvement",
+      "owner_worker": "w05",
+      "kind": "research",
+      "scope": "Find and substantiate a Euclidean-specific improvement sufficient to strengthen the O(n^3) aggregation toward the exact target.",
+      "exact_target": "Erdos101.erdos_101.R1.H2.R1.H1.R2.H1",
+      "target_context": "Erdos101.erdos_101.R1.H2.R1.H1.R2.H1",
+      "status": "blocked_inputs",
+      "dispatch_eligible": false,
+      "assignee": null,
+      "priority": "P1",
+      "inputs": [],
+      "baseline_dependencies": [
+        "w05-witness-certificates"
+      ],
+      "depends_on": [],
+      "blockers": [
+        "No sufficient Euclidean improvement has been established.",
+        "An incidence-only restatement or the same aggregate bound is not progress toward the missing exponent."
+      ],
+      "next_input_discovery": "Compare the exact H1 asymptotic requirement to the reported24*P4(a)+12*P4(b) bound, then identify which distance/Euclidean restriction could reduce the problematic overlap.",
+      "completion_evidence": [
+        "Exact deficit between available and required bounds",
+        "One precise Euclidean lemma with proof attempt or a rigorously documented obstruction",
+        "Prior-art check",
+        "No parent-solution claim"
+      ],
+      "counts_as_solved_problem": false,
+      "execution_key": null
+    },
+    {
+      "job_id": "scale-20261130-14-w06-carry-cutoff",
+      "owner_worker": "w06",
+      "kind": "proof",
+      "scope": "Prove cutoff stability and the low-index contribution for the Kummer carry decomposition.",
+      "exact_target": "Erdos396.erdos_396.R1.H2.R1.H3",
+      "target_context": "Erdos396.erdos_396.R1.H2.R1.H3",
+      "status": "blocked_inputs",
+      "dispatch_eligible": false,
+      "assignee": null,
+      "priority": "P1",
+      "inputs": [],
+      "baseline_dependencies": [
+        "w06-threshold",
+        "w06-high-block"
+      ],
+      "depends_on": [],
+      "blockers": [
+        "Current carry-sum theorem statement and source hashes need retrieval.",
+        "Threshold and high-block arithmetic helpers are already checked."
+      ],
+      "next_input_discovery": "Read latest w06 high-block/Kummer notes; fix the oversized common cutoff and low-index range with all natural-number boundaries.",
+      "completion_evidence": [
+        "Exact theorem and source hashes",
+        "Lean exit code0 in pinned runtime",
+        "Root-qualified statement guard",
+        "Allowed-axiom audit without sorryAx",
+        "Independent exact-hash semantic review",
+        "Scope stated without promoting a helper to its parent problem"
+      ],
+      "counts_as_solved_problem": false,
+      "execution_key": null
+    },
+    {
+      "job_id": "scale-20261130-15-w06-carry-cardinality",
+      "owner_worker": "w06",
+      "kind": "proof",
+      "scope": "Prove the high-index translation and quotient carry-count cardinality equality.",
+      "exact_target": "Erdos396.erdos_396.R1.H2.R1.H3",
+      "target_context": "Erdos396.erdos_396.R1.H2.R1.H3",
+      "status": "blocked_dependencies",
+      "dispatch_eligible": false,
+      "assignee": null,
+      "priority": "P1",
+      "inputs": [],
+      "baseline_dependencies": [
+        "w06-high-block"
+      ],
+      "depends_on": [
+        "scale-20261130-14-w06-carry-cutoff"
+      ],
+      "blockers": [
+        "Exact ranges and cutoff conventions must match the pinned Kummer theorem.",
+        "A pointwise carry equivalence alone is not the cardinality formula."
+      ],
+      "next_input_discovery": "Use job14's cutoff and checked high_block_carry_iff to define a finite-set equivalence of the high carry indices.",
+      "completion_evidence": [
+        "Exact theorem and source hashes",
+        "Lean exit code0 in pinned runtime",
+        "Root-qualified statement guard",
+        "Allowed-axiom audit without sorryAx",
+        "Independent exact-hash semantic review",
+        "Scope stated without promoting a helper to its parent problem"
+      ],
+      "counts_as_solved_problem": false,
+      "execution_key": null
+    },
+    {
+      "job_id": "scale-20261130-16-w06-large-prime-payment",
+      "owner_worker": "w06",
+      "kind": "proof",
+      "scope": "Formalize the exact large-prime payment criterion using valuations and without assuming squarefreeness.",
+      "exact_target": "Erdos396.erdos_396.R1.H2.R1.H3",
+      "target_context": "Erdos396.erdos_396.R1.H2.R1.H3",
+      "status": "blocked_inputs",
+      "dispatch_eligible": false,
+      "assignee": null,
+      "priority": "P1",
+      "inputs": [],
+      "baseline_dependencies": [
+        "w06-threshold"
+      ],
+      "depends_on": [],
+      "blockers": [
+        "Exact statement and source dependencies are not yet pinned.",
+        "Necessary exclusions do not imply simultaneous witness existence."
+      ],
+      "next_input_discovery": "Retrieve current payment notes and pin the multiplicity/valuation statement for prime powers in the descending factorial.",
+      "completion_evidence": [
+        "Exact theorem and source hashes",
+        "Lean exit code0 in pinned runtime",
+        "Root-qualified statement guard",
+        "Allowed-axiom audit without sorryAx",
+        "Independent exact-hash semantic review",
+        "Scope stated without promoting a helper to its parent problem"
+      ],
+      "counts_as_solved_problem": false,
+      "execution_key": null
+    },
+    {
+      "job_id": "scale-20261130-17-w06-constructive-bridge",
+      "owner_worker": "w06",
+      "kind": "research",
+      "scope": "Identify the residual constructive witness obligation after the carry-count and large-prime payment route; assess a new route that could close it.",
+      "exact_target": "Erdos396.erdos_396.R1.H2.R1.H3",
+      "target_context": "Erdos396.erdos_396.R1.H2.R1.H3",
+      "status": "blocked_dependencies",
+      "dispatch_eligible": false,
+      "assignee": null,
+      "priority": "P1",
+      "inputs": [],
+      "baseline_dependencies": [],
+      "depends_on": [
+        "scale-20261130-15-w06-carry-cardinality",
+        "scale-20261130-16-w06-large-prime-payment"
+      ],
+      "blockers": [
+        "No global witness-existence proof is currently known in this work.",
+        "Do not rerun the100001-endpoint scan or describe a necessary condition as sufficient."
+      ],
+      "next_input_discovery": "Compare the assembled criterion against the exact current reduction leaf and previously exhausted searches.",
+      "completion_evidence": [
+        "Exact remaining quantified statement",
+        "A genuinely new construction or a precise reason the route is blocked",
+        "Prior-art/duplicate check",
+        "Next eligible problem if no finishable route remains"
+      ],
+      "counts_as_solved_problem": false,
+      "execution_key": null
+    },
+    {
+      "job_id": "scale-20261130-18-w07-a215041-reconcile",
+      "owner_worker": "w07",
+      "kind": "research",
+      "scope": "Reconcile A215041's current statement and pending PR110615 before any further work on that root or a child.",
+      "exact_target": "oeis-a215041",
+      "target_context": "oeis-a215041",
+      "status": "blocked_live_lease",
+      "dispatch_eligible": false,
+      "assignee": null,
+      "priority": "P1",
+      "inputs": [],
+      "baseline_dependencies": [],
+      "depends_on": [],
+      "blockers": [
+        "Parent reports an unreleased w07 lease until approximately01:25Z; read actual CONTROL and never take over merely because this advisory time passed.",
+        "Availability and exact source revisions need refresh."
+      ],
+      "next_input_discovery": "After respecting the current w07 owner run, retrieve latest STATE and PR110615's exact head/files; map which formula families it covers.",
+      "completion_evidence": [
+        "Current PR/statement hashes",
+        "Coverage and unoccupied-obligation map",
+        "No duplicate root proof"
+      ],
+      "counts_as_solved_problem": false,
+      "execution_key": null
+    },
+    {
+      "job_id": "scale-20261130-19-w07-a086811-inputs",
+      "owner_worker": "w07",
+      "kind": "research",
+      "scope": "Advance the new A086811 research by pinning its exact statement, primary references and smallest unoccupied obligation.",
+      "exact_target": null,
+      "target_context": "A086811 candidate; exact root/descendant ID and owner must be established from the latest w07 checkpoint.",
+      "status": "blocked_live_lease",
+      "dispatch_eligible": false,
+      "assignee": null,
+      "priority": "P1",
+      "inputs": [],
+      "baseline_dependencies": [],
+      "depends_on": [],
+      "blockers": [
+        "Same live w07 lease restriction as job18.",
+        "Exact statement ID, source hashes and novelty/availability are not yet pinned."
+      ],
+      "next_input_discovery": "Read current w07 STATE and A086811 research once the existing live run permits handoff; verify exact target and canonical owner before any development.",
+      "completion_evidence": [
+        "Exact candidate/source references",
+        "Canonical owner confirmation or handoff",
+        "Primary-source/duplicate audit",
+        "A precise finishable obligation or explicit reason to park"
+      ],
+      "counts_as_solved_problem": false,
+      "execution_key": null
+    },
+    {
+      "job_id": "scale-20261130-20-w08-corrected-collision-count",
+      "owner_worker": "w08",
+      "kind": "proof",
+      "scope": "Formalize the corrected repeated-circumradius bad-five-set count including shared-edge collisions.",
+      "exact_target": "Erdos827.erdos_827.variants.n_five_le",
+      "target_context": "Erdos827.erdos_827.variants.n_five_le",
+      "status": "blocked_inputs",
+      "dispatch_eligible": false,
+      "assignee": null,
+      "priority": "P1",
+      "inputs": [],
+      "baseline_dependencies": [
+        "w08-corrected-count"
+      ],
+      "depends_on": [],
+      "blockers": [
+        "Corrected artifact and review hashes are unknown here.",
+        "The original paper's counting issue must not be attributed to the corrected w08 argument.",
+        "Existing mathematical validation does not itself establish Lean verification."
+      ],
+      "next_input_discovery": "Retrieve the exact committed corrected w08 artifact and validating w10 review. Pin B5, radius graphs, e and w before translating the corrected count into Lean.",
+      "completion_evidence": [
+        "Exact theorem and source hashes",
+        "Lean exit code0 in pinned runtime",
+        "Root-qualified statement guard",
+        "Allowed-axiom audit without sorryAx",
+        "Independent exact-hash semantic review",
+        "Scope stated without promoting a helper to its parent problem"
+      ],
+      "counts_as_solved_problem": false,
+      "execution_key": null
+    },
+    {
+      "job_id": "scale-20261130-21-w08-wedge-bound-assembly",
+      "owner_worker": "w08",
+      "kind": "proof",
+      "scope": "Formalize the improved global wedge bound and assemble the37-point inequality under all required geometric case hypotheses.",
+      "exact_target": "Erdos827.erdos_827.variants.n_five_le",
+      "target_context": "Erdos827.erdos_827.variants.n_five_le",
+      "status": "blocked_dependencies",
+      "dispatch_eligible": false,
+      "assignee": null,
+      "priority": "P1",
+      "inputs": [],
+      "baseline_dependencies": [
+        "w08-corrected-count"
+      ],
+      "depends_on": [
+        "scale-20261130-20-w08-corrected-collision-count"
+      ],
+      "blockers": [
+        "Exact statements and assumptions require source reconciliation.",
+        "Reported slack14985 is arithmetic evidence, not a complete universal Lean proof without all cases."
+      ],
+      "next_input_discovery": "Pin the reviewed sum w<=2*choose(n,2)*floor((n-2)/2) argument and verify how every37-point configuration is covered, including the degree<=2/edge<=7 assumptions and complementary cases.",
+      "completion_evidence": [
+        "Exact theorem and source hashes",
+        "Lean exit code0 in pinned runtime",
+        "Root-qualified statement guard",
+        "Allowed-axiom audit without sorryAx",
+        "Independent exact-hash semantic review",
+        "Scope stated without promoting a helper to its parent problem"
+      ],
+      "counts_as_solved_problem": false,
+      "execution_key": null
+    },
+    {
+      "job_id": "scale-20261130-22-w09-a117547-closure-evidence",
+      "owner_worker": "w09",
+      "kind": "submission_followthrough",
+      "scope": "Reconcile existing A117547 PR121408 with the two merged child proofs and preserve exact acceptance/closure evidence.",
+      "exact_target": "oeis-a117547",
+      "target_context": "oeis-a117547",
+      "status": "blocked_inputs",
+      "dispatch_eligible": false,
+      "assignee": null,
+      "priority": "P0",
+      "inputs": [
+        {
+          "repository": "lefttosolve2/open-math-agents",
+          "commit": "b7dd384dc2ada3357a948105dd8a31c2975735a6",
+          "path": "proofs/oeis-a117547.lean",
+          "sha256": "d1292c195c37e779f6664bdf7abf606aee5fc7795e75ddb44815039856affc6d",
+          "provenance": "Parent-reported live checkpoint; retrieve and verify exact bytes before dispatch."
+        }
+      ],
+      "baseline_dependencies": [
+        "a117547-existing-full-proof",
+        "a117547-reduction-closure"
+      ],
+      "depends_on": [],
+      "blockers": [
+        "Latest remote CI/merge/closure identity must be retrieved.",
+        "No new root proof or duplicate PR is needed; two children are already reported merged."
+      ],
+      "next_input_discovery": "Read latest PR121408 head/status and identify exact H1/H2 children corresponding to the supplied merged commits; reconcile automatic mathematical closure and submission ledger separately.",
+      "completion_evidence": [
+        "Exact current root PR head/status",
+        "Exact child IDs and merged evidence",
+        "Closure versus root-PR-acceptance classification",
+        "No new-solution attribution from this queue"
+      ],
+      "counts_as_solved_problem": false,
+      "execution_key": null
+    },
+    {
+      "job_id": "scale-20261130-23-w09-a398769-rotation-handoff",
+      "owner_worker": "w09",
+      "kind": "research",
+      "scope": "Review the current A398769 rotation audit and provide complementary findings for H1 of pending reduction PR116397 to its owner w01.",
+      "exact_target": "oeis-a398769.R1.H2.R1.H1",
+      "target_context": "A398769 H1 of pending reduction PR116397; exact descendant ID must be retrieved. Parent reports canonical development owner w01.",
+      "status": "completed",
+      "dispatch_eligible": false,
+      "assignee": "/root/swarm_capacity",
+      "priority": "P1",
+      "inputs": [
+        {
+          "repository": "tharunekam/open-math-agents",
+          "commit": "7cc1202415b18d0ff8748109025e397f7d8e7327",
+          "path": "research/math-fleet/workers/w09/runs/20261129T235026Z/RESEARCH.md",
+          "sha256": "0b0ddd9c078d34c05132bee75d40e528eac6afc175a68d3a398ebe7a01dd882a",
+          "blob": "0f2f71c6f9966962f7800af2bd4ef7684b4c897b"
+        }
+      ],
+      "baseline_dependencies": [],
+      "depends_on": [],
+      "blockers": [],
+      "next_input_discovery": "Consume the exact-hash published result. Reopen only for changed input/policy or a concrete identified defect.",
+      "completion_evidence": [
+        "Exact statement and audit hashes",
+        "Review findings/counterexamples with scope",
+        "Handoff to w01",
+        "No duplicate root reduction, external claim or new PR"
+      ],
+      "counts_as_solved_problem": false,
+      "execution_key": "edad40bf31a24c5738c8c050f7250c1c48eb671aca12b8ddb042750492fc9def",
+      "review_only": true,
+      "development_owner": "w01",
+      "may_claim_target": false,
+      "may_publish": false,
+      "output": {
+        "status": "independent_mathematical_review_pass_not_Lean",
+        "report_url": "https://github.com/tharunekam/open-math-agents/blob/281dbeb2099a3c1db8b582b20607402a065d7d05/research/math-fleet/workers/w10/reviews/20261130/continuations/w09-rotation/source-review.json",
+        "report_sha256": "4619bf1eddb0432a0e6ae6c9ecf23a832c072cfcf5dfd154b9c2fa27f6538703",
+        "new_submission": false,
+        "new_parent_problem_solution": false
+      },
+      "completed_under": {
+        "review_worker": "w10",
+        "run_id": "w10-root-h2-review-0817d0ce-16a6-45d0-9dfa-9e57a19c572a",
+        "worker_generation": 2,
+        "review_only": true
+      }
+    },
+    {
+      "job_id": "scale-20261130-24-w10-hilbert-h2-source-review",
+      "owner_worker": "w10",
+      "kind": "independent_review",
+      "scope": "Complete the already active independent semantic/source review of the existing Hilbert H2 PR121933.",
+      "exact_target": "Hilbert5.hilbert_fifth_problem.R1.H1.R1.H2.R1.H2",
+      "target_context": "Hilbert5.hilbert_fifth_problem.R1.H1.R1.H2.R1.H2",
+      "status": "completed",
+      "dispatch_eligible": false,
+      "assignee": "/root/next_complete_target",
+      "priority": "P0",
+      "inputs": [
+        {
+          "repository": "lefttosolve2/open-math-agents",
+          "commit": "c79370c2407cec440352227131f0b5e03d25d96f",
+          "path": "proofs/Hilbert5.hilbert_fifth_problem.R1.H1.R1.H2.R1.H2.lean",
+          "sha256": "92402afbb3df0f1a50a28b4c7b4722c73e0e85e556d92efd7c54a6eb4c9b3c0e",
+          "provenance": "Parent-reported live checkpoint; retrieve and verify exact bytes before dispatch."
+        }
+      ],
+      "baseline_dependencies": [],
+      "depends_on": [],
+      "blockers": [],
+      "next_input_discovery": "Consume the exact-hash published result. Reopen only for changed input/policy or a concrete identified defect.",
+      "completion_evidence": [
+        "Review tied to exact head/proof hash",
+        "Exact source, hypotheses, implication direction and target fidelity",
+        "Independent mathematical verdict and actionable objections, if any"
+      ],
+      "counts_as_solved_problem": false,
+      "execution_key": "732f8c8f43009c4422702f4094fcf882c9bb4be26833f320d525ef5f7407b4f8",
+      "review_only": true,
+      "may_claim_target": false,
+      "may_publish": false,
+      "output": {
+        "status": "independent_source_review_pass",
+        "report_url": "https://github.com/tharunekam/open-math-agents/blob/cd735c3477186f9e0d2d985dab499663dc93c049/research/math-fleet/workers/w10/reviews/20261130/hilbert-h2/source-review.json",
+        "report_sha256": "ce4528b11a40852c286c62a2f3be79ce49ae9e3e6375fa9e4f9ebbce8036aa47",
+        "new_submission": false,
+        "new_parent_problem_solution": false
+      },
+      "completed_under": {
+        "review_worker": "w10",
+        "run_id": "w10-root-h2-review-0817d0ce-16a6-45d0-9dfa-9e57a19c572a",
+        "worker_generation": 2,
+        "review_only": true
+      }
+    },
+    {
+      "job_id": "scale-20261130-25-w10-hilbert-h2-official-check",
+      "owner_worker": "w10",
+      "kind": "verification",
+      "scope": "Complete the already active pinned-runtime kernel, statement-guard, axiom and unmodified official-checker verification of existing Hilbert H2 PR121933.",
+      "exact_target": "Hilbert5.hilbert_fifth_problem.R1.H1.R1.H2.R1.H2",
+      "target_context": "Hilbert5.hilbert_fifth_problem.R1.H1.R1.H2.R1.H2",
+      "status": "completed",
+      "dispatch_eligible": false,
+      "assignee": "/root/submission_progress",
+      "priority": "P0",
+      "inputs": [
+        {
+          "repository": "lefttosolve2/open-math-agents",
+          "commit": "c79370c2407cec440352227131f0b5e03d25d96f",
+          "path": "proofs/Hilbert5.hilbert_fifth_problem.R1.H1.R1.H2.R1.H2.lean",
+          "sha256": "92402afbb3df0f1a50a28b4c7b4722c73e0e85e556d92efd7c54a6eb4c9b3c0e",
+          "provenance": "Parent-reported live checkpoint; retrieve and verify exact bytes before dispatch."
+        }
+      ],
+      "baseline_dependencies": [],
+      "depends_on": [],
+      "blockers": [],
+      "next_input_discovery": "Consume the exact-hash published result. Reopen only for changed input/policy or a concrete identified defect.",
+      "completion_evidence": [
+        "Exact input/head/hash",
+        "Pinned Lean/Mathlib/checker revisions",
+        "Guarded compilation exit code",
+        "Allowed-axiom audit",
+        "Unmodified official-checker verdict/logs",
+        "No acceptance claim without corresponding upstream evidence"
+      ],
+      "counts_as_solved_problem": false,
+      "execution_key": "ee633dd64c0e5df6194b682a70ba0fa2e99859a0645ed76e9c6f0864e0bd4712",
+      "review_only": true,
+      "may_claim_target": false,
+      "may_publish": false,
+      "output": {
+        "status": "official_checked_complete_catalog_step",
+        "report_url": "https://github.com/tharunekam/open-math-agents/blob/cd735c3477186f9e0d2d985dab499663dc93c049/research/math-fleet/workers/w10/reviews/20261130/hilbert-h2/VERIFICATION.json",
+        "report_sha256": "64f9172a04fce3316ae7f5b0c1335fdab46e158a680e5502843541e05e2c63cf",
+        "new_submission": false,
+        "new_parent_problem_solution": false
+      },
+      "completed_under": {
+        "review_worker": "w10",
+        "run_id": "w10-root-h2-review-0817d0ce-16a6-45d0-9dfa-9e57a19c572a",
+        "worker_generation": 2,
+        "review_only": true
+      }
+    }
+  ],
+  "latest_owner_reconciliation": {
+    "w01_head": "ede12cf5a968c2e56c470a0a9b03223061a18843",
+    "w01_state_blob": "a627c9ed46c4336d8bdf7776ab3875f8756a27e9",
+    "w01_seed": "Occupied exact H2; proposed children depend on unmerged reduction and belong to w05/w08. No new exact-target development authorized.",
+    "w02_checked_helpers_commit": "c9a5bb9bdf502734b4fd3c946533999497e6a5da",
+    "w10_review_commits": [
+      "cd735c3477186f9e0d2d985dab499663dc93c049",
+      "281dbeb2099a3c1db8b582b20607402a065d7d05"
+    ]
+  },
+  "completion_summary": {
+    "completed_jobs": 4,
+    "remaining_advisory_jobs": 21,
+    "existing_catalog_steps_newly_independently_official_checked": 1,
+    "new_kernel_checked_helpers": 3,
+    "new_independent_ordinary_proof_reviews": 1,
+    "new_submissions": 0,
+    "new_upstream_merges_observed": 0,
+    "new_whole_parent_problem_proofs": 0,
+    "new_catalog_obligations_closed": 0,
+    "hilbert_h2_lineage": "Merged child proofs already closed H2; current work validates an existing composite proof, not a new catalog closure."
+  }
+}
