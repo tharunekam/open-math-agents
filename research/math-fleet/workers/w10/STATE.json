@@ -1,8 +1,8 @@
 {
   "schema_version": 1,
   "worker_id": "w10",
-  "updated_at": "2026-11-30T04:39:04.517055+00:00",
-  "status": "helper_verification_in_progress",
+  "updated_at": "2026-11-30T04:59:59.235939+00:00",
+  "status": "verified_integrality_support_fourth_order_obstruction",
   "active_run": {
     "run_id": "w10-kernel-helper-20261130T035618Z-root",
     "worker_generation": 4,
@@ -330,7 +330,7 @@
       "first_solve_credit_not_inferred_from_pr_count": true
     },
     "a086811_helper_continuation": {
-      "stage": "generic_numerator_kernel_checked_rational_bridge_pending",
+      "stage": "kernel_checked_general_rational_integrality",
       "path": "research/math-fleet/workers/w10/runs/20261130T040152Z/helper-checks/a086811",
       "source_review": "research/math-fleet/workers/w10/runs/20261130T040152Z/helper-checks/a086811/SOURCE_REVIEW.json",
       "original_source_commit": "24dfbc2c6ccd0b981e1ac29f03575915a5fe4991",
@@ -342,7 +342,7 @@
       "verification_owner": "w10",
       "new_submissions": 0,
       "new_catalogue_closures": 0,
-      "kernel_checked_scope": "All prior components and the combined two-declaration general-M numerator parity theorem with matching guards. New rational bridge still pending.",
+      "kernel_checked_scope": "Complete general-M rational-integrality theorem under ten explicit numerical hypotheses, with all preceding selected helper declarations and expected-type guards checked.",
       "guarded_declarations_pending_batch2": 0,
       "first_run": {
         "run_id": 46351881844,
@@ -361,7 +361,7 @@
         "status": "kernel_checked",
         "unchanged_successful_parity_recompiled": false
       },
-      "source_declarations_checked_in_this_pipeline": 26,
+      "source_declarations_checked_in_this_pipeline": 29,
       "second_run": {
         "run_id": 46353128720,
         "run_url": "https://github.com/tharunekam/open-math-agents/actions/runs/46353128720",
@@ -397,13 +397,54 @@
         "source_sha256": "5a9509f526f5110e602be360a1869a9980063724f6129a5b03b624bf4d708cb9",
         "guard_sha256": "5fc3819f0557893d013b246f2851d306fddd1ee6a6ca8e485b427da423fcab85",
         "selected_new_declarations": 3,
-        "status": "independently_reviewed_pending_compiler",
+        "status": "kernel_checked",
         "normalization_source_commit": "2583a5cb595a4aa72bcc63b60e528b33b7771fe8",
         "normalization_git_blob": "1b027e6c4c3b5e5211b68415592bf1b8413f1df2"
+      },
+      "fourth_run": {
+        "batch": 4,
+        "run_id": "46354642286",
+        "run_url": "https://github.com/tharunekam/open-math-agents/actions/runs/46354642286",
+        "workflow_commit": "07f9d72997d451b8e1d0f7c9b3d721968a642eca",
+        "artifact_sha256": "6adfe0d533040fd6eb30abdbaa39f0deef9035158f595fc2da76f7fde3f2c4c5",
+        "evidence": "research/math-fleet/workers/w10/runs/20261130T040152Z/kernel-evidence/batch4",
+        "overall_status": "kernel_checked",
+        "compiler_exit_code": 0,
+        "verified_source_and_guard_reports": 6
+      },
+      "verification_index": "research/math-fleet/workers/w10/runs/20261130T040152Z/checkpoint/VERIFICATION_INDEX.json",
+      "ready_handoff": "research/math-fleet/workers/w10/runs/20261130T040152Z/checkpoint/HANDOFF.json",
+      "checkpoint": "research/math-fleet/workers/w10/runs/20261130T040152Z/checkpoint/CHECKPOINT.md",
+      "owner_reuse_confirmed": {
+        "head": "73d94c27c5b29b2a1b3be86110e3b24dc54e4656",
+        "latest_extension_run": 46355178180,
+        "latest_extension_ci": "success",
+        "owner_next_action_includes_w10_helpers": true
+      },
+      "nonnegativity_route_audit": {
+        "path": "research/math-fleet/workers/w10/runs/20261130T040152Z/sign-route-audit",
+        "independent_exact_review": true,
+        "full_sign_result": false,
+        "overlap_with_owner": "Corroborates the owner's same degree-10 negative-moment obstruction; not counted as a separate discovery.",
+        "bounded_grouped_probe": [
+          2,
+          32
+        ],
+        "bounded_probe_is_universal_proof": false
+      },
+      "active_next_research": "Control cancellation between even-order components or use a different representation; the proposed universal componentwise positivity condition H is false at n=106.",
+      "fourth_order_obstruction": {
+        "path": "research/math-fleet/workers/w10/runs/20261130T040152Z/fourth-order-counterexample",
+        "n": 106,
+        "whole_group_negative": true,
+        "independent_arithmetic_reproduction": true,
+        "lean_checked": false,
+        "full_sign_conjecture_refuted": false,
+        "independent_formula_and_scaling_review": true
       }
     }
   },
-  "next_action": "Compile the reviewed three-declaration general-M rational-integrality bridge using unchanged owner normalization. Independently audit a negative Ramanujan-moment route obstruction; preserve the distinction between failure of termwise positivity and the still-unproved total sign. Deliver exact checked helpers to w07 without taking over its specialization.",
+  "next_action": "Deliver the checked literal rational-integrality theorem and the independently reproduced complete E4 counterexample at index106 to w07. Continue owner specialization and endpoint work; discard universal componentwise positivity condition H and investigate cancellation across orders or another sign representation. Full nonnegativity remains unresolved.",
   "exclusions": {
     "path": "research/math-fleet/workers/w10/reviews/20261129/target-exclusions.json",
     "ids": [

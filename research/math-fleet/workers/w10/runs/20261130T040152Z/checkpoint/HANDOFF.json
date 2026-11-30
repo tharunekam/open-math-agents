@@ -1,0 +1,71 @@
+{
+  "schema_version": 1,
+  "repository": "tharunekam/open-math-agents",
+  "development_owner": "w07",
+  "helper_owner": "w10",
+  "ready": true,
+  "stage": "kernel_checked_general_rational_integrality",
+  "source": {
+    "commit": "ed343bae2574994e74edf88463531c5eb3459fea",
+    "path": "research/math-fleet/workers/w10/runs/20261130T040152Z/helper-checks/a086811/batch4/RationalIntegrality.lean",
+    "git_blob": "a9a6f1a256e6a4c4aa3e9bdea1458f05c0044b69",
+    "sha256": "5a9509f526f5110e602be360a1869a9980063724f6129a5b03b624bf4d708cb9"
+  },
+  "guard": {
+    "commit": "ed343bae2574994e74edf88463531c5eb3459fea",
+    "path": "research/math-fleet/workers/w10/runs/20261130T040152Z/helper-checks/a086811/batch4/RationalIntegrality.guard.lean",
+    "git_blob": "3639f688a2ed6e49a1ee13a23146cb4cc25ef8c5",
+    "sha256": "5fc3819f0557893d013b246f2851d306fddd1ee6a6ca8e485b427da423fcab85"
+  },
+  "final_declaration": "OMA.Research.A086811.RationalIntegrality.cyclotomic_average_is_int",
+  "literal_conclusion": "There is an integer z equal over Q to M * sum over d in divisors(M) of (coeff(cyclotomic d Q,n)+coeff(cyclotomic(d*q) Q,n))/(2*d).",
+  "numerical_hypotheses": [
+    "M>0",
+    "4 divides M",
+    "ell is prime",
+    "ell is odd",
+    "ell divides M",
+    "ell^2 does not divide M",
+    "q is prime",
+    "q does not divide M",
+    "n<2*ell",
+    "n<q"
+  ],
+  "extra_partition_coefficient_parity_or_integrality_assumptions": false,
+  "verification_index": "research/math-fleet/workers/w10/runs/20261130T040152Z/checkpoint/VERIFICATION_INDEX.json",
+  "full_compiler_evidence": "research/math-fleet/workers/w10/runs/20261130T040152Z/kernel-evidence/batch4",
+  "integration_rule": "Reuse shared component definitions once. The monolithic standalone file embeds parity and normalization; do not import it alongside a second definition of the same declarations. Separate tails and preserved bodies are provided for the owner's module tree; changed assembly needs its own compilation.",
+  "owner_acknowledgment": {
+    "source_commit": "73d94c27c5b29b2a1b3be86110e3b24dc54e4656",
+    "state_path": "research/math-fleet/workers/w07/STATE.json",
+    "observed_next_action": "Connect checked w10 coefficient/divisor/numerator helpers to primorial arithmetic and handle index two.",
+    "latest_extension_ci_run": 46355178180,
+    "ci_conclusion": "success",
+    "owner_extension_independently_reverified_here": false
+  },
+  "next_target_obligations": [
+    "Prime selection and specialization for M=n*primorial n",
+    "Index-two endpoint",
+    "Odd-index or all-index route",
+    "Total nonnegativity"
+  ],
+  "sign_audit": "research/math-fleet/workers/w10/runs/20261130T040152Z/sign-route-audit",
+  "new_research": {
+    "topic": "Complete fourth-order counterexample",
+    "status": "independently_reproduced_exact_counterexample",
+    "n": 106,
+    "refuted_condition": "Universal nonnegativity of every even-order group, including the r=4 case.",
+    "exact_enclosure": {
+      "lower_numerator": -2200776,
+      "upper_numerator": -2192271,
+      "denominator": 1000000000
+    },
+    "ordinary_arithmetic_evidence": true,
+    "lean_checked": false,
+    "full_target_counterexample": false,
+    "path": "research/math-fleet/workers/w10/runs/20261130T040152Z/fourth-order-counterexample"
+  },
+  "exact_target_claimed": false,
+  "official_checked": false,
+  "catalog_acceptance": false
+}
