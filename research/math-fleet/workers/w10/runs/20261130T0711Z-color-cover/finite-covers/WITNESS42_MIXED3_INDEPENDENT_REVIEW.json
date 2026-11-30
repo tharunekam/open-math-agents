@@ -1,0 +1,80 @@
+{
+  "status": "independently_verified_complete_three_edge_compression_exclusion",
+  "files": [
+    {
+      "filename": "witness25_cover_optimum_certificate.json",
+      "bytes": 28790,
+      "sha256": "3d4aa5360299e0570f76156ef2db076a42c426e22d1fb1fcc17bed0e51074497",
+      "git_blob": "68927b4f066508d1e66acd79944430c34e470496"
+    },
+    {
+      "filename": "WITNESS25_INDEPENDENT_REVIEW.json",
+      "bytes": 5430,
+      "sha256": "dec985321432a3327428e64dbe696a50513dddf647641c5e4146eb60e8c8afc9",
+      "git_blob": "d3a88ddac9b8b0792e4a42bb9e2193ff83333b64"
+    },
+    {
+      "filename": "witness42_primary_mixed3_search.json",
+      "bytes": 150773,
+      "sha256": "f35ad88c7655a9423463d5bc41dc1c68eefb33370992646f6a63638ab9557530",
+      "git_blob": "ef60ab488ffe8581b67c3f18976028ae012d9fa6"
+    },
+    {
+      "filename": "verify_bounded_identification_modifications.py",
+      "bytes": 4755,
+      "sha256": "10086ec493a131cae203242d4216fbe73abb5190483b2856382f185bbf1729d6",
+      "git_blob": "fd3729376f410094b67ffc5a0e920cf35d8caacc"
+    },
+    {
+      "filename": "WITNESS42_THREE_EDGE_COMPRESSION_OBSTRUCTION.md",
+      "bytes": 5120,
+      "sha256": "68ac7ca3a113b68495231d9ae3a8120479e8d66a1dd875304dfa0e3615b3dec0",
+      "git_blob": "cf0b3940a233f855743d7537bf0e8d77541d67c9"
+    },
+    {
+      "filename": "verify_mixed_compression_independent_review.py",
+      "bytes": 10319,
+      "sha256": "cfe7cec8db94540b6eaf81659762c7ff5eb9bfb54d6db347e9d8fcafd62828d0",
+      "git_blob": "60b8560f97a10d0e108829b60a38776837714e2a"
+    }
+  ],
+  "files_unchanged_during_audit": true,
+  "parent_vertices": 42,
+  "parent_edges": 225,
+  "parent_exact_chromatic_number": 6,
+  "parent_exact_chromatic_reason": "Exact hash-bound prior independent full verification; no redundant non-five-colorability search rerun.",
+  "all_unordered_pairs_checked": 861,
+  "originally_adjacent_pairs_checked": 225,
+  "originally_nonadjacent_pairs_checked": 636,
+  "maximum_original_edge_deletions": 3,
+  "joining_edge_charged_if_originally_present": true,
+  "independent_enumeration_method": "Incremental minimal-transversal antichains over all middle-edge path clauses and the mandatory joining-edge clause.",
+  "incremental_clauses_processed": 9089,
+  "largest_intermediate_minimal_antichain": 27,
+  "complete_minimal_cases": 252,
+  "case_counts_by_deleted_edges": {
+    "1": 6,
+    "2": 55,
+    "3": 191
+  },
+  "distinct_pairs_with_feasible_triangle_free_quotients": 74,
+  "feasible_originally_adjacent_pairs": 0,
+  "literal_five_colorings_checked": 252,
+  "surviving_edge_color_inequalities_checked": 54432,
+  "every_quotient_map_edge_list_hash_and_triangle_condition_checked": true,
+  "completeness_argument": [
+    "After the joining edge is removed if needed, every triangle created by identification corresponds exactly to a simple three-edge path between the two endpoints; every such path must lose an edge.",
+    "Incremental antichain enumeration preserves, for each possible full transversal within budget, a retained partial transversal contained in it. At completion the antichain is exactly all inclusion-minimal feasible deletion sets within budget.",
+    "Any larger or nonminimal deletion set within the budget contains one of those minimal transversals. Its quotient is a spanning subgraph of the checked five-colorable quotient and inherits that coloring."
+  ],
+  "conclusion": "For this exact42-vertex parent, deleting any at most3 original edges and identifying any pair that is nonadjacent afterward produces a five-colorable graph whenever the quotient is triangle-free.",
+  "discovery_or_author_checker_imported": false,
+  "coloring_solver_used": false,
+  "search_timeout_or_resource_cutoff": false,
+  "ordinary_finite_verification_only": true,
+  "specific_instance_lean_verified": false,
+  "four_or_more_deletions_excluded": false,
+  "other_parents_or_multiple_identifications_excluded": false,
+  "global_graph_order_minimum_claimed": false,
+  "R2_H2_solved": false
+}

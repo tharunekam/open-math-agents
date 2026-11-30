@@ -1,0 +1,146 @@
+{
+  "status": "independently_verified_exact_bridge_cover_minimum",
+  "files": [
+    {
+      "filename": "witness26_23_24_optimum_certificate.json",
+      "bytes": 236434,
+      "sha256": "7d97e2bc0c0a6302a46c5aed2bc8a940a664d3f38ba64d3cad7b7511fbb463d5",
+      "git_blob": "a63e8103dff6e143cbdd2693df81dafb81206ba7"
+    },
+    {
+      "filename": "witness26_23_24_branch_proof.json.gz",
+      "bytes": 612730,
+      "sha256": "79d7b053edcf31d8f432d2988ea76246887b0e9b37457f838f3a93e1f839889c",
+      "git_blob": "d422be602582ef8bbf7b72337f47bd4706d3c470"
+    },
+    {
+      "filename": "repository_witness_22.json",
+      "bytes": 3099,
+      "sha256": "2847e56986c36f86cd714001d418fd760db60e472c6e9f04b678bddee306d22b",
+      "git_blob": "fd32c37c435b28f8ea52cbf240649e74e5f2f4bc"
+    },
+    {
+      "filename": "WITNESS23_INDEPENDENT_REVIEW.json",
+      "bytes": 5158,
+      "sha256": "510bc8e0585e53e36e2b872c2d4e549814c3031a1ba617e8493b60454d278efa",
+      "git_blob": "5df0f492802f6210fef02f359f561c8faa8cb220"
+    },
+    {
+      "filename": "verify_integer_cover_optimum_gzip.py",
+      "bytes": 9781,
+      "sha256": "df8c96da3ead368d83cd3a7976502f14239ba28cf1737673436976f8886d8f5e",
+      "git_blob": "389d1c6aec6fd75969de4c387e710755b0b1b5f9"
+    },
+    {
+      "filename": "verify_bridge23_24_independent_review.py",
+      "bytes": 14619,
+      "sha256": "fc29fec05fe03bfd2ca54998da197436a15bf6922629510f2f3f737c883992ff",
+      "git_blob": "fccae651274d9f7ea7edca3a9f4f898b775ee99a"
+    },
+    {
+      "filename": "witness23_independent_coloring.cpp",
+      "bytes": 4521,
+      "sha256": "602c23fdfa5739368a95a8ddacedad97d2f5fdf84fe417d3e91e809285cec1fc",
+      "git_blob": "06a39cadbc219a84f7a8ccea330f107af41686ed"
+    }
+  ],
+  "files_unchanged_during_audit": true,
+  "constructor": [
+    {
+      "vertex": 22,
+      "neighbors": [
+        16,
+        17
+      ]
+    },
+    {
+      "vertex": 23,
+      "neighbors": [
+        10,
+        11
+      ]
+    },
+    {
+      "vertex": 24,
+      "neighbors": [
+        6,
+        8
+      ]
+    },
+    {
+      "vertex": 25,
+      "neighbors": [
+        23,
+        24
+      ]
+    }
+  ],
+  "base_vertices": 26,
+  "base_edges": 78,
+  "base_exact_chromatic_number": 5,
+  "base_reason": "Contains the exact hash-bound G22 whose four-color rejection was independently completed earlier, and has a checked proper five-coloring.",
+  "complete_independent_subsets_enumerated": 19073,
+  "complete_maximal_independent_containers": 186,
+  "actual_proper_requirements_checked": 1275,
+  "positive_literal_integer_weights": 93,
+  "total_literal_weight": 13625761,
+  "every_eligible_support_recomputed": true,
+  "compact_tree_nodes_checked": 103431,
+  "node_kinds": {
+    "branch": 25271,
+    "packing": 23072,
+    "empty": 54726,
+    "weight": 362
+  },
+  "compressed_tree_bytes": 612730,
+  "uncompressed_tree_bytes": 4973319,
+  "uncompressed_tree_sha256": "4691cc0e0028ac27a625fae5db8c4c6c63523b480ab5e8542144af34cf7fe262",
+  "largest_selected_depth": 13,
+  "weighted_item_exclusions_verified": 6506117,
+  "largest_unmet_weight": 13625761,
+  "largest_item_capacity": 999999,
+  "largest_slots_times_capacity": 14999985,
+  "arithmetic": "Python arbitrary-precision integers only",
+  "root_cover_budget_rejected": 15,
+  "lower_bound_proof": [
+    "Every independent set extends to one of the completely enumerated maximal independent sets. Extension preserves every met requirement.",
+    "Therefore an actual cover of size at most15 would give a set of at most15 container indices hitting all1275 checked actual requirements.",
+    "At each proof node, nonnegative literal weights bound the total unmet weight any remaining slots can hit; the exact item exclusion inequality is checked separately for every removed candidate.",
+    "Every branch chooses an actual unmet requirement and includes exactly all its surviving eligible items. Ordered exclusion of earlier candidates partitions all possible completions by their first chosen candidate.",
+    "Every leaf has a checked empty support, zero remaining budget with an unmet requirement, too many pairwise-disjoint supports, or an exact weighted-capacity contradiction. Every node is reached exactly once."
+  ],
+  "candidate_domination_used": false,
+  "root_subsumption_trusted": false,
+  "large_discovery_history_trusted": false,
+  "floating_point_values_used": false,
+  "author_search_or_checker_imported": false,
+  "upper_family_size": 16,
+  "upper_family_arbitrary_independent_sets": true,
+  "independent_complete_upper_search": {
+    "vertices": 43,
+    "edges": 227,
+    "palette": 5,
+    "fixed_vertex": 42,
+    "colorable": false,
+    "nodes": 4922873,
+    "contradictions": 2467584,
+    "complete": true,
+    "resource_cutoff": false,
+    "unused_color_symmetry_pruning": false,
+    "elapsed_seconds": 1.800984100002097
+  },
+  "exact_tau_at_palette5": 16,
+  "extension_vertices": 43,
+  "extension_edges": 227,
+  "extension_triangle_free": true,
+  "extension_exact_chromatic_number": 6,
+  "minimum_extension_order_for_this_base": 43,
+  "original_F25_minimum_extension_order": 42,
+  "bridge_improves_original_F25_cost": false,
+  "ordinary_finite_verification_only": true,
+  "specific_instance_lean_verified": false,
+  "other_bridge_neighborhoods_excluded": false,
+  "global_graph_order_minimum_claimed": false,
+  "novelty_claimed": false,
+  "R2_H2_solved": false
+}
