@@ -1,0 +1,118 @@
+{
+  "schema_version": 1,
+  "revision": 1,
+  "repository": "tharunekam/open-math-agents",
+  "status": "SOURCE_FROZEN_UNCOMPILED",
+  "new_public_theorems": 4,
+  "new_definition": "FleetConcreteHistorySchedule.ValidHistory",
+  "kernel_status": "UNCOMPILED",
+  "independent_review_status": "REQUESTED_AFTER_THIS_FREEZE",
+  "dependencies": {
+    "checked_potential": {
+      "path": "session-local/continuation/published/research/math-fleet/workers/w06/runs/20261130T040719Z/potential-schedule/verifier-input/source.lean",
+      "bytes": 15237,
+      "sha256": "17244f225fa92ff7a2150c0356114f54fe948e4bd5f65d7f7834d6bb275c75e2",
+      "accepted_run_id": "46357744652"
+    },
+    "host_history": {
+      "path": "session-local/continuation/h2-history/HostHistory.lean",
+      "bytes": 7676,
+      "sha256": "1d2d8b8bd4a46bba0700479a36005a1439f2e8a9f63b50debf3e1170ab588817",
+      "evidence": "all five source axiom reports clean in run 46360777107; combined module guard repairs await rerun"
+    }
+  },
+  "assembly": "exact potential bytes + two newlines + HostHistory bytes with only its leading import Mathlib line removed + two newlines + append bytes",
+  "guard_semantics": "All ValidHistory premises/conclusions, assignHost occurrences, and exponential potential occurrences are literal expansions; no alias for an assumed completed assignment",
+  "guard_generation": "public statement headers with the exact expanded invariant, pointwise host update, and exponential finite sum; four root-qualified theorem applications",
+  "guard_header_expansion_counts": {
+    "valid_history_initial": {
+      "ValidHistory host label admissible 0 (fun _ => none)": 1,
+      "ValidHistory host label admissible (t + 1)\n      (assignHost host (\u27e8t, ht\u27e9 : Fin n) old choice)": 0,
+      "ValidHistory host label admissible t (histories t)": 0,
+      "ValidHistory host label admissible t old": 0,
+      "ValidHistory host label admissible n history": 0
+    },
+    "valid_history_after_step": {
+      "ValidHistory host label admissible 0 (fun _ => none)": 0,
+      "ValidHistory host label admissible (t + 1)\n      (assignHost host (\u27e8t, ht\u27e9 : Fin n) old choice)": 1,
+      "ValidHistory host label admissible t (histories t)": 0,
+      "ValidHistory host label admissible t old": 1,
+      "ValidHistory host label admissible n history": 0
+    },
+    "total_destinations_of_valid_history": {
+      "ValidHistory host label admissible 0 (fun _ => none)": 0,
+      "ValidHistory host label admissible (t + 1)\n      (assignHost host (\u27e8t, ht\u27e9 : Fin n) old choice)": 0,
+      "ValidHistory host label admissible t (histories t)": 0,
+      "ValidHistory host label admissible t old": 0,
+      "ValidHistory host label admissible n history": 1
+    },
+    "exists_concrete_history_schedule": {
+      "ValidHistory host label admissible 0 (fun _ => none)": 0,
+      "ValidHistory host label admissible (t + 1)\n      (assignHost host (\u27e8t, ht\u27e9 : Fin n) old choice)": 0,
+      "ValidHistory host label admissible t (histories t)": 1,
+      "ValidHistory host label admissible t old": 3,
+      "ValidHistory host label admissible n history": 0
+    }
+  },
+  "pure_adapter_policy": "PASS",
+  "expected_paired_axiom_reports": 8,
+  "compiler_invoked_by_author": false,
+  "remote_actions_by_author": [],
+  "new_external_repository_reads": [],
+  "declarations": [
+    {
+      "name": "FleetConcreteHistorySchedule.valid_history_initial",
+      "guard_name": "FleetConcreteHistoryScheduleGuard.valid_history_initial_guard"
+    },
+    {
+      "name": "FleetConcreteHistorySchedule.valid_history_after_step",
+      "guard_name": "FleetConcreteHistoryScheduleGuard.valid_history_after_step_guard"
+    },
+    {
+      "name": "FleetConcreteHistorySchedule.total_destinations_of_valid_history",
+      "guard_name": "FleetConcreteHistoryScheduleGuard.total_destinations_of_valid_history_guard"
+    },
+    {
+      "name": "FleetConcreteHistorySchedule.exists_concrete_history_schedule",
+      "guard_name": "FleetConcreteHistoryScheduleGuard.exists_concrete_history_schedule_guard"
+    }
+  ],
+  "files": {
+    "ConcreteHistorySchedule.append.lean": {
+      "bytes": 10728,
+      "sha256": "ccd76851d11db263d13476c40dc4087b3b5ad081dcbb1a894796f89a6d718278"
+    },
+    "ConcreteHistorySchedule.lean": {
+      "bytes": 33630,
+      "sha256": "34d33e726ff94b9d4ecade789255471c174d5f7852d0456c0d91f2251033f4ae"
+    },
+    "ConcreteHistorySchedule.guard.lean": {
+      "bytes": 8882,
+      "sha256": "009d9c4ae9f7678fc3a926e269f42e8fa5c5528bc95cd0866db9ef7821281a05"
+    },
+    "declarations.json": {
+      "bytes": 687,
+      "sha256": "e9936513a473a21da3263b193ebe0fee60c932610e923dacab0b42c877d0aa67"
+    },
+    "verifier-input/source.lean": {
+      "bytes": 33630,
+      "sha256": "34d33e726ff94b9d4ecade789255471c174d5f7852d0456c0d91f2251033f4ae"
+    },
+    "verifier-input/guard.lean": {
+      "bytes": 8882,
+      "sha256": "009d9c4ae9f7678fc3a926e269f42e8fa5c5528bc95cd0866db9ef7821281a05"
+    },
+    "verifier-input/declarations.json": {
+      "bytes": 687,
+      "sha256": "e9936513a473a21da3263b193ebe0fee60c932610e923dacab0b42c877d0aa67"
+    },
+    "verifier-input/assembled.lean": {
+      "bytes": 43192,
+      "sha256": "fcd9b20f3c4d37be906eeda1b73db6764a5e96596098bce89370a29c9b2f07d3"
+    },
+    "verifier-input/axiom-commands.lean": {
+      "bytes": 676,
+      "sha256": "b0584b360c5a36d7a942ea9ce296d80213c39855a49b60f67a35175f29a22f0b"
+    }
+  }
+}

@@ -1,0 +1,116 @@
+{
+  "schema_version": 1,
+  "revision": 1,
+  "repository": "tharunekam/open-math-agents",
+  "kernel_status": "UNCOMPILED",
+  "independent_review_status": "REQUESTED_AFTER_THIS_FREEZE",
+  "new_public_theorems": 5,
+  "new_definitions": [
+    "FleetCreditPrefixes.creditPrefix",
+    "FleetCreditPrefixes.rowAllowance",
+    "FleetCreditPrefixes.columnAllowance"
+  ],
+  "dependency": {
+    "path": "session-local/fleet_w01_w05/h2-credit-continuation/H2CreditTotals.lean",
+    "sha256": "3cc9fcf728a7b0ea38aba336a9cea9416eb632aa05e80d7cb0b53d84e79c0d3a",
+    "bytes": 7848,
+    "accepted_run_id": "46360777107"
+  },
+  "assembly": "Exact checked H2CreditTotals.lean bytes + two newlines + separate new append; no dependency edits or import/print normalization needed",
+  "declarations": [
+    {
+      "name": "FleetCreditPrefixes.credit_prefix_zero",
+      "guard_name": "FleetCreditPrefixesGuard.credit_prefix_zero_guard"
+    },
+    {
+      "name": "FleetCreditPrefixes.credit_prefix_step",
+      "guard_name": "FleetCreditPrefixesGuard.credit_prefix_step_guard"
+    },
+    {
+      "name": "FleetCreditPrefixes.credit_prefix_bounds",
+      "guard_name": "FleetCreditPrefixesGuard.credit_prefix_bounds_guard"
+    },
+    {
+      "name": "FleetCreditPrefixes.row_credit_prefix_bundle",
+      "guard_name": "FleetCreditPrefixesGuard.row_credit_prefix_bundle_guard"
+    },
+    {
+      "name": "FleetCreditPrefixes.column_credit_prefix_bundle",
+      "guard_name": "FleetCreditPrefixesGuard.column_credit_prefix_bundle_guard"
+    }
+  ],
+  "literal_guard_expansion_counts": {
+    "credit_prefix_zero": {
+      "prefix": 1,
+      "row_allowance": 0,
+      "column_allowance": 0
+    },
+    "credit_prefix_step": {
+      "prefix": 2,
+      "row_allowance": 0,
+      "column_allowance": 0
+    },
+    "credit_prefix_bounds": {
+      "prefix": 2,
+      "row_allowance": 0,
+      "column_allowance": 0
+    },
+    "row_credit_prefix_bundle": {
+      "prefix": 7,
+      "row_allowance": 9,
+      "column_allowance": 0
+    },
+    "column_credit_prefix_bundle": {
+      "prefix": 7,
+      "row_allowance": 0,
+      "column_allowance": 9
+    }
+  },
+  "guard_normalization": "none; author guard has no print commands",
+  "scope": "finite prefix accounting, exact concrete frozen row/column allowance formulas, initial zero, per-stage recurrence, nonnegativity, uniform checked total bounds, and zero changes at every t >= v.val",
+  "assumed_completed_schedule": false,
+  "pure_adapter_policy": "PASS",
+  "expected_paired_axiom_reports": 10,
+  "compiler_invoked_by_author": false,
+  "remote_actions_by_author": [],
+  "new_external_repository_reads": [],
+  "files": {
+    "FrozenCreditPrefixes.append.lean": {
+      "bytes": 8312,
+      "sha256": "27eaa0fac86ff8c14128f910927b9c13ae1a96e8d2635e51a40b20373ab6d2cd"
+    },
+    "FrozenCreditPrefixes.lean": {
+      "bytes": 16162,
+      "sha256": "9e8eb1a5f53a5f06e8c47c0abd94e13c43643214cbe27259642f42cfc8693393"
+    },
+    "FrozenCreditPrefixes.guard.lean": {
+      "bytes": 6662,
+      "sha256": "bf48644acea620f6fea1036c224c6a4996c8916c9f5a53f1cc6c141715cef4ff"
+    },
+    "declarations.json": {
+      "bytes": 702,
+      "sha256": "7edfe70359cb5dc46aae478d179179ab8498edd58c348970b446b3c5ab500fec"
+    },
+    "verifier-input/source.lean": {
+      "bytes": 16162,
+      "sha256": "9e8eb1a5f53a5f06e8c47c0abd94e13c43643214cbe27259642f42cfc8693393"
+    },
+    "verifier-input/guard.lean": {
+      "bytes": 6662,
+      "sha256": "bf48644acea620f6fea1036c224c6a4996c8916c9f5a53f1cc6c141715cef4ff"
+    },
+    "verifier-input/declarations.json": {
+      "bytes": 702,
+      "sha256": "7edfe70359cb5dc46aae478d179179ab8498edd58c348970b446b3c5ab500fec"
+    },
+    "verifier-input/assembled.lean": {
+      "bytes": 23517,
+      "sha256": "82dee8bc3728b8c778f85b3a0654576f00c7f202b7263e0cd3373ce98d38ce72"
+    },
+    "verifier-input/axiom-commands.lean": {
+      "bytes": 689,
+      "sha256": "dd1ba0cbaad226de332fa2de99113678d4684802f455efb9fc79f1848a06d42d"
+    }
+  },
+  "guard_render_correction": "Before external review, restored the outer forall closing parenthesis after each final frozen-prefix sum; the argument renderer had consumed the closing punctuation with the identifier t. Source unchanged."
+}

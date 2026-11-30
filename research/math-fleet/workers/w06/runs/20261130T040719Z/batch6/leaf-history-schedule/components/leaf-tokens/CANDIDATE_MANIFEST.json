@@ -1,0 +1,161 @@
+{
+  "schema": 1,
+  "repository": "tharunekam/open-math-agents",
+  "kind": "actual_omitted_leaf_token_fibers_and_reconstruction",
+  "status": "actual_run46363804420_failed_repaired_source_review_and_rerun_pending",
+  "compiled": false,
+  "kernel_verdict": "not_checked_after_second_repair",
+  "exact_target_closed": false,
+  "remote_write_performed_by_author": false,
+  "new_verification_run_started_by_author": false,
+  "parent_coordinated_run": {
+    "worker": "w06",
+    "run_id": "w06-complementary-lean-7cf1dcf2-f795-4b3e-bd68-1c5966f2a8e2",
+    "generation": 4,
+    "target_claim": null
+  },
+  "source_file": "LeafTokenReconstruction.lean",
+  "guard_file": "LeafTokenReconstructionGuard.lean",
+  "guard_mode": "append_after_source",
+  "declaration_list": "declarations.json",
+  "named_statement_guards": [
+    {
+      "name": "FleetLeafTokens.host_fiber_equiv",
+      "guard_name": "FleetLeafTokensGuard.host_fiber_equiv_guard"
+    },
+    {
+      "name": "FleetLeafTokens.guest_fiber_equiv",
+      "guard_name": "FleetLeafTokensGuard.guest_fiber_equiv_guard"
+    },
+    {
+      "name": "FleetLeafTokens.token_fiber_card_data",
+      "guard_name": "FleetLeafTokensGuard.token_fiber_card_data_guard"
+    },
+    {
+      "name": "FleetLeafTokens.reconstruct_embeddings",
+      "guard_name": "FleetLeafTokensGuard.reconstruct_embeddings_guard"
+    },
+    {
+      "name": "FleetLeafTokens.h2_token_fibers",
+      "guard_name": "FleetLeafTokensGuard.h2_token_fibers_guard"
+    },
+    {
+      "name": "FleetLeafTokens.h2_output_of_legal_schedule",
+      "guard_name": "FleetLeafTokensGuard.h2_output_of_legal_schedule_guard"
+    }
+  ],
+  "public_equivalence_definitions": 2,
+  "public_theorems": 4,
+  "axiom_print_count": 12,
+  "actual_source_omitted_leaf_domain": "{v : Fin k // v notin C k}, for k : Set.Icc 2 n",
+  "weight_definition": "Nat.card {x : omittedLeaf k // host k x = u}",
+  "replacement_leaf_domain_used": false,
+  "schedule_outputs_assumed": [
+    "one destination value per actual Sigma guest-leaf token",
+    "destination map injective on every fixed-host token subtype",
+    "every destination lies in D(host token) intersect A(guest token)",
+    "same-guest destinations differ whenever the first host is earlier"
+  ],
+  "guest_embeddings_assumed": false,
+  "source_conditionals_preserved_by_token_positive_weight": true,
+  "provenance": [
+    {
+      "role": "exact_H2_dependent_domain_weights_and_conclusion",
+      "commit": "528f38f78a24a16b211dc1bb4b27fe3e1b376221",
+      "path": "reductions/Erdos743.erdos_743.variants.almost_linear_degree.R2.H1.R1.lean",
+      "git_blob": "66668b714da69477fcc672afcba8906d04f32be6",
+      "sha256": "c48dd0360c7c6aa379fc0ce1ba091437ce5b97e0afbf563721346a3229f00328"
+    },
+    {
+      "role": "ordinary_mathematical_argument_section_7",
+      "commit": "1b3d03c391b7b7231d7669f2396f86eb45263115",
+      "path": "research/math-fleet/workers/w05/reviews/20261130T0331Z/erdos743/H2_MATH_PROOF_AUDIT.md",
+      "git_blob": "91b166d50ae35565e3d1092d8209152d33d0e555",
+      "sha256": "49d3edfeadbe28f804ccd61bafd694c6335ed9d816bfc56ebdf0c5ad73c13a17"
+    }
+  ],
+  "compiler_checks_pending": [
+    "Explicit guest subtype annotations in two H2 specializations",
+    "All six expanded guards and twelve paired axiom reports on repaired source",
+    "Clean rerun exit with no recovery sorryAx"
+  ],
+  "remaining_application_obligations": [
+    "instantiate incidence and codegree estimates on actual tokens",
+    "construct legal local matching pools from quantitative hypotheses",
+    "preserve stage-valid history and chronological used-set freshness",
+    "extract a total actual-token destination function from the finite schedule",
+    "prove the three explicit schedule-output properties"
+  ],
+  "files": {
+    "LeafTokenReconstruction.lean": {
+      "sha256": "262118ffcdb4414e9eb4628738221decd052f0785e527339176e687642dba3c1",
+      "bytes": 9276
+    },
+    "LeafTokenReconstructionGuard.lean": {
+      "sha256": "c701885799bf093db65c6f125a609a4b56d135ef7580b58d7245d58752509da8",
+      "bytes": 4834
+    },
+    "declarations.json": {
+      "sha256": "a21b79dd8972f4e2d46a9752fb2a3cefb54eb3ec388acf274ea1e22aa08dad30",
+      "bytes": 773
+    },
+    "HANDOFF.md": {
+      "sha256": "12e73ae139cc272f758c5d67e40600f462a86ce2a7358b91315408e4428a90d3",
+      "bytes": 10370
+    },
+    "REPAIR_FROM_46360777107.diff": {
+      "sha256": "6df370b95e3d3b572c8d9698b3e066fbfea27a3209dcbf3032da3854cb413f8e",
+      "bytes": 2463
+    },
+    "REPAIR_FROM_46360777107.json": {
+      "sha256": "214132bd393e617d4291dd112b1f98099f6f42ca19a78460db720548ebfec520",
+      "bytes": 1899
+    },
+    "REPAIR_FROM_46363804420.diff": {
+      "sha256": "9f2dad42febea40cfb877e7727324a86bfcfda973293624a4d021e4737aa0e57",
+      "bytes": 2174
+    },
+    "REPAIR_FROM_46363804420.json": {
+      "sha256": "dcc7d506c036a3ddb84fe0795392f5d51433c394188ef120516656ecc3d659ae",
+      "bytes": 980
+    }
+  },
+  "previous_actual_run": {
+    "id": 46360777107,
+    "component": "leaf-history",
+    "aggregate_status": "REJECTED",
+    "diagnostic_log_sha256": "d2fd71e2a6f39fe441dd9d71b61d161146c143eb928c07b37230ed8b15ac0187",
+    "clean_generic_pairs_observed": 4,
+    "source_specific_pairs_rejected": 2,
+    "repair_record": "REPAIR_FROM_46360777107.json",
+    "repair_record_sha256": "214132bd393e617d4291dd112b1f98099f6f42ca19a78460db720548ebfec520"
+  },
+  "guard_repair": "Added exactly three intended Set.Icc 2 n guest-type annotations; no mathematical weakening or proof-body change",
+  "revision": 3,
+  "latest_actual_repair": {
+    "run_id": 46363804420,
+    "component": "leaf-history",
+    "status": "source_repaired_independent_review_and_rerun_pending",
+    "diagnostic_log_sha256": "9de867290ed64fe3af4b942bebaaf771d80cb7a55c4526219b38e5c86202dbf3",
+    "before_source_sha256": "5f4bb76e6045d567f2754f1fb72dfcca94e5fdee6ea95e82beeb11ca4c91e940",
+    "after_source_sha256": "262118ffcdb4414e9eb4628738221decd052f0785e527339176e687642dba3c1",
+    "repair": "Rebuild only the concrete subset-filter bound from the generic guest cardinality; transport allowed intersection membership through Finset.mem_inter on both reconstruction input and output.",
+    "public_statement_headers_unchanged": true,
+    "literal_guards_byte_unchanged": true,
+    "declaration_map_unchanged": true,
+    "diff_sha256": "9f2dad42febea40cfb877e7727324a86bfcfda973293624a4d021e4737aa0e57",
+    "compiler_runs_by_author": 0,
+    "root_history_files_modified": false,
+    "immutable_artifacts_modified": false,
+    "proof_recovery_sorryAx_accepted": false
+  },
+  "latest_statement_headers_unchanged": {
+    "host_fiber_equiv": true,
+    "guest_fiber_equiv": true,
+    "token_fiber_card_data": true,
+    "reconstruct_embeddings": true,
+    "h2_token_fibers": true,
+    "h2_output_of_legal_schedule": true
+  },
+  "latest_guards_byte_unchanged": true
+}

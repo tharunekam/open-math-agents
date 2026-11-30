@@ -1,0 +1,88 @@
+{
+  "reviewer": "/root/fleet_control",
+  "author": "/root/fleet_w01_w05",
+  "repository": "tharunekam/open-math-agents",
+  "verdict": "PASS_NARROW_SOURCE_REPAIR_REVIEW",
+  "kernel_status": "RERUN_PENDING",
+  "actual_failed_run": 46365944251,
+  "actual_failed_helper": "h2-local-pool",
+  "actual_log_sha256": "9b83e8ba035715a3cb37e58deb983d7bda9c5e9cabff7bbb608a623a78803dbf",
+  "observed_error_lines": [
+    2136,
+    2147,
+    2170,
+    2179,
+    2188,
+    2198,
+    2200
+  ],
+  "source": {
+    "path": "fleet_w01_w05/h2-local-host-pool-continuation/H2LocalHostPool.lean",
+    "bytes": 102479,
+    "sha256": "a4145474629b5dcb05da2191cb9c8f37da3cffedd0d506a35a306f452e408109"
+  },
+  "append": {
+    "path": "fleet_w01_w05/h2-local-host-pool-continuation/H2LocalHostPool.append.lean",
+    "bytes": 11320,
+    "sha256": "7fa13561fb768f1b0d0dda3b74e9eaf78c703a60ab1e95aa8f0bb664ce2533c9"
+  },
+  "raw_guard": {
+    "path": "fleet_w01_w05/h2-local-host-pool-continuation/H2LocalHostPool.guard.lean",
+    "bytes": 2470,
+    "sha256": "41294d4b16d0af82832249303bc1b2c6fe28fabf6df74b10abc647a7204b8df3"
+  },
+  "declarations": {
+    "path": "fleet_w01_w05/h2-local-host-pool-continuation/declarations.json",
+    "bytes": 124,
+    "sha256": "9490021d4486e695ceee3a15ce3830a4a62f284751d1dd739413b60cd18d0a72"
+  },
+  "prior_append_sha256": "f07600b51fa7322d0d8e0d46b19e962a8973601548df965d4300f71aed6c76d9",
+  "repair_diff": {
+    "path": "fleet_w01_w05/h2-local-host-pool-continuation/REPAIR_FROM_46365944251.diff",
+    "bytes": 5637,
+    "sha256": "ba31988add74341a7bcd3305950e9e0ff03a9f9d5a6d1d18a7633c70bf4ca2d2"
+  },
+  "repair_manifest": {
+    "path": "fleet_w01_w05/h2-local-host-pool-continuation/REPAIR_FROM_46365944251.json",
+    "bytes": 1592,
+    "sha256": "12c4786fbeff935cd515e270132f675e7ae199591f908076a79134dcfa69be98"
+  },
+  "consolidated_freeze": {
+    "path": "fleet_w01_w05/repair-46365944251/REPAIR_FREEZE.json",
+    "bytes": 5434,
+    "sha256": "f57946b82cbad95a3b224f59482b70b3e33d494fe7cf4b044b0f4731e4a61308"
+  },
+  "all_public_headers_byte_identical": true,
+  "raw_guard_bytes_unchanged": true,
+  "declaration_map_bytes_unchanged": true,
+  "source_dependency_reconstruction_exact": true,
+  "dependency_bindings": {
+    "residual_sha256": "bac57b0570e03caf95cb8030c6812509f167ac6b7381430709bb27ebec231137",
+    "residual_bytes_unchanged": true,
+    "allowed_source_sha256": "6a91d3368dc35c771ea39fc58ef97857f3ff7d38c0d11e85905a2eb57dd42c5b",
+    "allowed_append_sha256": "2cdd050c72361e2e7fed00d29109a7058b702dd9b746a64b1b7dd9b28fd7c885",
+    "only_reviewed_allowed_dependency_substitution": true
+  },
+  "review_findings": [
+    "Five generic-to-concrete identity applications retain the source theorem and transport finite sets by extensional membership, then cardinalities or real casts. Intersections are normalized through membership propositions, not treated as definitionally identical across decision instances.",
+    "Both column transports split the exact eligibility predicate per label and preserve the full finite sum. Lost columns retain y in A(k) together with y in used(k).",
+    "Each residual-theorem input and both sparse/frequency conclusions are transported only by Finset.filter_congr_decidable, covering identical filter predicates with different decisions. All original H2 structural, positivity, loss, scale and balance premises remain unchanged."
+  ],
+  "mathematical_hypothesis_or_conclusion_weakening": false,
+  "ordinary_math_reviews_remain_applicable": true,
+  "adapter_policy": "PASS",
+  "normalized_guard_sha256": "bf5acefa53385413ce68aaf49e6b8a23590b62d49d1768f9b60b3365298f7c48",
+  "assembled_sha256": "c3f90bcac2ea31f1ce2ac486d7eb906fc85e87562901d37dca09f2f9dbf36a19",
+  "expected_paired_axiom_reports": 2,
+  "same_repository_API_evidence": {
+    "path": "fleet_control/continuation/h2_local_statistics/API_EVIDENCE.json",
+    "bytes": 2248,
+    "sha256": "085159445eb4ea2233db6b3f287b7c3277ae561ad3d37eaa846c0373a247dff6"
+  },
+  "definite_remaining_source_defects": [],
+  "compiler_invocations": 0,
+  "tests_rerun": 0,
+  "remote_mutations": 0,
+  "author_files_modified": false,
+  "report_markdown_sha256": "76a4cf693c6b94c3754c70591c78dc8b34bc882f314efd03fc85065b6c3fe1cd"
+}

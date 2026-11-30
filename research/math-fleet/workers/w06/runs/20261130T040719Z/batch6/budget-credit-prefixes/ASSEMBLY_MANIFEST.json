@@ -1,0 +1,133 @@
+{
+  "id": "budget-credit-prefixes",
+  "status": "independent_source_reviews_pass_kernel_uncompiled",
+  "source_declarations": 8,
+  "expected_axiom_reports": 16,
+  "components": [
+    {
+      "id": "h2-test-budget",
+      "source_included_separately": true,
+      "source": {
+        "bytes": 23740,
+        "sha256": "ba1f66860d66c653091afa0001c48b3445f0a68edb000188754405bfa2618312",
+        "git_blob": "0d206d670b6aba63c9ba8d8b4321094ec94d8c8b"
+      },
+      "original_guard": {
+        "bytes": 2366,
+        "sha256": "5d7bc79cc736779af99cd0313c3d4a84fcaacb830a95df5aec50136018f5f663",
+        "git_blob": "53dd60812a6c046ccc477fee3aa1eac6d21a613b"
+      },
+      "declarations": [
+        {
+          "name": "FleetH2TestBudget.test_card_le",
+          "guard_name": "FleetH2TestBudgetGuard.test_card_le_guard"
+        },
+        {
+          "name": "FleetH2TestBudget.loads_below_deletion_budget",
+          "guard_name": "FleetH2TestBudgetGuard.loads_below_deletion_budget_guard"
+        },
+        {
+          "name": "FleetH2TestBudget.row_column_losses_below_budget",
+          "guard_name": "FleetH2TestBudgetGuard.row_column_losses_below_budget_guard"
+        }
+      ],
+      "source_review": {
+        "md": {
+          "bytes": 1823,
+          "sha256": "6ca109ad1254e98399fc5083990f82bbdec8e788b9570b59ba8d81b84b973eb2",
+          "git_blob": "19c2bacc419bd133f1a6d26a499c0b682b3e24e1"
+        },
+        "json": {
+          "bytes": 1616,
+          "sha256": "3d12fce2815ce22863fe4d8adb0a37876f434b38d69ef2606bbbcc63985e4707",
+          "git_blob": "b5ba289b0e02a670bb214258e26b1dbf3c04aded"
+        }
+      }
+    },
+    {
+      "id": "credit-prefixes",
+      "source_included_separately": true,
+      "source": {
+        "bytes": 16162,
+        "sha256": "9e8eb1a5f53a5f06e8c47c0abd94e13c43643214cbe27259642f42cfc8693393",
+        "git_blob": "15c3b763f184c887daf85fbfc13d360ab8e9a653"
+      },
+      "original_guard": {
+        "bytes": 6662,
+        "sha256": "bf48644acea620f6fea1036c224c6a4996c8916c9f5a53f1cc6c141715cef4ff",
+        "git_blob": "1615632ff3e5eab3839c06f4420fdf300ddd990c"
+      },
+      "declarations": [
+        {
+          "name": "FleetCreditPrefixes.credit_prefix_zero",
+          "guard_name": "FleetCreditPrefixesGuard.credit_prefix_zero_guard"
+        },
+        {
+          "name": "FleetCreditPrefixes.credit_prefix_step",
+          "guard_name": "FleetCreditPrefixesGuard.credit_prefix_step_guard"
+        },
+        {
+          "name": "FleetCreditPrefixes.credit_prefix_bounds",
+          "guard_name": "FleetCreditPrefixesGuard.credit_prefix_bounds_guard"
+        },
+        {
+          "name": "FleetCreditPrefixes.row_credit_prefix_bundle",
+          "guard_name": "FleetCreditPrefixesGuard.row_credit_prefix_bundle_guard"
+        },
+        {
+          "name": "FleetCreditPrefixes.column_credit_prefix_bundle",
+          "guard_name": "FleetCreditPrefixesGuard.column_credit_prefix_bundle_guard"
+        }
+      ],
+      "source_review": {
+        "md": {
+          "bytes": 1728,
+          "sha256": "945fcf5bedab1c097599fbbc2b33a86e113e9b11a89c17ceafdd81100d2361dd",
+          "git_blob": "3438b2e9de56dcb3a2749398d3f7eaee93367b0e"
+        },
+        "json": {
+          "bytes": 1714,
+          "sha256": "f7d63c041382cb49a6187658b398bc176b83ca3fcd10b2a25eebb0ef50ea9450",
+          "git_blob": "0ecdcad0328a870a70affb3bec0c7382a4b3e3f1"
+        }
+      }
+    }
+  ],
+  "additional_dependencies": [],
+  "dependency_selection_note": null,
+  "source_segments": [
+    {
+      "bytes": 23740,
+      "sha256": "ba1f66860d66c653091afa0001c48b3445f0a68edb000188754405bfa2618312",
+      "git_blob": "0d206d670b6aba63c9ba8d8b4321094ec94d8c8b"
+    },
+    {
+      "bytes": 16162,
+      "sha256": "9e8eb1a5f53a5f06e8c47c0abd94e13c43643214cbe27259642f42cfc8693393",
+      "git_blob": "15c3b763f184c887daf85fbfc13d360ab8e9a653"
+    }
+  ],
+  "source": {
+    "bytes": 39890,
+    "sha256": "3d6a92b03fe0ba14f1d005b43afaa926bef9822a41b8926ce2121df5b5cd0796",
+    "git_blob": "382bcd9d4745cea63c9788cd9e770f9b2694b7f3"
+  },
+  "guard": {
+    "bytes": 9030,
+    "sha256": "1b3694b65d358a1a2f176c87cb5821123a315b2bcb4579ef1b41c1e1297dc49a",
+    "git_blob": "cc34b6000e5efa5c20a47af9665c038f7fa31cea"
+  },
+  "assembled": {
+    "bytes": 50024,
+    "sha256": "8cecfa3e303d33add444e5283a8c3fc1300aec6dc207d7d6711300a5188f257f",
+    "git_blob": "a1b25f71d383bb9a2861aaba32ef313c6ef37535"
+  },
+  "audit_suffix": {
+    "bytes": 1100,
+    "sha256": "ce1e1cd699dc2cccb6e3d2ac78133e25775080ae60fc27662bdb1f4235f9e824",
+    "git_blob": "a3096e5391c52fb34d2e9f6db5893f8170c898de"
+  },
+  "transformation": "Retain a single import Mathlib header; concatenate component sources after removing only their import lines; concatenate literal guards after removing only standalone axiom-print lines.",
+  "compiler_invocations_by_assembly": 0,
+  "adapter_policy": "pass"
+}

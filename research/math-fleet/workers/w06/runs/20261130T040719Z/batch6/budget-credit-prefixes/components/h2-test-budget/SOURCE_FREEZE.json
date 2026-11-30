@@ -1,0 +1,38 @@
+{
+  "status": "uncompiled_actual_diagnostic_repair",
+  "source_sha256": "ba1f66860d66c653091afa0001c48b3445f0a68edb000188754405bfa2618312",
+  "append_sha256": "f25970e10aa249a1505262def602dc121edb8d51243ab6adcb06b5c9580f47fc",
+  "guard_sha256": "5d7bc79cc736779af99cd0313c3d4a84fcaacb830a95df5aec50136018f5f663",
+  "map_sha256": "fb729e96551ed683f78c8324a2085d0ad3621d48c8b0cc17540156df347df100",
+  "assembled_sha256": "4589b003f45fc18204a8c860f151697d3a0e612b3f7c23c328b7f84c71314811",
+  "dependencies": [
+    {
+      "path": "continuation/published/research/math-fleet/workers/w06/runs/20261130T040719Z/potential-schedule/verifier-input/source.lean",
+      "sha256": "17244f225fa92ff7a2150c0356114f54fe948e4bd5f65d7f7834d6bb275c75e2"
+    },
+    {
+      "path": "fleet_w06_w10/continuation/h2_budget/H2LoadBudget.lean",
+      "sha256": "03a3d8991235fbdc9d9839d2aedc7be8c2cb43f14b3614c9c38a2b1f42d840cd"
+    }
+  ],
+  "transformation": "Exact checked potential source; exact checked budget source with its duplicate Mathlib import removed; append three new literal guarded theorems.",
+  "declarations": [
+    {
+      "name": "FleetH2TestBudget.test_card_le",
+      "guard_name": "FleetH2TestBudgetGuard.test_card_le_guard"
+    },
+    {
+      "name": "FleetH2TestBudget.loads_below_deletion_budget",
+      "guard_name": "FleetH2TestBudgetGuard.loads_below_deletion_budget_guard"
+    },
+    {
+      "name": "FleetH2TestBudget.row_column_losses_below_budget",
+      "guard_name": "FleetH2TestBudgetGuard.row_column_losses_below_budget_guard"
+    }
+  ],
+  "compiler_invocations": 0,
+  "adapter_policy": "pass",
+  "source_bytes": 23740,
+  "guard_bytes": 2366,
+  "repair_from_run": 46365944251
+}

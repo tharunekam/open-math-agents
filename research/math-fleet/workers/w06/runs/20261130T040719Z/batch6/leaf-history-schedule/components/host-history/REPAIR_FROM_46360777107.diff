@@ -1,0 +1,18 @@
+--- prior-reviewed-guard
++++ repaired-guard
+@@ -56,7 +56,6 @@
+     (hunassigned : ∀ x, host x = u → old x = none) :
+     (Finset.univ.filter fun y => ∃ x, label x = k ∧ (if host x = u then choice x else old x) = some y) =
+       (Finset.univ.filter fun y => ∃ x, label x = k ∧ old x = some y) ∪ (Finset.univ.filter fun y => ∃ x, label x = k ∧ host x = u ∧ choice x = some y) := by
+-  classical
+   simpa only [FleetHostHistory.assignHost, FleetHostHistory.usedDestinations,
+     FleetHostHistory.chosenDestinations] using
+     (_root_.FleetHostHistory.used_destinations_after_step host label u old choice k hunassigned)
+@@ -86,7 +85,6 @@
+     (((Finset.univ.filter fun y => ∃ x, label x = k ∧ (if host x = u then choice x else old x) = some y)) ∩ R).card =
+       (((Finset.univ.filter fun y => ∃ x, label x = k ∧ old x = some y)) ∩ R).card +
+       (((Finset.univ.filter fun y => ∃ x, label x = k ∧ host x = u ∧ choice x = some y)) ∩ R).card := by
+-  classical
+   simpa only [FleetHostHistory.assignHost, FleetHostHistory.usedDestinations,
+     FleetHostHistory.chosenDestinations] using
+     (_root_.FleetHostHistory.restricted_card_increment host label u old choice k R hunassigned hfresh)

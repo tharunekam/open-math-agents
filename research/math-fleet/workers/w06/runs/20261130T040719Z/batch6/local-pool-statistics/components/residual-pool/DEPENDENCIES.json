@@ -1,0 +1,46 @@
+{
+  "scope": "Selected repository/current workspace only",
+  "status": "UNCOMPILED new residual composition; two dependencies checked and two reviewed but pending",
+  "composition_order": [
+    "incidence",
+    "variance_cuts",
+    "parameters",
+    "factor_pool",
+    "ResidualLabelledMatchingPool.append.lean"
+  ],
+  "dependencies": [
+    {
+      "label": "incidence",
+      "path": "fleet_w01_w05/h2-incidence-continuation/FiniteIncidenceSecondMoment.lean",
+      "sha256": "e3ec2bbdb9b5622c84c2c527c79fb4845d63248cab2bec21703a5e3546e78bd8",
+      "bytes": 10352,
+      "status_at_assembly": "kernel_checked_in_run_46357744652",
+      "transformation": "Removed exactly one leading import Mathlib line; every other byte preserved."
+    },
+    {
+      "label": "variance_cuts",
+      "path": "fleet_control/continuation/variance_cuts/FiniteVarianceCuts.lean",
+      "sha256": "5f16123d03e48d8b2e2a837d022b1e50549e1544b14afb285217c082e108ab9b",
+      "bytes": 7700,
+      "status_at_assembly": "kernel_checked_in_run_46357744652",
+      "transformation": "Removed exactly one leading import Mathlib line; every other byte preserved."
+    },
+    {
+      "label": "parameters",
+      "path": "fleet_w06_w10/continuation/h2_parameters/H2ParameterChoices.lean",
+      "sha256": "d150b0bb32e0f57210b659bb76d3e91717a87a0467746c9152d2cfb61d30ee41",
+      "bytes": 6199,
+      "status_at_assembly": "source_review_pass_kernel_pending",
+      "transformation": "Removed exactly one leading import Mathlib line; every other byte preserved."
+    },
+    {
+      "label": "factor_pool",
+      "path": "fleet_control/continuation/factor_pool/FiniteRelationMatchingPool.lean",
+      "sha256": "25d3d5694b1c022666dc8a9442cb4af1da0fbb3289acc7334f6d982ea619eded",
+      "bytes": 37057,
+      "status_at_assembly": "source_review_pass_kernel_pending",
+      "transformation": "Removed exactly one leading import Mathlib line; every other byte preserved."
+    }
+  ],
+  "assembly": "One import Mathlib, then each dependency body in listed order, then exact new append; two newline separators."
+}

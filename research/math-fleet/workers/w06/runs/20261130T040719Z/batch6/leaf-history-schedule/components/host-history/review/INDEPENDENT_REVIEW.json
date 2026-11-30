@@ -1,0 +1,40 @@
+{
+  "schema_version": 1,
+  "repository": "tharunekam/open-math-agents",
+  "author": "root",
+  "reviewer": "fleet_w06_w10",
+  "verdict": "PASS",
+  "source_math_review": "PASS",
+  "literal_guard_review": "PASS",
+  "kernel_status": "REPAIRED_GUARDS_UNCOMPILED",
+  "prior_run_id": "46363804420",
+  "observed_error_lines": [
+    499,
+    528
+  ],
+  "source_sha256": "1d2d8b8bd4a46bba0700479a36005a1439f2e8a9f63b50debf3e1170ab588817",
+  "source_unchanged_from_prior_artifact": true,
+  "old_guard_sha256": "d2c468cd4535cbfd15b7d53aa7b9369e4743ec79661c729cfc4b5befd5de700c",
+  "guard_sha256": "6017e0bbb080d2603f9d02ec5224fb735837d37cadb52f27edf615d82038f678",
+  "declaration_map_sha256": "b7f9aade977cd17bef509a6b18f3ee3311ba0b73b4b8d70252a735444f0bd8f8",
+  "old_guard_exact_bytes_recovered_from_actual_artifact": true,
+  "all_five_guard_headers_byte_identical": true,
+  "only_changed_proof_bodies": [
+    "used_destinations_after_step_guard",
+    "restricted_card_increment_guard"
+  ],
+  "review_findings": [
+    "Pointwise hassign handles the host equality by cases, so subsequent transport does not require the optional-function literals to be definitionally equal across decision instances.",
+    "The union guard applies the original theorem, rewrites the proven assignment equality, and uses Finset.ext_iff and mem_filter/mem_union to transport each membership proposition.",
+    "The cardinality guard proves used/chosen intersection equalities through Finset.ext, transports them with congrArg Finset.card, and composes with the original exact cardinal increment theorem.",
+    "All original unassigned/freshness premises and all three other guard proof bodies are unchanged; no source result is reproved under a weaker statement."
+  ],
+  "adapter_policy": "PASS",
+  "assembled_sha256": "5df20149d04b2828c08ecf3c0707831ea02d9810e6a54fa990974b6bfdac2a6a",
+  "axiom_commands_sha256": "567bbde72081b7091e145b39546a2f1c9b53c18395f87ab7de330e34dacdb83b",
+  "expected_reports": 10,
+  "prior_source_evidence": "all five original source reports clean in the failed module; paired helper acceptance awaits actual rerun",
+  "further_fix_requested": false,
+  "compiler_invoked_by_reviewer": false,
+  "remote_actions_by_reviewer": []
+}

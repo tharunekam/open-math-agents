@@ -1,0 +1,20 @@
+--- run46365944251/concrete-schedule-guard.lean
++++ revision3/ConcreteHistorySchedule.guard.lean
+@@ -143,8 +143,16 @@
+       (∀ x, admissible x (dest x)) ∧
+       (∀ x x', label x = label x' → dest x = dest x' → x = x') ∧
+       (∀ x x', host x = host x' → dest x = dest x' → x = x') := by
++  have hassign (t : ℕ) (ht : t < n)
++      (history choice : Token → Option Destination) :
++      FleetHostHistory.assignHost host (⟨t, ht⟩ : Fin n) history choice =
++        (fun x => if host x = (⟨t, ht⟩ : Fin n) then choice x else history x) := by
++    funext x
++    by_cases hx : host x = (⟨t, ht⟩ : Fin n)
++    · simp only [FleetHostHistory.assignHost, if_pos hx]
++    · simp only [FleetHostHistory.assignHost, if_neg hx]
+   simpa only [FleetConcreteHistorySchedule.ValidHistory,
+-    FleetHostHistory.assignHost, FleetPotential.potential] using
++    FleetPotential.potential, hassign] using
+     (_root_.FleetConcreteHistorySchedule.exists_concrete_history_schedule
+       host label admissible tests W hW load credit pool allowance increment havailable hchoices haccount)
+ 

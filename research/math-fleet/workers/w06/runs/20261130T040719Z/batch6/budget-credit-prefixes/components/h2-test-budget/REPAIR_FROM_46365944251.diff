@@ -1,0 +1,23 @@
+--- previous-append
++++ repaired-append
+@@ -13,14 +13,17 @@
+ /-- The row tests and column tests together have at most two n-squared entries. -/
+ theorem test_card_le (n : ℕ) : Fintype.card (Test n) ≤ 2 * n ^ 2 := by
+   let guestIndex : Set.Icc 2 n → Fin n := fun k =>
+-    ⟨k.val - 1, by have hk := k.property; omega⟩
++    ⟨k.val - 1, by
++      have hkLower : 2 ≤ k.val := k.property.1
++      have hkUpper : k.val ≤ n := k.property.2
++      omega⟩
+   have hinj : Function.Injective guestIndex := by
+     intro k l h
+     apply Subtype.ext
+     have heq := congrArg (fun x : Fin n => x.val) h
+     change k.val - 1 = l.val - 1 at heq
+-    have hk := k.property
+-    have hl := l.property
++    have hkLower : 2 ≤ k.val := k.property.1
++    have hlLower : 2 ≤ l.val := l.property.1
+     omega
+   have hguest : Fintype.card (Set.Icc 2 n) ≤ n := by
+     calc

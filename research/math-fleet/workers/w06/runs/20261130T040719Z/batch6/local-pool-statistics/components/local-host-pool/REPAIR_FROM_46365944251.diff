@@ -1,0 +1,118 @@
+--- before-run-46365944251/H2LocalHostPool.append.lean
++++ H2LocalHostPool.append.lean
+@@ -123,8 +123,11 @@
+       nearRow u (label x) (tokenPositive x)
+     have hb := abs_le.mp hnear
+     have heq : ((Finset.univ : Finset Y).filter fun y => R x y).card =
+-        (D u ∩ A (label x)).card :=
+-      FleetAllowedIncidence.row_card_eq_intersection label (D u) A x
++        (D u ∩ A (label x)).card := by
++      convert FleetAllowedIncidence.row_card_eq_intersection label (D u) A x using 1 <;>
++        apply congrArg Finset.card <;>
++        ext z <;>
++        simp only [Finset.mem_filter, Finset.mem_univ, true_and, R, Finset.mem_inter]
+     rw [heq]
+     constructor <;> nlinarith only [hb.1, hb.2]
+ 
+@@ -134,8 +137,20 @@
+     calc
+       (((Finset.univ : Finset X).filter fun x => R x y).card : ℝ) =
+           ∑ k, if y.val ∈ A k then
+-            (((Finset.univ : Finset X).filter fun x => label x = k).card : ℝ) else 0 :=
+-        FleetAllowedIncidence.column_card_eq_sum_label_fibers label (D u) A y
++            (((Finset.univ : Finset X).filter fun x => label x = k).card : ℝ) else 0 := by
++        convert FleetAllowedIncidence.column_card_eq_sum_label_fibers label (D u) A y using 1
++        all_goals
++          first
++          | (apply Finset.sum_congr rfl
++             intro k hk
++             by_cases hA : y.val ∈ A k <;>
++               simp only [hA, if_true, if_false] <;>
++               congr 2 <;>
++               ext z <;>
++               simp only [Finset.mem_filter, Finset.mem_univ, true_and])
++          | (congr 2 <;>
++             ext z <;>
++             simp only [Finset.mem_filter, Finset.mem_univ, true_and, R])
+       _ = ∑ k, if y.val ∈ A k then (w u k : ℝ) else 0 := by
+         apply Finset.sum_congr rfl
+         intro k hk
+@@ -157,8 +172,11 @@
+     have hb := abs_le.mp hnear
+     have heq :
+         ((Finset.univ : Finset Y).filter fun y => R x y ∧ R x' y).card =
+-          (D u ∩ A (label x) ∩ A (label x')).card :=
+-      FleetAllowedIncidence.codegree_card_eq_intersection label (D u) A x x'
++          (D u ∩ A (label x) ∩ A (label x')).card := by
++      convert FleetAllowedIncidence.codegree_card_eq_intersection label (D u) A x x' using 1 <;>
++        apply congrArg Finset.card <;>
++        ext z <;>
++        simp only [Finset.mem_filter, Finset.mem_univ, true_and, R, Finset.mem_inter]
+     rw [heq]
+     nlinarith only [hb.2]
+ 
+@@ -166,8 +184,11 @@
+       fun y => R x y ∧ ¬ R' x y).card : ℝ) ≤ μ ^ 2 * m / 128 := by
+     have heq : ((Finset.univ : Finset Y).filter
+         fun y => R x y ∧ ¬ R' x y).card =
+-          (D u ∩ A (label x) ∩ used (label x)).card :=
+-      FleetAllowedIncidence.lost_row_card_eq_intersection label (D u) A used x
++          (D u ∩ A (label x) ∩ used (label x)).card := by
++      convert FleetAllowedIncidence.lost_row_card_eq_intersection label (D u) A used x using 1 <;>
++        apply congrArg Finset.card <;>
++        ext z <;>
++        simp only [Finset.mem_filter, Finset.mem_univ, true_and, R, R', Finset.mem_inter]
+     rw [heq]
+     exact hrowLoss (label x)
+   have columnLoss (y : Y) : (((Finset.univ : Finset X).filter
+@@ -175,8 +196,21 @@
+     calc
+       (((Finset.univ : Finset X).filter fun x => R x y ∧ ¬ R' x y).card : ℝ) =
+           ∑ k, if y.val ∈ A k ∧ y.val ∈ used k then
+-            (((Finset.univ : Finset X).filter fun x => label x = k).card : ℝ) else 0 :=
+-        FleetAllowedIncidence.lost_column_card_eq_sum_label_fibers label (D u) A used y
++            (((Finset.univ : Finset X).filter fun x => label x = k).card : ℝ) else 0 := by
++        convert FleetAllowedIncidence.lost_column_card_eq_sum_label_fibers
++          label (D u) A used y using 1
++        all_goals
++          first
++          | (apply Finset.sum_congr rfl
++             intro k hk
++             by_cases hmask : y.val ∈ A k ∧ y.val ∈ used k <;>
++               simp only [hmask, if_true, if_false] <;>
++               congr 2 <;>
++               ext z <;>
++               simp only [Finset.mem_filter, Finset.mem_univ, true_and])
++          | (congr 2 <;>
++             ext z <;>
++             simp only [Finset.mem_filter, Finset.mem_univ, true_and, R, R'])
+       _ = ∑ k, if y.val ∈ A k ∧ y.val ∈ used k then (w u k : ℝ) else 0 := by
+         apply Finset.sum_congr rfl
+         intro k hk
+@@ -186,11 +220,21 @@
+   obtain ⟨P, hPcard, hPne, hlegal, hsparse, hfrequency⟩ :=
+     FleetResidualPool.exists_matching_pool_of_labelled_residual_bounds
+       label R R' μ p m W hμ hμOne hp.le hm hW hpSmall hWsmall hsize
+-      bal hcardBounds hcap rowBounds columnBound codegreeBound
+-      (fun x y h => h.1) rowLoss columnLoss
+-  refine ⟨P, hPcard, hPne, ?_, hsparse, hfrequency⟩
+-  intro f hf t
+-  exact hlegal f hf t
++      bal hcardBounds
++      (by intro k; simpa only [Finset.filter_congr_decidable] using hcap k)
++      (by intro x; simpa only [Finset.filter_congr_decidable] using rowBounds x)
++      (by intro y; simpa only [Finset.filter_congr_decidable] using columnBound y)
++      (by intro x x' hne; simpa only [Finset.filter_congr_decidable] using codegreeBound x x' hne)
++      (fun x y h => h.1)
++      (by intro x; simpa only [Finset.filter_congr_decidable] using rowLoss x)
++      (by intro y; simpa only [Finset.filter_congr_decidable] using columnLoss y)
++  refine ⟨P, hPcard, hPne, ?_, ?_, ?_⟩
++  · intro f hf t
++    exact hlegal f hf t
++  · intro t y
++    simpa only [Finset.filter_congr_decidable] using hsparse t y
++  · intro t y
++    simpa only [Finset.filter_congr_decidable] using hfrequency t y
+ 
+ end FleetH2LocalPool
+ 

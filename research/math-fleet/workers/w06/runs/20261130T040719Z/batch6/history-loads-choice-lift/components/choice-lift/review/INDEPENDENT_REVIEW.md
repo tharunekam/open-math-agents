@@ -1,0 +1,13 @@
+# Independent matching-to-history choice review
+
+**Verdict: ordinary mathematics, expected statement types, operational guards and exact source bindings pass. Kernel status: uncompiled.**
+
+A local matching is extended to an optional function on global tokens, returning its image exactly on the selected host and none elsewhere. The selected some-value equivalence pins that behavior explicitly. Equality of two lifted functions therefore implies equality of every local matching image; this proves injectivity of the lift, including the empty-domain case. The image pool consequently preserves cardinality, nonemptiness and every real-valued finite test sum. No probabilistic independence or averaging equality is assumed.
+
+The structural theorem retains exact assignment coverage, the off-host none value, destination membership and injectivity among assigned tokens. Allowed and unused membership are transported from the local matching without dropping either condition. The chosen-membership equivalence identifies chosen destinations with actual local-token images. The arbitrary-test-set cardinal identity uses the matching's injection to avoid counting a destination twice. The weighted column identity isolates the unique preimage of y when y is in the destination set and proves both sums vanish otherwise. Eligibility is required only for tokens actually sent to y, remains present in the chosen sum, and imposes no unnecessary sign restriction on the real weights.
+
+The final adapter uses the original H2 dependent omitted-leaf Sigma type, Set.Icc 2 n guest indices, original host map, and actual D u. Its input is a finite pool of legal local matchings; it does not assume a completed history or embedding. The separate D-membership conclusion supports the zero-damage branch outside D u.
+
+All nine guard headers match the reviewed expected types after only theorem-name and liftChoice qualification normalization. The two explicit operational equivalences pin the meaning of liftChoice and chosen membership; the remaining guards use those definitions rather than duplicating their expansion. This is recorded distinctly from a fully expanded guard. Every theorem and guard still requires actual compiler and axiom checks.
+
+The complete source reconstructs as the unchanged HostHistory dependency, two newlines and the new append. The original H2 source digest was checked against the locally captured owned-repository target. Guard normalization removes only the eighteen original standalone print commands; the unchanged adapter supplies its own eighteen paired commands. Exact identities are in the accompanying JSON. No kernel or full-H2 acceptance is inferred here.

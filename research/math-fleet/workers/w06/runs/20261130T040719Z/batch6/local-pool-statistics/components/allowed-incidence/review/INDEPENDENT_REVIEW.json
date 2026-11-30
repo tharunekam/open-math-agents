@@ -1,0 +1,81 @@
+{
+  "reviewer": "/root/fleet_control",
+  "author": "/root/fleet_w01_w05",
+  "repository": "tharunekam/open-math-agents",
+  "verdict": "PASS_NARROW_SOURCE_REPAIR_REVIEW",
+  "kernel_status": "RERUN_PENDING",
+  "actual_failed_run": 46365944251,
+  "actual_failed_helper": "h2-local-pool",
+  "actual_log_sha256": "9b83e8ba035715a3cb37e58deb983d7bda9c5e9cabff7bbb608a623a78803dbf",
+  "observed_error_lines": [
+    1904,
+    1917,
+    1943
+  ],
+  "source": {
+    "path": "fleet_w01_w05/h2-allowed-incidence-continuation/AllowedIncidenceCounts.lean",
+    "bytes": 18170,
+    "sha256": "6a91d3368dc35c771ea39fc58ef97857f3ff7d38c0d11e85905a2eb57dd42c5b"
+  },
+  "append": {
+    "path": "fleet_w01_w05/h2-allowed-incidence-continuation/AllowedIncidenceCounts.append.lean",
+    "bytes": 8892,
+    "sha256": "2cdd050c72361e2e7fed00d29109a7058b702dd9b746a64b1b7dd9b28fd7c885"
+  },
+  "raw_guard": {
+    "path": "fleet_w01_w05/h2-allowed-incidence-continuation/AllowedIncidenceCounts.guard.lean",
+    "bytes": 4093,
+    "sha256": "c37747fb91689c9333ecb3f204099480195ec00fe318696dd1b5755365393486"
+  },
+  "declarations": {
+    "path": "fleet_w01_w05/h2-allowed-incidence-continuation/declarations.json",
+    "bytes": 973,
+    "sha256": "7a1bb1407996c4337a39fb739fd6977f05aa27f52c7a381e93c456d2315a6460"
+  },
+  "prior_append_sha256": "d0ed02fd8b56048ef9a929d545ff44f0a385a293267ff0317654abccf1e7746a",
+  "repair_diff": {
+    "path": "fleet_w01_w05/h2-allowed-incidence-continuation/REPAIR_FROM_46365944251.diff",
+    "bytes": 2860,
+    "sha256": "71c67934d659cca8e6d353680daa1afb835c30d46f4d635bbf1e73ef8b0acc28"
+  },
+  "repair_manifest": {
+    "path": "fleet_w01_w05/h2-allowed-incidence-continuation/REPAIR_FROM_46365944251.json",
+    "bytes": 1626,
+    "sha256": "53125200ef6031971df012d1e63c6b38f3b4627cc86ca34d176f135f2f266e63"
+  },
+  "consolidated_freeze": {
+    "path": "fleet_w01_w05/repair-46365944251/REPAIR_FREEZE.json",
+    "bytes": 5434,
+    "sha256": "f57946b82cbad95a3b224f59482b70b3e33d494fe7cf4b044b0f4731e4a61308"
+  },
+  "all_public_headers_byte_identical": true,
+  "raw_guard_bytes_unchanged": true,
+  "declaration_map_bytes_unchanged": true,
+  "source_dependency_reconstruction_exact": true,
+  "dependency_bindings": {
+    "token_sha256": "262118ffcdb4414e9eb4628738221decd052f0785e527339176e687642dba3c1",
+    "token_bytes_unchanged": true
+  },
+  "review_findings": [
+    "Exactly three public identity proof bodies replace the failed subtype-filter rewrite with the explicit subtype-value Finset.card_bij. The value map lands in the intended intersection, is injective by Subtype.ext, and is surjective by reinstating the D-membership witness.",
+    "The codegree bijection retains both ordered eligibility conditions, including same-label and diagonal cases.",
+    "The lost-row bijection proves allowed and not(allowed and unused) is exactly allowed and used; the reverse direction uses the supplied used-membership witness. No count or loss predicate is weakened."
+  ],
+  "mathematical_hypothesis_or_conclusion_weakening": false,
+  "ordinary_math_reviews_remain_applicable": true,
+  "adapter_policy": "PASS",
+  "normalized_guard_sha256": "05a99e1225013a95627088bc901ccd6790210e7409a49560f319161ae7285ff9",
+  "assembled_sha256": "f5716bf930ae52f62707993517ef1ceda4dcf253fc55fa61f671ca93c6b04d01",
+  "expected_paired_axiom_reports": 12,
+  "same_repository_API_evidence": {
+    "path": "fleet_control/continuation/h2_local_statistics/API_EVIDENCE.json",
+    "bytes": 2248,
+    "sha256": "085159445eb4ea2233db6b3f287b7c3277ae561ad3d37eaa846c0373a247dff6"
+  },
+  "definite_remaining_source_defects": [],
+  "compiler_invocations": 0,
+  "tests_rerun": 0,
+  "remote_mutations": 0,
+  "author_files_modified": false,
+  "report_markdown_sha256": "f10081a83a5876deb19b13f1f0080fff1df6e9a037fdf68e02f6ca10d92b1be6"
+}

@@ -1,0 +1,69 @@
+--- before-run-46365944251/AllowedIncidenceCounts.append.lean
++++ AllowedIncidenceCounts.append.lean
+@@ -71,10 +71,14 @@
+     ((Finset.univ : Finset {y : V // y ∈ D}).filter
+       fun y => y.val ∈ A (label x)).card = (D ∩ A (label x)).card := by
+   classical
+-  rw [subtype_filter_card]
+-  congr 1
+-  ext y
+-  simp only [Finset.mem_filter, Finset.mem_inter]
++  apply Finset.card_bij (fun y _ => y.val)
++  · intro y hy
++    exact Finset.mem_inter.mpr ⟨y.property, (Finset.mem_filter.mp hy).2⟩
++  · intro y hy y' hy' heq
++    exact Subtype.ext heq
++  · intro y hy
++    obtain ⟨hyD, hyA⟩ := Finset.mem_inter.mp hy
++    exact ⟨⟨y, hyD⟩, Finset.mem_filter.mpr ⟨Finset.mem_univ _, hyA⟩, rfl⟩
+ 
+ /-- Ordered codegrees, including same-label and diagonal pairs, are counted
+ by the actual triple intersection. The identity itself needs no inequality. -/
+@@ -84,10 +88,16 @@
+       fun y => y.val ∈ A (label x) ∧ y.val ∈ A (label x')).card =
+         (D ∩ A (label x) ∩ A (label x')).card := by
+   classical
+-  rw [subtype_filter_card]
+-  congr 1
+-  ext y
+-  simp only [Finset.mem_filter, Finset.mem_inter, and_assoc]
++  apply Finset.card_bij (fun y _ => y.val)
++  · intro y hy
++    obtain ⟨hyA, hyA'⟩ := (Finset.mem_filter.mp hy).2
++    exact Finset.mem_inter.mpr ⟨Finset.mem_inter.mpr ⟨y.property, hyA⟩, hyA'⟩
++  · intro y hy y' hy' heq
++    exact Subtype.ext heq
++  · intro y hy
++    obtain ⟨hyDA, hyA'⟩ := Finset.mem_inter.mp hy
++    obtain ⟨hyD, hyA⟩ := Finset.mem_inter.mp hyDA
++    exact ⟨⟨y, hyD⟩, Finset.mem_filter.mpr ⟨Finset.mem_univ _, hyA, hyA'⟩, rfl⟩
+ 
+ /-- A column count is the eligibility-masked sum of the exact label fibers.
+ The real casts match the weighted right-degree premise of H2. -/
+@@ -110,11 +120,21 @@
+         ¬ (y.val ∈ A (label x) ∧ y.val ∉ used (label x))).card =
+       (D ∩ A (label x) ∩ used (label x)).card := by
+   classical
+-  rw [subtype_filter_card]
+-  congr 1
+-  ext y
+-  by_cases hA : y ∈ A (label x) <;>
+-    by_cases hU : y ∈ used (label x) <;> simp [hA, hU]
++  apply Finset.card_bij (fun y _ => y.val)
++  · intro y hy
++    obtain ⟨hyA, hnot⟩ := (Finset.mem_filter.mp hy).2
++    have hyU : y.val ∈ used (label x) := by
++      by_contra hyU
++      exact hnot ⟨hyA, hyU⟩
++    exact Finset.mem_inter.mpr ⟨Finset.mem_inter.mpr ⟨y.property, hyA⟩, hyU⟩
++  · intro y hy y' hy' heq
++    exact Subtype.ext heq
++  · intro y hy
++    obtain ⟨hyDA, hyU⟩ := Finset.mem_inter.mp hy
++    obtain ⟨hyD, hyA⟩ := Finset.mem_inter.mp hyDA
++    refine ⟨⟨y, hyD⟩, Finset.mem_filter.mpr ⟨Finset.mem_univ _, hyA, ?_⟩, rfl⟩
++    intro hnot
++    exact hnot.2 hyU
+ 
+ /-- Lost column edges retain eligibility. A previously used destination
+ contributes its label fiber only when it is also in that label's allowed set. -/
