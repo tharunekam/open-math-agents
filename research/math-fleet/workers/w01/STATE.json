@@ -1,17 +1,17 @@
 {
   "schema_version": 1,
   "worker_id": "w01",
-  "updated_at": "2026-11-30T05:49:10Z",
-  "status": "two_targets_official_checked_a338686_reviewed_verification_pending",
+  "updated_at": "2026-11-30T05:56:42Z",
+  "status": "three_official_checks_one_merged_erdos324_reviewed_verification_pending",
   "active_run": {
     "run_id": "w01-exact-finite-20261130T0520Z",
     "worker_generation": 7,
     "control_acquire_commit": "178e47fe648a85865fc3b381aa6916ad4538d09e"
   },
   "active_target": {
-    "id": "oeis-a338686.R1.H1",
+    "id": "Erdos324.erdos_324.R1.H1",
     "target_generation": 1,
-    "control_take_commit": "a044b0dfa9987cf2bfc17263617e672324e4fe74"
+    "control_take_commit": "b175aa303b41cd18b21802301b22b3c85b5f7d28"
   },
   "control_branch": "research/math-fleet-control",
   "research_branch": "research/math-fleet/w01",
@@ -134,7 +134,7 @@
       "independent_new_review": false
     }
   },
-  "next_action": "Run the third target's branch-scoped verifier and inspect exact-source, guard, exit and axiom evidence. Prepare a clean one-file A108069 PR from refreshed main using its already checked bytes, then require the normal checker on that distinct PR head. PR21's normal checker and independent artifact audit passed; it remains open and unmerged at the saved observation. Refresh live CONTROL and ownership fences before every transition or publication. All three parent conjectures remain unresolved by this work.",
+  "next_action": "Verify the exact pushed Erdos324 H1 with the pinned hosted checker. Audit and merge PR23 after its normal accepted check under current policy, publish the clean A338686 proof PR and verify its own head. Keep all parent H2 obligations open; refresh CONTROL before each transition.",
   "last_run": {
     "run_id": "w01-analysis-20261130T044707Z",
     "worker_generation": 6,
@@ -317,20 +317,18 @@
   },
   "current_run_path": "research/math-fleet/workers/w01/runs/20261130T0520Z",
   "current_work": {
-    "target": "oeis-a338686.R1.H1",
-    "proof_path": "proofs/oeis-a338686.R1.H1.lean",
-    "proof_sha256": "499b8cd61355648de1c2c0dca6cfd56294cecdba5aa6ba1481cf7655f0d9d613",
+    "target": "Erdos324.erdos_324.R1.H1",
+    "proof_path": "proofs/Erdos324.erdos_324.R1.H1.lean",
+    "proof_sha256": "ac8eddae3dbe0885e0a71ffdb2909472d2433ed4b24a0434b7ea39a5b7aa4120",
     "independent_source_review": "pass",
     "independent_verifier_review": "pass_static_adapter_review",
     "kernel_checked": false,
     "official_checked": false,
     "submitted_to_main": false,
     "parent_closed": false,
-    "scope": "Positive n at most 200; x≥0, y≥1, z≥2 and natural floor division. The n>200 step and parent remain open.",
-    "workflow": ".github/workflows/math-fleet-w01-a338686-verify.yml",
-    "evidence_path": "research/math-fleet/workers/w01/runs/20261130T0520Z/a338686",
-    "source_review_sha256": "d4a365e1d83c60f88daf60bc31901ce7238607612a92277feadd2548ce6ededa",
-    "verifier_review_sha256": "d0a4aac7e6e160abb5fe8a57aa7b2d17fb5c41ae424f3055c5650cc85483d90f"
+    "scope": "Conditional polynomial construction and whole-pair order symmetry for all degrees and natural inputs; coefficient-existence H2 remains open.",
+    "workflow": ".github/workflows/math-fleet-w01-erdos324-verify.yml",
+    "evidence_path": "research/math-fleet/workers/w01/runs/20261130T0520Z/erdos324_h1"
   },
   "current_run_completed_checks": [
     {
@@ -349,10 +347,10 @@
         "number": 21,
         "url": "https://github.com/tharunekam/open-math-agents/pull/21",
         "head_sha": "2573db6932143d4fdac2d5c8a61917ffadff5cdb",
-        "state": "open",
-        "merged": false,
-        "actual_merge_commit": null,
-        "observed_at": "2026-11-30T05:43:30Z",
+        "state": "closed",
+        "merged": true,
+        "actual_merge_commit": "580adddf5fb8cea937b85b3b4bbec1b20b29b218",
+        "observed_at": "2026-11-30T05:56:42Z",
         "normal_check": {
           "run_id": 46361120807,
           "run_url": "https://github.com/tharunekam/open-math-agents/actions/runs/46361120807",
@@ -368,7 +366,9 @@
           "artifact_id": 15350770766,
           "artifact_sha256": "27464f107a01799b4fb5f49092764cea020c28af01fea21d3d66187d3bba62db",
           "evidence_path": "research/math-fleet/workers/w01/runs/20261130T0520Z/a350012/pr21"
-        }
+        },
+        "merged_at": "2026-11-30T05:52:15Z",
+        "merge_evidence_path": "research/math-fleet/workers/w01/runs/20261130T0520Z/a350012/pr21/MERGE.json"
       },
       "parent_closed": false
     },
@@ -392,9 +392,47 @@
       "actual_proof_exit": 0,
       "statement_guard_verified": true,
       "independent_artifact_review": "pass",
-      "selected_repository_pr": null,
+      "selected_repository_pr": {
+        "number": 23,
+        "url": "https://github.com/tharunekam/open-math-agents/pull/23",
+        "head_sha": "92a92d4152f252d5f71992bf0f904105e41b18e4",
+        "base_sha": "580adddf5fb8cea937b85b3b4bbec1b20b29b218",
+        "state": "open",
+        "merged": false,
+        "normal_check": {
+          "run_id": 46362630251,
+          "run_url": "https://github.com/tharunekam/open-math-agents/actions/runs/46362630251",
+          "observed_status": "in_progress"
+        }
+      },
       "parent_closed": false,
       "evidence_path": "research/math-fleet/workers/w01/runs/20261130T0520Z/a108069/hosted"
+    },
+    {
+      "target": "oeis-a338686.R1.H1",
+      "stage": "official_checked",
+      "scope": "Positive n at most 200 with exact Nat floor division and y≥1,z≥2; H2/parent open",
+      "proof_sha256": "499b8cd61355648de1c2c0dca6cfd56294cecdba5aa6ba1481cf7655f0d9d613",
+      "checked_source_commit": "7473ccc72b5e82ede562ba71eb96dec83318a3ad",
+      "run_url": "https://github.com/tharunekam/open-math-agents/actions/runs/46362313978",
+      "artifact_sha256": "eab9370c43a1d4d0de23e37dd76301eab689452f50572f710054e6ecf4fbf40f",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "independent_artifact_review": "pass",
+      "selected_repository_pr": null,
+      "parent_closed": false,
+      "evidence_path": "research/math-fleet/workers/w01/runs/20261130T0520Z/a338686/hosted"
     }
-  ]
+  ],
+  "current_run_summary": {
+    "exact_proofs_authored": 4,
+    "research_heads_officially_checked": 3,
+    "selected_repository_normal_checks_accepted": 1,
+    "selected_repository_prs_merged": 1,
+    "full_parent_conjectures_solved": 0,
+    "legacy_upstream_submission_claimed": false
+  }
 }

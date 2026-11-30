@@ -1,0 +1,101 @@
+{
+  "schema_version": 1,
+  "reviewer": "Independent verifier source reviewer",
+  "verdict": "pass_static_adapter_review",
+  "target": "Erdos324.erdos_324.R1.H1",
+  "candidate_proof_sha256": "ac8eddae3dbe0885e0a71ffdb2909472d2433ed4b24a0434b7ea39a5b7aa4120",
+  "inputs": {
+    "workflow": {
+      "bytes": 6499,
+      "sha256": "110c9a84accc3cefda48f87687e4019af6d782f08773e71d0574d8484af1dc60",
+      "git_blob": "5c5a0bf71599ad8b0c17c3498024a571f7a98a47"
+    },
+    "driver": {
+      "bytes": 3840,
+      "sha256": "348f4ce107d58f09692839fa507b932d6f5c96c06504e3ecc73e349646b7f3dd",
+      "git_blob": "c0526cf532b615baf5343d02c1c26dd263a6a2bc"
+    },
+    "comparison_workflow": {
+      "bytes": 6477,
+      "sha256": "e3119014675a837ee31e703d8919968a3cbebaa0190fb14a7213469f122fb897",
+      "git_blob": "b0171889428fc7f02e539365466ee0cbe01c3d77"
+    },
+    "comparison_driver": {
+      "bytes": 3825,
+      "sha256": "55d562abbb73ddd3b7417a89ecef2db7666df29e1af2364672aa61a7399fcd95",
+      "git_blob": "51c2209a123d417b4d5c04ac98cb3666f45fee00"
+    },
+    "frozen_verifier": {
+      "commit": "e7ef1b98250fda5d75b8dfbcb111e063e2d31bf8",
+      "bytes": 17059,
+      "sha256": "dc5fc0993d8c14ca58102f4202ea66a728d58436cc58730fa5a1b44be3d5772c",
+      "git_blob": "8a703ca39450efd0b7bb4664e7f733bd28329b31"
+    },
+    "reduction": {
+      "bytes": 2879,
+      "sha256": "b729b13851d0941c18e59b70778d5c6889f889ad22cf2788bcf626bb7dcef6b0",
+      "git_blob": "aac08aa754dd07471d0c2d1df5c4bb150d768f55"
+    }
+  },
+  "exact_substitution_comparison": "Both files equal the previously reviewed A338686 wrappers after only target, displayed name, request label, path, and reduction-blob substitutions, including parent_path.",
+  "substitutions": [
+    {
+      "old": "oeis-a338686.R1.H1",
+      "new": "Erdos324.erdos_324.R1.H1"
+    },
+    {
+      "old": "oeis-a338686.R1.lean",
+      "new": "Erdos324.erdos_324.R1.lean"
+    },
+    {
+      "old": "54a2796d66575e4f0744bc6e41a3844321eb8850",
+      "new": "aac08aa754dd07471d0c2d1df5c4bb150d768f55"
+    },
+    {
+      "old": "OEIS A338686",
+      "new": "Erdős 324"
+    },
+    {
+      "old": "a338686",
+      "new": "erdos324"
+    }
+  ],
+  "unchanged_pins": {
+    "checker_repository": "lefttosolve2/open-math-agents",
+    "checker_commit": "e191f84ed55c2358d609a1160837cbc1397e06bd",
+    "formal_conjectures_repository": "google-deepmind/formal-conjectures",
+    "formal_conjectures_commit": "9097e2f90e66d2f6244209cb1c07f7120d17ec53",
+    "mathlib_commit": "0df444a360eaa60ab8c11dca51a86af692955474",
+    "lean_toolchain": "leanprover/lean4:v4.33.1"
+  },
+  "owner_repository_override": "tharunekam/open-math-agents",
+  "unchanged_checker_hashes": {
+    "tools/check.sh": "566f63c7c34f4541181ffa8a3a7bd2705dd59641b08555f93875abc3300124a6",
+    "tools/lint.py": "6dcf3edf50353063d982d6f9b54bdfa86bb8ef4772e8df2d0a86ec09302348ee",
+    "tools/oma_audit.lean": "a02f308e18dd140361e4a3f32d2f115dea2b9bcc8d699811cf9dcb8da32b506c"
+  },
+  "allowed_axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "reviewed_gates": [
+    "Only the selected repository, w01 branch and push event are admitted; workflow has contents:read and pinned actions with persisted credentials disabled.",
+    "Pushed source HEAD is checked against GITHUB_SHA; the immutable Git proof is bound through canonical path, regular-file mode, Git blob and SHA256.",
+    "Exact parent reduction blob is checked at the frozen checker revision; official checker file hashes, clean state, catalog FC pin and build dependencies are unchanged.",
+    "The original verifier is fetched from its immutable same-repository pin. The sole module override redirects checker_repository to the selected owner repository, with checker commit and hashes unchanged.",
+    "Unmodified official lint and check.sh execute; full build/proof logs, invocation exits and compiled submission are retained.",
+    "Accepted finalization requires checker/build/proof exit zero, unchanged source/checker bytes, the exact root-qualified statement guard and a single complete actual theorem axiom report limited to the existing allowed set.",
+    "The adapter always writes validated status; the generic documentation-skip gate cannot be reached through normal adapter preparation.",
+    "Trusted compiler/dependency cache is saved before executing submitted proof. Finalization, artifact upload, diagnostics and the acceptance gate remain present."
+  ],
+  "concurrency": {
+    "group": "math-fleet-w01-a350012-verify",
+    "queue": "max",
+    "cancel_in_progress": false,
+    "assessment": "Unchanged intentional shared serialization of w01 proof-verification jobs."
+  },
+  "runtime_acceptance_claimed": false,
+  "evidence_limit": "Static source review only. The adapter binds whichever complete proof is pushed; later runtime evidence must be matched to this reviewed candidate hash. No compiler result or actual axiom list is established here.",
+  "remote_mutations": false
+}

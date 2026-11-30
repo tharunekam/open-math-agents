@@ -1,0 +1,119 @@
+--- a338686/verify_a338686.py
++++ erdos324/verify_erdos324.py
+@@ -7,12 +7,12 @@
+ 
+ OWNER = "tharunekam/open-math-agents"
+ BRANCH = "refs/heads/research/math-fleet/w01"
+-TARGET = "oeis-a338686.R1.H1"
++TARGET = "Erdos324.erdos_324.R1.H1"
+ PROOF_PATH = f"proofs/{TARGET}.lean"
+ VERIFIER_COMMIT = "e7ef1b98250fda5d75b8dfbcb111e063e2d31bf8"
+-REDUCTION_BLOB = "54a2796d66575e4f0744bc6e41a3844321eb8850"
+-WORKFLOW_PATH = ".github/workflows/math-fleet-w01-a338686-verify.yml"
+-DRIVER_PATH = "research/math-fleet/workers/w01/verify_a338686.py"
++REDUCTION_BLOB = "aac08aa754dd07471d0c2d1df5c4bb150d768f55"
++WORKFLOW_PATH = ".github/workflows/math-fleet-w01-erdos324-verify.yml"
++DRIVER_PATH = "research/math-fleet/workers/w01/verify_erdos324.py"
+ 
+ 
+ def load_verifier():
+@@ -34,14 +34,14 @@
+     commit = os.environ["GITHUB_SHA"]
+     verifier.head(verifier.SOURCE, commit)
+     proof = verifier.git(verifier.SOURCE, "show", f"HEAD:{PROOF_PATH}").stdout
+-    parent_path = "reductions/oeis-a338686.R1.lean"
++    parent_path = "reductions/Erdos324.erdos_324.R1.lean"
+     parent = verifier.git(verifier.CHECKER, "rev-parse", f"HEAD:{parent_path}")
+     verifier.require(parent.stdout.decode().strip() == REDUCTION_BLOB, "parent reduction changed")
+     request = {
+         **verifier.PINS,
+         "schema_version": 1,
+         "purpose": "proof_verification",
+-        "request_id": "w01-a338686-" + commit,
++        "request_id": "w01-erdos324-" + commit,
+         "target_id": TARGET,
+         "source_repository": OWNER,
+         "source_commit": commit,
+--- a338686/workflow.yml
++++ erdos324/workflow.yml
+@@ -1,13 +1,13 @@
+-name: math-fleet-w01-a338686-verify
+-run-name: "Verify OEIS A338686 R1.H1 · ${{ github.sha }}"
++name: math-fleet-w01-erdos324-verify
++run-name: "Verify Erdős 324 R1.H1 · ${{ github.sha }}"
+ 
+ on:
+   push:
+     branches: [research/math-fleet/w01]
+     paths:
+-      - .github/workflows/math-fleet-w01-a338686-verify.yml
+-      - research/math-fleet/workers/w01/verify_a338686.py
+-      - proofs/oeis-a338686.R1.H1.lean
++      - .github/workflows/math-fleet-w01-erdos324-verify.yml
++      - research/math-fleet/workers/w01/verify_erdos324.py
++      - proofs/Erdos324.erdos_324.R1.H1.lean
+ 
+ permissions:
+   contents: read
+@@ -37,9 +37,9 @@
+           persist-credentials: false
+           sparse-checkout-cone-mode: false
+           sparse-checkout: |
+-            /.github/workflows/math-fleet-w01-a338686-verify.yml
+-            /proofs/oeis-a338686.R1.H1.lean
+-            /research/math-fleet/workers/w01/verify_a338686.py
++            /.github/workflows/math-fleet-w01-erdos324-verify.yml
++            /proofs/Erdos324.erdos_324.R1.H1.lean
++            /research/math-fleet/workers/w01/verify_erdos324.py
+ 
+       - name: Check out the previously tested verifier from the owner repository
+         uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+@@ -77,7 +77,7 @@
+           git -C fc checkout --quiet --detach 9097e2f90e66d2f6244209cb1c07f7120d17ec53
+ 
+       - name: Verify source hashes, toolchain pins and official lint
+-        run: python3 -I source/research/math-fleet/workers/w01/verify_a338686.py prepare
++        run: python3 -I source/research/math-fleet/workers/w01/verify_erdos324.py prepare
+ 
+       - name: Restore exact trusted compiler and dependency cache
+         id: cache
+@@ -113,7 +113,7 @@
+           } 2>&1 | tee "$GITHUB_WORKSPACE/evidence/setup.log"
+ 
+       - name: Record actual compiler versions and check every dependency revision
+-        run: python3 -I source/research/math-fleet/workers/w01/verify_a338686.py environment
++        run: python3 -I source/research/math-fleet/workers/w01/verify_erdos324.py environment
+ 
+       # Save only the trusted bootstrap/dependencies. Never save after compiling a proof.
+       - name: Save trusted cache before any submitted proof executes
+@@ -127,25 +127,25 @@
+ 
+       - name: Run unmodified official checker and capture complete evidence
+         timeout-minutes: 52
+-        run: python3 -I source/research/math-fleet/workers/w01/verify_a338686.py check
++        run: python3 -I source/research/math-fleet/workers/w01/verify_erdos324.py check
+ 
+       - name: Bind actual guard, full axiom report and exit code
+         if: always()
+-        run: python3 -I source/research/math-fleet/workers/w01/verify_a338686.py finalize
++        run: python3 -I source/research/math-fleet/workers/w01/verify_erdos324.py finalize
+ 
+       - name: Upload actual verification evidence
+         if: always()
+         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+         with:
+-          name: math-fleet-w01-a338686-${{ github.sha }}-${{ github.run_attempt }}
++          name: math-fleet-w01-erdos324-${{ github.sha }}-${{ github.run_attempt }}
+           path: evidence/
+           if-no-files-found: error
+           retention-days: 30
+ 
+       - name: Show real proof diagnostics and statement-guard evidence
+         if: always()
+-        run: python3 -I source/research/math-fleet/workers/w01/verify_a338686.py report
++        run: python3 -I source/research/math-fleet/workers/w01/verify_erdos324.py report
+ 
+       - name: Require acceptance for the pushed proof
+         if: always()
+-        run: python3 -I source/research/math-fleet/workers/w01/verify_a338686.py gate
++        run: python3 -I source/research/math-fleet/workers/w01/verify_erdos324.py gate

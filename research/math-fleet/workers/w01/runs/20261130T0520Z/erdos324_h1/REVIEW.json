@@ -1,0 +1,58 @@
+{
+  "schema_version": 1,
+  "reviewer": "Independent mathematical source reviewer",
+  "verdict": "pass_mathematical_source_review",
+  "target": "Erdos324.erdos_324.R1.H1",
+  "proof": {
+    "path": "proofs/Erdos324.erdos_324.R1.H1.lean",
+    "bytes": 1217,
+    "sha256": "ac8eddae3dbe0885e0a71ffdb2909472d2433ed4b24a0434b7ea39a5b7aa4120",
+    "git_blob": "e6b5e815b2f41e1cf294c809c8a3bbceef705031"
+  },
+  "reduction": {
+    "path": "reductions/Erdos324.erdos_324.R1.lean",
+    "bytes": 2879,
+    "sha256": "b729b13851d0941c18e59b70778d5c6889f889ad22cf2788bcf626bb7dcef6b0",
+    "git_blob": "aac08aa754dd07471d0c2d1df5c4bb150d768f55",
+    "independently_fetched_from": [
+      "bd52a2fbaba43da1b990159816cfa1637ca36f15",
+      "e191f84ed55c2358d609a1160837cbc1397e06bd"
+    ],
+    "repository": "tharunekam/open-math-agents",
+    "identical_at_both_refs": true
+  },
+  "exact_h1_type": "(∃ (d : ℕ) (c : Fin d → ℤ),\n    ∀ a₁ b₁ a₂ b₂ : ℕ, a₁ < b₁ → a₂ < b₂ → a₁ ≤ a₂ →\n      (∑ i : Fin d, c i * (a₁ : ℤ) ^ (i.1 + 1)) + (∑ i : Fin d, c i * (b₁ : ℤ) ^ (i.1 + 1)) =\n      (∑ i : Fin d, c i * (a₂ : ℤ) ^ (i.1 + 1)) + (∑ i : Fin d, c i * (b₂ : ℤ) ^ (i.1 + 1)) →\n      a₁ = a₂ ∧ b₁ = b₂) →\n  ∃ f : ℤ[X], {(a, b) : ℕ × ℕ | a < b}.InjOn fun (a, b) => f.eval (a : ℤ) + f.eval (b : ℤ)",
+  "antecedent_exactly_matches_existing_h2_type": true,
+  "exact_import": "OMAReductions.R_Erdos324_erdos_324_R1",
+  "source_structure_checks": {
+    "coefficient_data_are_destructured_from_antecedent": true,
+    "polynomial_uses_all_supplied_coefficients_at_positive_degrees": true,
+    "evaluation_identity_preserves_integer_casts_and_all_naturals": true,
+    "restricted_evaluation_simplification": true,
+    "both_set_memberships_preserved": true,
+    "sum_equality_is_rewritten_by_the_proved_identity": true,
+    "natural_order_totality_covers_both_orientations": true,
+    "forward_hypothesis_arguments": true,
+    "forward_coordinate_extensionality": true,
+    "reverse_hypothesis_arguments_and_equality": true,
+    "reverse_both_coordinate_equalities": true
+  },
+  "mathematical_review": {
+    "evaluation": "Evaluation is a ring homomorphism: it takes each C(c_i) X^(i+1) to c_i n^(i+1) and distributes over the finite sum. All casts and exponents match the antecedent.",
+    "forward_order": "For a1 <= a2, hc gives a1 = a2 and b1 = b2 directly; Prod.ext proves equality of the original pairs.",
+    "reverse_order": "For a2 <= a1, exchange the entire pairs, keep each a < b membership, reverse the sum equality, and then reverse both coordinate conclusions.",
+    "equal_first_coordinates": "Non-strict totality includes equality; either branch meets the supplied hypothesis. No order assumption on the second coordinates is introduced.",
+    "zero_degree": "Fin 0 is empty, so the polynomial and coefficient sums are zero. The same evaluation and conditional argument apply. In fact such injectivity data cannot hold at d = 0, as pairs (0,1) and (0,2) have equal sums but unequal second coordinates; the proof does not construct or assume those data independently.",
+    "zero_constant_term": "Every synthesized monomial has exponent i+1 >= 1, so the construction has zero constant term. No converse normalization theorem is needed for this implication.",
+    "scope": "An unbounded conditional synthesis-and-symmetry bridge for all supplied d, c and all natural pairs. It neither constructs coefficient data nor proves H2 or the parent conjecture."
+  },
+  "parent_placeholder_reference_in_executable_source": false,
+  "proof_bypass_or_new_axiom_in_executable_source": false,
+  "kernel_checked": false,
+  "official_checked": false,
+  "actual_axiom_report": null,
+  "api_limit": "The three standard evaluation lemma names were reported checked by the author in current Mathlib documentation. Their exact declarations at the pinned Mathlib revision have not been independently fetched; actual pinned Lean elaboration remains required.",
+  "required_runtime_guard": "example : _root_.OMA.R_Erdos324_erdos_324_R1.H1 := _root_.OMA.solution",
+  "parent_closed": false,
+  "remote_mutations": false
+}
