@@ -1,0 +1,154 @@
+{
+  "schema": "independent-ordinary-proof-and-draft-review-v1",
+  "reviewed_at": "2026-11-30T03:36:14.687635+00:00",
+  "reviewer_id": "/root/github_status",
+  "author_agent": "/root/crt_research",
+  "independent_from_author": true,
+  "verdict": "pass_ordinary_mathematical_proof_and_source_review_uncompiled_Lean_draft",
+  "artifact_kind": "universal_progression_obstruction_research_theorem",
+  "target_context": "Erdos396.erdos_396.R1.H2.R1.H3",
+  "repository_scope": "tharunekam/open-math-agents only",
+  "files_reviewed": {
+    "PROGRESSION_OBSTRUCTION.md": "34ca9b90d24340ac96c7720f40b1cf62b0e9a6c34efe2d851ec401991fdce3c8",
+    "progression_audit.py": "e3aeaf759717f436b7f7ed5c9d1361ebdd67aa130a44f0e3b96d54f3c0cfd2be",
+    "audit.json": "c0669a8995667a9005e51d5cc0b08071b242a487197742af33f6ad3f3bf87a56",
+    "ProgressionObstruction.append.lean": "87ab47f4377a822cfb1bd8fe5e3399202e0096065646bad24722e976992db886",
+    "ProgressionObstruction.lean": "3bb28ba81ef9d59092f47730996d4c3e40ea43e31227d2da151f3cd2b47dc739",
+    "ProgressionObstructionAudit.lean": "20d2a002e7a087c7cc87d2246ae9e459c6627289ef0325c94734d7b737669cb4"
+  },
+  "prefix_verification": {
+    "source_repository": "tharunekam/open-math-agents",
+    "source_commit": "bf238e0d61788efe93a70c0d25fb124d569f1b10",
+    "source_path": "research/hourly-lean/erdos396/PrimePowerExclusion.lean",
+    "git_blob_sha": "31845ce9df14ea89b6b1d3c8f93ad4651456651a",
+    "sha256": "8bb0aa7722e2546d59603209c8ff846363ed2d23f80d6ca705e7bd6c34ba6801",
+    "bytes": 2705,
+    "source_url": "https://github.com/tharunekam/open-math-agents/blob/bf238e0d61788efe93a70c0d25fb124d569f1b10/research/hourly-lean/erdos396/PrimePowerExclusion.lean",
+    "unchanged_prefix_confirmed": true,
+    "git_blob_recomputed": true,
+    "new_draft_is_exact_prefix_plus_append": true,
+    "earlier_kernel_verification_reused_only_for_unchanged_prefix": true,
+    "new_draft_certified_by_that_prefix": false
+  },
+  "exact_universal_conclusion": "For all natural A,a,L,B with A>0 and L>0, there exists n>B with n>=L and n mod A = a mod A such that n.descFactorial L does not divide n.centralBinom.",
+  "ordinary_proof_review": [
+    {
+      "step": "Coprimality and representative",
+      "finding": "For prime q>2A with A>0, q does not divide A, so multiplication by q permutes residues modulo A. Select its unique positive representative t in [1,A]; residue zero is represented by A, including A=1."
+    },
+    {
+      "step": "Endpoint and positive window",
+      "finding": "n=q*t lies in the prescribed residue class and satisfies q<=n<=A*q. Since q>2(L-1), n>=L, so all L descending factors are positive."
+    },
+    {
+      "step": "Window valuation",
+      "finding": "q divides n exactly once because 1<=t<=A<q. For 1<=j<L, j<q, so q does not divide n-j. The window valuation at q is exactly one."
+    },
+    {
+      "step": "Binomial valuation",
+      "finding": "2t<=2A<q gives 2n<q^2. The base-q digits of n are (t,0), and doubling creates no carry. Equivalently Legendre floors give floor(2n/q)-2floor(n/q)=2t-2t=0, with all higher terms zero."
+    },
+    {
+      "step": "Failure",
+      "finding": "A positive integer divisible by q cannot divide a binomial coefficient not divisible by q; hence the descending factorial fails to divide the central binomial coefficient."
+    },
+    {
+      "step": "Arbitrary threshold",
+      "finding": "Choose a prime q>max(B,2max(A,L)) using infinitude of primes. Then n>=q>B. This proves unbounded, hence infinitely many, failures in every positive-modulus residue class without Dirichlet."
+    },
+    {
+      "step": "Preserved predicate",
+      "finding": "Any Q guaranteed on the whole residue class for n>=L holds at the constructed n. For finitely many selected primes, q can additionally exceed their maximum. This preserves established finite-prime payment while producing an unpaid fresh prime."
+    }
+  ],
+  "edge_cases_reviewed": {
+    "A_equals_1": "Valid: residue is zero, t=A=1, endpoint n=q.",
+    "zero_residue": "Valid: choose t=A instead of zero so the endpoint and window remain positive.",
+    "L_equals_1": "Valid: the window is n, and q divides n but not the central binomial coefficient.",
+    "A_equals_0": "Excluded correctly; natural remainder modulo zero does not describe the intended infinite progression.",
+    "L_equals_0": "Excluded correctly; the empty product is one and always divides.",
+    "negative_integer_residue": "Prose may use any integer residue; the Lean theorem uses its canonical natural representative modulo positive A."
+  },
+  "independent_calculation": {
+    "small_direct_cases": 624,
+    "parameter_ranges": {
+      "A": "1..12",
+      "a": "0..A-1",
+      "L": "1..8"
+    },
+    "independent_construction": "Choose the first prime q>2max(A,L) by trial division, then find t in 1..A by direct search; do not reuse the author modular-inverse routine.",
+    "direct_checks": "Compute math.comb(2*n,n) and the full positive descending product; confirm q divides the product, q does not divide the binomial coefficient, and the product does not divide the binomial coefficient.",
+    "all_passed": true,
+    "large_examples_independently_checked": [
+      {
+        "A": 4321800,
+        "a": 858383,
+        "L": 4,
+        "q": 8643619,
+        "t": 1409957,
+        "n": 12187131114383
+      },
+      {
+        "A": 4321800,
+        "a": 858383,
+        "L": 4,
+        "q": 8643631,
+        "t": 1142993,
+        "n": 9879609727583
+      },
+      {
+        "A": 4321800,
+        "a": 858383,
+        "L": 4,
+        "q": 8643647,
+        "t": 753889,
+        "n": 6516350393183
+      }
+    ],
+    "large_example_checks": "Independent trial-division primality; n=q*t; 1<=t<=A; 2t<q; residues n mod72=71, mod25=8, mod2401=1226.",
+    "finite_tests_are_infinite_proof": false
+  },
+  "mixed_CRT_review": {
+    "class": "858383 mod 4321800",
+    "width": 4,
+    "p2": "n=-1 mod8 fixes the window cost at3 and gives at least3 binary carries.",
+    "p3": "n=-1 mod9 fixes the window cost at1 and gives at least2 ternary carries.",
+    "p5": "n=8 mod25 makes n-3 exactly divisible by5 once; low base5 digit3 creates at least1 carry.",
+    "p7": "n=1226 mod2401 has base7 low digits (least significant first)1,0,4,3; n-1 has exact valuation2, while doubling creates carries at the two upper positions.",
+    "uniform_payment_claim": "The congruences guarantee these selected-prime inequalities for every positive endpoint in the class; a later fresh prime can still obstruct the full product."
+  },
+  "Lean_source_review": {
+    "new_declarations": [
+      "bounded_positive_multiplier",
+      "progression_prime_obstruction",
+      "progression_failure_above",
+      "progression_constraints_and_failure"
+    ],
+    "guard_count": 4,
+    "root_qualified_guards_present": true,
+    "axiom_print_requests_present": true,
+    "dependency_instantiation": "no_dvd_of_prime_power_offset with p=q,n=q*t,e=1,k=L-1,j=0; every mathematical hypothesis is established.",
+    "no_unsafe_or_extra_axiom_constructs_found": true,
+    "API_or_elaboration_success_claimed": false,
+    "potential_remaining_implementation_risk": "Pinned Mathlib names/types, tactic elaboration and generated proof terms have not been tested by a Lean compiler in this review; fix and re-review any changed bytes after actual diagnostics."
+  },
+  "scope": {
+    "ordinary_method_question_resolved": true,
+    "fixed_progression_eventual_sufficient_condition_ruled_out": true,
+    "nonempty_periodic_union_eventual_sufficient_condition_ruled_out": true,
+    "absence_of_all_successful_endpoints_claimed": false,
+    "absence_of_infinitely_many_successful_endpoints_claimed": false,
+    "adaptive_CRT_or_nonperiodic_subselection_ruled_out": false,
+    "Erdos396_refuted_or_proved": false,
+    "novelty_beyond_current_research_record_claimed": false,
+    "catalog_obligations_closed": 0
+  },
+  "verification_status": {
+    "new_Lean_compilations": 0,
+    "new_axiom_audits": 0,
+    "official_checks": 0,
+    "submissions_by_reviewer": 0,
+    "acceptances_claimed": 0
+  },
+  "required_next_validation": "Compile ProgressionObstructionAudit.lean at the pinned runtime under the shared lock; preserve exit code, exact source hashes, four guard results and actual axiom lists. Any changed source requires refreshed independent review."
+}

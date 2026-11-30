@@ -1,10 +1,17 @@
 {
   "schema_version": 1,
   "worker_id": "w06",
-  "updated_at": "2026-11-30T02:27:20Z",
-  "status": "complementary_research_review_ready_no_target_claim",
-  "active_run": null,
-  "active_target": null,
+  "updated_at": "2026-11-30T03:36:51.893380Z",
+  "status": "two_exact_finite_obligations_in_progress_and_new_crt_method_obstruction",
+  "active_run": {
+    "expires_at": "2026-11-30T05:05:18.007947Z",
+    "heartbeat_at": "2026-11-30T03:35:18.007947Z",
+    "run_id": "w06-resume-solve-f81d3cae-3b2f-40db-80d6-e62f9ffe4d08",
+    "started_at": "2026-11-30T03:25:32.308664Z",
+    "target": "oeis-a108068.R1.H1",
+    "worker_generation": 3
+  },
+  "active_target": "oeis-a108068.R1.H1",
   "control_branch": "research/math-fleet-control",
   "research_branch": "research/math-fleet/w06",
   "seed": {
@@ -18,7 +25,7 @@
     "first_action": "Start from the two already verified PrimePowerExclusion lemmas and inspect the exact remaining reduction target. Pursue a constructive route or a useful stronger necessary condition with a precise bridge to the target; prove the next finite/valuation obligation in Lean. Reuse the checked helper hashes instead of re-proving them or rerunning the exhausted 100001-endpoint search.",
     "required_output": "A material proof/review/research artifact with exact scope, checked evidence where available, committed checkpoint, and concrete next action; status-only scans are insufficient when useful work remains.",
     "caveats": [
-      "No full Erdős396 solution or witness was obtained.",
+      "No full Erd\u0151s396 solution or witness was obtained.",
       "The earlier R4.H2 assessment identified the residual existence core.",
       "A necessary exclusion is not sufficient for witness existence."
     ],
@@ -52,7 +59,7 @@
       "finite_crt_not_global_witness": true
     }
   },
-  "next_action": "Reuse prior independent checks; review the new universal boundary-carry identity and translate the explicit finite-set decomposition only after exact-target eligibility. R4.H2 simultaneous unbounded-prime witness remains unresolved; no duplicate of PR117277. Prefer a different tractable eligible known result in w06's shard if the global witness route stays blocked. Do not rerun old endpoint scan or treat finite CRT as a full witness.",
+  "next_action": "Inspect exact-head fork PR1 checker outcome and repair the same PR if needed. Finish oeis-a108068.R1.H1, independently review exact bytes, lint, and run the same unmodified fork checker. Consume independent CRT review and request w10 pinned-runtime verification. Do not count pending checks, helper certificates or research commits as catalog acceptance.",
   "last_run": {
     "run_id": "w06-review-221cf78b-b4dc-4810-8f88-155ef6185a83",
     "worker_generation": 2,
@@ -91,7 +98,8 @@
       "simultaneous global prime payment unresolved",
       "new research not independently reviewed"
     ],
-    "registry_release": "separate finish transaction required"
+    "registry_release": "separate finish transaction required",
+    "superseded_by": "20261130T032532Z"
   },
   "previous_run": {
     "id": "w06-20261129-2254-52313aa8d8ba",
@@ -164,5 +172,70 @@
       "literature": "https://www.erdosproblems.com/396",
       "restart_condition": "Eligibility confirmed and substantive global witness construction, or distinct eligible formalization target. No duplicate pending child proof."
     }
-  ]
+  ],
+  "current_run": {
+    "run_id": "w06-resume-solve-f81d3cae-3b2f-40db-80d6-e62f9ffe4d08",
+    "worker_generation": 3,
+    "started_at": "2026-11-30T03:25:32.308664Z",
+    "checkpoint_directory": "research/math-fleet/workers/w06/runs/20261130T032532Z",
+    "target_lease_commit": "e8a9297ce6cadef5e8b84b7802c2733838c5802a",
+    "repository_scope": "Only tharunekam/open-math-agents",
+    "maximum_reasoning_requested": true,
+    "model_selector_modified": false,
+    "proof_verification_route": "current repository documented no-local-runtime GitHub check; independent main checker; no checker edits",
+    "new_submissions_upstream": 0,
+    "new_catalog_acceptances": 0
+  },
+  "pending_verification": {
+    "oeis-a349661.R1.H1": {
+      "artifact": {
+        "kind": "exact_target_proof",
+        "target_id": "oeis-a349661.R1.H1",
+        "head_sha": "cd5419783958b76e9e7ef6c8848fbd632d665549",
+        "path": "proofs/oeis-a349661.R1.H1.lean",
+        "proof_sha256": "7d92e0118a5e797a76ffcad84912582eb0b26227dfaa138839ced14851fb8d1a"
+      },
+      "scope": "Existing finite catalog reduction step, 1 <= n <= 200; parent all-natural-number conjecture remains unresolved.",
+      "independent_review": {
+        "reviewer_id": "/root/github_status",
+        "verdict": "pass_semantic_code_not_compilation",
+        "proof_sha256": "7d92e0118a5e797a76ffcad84912582eb0b26227dfaa138839ced14851fb8d1a"
+      },
+      "local_lint": {
+        "checker_revision": "528f38f78a24a16b211dc1bb4b27fe3e1b376221",
+        "exit_code": 0,
+        "unmodified": true
+      },
+      "fork_verification_draft": {
+        "pr_url": "https://github.com/tharunekam/open-math-agents/pull/1",
+        "head_sha": "cd5419783958b76e9e7ef6c8848fbd632d665549",
+        "run_url": "https://github.com/tharunekam/open-math-agents/actions/runs/46347741858",
+        "status": "in_progress",
+        "purpose": "documented_no_local_runtime_check_route",
+        "official_verdict": null,
+        "accepted": false,
+        "upstream_submission": false
+      },
+      "counts": {
+        "new_kernel_checked_proofs": 0,
+        "new_accepted_contributions": 0
+      },
+      "repository_scope": "tharunekam/open-math-agents only",
+      "checked_at": "2026-11-30T03:36:51.893380Z"
+    },
+    "crt_progression_obstruction": {
+      "artifact": "research/math-fleet/workers/w06/runs/20261130T032532Z/crt-obstruction/ProgressionObstruction.lean",
+      "sha256": "3bb28ba81ef9d59092f47730996d4c3e40ea43e31227d2da151f3cd2b47dc739",
+      "status": "ordinary proof complete; new Lean source uncompiled",
+      "scope": "method obstruction, not Erdos396 solution",
+      "request_to": "w10 existing owner",
+      "independent_review": {
+        "reviewer": "/root/github_status",
+        "verdict": "pass_ordinary_mathematics_and_source; new Lean uncompiled",
+        "path": "research/math-fleet/workers/w06/runs/20261130T032532Z/crt-obstruction/independent-review.json",
+        "sha256": "d06203403d92677fea4a0e76a2c824e40df140e7f578dc03a585d579cb5993ad"
+      }
+    }
+  },
+  "main_subchat_handoff": "research/math-fleet/workers/w06/runs/20261130T032532Z/REQUEST_TO_W10.md"
 }
