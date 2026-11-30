@@ -1,0 +1,61 @@
+{
+  "changes": [
+    {
+      "description": "Add Ne.symm hn1 to discharge the actual 1=n coefficient conditional when n>=2.",
+      "kind": "proof"
+    },
+    {
+      "description": "Rewrite normalizedCyclotomic 1 definitionally to 1-X, then cyclotomic_one before ring.",
+      "kind": "proof"
+    },
+    {
+      "description": "Require the inner finite product to have type \u2124[X] before coercion to PowerSeries \u2124. The failed source allowed expected-type propagation to form the product in the series ring, producing a reflexive helper. The new lemma states the intended homomorphism property.",
+      "explicit_disclosure": true,
+      "kind": "helper_statement_correction",
+      "mathematical_justification": "The canonical polynomial-to-power-series ring map preserves 1 and multiplication; finite-product preservation follows by finite-set induction. Existing induction proves the strengthened intended helper.",
+      "parent_authorized": true
+    }
+  ],
+  "claim_limits": [
+    "This is a source-level repair review; repaired native compilation and complete axiom audit remain pending.",
+    "The helper-type correction is not described as a tactic-only change.",
+    "No general sign, catalogue acceptance, or unperformed native run is claimed."
+  ],
+  "failure_run": {
+    "head": "87fcf235792f97eece913ccd8410bf84ad600317",
+    "id": 46360494839,
+    "job_id": 141654332392
+  },
+  "manifest": {
+    "after_sha256": "73b6bb7321c58a7ec159b0e3e076d4b513a070bded928f4608ad534b584e0179",
+    "all_198_target_names_unchanged": true,
+    "before_sha256": "c16c62dca937a24884aa372e8b7163d102d49ddb674fafbb6e61b8493adc7bd6",
+    "only_change_is_repaired_source_hash": true
+  },
+  "remote_mutations_by_this_review": false,
+  "repository_scope": "tharunekam/open-math-agents",
+  "review_type": "independent_precise_normalized_cyclotomic_units_repair_review",
+  "reviewed_at": "2026-11-30T05:42:01.996786+00:00",
+  "schema_version": 1,
+  "source": {
+    "after_sha256": "78487db8b35368f13741a344ec5fe6fdcbef32723c6dd8ef767643f53ad8e347",
+    "before_sha256": "b7f7eb5d16db63e6439bd15bde0ab2787a5e208d2d8c300caaa3adf440b1a4fb",
+    "exactly_three_reviewed_deltas": true,
+    "file": "NormalizedCyclotomicUnits.lean"
+  },
+  "unchanged": {
+    "all_guards_unchanged": true,
+    "final_coefficient_and_all_index_integrality_interfaces_unchanged": true,
+    "other_27_Lean_files_byte_identical": true,
+    "other_8_declarations_in_module_have_unchanged_statements": true,
+    "runner_sha256": "19f913197b34dd3396fbb679f20dd421d32e9afcd51ab07bdafcbd4ea9ff9ae5",
+    "runtime_parser_path_privacy_axiom_checks_unchanged": true
+  },
+  "validation": {
+    "exit_code": 0,
+    "mode": "validate-only",
+    "modules": 28,
+    "targets": 198
+  },
+  "verdict": "pass_source_and_helper_type_correction_native_rerun_pending"
+}

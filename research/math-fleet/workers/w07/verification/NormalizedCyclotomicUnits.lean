@@ -49,7 +49,7 @@ theorem normalizedCyclotomic_coeff_eq {d n : ℕ} (hn : 2 ≤ n) :
     have hn0 : n ≠ 0 := by omega
     have hn1 : n ≠ 1 := by omega
     simp [normalizedCyclotomic, Polynomial.coeff_sub, Polynomial.coeff_one,
-      Polynomial.coeff_X, hn0, hn1]
+      Polynomial.coeff_X, hn0, hn1, Ne.symm hn1]
   · simp [normalizedCyclotomic, hd]
 
 theorem normalizedCyclotomic_prod {d : ℕ} (hd : 0 < d) :
@@ -77,7 +77,8 @@ theorem normalizedCyclotomic_prod {d : ℕ} (hd : 0 < d) :
     _ = -(Polynomial.cyclotomic 1 ℤ *
           (∏ j ∈ d.divisors.erase 1, Polynomial.cyclotomic j ℤ)) := by
       rw [hrest]
-      simp only [normalizedCyclotomic, if_pos rfl, Polynomial.cyclotomic_one]
+      rw [show normalizedCyclotomic 1 = 1 - (Polynomial.X : ℤ[X]) by rfl,
+        Polynomial.cyclotomic_one]
       ring
     _ = 1 - (Polynomial.X : ℤ[X]) ^ d := by rw [hordinary]; ring
 
@@ -91,7 +92,7 @@ theorem coe_normalizedCyclotomicUnit (d : ℕ) :
 
 theorem polynomial_coe_finset_prod {ι : Type*} (s : Finset ι)
     (f : ι → ℤ[X]) :
-    ((∏ i ∈ s, f i) : PowerSeries ℤ) =
+    (((∏ i ∈ s, f i) : ℤ[X]) : PowerSeries ℤ) =
       ∏ i ∈ s, (f i : PowerSeries ℤ) := by
   classical
   induction s using Finset.induction_on with

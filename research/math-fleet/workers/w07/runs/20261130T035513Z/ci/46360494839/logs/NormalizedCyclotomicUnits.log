@@ -1,0 +1,62 @@
+NormalizedCyclotomicUnits.lean:48:2: error: unsolved goals
+case pos
+n : ℕ
+hn : 2 ≤ n
+hn0 : n ≠ 0
+hn1 : n ≠ 1
+⊢ (-if 1 = n then 1 else 0) = if 1 = n then 1 else 0
+NormalizedCyclotomicUnits.lean:52:31: warning: This simp argument is unused:
+  hn1
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [normalizedCyclotomic, Polynomial.coeff_sub, Polynomial.coeff_one, Polynomial.coeff_X, hn0]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Try this:
+  [apply] ring_nf
+  
+  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.
+    
+  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
+NormalizedCyclotomicUnits.lean:78:68: error: unsolved goals
+d : ℕ
+hd : 0 < d
+h1 : 1 ∈ d.divisors
+hrest : ∏ j ∈ d.divisors.erase 1, normalizedCyclotomic j = ∏ j ∈ d.divisors.erase 1, cyclotomic j ℤ
+hordinary : cyclotomic 1 ℤ * ∏ j ∈ d.divisors.erase 1, cyclotomic j ℤ = X ^ d - 1
+⊢ (if True then 1 - X else -1 + X) * ∏ j ∈ d.divisors.erase 1, cyclotomic j ℤ =
+    -(X * ∏ j ∈ d.divisors.erase 1, cyclotomic j ℤ) + ∏ j ∈ d.divisors.erase 1, cyclotomic j ℤ
+NormalizedCyclotomicUnits.lean:80:39: warning: This simp argument is unused:
+  if_pos rfl
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [normalizedCyclotomic, Polynomial.cyclotomic_one]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+NormalizedCyclotomicUnits.lean:98:43: warning: This simp argument is unused:
+  Polynomial.coe_one
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [Finset.prod_empty]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+NormalizedCyclotomicUnits.lean:100:40: warning: This simp argument is unused:
+  Polynomial.coe_mul
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [Finset.prod_insert hi, ih]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+NormalizedCyclotomicUnits.lean:100:60: warning: This simp argument is unused:
+  ih
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [Finset.prod_insert hi, Polynomial.coe_mul]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+NormalizedCyclotomicUnits.lean:107:2: error: Type mismatch: After simplification, term
+  h
+ has type
+  ↑(∏ j ∈ d.divisors, normalizedCyclotomic j) = 1 - PowerSeries.X ^ d
+but is expected to have type
+  ∏ i ∈ d.divisors, ↑(normalizedCyclotomic i) = 1 - PowerSeries.X ^ d
