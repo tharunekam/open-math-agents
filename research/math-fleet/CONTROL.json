@@ -11,14 +11,6 @@
   },
   "events": [
     {
-      "at": "2026-11-29T22:54:12.973537Z",
-      "op": "acquire",
-      "revision": 7,
-      "run_id": "w06-20261129-2254-52313aa8d8ba",
-      "target": null,
-      "worker": "w06"
-    },
-    {
       "at": "2026-11-29T22:57:40.423453Z",
       "op": "finish",
       "revision": 8,
@@ -809,9 +801,17 @@
       "run_id": "w06-resume-solve-f81d3cae-3b2f-40db-80d6-e62f9ffe4d08",
       "target": "oeis-a108068.R1.H1",
       "worker": "w06"
+    },
+    {
+      "at": "2026-11-30T03:59:08.563557Z",
+      "op": "record",
+      "revision": 107,
+      "run_id": "w06-resume-solve-f81d3cae-3b2f-40db-80d6-e62f9ffe4d08",
+      "target": "oeis-a108068.R1.H1",
+      "worker": "w06"
     }
   ],
-  "revision": 106,
+  "revision": 107,
   "schema_version": 1,
   "targets": {
     "Erdos743.erdos_743.variants.almost_linear_degree.R2.H1.R1.H2": {
@@ -1026,44 +1026,78 @@
             "proof_sha256": "5ac5fd7c98a105de2fd9102f881b68090512c7ec903e6ece7edc503397738b24",
             "target_id": "oeis-a108068.R1.H1"
           },
-          "fork_verification_draft": {
-            "accepted": false,
+          "checker": {
+            "actual_verdict": {
+              "errors": [],
+              "file": "proofs/oeis-a108068.R1.H1.lean",
+              "imports": "OMAReductions.R_oeis_a108068_R1",
+              "kind": "open",
+              "log": "'OMA.solution' depends on axioms: [propext, Classical.choice, Quot.sound]",
+              "needsReduction": "oeis-a108068.R1",
+              "ok": true,
+              "polarity": "proof",
+              "prerequisite": "reductions/oeis-a108068.R1.lean",
+              "problem": "oeis-a108068.R1.H1",
+              "reason": "kernel accepted; axioms within propext, Classical.choice, Quot.sound",
+              "target": "OMA.R_oeis_a108068_R1.H1",
+              "theorem": "OMA.solution",
+              "type": "step",
+              "verdict": "accepted"
+            },
+            "artifact_id": 15345406872,
+            "artifact_zip_sha256": "a0b68d1c7e182e16aac0e4e5405e5220c843dbebf6aea1490e2575a1bbfbcfb4",
+            "checker_revision": "fe4f2e2e7108e01e6108e8ac194060421e27b663",
+            "event": "pull_request",
             "head_sha": "7348137a67535987047aae93cd755288528c3e3e",
-            "official_verdict": null,
-            "pr_url": "https://github.com/tharunekam/open-math-agents/pull/2",
-            "purpose": "documented_no_local_runtime_check_route",
+            "job_id": 141616279588,
+            "job_log_sha256": "6e051a3fb2e9869dcf1367c0a089b07a88f0ffe071170bd636641eaec796d0ba",
+            "repository": "tharunekam/open-math-agents",
+            "run_attempt": 1,
+            "run_id": 46348475769,
             "run_url": "https://github.com/tharunekam/open-math-agents/actions/runs/46348475769",
-            "status": "in_progress",
-            "upstream_submission": false
+            "unmodified": true,
+            "verdict": "accepted",
+            "verdict_file_sha256": "573c881c197c5cb775877c6caa93cdb9c9c328e487bc72aca744a15c8f2982aa"
+          },
+          "coordination_scope_note": "Actual fork checker and merge evidence in tharunekam/open-math-agents only; no submission or acceptance in the registry's separately named upstream repository.",
+          "counts": {
+            "new_exact_catalog_step_in_selected_repository": 1,
+            "new_parent_conjecture_solved": 0,
+            "submission_or_acceptance_in_other_repository": 0
           },
           "independent_review": {
             "proof_sha256": "5ac5fd7c98a105de2fd9102f881b68090512c7ec903e6ece7edc503397738b24",
             "reviewer_id": "/root/github_status",
-            "verdict": "pass_semantic_code_not_compilation"
+            "verdict": "pass"
           },
-          "local_lint": {
-            "checker_revision": "528f38f78a24a16b211dc1bb4b27fe3e1b376221",
-            "exit_code": 0,
-            "unmodified": true
-          },
-          "main_subchat_request": "https://github.com/tharunekam/open-math-agents/blob/436ea392a9c3b634893b4179e1ce1ae64f7c665d/research/math-fleet/workers/w06/runs/20261130T032532Z/REQUEST_TO_W10.md",
-          "prior_completed_fork_step": {
-            "actual_axioms": [
-              "propext"
+          "kernel": {
+            "axioms": [
+              "propext",
+              "Classical.choice",
+              "Quot.sound"
             ],
-            "checker_run_url": "https://github.com/tharunekam/open-math-agents/actions/runs/46347741858",
-            "merge_sha": "fe4f2e2e7108e01e6108e8ac194060421e27b663",
-            "merged_proof_bytes_verified": true,
-            "pr_url": "https://github.com/tharunekam/open-math-agents/pull/1",
-            "target": "oeis-a349661.R1.H1",
-            "verdict": "accepted"
+            "exit_code": 0,
+            "proof_sha256": "5ac5fd7c98a105de2fd9102f881b68090512c7ec903e6ece7edc503397738b24",
+            "report_ref": "https://github.com/tharunekam/open-math-agents/actions/runs/46348475769",
+            "sorry_ax": false,
+            "statement_guard": true
           },
-          "repository_scope": "tharunekam/open-math-agents only",
-          "scope": "Existing exact catalog reduction step, attainment of six ordered factorial-product representations at 720; global upper bound unresolved."
+          "merge": {
+            "checked_head_sha": "7348137a67535987047aae93cd755288528c3e3e",
+            "main_proof_bytes_read_back_equal": true,
+            "main_proof_git_blob": "c60ddfc64baff71f1bec23b2be7805d1c7f6e5a4",
+            "merge_commit_sha": "5423aebc6b1bd7f48c02bf689f5229deb2aee08b",
+            "merged": true,
+            "pr_url": "https://github.com/tharunekam/open-math-agents/pull/2"
+          },
+          "repository": "tharunekam/open-math-agents",
+          "scope": "Exact attainment step: 6 belongs to the range of the factorial-product representation count, witnessed by n=720. The universal upper bound and parent maximum conjecture remain open.",
+          "status": "accepted_by_unmodified_repository_checker_and_merged",
+          "target_id": "oeis-a108068.R1.H1"
         },
         "owner": "w06",
-        "stage": "research",
-        "updated_at": "2026-11-30T03:40:44.960039Z"
+        "stage": "kernel_checked",
+        "updated_at": "2026-11-30T03:59:08.563557Z"
       }
     },
     "oeis-a349661.R1.H1": {
@@ -1152,7 +1186,7 @@
       }
     }
   },
-  "updated_at": "2026-11-30T03:58:56.455167Z",
+  "updated_at": "2026-11-30T03:59:08.563557Z",
   "upstream_repository": "lefttosolve2/open-math-agents",
   "workers": {
     "w01": {
