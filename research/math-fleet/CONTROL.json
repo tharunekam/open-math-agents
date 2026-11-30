@@ -11,14 +11,6 @@
   },
   "events": [
     {
-      "at": "2026-11-30T03:20:02.313100Z",
-      "op": "acquire",
-      "revision": 64,
-      "run_id": "w07-cyclotomic-resume-24636d05-51e0-41a9-9cf2-5df97973e82a",
-      "target": null,
-      "worker": "w07"
-    },
-    {
       "at": "2026-11-30T03:21:21Z",
       "op": "heartbeat",
       "revision": 65,
@@ -809,9 +801,17 @@
       "run_id": "w02-erdos1013-20261130T035641Z",
       "target": "Erdos1013.erdos_1013.parts.ii.R2.H1",
       "worker": "w02"
+    },
+    {
+      "at": "2026-11-30T04:45:16.573027Z",
+      "op": "record",
+      "revision": 164,
+      "run_id": "w08-continue-solve-e6371607-9797-40fa-9bd8-c73fe52e2b8c",
+      "target": "VizingConjecture.vizing_conjecture.R2.H1",
+      "worker": "w08"
     }
   ],
-  "revision": 163,
+  "revision": 164,
   "schema_version": 1,
   "targets": {
     "Erdos1013.erdos_1013.parts.ii.R2.H1": {
@@ -1190,7 +1190,32 @@
         "worker_generation": 3
       },
       "publish_intent": null,
-      "record": null
+      "record": {
+        "evidence": {
+          "artifact": {
+            "kind": "exact_target_proof",
+            "proof_sha256": "d6169d8bda2f91984a369c9143418c0cf838c495e4c4ec93ef440e496c0b850d",
+            "target_id": "VizingConjecture.vizing_conjecture.R2.H1"
+          },
+          "research_checkpoint": "8d4694137dee19edf3459d7d58f61c223a0efcaf",
+          "review": {
+            "reviewer": "/root/github_status",
+            "sha256": "613a25083eba2a3806637e96b2fdd695c5efa587f3c2895ead3f88864943a8c9",
+            "status": "independent source/math pass"
+          },
+          "same_repository_ci": {
+            "head_sha": "2fa59fc989769c1911f4baacb6e946aac1381f34",
+            "pr": 10,
+            "repository": "tharunekam/open-math-agents",
+            "run_id": 46354865027,
+            "status": "pending"
+          },
+          "scope": "exact known edgeless-factor special case; actual compiler pending"
+        },
+        "owner": "w08",
+        "stage": "research",
+        "updated_at": "2026-11-30T04:45:16.573027Z"
+      }
     },
     "oeis-a060035.R1.H1": {
       "generation": 1,
@@ -1522,7 +1547,7 @@
       }
     }
   },
-  "updated_at": "2026-11-30T04:44:59Z",
+  "updated_at": "2026-11-30T04:45:16.573027Z",
   "upstream_repository": "lefttosolve2/open-math-agents",
   "workers": {
     "w01": {
