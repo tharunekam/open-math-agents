@@ -14,14 +14,6 @@
   },
   "events": [
     {
-      "at": "2026-11-30T09:58:45Z",
-      "op": "record",
-      "revision": 516,
-      "run_id": "w05-root-catalog-33b0382d-1c69-4d72-8db3-041ac0ef4e2d",
-      "target": "oeis-a066888.R1.H1",
-      "worker": "w05"
-    },
-    {
       "at": "2026-11-30T09:59:29Z",
       "op": "authorize_publish",
       "revision": 517,
@@ -812,9 +804,17 @@
       "run_id": "w07-proof-continuation-20261130T110457242Z-opio7a4",
       "target": "Erdos1052.erdos_1052.R2.H2.R2.H1.R2.H1.R3.H2.R47.H1",
       "worker": "w07"
+    },
+    {
+      "at": "2026-11-30T13:03:38.672708Z",
+      "op": "acquire",
+      "revision": 616,
+      "run_id": "expiry-recovery-w01-e6b4c42ae18d4eb4a757fe21f07c38cd",
+      "target": null,
+      "worker": "w01"
     }
   ],
-  "revision": 615,
+  "revision": 616,
   "schema_version": 1,
   "targets": {
     "Erdos1013.erdos_1013.parts.ii.R2.H1": {
@@ -2004,16 +2004,7 @@
     },
     "oeis-a072341.R1.H1": {
       "generation": 1,
-      "lease": {
-        "expires_at": "2026-11-30T10:20:42Z",
-        "heartbeat_at": "2026-11-30T08:50:42Z",
-        "run_id": "w01-finite-continuation-20261130T0740Z",
-        "started_at": "2026-11-30T07:42:31Z",
-        "target": "oeis-a072341.R1.H1",
-        "target_generation": 1,
-        "worker": "w01",
-        "worker_generation": 10
-      },
+      "lease": null,
       "publish_intent": null,
       "record": null
     },
@@ -3953,18 +3944,18 @@
       }
     }
   },
-  "updated_at": "2026-11-30T13:02:25.436000Z",
+  "updated_at": "2026-11-30T13:03:38.672708Z",
   "upstream_repository": "tharunekam/open-math-agents",
   "workers": {
     "w01": {
-      "generation": 10,
+      "generation": 11,
       "lease": {
-        "expires_at": "2026-11-30T10:20:42Z",
-        "heartbeat_at": "2026-11-30T08:50:42Z",
-        "run_id": "w01-finite-continuation-20261130T0740Z",
-        "started_at": "2026-11-30T07:42:31Z",
-        "target": "oeis-a072341.R1.H1",
-        "worker_generation": 10
+        "expires_at": "2026-11-30T14:33:38.672708Z",
+        "heartbeat_at": "2026-11-30T13:03:38.672708Z",
+        "run_id": "expiry-recovery-w01-e6b4c42ae18d4eb4a757fe21f07c38cd",
+        "started_at": "2026-11-30T13:03:38.672708Z",
+        "target": null,
+        "worker_generation": 11
       }
     },
     "w02": {
