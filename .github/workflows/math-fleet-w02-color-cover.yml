@@ -1,0 +1,190 @@
+name: math-fleet-w02-color-cover
+run-name: "Color-cover helper verification ${{ github.sha }}"
+
+on:
+  push:
+    branches: [research/math-fleet/w02]
+    paths:
+      - .github/workflows/math-fleet-w02-color-cover.yml
+      - research/math-fleet/workers/w02/color-cover-verifier/**
+
+permissions:
+  contents: read
+
+concurrency:
+  # Share the existing w02 verification lane; helpers do not add a second w02 lane.
+  group: math-fleet-w02-verify
+  queue: max
+  cancel-in-progress: false
+
+jobs:
+  verify-helpers:
+    if: github.repository == 'tharunekam/open-math-agents'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 80
+    env:
+      ELAN_HOME: ${{ github.workspace }}/.elan
+      OMA_FC: ${{ github.workspace }}/fc
+      LEAN_NUM_THREADS: '1'
+    steps:
+      - name: Checkout this exact helper request
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          ref: ${{ github.sha }}
+          path: control
+          fetch-depth: 2
+          persist-credentials: false
+          sparse-checkout: |
+            .github/workflows/math-fleet-w02-color-cover.yml
+            research/math-fleet/workers/w02/color-cover-verifier
+          sparse-checkout-cone-mode: false
+
+      - name: Check helper adapter contracts before source acquisition
+        run: python3 -I -m unittest discover -s control/research/math-fleet/workers/w02/color-cover-verifier -p test_verify.py -v
+
+      - name: Validate fixed schema, repository, branch and one-commit push
+        id: request
+        run: python3 -I control/research/math-fleet/workers/w02/color-cover-verifier/verify.py validate
+
+      - name: Checkout pinned public mathematical dependency
+        if: steps.request.outputs.run == '1'
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          repository: google-deepmind/formal-conjectures
+          ref: 9097e2f90e66d2f6244209cb1c07f7120d17ec53
+          path: fc
+          persist-credentials: false
+
+      - name: Fetch only requested owner-repository blobs and bind source plus guards
+        if: steps.request.outputs.run == '1'
+        timeout-minutes: 10
+        run: python3 -I control/research/math-fleet/workers/w02/color-cover-verifier/verify.py prepare
+
+      - name: Restore exact trusted pre-proof compiler and dependency cache
+        if: steps.request.outputs.run == '1'
+        id: cache
+        uses: actions/cache/restore@0057852bfaa89a56745cba8c7296529d2fc39830 # v4
+        with:
+          path: |
+            ${{ github.workspace }}/.elan
+            ${{ github.workspace }}/fc/.lake
+          # Same trusted, pre-proof key as the existing official verifier.
+          # This workflow never saves a cache or checks out the checker project.
+          key: math-fleet-v1-${{ runner.os }}-${{ runner.arch }}-lean4.33.1-fc9097e2f90e66d2f6244209cb1c07f7120d17ec53-mathlib0df444a360eaa60ab8c11dca51a86af692955474-checkere191f84ed55c2358d609a1160837cbc1397e06bd
+
+      - name: Restore pinned Lean and Mathlib when the trusted cache is absent
+        if: steps.request.outputs.run == '1'
+        timeout-minutes: 20
+        env:
+          CACHE_HIT: ${{ steps.cache.outputs.cache-hit }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          echo "$ELAN_HOME/bin" >> "$GITHUB_PATH"
+          {
+            if [ "$CACHE_HIT" != true ]; then
+              curl -fsSL --retry 3 --retry-delay 5 --max-time 90 \
+                https://raw.githubusercontent.com/leanprover/elan/3cc76985a1becb3c03cd65c1c5007e6f186ae474/elan-init.sh \
+                -o helper-evidence/elan-init.sh
+              echo 'a620ff1641616222c8d37c54845492004bb84d6877cdbc944dd65c1aa685bf53  helper-evidence/elan-init.sh' | sha256sum --check
+              sh helper-evidence/elan-init.sh -y --no-modify-path --default-toolchain none
+              cd "$OMA_FC"
+              "$ELAN_HOME/bin/lake" exe cache get
+            else
+              echo 'Restored exact trusted cache; identity checks follow.'
+            fi
+          } 2>&1 | tee "$GITHUB_WORKSPACE/helper-evidence/setup.log"
+
+      - name: Verify actual compiler and every pinned dependency
+        if: steps.request.outputs.run == '1'
+        run: python3 -I control/research/math-fleet/workers/w02/color-cover-verifier/verify.py environment
+
+      - name: Ensure only the pinned Mathlib imports are built
+        if: steps.request.outputs.run == '1'
+        timeout-minutes: 15
+        shell: bash
+        run: |
+          set -euo pipefail
+          cd "$OMA_FC"
+          "$ELAN_HOME/bin/lake" build Mathlib 2>&1 | tee "$GITHUB_WORKSPACE/helper-evidence/import-build.log"
+
+      - name: Compile the bounded helper batch with named root-qualified guards
+        if: steps.request.outputs.run == '1'
+        timeout-minutes: 42
+        run: python3 -I control/research/math-fleet/workers/w02/color-cover-verifier/verify.py check
+
+      - name: Bind source, guards, compiler exits, dependencies and actual axiom reports
+        if: always()
+        run: python3 -I control/research/math-fleet/workers/w02/color-cover-verifier/verify.py finalize
+
+      - name: Display bounded actual helper diagnostics
+        if: always()
+        shell: bash
+        run: |
+          python3 -I - <<'PY'
+          import hashlib
+          import json
+          from pathlib import Path
+
+          root = Path("helper-evidence")
+          paths = [
+              root / "result.json",
+              root / "adapter-error.json",
+              root / "validation.json",
+              root / "provenance.json",
+              root / "environment.json",
+              root / "environment-after.json",
+          ]
+          for pattern in ("*/invocation.json", "*/axioms.json", "*/compile.log"):
+              paths.extend(sorted(root.glob(pattern)))
+          paths.append(root / "SHA256SUMS")
+
+          remaining = 65536
+          per_file = 16384
+
+          for path in paths:
+              if path.is_symlink() or not path.is_file():
+                  continue
+              try:
+                  size = path.stat().st_size
+                  digest = hashlib.sha256()
+                  with path.open("rb") as stream:
+                      for chunk in iter(lambda: stream.read(65536), b""):
+                          digest.update(chunk)
+
+                  shown = min(size, per_file, remaining)
+                  print(json.dumps({
+                      "file": str(path.relative_to(root)),
+                      "bytes": size,
+                      "sha256": digest.hexdigest(),
+                      "displayed_tail_bytes": shown,
+                      "complete_display": shown == size,
+                  }, sort_keys=True))
+
+                  if shown:
+                      with path.open("rb") as stream:
+                          stream.seek(size - shown)
+                          data = stream.read(shown)
+                      for line in data.decode("utf-8", errors="replace").splitlines():
+                          rendered = json.dumps(line, ensure_ascii=True)
+                          print("    " + rendered.replace("::", r"\u003a\u003a"))
+                      remaining -= shown
+              except OSError as error:
+                  print(json.dumps({
+                      "file": str(path.relative_to(root)),
+                      "display_error": str(error),
+                  }, sort_keys=True))
+          PY
+
+      - name: Upload helper-only evidence including failures
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+        with:
+          name: math-fleet-w02-color-cover-evidence-${{ github.sha }}-${{ github.run_attempt }}
+          path: helper-evidence/
+          if-no-files-found: error
+          retention-days: 30
+
+      - name: Fail unless every helper was kernel checked or documentation alone changed
+        if: always()
+        run: python3 -I control/research/math-fleet/workers/w02/color-cover-verifier/verify.py gate
