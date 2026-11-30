@@ -14,14 +14,6 @@
   },
   "events": [
     {
-      "at": "2026-11-30T10:02:03Z",
-      "op": "release_target",
-      "revision": 519,
-      "run_id": "w05-root-catalog-33b0382d-1c69-4d72-8db3-041ac0ef4e2d",
-      "target": "oeis-a066888.R1.H1",
-      "worker": "w05"
-    },
-    {
       "at": "2026-11-30T10:02:22Z",
       "op": "take",
       "revision": 520,
@@ -812,9 +804,17 @@
       "run_id": "w02-W22-recovery-20261130T1253Z",
       "target": null,
       "worker": "w02"
+    },
+    {
+      "at": "2026-11-30T13:05:28.184769Z",
+      "op": "acquire",
+      "revision": 619,
+      "run_id": "expiry-recovery-w04-de8bf247d3244729af544c0e8fa6051c",
+      "target": null,
+      "worker": "w04"
     }
   ],
-  "revision": 618,
+  "revision": 619,
   "schema_version": 1,
   "targets": {
     "Erdos1013.erdos_1013.parts.ii.R2.H1": {
@@ -1719,16 +1719,7 @@
     },
     "Green14.W_3_15.R1.H1.R1.H2.R1.H2.R1.H1": {
       "generation": 1,
-      "lease": {
-        "expires_at": "2026-11-30T11:24:48Z",
-        "heartbeat_at": "2026-11-30T09:54:48Z",
-        "run_id": "w04-manual-green15-b022b869-c1f5-48cf-bb69-ded0e607cb90",
-        "started_at": "2026-11-30T03:38:18.645393Z",
-        "target": "Green14.W_3_15.R1.H1.R1.H2.R1.H2.R1.H1",
-        "target_generation": 1,
-        "worker": "w04",
-        "worker_generation": 4
-      },
+      "lease": null,
       "publish_intent": null,
       "record": {
         "evidence": {
@@ -3944,7 +3935,7 @@
       }
     }
   },
-  "updated_at": "2026-11-30T13:05:11.629000Z",
+  "updated_at": "2026-11-30T13:05:28.184769Z",
   "upstream_repository": "tharunekam/open-math-agents",
   "workers": {
     "w01": {
@@ -3967,14 +3958,14 @@
       }
     },
     "w04": {
-      "generation": 4,
+      "generation": 5,
       "lease": {
-        "expires_at": "2026-11-30T11:24:48Z",
-        "heartbeat_at": "2026-11-30T09:54:48Z",
-        "run_id": "w04-manual-green15-b022b869-c1f5-48cf-bb69-ded0e607cb90",
-        "started_at": "2026-11-30T03:38:18.645393Z",
-        "target": "Green14.W_3_15.R1.H1.R1.H2.R1.H2.R1.H1",
-        "worker_generation": 4
+        "expires_at": "2026-11-30T14:35:28.184769Z",
+        "heartbeat_at": "2026-11-30T13:05:28.184769Z",
+        "run_id": "expiry-recovery-w04-de8bf247d3244729af544c0e8fa6051c",
+        "started_at": "2026-11-30T13:05:28.184769Z",
+        "target": null,
+        "worker_generation": 5
       }
     },
     "w05": {
