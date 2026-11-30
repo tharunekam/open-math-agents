@@ -1,0 +1,283 @@
+{
+  "binary_matrix_limits": {
+    "additional_A_column": 0,
+    "construction": "All A rows zero; B rows are projection shifted29, with bit0 added.",
+    "even_row_and_column_sums": true,
+    "projection_on_B": [
+      [
+        0,
+        0,
+        0,
+        1,
+        0,
+        1,
+        1,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        1,
+        0,
+        1,
+        0,
+        1
+      ],
+      [
+        0,
+        1,
+        0,
+        0,
+        0,
+        1,
+        1,
+        0
+      ],
+      [
+        0,
+        1,
+        0,
+        0,
+        0,
+        1,
+        0,
+        1
+      ],
+      [
+        0,
+        1,
+        1,
+        0,
+        0,
+        0,
+        0,
+        1
+      ],
+      [
+        0,
+        1,
+        1,
+        0,
+        0,
+        0,
+        1,
+        0
+      ],
+      [
+        0,
+        0,
+        1,
+        1,
+        0,
+        0,
+        0,
+        1
+      ],
+      [
+        0,
+        0,
+        1,
+        1,
+        0,
+        0,
+        1,
+        0
+      ]
+    ],
+    "scope": "Binary identities only; no integer path-count, cycle-partition or geometric realization claim.",
+    "witnesses": [
+      {
+        "H_basis_on_B": [
+          255,
+          170,
+          204,
+          240
+        ],
+        "I_acts_identically_on_H": true,
+        "all_29_full_fan_rows_in_W": true,
+        "column_identity_modulo_W": true,
+        "dimension_H": 4,
+        "rank_W": 32
+      },
+      {
+        "H_basis_on_B": [
+          170,
+          204,
+          240
+        ],
+        "I_acts_identically_on_H": true,
+        "all_29_full_fan_rows_in_W": true,
+        "column_identity_modulo_W": true,
+        "dimension_H": 3,
+        "rank_W": 33
+      }
+    ],
+    "zero_diagonal": true
+  },
+  "claim": "Actual triple-color consistency plus the stated link inventory forces H self-orthogonal.",
+  "code_checks": {
+    "1": {
+      "codes": 99,
+      "weight_distributions": [
+        {
+          "codes": 70,
+          "weights": {
+            "0": 1,
+            "4": 1
+          }
+        },
+        {
+          "codes": 28,
+          "weights": {
+            "0": 1,
+            "6": 1
+          }
+        },
+        {
+          "codes": 1,
+          "weights": {
+            "0": 1,
+            "8": 1
+          }
+        }
+      ]
+    },
+    "2": {
+      "codes": 665,
+      "weight_distributions": [
+        {
+          "codes": 210,
+          "weights": {
+            "0": 1,
+            "4": 1,
+            "6": 2
+          }
+        },
+        {
+          "codes": 35,
+          "weights": {
+            "0": 1,
+            "4": 2,
+            "8": 1
+          }
+        },
+        {
+          "codes": 420,
+          "weights": {
+            "0": 1,
+            "4": 3
+          }
+        }
+      ]
+    },
+    "3": {
+      "codes": 345,
+      "weight_distributions": [
+        {
+          "codes": 105,
+          "weights": {
+            "0": 1,
+            "4": 6,
+            "8": 1
+          }
+        },
+        {
+          "codes": 240,
+          "weights": {
+            "0": 1,
+            "4": 7
+          }
+        }
+      ]
+    },
+    "4": {
+      "codes": 30,
+      "weight_distributions": [
+        {
+          "codes": 30,
+          "weights": {
+            "0": 1,
+            "4": 14,
+            "8": 1
+          }
+        }
+      ]
+    },
+    "two_bit_patterns": {
+      "0,4,4": 35,
+      "2,2,2": 420,
+      "2,2,4": 210
+    }
+  },
+  "graph_checks": {
+    "explicit_abstract_families": {
+      "abstract_closed_torus": {
+        "boundary_cycles": 0,
+        "boundary_pairs": 0,
+        "cycle_components": 7,
+        "faces": 14,
+        "path_components": 0,
+        "vertices": 7
+      },
+      "two_wheels_common_center": {
+        "boundary_cycles": 2,
+        "boundary_pairs": 12,
+        "cycle_components": 2,
+        "faces": 12,
+        "path_components": 12,
+        "vertices": 13
+      },
+      "two_wheels_common_rim_vertex": {
+        "boundary_cycles": 2,
+        "boundary_pairs": 12,
+        "cycle_components": 2,
+        "faces": 12,
+        "path_components": 12,
+        "vertices": 13
+      },
+      "wheel_10": {
+        "boundary_cycles": 1,
+        "boundary_pairs": 10,
+        "cycle_components": 1,
+        "faces": 10,
+        "path_components": 10,
+        "vertices": 11
+      },
+      "wheel_12": {
+        "boundary_cycles": 1,
+        "boundary_pairs": 12,
+        "cycle_components": 1,
+        "faces": 12,
+        "path_components": 12,
+        "vertices": 13
+      },
+      "wheel_36": {
+        "boundary_cycles": 1,
+        "boundary_pairs": 36,
+        "cycle_components": 1,
+        "faces": 36,
+        "path_components": 36,
+        "vertices": 37
+      },
+      "wheel_6": {
+        "boundary_cycles": 1,
+        "boundary_pairs": 6,
+        "cycle_components": 1,
+        "faces": 6,
+        "path_components": 6,
+        "vertices": 7
+      }
+    },
+    "five_vertex_hypergraphs_examined": 1024,
+    "five_vertex_hypergraphs_meeting_link_hypothesis": 51,
+    "scope": "Local column lemma only; these are not full GP37 triple colorings."
+  },
+  "not_claimed": [
+    "GP37 realization",
+    "complete triangle coloring with the prescribed inventories",
+    "Erdos827 H3 solved",
+    "Lean kernel acceptance"
+  ],
+  "status": "PASS_EXACT_FINITE_SANITY_CHECKS"
+}

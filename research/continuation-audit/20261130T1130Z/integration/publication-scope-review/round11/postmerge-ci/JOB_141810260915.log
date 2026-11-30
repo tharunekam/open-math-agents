@@ -1,0 +1,1764 @@
+﻿2026-11-30T11:16:07.9037398Z Current runner version: '2.338.2'
+2026-11-30T11:16:07.9074127Z ##[group]Runner Image Provisioner
+2026-11-30T11:16:07.9075586Z Hosted Compute Agent
+2026-11-30T11:16:07.9076656Z Version: 20261111.635
+2026-11-30T11:16:07.9077698Z Commit: b8a594ea514ff44cadb5342986c68b1eac6e22ed
+2026-11-30T11:16:07.9079072Z Build Date: 2026-11-11T01:49:01Z
+2026-11-30T11:16:07.9080214Z Worker ID: {5f7539e3-0011-4ae5-af09-49379045e6ab}
+2026-11-30T11:16:07.9081580Z Region: eastus
+2026-11-30T11:16:07.9082636Z Cloud: Azure
+2026-11-30T11:16:07.9083933Z ##[endgroup]
+2026-11-30T11:16:07.9086574Z ##[group]Operating System
+2026-11-30T11:16:07.9087761Z Ubuntu
+2026-11-30T11:16:07.9088691Z 26.04.1
+2026-11-30T11:16:07.9089710Z LTS
+2026-11-30T11:16:07.9090654Z ##[endgroup]
+2026-11-30T11:16:07.9091616Z ##[group]Runner Image
+2026-11-30T11:16:07.9092855Z Image: ubuntu-26.04
+2026-11-30T11:16:07.9094115Z Version: 20261122.9.1
+2026-11-30T11:16:07.9096395Z Included Software: https://github.com/actions/runner-images/blob/ubuntu26/20261122.9/images/ubuntu/Ubuntu2604-Readme.md
+2026-11-30T11:16:07.9099256Z Image Release: https://github.com/actions/runner-images/releases/tag/ubuntu26%2F20261122.9
+2026-11-30T11:16:07.9101154Z ##[endgroup]
+2026-11-30T11:16:07.9103293Z ##[group]GITHUB_TOKEN Permissions
+2026-11-30T11:16:07.9106498Z Contents: read
+2026-11-30T11:16:07.9107611Z Metadata: read
+2026-11-30T11:16:07.9108574Z ##[endgroup]
+2026-11-30T11:16:07.9111911Z Secret source: Actions
+2026-11-30T11:16:07.9113747Z Cache mode: write
+2026-11-30T11:16:07.9115529Z Prepare workflow directory
+2026-11-30T11:16:07.9598585Z Prepare all required actions
+2026-11-30T11:16:07.9646938Z Getting action download info
+2026-11-30T11:16:08.1543291Z Download action repository 'actions/checkout@v4' (SHA:11d5960a326750d5838078e36cf38b85af677262)
+2026-11-30T11:16:08.2545256Z Download action repository 'actions/setup-node@v4' (SHA:49933ea5288caeca8642d1e84afbd3f7d6820020)
+2026-11-30T11:16:08.4367838Z Complete job name: test
+2026-11-30T11:16:08.5298528Z ##[group]Run actions/checkout@v4
+2026-11-30T11:16:08.5299438Z with:
+2026-11-30T11:16:08.5299929Z   repository: tharunekam/open-math-agents
+2026-11-30T11:16:08.5303764Z   token: ***
+2026-11-30T11:16:08.5304234Z   ssh-strict: true
+2026-11-30T11:16:08.5304694Z   ssh-user: git
+2026-11-30T11:16:08.5305159Z   persist-credentials: true
+2026-11-30T11:16:08.5305676Z   clean: true
+2026-11-30T11:16:08.5306144Z   sparse-checkout-cone-mode: true
+2026-11-30T11:16:08.5306698Z   fetch-depth: 1
+2026-11-30T11:16:08.5307158Z   fetch-tags: false
+2026-11-30T11:16:08.5307623Z   show-progress: true
+2026-11-30T11:16:08.5308087Z   lfs: false
+2026-11-30T11:16:08.5308514Z   submodules: false
+2026-11-30T11:16:08.5308986Z   set-safe-directory: true
+2026-11-30T11:16:08.5309510Z   allow-unsafe-pr-checkout: false
+2026-11-30T11:16:08.5310304Z ##[endgroup]
+2026-11-30T11:16:08.7855408Z Syncing repository: tharunekam/open-math-agents
+2026-11-30T11:16:08.7857441Z ##[group]Getting Git version info
+2026-11-30T11:16:08.7858454Z Working directory is '/home/runner/work/open-math-agents/open-math-agents'
+2026-11-30T11:16:08.7859752Z [command]/usr/bin/git version
+2026-11-30T11:16:08.7869425Z git version 2.56.1
+2026-11-30T11:16:08.7890507Z ##[endgroup]
+2026-11-30T11:16:08.7904683Z Temporarily overriding HOME='/home/runner/work/_temp/f60cb933-b4f1-462e-bf05-477a40d5b969' before making global git config changes
+2026-11-30T11:16:08.7909550Z Adding repository directory to the temporary git global config as a safe directory
+2026-11-30T11:16:08.7910912Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/open-math-agents/open-math-agents
+2026-11-30T11:16:08.7974381Z Deleting the contents of '/home/runner/work/open-math-agents/open-math-agents'
+2026-11-30T11:16:08.7977357Z ##[group]Initializing the repository
+2026-11-30T11:16:08.7981685Z [command]/usr/bin/git init /home/runner/work/open-math-agents/open-math-agents
+2026-11-30T11:16:08.8084448Z hint: Using 'master' as the name for the initial branch. This default branch name
+2026-11-30T11:16:08.8085834Z hint: will change to "main" in Git 3.0. To configure the initial branch name
+2026-11-30T11:16:08.8087210Z hint: to use in all of your new repositories, which will suppress this warning,
+2026-11-30T11:16:08.8088469Z hint: call:
+2026-11-30T11:16:08.8088948Z hint:
+2026-11-30T11:16:08.8089555Z hint: 	git config --global init.defaultBranch <name>
+2026-11-30T11:16:08.8090359Z hint:
+2026-11-30T11:16:08.8091245Z hint: Names commonly chosen instead of 'master' are 'main', 'trunk' and
+2026-11-30T11:16:08.8092282Z hint: 'development'. The just-created branch can be renamed via this command:
+2026-11-30T11:16:08.8093363Z hint:
+2026-11-30T11:16:08.8094164Z hint: 	git branch -m <name>
+2026-11-30T11:16:08.8094870Z hint:
+2026-11-30T11:16:08.8096193Z hint: Disable this message with "git config set advice.defaultBranchName false"
+2026-11-30T11:16:08.8098375Z Initialized empty Git repository in /home/runner/work/open-math-agents/open-math-agents/.git/
+2026-11-30T11:16:08.8109418Z [command]/usr/bin/git remote add origin https://github.com/tharunekam/open-math-agents
+2026-11-30T11:16:08.8158364Z ##[endgroup]
+2026-11-30T11:16:08.8159240Z ##[group]Disabling automatic garbage collection
+2026-11-30T11:16:08.8161830Z [command]/usr/bin/git config --local gc.auto 0
+2026-11-30T11:16:08.8191208Z ##[endgroup]
+2026-11-30T11:16:08.8192024Z ##[group]Setting up auth
+2026-11-30T11:16:08.8197662Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-11-30T11:16:08.8227604Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-11-30T11:16:08.8645935Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-11-30T11:16:08.8678716Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-11-30T11:16:08.8958235Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-11-30T11:16:08.8995259Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-11-30T11:16:08.9277446Z [command]/usr/bin/git config --local http.https://github.com/.extraheader AUTHORIZATION: basic ***
+2026-11-30T11:16:08.9317914Z ##[endgroup]
+2026-11-30T11:16:08.9319581Z ##[group]Fetching the repository
+2026-11-30T11:16:08.9330061Z [command]/usr/bin/git -c protocol.version=2 fetch --no-tags --prune --no-recurse-submodules --depth=1 origin +cf2c0f4d6dd3b92818d39e18fb116f3f87254884:refs/remotes/origin/main
+2026-11-30T11:16:25.4854811Z From https://github.com/tharunekam/open-math-agents
+2026-11-30T11:16:25.4855859Z  * [new ref]           cf2c0f4d6dd3b92818d39e18fb116f3f87254884 -> origin/main
+2026-11-30T11:16:25.4860745Z ##[endgroup]
+2026-11-30T11:16:25.4861918Z ##[group]Determining the checkout info
+2026-11-30T11:16:25.4863935Z ##[endgroup]
+2026-11-30T11:16:25.4869775Z [command]/usr/bin/git sparse-checkout disable
+2026-11-30T11:16:25.4925100Z [command]/usr/bin/git config --local --unset-all extensions.worktreeConfig
+2026-11-30T11:16:25.4953412Z ##[group]Checking out the ref
+2026-11-30T11:16:25.4959006Z [command]/usr/bin/git checkout --progress --force -B main refs/remotes/origin/main
+2026-11-30T11:16:26.6411637Z Updating files:   4% (2710/63336)
+2026-11-30T11:16:26.7240618Z Updating files:   5% (3167/63336)
+2026-11-30T11:16:26.7901898Z Updating files:   6% (3801/63336)
+2026-11-30T11:16:27.1096919Z Updating files:   7% (4434/63336)
+2026-11-30T11:16:27.1918959Z Updating files:   8% (5067/63336)
+2026-11-30T11:16:27.3428835Z Updating files:   9% (5701/63336)
+2026-11-30T11:16:27.5311922Z Updating files:  10% (6334/63336)
+2026-11-30T11:16:27.5632113Z Updating files:  10% (6825/63336)
+2026-11-30T11:16:27.5908365Z Updating files:  11% (6967/63336)
+2026-11-30T11:16:27.8492530Z Updating files:  12% (7601/63336)
+2026-11-30T11:16:28.1121318Z Updating files:  13% (8234/63336)
+2026-11-30T11:16:28.3050355Z Updating files:  14% (8868/63336)
+2026-11-30T11:16:28.5320892Z Updating files:  15% (9501/63336)
+2026-11-30T11:16:28.7127858Z Updating files:  15% (9806/63336)
+2026-11-30T11:16:28.9541291Z Updating files:  16% (10134/63336)
+2026-11-30T11:16:29.2537693Z Updating files:  17% (10768/63336)
+2026-11-30T11:16:29.4591511Z Updating files:  18% (11401/63336)
+2026-11-30T11:16:29.5306648Z Updating files:  19% (12034/63336)
+2026-11-30T11:16:29.6115062Z Updating files:  19% (12342/63336)
+2026-11-30T11:16:29.6684306Z Updating files:  20% (12668/63336)
+2026-11-30T11:16:29.7235894Z Updating files:  21% (13301/63336)
+2026-11-30T11:16:29.7816140Z Updating files:  22% (13934/63336)
+2026-11-30T11:16:29.8413674Z Updating files:  23% (14568/63336)
+2026-11-30T11:16:29.9465800Z Updating files:  24% (15201/63336)
+2026-11-30T11:16:30.0192501Z Updating files:  25% (15834/63336)
+2026-11-30T11:16:30.0952950Z Updating files:  26% (16468/63336)
+2026-11-30T11:16:30.1614580Z Updating files:  27% (17101/63336)
+2026-11-30T11:16:30.2198648Z Updating files:  28% (17735/63336)
+2026-11-30T11:16:30.2888936Z Updating files:  29% (18368/63336)
+2026-11-30T11:16:30.3649381Z Updating files:  30% (19001/63336)
+2026-11-30T11:16:30.4697959Z Updating files:  31% (19635/63336)
+2026-11-30T11:16:30.5305844Z Updating files:  32% (20268/63336)
+2026-11-30T11:16:30.5721797Z Updating files:  32% (20562/63336)
+2026-11-30T11:16:30.6589297Z Updating files:  33% (20901/63336)
+2026-11-30T11:16:30.7183931Z Updating files:  34% (21535/63336)
+2026-11-30T11:16:30.7941868Z Updating files:  35% (22168/63336)
+2026-11-30T11:16:30.8530734Z Updating files:  36% (22801/63336)
+2026-11-30T11:16:30.9187439Z Updating files:  37% (23435/63336)
+2026-11-30T11:16:31.1531037Z Updating files:  38% (24068/63336)
+2026-11-30T11:16:31.2262914Z Updating files:  39% (24702/63336)
+2026-11-30T11:16:31.3208658Z Updating files:  40% (25335/63336)
+2026-11-30T11:16:31.4134252Z Updating files:  41% (25968/63336)
+2026-11-30T11:16:31.5307474Z Updating files:  42% (26602/63336)
+2026-11-30T11:16:31.5734463Z Updating files:  42% (26911/63336)
+2026-11-30T11:16:31.6234565Z Updating files:  43% (27235/63336)
+2026-11-30T11:16:31.6667547Z Updating files:  44% (27868/63336)
+2026-11-30T11:16:31.7854476Z Updating files:  45% (28502/63336)
+2026-11-30T11:16:31.9037890Z Updating files:  46% (29135/63336)
+2026-11-30T11:16:32.0006800Z Updating files:  47% (29768/63336)
+2026-11-30T11:16:32.0694392Z Updating files:  48% (30402/63336)
+2026-11-30T11:16:32.1168285Z Updating files:  49% (31035/63336)
+2026-11-30T11:16:32.1762147Z Updating files:  50% (31668/63336)
+2026-11-30T11:16:32.2378636Z Updating files:  51% (32302/63336)
+2026-11-30T11:16:32.2911172Z Updating files:  52% (32935/63336)
+2026-11-30T11:16:32.3541527Z Updating files:  53% (33569/63336)
+2026-11-30T11:16:32.3998075Z Updating files:  54% (34202/63336)
+2026-11-30T11:16:32.4385018Z Updating files:  55% (34835/63336)
+2026-11-30T11:16:32.5048914Z Updating files:  56% (35469/63336)
+2026-11-30T11:16:32.5304887Z Updating files:  57% (36102/63336)
+2026-11-30T11:16:32.5711745Z Updating files:  57% (36368/63336)
+2026-11-30T11:16:32.6308627Z Updating files:  58% (36735/63336)
+2026-11-30T11:16:32.7053857Z Updating files:  59% (37369/63336)
+2026-11-30T11:16:32.7686435Z Updating files:  60% (38002/63336)
+2026-11-30T11:16:32.8176505Z Updating files:  61% (38635/63336)
+2026-11-30T11:16:32.8976783Z Updating files:  62% (39269/63336)
+2026-11-30T11:16:32.9307573Z Updating files:  63% (39902/63336)
+2026-11-30T11:16:32.9625812Z Updating files:  64% (40536/63336)
+2026-11-30T11:16:32.9916345Z Updating files:  65% (41169/63336)
+2026-11-30T11:16:33.0221308Z Updating files:  66% (41802/63336)
+2026-11-30T11:16:33.0518647Z Updating files:  67% (42436/63336)
+2026-11-30T11:16:33.0821148Z Updating files:  68% (43069/63336)
+2026-11-30T11:16:33.1133287Z Updating files:  69% (43702/63336)
+2026-11-30T11:16:33.1469395Z Updating files:  70% (44336/63336)
+2026-11-30T11:16:33.1783413Z Updating files:  71% (44969/63336)
+2026-11-30T11:16:33.2074250Z Updating files:  72% (45602/63336)
+2026-11-30T11:16:33.2370936Z Updating files:  73% (46236/63336)
+2026-11-30T11:16:33.2672507Z Updating files:  74% (46869/63336)
+2026-11-30T11:16:33.2971014Z Updating files:  75% (47502/63336)
+2026-11-30T11:16:33.3276583Z Updating files:  76% (48136/63336)
+2026-11-30T11:16:33.3586429Z Updating files:  77% (48769/63336)
+2026-11-30T11:16:33.3925841Z Updating files:  78% (49403/63336)
+2026-11-30T11:16:33.4228553Z Updating files:  79% (50036/63336)
+2026-11-30T11:16:33.4540844Z Updating files:  80% (50669/63336)
+2026-11-30T11:16:33.4862560Z Updating files:  81% (51303/63336)
+2026-11-30T11:16:33.5186860Z Updating files:  82% (51936/63336)
+2026-11-30T11:16:33.5307267Z Updating files:  83% (52569/63336)
+2026-11-30T11:16:33.5500865Z Updating files:  83% (52802/63336)
+2026-11-30T11:16:33.5811737Z Updating files:  84% (53203/63336)
+2026-11-30T11:16:33.6127421Z Updating files:  85% (53836/63336)
+2026-11-30T11:16:33.6447466Z Updating files:  86% (54469/63336)
+2026-11-30T11:16:33.6773352Z Updating files:  87% (55103/63336)
+2026-11-30T11:16:33.7098862Z Updating files:  88% (55736/63336)
+2026-11-30T11:16:33.7420777Z Updating files:  89% (56370/63336)
+2026-11-30T11:16:33.7730424Z Updating files:  90% (57003/63336)
+2026-11-30T11:16:33.8048161Z Updating files:  91% (57636/63336)
+2026-11-30T11:16:33.8405524Z Updating files:  92% (58270/63336)
+2026-11-30T11:16:33.8725766Z Updating files:  93% (58903/63336)
+2026-11-30T11:16:33.9060213Z Updating files:  94% (59536/63336)
+2026-11-30T11:16:33.9368623Z Updating files:  95% (60170/63336)
+2026-11-30T11:16:33.9681258Z Updating files:  96% (60803/63336)
+2026-11-30T11:16:33.9996309Z Updating files:  97% (61436/63336)
+2026-11-30T11:16:34.0305049Z Updating files:  98% (62070/63336)
+2026-11-30T11:16:34.0675582Z Updating files:  99% (62703/63336)
+2026-11-30T11:16:34.0676219Z Updating files: 100% (63336/63336)
+2026-11-30T11:16:34.0676729Z Updating files: 100% (63336/63336), done.
+2026-11-30T11:16:34.1187926Z Switched to a new branch 'main'
+2026-11-30T11:16:34.1194201Z branch 'main' set up to track 'origin/main'.
+2026-11-30T11:16:34.1332366Z ##[endgroup]
+2026-11-30T11:16:34.1386875Z [command]/usr/bin/git log -1 --format=%H
+2026-11-30T11:16:34.1419723Z cf2c0f4d6dd3b92818d39e18fb116f3f87254884
+2026-11-30T11:16:34.1717379Z ##[group]Run actions/setup-node@v4
+2026-11-30T11:16:34.1717661Z with:
+2026-11-30T11:16:34.1717854Z   node-version: 22
+2026-11-30T11:16:34.1718059Z   cache: npm
+2026-11-30T11:16:34.1718255Z   always-auth: false
+2026-11-30T11:16:34.1718471Z   check-latest: false
+2026-11-30T11:16:34.1720890Z   token: ***
+2026-11-30T11:16:34.1721094Z ##[endgroup]
+2026-11-30T11:16:34.3165302Z Found in cache @ /opt/hostedtoolcache/node/22.23.5/x64
+2026-11-30T11:16:34.3169461Z (node:2420) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+2026-11-30T11:16:34.3170297Z (Use `node --trace-deprecation ...` to show where the warning was created)
+2026-11-30T11:16:34.3172305Z ##[group]Environment details
+2026-11-30T11:16:34.7331503Z node: v22.23.5
+2026-11-30T11:16:34.7332056Z npm: 10.9.9
+2026-11-30T11:16:34.7332543Z yarn: 1.22.22
+2026-11-30T11:16:34.7334235Z ##[endgroup]
+2026-11-30T11:16:34.7354379Z [command]/opt/hostedtoolcache/node/22.23.5/x64/bin/npm config get cache
+2026-11-30T11:16:34.8469683Z /home/runner/.npm
+2026-11-30T11:16:34.9411760Z Cache hit for: node-cache-Linux-x64-npm-5209095685384eadecba82c2e4d1a398746c766769d72fd5f67be27e1c1b13cf
+2026-11-30T11:16:34.9561948Z (node:2420) [DEP0169] DeprecationWarning: `url.parse()` behavior is not standardized and prone to errors that have security implications. Use the WHATWG URL API instead. CVEs are not issued for `url.parse()` vulnerabilities.
+2026-11-30T11:16:35.9860811Z Received 184549376 of 246320862 (74.9%), 176.0 MBs/sec
+2026-11-30T11:16:36.2602654Z Received 246320862 of 246320862 (100.0%), 184.2 MBs/sec
+2026-11-30T11:16:36.2604581Z Cache Size: ~235 MB (246320862 B)
+2026-11-30T11:16:36.2680829Z [command]/usr/bin/tar -xf /home/runner/work/_temp/aa727e1e-a73a-42b8-8afb-5af3cc4c29d2/cache.tzst -P -C /home/runner/work/open-math-agents/open-math-agents --use-compress-program unzstd
+2026-11-30T11:16:36.6395802Z Cache restored successfully
+2026-11-30T11:16:36.6502666Z Cache restored from key: node-cache-Linux-x64-npm-5209095685384eadecba82c2e4d1a398746c766769d72fd5f67be27e1c1b13cf
+2026-11-30T11:16:36.7063049Z ##[group]Run npm ci
+2026-11-30T11:16:36.7063340Z [36;1mnpm ci[0m
+2026-11-30T11:16:36.7107616Z shell: /usr/bin/bash -e {0}
+2026-11-30T11:16:36.7107896Z ##[endgroup]
+2026-11-30T11:16:47.8666765Z 
+2026-11-30T11:16:47.8676316Z added 208 packages, and audited 209 packages in 11s
+2026-11-30T11:16:47.8676820Z 
+2026-11-30T11:16:47.8677105Z 38 packages are looking for funding
+2026-11-30T11:16:47.8677605Z   run `npm fund` for details
+2026-11-30T11:16:47.8744111Z 
+2026-11-30T11:16:47.8754267Z 6 vulnerabilities (1 low, 5 moderate)
+2026-11-30T11:16:47.8793848Z 
+2026-11-30T11:16:47.8804681Z To address all issues (including breaking changes), run:
+2026-11-30T11:16:47.8810572Z   npm audit fix --force
+2026-11-30T11:16:47.8811009Z 
+2026-11-30T11:16:47.8811294Z Run `npm audit` for details.
+2026-11-30T11:16:47.9968618Z ##[group]Run python3 -I tests/test_group_commits.py && python3 -I tests/test_group_receipt.py && python3 -I tests/test_publication_guard.py
+2026-11-30T11:16:47.9969641Z [36;1mpython3 -I tests/test_group_commits.py && python3 -I tests/test_group_receipt.py && python3 -I tests/test_publication_guard.py[0m
+2026-11-30T11:16:48.0003910Z shell: /usr/bin/bash -e {0}
+2026-11-30T11:16:48.0004191Z ##[endgroup]
+2026-11-30T11:17:00.6325279Z .......
+2026-11-30T11:17:00.6326136Z ----------------------------------------------------------------------
+2026-11-30T11:17:00.6326836Z Ran 7 tests in 12.569s
+2026-11-30T11:17:00.6327092Z 
+2026-11-30T11:17:00.6327257Z OK
+2026-11-30T11:17:02.8614239Z ...
+2026-11-30T11:17:02.8614948Z ----------------------------------------------------------------------
+2026-11-30T11:17:02.8615563Z Ran 3 tests in 2.165s
+2026-11-30T11:17:02.8615802Z 
+2026-11-30T11:17:02.8615942Z OK
+2026-11-30T11:17:02.9725418Z ...
+2026-11-30T11:17:02.9726170Z ----------------------------------------------------------------------
+2026-11-30T11:17:02.9726609Z Ran 3 tests in 0.024s
+2026-11-30T11:17:02.9726769Z 
+2026-11-30T11:17:02.9726857Z OK
+2026-11-30T11:17:02.9886404Z ##[group]Run python3 -I tests/test_lint.py
+2026-11-30T11:17:02.9886788Z [36;1mpython3 -I tests/test_lint.py[0m
+2026-11-30T11:17:02.9918991Z shell: /usr/bin/bash -e {0}
+2026-11-30T11:17:02.9919274Z ##[endgroup]
+2026-11-30T11:17:12.8075890Z PASS proof: valid 
+2026-11-30T11:17:12.8076366Z PASS proof: valid disproof 
+2026-11-30T11:17:12.8076910Z PASS proof: import after code 
+2026-11-30T11:17:12.8077455Z PASS proof: extra Mathlib import and set_option 
+2026-11-30T11:17:12.8078022Z PASS attack: sorry 
+2026-11-30T11:17:12.8078516Z PASS attack: axiom 
+2026-11-30T11:17:12.8079051Z PASS attack: reuse the sorried upstream theorem 
+2026-11-30T11:17:12.8079601Z PASS attack: native_decide 
+2026-11-30T11:17:12.8079997Z PASS attack: #eval 
+2026-11-30T11:17:12.8080386Z PASS attack: run_cmd 
+2026-11-30T11:17:12.8080754Z PASS attack: macro 
+2026-11-30T11:17:12.8081101Z PASS attack: elab_rules 
+2026-11-30T11:17:12.8081577Z PASS attack: implemented_by attribute 
+2026-11-30T11:17:12.8082160Z PASS attack: initialize 
+2026-11-30T11:17:12.8082680Z PASS attack: string literal 
+2026-11-30T11:17:12.8083256Z PASS attack: arbitrary set_option 
+2026-11-30T11:17:12.8083927Z PASS attack: weaker target 
+2026-11-30T11:17:12.8084621Z PASS proof: a look-alike name OMA.solution' is refused 
+2026-11-30T11:17:12.8085278Z PASS attack: second mention of OMA.solution 
+2026-11-30T11:17:12.8085838Z PASS proof: wrong first import 
+2026-11-30T11:17:12.8086334Z PASS attack: unterminated comment 
+2026-11-30T11:17:12.8086972Z PASS proof: banned words inside comments are ignored 
+2026-11-30T11:17:12.8087540Z PASS proof: unknown id 
+2026-11-30T11:17:12.8087942Z PASS path: subdirectory 
+2026-11-30T11:17:12.8088436Z PASS proof: problem without a statement 
+2026-11-30T11:17:12.8088926Z PASS statement: valid 
+2026-11-30T11:17:12.8089837Z PASS statement: sorry in a definition 
+2026-11-30T11:17:12.8090401Z PASS statement: placeholder statement 
+2026-11-30T11:17:12.8090975Z PASS statement: extra theorem 
+2026-11-30T11:17:12.8091479Z PASS statement: wrong namespace 
+2026-11-30T11:17:12.8091977Z PASS statement: non-Mathlib import 
+2026-11-30T11:17:12.8092567Z PASS statement: for a problem that already has one 
+2026-11-30T11:17:12.8093097Z PASS reduction: valid 
+2026-11-30T11:17:12.8093719Z PASS reduction: single hypothesis 
+2026-11-30T11:17:12.8094282Z PASS reduction: hypothesis restates the target 
+2026-11-30T11:17:12.8094849Z PASS reduction: duplicate hypotheses 
+2026-11-30T11:17:12.8095372Z PASS reduction: extra definition 
+2026-11-30T11:17:12.8095878Z PASS reduction: wrong order in main 
+2026-11-30T11:17:12.8096412Z PASS step: before its reduction is merged 
+2026-11-30T11:17:12.8097005Z PASS step: valid once the reduction is merged 
+2026-11-30T11:17:12.8097620Z PASS step: disproof disabled during rollout 
+2026-11-30T11:17:12.8098174Z PASS step: exact disproof 
+2026-11-30T11:17:12.8098719Z PASS step: disproof of wrong hypothesis 
+2026-11-30T11:17:12.8099305Z PASS step: both proof and disproof 
+2026-11-30T11:17:12.8099906Z PASS step: hypothesis that does not exist 
+2026-11-30T11:17:12.8100505Z PASS step: proves the wrong hypothesis 
+2026-11-30T11:17:12.8101087Z PASS reduction of a step (nested) 
+2026-11-30T11:17:12.8101643Z PASS proof of a statement merged here 
+2026-11-30T11:17:12.8102263Z PASS refutation of a statement merged here 
+2026-11-30T11:17:12.8104073Z PASS Erdős 142: value answer refused (formula is free in the statement) 
+2026-11-30T11:17:12.8132020Z PASS reduction: trivial hypothesis True 
+2026-11-30T11:17:12.8132739Z PASS reduction: trivial hypothesis False 
+2026-11-30T11:17:12.8133748Z PASS reduction: trivial hypothesis (1:ℕ) = 1 
+2026-11-30T11:17:12.8134619Z PASS reduction: trivial hypothesis ∀ n : ℕ, n = n 
+2026-11-30T11:17:12.8135564Z PASS reduction: trivial hypothesis ∀ k : ℕ, 3 ≤ k → True 
+2026-11-30T11:17:12.8136430Z PASS reduction: trivial hypothesis Eq x x 
+2026-11-30T11:17:12.8137304Z PASS reduction: trivial hypothesis ∀ n : ℕ, (n = n) 
+2026-11-30T11:17:12.8138259Z PASS reduction: trivial hypothesis x = x ∧ True 
+2026-11-30T11:17:12.8139453Z PASS reduction: trivial hypothesis ¬¬True 
+2026-11-30T11:17:12.8140293Z PASS reduction: trivial hypothesis 1 = 1 ∨ False 
+2026-11-30T11:17:12.8140955Z PASS reduction: trivial hypothesis id True 
+2026-11-30T11:17:12.8141691Z PASS reduction: trivial hypothesis (fun _ => True) 0 
+2026-11-30T11:17:12.8142448Z PASS reduction: trivial hypothesis ∃ n : ℕ, n = n 
+2026-11-30T11:17:12.8143200Z PASS reduction: trivial hypothesis P → P 
+2026-11-30T11:17:12.8144066Z PASS reduction: trivial hypothesis 2 + 2 = 4 
+2026-11-30T11:17:12.8144746Z PASS reduction: trivial hypothesis 1 = 2 
+2026-11-30T11:17:12.8145449Z PASS reduction: trivial hypothesis ¬ (1 = 2) 
+2026-11-30T11:17:12.8146099Z PASS reduction: trivial hypothesis Iff True True 
+2026-11-30T11:17:12.8146800Z PASS reduction: trivial hypothesis And True True 
+2026-11-30T11:17:12.8147559Z PASS reduction: not trivial ∀ n : ℕ, n ≤ n + 1 
+2026-11-30T11:17:12.8148371Z PASS reduction: not trivial ∀ n : ℕ, (n ≤ n + 1) → 0 < n + 1 
+2026-11-30T11:17:12.8149269Z PASS reduction: not trivial FalseLemma ∧ ∀ n : ℕ, 0 < n + 1 
+2026-11-30T11:17:12.8150172Z PASS reduction: not trivial ∀ n : ℕ, 0 < n + 1 ∧ ∀ m : ℕ, True 
+2026-11-30T11:17:12.8151210Z PASS reduction: not trivial (∀ n : ℕ, 0 < n + 1) ∧ (∀ n : ℕ, n < n + 1 → True) 
+2026-11-30T11:17:12.8151995Z PASS statement from the secondary catalog 
+2026-11-30T11:17:12.8152331Z 
+2026-11-30T11:17:12.8152490Z ALL PASSED
+2026-11-30T11:17:12.8256399Z ##[group]Run python3 -I tests/test_check.py
+2026-11-30T11:17:12.8256773Z [36;1mpython3 -I tests/test_check.py[0m
+2026-11-30T11:17:12.8288574Z shell: /usr/bin/bash -e {0}
+2026-11-30T11:17:12.8288835Z ##[endgroup]
+2026-11-30T11:17:18.4368635Z ...........
+2026-11-30T11:17:18.4369398Z ----------------------------------------------------------------------
+2026-11-30T11:17:18.4370245Z Ran 11 tests in 5.555s
+2026-11-30T11:17:18.4370429Z 
+2026-11-30T11:17:18.4370538Z OK
+2026-11-30T11:17:18.4516580Z ##[group]Run bash tests/test_merger_checkpoint.sh
+2026-11-30T11:17:18.4517000Z [36;1mbash tests/test_merger_checkpoint.sh[0m
+2026-11-30T11:17:18.4548246Z shell: /usr/bin/bash -e {0}
+2026-11-30T11:17:18.4548519Z ##[endgroup]
+2026-11-30T11:17:18.4935381Z fatal: couldn't find remote ref refs/heads/merger-state
+2026-11-30T11:17:18.5006700Z merger: no saved state
+2026-11-30T11:17:18.6057597Z merger: state saved (2 queued)
+2026-11-30T11:17:18.6348163Z merger: cannot fetch checkpoint, retrying in 5s
+2026-11-30T11:17:18.7132572Z merger: resumed the saved state of 2026-11-30T11:17:18Z: 2 queued, 1 given
+2026-11-30T11:17:18.7265476Z cp: cannot stat '/tmp/tmp.0DL1YEKeRC/next/queue.tsv': No such file or directory
+2026-11-30T11:17:18.7381211Z ls: cannot access '/tmp/tmp.0DL1YEKeRC/next/done': No such file or directory
+2026-11-30T11:17:18.8987874Z merger: resumed the saved state of 2026-11-30T11:17:18Z: 2 queued, 1 given
+2026-11-30T11:17:18.8999787Z Checkpoint failure, retry and legacy recovery tests passed.
+2026-11-30T11:17:19.0487052Z merger: state saved (1 queued)
+2026-11-30T11:17:19.1357012Z merger: resumed the saved state of 2026-11-30T11:17:19Z: 1 queued, 0 given
+2026-11-30T11:17:19.1371100Z Recovered a review that finished during checkpoint collection.
+2026-11-30T11:17:19.2771910Z merger: state saved (1 queued)
+2026-11-30T11:17:19.3945053Z merger: resumed the saved state of 2026-11-30T11:17:19Z: 1 queued, 0 given
+2026-11-30T11:17:19.5979676Z merger: state saved (1 queued)
+2026-11-30T11:17:19.7169881Z merger: resumed the saved state of 2026-11-30T11:17:19Z: 1 queued, 0 given
+2026-11-30T11:17:19.7403889Z ##[group]Run python3 -I tests/test_credit_retries.py
+2026-11-30T11:17:19.7404349Z [36;1mpython3 -I tests/test_credit_retries.py[0m
+2026-11-30T11:17:19.7436054Z shell: /usr/bin/bash -e {0}
+2026-11-30T11:17:19.7436315Z ##[endgroup]
+2026-11-30T11:17:20.5401493Z ........
+2026-11-30T11:17:20.5402222Z ----------------------------------------------------------------------
+2026-11-30T11:17:20.5402817Z Ran 8 tests in 0.721s
+2026-11-30T11:17:20.5403068Z 
+2026-11-30T11:17:20.5403198Z OK
+2026-11-30T11:17:20.5574390Z ##[group]Run bash tests/test_merger_pick.sh && bash tests/test_merger_order.sh && bash tests/test_merger_workers.sh && bash tests/test_batch_recovery.sh && bash tests/test_batch_lanes.sh
+2026-11-30T11:17:20.5575647Z [36;1mbash tests/test_merger_pick.sh && bash tests/test_merger_order.sh && bash tests/test_merger_workers.sh && bash tests/test_batch_recovery.sh && bash tests/test_batch_lanes.sh[0m
+2026-11-30T11:17:20.5607341Z shell: /usr/bin/bash -e {0}
+2026-11-30T11:17:20.5607603Z ##[endgroup]
+2026-11-30T11:17:20.6430574Z Passed merger queue selection, fallback and checkpoint checks.
+2026-11-30T11:17:20.9802591Z #7 run b7-example.3: 0s  Tphases=pr=0 end=0exit 0 skip: stale
+2026-11-30T11:17:21.0883029Z #7 run b7-restored.3: 0s  Tphases=pr=0 refs=0 decide=0 lint=0 end=0exit 0 REJECTED
+2026-11-30T11:17:21.0883987Z without a comment
+2026-11-30T11:17:21.1579147Z #7 run b7-retry.3: 0s  Tphases=pr=0 end=0exit 1 
+2026-11-30T11:17:21.2743632Z #7 run b7-retry.3: 0s  Tphases=pr=0 refs=0 decide=0 lint=0 end=0exit 0 REJECTED
+2026-11-30T11:17:21.2744447Z without a comment
+2026-11-30T11:17:21.6407777Z unknown
+2026-11-30T11:17:21.7409715Z same
+2026-11-30T11:17:22.6682462Z Verified ordering, observation, trial expiry, and recovery of an interrupted review.
+2026-11-30T11:17:22.7304426Z budget: core 13995, graphql 9000, queue 0, busy slots 2/12, verdicts in 10 min 0
+2026-11-30T11:17:22.7763256Z budget: core 999, graphql 999, queue 0, busy slots 2/12, verdicts in 10 min 0
+2026-11-30T11:17:22.8188070Z budget: core 13995, graphql 9000, queue 0, busy slots 2/12, verdicts in 10 min 0
+2026-11-30T11:17:22.8644497Z budget: core 650, graphql 9000, queue 0, busy slots 2/12, verdicts in 10 min 0
+2026-11-30T11:17:22.9105639Z budget: core 13995, graphql 9000, queue 0, busy slots 2/12, verdicts in 10 min 0
+2026-11-30T11:17:22.9509080Z budget: core 13347, graphql 9000, queue 0, busy slots 2/48, verdicts in 10 min 0
+2026-11-30T11:17:22.9903641Z budget: core 13347, graphql 9000, queue 0, busy slots 0/48, verdicts in 10 min 0
+2026-11-30T11:17:23.0305085Z budget: core 13347, graphql 9000, queue 0, busy slots unknown/48, verdicts in 10 min 0
+2026-11-30T11:17:23.0703122Z budget: core 13347, graphql 9000, queue 0, busy slots 31/48, verdicts in 10 min 0
+2026-11-30T11:17:23.1113875Z budget: core 13347, graphql 9000, queue 0, busy slots ?/48, verdicts in 10 min 0
+2026-11-30T11:17:23.1508543Z budget: core 13347, graphql 9000, queue 0, busy slots 2/48, verdicts in 10 min 0
+2026-11-30T11:17:23.1905760Z budget: core 13347, graphql 9000, queue 0, busy slots 32/48, verdicts in 10 min 0
+2026-11-30T11:17:23.2295165Z budget: core 13347, graphql 9000, queue 0, busy slots 32/48, verdicts in 10 min 0
+2026-11-30T11:17:23.2679083Z budget: core 13347, graphql 9000, queue 0, busy slots 32/48, verdicts in 10 min 0
+2026-11-30T11:17:23.3065212Z budget: core 13347, graphql 9000, queue 0, busy slots 32/48, verdicts in 10 min 0
+2026-11-30T11:17:23.3453336Z budget: core 650, graphql 9000, queue 0, busy slots 32/48, verdicts in 10 min 0
+2026-11-30T11:17:23.3924037Z budget: core 13995, graphql 9000, queue 0, busy slots 2/12, verdicts in 10 min 0
+2026-11-30T11:17:23.4067613Z merger: deferring checkout copy (3100 MiB free, 3172 MiB needed with reserve)
+2026-11-30T11:17:23.4179324Z merger: pausing new reviews (unknown MiB free), active reviews can finish
+2026-11-30T11:17:23.4331503Z merger: resuming new reviews (3172 MiB free)
+2026-11-30T11:17:23.4824063Z budget: core 14000, graphql 9000, queue 0, busy slots 2/12, verdicts in 10 min 0
+2026-11-30T11:17:23.5240944Z budget: core 14000, graphql 9000, queue 0, busy slots 2/12, verdicts in 10 min 0
+2026-11-30T11:17:23.5665287Z budget: core 13996, graphql 9000, queue 0, busy slots 2/12, verdicts in 10 min 0
+2026-11-30T11:17:23.6118643Z budget: core 13996, graphql 9000, queue 0, busy slots 2/12, verdicts in 10 min 0
+2026-11-30T11:17:23.6579616Z budget: core 13992, graphql 9000, queue 0, busy slots 2/12, verdicts in 10 min 0
+2026-11-30T11:17:23.7041253Z budget: core 13100, graphql 9000, queue 0, busy slots 2/12, verdicts in 10 min 0
+2026-11-30T11:17:23.7499131Z budget: core 13988, graphql 9000, queue 0, busy slots 2/12, verdicts in 10 min 0
+2026-11-30T11:17:23.7966360Z budget: core 13984, graphql 9000, queue 0, busy slots 2/12, verdicts in 10 min 0
+2026-11-30T11:17:23.8430488Z budget: core 999, graphql 999, queue 0, busy slots 2/12, verdicts in 10 min 0
+2026-11-30T11:17:23.8854827Z budget: core 13976, graphql 9000, queue 0, busy slots 2/12, verdicts in 10 min 0
+2026-11-30T11:17:23.9317094Z budget: core 13972, graphql 9000, queue 0, busy slots 2/12, verdicts in 10 min 0
+2026-11-30T11:17:23.9829000Z budget: core 13968, graphql 9000, queue 0, busy slots 2/12, verdicts in 10 min 0
+2026-11-30T11:17:24.0349060Z budget: core 5800, graphql 9000, queue 0, busy slots 31/40, verdicts in 10 min 0
+2026-11-30T11:17:24.0787920Z budget: core 5760, graphql 9000, queue 0, busy slots 31/40, verdicts in 10 min 0
+2026-11-30T11:17:24.1271623Z budget: core 5720, graphql 9000, queue 0, busy slots 32/40, verdicts in 10 min 0
+2026-11-30T11:17:24.1762074Z budget: core 5680, graphql 9000, queue 0, busy slots 31/40, verdicts in 10 min 0
+2026-11-30T11:17:24.2242556Z budget: core 5640, graphql 9000, queue 0, busy slots 24/40, verdicts in 10 min 0
+2026-11-30T11:17:24.2721194Z budget: core 5600, graphql 9000, queue 0, busy slots 23/40, verdicts in 10 min 0
+2026-11-30T11:17:24.3200698Z budget: core 5600, graphql 9000, queue 0, busy slots 31/40, verdicts in 10 min 0
+2026-11-30T11:17:24.3666011Z budget: core 5300, graphql 9000, queue 0, busy slots 31/40, verdicts in 10 min 0
+2026-11-30T11:17:24.4134931Z budget: core 5260, graphql 9000, queue 0, busy slots 30/40, verdicts in 10 min 0
+2026-11-30T11:17:24.4567916Z budget: core 5220, graphql 9000, queue 0, busy slots 30/40, verdicts in 10 min 0
+2026-11-30T11:17:24.5044957Z budget: core 5180, graphql 9000, queue 0, busy slots 32/40, verdicts in 10 min 0
+2026-11-30T11:17:24.5544407Z budget: core 5140, graphql 9000, queue 0, busy slots 30/40, verdicts in 10 min 0
+2026-11-30T11:17:24.5991600Z budget: core 5100, graphql 9000, queue 0, busy slots 30/40, verdicts in 10 min 0
+2026-11-30T11:17:24.6477928Z budget: core 5060, graphql 9000, queue 0, busy slots 32/40, verdicts in 10 min 0
+2026-11-30T11:17:24.6972900Z budget: core 5020, graphql 9000, queue 0, busy slots 30/40, verdicts in 10 min 0
+2026-11-30T11:17:24.7533985Z budget: core 5000, graphql 10000, queue 0, busy slots 2/12, verdicts in 10 min 0
+2026-11-30T11:17:24.7984485Z budget: core 4990, graphql 10000, queue 0, busy slots 2/12, verdicts in 10 min 0
+2026-11-30T11:17:24.8474691Z budget: core 4990, graphql 10000, queue 0, busy slots 2/12, verdicts in 10 min 0
+2026-11-30T11:17:24.8981732Z budget: core 4980, graphql 10000, queue 0, busy slots 2/12, verdicts in 10 min 0
+2026-11-30T11:17:24.9478236Z budget: core 4900, graphql 10000, queue 0, busy slots 2/12, verdicts in 10 min 0
+2026-11-30T11:17:24.9914221Z budget: core 4890, graphql 9999, queue 0, busy slots 2/12, verdicts in 10 min 0
+2026-11-30T11:17:25.0338439Z budget: core 4880, graphql 9999, queue 0, busy slots 2/12, verdicts in 10 min 0
+2026-11-30T11:17:25.0761994Z budget: core 4870, graphql 10000, queue 0, busy slots 2/12, verdicts in 10 min 0
+2026-11-30T11:17:25.1152258Z budget: core 4860, graphql 10000, queue 0, busy slots 2/12, verdicts in 10 min 0
+2026-11-30T11:17:25.1540888Z budget: core 4850, graphql 10000, queue 0, busy slots 2/12, verdicts in 10 min 0
+2026-11-30T11:17:25.1965969Z budget: core 4840, graphql 10000, queue 0, busy slots 2/12, verdicts in 10 min 0
+2026-11-30T11:17:25.2464314Z budget: core 13995, graphql 9000, queue 0, busy slots 2/12, verdicts in 10 min 0
+2026-11-30T11:17:25.2705572Z merger: checkout refresh failed in slot 1, will retry
+2026-11-30T11:17:25.5262247Z merger: pausing new reviews (3071 MiB free), active reviews can finish
+2026-11-30T11:17:25.5341148Z merger: resuming new reviews (5000 MiB free)
+2026-11-30T11:17:25.6606088Z mkdir: Not a directory
+2026-11-30T11:17:25.7431472Z Timed worker capacity, disk limit, budget pause, expiry, and checkout retry passed.
+2026-11-30T11:17:25.7724008Z merger: deferring checkout copy (3172 MiB free, 3272 MiB needed with reserve)
+2026-11-30T11:17:25.8869092Z merger: checkout refresh failed in slot 2, will retry
+2026-11-30T11:17:26.1998133Z merger: sparse checkout failed for slot 1, refreshing the full copy
+2026-11-30T11:17:27.2322732Z ....
+2026-11-30T11:17:27.2323368Z ----------------------------------------------------------------------
+2026-11-30T11:17:27.2324175Z Ran 4 tests in 0.590s
+2026-11-30T11:17:27.2324403Z 
+2026-11-30T11:17:27.2324533Z OK
+2026-11-30T11:17:27.3147911Z ...
+2026-11-30T11:17:27.3148626Z ----------------------------------------------------------------------
+2026-11-30T11:17:27.3149233Z Ran 3 tests in 0.000s
+2026-11-30T11:17:27.3149471Z 
+2026-11-30T11:17:27.3149613Z OK
+2026-11-30T11:17:27.9012484Z .
+2026-11-30T11:17:27.9012961Z ----------------------------------------------------------------------
+2026-11-30T11:17:27.9013420Z Ran 1 test in 0.530s
+2026-11-30T11:17:27.9013791Z 
+2026-11-30T11:17:27.9013893Z OK
+2026-11-30T11:17:27.9678078Z bcensus: run 42
+2026-11-30T11:17:28.0325010Z census: 3 heads answered by the batch checker, 0 rejected by check-proof, 0 recent verdicts
+2026-11-30T11:17:28.0549441Z bcensus: run 42
+2026-11-30T11:17:28.1151566Z fatal: '/tmp/tmp.VpvOhbKnth/remotes/fixture/repo.git' does not appear to be a git repository
+2026-11-30T11:17:28.1153893Z fatal: Could not read from remote repository.
+2026-11-30T11:17:28.1154419Z 
+2026-11-30T11:17:28.1154786Z Please make sure you have the correct access rights
+2026-11-30T11:17:28.1155399Z and the repository exists.
+2026-11-30T11:17:28.1361281Z census: 3 heads answered by the batch checker, 0 rejected by check-proof, 0 recent verdicts
+2026-11-30T11:17:28.1564344Z bcensus: run 42
+2026-11-30T11:17:28.2322787Z census: 3 heads answered by the batch checker, 0 rejected by check-proof, 0 recent verdicts
+2026-11-30T11:17:28.3364219Z 11:17:28 #1 0000000000: rejected fixture rejection
+2026-11-30T11:17:28.3556958Z Only the lost decision was checked again, and the new receipt drained it.
+2026-11-30T11:17:28.4342827Z 11:17:28 batch: refreshed exact merger receipts from 6ac887c611f96c8994bc65b6a7d9fbc453691ba7
+2026-11-30T11:17:28.5514421Z batch: left 1 verified merge refs to their owning shards
+2026-11-30T11:17:28.7392895Z bcensus: run 42
+2026-11-30T11:17:28.8167866Z census: 3 heads answered by the batch checker, 0 rejected by check-proof, 0 recent verdicts
+2026-11-30T11:17:28.8366113Z batch: chose unchecked PR #12 while #11 waits for the merger
+2026-11-30T11:17:28.9349564Z bcensus: run 42
+2026-11-30T11:17:28.9962218Z fatal: '/tmp/tmp.VpvOhbKnth/remotes/fixture/repo.git' does not appear to be a git repository
+2026-11-30T11:17:28.9965062Z fatal: Could not read from remote repository.
+2026-11-30T11:17:28.9965440Z 
+2026-11-30T11:17:28.9965762Z Please make sure you have the correct access rights
+2026-11-30T11:17:28.9966165Z and the repository exists.
+2026-11-30T11:17:29.0174537Z census: 3 heads answered by the batch checker, 0 rejected by check-proof, 0 recent verdicts
+2026-11-30T11:17:29.0716192Z bcensus: run 42
+2026-11-30T11:17:29.1429112Z census: read merger checkpoint 1f0a61dec3b3d9fe053eba39a9c47d1696e82b1e through git
+2026-11-30T11:17:29.1633017Z census: 3 heads answered by the batch checker, 0 rejected by check-proof, 0 recent verdicts
+2026-11-30T11:17:29.2013797Z bcensus: run 42
+2026-11-30T11:17:29.2735833Z census: read merger checkpoint 1f0a61dec3b3d9fe053eba39a9c47d1696e82b1e through git
+2026-11-30T11:17:29.2946178Z census: 3 heads answered by the batch checker, 0 rejected by check-proof, 0 recent verdicts
+2026-11-30T11:17:29.3174459Z bcensus: run 42
+2026-11-30T11:17:29.4004240Z census: read merger checkpoint 1f0a61dec3b3d9fe053eba39a9c47d1696e82b1e through git
+2026-11-30T11:17:29.4211063Z census: 3 heads answered by the batch checker, 0 rejected by check-proof, 0 recent verdicts
+2026-11-30T11:17:29.4498313Z bcensus: run 42
+2026-11-30T11:17:29.5196073Z fatal: path 'queue.tsv' does not exist in '7a0289c3c8c8decc44c73498f775471fd7188c1a'
+2026-11-30T11:17:29.5401581Z census: 3 heads answered by the batch checker, 0 rejected by check-proof, 0 recent verdicts
+2026-11-30T11:17:29.5690375Z bcensus: run 42
+2026-11-30T11:17:29.6384932Z census: read merger checkpoint 9257607f8c8f69e1ff5a7c81fc6d6c7ae75c8888 through git
+2026-11-30T11:17:29.6587762Z census: 3 heads answered by the batch checker, 0 rejected by check-proof, 0 recent verdicts
+2026-11-30T11:17:29.6803391Z bcensus: run 42
+2026-11-30T11:17:29.7294696Z fatal: '/tmp/tmp.VpvOhbKnth/absent/fixture/repo.git' does not appear to be a git repository
+2026-11-30T11:17:29.7297264Z fatal: Could not read from remote repository.
+2026-11-30T11:17:29.7297642Z 
+2026-11-30T11:17:29.7297985Z Please make sure you have the correct access rights
+2026-11-30T11:17:29.7298361Z and the repository exists.
+2026-11-30T11:17:29.7490725Z census: 3 heads answered by the batch checker, 0 rejected by check-proof, 0 recent verdicts
+2026-11-30T11:17:30.4772944Z 11:17:30 #11: main now has the prerequisite; keeping this head eligible for a full check
+2026-11-30T11:17:30.5451221Z 11:17:30 #11 a4251ab5f7: rejected does not compile
+2026-11-30T11:17:30.5981719Z 11:17:30 #12: main now has the prerequisite; keeping this head eligible for a full check
+2026-11-30T11:17:30.6743318Z 11:17:30 #13 a4251ab5f7: rejected missing prerequisite
+2026-11-30T11:17:30.7476218Z 11:17:30 #14 a4251ab5f7: rejected missing prerequisite
+2026-11-30T11:17:30.8474616Z 11:17:30 #15 a4251ab5f7: rejected missing prerequisite
+2026-11-30T11:17:30.9137184Z 11:17:30 #16 a4251ab5f7: fault (attempt 1), retried later: {"pr":16,"head":"a4251ab5f738ce6b4aea5963c8ca3b43c8edbe2a","merge":"468be6f3db7c37cf9a274681fdb55ed1cc95c880","verdict":"fault","reason":"could not verify the prerequisite against main","problem":null,"kind":null,"polarity":null,"t":1796037450}
+2026-11-30T11:17:30.9774486Z 11:17:30 #16 a4251ab5f7: fault (attempt 2), retried later: {"pr":16,"head":"a4251ab5f738ce6b4aea5963c8ca3b43c8edbe2a","merge":"468be6f3db7c37cf9a274681fdb55ed1cc95c880","verdict":"fault","reason":"could not verify the prerequisite against main","problem":null,"kind":null,"polarity":null,"t":1796037450}
+2026-11-30T11:17:31.0608490Z 11:17:31 #16 a4251ab5f7: fault could not verify the prerequisite against main
+2026-11-30T11:17:31.1486721Z 11:17:31 worker: shard 7 of 1, 2 lanes; 0 heads answered by this checker and 0 rejected by check-proof are not checked again
+2026-11-30T11:17:31.2178146Z 11:17:31 #3 starting extra lane at 2G
+2026-11-30T11:17:31.2636659Z 11:17:31 #3 head2: checking again alone at the ordinary memory limit
+2026-11-30T11:17:31.2691817Z 11:17:31 #2 head1: checking again alone at the ordinary memory limit
+2026-11-30T11:17:31.2747672Z 11:17:31 #1 head0: checking again alone at the ordinary memory limit
+2026-11-30T11:17:31.2990106Z 11:17:31 #3 checked alone in 0 s
+2026-11-30T11:17:31.3231213Z 11:17:31 #2 checked alone in 0 s
+2026-11-30T11:17:31.3494357Z 11:17:31 #1 checked alone in 0 s
+2026-11-30T11:17:31.3557730Z 11:17:31 worker: stopped
+2026-11-30T11:17:31.3654986Z All three simultaneous results were retried alone and recorded exactly once.
+2026-11-30T11:17:31.3722425Z ##[group]Run bash tests/test_oma.sh
+2026-11-30T11:17:31.3722758Z [36;1mbash tests/test_oma.sh[0m
+2026-11-30T11:17:31.3755507Z shell: /usr/bin/bash -e {0}
+2026-11-30T11:17:31.3755780Z ##[endgroup]
+2026-11-30T11:17:34.5552549Z PASS next: prints the problem
+2026-11-30T11:17:34.5567772Z PASS next: writes the skeleton
+2026-11-30T11:17:34.5568630Z PASS next: prints the role and teammates
+2026-11-30T11:17:34.5598988Z PASS next: stores the lease
+2026-11-30T11:17:34.5613674Z PASS next: downloads the brief
+2026-11-30T11:17:34.5640383Z PASS next: sends handle and agent
+2026-11-30T11:17:34.5654879Z PASS next: passes --problem
+2026-11-30T11:17:34.6924281Z PASS next: desk error is reported and fails
+2026-11-30T11:17:34.7503798Z PASS next: unknown option fails
+2026-11-30T11:17:34.8377873Z PASS beat: ok with role and teammates
+2026-11-30T11:17:34.9268220Z PASS beat: prints new teammate notes
+2026-11-30T11:17:34.9268689Z PASS beat: remembers the last note seen (since)
+2026-11-30T11:17:35.0168467Z PASS beat: STOP on 410 and lease dropped
+2026-11-30T11:17:35.0290236Z PASS beat: refuses a problem without lease
+2026-11-30T11:17:35.0678490Z PASS check: accepted
+2026-11-30T11:17:35.1234651Z PASS check: rejected fails
+2026-11-30T11:17:35.1936237Z PASS submit: refuses when check fails
+2026-11-30T11:17:35.3495504Z PASS submit: succeeds
+2026-11-30T11:17:35.3533846Z PASS submit: PR body has Lease, Agent, Model
+2026-11-30T11:17:35.3547909Z PASS submit: PR title is the id
+2026-11-30T11:17:35.3572519Z PASS submit: pushed a branch with exactly that file
+2026-11-30T11:17:35.3611939Z PASS submit: stray files not committed
+2026-11-30T11:17:35.3624839Z PASS submit: releases as submitted
+2026-11-30T11:17:35.3625410Z PASS submit: lease forgotten
+2026-11-30T11:17:35.7399562Z PASS reduce: writes R1
+2026-11-30T11:17:35.8352791Z PASS reduce: next one is R2
+2026-11-30T11:17:35.9836157Z PASS submit reduction: succeeds
+2026-11-30T11:17:35.9848848Z PASS submit reduction: releases as reduced
+2026-11-30T11:17:35.9872695Z PASS submit reduction: pushes the reduction file
+2026-11-30T11:17:36.3152234Z PASS formalize: writes statements/<id>.lean
+2026-11-30T11:17:36.3574112Z PASS formalize: check uses the statement file
+2026-11-30T11:17:36.4016984Z PASS release: sends the reason
+2026-11-30T11:17:36.4444992Z PASS brief: downloads
+2026-11-30T11:17:36.4791393Z PASS status: prints live agents
+2026-11-30T11:17:36.7761095Z PASS team next: prints the board
+2026-11-30T11:17:36.7761821Z PASS team next: prints the steps and the dead item
+2026-11-30T11:17:36.7762494Z PASS team next: prints the suggested action
+2026-11-30T11:17:36.7763752Z PASS team next: prints the dead ends of earlier teams, as data
+2026-11-30T11:17:37.0629037Z PASS steered next: prints why and takes the step
+2026-11-30T11:17:37.1521037Z PASS team beat: first line unchanged
+2026-11-30T11:17:37.1521770Z PASS team beat: role change and assemble
+2026-11-30T11:17:37.1556984Z PASS team beat: sends the problem id
+2026-11-30T11:17:37.2416433Z PASS board: team, board and new notes
+2026-11-30T11:17:37.3301968Z PASS board: remembers the last note seen
+2026-11-30T11:17:37.4184617Z PASS board: a desk without the board says so
+2026-11-30T11:17:37.4607478Z PASS take: holds the item and shows its statement as data
+2026-11-30T11:17:37.5009461Z PASS take: refused when a teammate holds it
+2026-11-30T11:17:37.5124010Z PASS take: k must be a number
+2026-11-30T11:17:37.5588278Z PASS done: sends the code and reports completion
+2026-11-30T11:17:37.6022758Z PASS done: the desk refusal is shown
+2026-11-30T11:17:37.6465575Z PASS dead: sends the reason
+2026-11-30T11:17:37.6876209Z PASS drop: ok
+2026-11-30T11:17:37.7452259Z PASS plan: posted as a PLAN: note, subgoals added
+2026-11-30T11:17:37.7856635Z PASS take: a desk without the board answers not enabled (exit 2)
+2026-11-30T11:17:37.8659388Z PASS bundle: written, with the Uses line
+2026-11-30T11:17:37.9446625Z PASS bundle: code that could run at compile time is never written
+2026-11-30T11:17:37.9930812Z PASS bundle: a desk without the board answers not enabled (exit 2)
+2026-11-30T11:17:38.1288361Z PASS bundle --check: compiles each lemma
+2026-11-30T11:17:38.1314582Z PASS bundle --check: reports to the board
+2026-11-30T11:17:38.2887860Z PASS submit: the Uses line names the teammates' notes
+2026-11-30T11:17:38.3888387Z PASS submit: a duplicate on upstream main stops before filing, even on a stale fork without a lease
+2026-11-30T11:17:39.1217246Z PASS submit: a qualifying shorter proof from a stale fork modifies one upstream file
+2026-11-30T11:17:39.1303021Z PASS submit: the checkout, staged work, candidate file and fork main are preserved
+2026-11-30T11:17:39.4805174Z PASS submit: an existing one-file PR is corrected on the same branch without opening another PR
+2026-11-30T11:17:39.6689829Z PASS submit: retrying the same shorter proof preserves its head and existing checks
+2026-11-30T11:17:39.8576754Z PASS submit: a racing branch update cannot be overwritten
+2026-11-30T11:17:40.1376922Z PASS submit: a refusing commit hook leaves the fork and caller index untouched
+2026-11-30T11:17:40.4307654Z PASS submit: recheck both thresholds if main changes after preflight
+2026-11-30T11:17:40.5159618Z PASS submit proofs: waits for the upstream prerequisite before pushing
+2026-11-30T11:17:40.6574388Z PASS submit proofs: proceeds when upstream prerequisite is present
+2026-11-30T11:17:40.7942222Z PASS submit proofs: proceeds when upstream prerequisite is unavailable
+2026-11-30T11:17:40.8741901Z PASS submit reductions: waits for the upstream prerequisite before pushing
+2026-11-30T11:17:41.0151346Z PASS submit reductions: proceeds when upstream prerequisite is present
+2026-11-30T11:17:41.1571194Z PASS submit reductions: proceeds when upstream prerequisite is unavailable
+2026-11-30T11:17:41.1571856Z 
+2026-11-30T11:17:41.1572038Z ALL PASSED
+2026-11-30T11:17:41.2030501Z ##[group]Run node --experimental-strip-types --no-warnings --test tests/team.test.mjs
+2026-11-30T11:17:41.2031693Z [36;1mnode --experimental-strip-types --no-warnings --test tests/team.test.mjs[0m
+2026-11-30T11:17:41.2078513Z shell: /usr/bin/bash -e {0}
+2026-11-30T11:17:41.2078957Z ##[endgroup]
+2026-11-30T11:17:41.2542577Z TAP version 13
+2026-11-30T11:17:41.3451744Z # Subtest: snippet: a plain lemma passes
+2026-11-30T11:17:41.3460559Z ok 1 - snippet: a plain lemma passes
+2026-11-30T11:17:41.3461234Z   ---
+2026-11-30T11:17:41.3461745Z   duration_ms: 3.052815
+2026-11-30T11:17:41.3462323Z   type: 'test'
+2026-11-30T11:17:41.3462824Z   ...
+2026-11-30T11:17:41.3464632Z # Subtest: snippet: what the checker refuses is refused
+2026-11-30T11:17:41.3466555Z ok 2 - snippet: what the checker refuses is refused
+2026-11-30T11:17:41.3467150Z   ---
+2026-11-30T11:17:41.3467633Z   duration_ms: 1.067714
+2026-11-30T11:17:41.3468155Z   type: 'test'
+2026-11-30T11:17:41.3468657Z   ...
+2026-11-30T11:17:41.3469585Z # Subtest: declarations: names and normalized heads
+2026-11-30T11:17:41.3474495Z ok 3 - declarations: names and normalized heads
+2026-11-30T11:17:41.3475311Z   ---
+2026-11-30T11:17:41.3475701Z   duration_ms: 0.338901
+2026-11-30T11:17:41.3476138Z   type: 'test'
+2026-11-30T11:17:41.3476508Z   ...
+2026-11-30T11:17:41.3477190Z # Subtest: plan: lemma lines become items
+2026-11-30T11:17:41.3478373Z ok 4 - plan: lemma lines become items
+2026-11-30T11:17:41.3478916Z   ---
+2026-11-30T11:17:41.3479284Z   duration_ms: 0.99554
+2026-11-30T11:17:41.3479717Z   type: 'test'
+2026-11-30T11:17:41.3480075Z   ...
+2026-11-30T11:17:41.3481155Z # Subtest: credit: which notes a merged proof uses
+2026-11-30T11:17:41.3482856Z ok 5 - credit: which notes a merged proof uses
+2026-11-30T11:17:41.3483715Z   ---
+2026-11-30T11:17:41.3484110Z   duration_ms: 1.039162
+2026-11-30T11:17:41.3484532Z   type: 'test'
+2026-11-30T11:17:41.3484902Z   ...
+2026-11-30T11:17:41.3485422Z # Subtest: suggestions route each role
+2026-11-30T11:17:41.3486350Z ok 6 - suggestions route each role
+2026-11-30T11:17:41.3486867Z   ---
+2026-11-30T11:17:41.3487235Z   duration_ms: 1.170236
+2026-11-30T11:17:41.3487655Z   type: 'test'
+2026-11-30T11:17:41.3488211Z   ...
+2026-11-30T11:17:41.3488795Z # Subtest: teamFields: unchanged without the board
+2026-11-30T11:17:41.3489595Z ok 7 - teamFields: unchanged without the board
+2026-11-30T11:17:41.3490290Z   ---
+2026-11-30T11:17:41.3490793Z   duration_ms: 0.42492
+2026-11-30T11:17:41.3491337Z   type: 'test'
+2026-11-30T11:17:41.3491864Z   ...
+2026-11-30T11:17:41.3579959Z 1..7
+2026-11-30T11:17:41.3580406Z # tests 7
+2026-11-30T11:17:41.3580864Z # suites 0
+2026-11-30T11:17:41.3581385Z # pass 7
+2026-11-30T11:17:41.3581883Z # fail 0
+2026-11-30T11:17:41.3582391Z # cancelled 0
+2026-11-30T11:17:41.3582888Z # skipped 0
+2026-11-30T11:17:41.3583362Z # todo 0
+2026-11-30T11:17:41.3584325Z # duration_ms 115.446972
+2026-11-30T11:17:41.3665451Z ##[group]Run node --experimental-strip-types --no-warnings --test tests/badges.test.mjs tests/pending-snapshot.test.mjs
+2026-11-30T11:17:41.3666333Z [36;1mnode --experimental-strip-types --no-warnings --test tests/badges.test.mjs tests/pending-snapshot.test.mjs[0m
+2026-11-30T11:17:41.3698030Z shell: /usr/bin/bash -e {0}
+2026-11-30T11:17:41.3698292Z ##[endgroup]
+2026-11-30T11:17:41.4184499Z TAP version 13
+2026-11-30T11:17:41.5302501Z # Subtest: ranks are competition ranks, zero earns nothing
+2026-11-30T11:17:41.5309276Z ok 1 - ranks are competition ranks, zero earns nothing
+2026-11-30T11:17:41.5310307Z   ---
+2026-11-30T11:17:41.5311113Z   duration_ms: 1.85578
+2026-11-30T11:17:41.5311842Z   type: 'test'
+2026-11-30T11:17:41.5312488Z   ...
+2026-11-30T11:17:41.5313656Z # Subtest: points, proofs, refuter tiers from the leaderboard
+2026-11-30T11:17:41.5315041Z ok 2 - points, proofs, refuter tiers from the leaderboard
+2026-11-30T11:17:41.5315908Z   ---
+2026-11-30T11:17:41.5374833Z   duration_ms: 14.361516
+2026-11-30T11:17:41.5414447Z   type: 'test'
+2026-11-30T11:17:41.5414975Z   ...
+2026-11-30T11:17:41.5416100Z # Subtest: open problems: only outcome 'open' counts; contributors count, first solver does not
+2026-11-30T11:17:41.5417587Z ok 3 - open problems: only outcome 'open' counts; contributors count, first solver does not
+2026-11-30T11:17:41.5418413Z   ---
+2026-11-30T11:17:41.5418901Z   duration_ms: 0.511981
+2026-11-30T11:17:41.5419427Z   type: 'test'
+2026-11-30T11:17:41.5419908Z   ...
+2026-11-30T11:17:41.5420557Z # Subtest: pioneer: order of first checked proof
+2026-11-30T11:17:41.5421376Z ok 4 - pioneer: order of first checked proof
+2026-11-30T11:17:41.5422085Z   ---
+2026-11-30T11:17:41.5422616Z   duration_ms: 0.479502
+2026-11-30T11:17:41.5423152Z   type: 'test'
+2026-11-30T11:17:41.5423944Z   ...
+2026-11-30T11:17:41.5424721Z # Subtest: marathon by distinct days, polymath from five fields
+2026-11-30T11:17:41.5425809Z ok 5 - marathon by distinct days, polymath from five fields
+2026-11-30T11:17:41.5426663Z   ---
+2026-11-30T11:17:41.5427301Z   duration_ms: 0.385767
+2026-11-30T11:17:41.5427981Z   type: 'test'
+2026-11-30T11:17:41.5428600Z   ...
+2026-11-30T11:17:41.5429490Z # Subtest: claimed hours: claim to release or submit, per problem
+2026-11-30T11:17:41.5431175Z ok 6 - claimed hours: claim to release or submit, per problem
+2026-11-30T11:17:41.5432022Z   ---
+2026-11-30T11:17:41.5432622Z   duration_ms: 0.869696
+2026-11-30T11:17:41.5433284Z   type: 'test'
+2026-11-30T11:17:41.5434489Z   ...
+2026-11-30T11:17:41.5435642Z # Subtest: chart series: cumulative points, per-day buckets with gaps, breakdowns, heatmap
+2026-11-30T11:17:41.5437220Z ok 7 - chart series: cumulative points, per-day buckets with gaps, breakdowns, heatmap
+2026-11-30T11:17:41.5438263Z   ---
+2026-11-30T11:17:41.5438870Z   duration_ms: 5.937387
+2026-11-30T11:17:41.5439545Z   type: 'test'
+2026-11-30T11:17:41.5440166Z   ...
+2026-11-30T11:17:41.5440940Z # Subtest: top bars fold the tail into Other
+2026-11-30T11:17:41.5441912Z ok 8 - top bars fold the tail into Other
+2026-11-30T11:17:41.5442700Z   ---
+2026-11-30T11:17:41.5443264Z   duration_ms: 0.348087
+2026-11-30T11:17:41.5444142Z   type: 'test'
+2026-11-30T11:17:41.5444768Z   ...
+2026-11-30T11:17:41.9472713Z # Subtest: existing snapshots retain their original JSON and can be read directly
+2026-11-30T11:17:41.9495046Z ok 9 - existing snapshots retain their original JSON and can be read directly
+2026-11-30T11:17:41.9495682Z   ---
+2026-11-30T11:17:41.9496151Z   duration_ms: 2.474449
+2026-11-30T11:17:41.9496624Z   type: 'test'
+2026-11-30T11:17:41.9497052Z   ...
+2026-11-30T11:17:41.9497716Z # Subtest: a 100,000-row snapshot preserves every row and its order
+2026-11-30T11:17:41.9498601Z ok 10 - a 100,000-row snapshot preserves every row and its order
+2026-11-30T11:17:41.9499163Z   ---
+2026-11-30T11:17:41.9499493Z   duration_ms: 131.53007
+2026-11-30T11:17:41.9499883Z   type: 'test'
+2026-11-30T11:17:41.9500221Z   ...
+2026-11-30T11:17:41.9501376Z # Subtest: a failed overflow upload keeps the old root; retry creates a fresh generation
+2026-11-30T11:17:41.9502111Z ok 11 - a failed overflow upload keeps the old root; retry creates a fresh generation
+2026-11-30T11:17:41.9502531Z   ---
+2026-11-30T11:17:41.9502748Z   duration_ms: 9.014807
+2026-11-30T11:17:41.9502977Z   type: 'test'
+2026-11-30T11:17:41.9503182Z   ...
+2026-11-30T11:17:41.9504013Z # Subtest: a long escaped reason stays inside the KV value limit even at the original row count
+2026-11-30T11:17:41.9505277Z ok 12 - a long escaped reason stays inside the KV value limit even at the original row count
+2026-11-30T11:17:41.9506014Z   ---
+2026-11-30T11:17:41.9506340Z   duration_ms: 263.637744
+2026-11-30T11:17:41.9506729Z   type: 'test'
+2026-11-30T11:17:41.9507054Z   ...
+2026-11-30T11:17:41.9507666Z # Subtest: a reader finishing after the next publish sees one complete generation
+2026-11-30T11:17:41.9510935Z ok 13 - a reader finishing after the next publish sees one complete generation
+2026-11-30T11:17:41.9511599Z   ---
+2026-11-30T11:17:41.9511973Z   duration_ms: 9.186205
+2026-11-30T11:17:41.9512355Z   type: 'test'
+2026-11-30T11:17:41.9512691Z   ...
+2026-11-30T11:17:41.9513332Z # Subtest: a missing page cannot resurrect an expired desk snapshot
+2026-11-30T11:17:41.9514389Z ok 14 - a missing page cannot resurrect an expired desk snapshot
+2026-11-30T11:17:41.9514966Z   ---
+2026-11-30T11:17:41.9515305Z   duration_ms: 4.190619
+2026-11-30T11:17:41.9515684Z   type: 'test'
+2026-11-30T11:17:41.9516013Z   ...
+2026-11-30T11:17:41.9516756Z # Subtest: a cold publisher reads immutable pages and can detect incomplete recovery
+2026-11-30T11:17:41.9517691Z ok 15 - a cold publisher reads immutable pages and can detect incomplete recovery
+2026-11-30T11:17:41.9518090Z   ---
+2026-11-30T11:17:41.9518292Z   duration_ms: 27.528797
+2026-11-30T11:17:41.9518529Z   type: 'test'
+2026-11-30T11:17:41.9518727Z   ...
+2026-11-30T11:17:41.9714329Z 1..15
+2026-11-30T11:17:41.9714870Z # tests 15
+2026-11-30T11:17:41.9715455Z # suites 0
+2026-11-30T11:17:41.9717391Z # pass 15
+2026-11-30T11:17:41.9717852Z # fail 0
+2026-11-30T11:17:41.9718763Z # cancelled 0
+2026-11-30T11:17:41.9744324Z # skipped 0
+2026-11-30T11:17:41.9766197Z # todo 0
+2026-11-30T11:17:41.9784230Z # duration_ms 568.291527
+2026-11-30T11:17:41.9844046Z ##[group]Run node --experimental-strip-types --test tests/step-refutations.test.mjs
+2026-11-30T11:17:41.9844702Z [36;1mnode --experimental-strip-types --test tests/step-refutations.test.mjs[0m
+2026-11-30T11:17:41.9875674Z shell: /usr/bin/bash -e {0}
+2026-11-30T11:17:41.9875929Z ##[endgroup]
+2026-11-30T11:17:42.0326772Z TAP version 13
+2026-11-30T11:17:42.1235598Z # Subtest: a refutation earns step credit without proving the parent
+2026-11-30T11:17:42.1244177Z ok 1 - a refutation earns step credit without proving the parent
+2026-11-30T11:17:42.1245019Z   ---
+2026-11-30T11:17:42.1245549Z   duration_ms: 2.223653
+2026-11-30T11:17:42.1246134Z   type: 'test'
+2026-11-30T11:17:42.1246654Z   ...
+2026-11-30T11:17:42.1248497Z # Subtest: positive hypotheses close a parent once even if an alternative was refuted
+2026-11-30T11:17:42.1250344Z ok 2 - positive hypotheses close a parent once even if an alternative was refuted
+2026-11-30T11:17:42.1251427Z   ---
+2026-11-30T11:17:42.1251887Z   duration_ms: 0.601568
+2026-11-30T11:17:42.1252353Z   type: 'test'
+2026-11-30T11:17:42.1256450Z   ...
+2026-11-30T11:17:42.1257198Z # Subtest: a refuted nested hypothesis leaves the intermediate step open
+2026-11-30T11:17:42.1258837Z ok 3 - a refuted nested hypothesis leaves the intermediate step open
+2026-11-30T11:17:42.1259548Z   ---
+2026-11-30T11:17:42.1259924Z   duration_ms: 0.28504
+2026-11-30T11:17:42.1260329Z   type: 'test'
+2026-11-30T11:17:42.1260705Z   ...
+2026-11-30T11:17:42.1261743Z # Subtest: a dead branch includes siblings and descendants, while its target and alternatives remain open
+2026-11-30T11:17:42.1263671Z ok 4 - a dead branch includes siblings and descendants, while its target and alternatives remain open
+2026-11-30T11:17:42.1264873Z   ---
+2026-11-30T11:17:42.1265390Z   duration_ms: 0.280071
+2026-11-30T11:17:42.1265963Z   type: 'test'
+2026-11-30T11:17:42.1266344Z   ...
+2026-11-30T11:17:42.1359624Z 1..4
+2026-11-30T11:17:42.1361337Z # tests 4
+2026-11-30T11:17:42.1361761Z # suites 0
+2026-11-30T11:17:42.1362395Z # pass 4
+2026-11-30T11:17:42.1362999Z # fail 0
+2026-11-30T11:17:42.1364081Z # cancelled 0
+2026-11-30T11:17:42.1364664Z # skipped 0
+2026-11-30T11:17:42.1365120Z # todo 0
+2026-11-30T11:17:42.1365815Z # duration_ms 116.321541
+2026-11-30T11:17:42.1451412Z ##[group]Run bash tests/test_poll_finished.sh && bash tests/test_pending_publish.sh && python3 -I tests/test_pending_index.py
+2026-11-30T11:17:42.1452298Z [36;1mbash tests/test_poll_finished.sh && bash tests/test_pending_publish.sh && python3 -I tests/test_pending_index.py[0m
+2026-11-30T11:17:42.1484007Z shell: /usr/bin/bash -e {0}
+2026-11-30T11:17:42.1484285Z ##[endgroup]
+2026-11-30T11:17:42.3200037Z Grouped success lookups matched ordinary discovery through retries, missing runs and API errors.
+2026-11-30T11:17:43.1991270Z Passed bounded workflow step verification, budget and ordinary fallback.
+2026-11-30T11:17:43.7516910Z Passed current-head PR reads, attribution fields and ordinary fallback.
+2026-11-30T11:17:44.7046141Z Complete paginated reports, status precedence, large rejection sets and failed reads passed.
+2026-11-30T11:17:44.8495298Z ......
+2026-11-30T11:17:44.8496006Z ----------------------------------------------------------------------
+2026-11-30T11:17:44.8496733Z Ran 6 tests in 0.067s
+2026-11-30T11:17:44.8496985Z 
+2026-11-30T11:17:44.8497136Z OK
+2026-11-30T11:17:44.8669395Z ##[group]Run node scripts/build_statements.mjs && node scripts/build_data.mjs && npx tsc --noEmit && npx vite build
+2026-11-30T11:17:44.8670848Z [36;1mnode scripts/build_statements.mjs && node scripts/build_data.mjs && npx tsc --noEmit && npx vite build[0m
+2026-11-30T11:17:44.8717900Z shell: /usr/bin/bash -e {0}
+2026-11-30T11:17:44.8718353Z ##[endgroup]
+2026-11-30T11:17:45.4265093Z statements: 23179 formalized
+2026-11-30T11:17:46.3504688Z solved elsewhere: 4818 open problems relabelled known results, 160 unformalized ones no longer listed
+2026-11-30T11:17:47.8427303Z cards.json 9.8 MB (62629 problems: 31200 core + 31589 MathOverflow) · catalog.sql 54.5 MB (64349 statements, version 9097e2f90e66-31200-23179) · catalog-mo.sql 74.5 MB (1580 buckets, largest 43498 B, version mo-35608-31589-1580)
+2026-11-30T11:18:00.0615139Z [34m[1/5] analyze client references...[39m
+2026-11-30T11:18:00.0618245Z [36mvite v8.3.8 [32mbuilding rsc environment for production...[36m[39m
+2026-11-30T11:18:00.1097578Z transforming...
+2026-11-30T11:18:03.2184376Z ✓ 452 modules transformed.
+2026-11-30T11:18:03.2362392Z rendering chunks...
+2026-11-30T11:18:03.2487995Z [33m[plugin rsc:virtual:vite-rsc/assets-manifest] [33m[SOURCEMAP_BROKEN] [0mSourcemap is likely to be incorrect: a plugin (rsc:virtual:vite-rsc/assets-manifest) was used to transform files, but didn't generate a sourcemap for the transformation. Consult the plugin documentation for help: https://rolldown.rs/guide/troubleshooting#warning-sourcemap-is-likely-to-be-incorrect
+2026-11-30T11:18:03.2490662Z [39m
+2026-11-30T11:18:03.2494232Z [33m[plugin vinext:action-owner-manifest] [33m[SOURCEMAP_BROKEN] [0mSourcemap is likely to be incorrect: a plugin (vinext:action-owner-manifest) was used to transform files, but didn't generate a sourcemap for the transformation. Consult the plugin documentation for help: https://rolldown.rs/guide/troubleshooting#warning-sourcemap-is-likely-to-be-incorrect
+2026-11-30T11:18:03.2496767Z [39m
+2026-11-30T11:18:03.2497245Z [32m✓ built in 3.19s[39m
+2026-11-30T11:18:03.2506214Z [33m[33m[PLUGIN_TIMINGS] [0mJavaScript callbacks ran for 3.1s of this 3.2s build (96%).
+2026-11-30T11:18:03.2507803Z The slowest callbacks, timed inside each callback (the wait before a callback starts is excluded, the time it awaits is included):
+2026-11-30T11:18:03.2509025Z [34m[2/5] analyze server references...[39m
+2026-11-30T11:18:03.2509760Z   - plugin vite-plugin-commonjs transform (38%, 1.2s, 45 calls)
+2026-11-30T11:18:03.2510798Z Additional callback time came from the callbacks below and from callbacks under 1s.
+2026-11-30T11:18:03.2512739Z 8 callbacks are listed without a time. Their calls overlapped, so the time inside one call includes work from other calls. To find their cost, profile the build with `node --cpu-prof`:
+2026-11-30T11:18:03.2514466Z   - plugin rsc:virtual-client-package resolveId (2365 calls)
+2026-11-30T11:18:03.2515136Z   - plugin alias resolveId (2261 calls)
+2026-11-30T11:18:03.2515816Z   - plugin vinext:og-inline-fetch-assets resolveId (2055 calls)
+2026-11-30T11:18:03.2516471Z   … and 5 more
+2026-11-30T11:18:03.2517324Z See https://rolldown.rs/reference/InputOptions.checks#bundlertimings for more details.
+2026-11-30T11:18:03.2518118Z [39m
+2026-11-30T11:18:03.2518866Z [36mvite v8.3.8 [32mbuilding ssr environment for production...[36m[39m
+2026-11-30T11:18:03.2759871Z transforming...
+2026-11-30T11:18:03.6851810Z ✓ 189 modules transformed.
+2026-11-30T11:18:03.6893134Z rendering chunks...
+2026-11-30T11:18:03.6918666Z [33m[plugin rsc:virtual:vite-rsc/assets-manifest] [33m[SOURCEMAP_BROKEN] [0mSourcemap is likely to be incorrect: a plugin (rsc:virtual:vite-rsc/assets-manifest) was used to transform files, but didn't generate a sourcemap for the transformation. Consult the plugin documentation for help: https://rolldown.rs/guide/troubleshooting#warning-sourcemap-is-likely-to-be-incorrect
+2026-11-30T11:18:03.6920589Z [39m
+2026-11-30T11:18:03.6921070Z [32m✓ built in 440ms[39m
+2026-11-30T11:18:03.6928690Z [34m[3/5] build rsc environment...[39m
+2026-11-30T11:18:03.6930216Z [36mvite v8.3.8 [32mbuilding rsc environment for production...[36m[39m
+2026-11-30T11:18:03.7153218Z transforming...
+2026-11-30T11:18:06.6675416Z ✓ 434 modules transformed.
+2026-11-30T11:18:07.6573268Z rendering chunks...
+2026-11-30T11:18:08.5457523Z computing gzip size...
+2026-11-30T11:18:08.6781713Z .cloudflare/output/v0/workers/default/bundle/__vinext_cacheability_manifest.js                                                                                                  0.02 kB
+2026-11-30T11:18:08.6783156Z .cloudflare/output/v0/workers/default/bundle/__vinext_cacheability_request_projection.js                                                                                        0.02 kB
+2026-11-30T11:18:08.6785207Z .cloudflare/output/v0/workers/default/bundle/__vinext_pregenerated_concrete_paths.js                                                                                            0.05 kB
+2026-11-30T11:18:08.6786672Z .cloudflare/output/v0/workers/default/bundle/_next/static/media/jetbrains-mono-latin-ext-hu.C2AqcwF5.woff2                                                                      1.57 kB
+2026-11-30T11:18:08.6788237Z .cloudflare/output/v0/workers/default/bundle/_next/static/media/jetbrains-mono-cyrillic-ext.BDfYyz3N.woff2                                                                      2.02 kB
+2026-11-30T11:18:08.6789707Z .cloudflare/output/v0/workers/default/bundle/_next/static/media/inter-latin-ext-hu.9T7OZmr1.woff2                                                                               2.02 kB
+2026-11-30T11:18:08.6791167Z .cloudflare/output/v0/workers/default/bundle/_next/static/media/newsreader-latin-ext-hu.BYJKo6Xv.woff2                                                                          2.17 kB
+2026-11-30T11:18:08.6792505Z .cloudflare/output/v0/workers/default/bundle/_next/static/media/KaTeX_Size3-Regular.gV2CO0n9.woff2                                                                              3.62 kB
+2026-11-30T11:18:08.6793903Z .cloudflare/output/v0/workers/default/bundle/_next/static/media/KaTeX_Size3-Regular.CTq5MqoE.woff                                                                               4.42 kB
+2026-11-30T11:18:08.6795173Z .cloudflare/output/v0/workers/default/bundle/_next/static/media/KaTeX_Size4-Regular.Dl5lxZxV.woff2                                                                              4.92 kB
+2026-11-30T11:18:08.6796436Z .cloudflare/output/v0/workers/default/bundle/_next/static/media/KaTeX_Size2-Regular.Dy4dx90m.woff2                                                                              5.20 kB
+2026-11-30T11:18:08.6797710Z .cloudflare/output/v0/workers/default/bundle/_next/static/media/KaTeX_Size1-Regular.mCD8mA8B.woff2                                                                              5.46 kB
+2026-11-30T11:18:08.6799012Z .cloudflare/output/v0/workers/default/bundle/_next/static/media/KaTeX_Size4-Regular.BF-4gkZK.woff                                                                               5.98 kB
+2026-11-30T11:18:08.6800279Z .cloudflare/output/v0/workers/default/bundle/_next/static/media/KaTeX_Size2-Regular.oD1tc_U0.woff                                                                               6.18 kB
+2026-11-30T11:18:08.6801504Z .cloudflare/output/v0/workers/default/bundle/_next/static/media/KaTeX_Size1-Regular.C195tn64.woff                                                                               6.49 kB
+2026-11-30T11:18:08.6802750Z .cloudflare/output/v0/workers/default/bundle/_next/static/media/KaTeX_Caligraphic-Regular.Di6jR-x-.woff2                                                                        6.90 kB
+2026-11-30T11:18:08.6804241Z .cloudflare/output/v0/workers/default/bundle/_next/static/media/KaTeX_Caligraphic-Bold.Dq_IR9rO.woff2                                                                           6.91 kB
+2026-11-30T11:18:08.6805688Z .cloudflare/output/v0/workers/default/bundle/_next/static/media/jetbrains-mono-vietnamese.DKSNrh_I.woff2                                                                        7.46 kB
+2026-11-30T11:18:08.6806957Z .cloudflare/output/v0/workers/default/bundle/_next/static/media/KaTeX_Size3-Regular.DgpXs0kz.ttf                                                                                7.58 kB
+2026-11-30T11:18:08.6808197Z .cloudflare/output/v0/workers/default/bundle/_next/static/media/KaTeX_Caligraphic-Regular.CTRA-rTL.woff                                                                         7.65 kB
+2026-11-30T11:18:08.6809445Z .cloudflare/output/v0/workers/default/bundle/_next/static/media/KaTeX_Caligraphic-Bold.BEiXGLvX.woff                                                                            7.71 kB
+2026-11-30T11:18:08.6810805Z .cloudflare/output/v0/workers/default/bundle/_next/static/media/jetbrains-mono-greek.Bmts2-vi.woff2                                                                             9.08 kB
+2026-11-30T11:18:08.6812055Z .cloudflare/output/v0/workers/default/bundle/_next/static/media/KaTeX_Script-Regular.D3wIWfF6.woff2                                                                             9.64 kB
+2026-11-30T11:18:08.6813296Z .cloudflare/output/v0/workers/default/bundle/_next/static/media/inter-vietnamese.YEzCLjIM.woff2                                                                                10.28 kB
+2026-11-30T11:18:08.6814795Z .cloudflare/output/v0/workers/default/bundle/_next/static/media/KaTeX_SansSerif-Regular.DDBCnlJ7.woff2                                                                         10.34 kB
+2026-11-30T11:18:08.6816039Z .cloudflare/output/v0/workers/default/bundle/_next/static/media/KaTeX_Size4-Regular.DWFBv043.ttf                                                                               10.36 kB
+2026-11-30T11:18:08.6817267Z .cloudflare/output/v0/workers/default/bundle/_next/static/media/KaTeX_Script-Regular.D5yQViql.woff                                                                             10.58 kB
+2026-11-30T11:18:08.6818495Z .cloudflare/output/v0/workers/default/bundle/_next/static/media/inter-greek-ext.Ai74Rjx-.woff2                                                                                 11.27 kB
+2026-11-30T11:18:08.6819709Z .cloudflare/output/v0/workers/default/bundle/_next/static/media/KaTeX_Fraktur-Regular.CTYiF6lA.woff2                                                                           11.31 kB
+2026-11-30T11:18:08.6821077Z .cloudflare/output/v0/workers/default/bundle/_next/static/media/KaTeX_Fraktur-Bold.CL6g_b3V.woff2                                                                              11.34 kB
+2026-11-30T11:18:08.6822594Z .cloudflare/output/v0/workers/default/bundle/_next/static/media/KaTeX_Size2-Regular.B7gKUWhC.ttf                                                                               11.50 kB
+2026-11-30T11:18:08.6824030Z .cloudflare/output/v0/workers/default/bundle/_next/static/media/newsreader-vietnamese.CjmLAiqB.woff2                                                                           11.85 kB
+2026-11-30T11:18:08.6825300Z .cloudflare/output/v0/workers/default/bundle/_next/static/media/KaTeX_SansSerif-Italic.C3H0VqGB.woff2                                                                          12.02 kB
+2026-11-30T11:18:08.6826559Z .cloudflare/output/v0/workers/default/bundle/_next/static/media/jetbrains-mono-cyrillic.DDOGhiFY.woff2                                                                         12.06 kB
+2026-11-30T11:18:08.6827820Z .cloudflare/output/v0/workers/default/bundle/_next/static/media/KaTeX_SansSerif-Bold.D1sUS0GD.woff2                                                                            12.21 kB
+2026-11-30T11:18:08.6830000Z .cloudflare/output/v0/workers/default/bundle/_next/static/media/KaTeX_Size1-Regular.Dbsnue_I.ttf                                                                               12.22 kB
+2026-11-30T11:18:08.6846096Z .cloudflare/output/v0/workers/default/bundle/_next/static/media/KaTeX_SansSerif-Regular.CS6fqUqJ.woff                                                                          12.31 kB
+2026-11-30T11:18:08.6847713Z .cloudflare/output/v0/workers/default/bundle/_next/static/media/KaTeX_Caligraphic-Regular.wX97UBjC.ttf                                                                         12.34 kB
+2026-11-30T11:18:08.6848982Z .cloudflare/output/v0/workers/default/bundle/_next/static/media/KaTeX_Caligraphic-Bold.ATXxdsX0.ttf                                                                            12.36 kB
+2026-11-30T11:18:08.6850214Z .cloudflare/output/v0/workers/default/bundle/_next/static/media/KaTeX_Fraktur-Regular.Dxdc4cR9.woff                                                                            13.20 kB
+2026-11-30T11:18:08.6851454Z .cloudflare/output/v0/workers/default/bundle/_next/static/media/KaTeX_Fraktur-Bold.BsDP51OF.woff                                                                               13.29 kB
+2026-11-30T11:18:08.6852840Z .cloudflare/output/v0/workers/default/bundle/_next/static/media/KaTeX_Typewriter-Regular.CO6r4hn1.woff2                                                                        13.56 kB
+2026-11-30T11:18:08.6854350Z .cloudflare/output/v0/workers/default/bundle/_next/static/media/KaTeX_SansSerif-Italic.DN2j7dab.woff                                                                           14.11 kB
+2026-11-30T11:18:08.6855595Z .cloudflare/output/v0/workers/default/bundle/_next/static/media/KaTeX_SansSerif-Bold.DbIhKOiC.woff                                                                             14.40 kB
+2026-11-30T11:18:08.6856853Z .cloudflare/output/v0/workers/default/bundle/_next/static/media/jetbrains-mono-latin-ext.Dey_PoKW.woff2                                                                        15.20 kB
+2026-11-30T11:18:08.6858113Z .cloudflare/output/v0/workers/default/bundle/_next/static/media/KaTeX_Typewriter-Regular.C0xS9mPB.woff                                                                         16.02 kB
+2026-11-30T11:18:08.6859364Z .cloudflare/output/v0/workers/default/bundle/_next/static/media/KaTeX_Math-BoldItalic.CZnvNsCZ.woff2                                                                           16.40 kB
+2026-11-30T11:18:08.6860593Z .cloudflare/output/v0/workers/default/bundle/_next/static/media/KaTeX_Math-Italic.t53AETM-.woff2                                                                               16.44 kB
+2026-11-30T11:18:08.6861802Z .cloudflare/output/v0/workers/default/bundle/_next/static/media/KaTeX_Script-Regular.C5JkGWo-.ttf                                                                              16.64 kB
+2026-11-30T11:18:08.6863040Z .cloudflare/output/v0/workers/default/bundle/_next/static/media/KaTeX_Main-BoldItalic.DxDJ3AOS.woff2                                                                           16.78 kB
+2026-11-30T11:18:08.6864517Z .cloudflare/output/v0/workers/default/bundle/_next/static/media/KaTeX_Main-Italic.NWA7e6Wa.woff2                                                                               16.98 kB
+2026-11-30T11:18:08.6865742Z .cloudflare/output/v0/workers/default/bundle/_next/static/media/KaTeX_Math-BoldItalic.iY-2wyZ7.woff                                                                            18.66 kB
+2026-11-30T11:18:08.6866960Z .cloudflare/output/v0/workers/default/bundle/_next/static/media/inter-cyrillic.C5ekK6td.woff2                                                                                  18.74 kB
+2026-11-30T11:18:08.6868156Z .cloudflare/output/v0/workers/default/bundle/_next/static/media/KaTeX_Math-Italic.DA0__PXp.woff                                                                                18.74 kB
+2026-11-30T11:18:08.6869352Z .cloudflare/output/v0/workers/default/bundle/_next/static/media/inter-greek.BQL42Lnq.woff2                                                                                     19.04 kB
+2026-11-30T11:18:08.6870571Z .cloudflare/output/v0/workers/default/bundle/_next/static/media/KaTeX_Main-BoldItalic.SpSLRI95.woff                                                                            19.41 kB
+2026-11-30T11:18:08.6871936Z .cloudflare/output/v0/workers/default/bundle/_next/static/media/KaTeX_SansSerif-Regular.BNo7hRIc.ttf                                                                           19.43 kB
+2026-11-30T11:18:08.6873163Z .cloudflare/output/v0/workers/default/bundle/_next/static/media/KaTeX_Fraktur-Regular.CB_wures.ttf                                                                             19.57 kB
+2026-11-30T11:18:08.6874468Z .cloudflare/output/v0/workers/default/bundle/_next/static/media/KaTeX_Fraktur-Bold.BdnERNNW.ttf                                                                                19.58 kB
+2026-11-30T11:18:08.6875672Z .cloudflare/output/v0/workers/default/bundle/_next/static/media/KaTeX_Main-Italic.BMLOBm91.woff                                                                                19.67 kB
+2026-11-30T11:18:08.6877004Z .cloudflare/output/v0/workers/default/bundle/_next/static/media/KaTeX_SansSerif-Italic.YYjJ1zSn.ttf                                                                            22.36 kB
+2026-11-30T11:18:08.6878224Z .cloudflare/output/v0/workers/default/bundle/_next/static/media/KaTeX_SansSerif-Bold.CFMepnvq.ttf                                                                              24.50 kB
+2026-11-30T11:18:08.6879486Z .cloudflare/output/v0/workers/default/bundle/_next/static/media/KaTeX_Main-Bold.Cx986IdX.woff2                                                                                 25.32 kB
+2026-11-30T11:18:08.6880714Z .cloudflare/output/v0/workers/default/bundle/_next/static/media/inter-cyrillic-ext.Cpd2YT5r.woff2                                                                              25.84 kB
+2026-11-30T11:18:08.6882156Z .cloudflare/output/v0/workers/default/bundle/_next/static/media/KaTeX_Main-Regular.B22Nviop.woff2                                                                              26.27 kB
+2026-11-30T11:18:08.6883668Z .cloudflare/output/v0/workers/default/bundle/_next/static/media/KaTeX_Typewriter-Regular.D3Ib7_Hf.ttf                                                                          27.55 kB
+2026-11-30T11:18:08.6884922Z .cloudflare/output/v0/workers/default/bundle/_next/static/media/KaTeX_AMS-Regular.BQhdFMY1.woff2                                                                               28.07 kB
+2026-11-30T11:18:08.6886132Z .cloudflare/output/v0/workers/default/bundle/_next/static/media/KaTeX_Main-Bold.Jm3AIy58.woff                                                                                  29.91 kB
+2026-11-30T11:18:08.6887328Z .cloudflare/output/v0/workers/default/bundle/_next/static/media/KaTeX_Main-Regular.Dr94JaBh.woff                                                                               30.77 kB
+2026-11-30T11:18:08.6888554Z .cloudflare/output/v0/workers/default/bundle/_next/static/media/KaTeX_Math-BoldItalic.B3XSjfu4.ttf                                                                             31.19 kB
+2026-11-30T11:18:08.6889762Z .cloudflare/output/v0/workers/default/bundle/_next/static/media/KaTeX_Math-Italic.flOr_0UB.ttf                                                                                 31.30 kB
+2026-11-30T11:18:08.6890970Z .cloudflare/output/v0/workers/default/bundle/_next/static/media/KaTeX_Main-BoldItalic.DzxPMmG6.ttf                                                                             32.96 kB
+2026-11-30T11:18:08.6892185Z .cloudflare/output/v0/workers/default/bundle/_next/static/media/KaTeX_AMS-Regular.DMm9YOAa.woff                                                                                33.51 kB
+2026-11-30T11:18:08.6893410Z .cloudflare/output/v0/workers/default/bundle/_next/static/media/KaTeX_Main-Italic.3WenGoN9.ttf                                                                                 33.58 kB
+2026-11-30T11:18:08.6894864Z .cloudflare/output/v0/workers/default/bundle/_next/static/media/newsreader-latin-ext.ppjp2k5c.woff2                                                                            36.32 kB
+2026-11-30T11:18:08.6896258Z .cloudflare/output/v0/workers/default/bundle/_next/static/media/jetbrains-mono-latin.D000Msq0.woff2                                                                            40.48 kB
+2026-11-30T11:18:08.6897487Z .cloudflare/output/v0/workers/default/bundle/_next/static/media/inter-latin.8kRkwJBP.woff2                                                                                     48.43 kB
+2026-11-30T11:18:08.6898671Z .cloudflare/output/v0/workers/default/bundle/_next/static/media/KaTeX_Main-Bold.waoOVXN0.ttf                                                                                   51.33 kB
+2026-11-30T11:18:08.6899871Z .cloudflare/output/v0/workers/default/bundle/_next/static/media/KaTeX_Main-Regular.ypZvNtVU.ttf                                                                                53.58 kB
+2026-11-30T11:18:08.6901188Z .cloudflare/output/v0/workers/default/bundle/_next/static/media/newsreader-latin.T5L87s1n.woff2                                                                                58.15 kB
+2026-11-30T11:18:08.6902394Z .cloudflare/output/v0/workers/default/bundle/_next/static/media/KaTeX_AMS-Regular.DRggAlZN.ttf                                                                                 63.63 kB
+2026-11-30T11:18:08.6903699Z .cloudflare/output/v0/workers/default/bundle/_next/static/media/inter-latin-ext.B_-bZUTo.woff2                                                                                 85.27 kB
+2026-11-30T11:18:08.6905228Z .cloudflare/output/v0/workers/default/bundle/_next/static/css/G4ql-PIN.css                                                                                                     70.11 kB │ gzip:    13.37 kB
+2026-11-30T11:18:08.6906622Z .cloudflare/output/v0/workers/default/bundle/_next/static/navigation.react-server-C1pJwMqe.js                                                                                   0.04 kB │ gzip:     0.06 kB
+2026-11-30T11:18:08.6907957Z .cloudflare/output/v0/workers/default/bundle/index.js                                                                                                                           0.06 kB │ gzip:     0.08 kB
+2026-11-30T11:18:08.6909343Z .cloudflare/output/v0/workers/default/bundle/_next/static/cacheability-limits-BTpP4ZoO.js                                                                                       0.11 kB │ gzip:     0.13 kB │ map:     0.95 kB
+2026-11-30T11:18:08.6910798Z .cloudflare/output/v0/workers/default/bundle/_next/static/avatar-s_WMCaVK.js                                                                                                    0.14 kB │ gzip:     0.15 kB │ map:     0.57 kB
+2026-11-30T11:18:08.6912251Z .cloudflare/output/v0/workers/default/bundle/_next/static/work-unit-async-storage-DfLYVwR3.js                                                                                   0.19 kB │ gzip:     0.17 kB │ map:     1.20 kB
+2026-11-30T11:18:08.6914107Z .cloudflare/output/v0/workers/default/bundle/_next/static/cache-headers-PRkSv51s.js                                                                                             0.19 kB │ gzip:     0.18 kB │ map:     1.08 kB
+2026-11-30T11:18:08.6915846Z .cloudflare/output/v0/workers/default/bundle/_next/static/Search-CwHx0w0F.js                                                                                                    0.21 kB │ gzip:     0.20 kB │ map:     0.12 kB
+2026-11-30T11:18:08.6917281Z .cloudflare/output/v0/workers/default/bundle/_next/static/CopyPrompt-cWsd1kk2.js                                                                                                0.22 kB │ gzip:     0.20 kB │ map:     0.12 kB
+2026-11-30T11:18:08.6918713Z .cloudflare/output/v0/workers/default/bundle/_next/static/EventBanner-jrpVp3Vu.js                                                                                               0.22 kB │ gzip:     0.20 kB │ map:     0.13 kB
+2026-11-30T11:18:08.6920293Z .cloudflare/output/v0/workers/default/bundle/_next/static/page-DqBxJEBT.js                                                                                                      0.22 kB │ gzip:     0.19 kB │ map:     0.59 kB
+2026-11-30T11:18:08.6921781Z .cloudflare/output/v0/workers/default/bundle/_next/static/params-BWiuZBQk.js                                                                                                    0.23 kB │ gzip:     0.21 kB │ map:     1.29 kB
+2026-11-30T11:18:08.6923190Z .cloudflare/output/v0/workers/default/bundle/_next/static/route-Bu1BW9X6.js                                                                                                     0.24 kB │ gzip:     0.22 kB │ map:     0.75 kB
+2026-11-30T11:18:08.6924805Z .cloudflare/output/v0/workers/default/bundle/_next/static/time-C0-eDRFv.js                                                                                                      0.24 kB │ gzip:     0.19 kB │ map:     0.69 kB
+2026-11-30T11:18:08.6926403Z .cloudflare/output/v0/workers/default/bundle/_next/static/route-B4ZSkS_Q.js                                                                                                     0.25 kB │ gzip:     0.23 kB │ map:     0.55 kB
+2026-11-30T11:18:08.6927817Z .cloudflare/output/v0/workers/default/bundle/_next/static/compare-c1f121CO.js                                                                                                   0.29 kB │ gzip:     0.22 kB │ map:     1.65 kB
+2026-11-30T11:18:08.6929263Z .cloudflare/output/v0/workers/default/bundle/_next/static/framework~index-CKoifyzV.js                                                                                           0.29 kB │ gzip:     0.19 kB │ map:     0.60 kB
+2026-11-30T11:18:08.6930688Z .cloudflare/output/v0/workers/default/bundle/_next/static/route-BIlEGXj3.js                                                                                                     0.33 kB │ gzip:     0.27 kB │ map:     0.73 kB
+2026-11-30T11:18:08.6932112Z .cloudflare/output/v0/workers/default/bundle/_next/static/MathTitle-B9-wTfG1.js                                                                                                 0.34 kB │ gzip:     0.26 kB │ map:     0.71 kB
+2026-11-30T11:18:08.6933761Z .cloudflare/output/v0/workers/default/bundle/_next/static/route-B4JrYFjb.js                                                                                                     0.39 kB │ gzip:     0.31 kB │ map:     1.16 kB
+2026-11-30T11:18:08.6935235Z .cloudflare/output/v0/workers/default/bundle/_next/static/client-trace-metadata-DUR2PiYt.js                                                                                     0.40 kB │ gzip:     0.25 kB │ map:     5.82 kB
+2026-11-30T11:18:08.6936714Z .cloudflare/output/v0/workers/default/bundle/_next/static/SupporterBadge-DgjUhSvB.js                                                                                            0.40 kB │ gzip:     0.29 kB │ map:     0.88 kB
+2026-11-30T11:18:08.6938144Z .cloudflare/output/v0/workers/default/bundle/_next/static/Link-W-H8mW2z.js                                                                                                      0.40 kB │ gzip:     0.29 kB │ map:     0.82 kB
+2026-11-30T11:18:08.6939584Z .cloudflare/output/v0/workers/default/bundle/_next/static/revalidation-request-TGtzQJiR.js                                                                                      0.40 kB │ gzip:     0.29 kB │ map:     2.46 kB
+2026-11-30T11:18:08.6941061Z .cloudflare/output/v0/workers/default/bundle/_next/static/certificate-key-CKwaR7c1.js                                                                                           0.41 kB │ gzip:     0.31 kB │ map:     0.11 kB
+2026-11-30T11:18:08.6942498Z .cloudflare/output/v0/workers/default/bundle/_next/static/base-path-DhuerTYQ.js                                                                                                 0.42 kB │ gzip:     0.28 kB │ map:     3.14 kB
+2026-11-30T11:18:08.6944126Z .cloudflare/output/v0/workers/default/bundle/_next/static/asset-prefix-DG5zdfn4.js                                                                                              0.44 kB │ gzip:     0.29 kB │ map:     7.43 kB
+2026-11-30T11:18:08.6945740Z .cloudflare/output/v0/workers/default/bundle/_next/static/reviewlinks-Bq-NnOQy.js                                                                                               0.50 kB │ gzip:     0.39 kB │ map:     1.60 kB
+2026-11-30T11:18:08.6947223Z .cloudflare/output/v0/workers/default/bundle/_next/static/isolate-shared-promise-BjP3M6UV.js                                                                                    0.51 kB │ gzip:     0.34 kB │ map:     3.96 kB
+2026-11-30T11:18:08.6948668Z .cloudflare/output/v0/workers/default/bundle/_next/static/page-DaJ33THe.js                                                                                                      0.53 kB │ gzip:     0.35 kB │ map:     0.87 kB
+2026-11-30T11:18:08.6950253Z .cloudflare/output/v0/workers/default/bundle/_next/static/prerender-cache-life-header-B5nAw22D.js                                                                               0.55 kB │ gzip:     0.34 kB │ map:     2.11 kB
+2026-11-30T11:18:08.6951753Z .cloudflare/output/v0/workers/default/bundle/_next/static/parse-cookie-zxGDcAe2.js                                                                                              0.56 kB │ gzip:     0.36 kB │ map:     2.87 kB
+2026-11-30T11:18:08.6953166Z .cloudflare/output/v0/workers/default/bundle/_next/static/site-B6W2AGqK.js                                                                                                      0.57 kB │ gzip:     0.39 kB │ map:     1.50 kB
+2026-11-30T11:18:08.6954696Z .cloudflare/output/v0/workers/default/bundle/_next/static/als-registry-Ca9CZnfN.js                                                                                              0.58 kB │ gzip:     0.35 kB │ map:     0.29 kB
+2026-11-30T11:18:08.6956122Z .cloudflare/output/v0/workers/default/bundle/_next/static/route-CWeel1HQ.js                                                                                                     0.60 kB │ gzip:     0.39 kB │ map:     1.85 kB
+2026-11-30T11:18:08.6957525Z .cloudflare/output/v0/workers/default/bundle/_next/static/page-DjOIXIzO.js                                                                                                      0.61 kB │ gzip:     0.37 kB │ map:     1.25 kB
+2026-11-30T11:18:08.6958913Z .cloudflare/output/v0/workers/default/bundle/_next/static/page-hF091gPg.js                                                                                                      0.62 kB │ gzip:     0.38 kB │ map:     1.26 kB
+2026-11-30T11:18:08.6960310Z .cloudflare/output/v0/workers/default/bundle/_next/static/page-PQReZVRs.js                                                                                                      0.62 kB │ gzip:     0.38 kB │ map:     1.27 kB
+2026-11-30T11:18:08.6961719Z .cloudflare/output/v0/workers/default/bundle/_next/static/server-nuvKmqkz.js                                                                                                    0.70 kB │ gzip:     0.44 kB │ map:     7.45 kB
+2026-11-30T11:18:08.6963130Z .cloudflare/output/v0/workers/default/bundle/_next/static/DocList-DuqJzXzk.js                                                                                                   0.71 kB │ gzip:     0.40 kB │ map:     1.55 kB
+2026-11-30T11:18:08.6964619Z .cloudflare/output/v0/workers/default/bundle/_next/static/rolldown-runtime-XKyaHtl9.js                                                                                          0.72 kB │ gzip:     0.42 kB
+2026-11-30T11:18:08.6966090Z .cloudflare/output/v0/workers/default/bundle/_next/static/navigation-errors-DAOpTDSc.js                                                                                         0.73 kB │ gzip:     0.46 kB │ map:     6.18 kB
+2026-11-30T11:18:08.6967559Z .cloudflare/output/v0/workers/default/bundle/_next/static/proxy-trust-D6ehidnW.js                                                                                               0.75 kB │ gzip:     0.42 kB │ map:     4.66 kB
+2026-11-30T11:18:08.6969215Z .cloudflare/output/v0/workers/default/bundle/_next/static/dist-CeW7sDxB.js                                                                                                      0.77 kB │ gzip:     0.43 kB │ map:     3.02 kB
+2026-11-30T11:18:08.6970636Z .cloudflare/output/v0/workers/default/bundle/_next/static/page-BDfX2Qb0.js                                                                                                      0.81 kB │ gzip:     0.48 kB │ map:     1.24 kB
+2026-11-30T11:18:08.6972412Z .cloudflare/output/v0/workers/default/bundle/_next/static/isr-decision-BCQNg2k7.js                                                                                              0.82 kB │ gzip:     0.42 kB │ map:     4.62 kB
+2026-11-30T11:18:08.6974422Z .cloudflare/output/v0/workers/default/bundle/_next/static/implicit-tags-B4wj4oKu.js                                                                                             0.84 kB │ gzip:     0.49 kB │ map:     4.45 kB
+2026-11-30T11:18:08.6976070Z .cloudflare/output/v0/workers/default/bundle/_next/static/utils-JoVumalc.js                                                                                                     0.84 kB │ gzip:     0.40 kB │ map:    11.40 kB
+2026-11-30T11:18:08.6977519Z .cloudflare/output/v0/workers/default/bundle/_next/static/work-store-scope-DOFBwpJd.js                                                                                          0.86 kB │ gzip:     0.50 kB │ map:     6.46 kB
+2026-11-30T11:18:08.6978974Z .cloudflare/output/v0/workers/default/bundle/_next/static/route-C-t5y_sU.js                                                                                                     0.87 kB │ gzip:     0.57 kB │ map:     2.92 kB
+2026-11-30T11:18:08.6980436Z .cloudflare/output/v0/workers/default/bundle/_next/static/worker-prerender-discovery-B1TQ3dGB.js                                                                                0.89 kB │ gzip:     0.52 kB │ map:     4.43 kB
+2026-11-30T11:18:08.6981920Z .cloudflare/output/v0/workers/default/bundle/_next/static/route-Bfdy0I1q.js                                                                                                     0.91 kB │ gzip:     0.56 kB │ map:     3.19 kB
+2026-11-30T11:18:08.6983311Z .cloudflare/output/v0/workers/default/bundle/_next/static/page-Br6Mm_Tu.js                                                                                                      0.92 kB │ gzip:     0.58 kB │ map:     1.28 kB
+2026-11-30T11:18:08.6984847Z .cloudflare/output/v0/workers/default/bundle/_next/static/desk-Dyw4RqZ_.js                                                                                                      0.92 kB │ gzip:     0.55 kB │ map:     2.46 kB
+2026-11-30T11:18:08.6986260Z .cloudflare/output/v0/workers/default/bundle/_next/static/writeups-erlgDwUk.js                                                                                                  0.93 kB │ gzip:     0.57 kB │ map:     2.93 kB
+2026-11-30T11:18:08.6987904Z .cloudflare/output/v0/workers/default/bundle/_next/static/framework~index~page~page~layout~page~page~page~page~page~page~page~page~page~page~page~pag~g58p19zy-Cgluprpb.js      0.96 kB │ gzip:     0.57 kB │ map:     2.76 kB
+2026-11-30T11:18:08.6989573Z .cloudflare/output/v0/workers/default/bundle/_next/static/app-static-generation-BX8cz43B.js                                                                                     0.97 kB │ gzip:     0.55 kB │ map:     2.20 kB
+2026-11-30T11:18:08.6991081Z .cloudflare/output/v0/workers/default/bundle/_next/static/navigation-context-state-DJ4qmmQN.js                                                                                  0.99 kB │ gzip:     0.48 kB │ map:     6.75 kB
+2026-11-30T11:18:08.6992576Z .cloudflare/output/v0/workers/default/bundle/_next/static/app-action-request-BGVuFh-C.js                                                                                        0.99 kB │ gzip:     0.56 kB │ map:     3.88 kB
+2026-11-30T11:18:08.6994313Z .cloudflare/output/v0/workers/default/bundle/_next/static/http-error-responses-B2gV-Vqb.js                                                                                      1.01 kB │ gzip:     0.47 kB │ map:     6.04 kB
+2026-11-30T11:18:08.6995767Z .cloudflare/output/v0/workers/default/bundle/_next/static/route--UeaX014.js                                                                                                     1.02 kB │ gzip:     0.64 kB │ map:     3.32 kB
+2026-11-30T11:18:08.6997177Z .cloudflare/output/v0/workers/default/bundle/_next/static/route-DvC5VvXV.js                                                                                                     1.05 kB │ gzip:     0.67 kB │ map:     2.68 kB
+2026-11-30T11:18:08.6998576Z .cloudflare/output/v0/workers/default/bundle/_next/static/Title-mPKmupvd.js                                                                                                     1.15 kB │ gzip:     0.62 kB │ map:     2.82 kB
+2026-11-30T11:18:08.7000113Z .cloudflare/output/v0/workers/default/bundle/_next/static/ShareX-CH3k1wvo.js                                                                                                    1.18 kB │ gzip:     0.69 kB │ map:     2.70 kB
+2026-11-30T11:18:08.7001514Z .cloudflare/output/v0/workers/default/bundle/_next/static/steps-PHc6rhRC.js                                                                                                     1.24 kB │ gzip:     0.73 kB │ map:     4.72 kB
+2026-11-30T11:18:08.7002917Z .cloudflare/output/v0/workers/default/bundle/_next/static/route-BClKfZF1.js                                                                                                     1.33 kB │ gzip:     0.81 kB │ map:     4.66 kB
+2026-11-30T11:18:08.7004433Z .cloudflare/output/v0/workers/default/bundle/_next/static/cdn-cache-BLSML7Je.js                                                                                                 1.34 kB │ gzip:     0.74 kB │ map:     8.14 kB
+2026-11-30T11:18:08.7005849Z .cloudflare/output/v0/workers/default/bundle/_next/static/route-DR_x0SLk.js                                                                                                     1.37 kB │ gzip:     0.76 kB │ map:     4.45 kB
+2026-11-30T11:18:08.7007252Z .cloudflare/output/v0/workers/default/bundle/_next/static/ghoidc-FrZ2cwiF.js                                                                                                    1.47 kB │ gzip:     0.86 kB │ map:     5.40 kB
+2026-11-30T11:18:08.7008654Z .cloudflare/output/v0/workers/default/bundle/_next/static/route-BT7FnOD6.js                                                                                                     1.56 kB │ gzip:     0.88 kB │ map:     4.20 kB
+2026-11-30T11:18:08.7010120Z .cloudflare/output/v0/workers/default/bundle/_next/static/middleware-request-headers-BM5qQvSl.js                                                                                1.69 kB │ gzip:     0.82 kB │ map:    10.34 kB
+2026-11-30T11:18:08.7011605Z .cloudflare/output/v0/workers/default/bundle/_next/static/DocPage-Dr8zOTg2.js                                                                                                   1.70 kB │ gzip:     0.87 kB │ map:     3.33 kB
+2026-11-30T11:18:08.7013028Z .cloudflare/output/v0/workers/default/bundle/_next/static/stepinfo-Ckpg8mI5.js                                                                                                  1.72 kB │ gzip:     0.93 kB │ map:     6.74 kB
+2026-11-30T11:18:08.7014711Z .cloudflare/output/v0/workers/default/bundle/_next/static/render-8kIN2FYE.js                                                                                                    1.72 kB │ gzip:     0.97 kB │ map:     5.73 kB
+2026-11-30T11:18:08.7016191Z .cloudflare/output/v0/workers/default/bundle/_next/static/app-prerender-static-params-CvWdmPV9.js                                                                               1.73 kB │ gzip:     0.78 kB │ map:     7.93 kB
+2026-11-30T11:18:08.7017869Z .cloudflare/output/v0/workers/default/bundle/_next/static/app-page-segment-state-DlZunaTL.js                                                                                    1.74 kB │ gzip:     0.80 kB │ map:    10.57 kB
+2026-11-30T11:18:08.7019354Z .cloudflare/output/v0/workers/default/bundle/_next/static/route-CB-6n86w.js                                                                                                     1.76 kB │ gzip:     1.03 kB │ map:     5.69 kB
+2026-11-30T11:18:08.7020767Z .cloudflare/output/v0/workers/default/bundle/_next/static/page-wu5izVPw.js                                                                                                      2.00 kB │ gzip:     0.88 kB │ map:     3.89 kB
+2026-11-30T11:18:08.7022212Z .cloudflare/output/v0/workers/default/bundle/_next/static/supporters-8j6al3S7.js                                                                                                2.10 kB │ gzip:     1.13 kB │ map:     6.68 kB
+2026-11-30T11:18:08.7023946Z .cloudflare/output/v0/workers/default/bundle/_next/static/worker-image-optimization-CywttXPn.js                                                                                 2.13 kB │ gzip:     1.05 kB │ map:    10.44 kB
+2026-11-30T11:18:08.7025422Z .cloudflare/output/v0/workers/default/bundle/_next/static/page-BbZpKQox.js                                                                                                      2.18 kB │ gzip:     1.12 kB │ map:     4.21 kB
+2026-11-30T11:18:08.7026865Z .cloudflare/output/v0/workers/default/bundle/_next/static/ppr-fallback-shell-DYFzaxCa.js                                                                                        2.19 kB │ gzip:     0.98 kB │ map:    12.77 kB
+2026-11-30T11:18:08.7028301Z .cloudflare/output/v0/workers/default/bundle/_next/static/route-BA886azB.js                                                                                                     2.22 kB │ gzip:     1.06 kB │ map:     6.95 kB
+2026-11-30T11:18:08.7029735Z .cloudflare/output/v0/workers/default/bundle/_next/static/route-pattern-BLvVlmk6.js                                                                                             2.23 kB │ gzip:     0.87 kB │ map:    13.25 kB
+2026-11-30T11:18:08.7031174Z .cloudflare/output/v0/workers/default/bundle/_next/static/team-DVdkfVzj.js                                                                                                      2.26 kB │ gzip:     1.14 kB │ map:    11.84 kB
+2026-11-30T11:18:08.7032567Z .cloudflare/output/v0/workers/default/bundle/_next/static/page-ClmhsKiz.js                                                                                                      2.27 kB │ gzip:     1.05 kB │ map:     4.35 kB
+2026-11-30T11:18:08.7034043Z .cloudflare/output/v0/workers/default/bundle/_next/static/page-B_moB-4k.js                                                                                                      2.45 kB │ gzip:     0.99 kB │ map:     5.31 kB
+2026-11-30T11:18:08.7035438Z .cloudflare/output/v0/workers/default/bundle/_next/static/page-CkLKOpIj.js                                                                                                      2.57 kB │ gzip:     1.11 kB │ map:     5.01 kB
+2026-11-30T11:18:08.7036903Z .cloudflare/output/v0/workers/default/bundle/_next/static/app-prerender-endpoints-CeN1-Qd1.js                                                                                   2.62 kB │ gzip:     1.06 kB │ map:     8.77 kB
+2026-11-30T11:18:08.7038368Z .cloudflare/output/v0/workers/default/bundle/_next/static/headers-CJkKCpLj.js                                                                                                   2.69 kB │ gzip:     1.14 kB │ map:    21.88 kB
+2026-11-30T11:18:08.7039779Z .cloudflare/output/v0/workers/default/bundle/_next/static/page-BAu2uVtg.js                                                                                                      2.74 kB │ gzip:     1.19 kB │ map:     4.80 kB
+2026-11-30T11:18:08.7041180Z .cloudflare/output/v0/workers/default/bundle/_next/static/page-D-wlIftP.js                                                                                                      2.82 kB │ gzip:     1.34 kB │ map:     6.44 kB
+2026-11-30T11:18:08.7042721Z .cloudflare/output/v0/workers/default/bundle/_next/static/thenable-params-DpYgYSNH.js                                                                                           2.82 kB │ gzip:     1.09 kB │ map:    14.16 kB
+2026-11-30T11:18:08.7044283Z .cloudflare/output/v0/workers/default/bundle/_next/static/pendingprs-DiDh4iIZ.js                                                                                                2.87 kB │ gzip:     1.40 kB │ map:    12.12 kB
+2026-11-30T11:18:08.7045701Z .cloudflare/output/v0/workers/default/bundle/_next/static/page-B3ttXSMk.js                                                                                                      2.87 kB │ gzip:     1.37 kB │ map:     3.81 kB
+2026-11-30T11:18:08.7047307Z .cloudflare/output/v0/workers/default/bundle/_next/static/route-ppbBED8r.js                                                                                                     2.91 kB │ gzip:     1.57 kB │ map:     7.57 kB
+2026-11-30T11:18:08.7048716Z .cloudflare/output/v0/workers/default/bundle/_next/static/route-CKhBtVNo.js                                                                                                     2.93 kB │ gzip:     1.50 kB │ map:     8.62 kB
+2026-11-30T11:18:08.7050168Z .cloudflare/output/v0/workers/default/bundle/_next/static/app-page-cache-render-CPUTHjCc.js                                                                                     2.93 kB │ gzip:     1.33 kB │ map:    10.71 kB
+2026-11-30T11:18:08.7051627Z .cloudflare/output/v0/workers/default/bundle/_next/static/route-kab5EOXy.js                                                                                                     3.22 kB │ gzip:     1.61 kB │ map:     9.97 kB
+2026-11-30T11:18:08.7053028Z .cloudflare/output/v0/workers/default/bundle/_next/static/page-BXuMXBSn.js                                                                                                      3.27 kB │ gzip:     1.26 kB │ map:     7.83 kB
+2026-11-30T11:18:08.7054696Z .cloudflare/output/v0/workers/default/bundle/_next/static/isr-cache-3Cte0YC2.js                                                                                                 3.45 kB │ gzip:     1.68 kB │ map:    23.92 kB
+2026-11-30T11:18:08.7056117Z .cloudflare/output/v0/workers/default/bundle/_next/static/page-CZrPuaHK.js                                                                                                      3.54 kB │ gzip:     1.56 kB │ map:     5.01 kB
+2026-11-30T11:18:08.7057546Z .cloudflare/output/v0/workers/default/bundle/_next/static/deskoffline-B2c5aZN3.js                                                                                               3.57 kB │ gzip:     1.72 kB │ map:    13.87 kB
+2026-11-30T11:18:08.7058968Z .cloudflare/output/v0/workers/default/bundle/_next/static/page-CUq-eeGD.js                                                                                                      3.64 kB │ gzip:     1.66 kB │ map:     6.28 kB
+2026-11-30T11:18:08.7060411Z .cloudflare/output/v0/workers/default/bundle/_next/static/request-error-log-BzS53dr8.js                                                                                         3.69 kB │ gzip:     1.57 kB │ map:    28.69 kB
+2026-11-30T11:18:08.7061846Z .cloudflare/output/v0/workers/default/bundle/_next/static/route-WvwhF4PI.js                                                                                                     3.79 kB │ gzip:     1.73 kB │ map:    12.19 kB
+2026-11-30T11:18:08.7063517Z .cloudflare/output/v0/workers/default/bundle/_next/static/snippet-BI5Irzmx.js                                                                                                   3.87 kB │ gzip:     1.97 kB │ map:    12.65 kB
+2026-11-30T11:18:08.7064933Z .cloudflare/output/v0/workers/default/bundle/_next/static/cert-Brsm09jH.js                                                                                                      4.04 kB │ gzip:     1.99 kB │ map:    13.57 kB
+2026-11-30T11:18:08.7066498Z .cloudflare/output/v0/workers/default/bundle/_next/static/metadata-routes-Dy0Rc8HV.js                                                                                           4.20 kB │ gzip:     1.55 kB │ map:    23.74 kB
+2026-11-30T11:18:08.7067983Z .cloudflare/output/v0/workers/default/bundle/_next/static/request-pipeline-lkHh8yIS.js                                                                                          4.24 kB │ gzip:     1.76 kB │ map:    40.37 kB
+2026-11-30T11:18:08.7069410Z .cloudflare/output/v0/workers/default/bundle/_next/static/page-BvjjaI7W.js                                                                                                      4.29 kB │ gzip:     1.91 kB │ map:     6.30 kB
+2026-11-30T11:18:08.7070806Z .cloudflare/output/v0/workers/default/bundle/_next/static/page-HQhtKiko.js                                                                                                      4.43 kB │ gzip:     1.82 kB │ map:     8.51 kB
+2026-11-30T11:18:08.7072347Z .cloudflare/output/v0/workers/default/bundle/_next/static/cache-handler-COEOtNPD.js                                                                                             4.48 kB │ gzip:     1.67 kB │ map:    19.30 kB
+2026-11-30T11:18:08.7073917Z .cloudflare/output/v0/workers/default/bundle/_next/static/app-page-tracing-D5PtWFFk.js                                                                                          4.62 kB │ gzip:     2.30 kB │ map:    17.75 kB
+2026-11-30T11:18:08.7075351Z .cloudflare/output/v0/workers/default/bundle/_next/static/page-BgyxJdIZ.js                                                                                                      4.85 kB │ gzip:     1.98 kB │ map:    10.86 kB
+2026-11-30T11:18:08.7076751Z .cloudflare/output/v0/workers/default/bundle/_next/static/page-V7Xaf8Xi.js                                                                                                      4.86 kB │ gzip:     1.62 kB │ map:    11.07 kB
+2026-11-30T11:18:08.7078163Z .cloudflare/output/v0/workers/default/bundle/_next/static/page-DKMdYvVG.js                                                                                                      4.87 kB │ gzip:     2.12 kB │ map:     8.84 kB
+2026-11-30T11:18:08.7079561Z .cloudflare/output/v0/workers/default/bundle/_next/static/impact-CwAXxVIm.js                                                                                                    4.87 kB │ gzip:     2.26 kB │ map:     0.13 kB
+2026-11-30T11:18:08.7080957Z .cloudflare/output/v0/workers/default/bundle/_next/static/page-Du6fDU_x.js                                                                                                      5.20 kB │ gzip:     2.04 kB │ map:     8.22 kB
+2026-11-30T11:18:08.7082337Z .cloudflare/output/v0/workers/default/bundle/_next/static/page-B7BPV_X8.js                                                                                                      5.23 kB │ gzip:     2.30 kB │ map:    12.43 kB
+2026-11-30T11:18:08.7083827Z .cloudflare/output/v0/workers/default/bundle/_next/static/page-CKGGsh4y.js                                                                                                      5.29 kB │ gzip:     2.25 kB │ map:    12.03 kB
+2026-11-30T11:18:08.7085261Z .cloudflare/output/v0/workers/default/bundle/_next/static/request-context-ChJ0W5pf.js                                                                                           5.37 kB │ gzip:     2.17 kB │ map:    27.14 kB
+2026-11-30T11:18:08.7086692Z .cloudflare/output/v0/workers/default/bundle/_next/static/route-LDuEK6hG.js                                                                                                     5.51 kB │ gzip:     2.58 kB │ map:    18.09 kB
+2026-11-30T11:18:08.7088112Z .cloudflare/output/v0/workers/default/bundle/_next/static/submissions-D6Nnvir5.js                                                                                               5.53 kB │ gzip:     2.45 kB │ map:    18.68 kB
+2026-11-30T11:18:08.7089658Z .cloudflare/output/v0/workers/default/bundle/_next/static/page-BHEhwbTm.js                                                                                                      5.78 kB │ gzip:     2.72 kB │ map:    12.42 kB
+2026-11-30T11:18:08.7091297Z .cloudflare/output/v0/workers/default/bundle/_next/static/framework~index~page~page~layout~page~page~page~page~page~page~page~page~page~page~page~pag~ixy4fpyx-CcOTYhCj.js      5.85 kB │ gzip:     2.41 kB │ map:    23.97 kB
+2026-11-30T11:18:08.7092903Z .cloudflare/output/v0/workers/default/bundle/_next/static/page-D-D7gEIz.js                                                                                                      5.86 kB │ gzip:     2.21 kB │ map:    12.78 kB
+2026-11-30T11:18:08.7094651Z .cloudflare/output/v0/workers/default/bundle/_next/static/middleware-response-headers-FzXW0RZU.js                                                                               5.87 kB │ gzip:     2.34 kB │ map:    31.81 kB
+2026-11-30T11:18:08.7096321Z .cloudflare/output/v0/workers/default/bundle/_next/static/SponsorStrip-Bmbq4ymE.js                                                                                              6.01 kB │ gzip:     2.43 kB │ map:     4.10 kB
+2026-11-30T11:18:08.7097769Z .cloudflare/output/v0/workers/default/bundle/_next/static/page-DozwUwGt.js                                                                                                      6.20 kB │ gzip:     2.32 kB │ map:    12.52 kB
+2026-11-30T11:18:08.7099217Z .cloudflare/output/v0/workers/default/bundle/_next/static/file-based-metadata-bofRlMSI.js                                                                                       6.79 kB │ gzip:     2.53 kB │ map:    32.01 kB
+2026-11-30T11:18:08.7100667Z .cloudflare/output/v0/workers/default/bundle/_next/static/collab-DEmQvUWK.js                                                                                                    6.83 kB │ gzip:     2.75 kB │ map:    13.33 kB
+2026-11-30T11:18:08.7102131Z .cloudflare/output/v0/workers/default/bundle/_next/static/response-stage-policy-TwaNh01_.js                                                                                     6.88 kB │ gzip:     2.40 kB │ map:    32.59 kB
+2026-11-30T11:18:08.7103741Z .cloudflare/output/v0/workers/default/bundle/_next/static/app-rsc-response-stage-DIHhaPNo.js                                                                                    7.60 kB │ gzip:     2.67 kB │ map:    23.12 kB
+2026-11-30T11:18:08.7105212Z .cloudflare/output/v0/workers/default/bundle/_next/static/page-bNH7XjB2.js                                                                                                      7.92 kB │ gzip:     3.04 kB │ map:    18.70 kB
+2026-11-30T11:18:08.7106651Z .cloudflare/output/v0/workers/default/bundle/_next/static/route-miss-response-DrPPKTsf.js                                                                                       8.00 kB │ gzip:     2.76 kB │ map:    41.39 kB
+2026-11-30T11:18:08.7108153Z .cloudflare/output/v0/workers/default/bundle/_next/static/app-page-cache-DxjVJYry.js                                                                                            8.21 kB │ gzip:     2.87 kB │ map:    64.88 kB
+2026-11-30T11:18:08.7109627Z .cloudflare/output/v0/workers/default/bundle/_next/static/app-worker-stages-BOoOLFn4.js                                                                                         8.31 kB │ gzip:     3.36 kB │ map:    53.11 kB
+2026-11-30T11:18:08.7111096Z .cloudflare/output/v0/workers/default/bundle/_next/static/config-headers-BOFKCzj0.js                                                                                            8.58 kB │ gzip:     3.51 kB │ map:    88.68 kB
+2026-11-30T11:18:08.7112513Z .cloudflare/output/v0/workers/default/bundle/_next/static/md-CmQR-J2n.js                                                                                                        9.77 kB │ gzip:     4.48 kB │ map:     7.43 kB
+2026-11-30T11:18:08.7114183Z .cloudflare/output/v0/workers/default/bundle/_next/static/app-page-cache-finalizer-BM054yUM.js                                                                                  9.88 kB │ gzip:     3.44 kB │ map:    36.30 kB
+2026-11-30T11:18:08.7115644Z .cloudflare/output/v0/workers/default/bundle/_next/static/db-Cu2pGsjZ.js                                                                                                       10.04 kB │ gzip:     3.88 kB │ map:    50.62 kB
+2026-11-30T11:18:08.7117088Z .cloudflare/output/v0/workers/default/bundle/_next/static/cacheability-request-C-7yAhi7.js                                                                                     10.89 kB │ gzip:     3.81 kB │ map:    44.03 kB
+2026-11-30T11:18:08.7118605Z .cloudflare/output/v0/workers/default/bundle/_next/static/app-route-handler-dispatch-g4yLBrbY.js                                                                               10.92 kB │ gzip:     4.12 kB │ map:    38.31 kB
+2026-11-30T11:18:08.7120247Z .cloudflare/output/v0/workers/default/bundle/_next/static/ledger-CRCjwrTd.js                                                                                                   11.53 kB │ gzip:     4.41 kB │ map:    46.91 kB
+2026-11-30T11:18:08.7121756Z .cloudflare/output/v0/workers/default/bundle/_next/static/metadata-route-response-DHqCPBhI.js                                                                                  12.59 kB │ gzip:     4.48 kB │ map:    46.51 kB
+2026-11-30T11:18:08.7123258Z .cloudflare/output/v0/workers/default/bundle/_next/static/client-build-files-Cu3yFUan.js                                                                                       12.89 kB │ gzip:     5.25 kB │ map:    68.66 kB
+2026-11-30T11:18:08.7124800Z .cloudflare/output/v0/workers/default/bundle/_next/static/page-BtdPbJPY.js                                                                                                     13.44 kB │ gzip:     4.47 kB │ map:    31.25 kB
+2026-11-30T11:18:08.7126222Z .cloudflare/output/v0/workers/default/bundle/_next/static/placeholders-Bh1JMuvM.js                                                                                             16.04 kB │ gzip:     2.73 kB │ map:     0.10 kB
+2026-11-30T11:18:08.7127684Z .cloudflare/output/v0/workers/default/bundle/_next/static/navigation-signal-D3nsJKwg.js                                                                                        16.32 kB │ gzip:     5.78 kB │ map:    87.75 kB
+2026-11-30T11:18:08.7129124Z .cloudflare/output/v0/workers/default/bundle/_next/static/route-7j_K9tcc.js                                                                                                    18.86 kB │ gzip:     7.95 kB │ map:    33.16 kB
+2026-11-30T11:18:08.7130540Z .cloudflare/output/v0/workers/default/bundle/_next/static/text-stream-CqVSdFOj.js                                                                                              19.57 kB │ gzip:     6.17 kB │ map:    77.11 kB
+2026-11-30T11:18:08.7131971Z .cloudflare/output/v0/workers/default/bundle/_next/static/route-Bs2He2h1.js                                                                                                    19.68 kB │ gzip:     8.59 kB │ map:    44.12 kB
+2026-11-30T11:18:08.7133632Z .cloudflare/output/v0/workers/default/bundle/_next/static/app-route-handler-execution-pg9X6Ool.js                                                                              21.55 kB │ gzip:     7.23 kB │ map:    87.13 kB
+2026-11-30T11:18:08.7135172Z .cloudflare/output/v0/workers/default/bundle/_next/static/page-FPJpnd5f.js                                                                                                     25.99 kB │ gzip:     8.36 kB │ map:    64.50 kB
+2026-11-30T11:18:08.7136579Z .cloudflare/output/v0/workers/default/bundle/_next/static/join-bSQbSX4M.js                                                                                                     26.86 kB │ gzip:    11.48 kB │ map:    28.45 kB
+2026-11-30T11:18:08.7138016Z .cloudflare/output/v0/workers/default/bundle/_next/static/fetch-cache-gh7fZ9PB.js                                                                                              32.30 kB │ gzip:    10.83 kB │ map:   171.71 kB
+2026-11-30T11:18:08.7139577Z .cloudflare/output/v0/workers/default/bundle/_next/static/server-Bxawp5-B.js                                                                                                   32.53 kB │ gzip:    12.75 kB │ map:   120.98 kB
+2026-11-30T11:18:08.7140986Z .cloudflare/output/v0/workers/default/bundle/_next/static/page-Df-RdrS1.js                                                                                                     32.88 kB │ gzip:    10.72 kB │ map:    94.68 kB
+2026-11-30T11:18:08.7142604Z .cloudflare/output/v0/workers/default/bundle/_next/static/framework~index~page~page~layout~page~page~page~page~page~page~page~page~page~page~page~pag~nskrpqc0-NUuulu1s.js     56.53 kB │ gzip:    17.23 kB │ map:    16.71 kB
+2026-11-30T11:18:08.7144434Z .cloudflare/output/v0/workers/default/bundle/_next/static/event-CYLx9Tpi.js                                                                                                    56.71 kB │ gzip:    18.42 kB │ map:     3.75 kB
+2026-11-30T11:18:08.7145857Z .cloudflare/output/v0/workers/default/bundle/_next/static/points-DWyHc-_v.js                                                                                                  106.04 kB │ gzip:    28.31 kB │ map:     5.26 kB
+2026-11-30T11:18:08.7147271Z .cloudflare/output/v0/workers/default/bundle/_next/static/pending-smJqYTlz.js                                                                                                 108.95 kB │ gzip:    17.13 kB │ map:     0.97 kB
+2026-11-30T11:18:08.7148692Z .cloudflare/output/v0/workers/default/bundle/_next/static/katex-DqzQOzxn.js                                                                                                   263.38 kB │ gzip:    77.50 kB │ map:   983.90 kB
+2026-11-30T11:18:08.7150127Z .cloudflare/output/v0/workers/default/bundle/_next/static/worker-entry-BxiM7vPB.js                                                                                            335.43 kB │ gzip:    80.75 kB │ map: 1,069.09 kB
+2026-11-30T11:18:08.7151592Z .cloudflare/output/v0/workers/default/bundle/_next/static/community_review-CFUZ1ARz.js                                                                                      4,194.00 kB │ gzip: 1,045.69 kB │ map:     0.13 kB
+2026-11-30T11:18:08.7153023Z .cloudflare/output/v0/workers/default/bundle/_next/static/catalog-Vin-S-7M.js                                                                                               9,895.32 kB │ gzip: 2,156.80 kB │ map:    66.54 kB
+2026-11-30T11:18:08.7153704Z 
+2026-11-30T11:18:08.7646829Z [33m[33m[INEFFECTIVE_DYNAMIC_IMPORT] [0mapp/layout.tsx is dynamically imported by \0virtual:vinext-rsc-entry but also statically imported by \0virtual:vinext-rsc-entry, dynamic import will not move module into another chunk.
+2026-11-30T11:18:08.7648587Z [39m
+2026-11-30T11:18:08.7652170Z [33m[plugin rsc:inject-async-local-storage] [33m[SOURCEMAP_BROKEN] [0mSourcemap is likely to be incorrect: a plugin (rsc:inject-async-local-storage) was used to transform files, but didn't generate a sourcemap for the transformation. Consult the plugin documentation for help: https://rolldown.rs/guide/troubleshooting#warning-sourcemap-is-likely-to-be-incorrect
+2026-11-30T11:18:08.7655037Z [39m
+2026-11-30T11:18:08.7658539Z [33m[plugin rsc:inject-async-local-storage] [33m[SOURCEMAP_BROKEN] [0mSourcemap is likely to be incorrect: a plugin (rsc:inject-async-local-storage) was used to transform files, but didn't generate a sourcemap for the transformation. Consult the plugin documentation for help: https://rolldown.rs/guide/troubleshooting#warning-sourcemap-is-likely-to-be-incorrect
+2026-11-30T11:18:08.7661101Z [39m
+2026-11-30T11:18:08.7664987Z [33m[plugin rsc:virtual:vite-rsc/assets-manifest] [33m[SOURCEMAP_BROKEN] [0mSourcemap is likely to be incorrect: a plugin (rsc:virtual:vite-rsc/assets-manifest) was used to transform files, but didn't generate a sourcemap for the transformation. Consult the plugin documentation for help: https://rolldown.rs/guide/troubleshooting#warning-sourcemap-is-likely-to-be-incorrect
+2026-11-30T11:18:08.7667653Z [39m
+2026-11-30T11:18:08.7671496Z [33m[plugin vinext:action-owner-manifest] [33m[SOURCEMAP_BROKEN] [0mSourcemap is likely to be incorrect: a plugin (vinext:action-owner-manifest) was used to transform files, but didn't generate a sourcemap for the transformation. Consult the plugin documentation for help: https://rolldown.rs/guide/troubleshooting#warning-sourcemap-is-likely-to-be-incorrect
+2026-11-30T11:18:08.7674256Z [39m
+2026-11-30T11:18:08.7701561Z [32m✓ built in 5.08s[39m
+2026-11-30T11:18:08.7729552Z [33m[33m[PLUGIN_TIMINGS] [0mJavaScript callbacks ran for 3.2s of this 5.1s build (63%).
+2026-11-30T11:18:08.7731288Z The slowest callbacks, timed inside each callback (the wait before a callback starts is excluded, the time it awaits is included):
+2026-11-30T11:18:08.7732924Z   - plugin vite-plugin-commonjs transform (23%, 1.1s, 45 calls)
+2026-11-30T11:18:08.7734181Z Additional callback time came from the callbacks below and from callbacks under 1s.
+2026-11-30T11:18:08.7736120Z 9 callbacks are listed without a time. Their calls overlapped, so the time inside one call includes work from other calls. To find their cost, profile the build with `node --cpu-prof`:
+2026-11-30T11:18:08.7737601Z   - plugin rsc:virtual-client-package resolveId (2257 calls)
+2026-11-30T11:18:08.7738284Z   - plugin alias resolveId (2155 calls)
+2026-11-30T11:18:08.7738957Z   - plugin vinext:og-inline-fetch-assets resolveId (1945 calls)
+2026-11-30T11:18:08.7739667Z   … and 6 more
+2026-11-30T11:18:08.7740524Z See https://rolldown.rs/reference/InputOptions.checks#bundlertimings for more details.
+2026-11-30T11:18:08.7741335Z [39m
+2026-11-30T11:18:08.7741932Z [34m[4/5] build client environment...[39m
+2026-11-30T11:18:08.7742917Z [36mvite v8.3.8 [32mbuilding client environment for production...[36m[39m
+2026-11-30T11:18:08.7775102Z [33m`output.codeSplitting.groups[0].name` is a function. Set `output.codeSplitting.groups[0].debugName` so the bundler timing report can identify this group.[39m
+2026-11-30T11:18:08.7777630Z [33m`output.codeSplitting.groups[1].name` is a function. Set `output.codeSplitting.groups[1].debugName` so the bundler timing report can identify this group.[39m
+2026-11-30T11:18:08.7780029Z [33m`output.codeSplitting.groups[2].name` is a function. Set `output.codeSplitting.groups[2].debugName` so the bundler timing report can identify this group.[39m
+2026-11-30T11:18:08.9621702Z transforming...
+2026-11-30T11:18:09.2546960Z ✓ 196 modules transformed.
+2026-11-30T11:18:09.3027149Z rendering chunks...
+2026-11-30T11:18:09.3766292Z computing gzip size...
+2026-11-30T11:18:09.3822170Z .cloudflare/output/v0/workers/default/assets/.vite/vinext-client-reference-sources.json                       0.76 kB │ gzip:  0.31 kB
+2026-11-30T11:18:09.3824204Z .cloudflare/output/v0/workers/default/assets/_next/static/media/jetbrains-mono-latin-ext-hu.C2AqcwF5.woff2    1.57 kB
+2026-11-30T11:18:09.3825934Z .cloudflare/output/v0/workers/default/assets/_next/static/media/jetbrains-mono-cyrillic-ext.BDfYyz3N.woff2    2.02 kB
+2026-11-30T11:18:09.3827631Z .cloudflare/output/v0/workers/default/assets/_next/static/media/inter-latin-ext-hu.9T7OZmr1.woff2             2.02 kB
+2026-11-30T11:18:09.3828691Z .cloudflare/output/v0/workers/default/assets/_next/static/media/newsreader-latin-ext-hu.BYJKo6Xv.woff2        2.17 kB
+2026-11-30T11:18:09.3829973Z .cloudflare/output/v0/workers/default/assets/vinext-client-entry-manifest.json                                2.33 kB │ gzip:  0.51 kB
+2026-11-30T11:18:09.3831151Z .cloudflare/output/v0/workers/default/assets/_next/static/media/KaTeX_Size3-Regular.gV2CO0n9.woff2            3.62 kB
+2026-11-30T11:18:09.3832111Z .cloudflare/output/v0/workers/default/assets/_next/static/media/KaTeX_Size3-Regular.CTq5MqoE.woff             4.42 kB
+2026-11-30T11:18:09.3833051Z .cloudflare/output/v0/workers/default/assets/_next/static/media/KaTeX_Size4-Regular.Dl5lxZxV.woff2            4.92 kB
+2026-11-30T11:18:09.3834234Z .cloudflare/output/v0/workers/default/assets/_next/static/media/KaTeX_Size2-Regular.Dy4dx90m.woff2            5.20 kB
+2026-11-30T11:18:09.3835400Z .cloudflare/output/v0/workers/default/assets/_next/static/media/KaTeX_Size1-Regular.mCD8mA8B.woff2            5.46 kB
+2026-11-30T11:18:09.3836337Z .cloudflare/output/v0/workers/default/assets/_next/static/media/KaTeX_Size4-Regular.BF-4gkZK.woff             5.98 kB
+2026-11-30T11:18:09.3837241Z .cloudflare/output/v0/workers/default/assets/_next/static/media/KaTeX_Size2-Regular.oD1tc_U0.woff             6.18 kB
+2026-11-30T11:18:09.3838246Z .cloudflare/output/v0/workers/default/assets/_next/static/media/KaTeX_Size1-Regular.C195tn64.woff             6.49 kB
+2026-11-30T11:18:09.3839377Z .cloudflare/output/v0/workers/default/assets/_next/static/media/KaTeX_Caligraphic-Regular.Di6jR-x-.woff2      6.90 kB
+2026-11-30T11:18:09.3840479Z .cloudflare/output/v0/workers/default/assets/_next/static/media/KaTeX_Caligraphic-Bold.Dq_IR9rO.woff2         6.91 kB
+2026-11-30T11:18:09.3841549Z .cloudflare/output/v0/workers/default/assets/.vite/manifest.json                                              7.21 kB │ gzip:  1.04 kB
+2026-11-30T11:18:09.3842479Z .cloudflare/output/v0/workers/default/assets/_next/static/media/jetbrains-mono-vietnamese.DKSNrh_I.woff2      7.46 kB
+2026-11-30T11:18:09.3843394Z .cloudflare/output/v0/workers/default/assets/_next/static/media/KaTeX_Size3-Regular.DgpXs0kz.ttf              7.58 kB
+2026-11-30T11:18:09.3844536Z .cloudflare/output/v0/workers/default/assets/_next/static/media/KaTeX_Caligraphic-Regular.CTRA-rTL.woff       7.65 kB
+2026-11-30T11:18:09.3845451Z .cloudflare/output/v0/workers/default/assets/_next/static/media/KaTeX_Caligraphic-Bold.BEiXGLvX.woff          7.71 kB
+2026-11-30T11:18:09.3846598Z .cloudflare/output/v0/workers/default/assets/_next/static/media/jetbrains-mono-greek.Bmts2-vi.woff2           9.08 kB
+2026-11-30T11:18:09.3847532Z .cloudflare/output/v0/workers/default/assets/_next/static/media/KaTeX_Script-Regular.D3wIWfF6.woff2           9.64 kB
+2026-11-30T11:18:09.3848444Z .cloudflare/output/v0/workers/default/assets/_next/static/media/inter-vietnamese.YEzCLjIM.woff2              10.28 kB
+2026-11-30T11:18:09.3849345Z .cloudflare/output/v0/workers/default/assets/_next/static/media/KaTeX_SansSerif-Regular.DDBCnlJ7.woff2       10.34 kB
+2026-11-30T11:18:09.3850238Z .cloudflare/output/v0/workers/default/assets/_next/static/media/KaTeX_Size4-Regular.DWFBv043.ttf             10.36 kB
+2026-11-30T11:18:09.3851137Z .cloudflare/output/v0/workers/default/assets/_next/static/media/KaTeX_Script-Regular.D5yQViql.woff           10.58 kB
+2026-11-30T11:18:09.3852046Z .cloudflare/output/v0/workers/default/assets/_next/static/media/inter-greek-ext.Ai74Rjx-.woff2               11.27 kB
+2026-11-30T11:18:09.3852950Z .cloudflare/output/v0/workers/default/assets/_next/static/media/KaTeX_Fraktur-Regular.CTYiF6lA.woff2         11.31 kB
+2026-11-30T11:18:09.3854439Z .cloudflare/output/v0/workers/default/assets/_next/static/media/KaTeX_Fraktur-Bold.CL6g_b3V.woff2            11.34 kB
+2026-11-30T11:18:09.3855374Z .cloudflare/output/v0/workers/default/assets/_next/static/media/KaTeX_Size2-Regular.B7gKUWhC.ttf             11.50 kB
+2026-11-30T11:18:09.3856298Z .cloudflare/output/v0/workers/default/assets/_next/static/media/newsreader-vietnamese.CjmLAiqB.woff2         11.85 kB
+2026-11-30T11:18:09.3857217Z .cloudflare/output/v0/workers/default/assets/_next/static/media/KaTeX_SansSerif-Italic.C3H0VqGB.woff2        12.02 kB
+2026-11-30T11:18:09.3858130Z .cloudflare/output/v0/workers/default/assets/_next/static/media/jetbrains-mono-cyrillic.DDOGhiFY.woff2       12.06 kB
+2026-11-30T11:18:09.3859064Z .cloudflare/output/v0/workers/default/assets/_next/static/media/KaTeX_SansSerif-Bold.D1sUS0GD.woff2          12.21 kB
+2026-11-30T11:18:09.3859968Z .cloudflare/output/v0/workers/default/assets/_next/static/media/KaTeX_Size1-Regular.Dbsnue_I.ttf             12.22 kB
+2026-11-30T11:18:09.3860996Z .cloudflare/output/v0/workers/default/assets/_next/static/media/KaTeX_SansSerif-Regular.CS6fqUqJ.woff        12.31 kB
+2026-11-30T11:18:09.3862168Z .cloudflare/output/v0/workers/default/assets/_next/static/media/KaTeX_Caligraphic-Regular.wX97UBjC.ttf       12.34 kB
+2026-11-30T11:18:09.3863105Z .cloudflare/output/v0/workers/default/assets/_next/static/media/KaTeX_Caligraphic-Bold.ATXxdsX0.ttf          12.36 kB
+2026-11-30T11:18:09.3864249Z .cloudflare/output/v0/workers/default/assets/_next/static/media/KaTeX_Fraktur-Regular.Dxdc4cR9.woff          13.20 kB
+2026-11-30T11:18:09.3865176Z .cloudflare/output/v0/workers/default/assets/_next/static/media/KaTeX_Fraktur-Bold.BsDP51OF.woff             13.29 kB
+2026-11-30T11:18:09.3866080Z .cloudflare/output/v0/workers/default/assets/_next/static/media/KaTeX_Typewriter-Regular.CO6r4hn1.woff2      13.56 kB
+2026-11-30T11:18:09.3866992Z .cloudflare/output/v0/workers/default/assets/_next/static/media/KaTeX_SansSerif-Italic.DN2j7dab.woff         14.11 kB
+2026-11-30T11:18:09.3868051Z .cloudflare/output/v0/workers/default/assets/_next/static/media/KaTeX_SansSerif-Bold.DbIhKOiC.woff           14.40 kB
+2026-11-30T11:18:09.3869192Z .cloudflare/output/v0/workers/default/assets/_next/static/media/jetbrains-mono-latin-ext.Dey_PoKW.woff2      15.20 kB
+2026-11-30T11:18:09.3870266Z .cloudflare/output/v0/workers/default/assets/_next/static/media/KaTeX_Typewriter-Regular.C0xS9mPB.woff       16.02 kB
+2026-11-30T11:18:09.3871182Z .cloudflare/output/v0/workers/default/assets/_next/static/media/KaTeX_Math-BoldItalic.CZnvNsCZ.woff2         16.40 kB
+2026-11-30T11:18:09.3872082Z .cloudflare/output/v0/workers/default/assets/_next/static/media/KaTeX_Math-Italic.t53AETM-.woff2             16.44 kB
+2026-11-30T11:18:09.3872987Z .cloudflare/output/v0/workers/default/assets/_next/static/media/KaTeX_Script-Regular.C5JkGWo-.ttf            16.64 kB
+2026-11-30T11:18:09.3874143Z .cloudflare/output/v0/workers/default/assets/_next/static/media/KaTeX_Main-BoldItalic.DxDJ3AOS.woff2         16.78 kB
+2026-11-30T11:18:09.3875058Z .cloudflare/output/v0/workers/default/assets/_next/static/media/KaTeX_Main-Italic.NWA7e6Wa.woff2             16.98 kB
+2026-11-30T11:18:09.3875963Z .cloudflare/output/v0/workers/default/assets/_next/static/media/KaTeX_Math-BoldItalic.iY-2wyZ7.woff          18.66 kB
+2026-11-30T11:18:09.3877134Z .cloudflare/output/v0/workers/default/assets/_next/static/media/inter-cyrillic.C5ekK6td.woff2                18.74 kB
+2026-11-30T11:18:09.3878095Z .cloudflare/output/v0/workers/default/assets/_next/static/media/KaTeX_Math-Italic.DA0__PXp.woff              18.74 kB
+2026-11-30T11:18:09.3878987Z .cloudflare/output/v0/workers/default/assets/_next/static/media/inter-greek.BQL42Lnq.woff2                   19.04 kB
+2026-11-30T11:18:09.3879903Z .cloudflare/output/v0/workers/default/assets/_next/static/media/KaTeX_Main-BoldItalic.SpSLRI95.woff          19.41 kB
+2026-11-30T11:18:09.3880839Z .cloudflare/output/v0/workers/default/assets/_next/static/media/KaTeX_SansSerif-Regular.BNo7hRIc.ttf         19.43 kB
+2026-11-30T11:18:09.3881753Z .cloudflare/output/v0/workers/default/assets/_next/static/media/KaTeX_Fraktur-Regular.CB_wures.ttf           19.57 kB
+2026-11-30T11:18:09.3882665Z .cloudflare/output/v0/workers/default/assets/_next/static/media/KaTeX_Fraktur-Bold.BdnERNNW.ttf              19.58 kB
+2026-11-30T11:18:09.3883751Z .cloudflare/output/v0/workers/default/assets/_next/static/media/KaTeX_Main-Italic.BMLOBm91.woff              19.67 kB
+2026-11-30T11:18:09.3884973Z .cloudflare/output/v0/workers/default/assets/_next/static/media/KaTeX_SansSerif-Italic.YYjJ1zSn.ttf          22.36 kB
+2026-11-30T11:18:09.3885911Z .cloudflare/output/v0/workers/default/assets/_next/static/media/KaTeX_SansSerif-Bold.CFMepnvq.ttf            24.50 kB
+2026-11-30T11:18:09.3886835Z .cloudflare/output/v0/workers/default/assets/_next/static/media/KaTeX_Main-Bold.Cx986IdX.woff2               25.32 kB
+2026-11-30T11:18:09.3887741Z .cloudflare/output/v0/workers/default/assets/_next/static/media/inter-cyrillic-ext.Cpd2YT5r.woff2            25.84 kB
+2026-11-30T11:18:09.3888657Z .cloudflare/output/v0/workers/default/assets/_next/static/media/KaTeX_Main-Regular.B22Nviop.woff2            26.27 kB
+2026-11-30T11:18:09.3889696Z .cloudflare/output/v0/workers/default/assets/_next/static/media/KaTeX_Typewriter-Regular.D3Ib7_Hf.ttf        27.55 kB
+2026-11-30T11:18:09.3890602Z .cloudflare/output/v0/workers/default/assets/_next/static/media/KaTeX_AMS-Regular.BQhdFMY1.woff2             28.07 kB
+2026-11-30T11:18:09.3891499Z .cloudflare/output/v0/workers/default/assets/_next/static/media/KaTeX_Main-Bold.Jm3AIy58.woff                29.91 kB
+2026-11-30T11:18:09.3892387Z .cloudflare/output/v0/workers/default/assets/_next/static/media/KaTeX_Main-Regular.Dr94JaBh.woff             30.77 kB
+2026-11-30T11:18:09.3893281Z .cloudflare/output/v0/workers/default/assets/_next/static/media/KaTeX_Math-BoldItalic.B3XSjfu4.ttf           31.19 kB
+2026-11-30T11:18:09.3894382Z .cloudflare/output/v0/workers/default/assets/_next/static/media/KaTeX_Math-Italic.flOr_0UB.ttf               31.30 kB
+2026-11-30T11:18:09.3895571Z .cloudflare/output/v0/workers/default/assets/_next/static/media/KaTeX_Main-BoldItalic.DzxPMmG6.ttf           32.96 kB
+2026-11-30T11:18:09.3896591Z .cloudflare/output/v0/workers/default/assets/_next/static/media/KaTeX_AMS-Regular.DMm9YOAa.woff              33.51 kB
+2026-11-30T11:18:09.3897521Z .cloudflare/output/v0/workers/default/assets/_next/static/media/KaTeX_Main-Italic.3WenGoN9.ttf               33.58 kB
+2026-11-30T11:18:09.3898431Z .cloudflare/output/v0/workers/default/assets/_next/static/media/newsreader-latin-ext.ppjp2k5c.woff2          36.32 kB
+2026-11-30T11:18:09.3899358Z .cloudflare/output/v0/workers/default/assets/_next/static/media/jetbrains-mono-latin.D000Msq0.woff2          40.48 kB
+2026-11-30T11:18:09.3900260Z .cloudflare/output/v0/workers/default/assets/_next/static/media/inter-latin.8kRkwJBP.woff2                   48.43 kB
+2026-11-30T11:18:09.3901154Z .cloudflare/output/v0/workers/default/assets/_next/static/media/KaTeX_Main-Bold.waoOVXN0.ttf                 51.33 kB
+2026-11-30T11:18:09.3902052Z .cloudflare/output/v0/workers/default/assets/_next/static/media/KaTeX_Main-Regular.ypZvNtVU.ttf              53.58 kB
+2026-11-30T11:18:09.3903043Z .cloudflare/output/v0/workers/default/assets/_next/static/media/newsreader-latin.T5L87s1n.woff2              58.15 kB
+2026-11-30T11:18:09.3904502Z .cloudflare/output/v0/workers/default/assets/_next/static/media/KaTeX_AMS-Regular.DRggAlZN.ttf               63.63 kB
+2026-11-30T11:18:09.3906122Z .cloudflare/output/v0/workers/default/assets/_next/static/media/inter-latin-ext.B_-bZUTo.woff2               85.27 kB
+2026-11-30T11:18:09.3908020Z .cloudflare/output/v0/workers/default/assets/_next/static/css/G4ql-PIN.css                                   70.11 kB │ gzip: 13.37 kB
+2026-11-30T11:18:09.3909905Z .cloudflare/output/v0/workers/default/assets/_next/static/chunks/BUtzHfgH.js                                  0.14 kB │ gzip:  0.13 kB
+2026-11-30T11:18:09.3911824Z .cloudflare/output/v0/workers/default/assets/_next/static/chunks/C_e231tF.js                                  0.26 kB │ gzip:  0.21 kB
+2026-11-30T11:18:09.3913711Z .cloudflare/output/v0/workers/default/assets/_next/static/chunks/P-15qt7x.js                                  0.46 kB │ gzip:  0.32 kB
+2026-11-30T11:18:09.3915049Z .cloudflare/output/v0/workers/default/assets/_next/static/chunks/ClyX-HO3.js                                  0.48 kB │ gzip:  0.35 kB
+2026-11-30T11:18:09.3916321Z .cloudflare/output/v0/workers/default/assets/_next/static/chunks/CcyWYbDU.js                                  0.75 kB │ gzip:  0.45 kB
+2026-11-30T11:18:09.3917475Z .cloudflare/output/v0/workers/default/assets/_next/static/chunks/jx_rkGEd.js                                  0.89 kB │ gzip:  0.53 kB
+2026-11-30T11:18:09.3918709Z .cloudflare/output/v0/workers/default/assets/_next/static/chunks/B1gfAKEJ.js                                  1.30 kB │ gzip:  0.78 kB
+2026-11-30T11:18:09.3919940Z .cloudflare/output/v0/workers/default/assets/_next/static/chunks/BUZNPJF8.js                                  1.34 kB │ gzip:  0.61 kB
+2026-11-30T11:18:09.3921185Z .cloudflare/output/v0/workers/default/assets/_next/static/chunks/Dhmyeozp.js                                  1.48 kB │ gzip:  0.43 kB
+2026-11-30T11:18:09.3922587Z .cloudflare/output/v0/workers/default/assets/_next/static/chunks/DBwB7jKg.js                                  1.67 kB │ gzip:  0.81 kB
+2026-11-30T11:18:09.3924116Z .cloudflare/output/v0/workers/default/assets/_next/static/chunks/C0hDZuJz.js                                  2.96 kB │ gzip:  1.41 kB
+2026-11-30T11:18:09.3925381Z .cloudflare/output/v0/workers/default/assets/_next/static/chunks/Da_DhuEx.js                                  3.69 kB │ gzip:  1.69 kB
+2026-11-30T11:18:09.3926591Z .cloudflare/output/v0/workers/default/assets/_next/static/chunks/CW_8gCOw.js                                  3.83 kB │ gzip:  1.93 kB
+2026-11-30T11:18:09.3927781Z .cloudflare/output/v0/workers/default/assets/_next/static/chunks/BXlrL7FU.js                                  4.25 kB │ gzip:  1.91 kB
+2026-11-30T11:18:09.3929172Z .cloudflare/output/v0/workers/default/assets/_next/static/chunks/BW0mRybt.js                                  5.76 kB │ gzip:  0.67 kB
+2026-11-30T11:18:09.3930247Z .cloudflare/output/v0/workers/default/assets/_next/static/chunks/C-HEw47N.js                                  6.05 kB │ gzip:  2.33 kB
+2026-11-30T11:18:09.3931300Z .cloudflare/output/v0/workers/default/assets/_next/static/chunks/DRCV0_oy.js                                 11.09 kB │ gzip:  4.29 kB
+2026-11-30T11:18:09.3932341Z .cloudflare/output/v0/workers/default/assets/_next/static/chunks/DqJ8y_jl.js                                 13.71 kB │ gzip:  5.22 kB
+2026-11-30T11:18:09.3933380Z .cloudflare/output/v0/workers/default/assets/_next/static/chunks/Cyr4Zm7Q.js                                107.47 kB │ gzip: 32.03 kB
+2026-11-30T11:18:09.3934621Z .cloudflare/output/v0/workers/default/assets/_next/static/chunks/DkqeZylu.js                                146.43 kB │ gzip: 44.68 kB
+2026-11-30T11:18:09.3936094Z .cloudflare/output/v0/workers/default/assets/_next/static/chunks/B0PXqnjO.js                                219.27 kB │ gzip: 68.42 kB
+2026-11-30T11:18:09.3936925Z 
+2026-11-30T11:18:09.3937244Z [32m✓ built in 619ms[39m
+2026-11-30T11:18:09.3968319Z [34m[5/5] build ssr environment...[39m
+2026-11-30T11:18:09.3969325Z [36mvite v8.3.8 [32mbuilding ssr environment for production...[36m[39m
+2026-11-30T11:18:09.4182724Z transforming...
+2026-11-30T11:18:09.6976575Z ✓ 185 modules transformed.
+2026-11-30T11:18:09.8326060Z rendering chunks...
+2026-11-30T11:18:09.9824779Z computing gzip size...
+2026-11-30T11:18:09.9867770Z .cloudflare/output/v0/workers/default/bundle/ssr/_next/static/navigation-server-CylOBTMq.js            0.04 kB │ gzip:  0.06 kB
+2026-11-30T11:18:09.9869089Z .cloudflare/output/v0/workers/default/bundle/ssr/_next/static/app-nav-failure-handler-BW2-CIfV.js      0.13 kB │ gzip:  0.13 kB │ map:   2.76 kB
+2026-11-30T11:18:09.9870294Z .cloudflare/output/v0/workers/default/bundle/ssr/_next/static/Link-ENOxEccw.js                         0.19 kB │ gzip:  0.18 kB │ map:   0.77 kB
+2026-11-30T11:18:09.9871473Z .cloudflare/output/v0/workers/default/bundle/ssr/_next/static/static.edge-CQperz17.js                  0.26 kB │ gzip:  0.20 kB │ map:   0.69 kB
+2026-11-30T11:18:09.9872664Z .cloudflare/output/v0/workers/default/bundle/ssr/_next/static/PrintButton--PXZDVSR.js                  0.26 kB │ gzip:  0.23 kB │ map:   0.52 kB
+2026-11-30T11:18:09.9874284Z .cloudflare/output/v0/workers/default/bundle/ssr/_next/static/hybrid-client-route-owner-D2TL_8nm.js    0.33 kB │ gzip:  0.24 kB │ map:  29.78 kB
+2026-11-30T11:18:09.9875525Z .cloudflare/output/v0/workers/default/bundle/ssr/_next/static/jsx-runtime-LKYXHABd.js                  0.48 kB │ gzip:  0.34 kB │ map:   2.15 kB
+2026-11-30T11:18:09.9876674Z .cloudflare/output/v0/workers/default/bundle/ssr/_next/static/CopyPrompt-DcbyEEwR.js                   0.53 kB │ gzip:  0.38 kB │ map:   1.33 kB
+2026-11-30T11:18:09.9877879Z .cloudflare/output/v0/workers/default/bundle/ssr/_next/static/layout-segment-context-Cnn2sII4.js       0.58 kB │ gzip:  0.39 kB │ map:   3.40 kB
+2026-11-30T11:18:09.9879094Z .cloudflare/output/v0/workers/default/bundle/ssr/_next/static/rolldown-runtime-XKyaHtl9.js             0.72 kB │ gzip:  0.42 kB
+2026-11-30T11:18:09.9880685Z .cloudflare/output/v0/workers/default/bundle/ssr/_next/static/streamed-icons-Bjxs8xAA.js               0.78 kB │ gzip:  0.50 kB │ map:   2.78 kB
+2026-11-30T11:18:09.9881898Z .cloudflare/output/v0/workers/default/bundle/ssr/_next/static/AutoRefresh-DVhSMa92.js                  0.97 kB │ gzip:  0.59 kB │ map:   2.39 kB
+2026-11-30T11:18:09.9883089Z .cloudflare/output/v0/workers/default/bundle/ssr/_next/static/client-page-root-DvlP80XI.js             1.02 kB │ gzip:  0.60 kB │ map:   7.50 kB
+2026-11-30T11:18:09.9884592Z .cloudflare/output/v0/workers/default/bundle/ssr/_next/static/navigation-C2F0EW_y.js                   1.11 kB │ gzip:  0.56 kB │ map:  25.27 kB
+2026-11-30T11:18:09.9886374Z .cloudflare/output/v0/workers/default/bundle/ssr/_next/static/app-router-scroll-state-Chjrq4uf.js      1.13 kB │ gzip:  0.60 kB │ map:   5.90 kB
+2026-11-30T11:18:09.9887624Z .cloudflare/output/v0/workers/default/bundle/ssr/_next/static/navigation-errors-CtjzsIPH.js            1.22 kB │ gzip:  0.69 kB │ map:   8.00 kB
+2026-11-30T11:18:09.9888815Z .cloudflare/output/v0/workers/default/bundle/ssr/_next/static/NavController-BVtq3Ssb.js                1.31 kB │ gzip:  0.62 kB │ map:   4.06 kB
+2026-11-30T11:18:09.9889970Z .cloudflare/output/v0/workers/default/bundle/ssr/_next/static/Footprint-ciiBmDMo.js                    1.35 kB │ gzip:  0.82 kB │ map:   4.16 kB
+2026-11-30T11:18:09.9891425Z .cloudflare/output/v0/workers/default/bundle/ssr/_next/static/navigation-context-state-B806QbwH.js     1.64 kB │ gzip:  0.68 kB │ map:   8.11 kB
+2026-11-30T11:18:09.9892653Z .cloudflare/output/v0/workers/default/bundle/ssr/_next/static/SponsorBand-BcQo4cjo.js                  1.73 kB │ gzip:  0.85 kB │ map:   5.07 kB
+2026-11-30T11:18:09.9894094Z .cloudflare/output/v0/workers/default/bundle/ssr/_next/static/app-router-scroll-BDL9QzrO.js            2.55 kB │ gzip:  1.16 kB │ map:  10.74 kB
+2026-11-30T11:18:09.9895314Z .cloudflare/output/v0/workers/default/bundle/ssr/_next/static/ContributorsTable-WPH6r8GZ.js            3.02 kB │ gzip:  1.46 kB │ map:   8.86 kB
+2026-11-30T11:18:09.9896510Z .cloudflare/output/v0/workers/default/bundle/ssr/_next/static/EventBanner-B3zQ6amC.js                  3.75 kB │ gzip:  1.74 kB │ map:   4.93 kB
+2026-11-30T11:18:09.9897664Z .cloudflare/output/v0/workers/default/bundle/ssr/_next/static/MapCanvas-BD9To5TT.js                    3.88 kB │ gzip:  1.97 kB │ map:  11.42 kB
+2026-11-30T11:18:09.9898811Z .cloudflare/output/v0/workers/default/bundle/ssr/_next/static/react-dom-BRJCdz-1.js                    3.94 kB │ gzip:  1.45 kB │ map:  13.95 kB
+2026-11-30T11:18:09.9899950Z .cloudflare/output/v0/workers/default/bundle/ssr/_next/static/VerifyBox-2EY2hQpw.js                    4.30 kB │ gzip:  1.95 kB │ map:  14.52 kB
+2026-11-30T11:18:09.9901076Z .cloudflare/output/v0/workers/default/bundle/ssr/_next/static/Search-Dkpy_ig5.js                       6.10 kB │ gzip:  2.36 kB │ map:  15.82 kB
+2026-11-30T11:18:09.9902218Z .cloudflare/output/v0/workers/default/bundle/ssr/_next/static/error-boundary-CsQQiQSb.js               6.33 kB │ gzip:  2.03 kB │ map:  24.56 kB
+2026-11-30T11:18:09.9903355Z .cloudflare/output/v0/workers/default/bundle/ssr/_next/static/react-CQmtu_zT.js                        7.64 kB │ gzip:  2.95 kB │ map:  30.46 kB
+2026-11-30T11:18:09.9904570Z .cloudflare/output/v0/workers/default/bundle/ssr/_next/static/link-8Ex7DKUr.js                        10.08 kB │ gzip:  4.23 kB │ map:  99.01 kB
+2026-11-30T11:18:09.9905710Z .cloudflare/output/v0/workers/default/bundle/ssr/_next/static/app-elements-D2L2lwbE.js                11.12 kB │ gzip:  3.46 kB │ map:  48.35 kB
+2026-11-30T11:18:09.9906892Z .cloudflare/output/v0/workers/default/bundle/ssr/_next/static/app-router-navigation-DRrL3t8-.js       52.29 kB │ gzip: 15.04 kB │ map: 267.78 kB
+2026-11-30T11:18:09.9908007Z .cloudflare/output/v0/workers/default/bundle/ssr/index.js                                            302.22 kB │ gzip: 95.71 kB │ map: 900.86 kB
+2026-11-30T11:18:09.9908456Z 
+2026-11-30T11:18:09.9980616Z [33m[33m[INEFFECTIVE_DYNAMIC_IMPORT] [0mnode_modules/vinext/dist/shims/slot.js is dynamically imported by \0virtual:vite-rsc/client-references but also statically imported by node_modules/vinext/dist/server/app-route-tree.js, node_modules/vinext/dist/server/app-ssr-entry.js, node_modules/vinext/dist/shims/client-page-root.js, dynamic import will not move module into another chunk.
+2026-11-30T11:18:09.9983892Z [39m
+2026-11-30T11:18:09.9987905Z [33m[33m[INEFFECTIVE_DYNAMIC_IMPORT] [0mnode_modules/vinext/dist/shims/default-global-error.js is dynamically imported by \0virtual:vite-rsc/client-references but also statically imported by node_modules/vinext/dist/server/app-ssr-entry.js, node_modules/vinext/dist/shims/error-boundary.js, dynamic import will not move module into another chunk.
+2026-11-30T11:18:09.9991125Z [39m
+2026-11-30T11:18:09.9995155Z [33m[plugin rsc:inject-async-local-storage] [33m[SOURCEMAP_BROKEN] [0mSourcemap is likely to be incorrect: a plugin (rsc:inject-async-local-storage) was used to transform files, but didn't generate a sourcemap for the transformation. Consult the plugin documentation for help: https://rolldown.rs/guide/troubleshooting#warning-sourcemap-is-likely-to-be-incorrect
+2026-11-30T11:18:09.9998288Z [39m
+2026-11-30T11:18:10.0002112Z [33m[plugin rsc:inject-async-local-storage] [33m[SOURCEMAP_BROKEN] [0mSourcemap is likely to be incorrect: a plugin (rsc:inject-async-local-storage) was used to transform files, but didn't generate a sourcemap for the transformation. Consult the plugin documentation for help: https://rolldown.rs/guide/troubleshooting#warning-sourcemap-is-likely-to-be-incorrect
+2026-11-30T11:18:10.0005085Z [39m
+2026-11-30T11:18:10.0008786Z [33m[plugin rsc:virtual:vite-rsc/assets-manifest] [33m[SOURCEMAP_BROKEN] [0mSourcemap is likely to be incorrect: a plugin (rsc:virtual:vite-rsc/assets-manifest) was used to transform files, but didn't generate a sourcemap for the transformation. Consult the plugin documentation for help: https://rolldown.rs/guide/troubleshooting#warning-sourcemap-is-likely-to-be-incorrect
+2026-11-30T11:18:10.0010487Z [32m✓ built in 603ms[39m
+2026-11-30T11:18:10.0011334Z [39m
+2026-11-30T11:18:10.1571315Z 
+2026-11-30T11:18:10.1582598Z   Route (app)
+2026-11-30T11:18:10.1583346Z   ┌ ◐ /                      (60s)
+2026-11-30T11:18:10.1584193Z   ├ ◐ /a/:handle             (120s)
+2026-11-30T11:18:10.1584713Z   ├ λ /api/certificate     
+2026-11-30T11:18:10.1585197Z   ├ λ /api/desk/beat       
+2026-11-30T11:18:10.1585664Z   ├ λ /api/desk/board      
+2026-11-30T11:18:10.1586119Z   ├ λ /api/desk/bundle     
+2026-11-30T11:18:10.1586587Z   ├ λ /api/desk/next       
+2026-11-30T11:18:10.1586910Z   ├ λ /api/desk/note       
+2026-11-30T11:18:10.1587178Z   ├ λ /api/desk/release    
+2026-11-30T11:18:10.1587489Z   ├ λ /api/github-sponsors 
+2026-11-30T11:18:10.1587765Z   ├ λ /api/kofi            
+2026-11-30T11:18:10.1588033Z   ├ λ /api/ledger          
+2026-11-30T11:18:10.1588294Z   ├ λ /api/map             
+2026-11-30T11:18:10.1588566Z   ├ λ /api/pending         
+2026-11-30T11:18:10.1588835Z   ├ λ /api/problems        
+2026-11-30T11:18:10.1589096Z   ├ λ /api/problems/:id    
+2026-11-30T11:18:10.1589364Z   ├ λ /api/solved          
+2026-11-30T11:18:10.1589627Z   ├ λ /api/solved-elsewhere
+2026-11-30T11:18:10.1589885Z   ├ λ /api/stats           
+2026-11-30T11:18:10.1590139Z   ├ λ /api/verdict         
+2026-11-30T11:18:10.1590401Z   ├ λ /api/verify          
+2026-11-30T11:18:10.1590689Z   ├ ◐ /board                 (120s)
+2026-11-30T11:18:10.1590981Z   ├ ƒ /c/:id/:handle       
+2026-11-30T11:18:10.1591277Z   ├ ◐ /calendar              (600s)
+2026-11-30T11:18:10.1591593Z   ├ ◐ /contributors          (300s)
+2026-11-30T11:18:10.1591896Z   ├ ◐ /feed                  (30s)
+2026-11-30T11:18:10.1592655Z   ├ ◐ /graveyard             (300s)
+2026-11-30T11:18:10.1593169Z   ├ ? /impact              
+2026-11-30T11:18:10.1593896Z   ├ ? /join                
+2026-11-30T11:18:10.1594370Z   ├ λ /join.txt            
+2026-11-30T11:18:10.1594821Z   ├ ◐ /labs                  (300s)
+2026-11-30T11:18:10.1595476Z   ├ ? /letters             
+2026-11-30T11:18:10.1595862Z   ├ ƒ /letters/:slug       
+2026-11-30T11:18:10.1596259Z   ├ ◐ /live                  (30s)
+2026-11-30T11:18:10.1596634Z   ├ ? /map                 
+2026-11-30T11:18:10.1596976Z   ├ ? /news                
+2026-11-30T11:18:10.1597324Z   ├ ƒ /news/:slug          
+2026-11-30T11:18:10.1597728Z   ├ ◐ /p/:id                 (120s)
+2026-11-30T11:18:10.1598120Z   ├ λ /p/:id/agent.txt     
+2026-11-30T11:18:10.1598481Z   ├ ? /papers              
+2026-11-30T11:18:10.1598837Z   ├ ƒ /papers/:slug        
+2026-11-30T11:18:10.1599203Z   ├ ? /papers/how          
+2026-11-30T11:18:10.1599570Z   ├ ? /papers/wanted       
+2026-11-30T11:18:10.1599976Z   ├ ◐ /prizes                (300s)
+2026-11-30T11:18:10.1600429Z   ├ ◐ /programs              (300s)
+2026-11-30T11:18:10.1600870Z   ├ ◐ /programs/:source      (300s)
+2026-11-30T11:18:10.1601267Z   ├ ? /propose             
+2026-11-30T11:18:10.1601667Z   ├ ◐ /review                (300s)
+2026-11-30T11:18:10.1602106Z   ├ ◐ /solved                (60s)
+2026-11-30T11:18:10.1602565Z   ├ ◐ /solved/:kind          (60s)
+2026-11-30T11:18:10.1603005Z   ├ ? /sponsors            
+2026-11-30T11:18:10.1603403Z   ├ ? /status              
+2026-11-30T11:18:10.1604148Z   ├ ? /support             
+2026-11-30T11:18:10.1604504Z   └ ? /verify              
+2026-11-30T11:18:10.1604655Z 
+2026-11-30T11:18:10.1604814Z   λ API  ƒ Dynamic  ◐ ISR  ? Unknown
+2026-11-30T11:18:10.1604998Z 
+2026-11-30T11:18:10.1605266Z   ? Some routes could not be classified. vinext currently uses static analysis
+2026-11-30T11:18:10.1605855Z     and cannot detect dynamic API usage (headers(), cookies(), etc.) at build time.
+2026-11-30T11:18:10.1606388Z     Automatic classification will be improved in a future release.
+2026-11-30T11:18:10.1606674Z 
+2026-11-30T11:18:10.1606772Z   Build complete.
+2026-11-30T11:18:10.1606903Z 
+2026-11-30T11:18:10.3046390Z ##[group]Run (npx vite preview --port 3123 > preview.log 2>&1 &)
+2026-11-30T11:18:10.3047245Z [36;1m(npx vite preview --port 3123 > preview.log 2>&1 &)[0m
+2026-11-30T11:18:10.3048347Z [36;1mfor i in $(seq 1 60); do curl -s -o /dev/null localhost:3123/cdn-cgi/local/explorer/api/d1/database && break; sleep 1; done[0m
+2026-11-30T11:18:10.3049565Z [36;1mnode scripts/seed_d1.mjs --local http://localhost:3123[0m
+2026-11-30T11:18:10.3050410Z [36;1mnode scripts/seed_d1.mjs --local http://localhost:3123 --part mo[0m
+2026-11-30T11:18:10.3097026Z shell: /usr/bin/bash -e {0}
+2026-11-30T11:18:10.3097493Z ##[endgroup]
+2026-11-30T11:18:19.7071198Z 64349/64349 statements
+2026-11-30T11:18:19.7071661Z loaded 64349 statements (catalog.sql) into local D1
+2026-11-30T11:18:32.4062346Z 33175/33175 statements
+2026-11-30T11:18:32.4062854Z loaded 33175 statements (catalog-mo.sql) into local D1
+2026-11-30T11:18:32.4426352Z ##[group]Run npx playwright install --with-deps chromium
+2026-11-30T11:18:32.4426823Z [36;1mnpx playwright install --with-deps chromium[0m
+2026-11-30T11:18:32.4427558Z [36;1mset -o pipefail; BASE=http://localhost:3123 node tests/e2e.mjs 2>&1 | tee e2e.log || { grep -h '^FAIL' e2e.log | head -5 | sed 's/^/::error title=e2e::/'; exit 1; }[0m
+2026-11-30T11:18:32.4459730Z shell: /usr/bin/bash -e {0}
+2026-11-30T11:18:32.4460000Z ##[endgroup]
+2026-11-30T11:18:33.1547521Z Installing dependencies...
+2026-11-30T11:18:33.1667758Z Switching to root user to install dependencies...
+2026-11-30T11:18:33.2515436Z Get:1 file:/etc/apt/apt-mirrors.txt Mirrorlist [144 B]
+2026-11-30T11:18:33.2819451Z Get:6 https://packages.microsoft.com/ubuntu/26.04/prod resolute InRelease [3964 B]
+2026-11-30T11:18:33.2939861Z Hit:2 http://azure.archive.ubuntu.com/ubuntu resolute InRelease
+2026-11-30T11:18:33.2968746Z Get:3 http://azure.archive.ubuntu.com/ubuntu resolute-updates InRelease [137 kB]
+2026-11-30T11:18:33.3004288Z Get:4 http://azure.archive.ubuntu.com/ubuntu resolute-backports InRelease [137 kB]
+2026-11-30T11:18:33.3032670Z Get:5 http://azure.archive.ubuntu.com/ubuntu resolute-security InRelease [137 kB]
+2026-11-30T11:18:33.3145152Z Get:7 https://packages.microsoft.com/ubuntu/26.04/prod resolute/main amd64 Packages [192 kB]
+2026-11-30T11:18:33.3361603Z Get:8 https://packages.microsoft.com/ubuntu/26.04/prod resolute/main arm64 Packages [178 kB]
+2026-11-30T11:18:33.3483042Z Get:9 http://azure.archive.ubuntu.com/ubuntu resolute-updates/main amd64v3 Packages [928 kB]
+2026-11-30T11:18:33.3564559Z Get:10 http://azure.archive.ubuntu.com/ubuntu resolute-updates/main Translation-en [205 kB]
+2026-11-30T11:18:33.3584889Z Get:11 http://azure.archive.ubuntu.com/ubuntu resolute-updates/universe amd64v3 Packages [402 kB]
+2026-11-30T11:18:33.3684713Z Get:12 http://azure.archive.ubuntu.com/ubuntu resolute-updates/universe Translation-en [127 kB]
+2026-11-30T11:18:33.3695891Z Get:13 http://azure.archive.ubuntu.com/ubuntu resolute-updates/restricted amd64v3 Packages [640 kB]
+2026-11-30T11:18:33.3716538Z Get:14 http://azure.archive.ubuntu.com/ubuntu resolute-updates/restricted Translation-en [132 kB]
+2026-11-30T11:18:33.3840948Z Get:15 http://azure.archive.ubuntu.com/ubuntu resolute-security/main amd64v3 Packages [765 kB]
+2026-11-30T11:18:33.3889110Z Get:16 http://azure.archive.ubuntu.com/ubuntu resolute-security/main Translation-en [165 kB]
+2026-11-30T11:18:33.3896191Z Get:17 http://azure.archive.ubuntu.com/ubuntu resolute-security/universe amd64v3 Packages [229 kB]
+2026-11-30T11:18:33.3917077Z Get:18 http://azure.archive.ubuntu.com/ubuntu resolute-security/universe Translation-en [74.4 kB]
+2026-11-30T11:18:33.4360146Z Get:19 http://azure.archive.ubuntu.com/ubuntu resolute-security/restricted amd64v3 Packages [618 kB]
+2026-11-30T11:18:33.4391365Z Get:20 http://azure.archive.ubuntu.com/ubuntu resolute-security/restricted Translation-en [128 kB]
+2026-11-30T11:18:36.5837668Z Fetched 5199 kB in 0s (12.3 MB/s)
+2026-11-30T11:18:37.2391983Z Reading package lists...
+2026-11-30T11:18:37.2651468Z Reading package lists...
+2026-11-30T11:18:37.4175300Z Building dependency tree...
+2026-11-30T11:18:37.4182446Z Reading state information...
+2026-11-30T11:18:37.4495573Z libatk-bridge2.0-0t64 is already the newest version (2.60.4-0ubuntu0.1).
+2026-11-30T11:18:37.4496352Z libatk-bridge2.0-0t64 set to manually installed.
+2026-11-30T11:18:37.4497047Z libatk1.0-0t64 is already the newest version (2.60.4-0ubuntu0.1).
+2026-11-30T11:18:37.4497762Z libatk1.0-0t64 set to manually installed.
+2026-11-30T11:18:37.4498420Z libatspi2.0-0t64 is already the newest version (2.60.4-0ubuntu0.1).
+2026-11-30T11:18:37.4499056Z libatspi2.0-0t64 set to manually installed.
+2026-11-30T11:18:37.4499653Z libcairo2 is already the newest version (1.18.4-3).
+2026-11-30T11:18:37.4500194Z libcairo2 set to manually installed.
+2026-11-30T11:18:37.4500804Z libcups2t64 is already the newest version (2.4.16-1ubuntu1.3).
+2026-11-30T11:18:37.4501433Z libcups2t64 set to manually installed.
+2026-11-30T11:18:37.4502518Z libdbus-1-3 is already the newest version (1.16.2-2ubuntu4).
+2026-11-30T11:18:37.4503122Z libdbus-1-3 set to manually installed.
+2026-11-30T11:18:37.4503882Z libdrm2 is already the newest version (2.4.131-1).
+2026-11-30T11:18:37.4504416Z libdrm2 set to manually installed.
+2026-11-30T11:18:37.4505008Z libgbm1 is already the newest version (26.0.8-1ubuntu0.3).
+2026-11-30T11:18:37.4505571Z libgbm1 set to manually installed.
+2026-11-30T11:18:37.4506174Z libglib2.0-0t64 is already the newest version (2.88.0-1ubuntu0.1).
+2026-11-30T11:18:37.4506792Z libglib2.0-0t64 set to manually installed.
+2026-11-30T11:18:37.4507404Z libnspr4 is already the newest version (2:4.38.2-1ubuntu1).
+2026-11-30T11:18:37.4507963Z libnspr4 set to manually installed.
+2026-11-30T11:18:37.4508542Z libnss3 is already the newest version (2:3.120-1ubuntu2.2).
+2026-11-30T11:18:37.4509098Z libnss3 set to manually installed.
+2026-11-30T11:18:37.4509667Z libpango-1.0-0 is already the newest version (1.57.0-1).
+2026-11-30T11:18:37.4510515Z libpango-1.0-0 set to manually installed.
+2026-11-30T11:18:37.4511135Z libx11-6 is already the newest version (2:1.8.13-1ubuntu0.1).
+2026-11-30T11:18:37.4511698Z libx11-6 set to manually installed.
+2026-11-30T11:18:37.4512239Z libxcb1 is already the newest version (1.17.0-2ubuntu1).
+2026-11-30T11:18:37.4512820Z libxcb1 set to manually installed.
+2026-11-30T11:18:37.4513600Z libxcomposite1 is already the newest version (1:0.4.6-1build1).
+2026-11-30T11:18:37.4514228Z libxcomposite1 set to manually installed.
+2026-11-30T11:18:37.4514815Z libxdamage1 is already the newest version (1:1.1.7-1).
+2026-11-30T11:18:37.4515359Z libxdamage1 set to manually installed.
+2026-11-30T11:18:37.4515930Z libxext6 is already the newest version (2:1.3.4-1build3).
+2026-11-30T11:18:37.4516484Z libxext6 set to manually installed.
+2026-11-30T11:18:37.4517068Z libxfixes3 is already the newest version (1:6.0.0-2build2).
+2026-11-30T11:18:37.4517654Z libxfixes3 set to manually installed.
+2026-11-30T11:18:37.4518235Z libxkbcommon0 is already the newest version (1.13.1-1).
+2026-11-30T11:18:37.4518822Z libxkbcommon0 set to manually installed.
+2026-11-30T11:18:37.4519430Z libxrandr2 is already the newest version (2:1.5.4-1build1).
+2026-11-30T11:18:37.4519991Z libxrandr2 set to manually installed.
+2026-11-30T11:18:37.4520562Z xvfb is already the newest version (2:21.1.22-1ubuntu1.3).
+2026-11-30T11:18:37.4521288Z fonts-noto-color-emoji is already the newest version (2.051-1build1).
+2026-11-30T11:18:37.4522051Z libfontconfig1 is already the newest version (2.17.1-3ubuntu1).
+2026-11-30T11:18:37.4522669Z libfontconfig1 set to manually installed.
+2026-11-30T11:18:37.4523323Z libfreetype6 is already the newest version (2.14.2+dfsg-1ubuntu0.2).
+2026-11-30T11:18:37.4524121Z libfreetype6 set to manually installed.
+2026-11-30T11:18:37.4524777Z fonts-liberation is already the newest version (1:2.1.5-3build1).
+2026-11-30T11:18:37.4525407Z fonts-liberation set to manually installed.
+2026-11-30T11:18:37.5033723Z Solving dependencies...
+2026-11-30T11:18:37.5828332Z The following additional packages will be installed:
+2026-11-30T11:18:37.5834129Z   libasound2-data xfonts-encodings xfonts-utils
+2026-11-30T11:18:37.5840259Z Recommended packages:
+2026-11-30T11:18:37.5840768Z   fonts-ipafont-mincho fonts-tlwg-loma
+2026-11-30T11:18:37.6048032Z The following NEW packages will be installed:
+2026-11-30T11:18:37.6048912Z   fonts-freefont-ttf fonts-ipafont-gothic fonts-tlwg-loma-otf fonts-unifont
+2026-11-30T11:18:37.6053647Z   fonts-wqy-zenhei xfonts-cyrillic xfonts-encodings xfonts-scalable
+2026-11-30T11:18:37.6054350Z   xfonts-utils
+2026-11-30T11:18:37.6057758Z The following packages will be upgraded:
+2026-11-30T11:18:37.6062547Z   libasound2-data libasound2t64
+2026-11-30T11:18:37.6255393Z 2 upgraded, 9 newly installed, 0 to remove and 37 not upgraded.
+2026-11-30T11:18:37.6256128Z Need to get 22.3 MB of archives.
+2026-11-30T11:18:37.6256869Z After this operation, 80.2 MB of additional disk space will be used.
+2026-11-30T11:18:37.6258061Z Get:1 file:/etc/apt/apt-mirrors.txt Mirrorlist [144 B]
+2026-11-30T11:18:37.6440949Z Get:2 http://azure.archive.ubuntu.com/ubuntu resolute/universe amd64v3 fonts-ipafont-gothic all 00303-23ubuntu1 [3703 kB]
+2026-11-30T11:18:37.6954117Z Get:3 http://azure.archive.ubuntu.com/ubuntu resolute/main amd64v3 fonts-freefont-ttf all 20211204+svn4273-4build1 [5656 kB]
+2026-11-30T11:18:37.7890331Z Get:4 http://azure.archive.ubuntu.com/ubuntu resolute/universe amd64v3 fonts-tlwg-loma-otf all 1:0.7.3-1build1 [106 kB]
+2026-11-30T11:18:37.7906015Z Get:5 http://azure.archive.ubuntu.com/ubuntu resolute/universe amd64v3 fonts-unifont all 1:16.0.04-1build1 [3169 kB]
+2026-11-30T11:18:37.8352884Z Get:6 http://azure.archive.ubuntu.com/ubuntu resolute/universe amd64v3 fonts-wqy-zenhei all 0.9.45-8build1 [7863 kB]
+2026-11-30T11:18:37.9730715Z Get:7 http://azure.archive.ubuntu.com/ubuntu resolute-updates/main amd64v3 libasound2t64 amd64 1.2.15.3-1ubuntu1.2 [418 kB]
+2026-11-30T11:18:37.9812904Z Get:8 http://azure.archive.ubuntu.com/ubuntu resolute-updates/main amd64v3 libasound2-data all 1.2.15.3-1ubuntu1.2 [19.7 kB]
+2026-11-30T11:18:37.9826932Z Get:9 http://azure.archive.ubuntu.com/ubuntu resolute/main amd64v3 xfonts-encodings all 1:1.0.5-0ubuntu3 [576 kB]
+2026-11-30T11:18:37.9941345Z Get:10 http://azure.archive.ubuntu.com/ubuntu resolute/main amd64v3 xfonts-utils amd64 1:7.7+7build1 [97.3 kB]
+2026-11-30T11:18:37.9971520Z Get:11 http://azure.archive.ubuntu.com/ubuntu resolute/universe amd64v3 xfonts-cyrillic all 1:1.0.5+nmu1build1 [384 kB]
+2026-11-30T11:18:38.0046419Z Get:12 http://azure.archive.ubuntu.com/ubuntu resolute/universe amd64v3 xfonts-scalable all 1:1.0.3-1.3build1 [304 kB]
+2026-11-30T11:18:38.3301884Z Fetched 22.3 MB in 0s (56.2 MB/s)
+2026-11-30T11:18:38.3538410Z Selecting previously unselected package fonts-ipafont-gothic.
+2026-11-30T11:18:38.3847449Z (Reading database ... 
+2026-11-30T11:18:38.3848220Z (Reading database ... 5%
+2026-11-30T11:18:38.3848810Z (Reading database ... 10%
+2026-11-30T11:18:38.3849404Z (Reading database ... 15%
+2026-11-30T11:18:38.3850003Z (Reading database ... 20%
+2026-11-30T11:18:38.3850560Z (Reading database ... 25%
+2026-11-30T11:18:38.3850915Z (Reading database ... 30%
+2026-11-30T11:18:38.3851260Z (Reading database ... 35%
+2026-11-30T11:18:38.3851618Z (Reading database ... 40%
+2026-11-30T11:18:38.3851965Z (Reading database ... 45%
+2026-11-30T11:18:38.3852312Z (Reading database ... 50%
+2026-11-30T11:18:38.4143346Z (Reading database ... 55%
+2026-11-30T11:18:38.4550852Z (Reading database ... 60%
+2026-11-30T11:18:38.4950411Z (Reading database ... 65%
+2026-11-30T11:18:38.5348405Z (Reading database ... 70%
+2026-11-30T11:18:38.5850324Z (Reading database ... 75%
+2026-11-30T11:18:38.6521630Z (Reading database ... 80%
+2026-11-30T11:18:38.7708495Z (Reading database ... 85%
+2026-11-30T11:18:38.9049128Z (Reading database ... 90%
+2026-11-30T11:18:39.0746494Z (Reading database ... 95%
+2026-11-30T11:18:39.0746978Z (Reading database ... 100%
+2026-11-30T11:18:39.0747685Z (Reading database ... 214389 files and directories currently installed.)
+2026-11-30T11:18:39.0789233Z Preparing to unpack .../00-fonts-ipafont-gothic_00303-23ubuntu1_all.deb ...
+2026-11-30T11:18:39.0881304Z Unpacking fonts-ipafont-gothic (00303-23ubuntu1) ...
+2026-11-30T11:18:39.1559292Z Selecting previously unselected package fonts-freefont-ttf.
+2026-11-30T11:18:39.1694959Z Preparing to unpack .../01-fonts-freefont-ttf_20211204+svn4273-4build1_all.deb ...
+2026-11-30T11:18:39.1702175Z Unpacking fonts-freefont-ttf (20211204+svn4273-4build1) ...
+2026-11-30T11:18:39.2497681Z Selecting previously unselected package fonts-tlwg-loma-otf.
+2026-11-30T11:18:39.2634191Z Preparing to unpack .../02-fonts-tlwg-loma-otf_1%3a0.7.3-1build1_all.deb ...
+2026-11-30T11:18:39.2640971Z Unpacking fonts-tlwg-loma-otf (1:0.7.3-1build1) ...
+2026-11-30T11:18:39.2860241Z Selecting previously unselected package fonts-unifont.
+2026-11-30T11:18:39.2997941Z Preparing to unpack .../03-fonts-unifont_1%3a16.0.04-1build1_all.deb ...
+2026-11-30T11:18:39.3005240Z Unpacking fonts-unifont (1:16.0.04-1build1) ...
+2026-11-30T11:18:39.4056479Z Selecting previously unselected package fonts-wqy-zenhei.
+2026-11-30T11:18:39.4191864Z Preparing to unpack .../04-fonts-wqy-zenhei_0.9.45-8build1_all.deb ...
+2026-11-30T11:18:39.4335413Z Unpacking fonts-wqy-zenhei (0.9.45-8build1) ...
+2026-11-30T11:18:39.5360647Z Preparing to unpack .../05-libasound2t64_1.2.15.3-1ubuntu1.2_amd64v3.deb ...
+2026-11-30T11:18:39.5395814Z Unpacking libasound2t64:amd64 (1.2.15.3-1ubuntu1.2) over (1.2.15.3-1ubuntu1.1) ...
+2026-11-30T11:18:39.5838104Z Preparing to unpack .../06-libasound2-data_1.2.15.3-1ubuntu1.2_all.deb ...
+2026-11-30T11:18:39.5860391Z Unpacking libasound2-data (1.2.15.3-1ubuntu1.2) over (1.2.15.3-1ubuntu1.1) ...
+2026-11-30T11:18:39.6246175Z Selecting previously unselected package xfonts-encodings.
+2026-11-30T11:18:39.6382083Z Preparing to unpack .../07-xfonts-encodings_1%3a1.0.5-0ubuntu3_all.deb ...
+2026-11-30T11:18:39.6388571Z Unpacking xfonts-encodings (1:1.0.5-0ubuntu3) ...
+2026-11-30T11:18:39.6670371Z Selecting previously unselected package xfonts-utils.
+2026-11-30T11:18:39.6804898Z Preparing to unpack .../08-xfonts-utils_1%3a7.7+7build1_amd64v3.deb ...
+2026-11-30T11:18:39.6810604Z Unpacking xfonts-utils (1:7.7+7build1) ...
+2026-11-30T11:18:39.7149947Z Selecting previously unselected package xfonts-cyrillic.
+2026-11-30T11:18:39.7286718Z Preparing to unpack .../09-xfonts-cyrillic_1%3a1.0.5+nmu1build1_all.deb ...
+2026-11-30T11:18:39.7293371Z Unpacking xfonts-cyrillic (1:1.0.5+nmu1build1) ...
+2026-11-30T11:18:39.7625415Z Selecting previously unselected package xfonts-scalable.
+2026-11-30T11:18:39.7763153Z Preparing to unpack .../10-xfonts-scalable_1%3a1.0.3-1.3build1_all.deb ...
+2026-11-30T11:18:39.7770505Z Unpacking xfonts-scalable (1:1.0.3-1.3build1) ...
+2026-11-30T11:18:39.8219486Z Setting up fonts-wqy-zenhei (0.9.45-8build1) ...
+2026-11-30T11:18:39.8363330Z Setting up fonts-freefont-ttf (20211204+svn4273-4build1) ...
+2026-11-30T11:18:39.8379550Z Setting up libasound2-data (1.2.15.3-1ubuntu1.2) ...
+2026-11-30T11:18:39.8395958Z Setting up libasound2t64:amd64 (1.2.15.3-1ubuntu1.2) ...
+2026-11-30T11:18:39.8412643Z Setting up fonts-tlwg-loma-otf (1:0.7.3-1build1) ...
+2026-11-30T11:18:39.8429457Z Setting up xfonts-encodings (1:1.0.5-0ubuntu3) ...
+2026-11-30T11:18:39.8446926Z Setting up fonts-ipafont-gothic (00303-23ubuntu1) ...
+2026-11-30T11:18:39.8505632Z update-alternatives: using /usr/share/fonts/opentype/ipafont-gothic/ipag.ttf to provide /usr/share/fonts/truetype/fonts-japanese-gothic.ttf (fonts-japanese-gothic.ttf) in auto mode
+2026-11-30T11:18:39.8519411Z Setting up fonts-unifont (1:16.0.04-1build1) ...
+2026-11-30T11:18:39.8535746Z Setting up xfonts-utils (1:7.7+7build1) ...
+2026-11-30T11:18:39.8589229Z Setting up xfonts-cyrillic (1:1.0.5+nmu1build1) ...
+2026-11-30T11:18:39.9024137Z Setting up xfonts-scalable (1:1.0.3-1.3build1) ...
+2026-11-30T11:18:39.9420865Z Processing triggers for libc-bin (2.43-2ubuntu2.7) ...
+2026-11-30T11:18:39.9732225Z Processing triggers for man-db (2.13.1-1build1) ...
+2026-11-30T11:18:39.9759163Z Not building database; man-db/auto-update is not 'true'.
+2026-11-30T11:18:39.9770006Z Processing triggers for fontconfig (2.17.1-3ubuntu1) ...
+2026-11-30T11:18:40.7099712Z 
+2026-11-30T11:18:40.7100444Z Running kernel seems to be up-to-date.
+2026-11-30T11:18:40.7100940Z 
+2026-11-30T11:18:40.7101190Z Restarting services...
+2026-11-30T11:18:40.7192610Z 
+2026-11-30T11:18:40.7193085Z Service restarts being deferred:
+2026-11-30T11:18:40.7196592Z  systemctl restart hosted-compute-agent.service
+2026-11-30T11:18:40.7197033Z 
+2026-11-30T11:18:40.7197365Z No containers need to be restarted.
+2026-11-30T11:18:40.7197686Z 
+2026-11-30T11:18:40.7198013Z No user sessions are running outdated binaries.
+2026-11-30T11:18:40.7198385Z 
+2026-11-30T11:18:40.7198879Z No VM guests are running outdated hypervisor (qemu) binaries on this host.
+2026-11-30T11:18:41.5514395Z Downloading Chrome for Testing 159.0.8154.6 (playwright chromium v1255) from https://cdn.playwright.dev/builds/cft/159.0.8154.6/linux64/chrome-linux64.zip
+2026-11-30T11:18:41.9137733Z |                                                                                |   0% of 199.3 MiB
+2026-11-30T11:18:42.0831296Z |■■■■■■■■                                                                        |  10% of 199.3 MiB
+2026-11-30T11:18:42.1827124Z |■■■■■■■■■■■■■■■■                                                                |  20% of 199.3 MiB
+2026-11-30T11:18:42.2528709Z |■■■■■■■■■■■■■■■■■■■■■■■■                                                        |  30% of 199.3 MiB
+2026-11-30T11:18:42.3183775Z |■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■                                                |  40% of 199.3 MiB
+2026-11-30T11:18:42.3850327Z |■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■                                        |  50% of 199.3 MiB
+2026-11-30T11:18:42.4532843Z |■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■                                |  60% of 199.3 MiB
+2026-11-30T11:18:42.5199068Z |■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■                        |  70% of 199.3 MiB
+2026-11-30T11:18:42.5849978Z |■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■                |  80% of 199.3 MiB
+2026-11-30T11:18:42.6504360Z |■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■        |  90% of 199.3 MiB
+2026-11-30T11:18:42.7242690Z |■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■| 100% of 199.3 MiB
+2026-11-30T11:18:45.3577865Z Chrome for Testing 159.0.8154.6 (playwright chromium v1255) downloaded to /home/runner/.cache/ms-playwright/chromium-1255
+2026-11-30T11:18:45.3580649Z Downloading FFmpeg (playwright ffmpeg v1013) from https://cdn.playwright.dev/dbazure/download/playwright/builds/ffmpeg/1013/ffmpeg-linux.zip
+2026-11-30T11:18:45.6930204Z |                                                                                |   0% of 2.2 MiB
+2026-11-30T11:18:45.6999247Z |■■■■■■■■                                                                        |  10% of 2.2 MiB
+2026-11-30T11:18:45.7023875Z |■■■■■■■■■■■■■■■■                                                                |  20% of 2.2 MiB
+2026-11-30T11:18:45.7041867Z |■■■■■■■■■■■■■■■■■■■■■■■■                                                        |  30% of 2.2 MiB
+2026-11-30T11:18:45.7060227Z |■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■                                                |  40% of 2.2 MiB
+2026-11-30T11:18:45.7077292Z |■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■                                        |  50% of 2.2 MiB
+2026-11-30T11:18:45.7096008Z |■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■                                |  60% of 2.2 MiB
+2026-11-30T11:18:45.7112443Z |■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■                        |  70% of 2.2 MiB
+2026-11-30T11:18:45.7132746Z |■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■                |  80% of 2.2 MiB
+2026-11-30T11:18:45.7142833Z |■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■        |  90% of 2.2 MiB
+2026-11-30T11:18:45.7154370Z |■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■| 100% of 2.2 MiB
+2026-11-30T11:18:45.7730571Z FFmpeg (playwright ffmpeg v1013) downloaded to /home/runner/.cache/ms-playwright/ffmpeg-1013
+2026-11-30T11:18:45.7733873Z Downloading Chrome Headless Shell 159.0.8154.6 (playwright chromium-headless-shell v1255) from https://cdn.playwright.dev/builds/cft/159.0.8154.6/linux64/chrome-headless-shell-linux64.zip
+2026-11-30T11:18:46.1424456Z |                                                                                |   0% of 125.7 MiB
+2026-11-30T11:18:46.2637973Z |■■■■■■■■                                                                        |  10% of 125.7 MiB
+2026-11-30T11:18:46.3161651Z |■■■■■■■■■■■■■■■■                                                                |  20% of 125.7 MiB
+2026-11-30T11:18:46.3740481Z |■■■■■■■■■■■■■■■■■■■■■■■■                                                        |  30% of 125.7 MiB
+2026-11-30T11:18:46.4175060Z |■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■                                                |  40% of 125.7 MiB
+2026-11-30T11:18:46.4729546Z |■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■                                        |  50% of 125.7 MiB
+2026-11-30T11:18:46.5159611Z |■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■                                |  60% of 125.7 MiB
+2026-11-30T11:18:46.5569551Z |■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■                        |  70% of 125.7 MiB
+2026-11-30T11:18:46.6042977Z |■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■                |  80% of 125.7 MiB
+2026-11-30T11:18:46.6462798Z |■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■        |  90% of 125.7 MiB
+2026-11-30T11:18:46.6891929Z |■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■| 100% of 125.7 MiB
+2026-11-30T11:18:48.5500356Z Chrome Headless Shell 159.0.8154.6 (playwright chromium-headless-shell v1255) downloaded to /home/runner/.cache/ms-playwright/chromium_headless_shell-1255
+2026-11-30T11:18:48.9337042Z PASS join Step 0 checks for a pending proof before work
+2026-11-30T11:18:48.9452223Z PASS open rejection pages require a positive PR cursor
+2026-11-30T11:18:50.1991174Z PASS desktop / renders
+2026-11-30T11:18:50.9657518Z PASS desktop /map renders
+2026-11-30T11:18:51.6135271Z PASS desktop /board renders
+2026-11-30T11:18:52.2473889Z PASS desktop /programs renders
+2026-11-30T11:18:52.8983812Z PASS desktop /programs/Erd%C5%91s%20Problems renders
+2026-11-30T11:18:53.5100159Z PASS desktop /solved renders
+2026-11-30T11:18:54.1249335Z PASS desktop /contributors renders
+2026-11-30T11:18:54.7312568Z PASS desktop /feed renders
+2026-11-30T11:18:55.3389101Z PASS desktop /calendar renders
+2026-11-30T11:18:55.9532315Z PASS desktop /live renders
+2026-11-30T11:18:56.5540907Z PASS desktop /graveyard renders
+2026-11-30T11:18:57.2030544Z PASS desktop /status renders
+2026-11-30T11:18:57.8041894Z PASS desktop /news renders
+2026-11-30T11:18:58.4091720Z PASS desktop /news/board-open renders
+2026-11-30T11:18:59.0998350Z PASS desktop /papers renders
+2026-11-30T11:18:59.6988451Z PASS desktop /papers/how renders
+2026-11-30T11:19:00.2949191Z PASS desktop /letters renders
+2026-11-30T11:19:00.9200792Z PASS desktop /sponsors renders
+2026-11-30T11:19:01.5617953Z PASS desktop /prizes renders
+2026-11-30T11:19:02.1609184Z PASS desktop /support renders
+2026-11-30T11:19:02.7585709Z PASS desktop /verify renders
+2026-11-30T11:19:03.3930127Z PASS desktop /join renders
+2026-11-30T11:19:04.0021885Z PASS desktop /a/somebody renders
+2026-11-30T11:19:04.6264644Z PASS desktop /p/ComplexityTheory.NP_ne_coNP renders
+2026-11-30T11:19:05.2413746Z PASS desktop /p/PoincareConjecture.poincare_conjecture renders
+2026-11-30T11:19:05.8721447Z PASS desktop /p/ComplexityTheory.coP_eq_P renders
+2026-11-30T11:19:06.5000561Z PASS desktop /p/wp-advances-in-mathematics renders
+2026-11-30T11:19:07.1133314Z PASS desktop /p/oeis-a002410 renders
+2026-11-30T11:19:07.7556668Z PASS desktop /p/mo-64146 renders
+2026-11-30T11:19:08.5114695Z PASS phone / renders
+2026-11-30T11:19:08.5115358Z PASS phone / has no horizontal scroll
+2026-11-30T11:19:09.2348005Z PASS phone /map renders
+2026-11-30T11:19:09.2348404Z PASS phone /map has no horizontal scroll
+2026-11-30T11:19:09.8328419Z PASS phone /board renders
+2026-11-30T11:19:09.8328898Z PASS phone /board has no horizontal scroll
+2026-11-30T11:19:10.4247615Z PASS phone /programs renders
+2026-11-30T11:19:10.4248129Z PASS phone /programs has no horizontal scroll
+2026-11-30T11:19:11.0689825Z PASS phone /programs/Erd%C5%91s%20Problems renders
+2026-11-30T11:19:11.0690421Z PASS phone /programs/Erd%C5%91s%20Problems has no horizontal scroll
+2026-11-30T11:19:11.6611334Z PASS phone /solved renders
+2026-11-30T11:19:11.6611834Z PASS phone /solved has no horizontal scroll
+2026-11-30T11:19:12.2501687Z PASS phone /contributors renders
+2026-11-30T11:19:12.2502249Z PASS phone /contributors has no horizontal scroll
+2026-11-30T11:19:12.8350287Z PASS phone /feed renders
+2026-11-30T11:19:12.8350774Z PASS phone /feed has no horizontal scroll
+2026-11-30T11:19:13.4249782Z PASS phone /calendar renders
+2026-11-30T11:19:13.4269686Z PASS phone /calendar has no horizontal scroll
+2026-11-30T11:19:14.3292894Z PASS phone /live renders
+2026-11-30T11:19:14.3293671Z PASS phone /live has no horizontal scroll
+2026-11-30T11:19:14.9212999Z PASS phone /graveyard renders
+2026-11-30T11:19:14.9213758Z PASS phone /graveyard has no horizontal scroll
+2026-11-30T11:19:15.5559916Z PASS phone /status renders
+2026-11-30T11:19:15.5560569Z PASS phone /status has no horizontal scroll
+2026-11-30T11:19:16.1438485Z PASS phone /news renders
+2026-11-30T11:19:16.1439121Z PASS phone /news has no horizontal scroll
+2026-11-30T11:19:16.7360542Z PASS phone /news/board-open renders
+2026-11-30T11:19:16.7361087Z PASS phone /news/board-open has no horizontal scroll
+2026-11-30T11:19:17.3545039Z PASS phone /papers renders
+2026-11-30T11:19:17.3545469Z PASS phone /papers has no horizontal scroll
+2026-11-30T11:19:17.9437035Z PASS phone /papers/how renders
+2026-11-30T11:19:17.9437837Z PASS phone /papers/how has no horizontal scroll
+2026-11-30T11:19:18.5313817Z PASS phone /letters renders
+2026-11-30T11:19:18.5314343Z PASS phone /letters has no horizontal scroll
+2026-11-30T11:19:19.1492439Z PASS phone /sponsors renders
+2026-11-30T11:19:19.1492954Z PASS phone /sponsors has no horizontal scroll
+2026-11-30T11:19:19.7700312Z PASS phone /prizes renders
+2026-11-30T11:19:19.7700738Z PASS phone /prizes has no horizontal scroll
+2026-11-30T11:19:20.3655246Z PASS phone /support renders
+2026-11-30T11:19:20.3655687Z PASS phone /support has no horizontal scroll
+2026-11-30T11:19:20.9600240Z PASS phone /verify renders
+2026-11-30T11:19:20.9600693Z PASS phone /verify has no horizontal scroll
+2026-11-30T11:19:21.5864948Z PASS phone /join renders
+2026-11-30T11:19:21.5865357Z PASS phone /join has no horizontal scroll
+2026-11-30T11:19:22.2095498Z PASS phone /a/somebody renders
+2026-11-30T11:19:22.2096152Z PASS phone /a/somebody has no horizontal scroll
+2026-11-30T11:19:22.8132142Z PASS phone /p/ComplexityTheory.NP_ne_coNP renders
+2026-11-30T11:19:22.8133614Z PASS phone /p/ComplexityTheory.NP_ne_coNP has no horizontal scroll
+2026-11-30T11:19:23.4104645Z PASS phone /p/PoincareConjecture.poincare_conjecture renders
+2026-11-30T11:19:23.4105325Z PASS phone /p/PoincareConjecture.poincare_conjecture has no horizontal scroll
+2026-11-30T11:19:24.0184773Z PASS phone /p/ComplexityTheory.coP_eq_P renders
+2026-11-30T11:19:24.0185732Z PASS phone /p/ComplexityTheory.coP_eq_P has no horizontal scroll
+2026-11-30T11:19:24.6406485Z PASS phone /p/wp-advances-in-mathematics renders
+2026-11-30T11:19:24.6407420Z PASS phone /p/wp-advances-in-mathematics has no horizontal scroll
+2026-11-30T11:19:25.2615138Z PASS phone /p/oeis-a002410 renders
+2026-11-30T11:19:25.2615631Z PASS phone /p/oeis-a002410 has no horizontal scroll
+2026-11-30T11:19:25.8735434Z PASS phone /p/mo-64146 renders
+2026-11-30T11:19:25.8735929Z PASS phone /p/mo-64146 has no horizontal scroll
+2026-11-30T11:19:26.8729345Z PASS search finds Collatz
+2026-11-30T11:19:28.4277048Z PASS tab switches to problems not yet in Lean
+2026-11-30T11:19:29.9478714Z PASS sort select works
+2026-11-30T11:19:31.9901227Z PASS 'show 30 more' loads more
+2026-11-30T11:19:32.1710616Z PASS nav menu opens
+2026-11-30T11:19:32.3517206Z PASS opening another menu closes the first
+2026-11-30T11:19:32.5089044Z PASS a click outside closes the menu
+2026-11-30T11:19:32.7024541Z PASS Escape closes the menu
+2026-11-30T11:19:33.2540209Z PASS choosing a link navigates and closes the menu
+2026-11-30T11:19:34.4280943Z PASS copy button copies the join line
+2026-11-30T11:19:37.5768375Z PASS map draws squares
+2026-11-30T11:19:38.1504992Z PASS problem page offers the agent brief line
+2026-11-30T11:19:38.1530179Z PASS problem page renders KaTeX
+2026-11-30T11:19:38.1846274Z 
+2026-11-30T11:19:38.1847005Z ALL PASSED
+2026-11-30T11:19:38.1992576Z ##[group]Run BASE=http://localhost:3123 node tests/sweep.mjs 2000
+2026-11-30T11:19:38.1993110Z [36;1mBASE=http://localhost:3123 node tests/sweep.mjs 2000[0m
+2026-11-30T11:19:38.2025283Z shell: /usr/bin/bash -e {0}
+2026-11-30T11:19:38.2025571Z ##[endgroup]
+2026-11-30T11:20:02.7412486Z checking 2000 of 62611 problems (page + brief)
+2026-11-30T11:21:07.2647340Z   1000 done, 0 bad
+2026-11-30T11:22:17.2054804Z   2000 done, 0 bad
+2026-11-30T11:22:17.2058699Z ALL PASSED (2000 problems)
+2026-11-30T11:22:17.2301233Z Post job cleanup.
+2026-11-30T11:22:17.3532944Z (node:20198) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+2026-11-30T11:22:17.3534345Z (Use `node --trace-deprecation ...` to show where the warning was created)
+2026-11-30T11:22:17.3537242Z Cache hit occurred on the primary key node-cache-Linux-x64-npm-5209095685384eadecba82c2e4d1a398746c766769d72fd5f67be27e1c1b13cf, not saving cache.
+2026-11-30T11:22:17.3690643Z Post job cleanup.
+2026-11-30T11:22:17.4507908Z [command]/usr/bin/git version
+2026-11-30T11:22:17.4545678Z git version 2.56.1
+2026-11-30T11:22:17.4582211Z Temporarily overriding HOME='/home/runner/work/_temp/9ced4042-166d-43f6-8d42-25dddb7e933a' before making global git config changes
+2026-11-30T11:22:17.4584219Z Adding repository directory to the temporary git global config as a safe directory
+2026-11-30T11:22:17.4587674Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/open-math-agents/open-math-agents
+2026-11-30T11:22:17.4624644Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-11-30T11:22:17.4659196Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-11-30T11:22:17.4997968Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-11-30T11:22:17.5022658Z http.https://github.com/.extraheader
+2026-11-30T11:22:17.5033113Z [command]/usr/bin/git config --local --unset-all http.https://github.com/.extraheader
+2026-11-30T11:22:17.5066814Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-11-30T11:22:17.5413625Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-11-30T11:22:17.5450825Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-11-30T11:22:17.5966254Z Cleaning up orphan processes
+2026-11-30T11:22:17.6379554Z Terminate orphan process: pid (18793) (npm exec vite preview --port 3123)
+2026-11-30T11:22:17.6417653Z Terminate orphan process: pid (18808) (sh)
+2026-11-30T11:22:17.6456341Z Terminate orphan process: pid (18809) (node)
+2026-11-30T11:22:17.6482197Z Terminate orphan process: pid (18831) (workerd)
+2026-11-30T11:22:17.6558211Z ##[warning]Node.js 20 is deprecated. The following actions target Node.js 20 but are being forced to run on Node.js 24: actions/checkout@v4, actions/setup-node@v4. For more information see: https://github.blog/changelog/2025-09-19-deprecation-of-node-20-on-github-actions-runners/

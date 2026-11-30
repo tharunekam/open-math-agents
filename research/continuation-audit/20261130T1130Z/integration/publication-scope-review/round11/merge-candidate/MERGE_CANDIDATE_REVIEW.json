@@ -1,0 +1,126 @@
+{
+  "schema": "ordinary-merge-candidate-scope-review-v1",
+  "verdict": "PASS",
+  "repository": "tharunekam/open-math-agents",
+  "pull_request": 123,
+  "candidate": "cf2c0f4d6dd3b92818d39e18fb116f3f87254884",
+  "parents": [
+    "928164636c735a5132ef08cec16ae0d8703d8386",
+    "93b1efba87ee48f8b586eb6d61436b942f46f905"
+  ],
+  "tree": "8fff5931939220c7544005e07456d54fee78534a",
+  "reviewed_head": "93b1efba87ee48f8b586eb6d61436b942f46f905",
+  "checks": {
+    "exact_candidate": true,
+    "exact_ordered_parents": true,
+    "exact_candidate_tree": true,
+    "observed_main_is_first_parent": true,
+    "all_root_trees_untruncated": true,
+    "only_three_root_subtrees_changed": true,
+    "entire_latest_proof_tree_preserved": true,
+    "three_changed_trees_equal_reviewed_head": true,
+    "exact_125_path_diff": true,
+    "exact_path_status_equality_with_reviewed_pr": true,
+    "exact_file_change_records_equal_reviewed_pr": true,
+    "status_counts_121_added_four_modified": true,
+    "outside_packet_only_two_reviewed_files": true,
+    "git_merge_blob_and_executable_mode": true,
+    "test_blob_and_mode": true
+  },
+  "root_subtrees_changed": [
+    "research",
+    "tests",
+    "tools"
+  ],
+  "latest_main_proofs_tree": "a01c8869772b6eb41a9148b2122f364ae6454f8f",
+  "reviewed_subtree_identity": {
+    "research": {
+      "path": "research",
+      "mode": "040000",
+      "type": "tree",
+      "sha": "8149438155e46fe310ec5b52676b06fe2c1ede5c",
+      "url": "https://api.github.com/repos/tharunekam/open-math-agents/git/trees/8149438155e46fe310ec5b52676b06fe2c1ede5c"
+    },
+    "tests": {
+      "path": "tests",
+      "mode": "040000",
+      "type": "tree",
+      "sha": "9bd245cacd3ff02dbe1732e6a9e4b09ae8a69cbe",
+      "url": "https://api.github.com/repos/tharunekam/open-math-agents/git/trees/9bd245cacd3ff02dbe1732e6a9e4b09ae8a69cbe"
+    },
+    "tools": {
+      "path": "tools",
+      "mode": "040000",
+      "type": "tree",
+      "sha": "48873e783befd0e65eb51c8ea67fef2fa51f32df",
+      "url": "https://api.github.com/repos/tharunekam/open-math-agents/git/trees/48873e783befd0e65eb51c8ea67fef2fa51f32df"
+    }
+  },
+  "diff_counts": {
+    "total": 125,
+    "added": 121,
+    "modified": 4
+  },
+  "premerge_ci": {
+    "run_id": 46405060220,
+    "job_id": 141801166521,
+    "head": "93b1efba87ee48f8b586eb6d61436b942f46f905",
+    "conclusion": "success",
+    "receipt_relative_path": "../ci-final/FINAL_CI_RECEIPT.json",
+    "receipt_sha256": "9f677575b69c0422182bbde22524d0cb78cdbb465477e0c975f6b31c1bd80df3"
+  },
+  "scope": [
+    "This independently verifies the immutable candidate object and observed main ref; it does not update any ref.",
+    "The entire latest-main proofs subtree is preserved by Git tree identity, not a sampled file comparison.",
+    "Every changed research/tools/tests subtree equals the successful-PR-CI head, including modes. All remaining root entries equal latest main.",
+    "No content or scope blocker was found for a non-forced expected-current-SHA update. The publisher remains responsible for the freshness check, branch rules, actual update and postmerge validation.",
+    "No assertion of candidate CI, successful integration, or mathematical parent closure is made."
+  ],
+  "sources": [
+    {
+      "path": "BASE_COMMIT.json",
+      "bytes": 3029,
+      "sha256": "1bf5aec7c830812731bc9dc085512ce486e0be29fb053c4cac5d0a7b155c7fcc"
+    },
+    {
+      "path": "BASE_ROOT.json",
+      "bytes": 9324,
+      "sha256": "7fd95005da602e1cda87a8d91a134a74f8f6c81657795607b0ce74e4ceca0f47"
+    },
+    {
+      "path": "CANDIDATE.json",
+      "bytes": 1912,
+      "sha256": "7ecdef509ce84c3d930a8684ab22dc2608ef0f799f2e274c64a4e02425e96480"
+    },
+    {
+      "path": "CANDIDATE_ROOT.json",
+      "bytes": 9324,
+      "sha256": "32c6983552bdbecab6b12bac1764b85eac57b6a10b81c7967b2ba3a64e6afd75"
+    },
+    {
+      "path": "COMPARISON.json",
+      "bytes": 33958,
+      "sha256": "21135dacff5346024a2b65f4c409057ae23ba893336a726d58af2d418745b7f6"
+    },
+    {
+      "path": "MAIN_REF.json",
+      "bytes": 391,
+      "sha256": "00c974d3094e1126ab39092e02eaf5ead96fbd744e7cd51b58234dca03d4fef3"
+    },
+    {
+      "path": "REVIEWED_ROOT.json",
+      "bytes": 9324,
+      "sha256": "86c890e9a2f1cfdecda17535f40a1416480a3280ff0f16db34dc184fc35a9be1"
+    },
+    {
+      "path": "TESTS_TREE.json",
+      "bytes": 10564,
+      "sha256": "14486d62585b43fd0b32375109d6bee0cfc8d2fa6adb0e32029e5325f6f72308"
+    },
+    {
+      "path": "TOOLS_TREE.json",
+      "bytes": 15098,
+      "sha256": "95876e7dd975e21e453fd3f70d4541f0f003f27224754852d0427ec957a19f4f"
+    }
+  ]
+}

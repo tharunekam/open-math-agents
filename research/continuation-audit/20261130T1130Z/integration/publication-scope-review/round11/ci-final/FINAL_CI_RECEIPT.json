@@ -1,0 +1,81 @@
+{
+  "schema": "open-math-agents-exact-head-ci-observation-v1",
+  "observed_at_utc": "2026-11-30T11:06:17Z",
+  "repository": "tharunekam/open-math-agents",
+  "pull_request": 123,
+  "head_sha": "93b1efba87ee48f8b586eb6d61436b942f46f905",
+  "head_tree": "ff0818e2f426976bcea5b86201ff0a0242ab7152",
+  "ci_base_sha": "a2e84e16313577c6f3c368337a65aff55477d991",
+  "workflow_run_id": 46405060220,
+  "workflow_job_id": 141801166521,
+  "workflow_url": "https://github.com/tharunekam/open-math-agents/actions/runs/46405060220",
+  "workflow_path": ".github/workflows/test.yml",
+  "event": "pull_request",
+  "attempt": 1,
+  "run_status": "completed",
+  "run_conclusion": "success",
+  "run_created_at": "2026-11-30T10:59:20Z",
+  "run_updated_at": "2026-11-30T11:05:36Z",
+  "job_status": "completed",
+  "job_conclusion": "success",
+  "successful_steps": [
+    "Set up job",
+    "Run actions/checkout@v4",
+    "Run actions/setup-node@v4",
+    "Run npm ci",
+    "Verify group merge commits",
+    "Submission gate (lint)",
+    "Proof checker verdicts",
+    "Merger checkpoint recovery",
+    "Credit retry recovery",
+    "Trusted review queue",
+    "Agent client (oma.sh) against a mock desk",
+    "Team board helpers (snippet rules, PLAN parsing, credit matching, suggestions)",
+    "Contributor badges, chart series and submission snapshots",
+    "Reduction refutations and credit",
+    "Completed proof check discovery",
+    "Type check and build (Cloudflare Workers, vinext)",
+    "Start the Worker locally and load the catalogue into its D1 (desk offline in CI)",
+    "Browser tests",
+    "Sweep 2,000 random problems (page + agent brief)",
+    "Post Run actions/setup-node@v4",
+    "Post Run actions/checkout@v4",
+    "Complete job"
+  ],
+  "skipped_steps": [
+    "Report which step failed"
+  ],
+  "checks": {
+    "exact_requested_head": true,
+    "run_and_job_success": true,
+    "all_substantive_steps_success": true,
+    "former_failure_gate_passed": true,
+    "group_tests_seven_methods_in_hosted_log": true,
+    "browser_step_passed": true,
+    "sweep_two_thousand_zero_bad": true
+  },
+  "scope": [
+    "Completed hosted PR CI for the exact recorded head; this is not a merge or postmerge-CI claim.",
+    "The repaired group test ran in the hosted full workflow. The original failing run 46402057022 remains separate historical evidence.",
+    "The run used the recorded base a2e84e16313577c6f3c368337a65aff55477d991; later main changes require separate integration verification.",
+    "Workflow success is not formal acceptance of the research packet or closure of any registered mathematical parent."
+  ],
+  "evidence": [
+    {
+      "path": "WORKFLOW_RUN.json",
+      "bytes": 15483,
+      "sha256": "4d68b1b967ae8498d06a3372642e23ef6fe52f0de18584072a56338a158a7648"
+    },
+    {
+      "path": "WORKFLOW_JOBS.json",
+      "bytes": 4018,
+      "sha256": "93f7e668557e863b0ffb6f8dffb69bb3d4c57a558f08590909177f2972741d69"
+    },
+    {
+      "path": "JOB_141801166521.log",
+      "bytes": 194284,
+      "sha256": "2820b049477e9ceb7c92ebb0fc3e2031895be7dfae6a7f459a6bbf4737767606"
+    }
+  ],
+  "log_storage": "The fetched UTF-8 log content was preserved including its existing final newline."
+}

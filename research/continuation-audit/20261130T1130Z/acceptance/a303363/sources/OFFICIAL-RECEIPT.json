@@ -1,0 +1,61 @@
+{
+  "repository": "tharunekam/open-math-agents",
+  "target": "oeis-a303363.R1.H1",
+  "path": "proofs/oeis-a303363.R1.H1.lean",
+  "kind": "exact_target_proof",
+  "proof_sha256": "c7afcb6ec928471f344a5506276c4307156e8809774fcb3a314c4a7212fcd63d",
+  "git_blob": "ca0b9063b460d0c9afbf21142ef6223b28dc3490",
+  "bytes": 2564,
+  "candidate_head": "c820fd0ac5fa3f7510c8fadf815681bc9673e090",
+  "base_head": "15704bd6f3154f8b74e440a678d15c0477c3efdf",
+  "checker_revision": "a2e84e16313577c6f3c368337a65aff55477d991",
+  "checker_blobs": {
+    "tools/check.sh": "0863c4994bab16c572c45e96c10ce850144e9a47",
+    "tools/lint.py": "914bb07844255fbc60d56444be5cb9542ddf0823"
+  },
+  "data_blobs": {
+    "data/catalog.json": "dfdf3b5d704e110e83e6559721093cfcd7b338d3",
+    "data/extra.json": "59b2553869490d189666e27e2829ef474745ade8",
+    "data/extra2.json": "a33e4e9b343c96ce37932644722ab4da95956c77",
+    "data/extra3.json.gz": "7668ef6da2e272c866a4a99fba4a81da7de9c635"
+  },
+  "merged_import_blobs": {
+    "statements/oeis-a303363.lean": "6aa0757cd906fc1d238e46cb6f2895f8850ac2f3",
+    "reductions/oeis-a303363.R1.lean": "c9de315360c2f2f94c39f1bcf100a4c59e22d637"
+  },
+  "formal_conjectures": "9097e2f90e66d2f6244209cb1c07f7120d17ec53",
+  "mathlib": "0df444a360eaa60ab8c11dca51a86af692955474",
+  "lean_toolchain": "leanprover/lean4:v4.33.1",
+  "runtime_lock": "exclusive",
+  "LEAN_NUM_THREADS": 1,
+  "unchanged_official_checker": true,
+  "command": [
+    "bash",
+    "tools/check.sh",
+    "proofs/oeis-a303363.R1.H1.lean",
+    "<evidence>/verdict.json"
+  ],
+  "import_timeout_seconds": 1200,
+  "proof_timeout_seconds": 1800,
+  "started_at": "2026-11-30T11:00:43.120909+00:00",
+  "official_attempted": true,
+  "statement_guard_captured": true,
+  "free_bytes_at_start": 26804224,
+  "checked_input_sha256": "916e78748395382e299e97fbde7334c331da850c470d93a2c2080a0f0e9ebee4",
+  "guard_observed_at": "2026-11-30T11:02:07.796395+00:00",
+  "ended_at": "2026-11-30T11:02:15.827542+00:00",
+  "exit_code": 0,
+  "elapsed_seconds": 92.706,
+  "peak_child_rss_kib": 6268956,
+  "source_sha256_after": "c7afcb6ec928471f344a5506276c4307156e8809774fcb3a314c4a7212fcd63d",
+  "free_bytes_at_finish": 8523776,
+  "verdict": "accepted",
+  "reason": "kernel accepted; axioms within propext, Classical.choice, Quot.sound",
+  "verdict_sha256": "3a2b3b6560f311a83eba2706fac8dc4e1e51669f78aa380ac960fb95b3e234c2",
+  "verdict_matches_target": true,
+  "actual_axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ]
+}

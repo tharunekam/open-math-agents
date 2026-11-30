@@ -1,0 +1,37 @@
+{
+  "source_url": "https://github.com/tharunekam/open-math-agents/blob/c49ddeeea09c4f50ebd29898edc28058efd2bd66/research/math-fleet/workers/w05/STATE.json",
+  "git_blob": "717932f26bce22dc66d77f43adf092d0e0e221fb",
+  "updated_at": "2026-11-30T11:08:26Z",
+  "status": "Two_finite_proofs_merged_A303363_exact_clean_head_official_accepted",
+  "active_target": "oeis-a303363.R1.H1",
+  "active_work": {
+    "target": "oeis-a303363.R1.H1",
+    "scope": "Every integer n from 2 through41 is a sum of two triangular numbers and two powers of2, with the smaller power's exponent even. This proves only the registered finite H1; unrestricted positivity remains a separate conjectural H2.",
+    "stage": "official_checked",
+    "source_main": "a2e84e16313577c6f3c368337a65aff55477d991",
+    "preflight": "research/math-fleet/workers/w05/next-targets/20261130T0900/a303363/PREFLIGHT.json",
+    "source_plan": "Forty explicit tuples; derive actual sqrt/log range bounds and prove membership in the exact imported finite set.",
+    "source_implementation": "complete",
+    "kernel_checked": true,
+    "official_checked": true,
+    "pr": null,
+    "official_verdict": "accepted",
+    "candidate_head": "c820fd0ac5fa3f7510c8fadf815681bc9673e090",
+    "candidate_base": "15704bd6f3154f8b74e440a678d15c0477c3efdf",
+    "proof_sha256": "c7afcb6ec928471f344a5506276c4307156e8809774fcb3a314c4a7212fcd63d",
+    "bytes": 2564,
+    "official_seconds": 92.706,
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "statement_guard": true,
+    "independent_review": "pass",
+    "review_sha256": "eaca492ef35cd5a0f1b8fb4bc4b263705d65a57fc4ec76e1f11a622e0f0b7059",
+    "official_receipt": "research/math-fleet/workers/w05/runs/20261130T1107Z-a303363/OFFICIAL-RECEIPT.json",
+    "review": "research/math-fleet/workers/w05/runs/20261130T1107Z-a303363/OFFICIAL-CLEAN-HEAD-REVIEW.json",
+    "branch_published": false
+  },
+  "next_action": "Record A303363 exact clean-head official evidence through the original coordinator; obtain and read back its durable publication intent, refresh live ownership/canonical branch/duplicate evidence, create exactly one PR and monitor hosted official CI through merge. Continue preflight for the next easiest distinct w05 finite target, excluding existing proofs. Preserve the two completed merged submissions as accepted. Independently review and repair the fork's malformed merger queue without weakening proof admission, duplicate, verdict or credit checks."
+}
