@@ -1,0 +1,68 @@
+{
+  "claim_limits": [
+    "No all-index integrality claim from this draft alone.",
+    "No proof of nonnegativity or completed catalogue conjunction.",
+    "No official checker or submission claim."
+  ],
+  "findings": [
+    {
+      "declaration": "scaledIndex_pos",
+      "reason": "For positive n, both n and primorial(n) are positive, so their product is positive.",
+      "verdict": "pass"
+    },
+    {
+      "declaration": "large_prime_not_dvd_scaledIndex",
+      "reason": "A prime q greater than positive n divides neither n nor primorial(n); primality excludes divisibility of their product.",
+      "verdict": "pass"
+    },
+    {
+      "declaration": "four_dvd_scaledIndex",
+      "reason": "Even n and n at least 2 give one factor of 2 from n and one from primorial(n), so 4 divides the product.",
+      "verdict": "pass"
+    },
+    {
+      "declaration": "prime_square_not_dvd_scaledIndex",
+      "reason": "If prime p does not divide n, n is nonzero and its p-valuation is zero. Squarefreeness of primorial(n) bounds its p-valuation by 1, excluding p squared from the product. No assumption p at most n is necessary for this exclusion.",
+      "verdict": "pass"
+    },
+    {
+      "declaration": "exists_bertrand_prime_for_even",
+      "reason": "Bertrand applied to floor(n/2), which is at least 2, supplies floor(n/2)<p<=2 floor(n/2)<=n. Hence p is not 2 and n<2p. Prime p cannot equal the even n>=4. If p divided n, its positive quotient would be at least 2, contradicting n<2p.",
+      "verdict": "pass"
+    },
+    {
+      "declaration": "exists_even_scaledIndex_pairing_parameters",
+      "reason": "The previous witness divides primorial(n), hence the scaled index; the square exclusion, four-divisibility, positivity, q-exclusion and strict coefficient-gap hypotheses follow from the preceding lemmas. All numerical assumptions needed by the general-M numerator theorem are provided.",
+      "verdict": "pass"
+    }
+  ],
+  "integration_notes": [
+    "The returned prime condition p.Prime and p != 2 entails Odd p; integration must supply that explicit conversion for the w10 numerator theorem.",
+    "The last theorem intentionally supplies n < 2*p rather than an unnecessary strict p < n field; the intermediate proof establishes p < n.",
+    "The endpoint n=2 is excluded and must be proved separately before claiming all positive even indices.",
+    "All assertions assume the stated primality, positivity and parity hypotheses; no nonnegativity follows."
+  ],
+  "native_verification": {
+    "performed": false,
+    "reason": "This draft is not included in the in-progress 52-declaration payload. Source/API/tactic compatibility remains for its own actual CI check."
+  },
+  "remote_mutations_by_this_review": false,
+  "repository_scope": "tharunekam/open-math-agents",
+  "review_type": "independent_ordinary_mathematics_and_Lean_source_review",
+  "reviewed_at": "2026-11-30T04:42:07.229271+00:00",
+  "schema_version": 1,
+  "source": {
+    "bytes": 3642,
+    "declarations": [
+      "scaledIndex_pos",
+      "large_prime_not_dvd_scaledIndex",
+      "four_dvd_scaledIndex",
+      "prime_square_not_dvd_scaledIndex",
+      "exists_bertrand_prime_for_even",
+      "exists_even_scaledIndex_pairing_parameters"
+    ],
+    "path": "continuation/lean/drafts/PrimorialArithmetic.lean",
+    "sha256": "73364a196d748caefa3e9678c5ebe617c67728c83c46bd576a949ebbca1f6fa2"
+  },
+  "verdict": "ordinary_mathematics_pass_native_Lean_check_pending"
+}

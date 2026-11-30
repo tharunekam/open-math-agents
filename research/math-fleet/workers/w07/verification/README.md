@@ -1,190 +1,136 @@
-# A086811: partition algebra and exact normalization
+# A086811: complete even-index integrality candidate
 
-This public bundle advances the integrality part of the exact A086811 statement
-in `tharunekam/open-math-agents`. It contains nine Lean modules and a bounded
-verification runner. The full target includes nonnegativity, which remains
-unresolved by this work.
-
-The local task environment has no Lean runtime. The original five-module,
-33-declaration baseline passed native compilation, root-qualified guards, and
-the complete fixed-allowlist axiom audit in selected-repository
-[run 46353480310](https://github.com/tharunekam/open-math-agents/actions/runs/46353480310),
-at exact head `0645beacff0bcb7bdd1b0f75597edfd59225ac83` and manifest
-`166439c03cf10cf2afae87f9fd5113db67099cf9ab7521d5ae5b6d7b30d75624`.
-Those five Lean source files remain byte-identical in this extension.
-
-The three new proof modules and their separate extension guards are pending
-their own native run. The expanded bundle has 52 declarations. A successful
-`--validate-only` result checks files and hashes; it is **not** a Lean verdict.
-Only a completed `verification.json` with `status: kernel_checked_helpers`
-establishes that these exact helper declarations passed the recorded compiler,
-statement guards, and axiom audit. This is separate from official checker
-approval or acceptance of the parent theorem.
-
-## Implemented mathematical obligations
-
-`ParityPairing.lean` supplies the earlier generic finite parity lemmas and the
-reciprocal-pair identity. `PartitionAlgebra.lean` implements the actual algebra
-used in the uniform partition argument:
-
-- The coefficient table for the three Möbius exponents `-1`, `0`, and `1`.
-- Exact equality of symmetrized partition contributions when every supported
-  exponent changes sign: the two products are interchanged over the integers.
-- Vanishing of both products when a positive-multiplicity part has exponent zero.
-- Evenness of the finite divisor sum under an explicitly supplied sign-reversing
-  pairing, including its zero-contribution remainder.
-- Interchange of the finite partition/divisor sums, reducing coefficient-sum
-  parity to the parity of each partition's divisor sum.
-
-`WeightedNormalization.lean` implements the arithmetic endpoint independently of
-cyclotomic-specific APIs. For any integer coefficient function `c`, it states
+This separate bundle assembles the exact cyclotomic formula, the finite
+coefficient argument, the actual divisor pairing, primorial/Bertrand arithmetic,
+and a symbolic proof of the `n = 2` endpoint. Its main intended conclusion is
 
 \[
-2\left(M\sum_{d\mid M}\frac{c(d)}{2d}\right)
-=\sum_{d\mid M}(M/d)c(d)
+\forall n,q\in\mathbb N,\quad
+n\ge2,\ \operatorname{Even}(n),\ q\text{ prime},\ q>n
+\ \Longrightarrow\ \exists z\in\mathbb Z,\quad
+\left(n\operatorname{primorial}(n)\right)
+\sum_{d\mid n\operatorname{primorial}(n)}
+\frac{[X^n]\Phi_d+[X^n]\Phi_{dq}}{2d}=z.
 \]
 
-as an exact rational equality with an integer right-hand side. It also implements
-the reduction from integer weights to the unweighted odd-weight slice, and
-extracts an integer witness when the integer numerator is even.
+The full catalogue statement also asks for integrality at odd indices and
+nonnegativity at every index. This bundle does not settle that conjunction.
+Its `n = 2` theorem proves the exact value `3` for every prime `q > 2`, including
+nonnegativity at that one endpoint.
 
-`CyclotomicBridge.lean` connects the integer coefficient function with the
-rational cyclotomic coefficients using base change. Its `scaledCyclotomic`
-definition is the exact catalogue formula with `M` expanded. It proves that
-twice this exact formula is an integer, and reduces full integrality to evenness
-of the integer numerator and nonnegativity to the sign of that numerator.
-The first result holds for every natural `n,q`; no primality hypothesis is needed
-for denominator clearing alone.
+## Verification status
 
-`FiniteInvolution.lean` constructs the representatives of a fixed-point-free
-involution on a finite set of natural numbers by choosing its smaller elements.
-It proves their disjointness and coverage and applies this directly to
-admissible divisor subsets with a vanishing complement.
+At assembly, this expanded bundle has **17 source modules and 114 declarations**.
+All sources and their complete declaration inventory pass `--validate-only`.
+That is a source-integrity check, not a Lean verdict. The assembled bundle still
+requires its own native compiler run, literal target guards, and all 114 axiom
+reports before its intended conclusion may be described as kernel checked.
 
-`OddWeightSlice.lean` defines the actual divisor sets selected by `(M/d)%2`.
-It proves the even/odd partition and both integer weight congruences, reducing
-the exact cyclotomic formula's integrality to the unweighted coefficient sum on
-the literal odd-weight divisor slice.
+The original five-module, 33-declaration baseline did pass those checks at
+[selected-repository run 46353480310](https://github.com/tharunekam/open-math-agents/actions/runs/46353480310),
+head `0645beacff0bcb7bdd1b0f75597edfd59225ac83`, manifest
+`166439c03cf10cf2afae87f9fd5113db67099cf9ab7521d5ae5b6d7b30d75624`.
+Its Lean files remain byte-identical. The subsequent 52-declaration stage was
+copied with its compiler-driven `OddWeightSlice` noncomputable-section repair;
+all nine copied stage files are byte-identical to that repaired manifest.
+The repaired 52-declaration stage subsequently passed all ten compiler checks
+and its complete axiom audit at
+[run 46355178180](https://github.com/tharunekam/open-math-agents/actions/runs/46355178180),
+head `73d94c27c5b29b2a1b3be86110e3b24dc54e4656`, manifest
+`071a48317bff9fefd783b3299c04bd83485e664186f511754d6af26e2d90d515`.
 
-`OddPrimeSupply.lean` supplies the unbounded arithmetic lemma that the sum of
-odd primes at most `n` exceeds `n` for every `n >= 5`, using Bertrand's theorem
-and strong induction. The separate argument that one such prime avoids a
-partition's normalized support remains to be formalized.
+The same-repository w10 components are copied exactly, with source commits,
+Git blobs, and SHA-256 values in the manifest. `CyclotomicNumerator.lean` consists
+of three local imports followed by the byte-identical checked integration tail.
+Prior component checks support reuse; the assembled result receives a fresh run.
+Only those proof sources are reused. Their previous runtime/bootstrap is not
+copied or executed; this workflow compiles them in the isolated public Mathlib
+project used for the w07 baseline.
 
-`DeclarationGuards.lean` and `ExtensionGuards.lean` check the intended types of
-the substantive reductions using root-qualified declaration names. The manifest
-enumerates all 52 public declarations, including definitions; every one receives `#print axioms`.
-One guard restates the pinned target formula literally, avoiding dependence on
-its unfinished `main` theorem.
+## Contents and exact scope
 
-These files still require the finite partition expansion and the arithmetic construction of the
-partition-dependent prime and divisor involution. They do not relabel those
-remaining obligations as completed theorems.
+| Modules | Declarations | Role |
+|---|---:|---|
+| The nine prior-stage modules | 52 | Exact rational normalization, cyclotomic base change, partition algebra, finite involution, odd-weight slice, and odd-prime supply. |
+| `PrimeAvoidance` | 5 | Bounds the sum of distinct prime factors and produces an odd prime avoiding a positive normalized support. |
+| `PrimorialArithmetic` | 6 | Supplies every numerical pairing hypothesis for the literal `n * primorial n` at even `n >= 4`. |
+| `TruncatedCyclotomicPair`, `DivisorPairing`, `CyclotomicNumerator` | 40 | Reused polynomial coefficient agreement, actual divisor partition, and conditional numerator parity. All 40 declarations are audited. |
+| `SmallIndexTwo` | 8 | Symbolic coefficient calculation and exact value at `n = 2`, for arbitrary allowed prime `q`. |
+| `EvenIntegrality` | 3 | Closes numerator parity and exact-formula integrality for all even `n >= 2`. |
+| `EvenGuards` | 0 named declarations | Root-qualified guards, including the literal catalogue formula with precisely the even-index hypotheses. |
 
-## Existing-runtime device verification
+The final guards contain no unproved coefficient equality, divisor-pairing,
+prime-existence, or numerator-parity assumption. The proof modules must discharge
+those requirements themselves. `PrimeAvoidance` supports the separate uniform
+partition route; it is not needed to derive the even-index conclusion.
 
-Use Python 3.9 or later on a POSIX device with an **already prepared** runtime.
-The runtime must contain a Lake project with the exact Mathlib dependency graph, its pinned
-dependency checkout/cache, the existing regular `runtime.lock`, and native Lean
-4.33.1. The runner does not install or repair any of these components.
+## Existing-runtime verification on a device
 
-The required compiler commit is
-`819816b2e0a3bf405af45ae5c7af2491d8f5bee6`; Mathlib is pinned to
-`0df444a360eaa60ab8c11dca51a86af692955474`. These pins come from the owner
-repository's audited bootstrap source; its location and Git blob are recorded in
-`verification_manifest.json`. A minimal Mathlib project or an existing larger
-project can be used. Additional project dependencies are neither inspected nor
-included in the compiler's import paths or dependency report. No formal-conjectures
-checkout is required because the helper modules import only Mathlib and each other.
+The runner never installs, downloads, invokes Lake, modifies Git/runtime sources,
+prints environment contents, or uploads results. Use an already prepared POSIX
+runtime with Python 3.9+, native Lean 4.33.1 at commit
+`819816b2e0a3bf405af45ae5c7af2491d8f5bee6`, and the complete pinned Mathlib graph
+at `0df444a360eaa60ab8c11dca51a86af692955474`.
 
-First validate the public bundle without accessing a runtime:
-
-```bash
-python3 verify_lean.py --validate-only
-```
-
-Then verify the existing environment without compiling proofs or creating an
-evidence directory:
-
-```bash
-python3 verify_lean.py \
-  --check-environment \
-  --project /absolute/runtime/project \
-  --runtime /absolute/runtime \
-  --lean /absolute/native-toolchain/bin/lean
-```
-
-Finally run the helpers, using a **new** evidence directory outside both the
-runtime and the source bundle:
+From this bundle directory, the proof-run command is:
 
 ```bash
 python3 verify_lean.py \
   --project /absolute/runtime/project \
   --runtime /absolute/runtime \
   --lean /absolute/native-toolchain/bin/lean \
-  --output /absolute/new-w07-evidence
+  --output /absolute/new-w07-even-evidence
 ```
 
-Replace the placeholder paths with the device's known locations. The runner
-requires the native compiler inside an existing toolchain, not an Elan shim.
-It holds a nonblocking shared lock on the existing `runtime.lock`; it neither
-creates that lock nor changes runtime files. The runtime owner is responsible
-for using the same lock exclusively during setup or cache changes.
+The output directory must be new and outside the runtime and bundle. The runtime
+owner supplies the existing regular `runtime.lock`; the runner opens it read-only
+and obtains a nonblocking shared lock. Setup or cache changes must hold the same
+lock exclusively. A native toolchain executable is required; manager shims are
+rejected before invocation.
 
-At authoring there was no verified execution connection to the user's device.
-The command above is ready for that existing runtime, but providing it does not
-record a device run. Device verification remains pending until its actual exit
-status, hashes, compiler logs, and axiom reports are available.
+`python3 verify_lean.py --validate-only` needs no runtime. Add
+`--check-environment` to the project/runtime/native-lean arguments to verify the
+compiler, dependency revisions, tracked-source cleanliness, and prebuilt import
+availability without compiling proofs or creating an evidence directory.
+Additional dependencies of a larger existing project are not inspected,
+imported, or included in the dependency report.
 
-The environment check requires the exact Mathlib/transitive dependency graph,
-exact checked-out revisions, clean tracked dependency sources, and prebuilt core
-and Mathlib root imports. Absent import directories for pinned tool dependencies
-are recorded and omitted; direct Lean cannot fetch or build them. If an actually
-required import is absent, compilation will stop and its diagnostic will be retained.
-Such an infrastructure failure does not show that a mathematical statement is false.
-Existing compiled imports are reused; the
-runner does not rebuild them or independently attest their cache origin.
+No verified execution connection to the user's device has been observed in this
+session. A prepared command is not evidence that a device run occurred. Hosted
+selected-repository checks and device checks must remain distinguishable in
+reports.
 
-The verifier invokes the native Lean executable directly with explicit import
-paths and a minimal environment. It never invokes Lake, a toolchain manager,
-Git mutation, installation, cache restoration, network access, or upload.
-Source files are copied into the new evidence directory before compilation.
-Logs redact absolute paths; JSON records contain logical source/module names,
-source hashes, pins, exit codes, and axiom lists, without environment contents.
+## Guard, namespace, and axiom policy
 
-## Evidence and exit codes
+The fixed filename/import allowlist includes only these modules. A bounded
+inventory scanner accepts their exact namespace/section forms, including w10's
+`Truncated.CoeffEqThrough` namespace and its named sections. It rejects unexpected
+scope forms and derives each complete declaration name. The manifest enumerates
+all 16 truncated-coefficient declarations, all 22 divisor-pairing declarations,
+and both numerator declarations, alongside every other named declaration.
 
-The evidence directory contains `verification.json`, sanitized `logs/*.log`,
-public source copies, and isolated compiler outputs. To share a result, the JSON
-and logs are sufficient; no compiled cache or runtime directory needs uploading.
+`EvenGuards.lean` imports the unchanged preceding guard modules and checks the
+literal formula for both `n >= 4` and every even `n >= 2`. The generated audit
+imports `EvenGuards` and runs `#print axioms` for every manifest target. Only
+`propext`, `Classical.choice`, and `Quot.sound` are accepted.
 
-| Exit | Meaning |
-|---:|---|
-| 0 | Bundle validation, environment inspection, or helper checks completed; read `status` to distinguish them. |
-| 2 | Invalid invocation, source allowlist, manifest, or declaration inventory. |
-| 10 | Pinned runtime is missing, incomplete, modified, or incompatible; no proof verdict. |
-| 11 | A Lean source hash differs from the manifest. |
-| 12 | A helper or root-qualified statement guard failed to compile. |
-| 13 | A declaration uses an axiom outside `propext`, `Classical.choice`, `Quot.sound`. |
-| 14 | Complete, recognizable axiom reports were not produced. |
-| 70 | Local I/O or verification infrastructure failed. |
-| 75 | Runtime lock is busy; verification deferred. |
-| 124 | A bounded command timed out; partial compiler diagnostics are retained. |
-| 130 | Verification was interrupted. |
+The runtime, source-path, locking, process, privacy, timeout, and axiom policies
+are otherwise the same as the reviewed prior runner. Direct native Lean uses
+fixed `LEAN_NUM_THREADS=1` and explicit prebuilt import paths. Compiler logs redact
+absolute paths. Sources are compiled only from copies in the new evidence
+directory; no existing source or checkout is changed.
 
-The per-command timeout defaults to 300 seconds and can be set with `--timeout`
-between 1 and 1800. The runner uses explicit conditions, not Python assertions,
-for validation, so Python optimization cannot silently disable its checks.
+## Reading results
 
-## Sources inspected in the permitted repository
+The authoritative local output is `verification.json` plus sanitized `logs/*.log`.
+Only `status: kernel_checked_helpers` with every module and `AxiomAudit` exiting
+zero records a successful check of the exact manifest. The status retains the
+research-helper classification because this is a scoped contribution to the
+unresolved catalogue conjunction, not the official complete-target checker.
 
-- [Exact target](https://github.com/tharunekam/open-math-agents/blob/main/statements/oeis-a086811.lean),
-  statement blob `31c3f3fbfa261b0c95488b7a0810278c0473b284`.
-- [Verification rules](https://github.com/tharunekam/open-math-agents/blob/main/VERIFY.md),
-  blob `a488d2496a07c866aadc66609a106ba0b5c0c732`.
-- [Pinned bootstrap](https://github.com/tharunekam/open-math-agents/blob/research/lean-hourly-20261129/research/hourly-lean/runtime/bootstrap_lean.sh),
-  blob `ac14b08a36ee25d49401ac94c51da288388eadaa`.
-- [Pinned official checker](https://github.com/tharunekam/open-math-agents/blob/997e250e2ff63427d0b364ed986f2ab40a5562c9/tools/check.sh),
-  blob `0863c4994bab16c572c45e96c10ce850144e9a47`. The runner follows its
-  root-qualified guard and fixed axiom policy, while remaining a separate helper
-  verification utility.
+Exit `0` also serves bundle validation or environment inspection; inspect `status`
+to distinguish these modes. Exit `10` means unavailable/incompatible runtime;
+`11` source-hash mismatch; `12` compile failure; `13` rejected axioms; `14` missing
+axiom reports; `75` busy runtime; `124` timeout; `130` interruption. Invalid input
+uses `2`, and infrastructure/I/O failure uses `70`. These failures are preserved
+without being converted into a proof-success verdict.

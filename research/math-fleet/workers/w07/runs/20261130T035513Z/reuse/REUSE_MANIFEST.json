@@ -1,0 +1,39 @@
+{
+  "schema_version": 1,
+  "repository_scope": "tharunekam/open-math-agents",
+  "records": [
+    {
+      "file": "TruncatedCyclotomicPair.lean",
+      "bytes": 9628,
+      "sha256": "b29476ade4d3f05fb58bfce3676a2baf7c83e86b57f79d90efc262f26a5efd54",
+      "git_blob": "76af280301ec21690784ea9d65f05ab3935a5345",
+      "source_url": "https://github.com/tharunekam/open-math-agents/blob/54d57de0e84c153db614f43c6623c4ae05bd8203/research/math-fleet/workers/w10/runs/20261130T040152Z/helper-checks/a086811/batch2/coefficient/TruncatedCyclotomicPair.lean",
+      "source_commit": "54d57de0e84c153db614f43c6623c4ae05bd8203"
+    },
+    {
+      "file": "DivisorPairing.lean",
+      "bytes": 12730,
+      "sha256": "73033d7932b0e57a21f5c098668b5f42f412087b5a863428511b36f7883780a2",
+      "git_blob": "dac329ecb378dc65328bf2481ac551ab02bf79a7",
+      "source_url": "https://github.com/tharunekam/open-math-agents/blob/54d57de0e84c153db614f43c6623c4ae05bd8203/research/math-fleet/workers/w10/runs/20261130T040152Z/helper-checks/a086811/batch2/divisor/DivisorPairing.lean",
+      "source_commit": "54d57de0e84c153db614f43c6623c4ae05bd8203"
+    },
+    {
+      "file": "IntegrationTail.lean",
+      "bytes": 3545,
+      "sha256": "f9a34b37a37565d5367c912c4cb83831e03d6ff438b7ec2b6778bcf7219ae54b",
+      "git_blob": "9963cc19dfcc837fd6e871fd2b739db65b66d271",
+      "source_url": "https://github.com/tharunekam/open-math-agents/blob/54d57de0e84c153db614f43c6623c4ae05bd8203/research/math-fleet/workers/w10/runs/20261130T040152Z/helper-checks/a086811/batch3/IntegrationTail.lean",
+      "source_commit": "54d57de0e84c153db614f43c6623c4ae05bd8203"
+    },
+    {
+      "file": "CyclotomicNumerator.lean",
+      "bytes": 3620,
+      "sha256": "1ec71ac8f703e76430f3a755b3238f29a5b1b1f81a62bad3ac3c4b35d57e6a75",
+      "transformation": "Prepend exactly three local-module imports and a blank line to the byte-identical IntegrationTail.lean. No proof body is modified.",
+      "source_body_sha256": "f9a34b37a37565d5367c912c4cb83831e03d6ff438b7ec2b6778bcf7219ae54b"
+    }
+  ],
+  "verified_prior_work": "The w10 batch2 components have a reported native check. The re-imported modules and combined tail will receive their own run in the w07 bundle; no successful check is inferred from source reuse.",
+  "parity_dependency": "ParityPairing.lean is shared with the exact33-declaration w07 baseline; SHA256d3b204b9b6fe8c2dc2cc8b9c8ccea470d82c4c7bae80817f85807fbdce956442."
+}

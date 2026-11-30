@@ -1,0 +1,68 @@
+{
+  "actual_axiom_reports": {
+    "OMA.Research.A086811.NumeratorParity.Guards.integer_numerator_parity": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "OMA.Research.A086811.NumeratorParity.Guards.representative_coefficients": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "OMA.Research.A086811.NumeratorParity.coefficient_pair_eq_on_representatives": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "OMA.Research.A086811.NumeratorParity.two_dvd_cyclotomic_numerator": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  },
+  "artifact_zip_sha256": "8614f154059e98227b03d2dad26de8f14a69494531f6f29eef6fa7a84b604710",
+  "checked_assembly_sha256": "4b48e32a471ec2a87c05ad1ba3334cadb479ce9b4b377a38ddc222cead391546",
+  "compiler_exit_code": 0,
+  "compiler_log_sha256": "6ee78033896855714a5bb182f16ff440dcee7cfa0d1fcebdd41b07703172604c",
+  "evidence_ref": "07f9d72997d451b8e1d0f7c9b3d721968a642eca",
+  "guard": {
+    "commit": "76832232e27253ea54cd995d2ff755c3cce954f0",
+    "git_blob": "99b092bec2fa05e9d6211ac1d5a5ae0f6401e5c8",
+    "path": "research/math-fleet/workers/w10/runs/20261130T040152Z/helper-checks/a086811/batch3/NumeratorParity.guard.lean",
+    "sha256": "7fe8b05566e352a26904a65482b237a154bf674ea942786be91304966bc37c69"
+  },
+  "independent_checks": [
+    "Fetched actual run and job metadata plus the live job log; run succeeded at the expected commit.",
+    "Recomputed the six fetched evidence file Git blob identities.",
+    "Recomputed exact source, guard and assembly SHA256 values and matched the source request/result.",
+    "Confirmed the assembly contains the complete unchanged source as prefix, exactly one complete guard, followed by the four explicit axiom queries.",
+    "Parsed all four actual printed axiom reports and matched their names and allowed-axiom lists to the result.",
+    "The artifact ZIP SHA256 in the actual job log matches the preserved readback report."
+  ],
+  "limitations": [
+    "The connector did not transport the binary artifact ZIP; this review cross-checks actual job metadata/log and the repository-preserved evidence, not a fresh ZIP extraction.",
+    "The w10 pipeline selected two new theorem declarations and their two guards; prior helper declarations were checked in earlier batches.",
+    "w10 provenance records the older separate formal-conjectures project bootstrap. This reviewer did not access that project. Its bootstrap is outside the current selected-repository-only project execution route and must not be adopted. Reuse only the exact selected-repository helper source and recompile it with the current minimal Mathlib runner.",
+    "This is conditional numerator parity for general M under all displayed arithmetic hypotheses, not all-index integrality, nonnegativity or catalogue acceptance."
+  ],
+  "remote_mutations_by_this_review": false,
+  "repository_scope": "tharunekam/open-math-agents",
+  "review_type": "independent_same_repository_native_evidence_consumption",
+  "reviewed_at": "2026-11-30T04:45:18.048649+00:00",
+  "run": {
+    "head": "54d57de0e84c153db614f43c6623c4ae05bd8203",
+    "id": 46353869883,
+    "job_id": 141633304537,
+    "status": "success",
+    "url": "https://github.com/tharunekam/open-math-agents/actions/runs/46353869883"
+  },
+  "schema_version": 1,
+  "source": {
+    "commit": "76832232e27253ea54cd995d2ff755c3cce954f0",
+    "git_blob": "db94eb82fecd4efbc9f8f89ce383ff6318775cff",
+    "path": "research/math-fleet/workers/w10/runs/20261130T040152Z/helper-checks/a086811/batch3/NumeratorParity.lean",
+    "sha256": "44306482ba58d14bfb3bcf8a6d486d31a05724aa29431513c5ce49a4a5f96099"
+  },
+  "verdict": "native_conditional_numerator_result_corroborated_recompile_in_current_scoped_runtime"
+}

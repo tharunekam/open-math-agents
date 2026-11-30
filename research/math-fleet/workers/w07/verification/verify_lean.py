@@ -25,7 +25,9 @@ LEAN_COMMIT = "819816b2e0a3bf405af45ae5c7af2491d8f5bee6"
 MATHLIB_COMMIT = "0df444a360eaa60ab8c11dca51a86af692955474"
 NAMESPACE = "OMA.Research.A086811"
 MODULES = ("ParityPairing", "PartitionAlgebra", "WeightedNormalization", "CyclotomicBridge", "DeclarationGuards",
-           "FiniteInvolution", "OddWeightSlice", "OddPrimeSupply", "ExtensionGuards")
+           "FiniteInvolution", "OddWeightSlice", "OddPrimeSupply", "ExtensionGuards",
+           "PrimeAvoidance", "PrimorialArithmetic", "TruncatedCyclotomicPair", "DivisorPairing",
+           "CyclotomicNumerator", "SmallIndexTwo", "EvenIntegrality", "EvenGuards")
 IMPORTS = {
     "ParityPairing": ["Mathlib"],
     "PartitionAlgebra": ["ParityPairing"],
@@ -36,7 +38,26 @@ IMPORTS = {
     "OddWeightSlice": ["CyclotomicBridge"],
     "OddPrimeSupply": ["Mathlib"],
     "ExtensionGuards": ["DeclarationGuards", "FiniteInvolution", "OddWeightSlice", "OddPrimeSupply"],
+    "PrimeAvoidance": ["OddPrimeSupply"],
+    "PrimorialArithmetic": ["Mathlib"],
+    "TruncatedCyclotomicPair": ["Mathlib"],
+    "DivisorPairing": ["Mathlib"],
+    "CyclotomicNumerator": ["ParityPairing", "TruncatedCyclotomicPair", "DivisorPairing"],
+    "SmallIndexTwo": ["CyclotomicBridge", "TruncatedCyclotomicPair"],
+    "EvenIntegrality": ["CyclotomicBridge", "CyclotomicNumerator", "PrimorialArithmetic", "SmallIndexTwo"],
+    "EvenGuards": ["ExtensionGuards", "PrimeAvoidance", "PrimorialArithmetic", "TruncatedCyclotomicPair",
+                   "DivisorPairing", "CyclotomicNumerator", "SmallIndexTwo", "EvenIntegrality"],
 }
+GUARD_MODULES = {"DeclarationGuards", "ExtensionGuards", "EvenGuards"}
+NAMESPACE_BLOCKS = {module: ([] if module in GUARD_MODULES else [NAMESPACE]) for module in MODULES}
+NAMESPACE_BLOCKS.update({
+    "TruncatedCyclotomicPair": [NAMESPACE + ".Truncated", "CoeffEqThrough"],
+    "DivisorPairing": [NAMESPACE + ".DivisorPairing"],
+    "CyclotomicNumerator": [NAMESPACE + ".NumeratorParity"],
+})
+SECTION_BLOCKS = {module: [] for module in MODULES}
+SECTION_BLOCKS.update({"CyclotomicBridge": [""], "OddWeightSlice": [""],
+                       "TruncatedCyclotomicPair": ["Semiring", "CommSemiring", "Expansion", "Cyclotomic"]})
 ALLOWED_AXIOMS = {"propext", "Classical.choice", "Quot.sound"}
 EXIT = {"invalid_bundle": 2, "runtime_not_ready": 10, "source_changed": 11,
         "compile_failed": 12, "axiom_rejected": 13, "audit_incomplete": 14,
@@ -55,6 +76,101 @@ def fail(status: str, message: str) -> None:
 
 def digest(data: bytes) -> str:
     return hashlib.sha256(data).hexdigest()
+
+
+def inventory_code(source: str) -> str:
+    """Remove nested comments and string contents while retaining line boundaries."""
+    out, depth, quoted, index = [], 0, False, 0
+    while index < len(source):
+        pair, char = source[index:index + 2], source[index]
+        if depth:
+            if pair == "/-":
+                depth += 1
+                out.extend("  ")
+                index += 2
+                continue
+            if pair == "-/":
+                depth -= 1
+                out.extend("  ")
+                index += 2
+                continue
+            out.append("\n" if char == "\n" else " ")
+        elif quoted:
+            if char == "\\" and index + 1 < len(source):
+                out.extend([" ", "\n" if source[index + 1] == "\n" else " "])
+                index += 2
+                continue
+            if char == '"':
+                quoted = False
+            out.append("\n" if char == "\n" else " ")
+        elif pair == "/-":
+            depth = 1
+            out.extend("  ")
+            index += 2
+            continue
+        elif pair == "--":
+            end = source.find("\n", index)
+            end = len(source) if end < 0 else end
+            out.extend(" " * (end - index))
+            index = end
+            continue
+        elif char == '"':
+            quoted = True
+            out.append(" ")
+        else:
+            out.append(char)
+        index += 1
+    if depth or quoted:
+        fail("invalid_bundle", "Unterminated comment or string in an allowlisted source.")
+    return "".join(out)
+
+
+def declaration_inventory(module: str, source: str) -> list[str]:
+    """Track only the exact namespace/section forms used by the approved modules."""
+    scopes, namespaces, sections, names = [], [], [], []
+    identifier = r"[A-Za-z_][A-Za-z0-9_]*(?:\.[A-Za-z_][A-Za-z0-9_]*)*"
+    for raw_line in inventory_code(source).splitlines():
+        line = raw_line.strip()
+        if re.match(r"^set_option\b", line):
+            fail("invalid_bundle", "Option-prefixed commands are outside the inventory allowlist.")
+        if line.startswith("@[") and line != "@[simp]":
+            fail("invalid_bundle", "Only the approved standalone attribute form is supported.")
+        match = re.fullmatch(r"namespace\s+(" + identifier + r")", line)
+        if match:
+            name = match.group(1)
+            namespaces.append(name)
+            scopes.append(("namespace", name))
+            continue
+        match = re.fullmatch(r"(?:noncomputable\s+)?section(?:\s+(" + identifier + r"))?", line)
+        if match:
+            name = match.group(1) or ""
+            sections.append(name)
+            scopes.append(("section", name))
+            continue
+        match = re.fullmatch(r"end(?:\s+(" + identifier + r"))?", line)
+        if match:
+            if not scopes:
+                fail("invalid_bundle", "Unmatched namespace or section end.")
+            _, name = scopes.pop()
+            if match.group(1) is not None and match.group(1) != name:
+                fail("invalid_bundle", "Named scope end does not match its opening.")
+            continue
+        match = re.match(r"^(?:theorem|def)\s+([A-Za-z_][A-Za-z0-9_]*)\b", line)
+        if match:
+            prefix = ".".join(name for kind, name in scopes if kind == "namespace")
+            if not prefix:
+                fail("invalid_bundle", "Audited declarations must be inside their approved namespace.")
+            names.append(prefix + "." + match.group(1))
+            continue
+        if re.match(r"^(?:namespace|section|noncomputable\s+section|end)\b", line):
+            fail("invalid_bundle", "An unsupported namespace or section form is outside the inventory allowlist.")
+        if re.match(r"^(?:(?:private|protected|noncomputable)\s+)*(?:theorem|def|lemma|abbrev|opaque|structure|class|inductive|instance|constant)\b", line):
+            fail("invalid_bundle", "An unsupported declaration form is outside the inventory allowlist.")
+    if scopes or namespaces != NAMESPACE_BLOCKS[module] or sections != SECTION_BLOCKS[module]:
+        fail("invalid_bundle", "Namespace or section inventory differs from the exact module allowlist.")
+    if module in GUARD_MODULES and names:
+        fail("invalid_bundle", "Guard modules may not redefine audited declarations.")
+    return names
 
 
 def load_bundle(manifest_path: Path) -> tuple[dict, dict[str, bytes]]:
@@ -107,14 +223,7 @@ def load_bundle(manifest_path: Path) -> tuple[dict, dict[str, bytes]]:
         imports = re.findall(r"^import\s+([A-Za-z0-9_.]+)\s*$", source, re.M)
         if imports != IMPORTS[module]:
             fail("invalid_bundle", "Source imports differ from the module allowlist.")
-        declarations = re.findall(r"^(?:theorem|def)\s+([A-Za-z_][A-Za-z0-9_]*)", source, re.M)
-        namespaces = re.findall(r"^namespace\s+(\S+)", source, re.M)
-        if module in ("DeclarationGuards", "ExtensionGuards"):
-            if declarations or namespaces:
-                fail("invalid_bundle", "Guard module may not redefine audited declarations.")
-        elif namespaces != [NAMESPACE]:
-            fail("invalid_bundle", "Unexpected declaration namespace.")
-        names = [NAMESPACE + "." + name for name in declarations]
+        names = declaration_inventory(module, source)
         if entry.get("targets") != names:
             fail("invalid_bundle", "Manifest targets do not enumerate this source's declarations.")
         targets.extend(names)
@@ -343,7 +452,7 @@ def verify(args: argparse.Namespace, manifest: dict, sources: dict[str, bytes]) 
                 fail("timeout" if code == EXIT["timeout"] else "interrupted", "Helper compilation did not finish; partial diagnostics are retained.")
             if code != 0 or re.search(r"(^|\n).*:\d+:\d+: error", log):
                 fail("compile_failed", "An allowlisted helper or declaration guard did not compile; see its log.")
-        audit = "import ExtensionGuards\n\n" + "\n".join(
+        audit = "import EvenGuards\n\n" + "\n".join(
             "#print axioms _root_." + target for target in manifest["targets"]) + "\n"
         (source_dir / "AxiomAudit.lean").write_text(audit, encoding="utf-8")
         report["generated_axiom_audit_sha256"] = digest(audit.encode())

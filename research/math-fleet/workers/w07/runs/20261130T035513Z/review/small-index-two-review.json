@@ -1,0 +1,45 @@
+{
+  "claim_limits": [
+    "Only n=2 is addressed by this module.",
+    "Its nonnegativity theorem cannot be extended to other indices from this argument.",
+    "No catalogue acceptance or complete target closure is claimed."
+  ],
+  "interface_review": [
+    "The reused expand_coeffEqThrough_one and finite inverse-uniqueness interfaces exist in the exact w10 checked source.",
+    "The proof handles q=3 without any extra degree or q>=5 hypothesis.",
+    "No sampled-prime list or native_decide is used to infer the universal q statement. Fixed divisor and polynomial computations concern only the literal small index 2."
+  ],
+  "native_verification": {
+    "api_and_tactic_compatibility_pending": true,
+    "performed": false
+  },
+  "reasoning": [
+    "The prime geometric-sum identity gives degree-two coefficient 1 for Phi_q whenever prime q>2.",
+    "Phi_2=1+X and Phi_4=1+X^2. Prime q>2 divides neither 2 nor 4, so the expansion product identities imply Phi_(2q) and Phi_(4q) are the inverses of these respective polynomials through degree 2.",
+    "The explicit inverse prefixes 1-X+X^2 and 1-X^2 have coefficients 1 and -1 at degree 2. Their products differ from 1 only at degrees 3 and 4, respectively.",
+    "For the exact scaled index M(2)=4, its divisors are 1,2,4; the actual cyclotomic coefficient pairs are 1,1,0. The natural quotient weights are 4,2,1, so the integer numerator is 6.",
+    "The already checked exact bridge 2*scaledCyclotomic=weightedNumerator gives value 3, the integer witness 3 and nonnegativity at this single index."
+  ],
+  "remote_mutations_by_this_review": false,
+  "repository_scope": "tharunekam/open-math-agents",
+  "review_type": "independent_ordinary_math_and_Lean_source_review",
+  "reviewed_at": "2026-11-30T04:47:43.141644+00:00",
+  "schema_version": 1,
+  "source": {
+    "bytes": 6050,
+    "declarations": [
+      "cyclotomic_prime_coeff_two",
+      "cyclotomic_four_int",
+      "cyclotomic_two_mul_prime_coeff_two",
+      "cyclotomic_four_mul_prime_coeff_two",
+      "cyclotomicPair_two_table",
+      "scaledCyclotomic_two",
+      "scaledCyclotomic_two_is_int",
+      "scaledCyclotomic_two_nonneg"
+    ],
+    "path": "continuation/lean/drafts/SmallIndexTwo.lean",
+    "sha256": "fcdb7b8a7fc0e2c0ceac16c9b82d2c86fde456df3204e5a3277a4e1dd738d090"
+  },
+  "universal_statement": "For every natural prime q>2, scaledCyclotomic 2 q = 3.",
+  "verdict": "pass_symbolic_endpoint_statement_and_math_native_check_pending"
+}

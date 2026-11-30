@@ -1,0 +1,33 @@
+{
+  "claim_limits": [
+    "Odd-index integrality remains outside these new formal statements.",
+    "General nonnegativity and the full catalogue conjunction remain separate.",
+    "The conclusion concerns the literal scaledCyclotomic formula already linked to the catalogue expression."
+  ],
+  "endpoint_source_sha256": "fcdb7b8a7fc0e2c0ceac16c9b82d2c86fde456df3204e5a3277a4e1dd738d090",
+  "exact_delta": {
+    "added_declaration": "OMA.Research.A086811.scaledCyclotomic_is_int_of_even",
+    "added_import": "SmallIndexTwo",
+    "other_changes": "Scope header describes all even n>=2 and the separate exact endpoint.",
+    "previous_source_sha256": "dc6d475c4f52990b5bac806af47f5365383da6f84646e25f312a7e6c93df4901",
+    "reverse_delta_restores_prior_source_hash": true
+  },
+  "native_verification": {
+    "combined_imports_and_proofs_require_actual_CI": true,
+    "performed": false
+  },
+  "previous_review": "even-integrality-integration-review.json",
+  "proof_review": "The n=2 case uses the symbolic endpoint theorem. In the remaining case, parity and n>=2 imply n>=4, so the already reviewed arithmetic-and-numerator integration applies. No abstract coefficient, parity or divisor-involution hypothesis remains in the statement.",
+  "remote_mutations_by_this_review": false,
+  "repository_scope": "tharunekam/open-math-agents",
+  "review_type": "independent_all_even_integration_delta_review",
+  "reviewed_at": "2026-11-30T04:47:43.141644+00:00",
+  "schema_version": 1,
+  "source": {
+    "bytes": 2004,
+    "path": "continuation/lean/drafts/EvenIntegrality.lean",
+    "sha256": "eb244ca9c28b952a5ad47a4a56963e9440df45889e3dfe548b45cc627fc48d32"
+  },
+  "statement": "For all n,q in naturals, if 2<=n, Even n, q.Prime and n<q, then there exists z in integers with scaledCyclotomic n q = z in rationals.",
+  "verdict": "pass_all_even_ordinary_integrality_statement_native_check_pending"
+}

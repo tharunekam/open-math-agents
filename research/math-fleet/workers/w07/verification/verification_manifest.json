@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "scope": "A086811 integrality-related algebraic helpers only; the parent conjunction remains unresolved.",
+  "scope": "Exact A086811 even-index integrality for all n >= 2, plus research support; odd-index integrality and general nonnegativity remain outside this bundle.",
   "pins": {
     "lean_version": "4.33.1",
     "lean_commit": "819816b2e0a3bf405af45ae5c7af2491d8f5bee6",
@@ -18,7 +18,7 @@
     "Quot.sound",
     "propext"
   ],
-  "runner_sha256": "0fccc3a7c3d81352bd02f3e1d7dcafa241cda624653fe04c601a5287378bd759",
+  "runner_sha256": "f924d751ead55873a43c1e020e74dc6e60c36b8066acf80c8db444b4920125cc",
   "sources": [
     {
       "module": "ParityPairing",
@@ -132,6 +132,123 @@
       "file": "ExtensionGuards.lean",
       "sha256": "8d2fb4722f394ebfc0fd5e116f7bdecd9c6cb5ad00965f70e6338298977447e3",
       "targets": []
+    },
+    {
+      "module": "PrimeAvoidance",
+      "file": "PrimeAvoidance.lean",
+      "sha256": "ec1ecb538f86fdce5924647059718f19eca937074fa3523d8b9a91a5e34d1403",
+      "targets": [
+        "OMA.Research.A086811.nat_add_le_mul_of_two_le",
+        "OMA.Research.A086811.nat_finset_sum_le_prod_of_two_le",
+        "OMA.Research.A086811.sum_primeFactors_le",
+        "OMA.Research.A086811.exists_odd_prime_avoiding_support",
+        "OMA.Research.A086811.exists_odd_prime_avoiding_weighted_support"
+      ]
+    },
+    {
+      "module": "PrimorialArithmetic",
+      "file": "PrimorialArithmetic.lean",
+      "sha256": "73364a196d748caefa3e9678c5ebe617c67728c83c46bd576a949ebbca1f6fa2",
+      "targets": [
+        "OMA.Research.A086811.scaledIndex_pos",
+        "OMA.Research.A086811.large_prime_not_dvd_scaledIndex",
+        "OMA.Research.A086811.four_dvd_scaledIndex",
+        "OMA.Research.A086811.prime_square_not_dvd_scaledIndex",
+        "OMA.Research.A086811.exists_bertrand_prime_for_even",
+        "OMA.Research.A086811.exists_even_scaledIndex_pairing_parameters"
+      ]
+    },
+    {
+      "module": "TruncatedCyclotomicPair",
+      "file": "TruncatedCyclotomicPair.lean",
+      "sha256": "b29476ade4d3f05fb58bfce3676a2baf7c83e86b57f79d90efc262f26a5efd54",
+      "targets": [
+        "OMA.Research.A086811.Truncated.CoeffEqThrough",
+        "OMA.Research.A086811.Truncated.CoeffEqThrough.refl",
+        "OMA.Research.A086811.Truncated.CoeffEqThrough.of_eq",
+        "OMA.Research.A086811.Truncated.CoeffEqThrough.symm",
+        "OMA.Research.A086811.Truncated.CoeffEqThrough.trans",
+        "OMA.Research.A086811.Truncated.CoeffEqThrough.mono",
+        "OMA.Research.A086811.Truncated.CoeffEqThrough.add",
+        "OMA.Research.A086811.Truncated.CoeffEqThrough.mul",
+        "OMA.Research.A086811.Truncated.CoeffEqThrough.inverse_unique",
+        "OMA.Research.A086811.Truncated.CoeffEqThrough.reciprocal_pair_sum",
+        "OMA.Research.A086811.Truncated.expand_coeffEqThrough_one_of_gap",
+        "OMA.Research.A086811.Truncated.expand_coeffEqThrough_one",
+        "OMA.Research.A086811.Truncated.expand_coeffEqThrough_one_of_linear_zero",
+        "OMA.Research.A086811.Truncated.cyclotomic_coeff_one_eq_zero_of_four_dvd",
+        "OMA.Research.A086811.Truncated.cyclotomic_pair_coeffEqThrough",
+        "OMA.Research.A086811.Truncated.cyclotomic_pair_coeff_eq"
+      ]
+    },
+    {
+      "module": "DivisorPairing",
+      "file": "DivisorPairing.lean",
+      "sha256": "73033d7932b0e57a21f5c098668b5f42f412087b5a863428511b36f7883780a2",
+      "targets": [
+        "OMA.Research.A086811.DivisorPairing.evenWeightDivisors",
+        "OMA.Research.A086811.DivisorPairing.oddWeightRepresentatives",
+        "OMA.Research.A086811.DivisorPairing.quotientWeight",
+        "OMA.Research.A086811.DivisorPairing.mem_evenWeightDivisors",
+        "OMA.Research.A086811.DivisorPairing.mem_oddWeightRepresentatives",
+        "OMA.Research.A086811.DivisorPairing.mul_prime_dvd_of_dvd_of_not_dvd",
+        "OMA.Research.A086811.DivisorPairing.not_dvd_of_mul_dvd_of_square_not_dvd",
+        "OMA.Research.A086811.DivisorPairing.quotient_weight_relation",
+        "OMA.Research.A086811.DivisorPairing.mul_mem_divisors_of_mem_representatives",
+        "OMA.Research.A086811.DivisorPairing.odd_weight_mul_of_mem_representatives",
+        "OMA.Research.A086811.DivisorPairing.div_mem_representatives",
+        "OMA.Research.A086811.DivisorPairing.pair_map_injective",
+        "OMA.Research.A086811.DivisorPairing.representatives_disjoint_image",
+        "OMA.Research.A086811.DivisorPairing.rest_disjoint_pairs",
+        "OMA.Research.A086811.DivisorPairing.divisors_eq_partition",
+        "OMA.Research.A086811.DivisorPairing.pair_weight_sum_eq",
+        "OMA.Research.A086811.DivisorPairing.pair_weights_two_dvd",
+        "OMA.Research.A086811.DivisorPairing.rest_weight_two_dvd",
+        "OMA.Research.A086811.DivisorPairing.representative_weights_two_dvd",
+        "OMA.Research.A086811.DivisorPairing.four_dvd_of_dvd_of_odd_quotient",
+        "OMA.Research.A086811.DivisorPairing.representative_cyclotomic_index",
+        "OMA.Research.A086811.DivisorPairing.divisor_pairing_data"
+      ]
+    },
+    {
+      "module": "CyclotomicNumerator",
+      "file": "CyclotomicNumerator.lean",
+      "sha256": "1ec71ac8f703e76430f3a755b3238f29a5b1b1f81a62bad3ac3c4b35d57e6a75",
+      "targets": [
+        "OMA.Research.A086811.NumeratorParity.coefficient_pair_eq_on_representatives",
+        "OMA.Research.A086811.NumeratorParity.two_dvd_cyclotomic_numerator"
+      ]
+    },
+    {
+      "module": "SmallIndexTwo",
+      "file": "SmallIndexTwo.lean",
+      "sha256": "fcdb7b8a7fc0e2c0ceac16c9b82d2c86fde456df3204e5a3277a4e1dd738d090",
+      "targets": [
+        "OMA.Research.A086811.cyclotomic_prime_coeff_two",
+        "OMA.Research.A086811.cyclotomic_four_int",
+        "OMA.Research.A086811.cyclotomic_two_mul_prime_coeff_two",
+        "OMA.Research.A086811.cyclotomic_four_mul_prime_coeff_two",
+        "OMA.Research.A086811.cyclotomicPair_two_table",
+        "OMA.Research.A086811.scaledCyclotomic_two",
+        "OMA.Research.A086811.scaledCyclotomic_two_is_int",
+        "OMA.Research.A086811.scaledCyclotomic_two_nonneg"
+      ]
+    },
+    {
+      "module": "EvenIntegrality",
+      "file": "EvenIntegrality.lean",
+      "sha256": "eb244ca9c28b952a5ad47a4a56963e9440df45889e3dfe548b45cc627fc48d32",
+      "targets": [
+        "OMA.Research.A086811.cyclotomic_numerator_even_of_even_ge_four",
+        "OMA.Research.A086811.scaledCyclotomic_is_int_of_even_ge_four",
+        "OMA.Research.A086811.scaledCyclotomic_is_int_of_even"
+      ]
+    },
+    {
+      "module": "EvenGuards",
+      "file": "EvenGuards.lean",
+      "sha256": "34345e44453a97029407b46b392b42433e73f23cf540992378c43d6657a7daf0",
+      "targets": []
     }
   ],
   "targets": [
@@ -186,7 +303,69 @@
     "OMA.Research.A086811.oddPrimesUpTo_mono",
     "OMA.Research.A086811.oddPrimeSum_mono",
     "OMA.Research.A086811.oddPrimeSum_add_prime_le",
-    "OMA.Research.A086811.lt_oddPrimeSum"
+    "OMA.Research.A086811.lt_oddPrimeSum",
+    "OMA.Research.A086811.nat_add_le_mul_of_two_le",
+    "OMA.Research.A086811.nat_finset_sum_le_prod_of_two_le",
+    "OMA.Research.A086811.sum_primeFactors_le",
+    "OMA.Research.A086811.exists_odd_prime_avoiding_support",
+    "OMA.Research.A086811.exists_odd_prime_avoiding_weighted_support",
+    "OMA.Research.A086811.scaledIndex_pos",
+    "OMA.Research.A086811.large_prime_not_dvd_scaledIndex",
+    "OMA.Research.A086811.four_dvd_scaledIndex",
+    "OMA.Research.A086811.prime_square_not_dvd_scaledIndex",
+    "OMA.Research.A086811.exists_bertrand_prime_for_even",
+    "OMA.Research.A086811.exists_even_scaledIndex_pairing_parameters",
+    "OMA.Research.A086811.Truncated.CoeffEqThrough",
+    "OMA.Research.A086811.Truncated.CoeffEqThrough.refl",
+    "OMA.Research.A086811.Truncated.CoeffEqThrough.of_eq",
+    "OMA.Research.A086811.Truncated.CoeffEqThrough.symm",
+    "OMA.Research.A086811.Truncated.CoeffEqThrough.trans",
+    "OMA.Research.A086811.Truncated.CoeffEqThrough.mono",
+    "OMA.Research.A086811.Truncated.CoeffEqThrough.add",
+    "OMA.Research.A086811.Truncated.CoeffEqThrough.mul",
+    "OMA.Research.A086811.Truncated.CoeffEqThrough.inverse_unique",
+    "OMA.Research.A086811.Truncated.CoeffEqThrough.reciprocal_pair_sum",
+    "OMA.Research.A086811.Truncated.expand_coeffEqThrough_one_of_gap",
+    "OMA.Research.A086811.Truncated.expand_coeffEqThrough_one",
+    "OMA.Research.A086811.Truncated.expand_coeffEqThrough_one_of_linear_zero",
+    "OMA.Research.A086811.Truncated.cyclotomic_coeff_one_eq_zero_of_four_dvd",
+    "OMA.Research.A086811.Truncated.cyclotomic_pair_coeffEqThrough",
+    "OMA.Research.A086811.Truncated.cyclotomic_pair_coeff_eq",
+    "OMA.Research.A086811.DivisorPairing.evenWeightDivisors",
+    "OMA.Research.A086811.DivisorPairing.oddWeightRepresentatives",
+    "OMA.Research.A086811.DivisorPairing.quotientWeight",
+    "OMA.Research.A086811.DivisorPairing.mem_evenWeightDivisors",
+    "OMA.Research.A086811.DivisorPairing.mem_oddWeightRepresentatives",
+    "OMA.Research.A086811.DivisorPairing.mul_prime_dvd_of_dvd_of_not_dvd",
+    "OMA.Research.A086811.DivisorPairing.not_dvd_of_mul_dvd_of_square_not_dvd",
+    "OMA.Research.A086811.DivisorPairing.quotient_weight_relation",
+    "OMA.Research.A086811.DivisorPairing.mul_mem_divisors_of_mem_representatives",
+    "OMA.Research.A086811.DivisorPairing.odd_weight_mul_of_mem_representatives",
+    "OMA.Research.A086811.DivisorPairing.div_mem_representatives",
+    "OMA.Research.A086811.DivisorPairing.pair_map_injective",
+    "OMA.Research.A086811.DivisorPairing.representatives_disjoint_image",
+    "OMA.Research.A086811.DivisorPairing.rest_disjoint_pairs",
+    "OMA.Research.A086811.DivisorPairing.divisors_eq_partition",
+    "OMA.Research.A086811.DivisorPairing.pair_weight_sum_eq",
+    "OMA.Research.A086811.DivisorPairing.pair_weights_two_dvd",
+    "OMA.Research.A086811.DivisorPairing.rest_weight_two_dvd",
+    "OMA.Research.A086811.DivisorPairing.representative_weights_two_dvd",
+    "OMA.Research.A086811.DivisorPairing.four_dvd_of_dvd_of_odd_quotient",
+    "OMA.Research.A086811.DivisorPairing.representative_cyclotomic_index",
+    "OMA.Research.A086811.DivisorPairing.divisor_pairing_data",
+    "OMA.Research.A086811.NumeratorParity.coefficient_pair_eq_on_representatives",
+    "OMA.Research.A086811.NumeratorParity.two_dvd_cyclotomic_numerator",
+    "OMA.Research.A086811.cyclotomic_prime_coeff_two",
+    "OMA.Research.A086811.cyclotomic_four_int",
+    "OMA.Research.A086811.cyclotomic_two_mul_prime_coeff_two",
+    "OMA.Research.A086811.cyclotomic_four_mul_prime_coeff_two",
+    "OMA.Research.A086811.cyclotomicPair_two_table",
+    "OMA.Research.A086811.scaledCyclotomic_two",
+    "OMA.Research.A086811.scaledCyclotomic_two_is_int",
+    "OMA.Research.A086811.scaledCyclotomic_two_nonneg",
+    "OMA.Research.A086811.cyclotomic_numerator_even_of_even_ge_four",
+    "OMA.Research.A086811.scaledCyclotomic_is_int_of_even_ge_four",
+    "OMA.Research.A086811.scaledCyclotomic_is_int_of_even"
   ],
   "baseline": {
     "commit": "0645beacff0bcb7bdd1b0f75597edfd59225ac83",
@@ -200,5 +379,55 @@
       "CyclotomicBridge.lean": "df01d0110329b82044d4202b6949ae3d02e185f9acda1c658559a80c27ec44a0",
       "DeclarationGuards.lean": "a07b8c6d2c252c66ba429f0693429686605c1586868eb71cbb87f40d5225e149"
     }
+  },
+  "prior_stage_source_hashes": {
+    "ParityPairing.lean": "d3b204b9b6fe8c2dc2cc8b9c8ccea470d82c4c7bae80817f85807fbdce956442",
+    "PartitionAlgebra.lean": "09fc91f667712ca8798f4b1e64404c7da7a1882c928c60c8964bd991a8db16cd",
+    "WeightedNormalization.lean": "62a40cba9f5d79e0a378d2a3d2d0832dbdd0054a9ded977d9f8a7947f2035344",
+    "CyclotomicBridge.lean": "df01d0110329b82044d4202b6949ae3d02e185f9acda1c658559a80c27ec44a0",
+    "DeclarationGuards.lean": "a07b8c6d2c252c66ba429f0693429686605c1586868eb71cbb87f40d5225e149",
+    "FiniteInvolution.lean": "1da0afc98c5a662b684d64812e70740c63f5f04d84b0b2799d136c0941a1015c",
+    "OddWeightSlice.lean": "6aacab534fce4878622715ff6d1e37ae1892948df1c2c50426cb095a6e4ef5ce",
+    "OddPrimeSupply.lean": "49eceb3480e9120d93d5ead6d60067ec81c9ede081950b4e33587a3ccdf49bd5",
+    "ExtensionGuards.lean": "8d2fb4722f394ebfc0fd5e116f7bdecd9c6cb5ad00965f70e6338298977447e3"
+  },
+  "reuse_provenance": {
+    "schema_version": 1,
+    "repository_scope": "tharunekam/open-math-agents",
+    "records": [
+      {
+        "file": "TruncatedCyclotomicPair.lean",
+        "bytes": 9628,
+        "sha256": "b29476ade4d3f05fb58bfce3676a2baf7c83e86b57f79d90efc262f26a5efd54",
+        "git_blob": "76af280301ec21690784ea9d65f05ab3935a5345",
+        "source_url": "https://github.com/tharunekam/open-math-agents/blob/54d57de0e84c153db614f43c6623c4ae05bd8203/research/math-fleet/workers/w10/runs/20261130T040152Z/helper-checks/a086811/batch2/coefficient/TruncatedCyclotomicPair.lean",
+        "source_commit": "54d57de0e84c153db614f43c6623c4ae05bd8203"
+      },
+      {
+        "file": "DivisorPairing.lean",
+        "bytes": 12730,
+        "sha256": "73033d7932b0e57a21f5c098668b5f42f412087b5a863428511b36f7883780a2",
+        "git_blob": "dac329ecb378dc65328bf2481ac551ab02bf79a7",
+        "source_url": "https://github.com/tharunekam/open-math-agents/blob/54d57de0e84c153db614f43c6623c4ae05bd8203/research/math-fleet/workers/w10/runs/20261130T040152Z/helper-checks/a086811/batch2/divisor/DivisorPairing.lean",
+        "source_commit": "54d57de0e84c153db614f43c6623c4ae05bd8203"
+      },
+      {
+        "file": "IntegrationTail.lean",
+        "bytes": 3545,
+        "sha256": "f9a34b37a37565d5367c912c4cb83831e03d6ff438b7ec2b6778bcf7219ae54b",
+        "git_blob": "9963cc19dfcc837fd6e871fd2b739db65b66d271",
+        "source_url": "https://github.com/tharunekam/open-math-agents/blob/54d57de0e84c153db614f43c6623c4ae05bd8203/research/math-fleet/workers/w10/runs/20261130T040152Z/helper-checks/a086811/batch3/IntegrationTail.lean",
+        "source_commit": "54d57de0e84c153db614f43c6623c4ae05bd8203"
+      },
+      {
+        "file": "CyclotomicNumerator.lean",
+        "bytes": 3620,
+        "sha256": "1ec71ac8f703e76430f3a755b3238f29a5b1b1f81a62bad3ac3c4b35d57e6a75",
+        "transformation": "Prepend exactly three local-module imports and a blank line to the byte-identical IntegrationTail.lean. No proof body is modified.",
+        "source_body_sha256": "f9a34b37a37565d5367c912c4cb83831e03d6ff438b7ec2b6778bcf7219ae54b"
+      }
+    ],
+    "verified_prior_work": "The w10 batch2 components have a reported native check. The re-imported modules and combined tail will receive their own run in the w07 bundle; no successful check is inferred from source reuse.",
+    "parity_dependency": "ParityPairing.lean is shared with the exact33-declaration w07 baseline; SHA256d3b204b9b6fe8c2dc2cc8b9c8ccea470d82c4c7bae80817f85807fbdce956442."
   }
 }
