@@ -2,7 +2,7 @@
   "schema_version": 1,
   "worker_id": "w02",
   "updated_at": "2026-11-30T04:43:28.518475Z",
-  "status": "exact_leaf_merged_owner_research_lemmas_awaiting_kernel",
+  "status": "exact_leaf_merged_research_helper_repaired_awaiting_kernel",
   "active_run": {
     "run_id": "w02-erdos1013-20261130T035641Z",
     "worker_generation": 6,
@@ -53,7 +53,7 @@
     "new_exact_leaf_proofs_kernel_checked": 1,
     "new_exact_leaf_proofs_official_checked": 1
   },
-  "next_action": "Run separate guarded research-helper kernel check; preserve finite graph recurrence/witness and explicit unresolved asymptotic gap.",
+  "next_action": "Run repaired research helper through unchanged guards and six allowed-axiom reports.",
   "external_claim_held": false,
   "artifacts": [
     "research/math-fleet/workers/w02/runs/20261130T002805Z/verification/FactorRelationBridgeCheck.lean",
@@ -381,10 +381,25 @@
   },
   "research_helper": {
     "path": "research/math-fleet/workers/w02/exceptional-count/Erdos1013ExceptionalCount.lean",
-    "sha256": "86861d57617f3931d4e0a4439fedaf571d4316fbd4ba6d5fdc3a368ddfb3c009",
+    "sha256": "e9438ae340c42d021d92ebc78bd9d428aceb11affceb777e364876c10717c959",
     "kernel_checked": false,
     "source_review": "pass",
-    "scope": "endpoint inequality and exact H2 equivalence; not H2"
+    "scope": "endpoint inequality and exact H2 equivalence; not H2",
+    "guarded_sha256": "18bbcfa010358342839c4551302f1f8384530a6729a372d1642afab610e9eaff",
+    "first_attempt": {
+      "run_id": 46355124437,
+      "conclusion": "failure",
+      "accepted": false,
+      "dependency_exit_code": 0,
+      "kernel_exit_code": 1,
+      "artifact_id": 15348237504,
+      "archive_sha256": "94daeceb950508dc6d15032aafa9e90a4c88c8c1b47c2b7198f4a4eba1db715e",
+      "diagnoses": [
+        "stabilization induction rewrite",
+        "noncomputable counting definition"
+      ]
+    },
+    "repair_source_review": "pass"
   },
   "new_finite_graph_results": {
     "ordinary_source_review": "pass",

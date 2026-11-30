@@ -50,8 +50,10 @@ theorem eventually_no_jump_iff_stable (a : ℕ → ℕ) (m : ℕ) :
     induction d with
     | zero => simp
     | succ d ih =>
-      have h := Nat.not_lt.mpr (hK (K + d) (by omega))
-      simpa only [Nat.add_succ, jumpCount, if_neg h, Nat.add_zero] using ih
+      change jumpCount a m (K + d) +
+        (if (m + 1) * a (K + d) < m * a ((K + d) + 1) then 1 else 0) = jumpCount a m K
+      rw [if_neg (not_lt.mpr (hK (K + d) (by omega))), Nat.add_zero]
+      exact ih
   · rintro ⟨K, hK⟩
     refine ⟨K, ?_⟩
     intro k hk
@@ -73,7 +75,7 @@ theorem h2_iff_counts_stabilize :
     exact (eventually_no_jump_iff_stable Erdos1013.h3 m).mpr (h m hm)
 
 /-- Count the transitions indexed 1 through K in the actual triangle-free graph threshold. -/
-def h3JumpCount (m K : ℕ) : ℕ := jumpCount (fun k => Erdos1013.h3 (k + 1)) m K
+noncomputable def h3JumpCount (m K : ℕ) : ℕ := jumpCount (fun k => Erdos1013.h3 (k + 1)) m K
 
 theorem h3_jumpCount_product (m K : ℕ) :
     (m + 1) ^ h3JumpCount m K ≤ Erdos1013.h3 (K + 1) * m ^ h3JumpCount m K := by

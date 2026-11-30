@@ -22,7 +22,7 @@ RESEARCH = "research/math-fleet/workers/w02/exceptional-count"
 WORKFLOW = ".github/workflows/math-fleet-w02-exceptional-count.yml"
 MODULE = "FleetResearchReplay.AcceptedBounds"
 REVIEW_HASHES = {
-    "Erdos1013ExceptionalCount.lean": "86861d57617f3931d4e0a4439fedaf571d4316fbd4ba6d5fdc3a368ddfb3c009",
+    "Erdos1013ExceptionalCount.lean": "e9438ae340c42d021d92ebc78bd9d428aceb11affceb777e364876c10717c959",
     "IndependentGuards.lean": "98e194206cbdbd2d58389b20efdaf415ae775b87bd007fb7e3dfa223d7f185ed",
     "AcceptedBounds.append.lean": "b70de310cfa1ba219c3a763f34e3f4a111e84bd6918bdd84fc6c1909ad79da4e",
 }
