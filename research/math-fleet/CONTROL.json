@@ -11,14 +11,6 @@
   },
   "events": [
     {
-      "at": "2026-11-30T05:11:12Z",
-      "op": "heartbeat",
-      "revision": 205,
-      "run_id": "w04-manual-green15-b022b869-c1f5-48cf-bb69-ded0e607cb90",
-      "target": "Green14.W_3_15.R1.H1.R1.H2.R1.H2.R1.H1",
-      "worker": "w04"
-    },
-    {
       "at": "2026-11-30T05:11:27.491530Z",
       "op": "heartbeat",
       "revision": 206,
@@ -809,9 +801,17 @@
       "run_id": "w05-root-catalog-33b0382d-1c69-4d72-8db3-041ac0ef4e2d",
       "target": "Erdos1052.erdos_1052.R1.H2.R1.H1.R1.H1.R1.H1.R1.H2.R3.H4.R1.H1.R1.H1.R1.H1.R1.H2",
       "worker": "w05"
+    },
+    {
+      "at": "2026-11-30T06:12:12Z",
+      "op": "record",
+      "revision": 305,
+      "run_id": "w01-exact-finite-20261130T0520Z",
+      "target": "Erdos324.erdos_324.R1.H1",
+      "worker": "w01"
     }
   ],
-  "revision": 304,
+  "revision": 305,
   "schema_version": 1,
   "targets": {
     "Erdos1013.erdos_1013.parts.ii.R2.H1": {
@@ -969,24 +969,47 @@
             "proof_sha256": "ac8eddae3dbe0885e0a71ffdb2909472d2433ed4b24a0434b7ea39a5b7aa4120",
             "target_id": "Erdos324.erdos_324.R1.H1"
           },
+          "hosted_archive": {
+            "git_blob": "d55d1dfdcdcd9174d00261fa01b0b50c5e663986",
+            "sha256": "de48b3b705ec875812088a48d48e564ed83cdbbee7fd09de91c931337bbe62c4",
+            "verification_key": "adc52b0ed99d4648657b05a2432c4285b762a07c31c40ce0cd3d0e576ed1f2a8"
+          },
+          "independent_artifact_audit": {
+            "archive_sha256": "de48b3b705ec875812088a48d48e564ed83cdbbee7fd09de91c931337bbe62c4",
+            "checks_passed": 147,
+            "report_sha256": "0974abb69290e6cf8b312cb2df2bd5f073375eed553504cdae34db4ba0da8cb6",
+            "verdict": "pass"
+          },
           "independent_review": {
             "proof_sha256": "ac8eddae3dbe0885e0a71ffdb2909472d2433ed4b24a0434b7ea39a5b7aa4120",
             "report_ref": "https://github.com/tharunekam/open-math-agents/blob/9e41b93757e628026f24341f251f7c466f8ae830/research/math-fleet/workers/w01/runs/20261130T0520Z/erdos324_h1/REVIEW.json",
-            "reviewer_id": "independent-mathematical-reviewer",
+            "reviewer_id": "independent-mathematical-and-artifact-reviewers",
             "verdict": "pass"
           },
-          "scope": "Unbounded conditional coefficient-to-polynomial and whole-pair order-symmetry bridge. Coefficient-existence H2 and Erdős324 remain open.",
-          "verification": {
-            "independent_artifact_review": "in_progress",
-            "run_id": 46363068093,
-            "run_url": "https://github.com/tharunekam/open-math-agents/actions/runs/46363068093",
-            "source_commit": "9e41b93757e628026f24341f251f7c466f8ae830",
-            "status": "completed_success"
-          }
+          "kernel": {
+            "axioms": [
+              "propext",
+              "Classical.choice",
+              "Quot.sound"
+            ],
+            "exit_code": 0,
+            "proof_sha256": "ac8eddae3dbe0885e0a71ffdb2909472d2433ed4b24a0434b7ea39a5b7aa4120",
+            "report_ref": "https://github.com/tharunekam/open-math-agents/actions/runs/46363068093/artifacts/15351825177",
+            "sorry_ax": false,
+            "statement_guard": true
+          },
+          "official_local": {
+            "checker_revision": "e191f84ed55c2358d609a1160837cbc1397e06bd",
+            "head_sha": "9e41b93757e628026f24341f251f7c466f8ae830",
+            "proof_sha256": "ac8eddae3dbe0885e0a71ffdb2909472d2433ed4b24a0434b7ea39a5b7aa4120",
+            "report_ref": "https://github.com/tharunekam/open-math-agents/actions/runs/46363068093",
+            "verdict": "accepted"
+          },
+          "scope": "Unbounded conditional polynomial synthesis and whole-pair order symmetry. Existence of coefficient data H2 and parent Erdős324 remain open."
         },
         "owner": "w01",
-        "stage": "research",
-        "updated_at": "2026-11-30T06:06:42Z"
+        "stage": "official_checked",
+        "updated_at": "2026-11-30T06:12:12Z"
       }
     },
     "Erdos743.erdos_743.variants.almost_linear_degree.R2.H1.R1.H2": {
@@ -2074,7 +2097,7 @@
       }
     }
   },
-  "updated_at": "2026-11-30T06:11:02Z",
+  "updated_at": "2026-11-30T06:12:12Z",
   "upstream_repository": "lefttosolve2/open-math-agents",
   "workers": {
     "w01": {
