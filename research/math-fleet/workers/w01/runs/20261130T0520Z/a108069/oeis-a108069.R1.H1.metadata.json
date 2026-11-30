@@ -1,0 +1,83 @@
+{
+  "schema_version": 1,
+  "repository": "tharunekam/open-math-agents",
+  "target": "oeis-a108069.R1.H1",
+  "base_commit": "bd52a2fbaba43da1b990159816cfa1637ca36f15",
+  "sources": [
+    {
+      "path": "reductions/oeis-a108069.R1.lean",
+      "commit": "bd52a2fbaba43da1b990159816cfa1637ca36f15",
+      "git_blob_sha1": "bca197938ab8d8e64a3512c2203e583305d68fd8",
+      "sha256": "af57db7bdc5a1346c0855224cba5e1692aea13815939ffd057bc90159139e647",
+      "bytes": 403
+    },
+    {
+      "path": "statements/oeis-a108069.lean",
+      "commit": "bd52a2fbaba43da1b990159816cfa1637ca36f15",
+      "git_blob_sha1": "ab72b74896e30fac993148732d871c82d70030b4",
+      "sha256": "fea6922d20177467a1ddf40b55ea8cfe71f2279329a1e2c43f3fd049c8eafe53",
+      "bytes": 764
+    },
+    {
+      "path": "proofs/oeis-a108068.R1.H1.lean",
+      "commit": "bd52a2fbaba43da1b990159816cfa1637ca36f15",
+      "git_blob_sha1": "c60ddfc64baff71f1bec23b2be7805d1c7f6e5a4",
+      "sha256": "5ac5fd7c98a105de2fd9102f881b68090512c7ec903e6ece7edc503397738b24",
+      "bytes": 2003
+    }
+  ],
+  "proof": {
+    "path": "proofs/oeis-a108069.R1.H1.lean",
+    "sha256": "b355b5905abe4b964c77ad3869023e70fffa835ec2c1bbe5fba10bd7ded9a615",
+    "git_blob_sha1": "d43219a816cefcb997ba17d0c4404a60e54f9c88",
+    "bytes": 2261
+  },
+  "coordination": {
+    "control_commit": "eb370019dd1bb3c295af989ee28b3ca1899acdbc",
+    "worker": "w01",
+    "worker_generation": 7,
+    "target_generation": 1,
+    "run_id": "w01-exact-finite-20261130T0520Z"
+  },
+  "argument": {
+    "witness_n": 720,
+    "original_index_interval": [
+      1,
+      720
+    ],
+    "reduced_index_interval": [
+      1,
+      6
+    ],
+    "index_cutoff": "For arbitrary i >= 7, factorial i >= 5040; positivity of the other factorial makes a product of 720 impossible.",
+    "finite_computation": "decide +kernel on the 36 positive ordered pairs",
+    "pairs": [
+      [
+        1,
+        6
+      ],
+      [
+        3,
+        5
+      ],
+      [
+        5,
+        3
+      ],
+      [
+        6,
+        1
+      ]
+    ],
+    "result": 4
+  },
+  "validation": {
+    "unchanged_linter_exit_code": 0,
+    "author_integer_count_check": 4,
+    "independent_review": "pending",
+    "official_kernel_compilation": "pending",
+    "official_axiom_audit": "pending"
+  },
+  "scope": "Existing H1 attainment only. The universal upper bound H2 and full maximum-value conjecture remain separate. No new mathematical discovery claimed.",
+  "literature": "https://oeis.org/A108069"
+}

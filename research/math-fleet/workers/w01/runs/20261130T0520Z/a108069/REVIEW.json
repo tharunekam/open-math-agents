@@ -1,0 +1,415 @@
+{
+  "schema_version": 1,
+  "target_id": "oeis-a108069.R1.H1",
+  "reviewer": "Independent mathematical source reviewer",
+  "verdict": "pass_source_and_exact_arithmetic_review",
+  "proof": {
+    "path": "proofs/oeis-a108069.R1.H1.lean",
+    "sha256": "b355b5905abe4b964c77ad3869023e70fffa835ec2c1bbe5fba10bd7ded9a615",
+    "git_blob": "d43219a816cefcb997ba17d0c4404a60e54f9c88",
+    "bytes": 2261
+  },
+  "source_pin": {
+    "repository": "tharunekam/open-math-agents",
+    "commit": "bd52a2fbaba43da1b990159816cfa1637ca36f15",
+    "files": {
+      "oeis-a108069.R1.lean": {
+        "sha256": "af57db7bdc5a1346c0855224cba5e1692aea13815939ffd057bc90159139e647",
+        "git_blob": "bca197938ab8d8e64a3512c2203e583305d68fd8",
+        "bytes": 403
+      },
+      "oeis-a108069.lean": {
+        "sha256": "fea6922d20177467a1ddf40b55ea8cfe71f2279329a1e2c43f3fd049c8eafe53",
+        "git_blob": "ab72b74896e30fac993148732d871c82d70030b4",
+        "bytes": 764
+      },
+      "accepted-oeis-a108068.R1.H1.lean": {
+        "sha256": "5ac5fd7c98a105de2fd9102f881b68090512c7ec903e6ece7edc503397738b24",
+        "git_blob": "c60ddfc64baff71f1bec23b2be7805d1c7f6e5a4",
+        "bytes": 2003
+      }
+    }
+  },
+  "exact_target": "4 ∈ Set.range OMA.S_oeis_a108069.a",
+  "witness_n": 720,
+  "domain": "Ordered pairs of positive natural indices; both lower bounds are 1",
+  "cutoff": {
+    "universal_statement": "For every natural i with 7 ≤ i, 5040 ≤ i!",
+    "independent_argument": "The zero case is impossible. In a successor case with predecessor at least 7, (i+1)! = i*i! + i! ≥ i! ≥ 5040; otherwise the predecessor is exactly 6 and 7! = 5040.",
+    "other_factor_positivity": "For any natural j, 1 ≤ j!, including j=0; therefore i! ≤ i!*j! = 720",
+    "contradiction": "i≥7 would imply 5040≤720; hence i<7",
+    "symmetry": "Apply the same lemma to j!*i!=720, justified by multiplication commutativity",
+    "unbounded_proof_reviewed": true,
+    "finite_samples_used_as_universal_proof": false,
+    "two_helper_bodies_identical_to_existing_A108068_source": true
+  },
+  "filter_equality": {
+    "original_bounds": [
+      1,
+      720
+    ],
+    "reduced_bounds": [
+      1,
+      6
+    ],
+    "forward": "Retain both original lower bounds and the product equality; i<7 and j<7 give both upper bounds 6",
+    "reverse": "Retain both lower bounds and product equality; upper bounds 6 imply upper bounds 720",
+    "zero_indices_excluded_in_both_directions": true,
+    "condition_preserved_without_weakening": true
+  },
+  "factorials_one_through_seven": {
+    "1": 1,
+    "2": 2,
+    "3": 6,
+    "4": 24,
+    "5": 120,
+    "6": 720,
+    "7": 5040
+  },
+  "reduced_pairs_checked": 36,
+  "exact_count_at_720": 4,
+  "matching_ordered_pairs": [
+    [
+      1,
+      6
+    ],
+    [
+      3,
+      5
+    ],
+    [
+      5,
+      3
+    ],
+    [
+      6,
+      1
+    ]
+  ],
+  "excluded_zero_index_pairs": [
+    [
+      0,
+      6
+    ],
+    [
+      6,
+      0
+    ]
+  ],
+  "all_reduced_cases": [
+    {
+      "i": 1,
+      "j": 1,
+      "factorial_i": 1,
+      "factorial_j": 1,
+      "product": 1,
+      "matches_720": false
+    },
+    {
+      "i": 1,
+      "j": 2,
+      "factorial_i": 1,
+      "factorial_j": 2,
+      "product": 2,
+      "matches_720": false
+    },
+    {
+      "i": 1,
+      "j": 3,
+      "factorial_i": 1,
+      "factorial_j": 6,
+      "product": 6,
+      "matches_720": false
+    },
+    {
+      "i": 1,
+      "j": 4,
+      "factorial_i": 1,
+      "factorial_j": 24,
+      "product": 24,
+      "matches_720": false
+    },
+    {
+      "i": 1,
+      "j": 5,
+      "factorial_i": 1,
+      "factorial_j": 120,
+      "product": 120,
+      "matches_720": false
+    },
+    {
+      "i": 1,
+      "j": 6,
+      "factorial_i": 1,
+      "factorial_j": 720,
+      "product": 720,
+      "matches_720": true
+    },
+    {
+      "i": 2,
+      "j": 1,
+      "factorial_i": 2,
+      "factorial_j": 1,
+      "product": 2,
+      "matches_720": false
+    },
+    {
+      "i": 2,
+      "j": 2,
+      "factorial_i": 2,
+      "factorial_j": 2,
+      "product": 4,
+      "matches_720": false
+    },
+    {
+      "i": 2,
+      "j": 3,
+      "factorial_i": 2,
+      "factorial_j": 6,
+      "product": 12,
+      "matches_720": false
+    },
+    {
+      "i": 2,
+      "j": 4,
+      "factorial_i": 2,
+      "factorial_j": 24,
+      "product": 48,
+      "matches_720": false
+    },
+    {
+      "i": 2,
+      "j": 5,
+      "factorial_i": 2,
+      "factorial_j": 120,
+      "product": 240,
+      "matches_720": false
+    },
+    {
+      "i": 2,
+      "j": 6,
+      "factorial_i": 2,
+      "factorial_j": 720,
+      "product": 1440,
+      "matches_720": false
+    },
+    {
+      "i": 3,
+      "j": 1,
+      "factorial_i": 6,
+      "factorial_j": 1,
+      "product": 6,
+      "matches_720": false
+    },
+    {
+      "i": 3,
+      "j": 2,
+      "factorial_i": 6,
+      "factorial_j": 2,
+      "product": 12,
+      "matches_720": false
+    },
+    {
+      "i": 3,
+      "j": 3,
+      "factorial_i": 6,
+      "factorial_j": 6,
+      "product": 36,
+      "matches_720": false
+    },
+    {
+      "i": 3,
+      "j": 4,
+      "factorial_i": 6,
+      "factorial_j": 24,
+      "product": 144,
+      "matches_720": false
+    },
+    {
+      "i": 3,
+      "j": 5,
+      "factorial_i": 6,
+      "factorial_j": 120,
+      "product": 720,
+      "matches_720": true
+    },
+    {
+      "i": 3,
+      "j": 6,
+      "factorial_i": 6,
+      "factorial_j": 720,
+      "product": 4320,
+      "matches_720": false
+    },
+    {
+      "i": 4,
+      "j": 1,
+      "factorial_i": 24,
+      "factorial_j": 1,
+      "product": 24,
+      "matches_720": false
+    },
+    {
+      "i": 4,
+      "j": 2,
+      "factorial_i": 24,
+      "factorial_j": 2,
+      "product": 48,
+      "matches_720": false
+    },
+    {
+      "i": 4,
+      "j": 3,
+      "factorial_i": 24,
+      "factorial_j": 6,
+      "product": 144,
+      "matches_720": false
+    },
+    {
+      "i": 4,
+      "j": 4,
+      "factorial_i": 24,
+      "factorial_j": 24,
+      "product": 576,
+      "matches_720": false
+    },
+    {
+      "i": 4,
+      "j": 5,
+      "factorial_i": 24,
+      "factorial_j": 120,
+      "product": 2880,
+      "matches_720": false
+    },
+    {
+      "i": 4,
+      "j": 6,
+      "factorial_i": 24,
+      "factorial_j": 720,
+      "product": 17280,
+      "matches_720": false
+    },
+    {
+      "i": 5,
+      "j": 1,
+      "factorial_i": 120,
+      "factorial_j": 1,
+      "product": 120,
+      "matches_720": false
+    },
+    {
+      "i": 5,
+      "j": 2,
+      "factorial_i": 120,
+      "factorial_j": 2,
+      "product": 240,
+      "matches_720": false
+    },
+    {
+      "i": 5,
+      "j": 3,
+      "factorial_i": 120,
+      "factorial_j": 6,
+      "product": 720,
+      "matches_720": true
+    },
+    {
+      "i": 5,
+      "j": 4,
+      "factorial_i": 120,
+      "factorial_j": 24,
+      "product": 2880,
+      "matches_720": false
+    },
+    {
+      "i": 5,
+      "j": 5,
+      "factorial_i": 120,
+      "factorial_j": 120,
+      "product": 14400,
+      "matches_720": false
+    },
+    {
+      "i": 5,
+      "j": 6,
+      "factorial_i": 120,
+      "factorial_j": 720,
+      "product": 86400,
+      "matches_720": false
+    },
+    {
+      "i": 6,
+      "j": 1,
+      "factorial_i": 720,
+      "factorial_j": 1,
+      "product": 720,
+      "matches_720": true
+    },
+    {
+      "i": 6,
+      "j": 2,
+      "factorial_i": 720,
+      "factorial_j": 2,
+      "product": 1440,
+      "matches_720": false
+    },
+    {
+      "i": 6,
+      "j": 3,
+      "factorial_i": 720,
+      "factorial_j": 6,
+      "product": 4320,
+      "matches_720": false
+    },
+    {
+      "i": 6,
+      "j": 4,
+      "factorial_i": 720,
+      "factorial_j": 24,
+      "product": 17280,
+      "matches_720": false
+    },
+    {
+      "i": 6,
+      "j": 5,
+      "factorial_i": 720,
+      "factorial_j": 120,
+      "product": 86400,
+      "matches_720": false
+    },
+    {
+      "i": 6,
+      "j": 6,
+      "factorial_i": 720,
+      "factorial_j": 720,
+      "product": 518400,
+      "matches_720": false
+    }
+  ],
+  "trust_review": {
+    "candidate_hash_and_source_blobs_match": true,
+    "exact_import_and_final_theorem_type": true,
+    "extra_axioms_or_admissions": false,
+    "native_decide": false,
+    "final_decision_method": "decide +kernel on the 36-pair finite domain",
+    "parent_placeholder_used_as_evidence": false,
+    "candidate_has_no_reference_to_parent_main": true,
+    "actual_transitive_axiom_audit": "pending unchanged official checker",
+    "lean_compilation": "not performed by this review"
+  },
+  "source_fidelity": {
+    "primary_url": "https://oeis.org/A108069",
+    "primary_retrieval": "Domain-restricted primary-source search",
+    "definition": "Ordered pairs (i,j) with i≥1, j≥1, and i!*j!=n",
+    "positive_index_convention_matches": true,
+    "scope": "Attainment of four at 720, not the universal upper bound or parent maximum conjecture"
+  },
+  "attribution": "Candidate explicitly credits adaptation of the existing selected-repository A108068 cutoff argument at the same source pin",
+  "required_before_acceptance": [
+    "Pinned Lean compilation of these exact bytes",
+    "Exact-target guard",
+    "Actual transitive axiom audit",
+    "Unchanged official checker acceptance",
+    "Selected-repository publication and merge evidence"
+  ]
+}
