@@ -1,0 +1,36 @@
+{
+  "change": "Replace norm_num with decide in exactly the two identical closed goals 3*primorial(3)=18. No other source bytes change.",
+  "claim_limits": [
+    "The corrected closed computations and remaining native compilation still require the actual rerun.",
+    "No 154-target axiom-audit or all-index cyclotomic integrality success is inferred from this source repair."
+  ],
+  "failure_run": {
+    "head": "d0827b0d3e59b28e98a31c5b8f4caff438c43ebf",
+    "id": 46358960342,
+    "job_id": 141649504410
+  },
+  "manifest": {
+    "after_sha256": "23daa53a7b3fecedba4acb2cbd523ac0c2af79f2fb26f22cdfe2f561a7624ad0",
+    "before_sha256": "aed9d57111fdff7de6a027d35d52528bf9e1bcd2a3ca33d77aef84e4e72c7807",
+    "only_change_is_source_hash": true,
+    "targets_unchanged": 154
+  },
+  "mathematical_review": "The fixed computation is 3*(2*3)=18. Kernel-reduced decide supplies a proof of this closed equality; native_decide is not used. The proof for the arbitrary prime q>3, all eight statements, the six coefficient pairs, weighted numerator 12 and exact value 6 are unchanged.",
+  "remote_mutations_by_this_review": false,
+  "repository_scope": "tharunekam/open-math-agents",
+  "review_type": "independent_two_closed_numeral_goal_repair_review",
+  "reviewed_at": "2026-11-30T05:26:38.865326+00:00",
+  "schema_version": 1,
+  "source": {
+    "after_sha256": "7fc6472b397cac07c8f3f31c38c5ba84814bd8fda35d8cc1354c54be1207e933",
+    "before_sha256": "3c1c7103116170a6306e277faffca5d8e111870a5497aaf75c196b0adf2f5354",
+    "exact_reverse_delta_restores_previous_hash": true,
+    "file": "SmallIndexThree.lean"
+  },
+  "unchanged": {
+    "all_guards_and_warnings_preserved": true,
+    "other_21_Lean_files_byte_identical": true,
+    "runner_sha256": "1f2c6a11e3e01f3ed7fb4a7be694e80118ba28eaa354ecd98009605b0a90a5ba"
+  },
+  "verdict": "pass_exact_kernel_decide_repair_native_rerun_pending"
+}

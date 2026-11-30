@@ -71,7 +71,7 @@ theorem cyclotomicPair_three_table {q : ℕ} (hq : q.Prime) (h3q : 3 < q) :
     cyclotomicPair 3 q 1 = 1 ∧ cyclotomicPair 3 q 2 = -1 ∧
       cyclotomicPair 3 q 3 = 1 ∧ cyclotomicPair 3 q 6 = -1 ∧
       cyclotomicPair 3 q 9 = 0 ∧ cyclotomicPair 3 q 18 = 0 := by
-  have hM : 3 * primorial 3 = 18 := by norm_num
+  have hM : 3 * primorial 3 = 18 := by decide
   have hq18 : ¬ q ∣ 18 := by
     have h := large_prime_not_dvd_scaledIndex (by decide : 0 < (3 : ℕ)) hq h3q
     rw [hM] at h
@@ -178,7 +178,7 @@ theorem scaledCyclotomic_three {q : ℕ} (hq : q.Prime) (h3q : 3 < q) :
   have hdiv : (18 : ℕ).divisors = {1, 2, 3, 6, 9, 18} := by decide
   have hN : weightedNumerator 18 (cyclotomicPair 3 q) = (12 : ℤ) := by
     norm_num [weightedNumerator, hdiv, h1, h2, h3, h6, h9, h18]
-  have hM : 3 * primorial 3 = 18 := by norm_num
+  have hM : 3 * primorial 3 = 18 := by decide
   have htwice := two_mul_scaledCyclotomic 3 q
   rw [hM, hN] at htwice
   norm_num at htwice

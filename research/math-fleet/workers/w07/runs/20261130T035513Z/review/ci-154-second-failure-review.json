@@ -1,0 +1,156 @@
+{
+  "actual_checks": [
+    {
+      "exit_code": 0,
+      "log": "logs/ParityPairing.log",
+      "module": "ParityPairing"
+    },
+    {
+      "exit_code": 0,
+      "log": "logs/PartitionAlgebra.log",
+      "module": "PartitionAlgebra"
+    },
+    {
+      "exit_code": 0,
+      "log": "logs/WeightedNormalization.log",
+      "module": "WeightedNormalization"
+    },
+    {
+      "exit_code": 0,
+      "log": "logs/CyclotomicBridge.log",
+      "module": "CyclotomicBridge"
+    },
+    {
+      "exit_code": 0,
+      "log": "logs/DeclarationGuards.log",
+      "module": "DeclarationGuards"
+    },
+    {
+      "exit_code": 0,
+      "log": "logs/FiniteInvolution.log",
+      "module": "FiniteInvolution"
+    },
+    {
+      "exit_code": 0,
+      "log": "logs/OddWeightSlice.log",
+      "module": "OddWeightSlice"
+    },
+    {
+      "exit_code": 0,
+      "log": "logs/OddPrimeSupply.log",
+      "module": "OddPrimeSupply"
+    },
+    {
+      "exit_code": 0,
+      "log": "logs/ExtensionGuards.log",
+      "module": "ExtensionGuards"
+    },
+    {
+      "exit_code": 0,
+      "log": "logs/PrimeAvoidance.log",
+      "module": "PrimeAvoidance"
+    },
+    {
+      "exit_code": 0,
+      "log": "logs/PrimorialArithmetic.log",
+      "module": "PrimorialArithmetic"
+    },
+    {
+      "exit_code": 0,
+      "log": "logs/TruncatedCyclotomicPair.log",
+      "module": "TruncatedCyclotomicPair"
+    },
+    {
+      "exit_code": 0,
+      "log": "logs/DivisorPairing.log",
+      "module": "DivisorPairing"
+    },
+    {
+      "exit_code": 0,
+      "log": "logs/CyclotomicNumerator.log",
+      "module": "CyclotomicNumerator"
+    },
+    {
+      "exit_code": 0,
+      "log": "logs/SmallIndexTwo.log",
+      "module": "SmallIndexTwo"
+    },
+    {
+      "exit_code": 0,
+      "log": "logs/EvenIntegrality.log",
+      "module": "EvenIntegrality"
+    },
+    {
+      "exit_code": 0,
+      "log": "logs/EvenGuards.log",
+      "module": "EvenGuards"
+    },
+    {
+      "exit_code": 0,
+      "log": "logs/FinitePartitionExpansion.log",
+      "module": "FinitePartitionExpansion"
+    },
+    {
+      "exit_code": 0,
+      "log": "logs/PrimeSupportToggle.log",
+      "module": "PrimeSupportToggle"
+    },
+    {
+      "exit_code": 0,
+      "log": "logs/EulerPartitionParity.log",
+      "module": "EulerPartitionParity"
+    },
+    {
+      "exit_code": 1,
+      "log": "logs/SmallIndexThree.log",
+      "module": "SmallIndexThree"
+    }
+  ],
+  "actual_failures": [
+    {
+      "goal": "3 * primorial 3 = 18",
+      "line": 74,
+      "tactic": "norm_num did not close the goal"
+    },
+    {
+      "goal": "3 * primorial 3 = 18",
+      "line": 181,
+      "tactic": "norm_num did not close the goal"
+    }
+  ],
+  "artifact_zip_sha256": "f7cd4b75fbcfa2cfe771b3169f85ab4a7eb5930d62b7696ac5c62f4d928c881a",
+  "claim_limits": [
+    "Twenty module exits were zero, but the final literal n=3 guard and the complete 154-name axiom audit were not reached.",
+    "The 114 all-even theorem remains independently verified.",
+    "No successful 154 or all-index cyclotomic integrality native check is claimed."
+  ],
+  "failure_log_sha256": "ef9d906bc812d339556a11ff33fa54bfa80a0d3877200258a9421fca6cff782b",
+  "manifest": {
+    "both_hashes_independently_recomputed": true,
+    "git_blob": "2ed59cb5519e0339d1511946bba1ce398d902323",
+    "sha256": "aed9d57111fdff7de6a027d35d52528bf9e1bcd2a3ca33d77aef84e4e72c7807",
+    "targets": 154
+  },
+  "remote_mutations_by_this_review": false,
+  "repository_scope": "tharunekam/open-math-agents",
+  "review_type": "independent_actual_native_failure_evidence_review",
+  "reviewed_at": "2026-11-30T05:25:47.882386+00:00",
+  "run": {
+    "head": "d0827b0d3e59b28e98a31c5b8f4caff438c43ebf",
+    "id": 46358960342,
+    "job_id": 141649504410,
+    "status": "failure",
+    "url": "https://github.com/tharunekam/open-math-agents/actions/runs/46358960342"
+  },
+  "schema_version": 1,
+  "scope": {
+    "PartitionGuards_attempted": false,
+    "SmallIndexThree_passed": false,
+    "actual_prime_support_toggle_compiled": true,
+    "final_154_axiom_audit_attempted": false,
+    "finite_Euler_model_parity_compiled": true,
+    "finite_partition_expansion_compiled": true
+  },
+  "verdict": "actual_small_index_three_numeral_simplification_failure",
+  "warnings": "letI style and unused simp arguments only; not compile failures."
+}
