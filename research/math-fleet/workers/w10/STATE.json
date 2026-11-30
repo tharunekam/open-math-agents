@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "worker_id": "w10",
-  "updated_at": "2026-11-30T10:03:52Z",
+  "updated_at": "2026-11-30T10:15:45Z",
   "status": "active_color_cover_construction_research",
   "active_run": {
     "run_id": "w10-color-cover-recurrence-20261130T0711Z",
@@ -1485,12 +1485,93 @@
       "new_pairs": 6,
       "expected_reports": 12,
       "total_source_guard_pairs": 60,
-      "status": "independently reviewed; not yet compiled",
+      "status": "independently reviewed inputs and trigger; actual hosted run pending",
       "accepted54_exact_prefix_preserved": true,
       "no_pending_three_color_dependency": true,
       "scope": "Exclusive and integer-weighted requirement lower bounds on actual covers and attained tau; graph-homomorphism injectivity and cardinal bound from adjacency or three-edge paths.",
       "finite_certificate_instances_kernel_checked": false,
-      "R2_H2_solved": false
+      "R2_H2_solved": false,
+      "request_commit": "b331d06a4b7cc969bba5c16ebff681c9ff5dde1d",
+      "actual_run_id": 46396603621
+    },
+    "fourth_addition_exact_boundaries": {
+      "status": "complete ordinary finite proofs independently verified",
+      "base_vertices": 26,
+      "base_edges": 78,
+      "base_chromatic_number": 5,
+      "fixed_previous_neighborhoods": [
+        [
+          16,
+          17
+        ],
+        [
+          10,
+          11
+        ],
+        [
+          6,
+          8
+        ]
+      ],
+      "cases": [
+        {
+          "fourth": [
+            13,
+            19
+          ],
+          "exact_tau": 15,
+          "extension_vertices": 42,
+          "extension_edges": 230,
+          "independent_subsets": 20840,
+          "lower_certificate": "15 mutually exclusive requirements"
+        },
+        {
+          "fourth": [
+            12,
+            18
+          ],
+          "exact_tau": 15,
+          "extension_vertices": 42,
+          "extension_edges": 228,
+          "independent_subsets": 20376,
+          "weighted_total": 427,
+          "weighted_capacity": 29,
+          "weighted_rows": 61
+        },
+        {
+          "fourth": [
+            5,
+            14
+          ],
+          "exact_tau": 16,
+          "extension_vertices": 43,
+          "extension_edges": 234,
+          "independent_subsets": 22768,
+          "weighted_total": 13080,
+          "weighted_capacity": 841,
+          "weighted_rows": 67
+        },
+        {
+          "fourth": [
+            9,
+            19
+          ],
+          "exact_tau": 16,
+          "extension_vertices": 43,
+          "extension_edges": 237,
+          "independent_subsets": 21560,
+          "lower_certificate": "16 mutually exclusive requirements"
+        }
+      ],
+      "all_independent_sets_allowed": true,
+      "independent_exact_integer_capacity_checks": true,
+      "independent_complete_five_color_rejection": true,
+      "all_upper_graphs_exactly_six_chromatic": true,
+      "specific_graphs_kernel_checked": false,
+      "R2_H2_solved": false,
+      "global_minimum_claimed": false,
+      "report": "research/math-fleet/workers/w10/runs/20261130T0711Z-color-cover/finite-covers/FOURTH_ADDITION_EXACT_BOUNDARIES.md",
+      "independent_review": "research/math-fleet/workers/w10/runs/20261130T0711Z-color-cover/finite-covers/FOURTH_ADDITION_INDEPENDENT_REVIEW.json"
     }
   }
 }

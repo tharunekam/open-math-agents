@@ -1,0 +1,161 @@
+{
+  "status": "independently_verified_exact_unrestricted_cover_minimum",
+  "files": [
+    {
+      "filename": "repository_witness_22.json",
+      "bytes": 3099,
+      "sha256": "2847e56986c36f86cd714001d418fd760db60e472c6e9f04b678bddee306d22b",
+      "git_blob": "fd32c37c435b28f8ea52cbf240649e74e5f2f4bc"
+    },
+    {
+      "filename": "witness22_cover_optimum_certificate.json",
+      "bytes": 18909,
+      "sha256": "0e8b27be7b8bd4b3960395311de98143e55594a46e322a6346321ffe4b0cd46b",
+      "git_blob": "676482c41c57d1aab03a944f183096fb1a892d48"
+    },
+    {
+      "filename": "witness26_9_19_optimum_certificate.json",
+      "bytes": 33255,
+      "sha256": "5cc0968d02108afb19d08cb34600c12630f67b3f432ce7bd512fcbbfdab6d1af",
+      "git_blob": "50409fb94971cfe53fc173f670e0764e1e8257bf"
+    },
+    {
+      "filename": "FOURTH_ADDITION_EXACT_BOUNDARIES.md",
+      "bytes": 6035,
+      "sha256": "b3e03b85555de0ab03182f9266a9869936c83b02598fc28205094a6e70480aa1",
+      "git_blob": "ede963d26e27f3d1d638a8b89ad20360e022dec2"
+    },
+    {
+      "filename": "verify_augmented_cover_optimum.py",
+      "bytes": 5696,
+      "sha256": "002677952ce960dff165b21a6420f5d8dd17b181e60780a59814953eab713ed6",
+      "git_blob": "5a59c1c3e2187b3318a5b30afd030d6c13e81bb2"
+    },
+    {
+      "filename": "verify_unrestricted_augmented_cover_independent.py",
+      "bytes": 6663,
+      "sha256": "400b88865b39411a244983a71699778466333baf6be88f25743a68f854fd6a1b",
+      "git_blob": "7f04c9ef9dcb79437d46761068aecb2189884921"
+    },
+    {
+      "filename": "verify_witness23_independent_review.py",
+      "bytes": 10119,
+      "sha256": "17f9bf5b7055badc733877908da253e9fc6345eaac46b89b599049ebcef18f38",
+      "git_blob": "471feb05ee28f1521464db5f210c35d9464efb7f"
+    },
+    {
+      "filename": "witness23_independent_coloring.cpp",
+      "bytes": 4521,
+      "sha256": "602c23fdfa5739368a95a8ddacedad97d2f5fdf84fe417d3e91e809285cec1fc",
+      "git_blob": "06a39cadbc219a84f7a8ccea330f107af41686ed"
+    }
+  ],
+  "files_unchanged_during_audit": true,
+  "constructor": [
+    {
+      "vertex": 22,
+      "neighbors": [
+        16,
+        17
+      ]
+    },
+    {
+      "vertex": 23,
+      "neighbors": [
+        10,
+        11
+      ]
+    },
+    {
+      "vertex": 24,
+      "neighbors": [
+        6,
+        8
+      ]
+    },
+    {
+      "vertex": 25,
+      "neighbors": [
+        9,
+        19
+      ]
+    }
+  ],
+  "baseline_lower_audit": {
+    "vertices": 22,
+    "edges": 70,
+    "triangle_free": true,
+    "independent_subsets": 2995,
+    "maximal_independent_sets": 81,
+    "proper_requirement_rows": 22,
+    "supports_pairwise_disjoint": true,
+    "all_independent_subsets_checked_directly": true,
+    "maximum_requirements_met_by_one_independent_set": 1,
+    "cover_lower_bound": 22
+  },
+  "lower_audit": {
+    "vertices": 26,
+    "edges": 78,
+    "triangle_free": true,
+    "independent_subsets": 21560,
+    "maximal_independent_sets": 138,
+    "proper_requirement_rows": 16,
+    "supports_pairwise_disjoint": true,
+    "all_independent_subsets_checked_directly": true,
+    "maximum_requirements_met_by_one_independent_set": 1,
+    "cover_lower_bound": 16
+  },
+  "independent_coloring_searches": [
+    {
+      "vertices": 22,
+      "edges": 70,
+      "palette": 4,
+      "fixed_vertex": 21,
+      "colorable": false,
+      "nodes": 1390,
+      "contradictions": 702,
+      "complete": true,
+      "resource_cutoff": false,
+      "unused_color_symmetry_pruning": false,
+      "elapsed_seconds": 0.02215044799959287
+    },
+    {
+      "vertices": 43,
+      "edges": 237,
+      "palette": 5,
+      "fixed_vertex": 42,
+      "colorable": false,
+      "nodes": 5660425,
+      "contradictions": 2836728,
+      "complete": true,
+      "resource_cutoff": false,
+      "unused_color_symmetry_pruning": false,
+      "elapsed_seconds": 2.2391207230029977
+    }
+  ],
+  "arbitrary_independent_upper_family": true,
+  "old_vertex_to_cover_member_index_correspondence_assumed": false,
+  "upper_family_size": 16,
+  "base_vertices": 26,
+  "base_edges": 78,
+  "base_exact_chromatic_number": 5,
+  "exact_tau_at_palette5": 16,
+  "base_chromatic_reason": "Contains the independently checked exact-five-chromatic frozen G22 and has an explicit proper five-coloring.",
+  "lower_reason": "Every independent subset was enumerated and satisfies at most one of the supplied actual proper-coloring/apex requirements.",
+  "upper_reason": "The literal independent-family extension has no proper five-coloring by a separate complete search; the accepted exact cover correspondence supplies the universal cover property.",
+  "extension_vertices": 43,
+  "extension_edges": 237,
+  "extension_triangle_free": true,
+  "extension_exact_chromatic_number": 6,
+  "explicit_six_coloring_checked_on_every_edge": true,
+  "minimum_extension_order_over_baseline22": 45,
+  "minimum_extension_order_over_this_base": 43,
+  "total_vertices_saved_vs_baseline22": 2,
+  "ordinary_finite_verification_only": true,
+  "specific_instance_lean_verified": false,
+  "global_minimum_claimed": false,
+  "asymptotic_conclusion_claimed": false,
+  "novelty_claimed": false,
+  "R2_H2_solved": false,
+  "scope": "Exact unrestricted cover minimum for this specified augmented base. No unrestricted graph-order minimum, other-base exclusion or unverified discovery-frontier claim."
+}
