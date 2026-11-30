@@ -1,9 +1,14 @@
 {
   "schema_version": 1,
   "worker_id": "w02",
-  "updated_at": "2026-11-30T05:06:22.258446Z",
-  "status": "completed_owner_exact_leaf_and_verified_research_parent_open",
-  "active_run": null,
+  "updated_at": "2026-11-30T05:24:25Z",
+  "status": "active_complementary_color_cover_formalization",
+  "active_run": {
+    "run_id": "w02-color-cover-20261130T051825Z",
+    "worker_generation": 7,
+    "target": null,
+    "acquisition_commit": "90e6572da74f8fe0cd827f785c4a753494a28e3e"
+  },
   "active_target": null,
   "control_branch": "research/math-fleet-control",
   "research_branch": "research/math-fleet/w02",
@@ -50,7 +55,7 @@
     "new_owner_exact_proofs_integrated": 1,
     "acceptance_counter_scope": "Existing new_exact_proofs_accepted/new_submissions fields refer to upstream catalog publication; no upstream write was made."
   },
-  "next_action": "Advance the uniform R2.H2 bound. Use verified count/stabilization lemmas and reviewed cover/density results; do not rerun unchanged H1 or replace all-index control with a density statement.",
+  "next_action": "Independently review the exact color-cover source and eight separately written guards, then compile with the copied pinned helper verifier in the existing w02 lane. Do not claim the minimum-cover recurrence or uniform R2.H2.",
   "external_claim_held": false,
   "artifacts": [
     "research/math-fleet/workers/w02/runs/20261130T002805Z/verification/FactorRelationBridgeCheck.lean",
@@ -118,7 +123,7 @@
     "research/math-fleet/workers/w02/runs/20261130T035641Z/verification/hosted/environment.json",
     "research/math-fleet/workers/w02/runs/20261130T035641Z/verification/hosted/source.lean"
   ],
-  "current_run_path": "research/math-fleet/workers/w02/runs/20261130T035641Z",
+  "current_run_path": "research/math-fleet/workers/w02/runs/20261130T051825Z",
   "last_run": {
     "run_id": "w02-erdos1013-20261130T035641Z",
     "worker_generation": 6,
@@ -444,5 +449,22 @@
       "evidence": "research/math-fleet/workers/w02/runs/20261130T031901Z/SOURCE_AUDIT.md",
       "restart_condition": "An actual allowed-axiom quantitative BHP theorem becomes available, or an independently justified formalization plan advances that exact input."
     }
-  ]
+  ],
+  "prior_current_run_path": "research/math-fleet/workers/w02/runs/20261130T035641Z",
+  "color_cover": {
+    "stage": "research",
+    "source": "research/math-fleet/workers/w02/runs/20261130T051825Z/color-cover/ColorCover.lean",
+    "source_sha256": "27da6da6dfc5ea8ae5967832626b73498fabf722253f791fdbccf4df1705063a",
+    "source_git_blob": "4e5756f7173762a8205b1b8f1770e816d27b0173",
+    "guard": "research/math-fleet/workers/w02/runs/20261130T051825Z/color-cover/IndependentGuards.lean",
+    "guard_sha256": "995ad48b0e4e6376398c2711b21cfd91f5f92eaff87ecf125a541e104c656be2",
+    "guard_git_blob": "d9c35dce234c11fcd80b4f3ac8e6df205b25b7d3",
+    "named_source_theorems": 8,
+    "expected_axiom_reports": 16,
+    "source_review": "pending",
+    "kernel_check": "not_run",
+    "exact_catalog_target_claimed": false,
+    "R2_H2_solved": false,
+    "scope": "General coloring and noncolorability equivalences, one-extra-color bound, chromatic-number characterization, and triangle-free equivalence for clone/apex extensions."
+  }
 }
