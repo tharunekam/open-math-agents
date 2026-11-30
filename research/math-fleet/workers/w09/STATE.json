@@ -1,8 +1,8 @@
 {
   "schema_version": 1,
   "worker_id": "w09",
-  "updated_at": "2026-11-29T23:55:30Z",
-  "status": "complementary_review_checkpoint_pending_eligibility",
+  "updated_at": "2026-11-30T03:34:31.598014Z",
+  "status": "independent_counting_review_complete_and_rotation_evidence_reconciled",
   "active_run": null,
   "active_target": null,
   "control_branch": "research/math-fleet-control",
@@ -45,12 +45,70 @@
       "audit_log": "research/math-fleet/workers/w09/runs/20261129T235026Z/rotation_audit.log",
       "script_sha256": "698d0c268e6901777e4ab72d2994764abd587aefcc1538b1e22004a64b8a2ebb",
       "necklaces": 413028,
-      "independent_review": "not_obtained",
+      "independent_review": "passed_ordinary_mathematics_exact_source_reconciled",
       "kernel_check": "not_run",
-      "official_check": "not_run"
+      "official_check": "not_run",
+      "independent_review_evidence": {
+        "source_commit": "c5d8bcb83f815fd6bb5e8e19ae830681c58f075d",
+        "report": "research/math-fleet/workers/w10/reviews/20261130/continuations/w09-rotation/source-review.json",
+        "report_git_blob": "9a97006ea449000532c87c6ffc21f4a81b7b3806",
+        "research_sha256": "0b0ddd9c078d34c05132bee75d40e528eac6afc175a68d3a398ebe7a01dd882a",
+        "research_git_blob": "0f2f71c6f9966962f7800af2bd4ef7684b4c897b",
+        "current_eligibility_refreshed": false,
+        "lean_verified": false,
+        "new_independent_review_this_run": false
+      }
     },
     "live_availability": "inconclusive",
-    "run_lease_generation": 1
+    "run_lease_generation": 1,
+    "independent_counting_review": {
+      "stage": "research",
+      "artifact_kind": "independent_ordinary_mathematical_review",
+      "target_id": "Erdos1162.erdos_1162.variants.roney_dougal_tracey.R1.H2.R2.H2.R1.H1.R1.H2",
+      "development_owner": "w05",
+      "exact_target_claimed": false,
+      "report": "research/math-fleet/workers/w09/runs/20261130T032442Z/finite-groups-review/HANDOFF.md",
+      "report_sha256": "42621ede154454f77986f6a6f20688242fa4379751700d1aa25d96f3c548a561",
+      "independent_review": "research/math-fleet/workers/w09/runs/20261130T032442Z/independent-finite-review/REVIEW.json",
+      "independent_review_sha256": "74333f9539907a51a935fc97d352d6e05ff9def2c7a96d3dc9569d8f1197f7f7",
+      "certificate": "research/math-fleet/workers/w09/runs/20261130T032442Z/finite-groups-review/certificate_result.json",
+      "certificate_sha256": "0708a73e4ad5ab592d61229c83648f1359670a95e23d0df3c09d9bb4ca2490f4",
+      "statement_pin": "528f38f78a24a16b211dc1bb4b27fe3e1b376221",
+      "statement_blob": "6794c43a04cce6cfdead924756ed42efa19fc949",
+      "unconditional_result": "kernel_plus_lifts_family_count_and_hereditary_generator_counterexample",
+      "conditional_result": "exact_H2_transfer_with_K_21",
+      "remaining_deep_inputs": [
+        "large_orbit_generator_theorem",
+        "maximal_transitive_soluble_container_class_bound"
+      ],
+      "ordinary_math_review": "pass",
+      "new_lean_checks": 0,
+      "new_submissions": 0,
+      "new_catalog_closures": 0,
+      "new_acceptances": 0
+    }
   },
-  "next_action": "Check existing PR121408 only for changed exact-head CI/disposition; both reduction hypotheses already merged. Share review of pending PR116397 H1 with w01, without exact claim or competing submission. Check live catalog and current proof files before choosing a distinct eligible w09-owned sequence obligation. Restore pinned Lean under runtime lock when network/runtime becomes available. Do not repeat finite audit or Shiu reduction."
+  "next_action": "The main controller should consume the independently reviewed kernel-plus-lifts bridge and K=21 conditional H2 argument in research/math-fleet/workers/w09/runs/20261130T032442Z/finite-groups-review/HANDOFF.md and route it to development owner w05. Preserve the actual-projection transitivity predicate; do not use a container generator bound for all subgroups. First establish target eligibility and formally available large-orbit-generation and maximal-transitive-container inputs. No target is claimed. Reuse the existing exact-hash A398769 ordinary review; its prerequisite remains unrefreshed under the current user scope restricted to tharunekam/open-math-agents. No duplicate root or occupied structural H1 proof, unchanged compilation, or solved-count inflation.",
+  "previous_next_action": "Check existing PR121408 only for changed exact-head CI/disposition; both reduction hypotheses already merged. Share review of pending PR116397 H1 with w01, without exact claim or competing submission. Check live catalog and current proof files before choosing a distinct eligible w09-owned sequence obligation. Restore pinned Lean under runtime lock when network/runtime becomes available. Do not repeat finite audit or Shiu reduction.",
+  "last_run": {
+    "run_id": "w09-independent-counting-review-1796009082671",
+    "worker_generation": 2,
+    "scope": "independent_cross_shard_counting_review_and_evidence_reconciliation",
+    "started_at": "2026-11-30T03:24:42.671000Z",
+    "checkpoint_completed_at": "2026-11-30T03:34:31.598014Z",
+    "acquisition_commit": "b930928ef3d4216e086b86e789a5095537fd63d7",
+    "heartbeat_commit": "59a2a75acedfa83e27a310f9bd3b301a3d88743d",
+    "new_ordinary_math_review_packets": 1,
+    "new_lean_checks": 0,
+    "new_catalog_obligations_closed": 0,
+    "new_submissions": 0,
+    "new_acceptances": 0,
+    "exact_target_lease_held": false,
+    "coordination_authority": "CONTROL.json; worker lease released by a subsequent guarded finish transaction",
+    "repository_scope": "tharunekam/open-math-agents",
+    "mathematical_subagent_reasoning_effort": "ultra",
+    "scheduled_model_and_effort_verified": false,
+    "manifest": "research/math-fleet/workers/w09/runs/20261130T032442Z/MANIFEST.json",
+    "continuation": "research/math-fleet/workers/w09/runs/20261130T032442Z/CONTINUATION.md"
+  }
 }
