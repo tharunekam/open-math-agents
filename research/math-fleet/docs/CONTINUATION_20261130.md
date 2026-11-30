@@ -94,6 +94,7 @@ The [complete U/V factorization](https://github.com/tharunekam/open-math-agents/
 These conditional means can be negative even at the degree-complete cutoff. Root independently reproduced degree77 with a separate integer-polynomial implementation: its power correction is -71/66528, but its full coefficient is positive.
 
 The [degree-106 result](https://github.com/tharunekam/open-math-agents/blob/b08702192719d7539f333f5aa3bb0af4f3ea2413/research/math-fleet/workers/w03/runs/20261130T035409Z/nonnegativity/sign-recurrence-review/full-coefficient-106/FULL_COEFFICIENT_106_DISPLAY.md) resolves the full coefficient at the existing negative-Q4 stress case:
+
 - `e_53=1753484317/36404121600>0`.
 - `e_106=28769568774539206967/788792245221685985280>0`.
 - `e_106=h_106-e_53/2+1/5724`, with all27 relevant primes and both squared primes accounted for.
@@ -106,7 +107,29 @@ The [exact cutoff barrier](https://github.com/tharunekam/open-math-agents/blob/b
 
 The [bounded publication audit](https://github.com/tharunekam/open-math-agents/blob/b08702192719d7539f333f5aa3bb0af4f3ea2413/research/math-fleet/workers/w03/runs/20261130T035409Z/audit/actual-cutoff-checkpoint/ROOT_PUBLICATION_AUDIT.json) covers44 selected source/review artifacts and264,738 bytes, with zero credential-pattern candidates, zero matches to the known private identifiers, and only this project's repository references. All50 publication files were screened. No native source, workflow or request was changed.
 
-Current proof work seeks explicit positive groups to pay negative conditional-power components, including a balanced-semiprime donor construction under independent review. Only the frozen results linked above are adopted. The all-index sign problem remains unproved by this work.
+The first balanced-semiprime donor block has now passed independent review and is published in the next section. Its broader fixed-excess extension is separate work under review. The all-index sign problem remains unproved by this work.
+
+## Reviewed disjoint donor family and actual power loss
+
+The [power-correction checkpoint](https://github.com/tharunekam/open-math-agents/blob/a12069a9452fec608c312eb3c71f0ea49dca515c/research/math-fleet/workers/w03/runs/20261130T035409Z/POWER_CORRECTION_CHECKPOINT.md) is published at `a12069a9452fec608c312eb3c71f0ea49dca515c`. Its actual Git-tree readback verifies all 20 changed blobs, 616 manifest entries, and 617 run blobs including the manifest, with no missing or unmanifested files. The proof source is SHA256 `b25046c9f5cc506765c4e009b90643274f5810bfd029a88858b49b11655c8a9c`; the [whole-theorem noncontributor review](https://github.com/tharunekam/open-math-agents/blob/a12069a9452fec608c312eb3c71f0ea49dca515c/research/math-fleet/workers/w03/runs/20261130T035409Z/nonnegativity/sign-recurrence-review/power-correction-compensation/independent_review/COORDINATOR_POWER_DONOR_REVIEW.json) is `eddec62ea51f3beadbbf3d3003da9643b0f0ea4df120a49b3c5defdb907b4360`.
+
+For odd primes p<q<2p, set r=q-p. The complete power identity is
+
+`e_(pq)=h_(pq)+e_q/[p(p+1)]+e_p/[q(q+1)]-W_(r+1)/(p+1)^2`.
+
+For every such pair with p>=2049, an explicit disjoint positive block pays the single designated component `L=W_(r,r+1)/(p+1)^2=1/[6(p+1)^2(r-2)!]`. When r>=4, the source is `lambda=(p^2,2p,p^(r-2))`. Its squarefree contribution s is positive, while its actual contribution is `s-(1-1/p^2)L<0`. The 1024 distinct gcd-one donors `(pa,p(p-a),a,p-a,2p,p^(r-3))`, 1<=a<=1024, have positive actual contributions and satisfy `s+sum(donors)>L`. Thus the actual source-plus-donors block exceeds `L/p^2>0`. These donors do not overlap the upper-half-prime-part blocks. The r=2 boundary uses only the squarefree source and holds for every balanced twin pair; its positive actual contribution is not claimed to exceed L.
+
+The proof uses the exact positive constant `T_1024>=2773519/1000000>2`. A separate noncontributor implementation reproduces all 1022 positive terms and the four prescribed degree-77 partition moments over all 21 required primes. At 77 the actual block is `550339/3872332800>0`. Root and the math agent contributed to the derivation; their scoped reviews are not counted as independent whole-theorem approval. No new Lean or full-coefficient sign result is claimed.
+
+The same packet establishes one negative actual dilation summand `-1/(96*7^k)` at `n=11*7^k`, dilation `a=7^k`, for every integer k>=1. This is not a negative full coefficient or a claim about the sign of the entire power correction.
+
+The [bounded root publication audit](https://github.com/tharunekam/open-math-agents/blob/a12069a9452fec608c312eb3c71f0ea49dca515c/research/math-fleet/workers/w03/runs/20261130T035409Z/audit/power-correction-checkpoint/ROOT_PUBLICATION_AUDIT.json) covers 13 selected mathematical/review files and 78,974 bytes. Credential-pattern and known-private-identifier matches are zero. All 20 final publication files were screened. Only this repository was written, and native Lean sources and workflows were unchanged.
+
+A broader simultaneous allocation for marked partitions of bounded excess is now being written for separate independent review. Its threshold depends on the fixed excess bound, so it must not be substituted into the complete growing marker sum. The remaining full marker loss and complete coefficient are still uncontrolled in general.
+
+### Same-repository main-worker snapshot
+
+At the latest GitHub readback, [PR #55](https://github.com/tharunekam/open-math-agents/pull/55) is merged at `dd75a673318e811b8a81495ee79cb4fc2021f2cb`. It proves only the registered modular-parity H1 for Erdős 1052; the parent conjecture is not thereby closed. The w10 repaired graph-cover [run 46376778981](https://github.com/tharunekam/open-math-agents/actions/runs/46376778981) has completed successfully; its owner is responsible for consuming the exact source, guard, and axiom evidence before reporting new accepted scope. These workers are active on separate mathematical tasks within the same authorized repository. No direct live access to their separate root chats is claimed.
 
 ## Repository and data boundary
 
