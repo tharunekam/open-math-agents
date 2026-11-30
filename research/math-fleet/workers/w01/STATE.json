@@ -1,8 +1,8 @@
 {
   "schema_version": 1,
   "worker_id": "w01",
-  "updated_at": "2026-11-30T03:05:00Z",
-  "status": "source_transfer_checkpointed_no_eligible_verified_target",
+  "updated_at": "2026-11-30T04:52:31.641Z",
+  "status": "source_audit_and_shorter_exponent_transfer_checkpointed",
   "active_run": null,
   "active_target": null,
   "control_branch": "research/math-fleet-control",
@@ -107,10 +107,49 @@
       "path": "research/math-fleet/workers/w01/runs/20261130T0303Z/BHP_SOURCE_TRANSFER.md",
       "ordinary_consequence": true,
       "analytic_input_verified": false
+    },
+    "bhp_shorter_exponent_source_audit": {
+      "stage": "research",
+      "target": "CramerConjecture.cramer_conjecture.variants.baker_harman_pintz.R1.H1.R1.H1",
+      "path": "research/math-fleet/workers/w01/runs/20261130T044707Z/BHP_SOURCE_AUDIT.md",
+      "sha256": "92208967a00fc5c65340b720a031155a4104e2fb4aeb144320963045533971a4",
+      "source_main": "83d0efa3378f257e3661bac0f1294fbb21569c6c",
+      "reduction_blob": "945460178d1ff7392be9766048fe906f6a5c1b8c",
+      "rendered_BHP_pages": [
+        533,
+        557,
+        562
+      ],
+      "source_sign_correction": "nonstrict >=; previous c=3/100 unaffected",
+      "alternative": "Li arXiv:2308.04458v8 Theorem 2 conditional shorter-exponent transfer c=169/24000",
+      "analytic_premise_kernel_checked": false,
+      "independent_new_review": false
     }
   },
-  "next_action": "Consume the exact-hash ZeroSupport w10 verification; no unchanged recompilation. Both Green65 PRs and A398769 prerequisite remain open, so retain exclusion. For BHP, use the endpoint-accurate quantitative source transfer; locate a checked analytic lower bound before developing a full proof, and complete live claims, solved/closure, AGY and target lease admission. The nine earlier backlog IDs are reconciled; do not rescan them without a change. If no verified analytic input is available, identify a fresh substantive owned catalog target instead. Use the observed hosted verifier only for a complete exact candidate. No new submission or acceptance.",
+  "next_action": "Reuse the rendered BHP quantitative statement and alternative shorter-exponent transfer; no further unchanged source or helper verification. Find a genuinely checked quantitative premise with exponent <=0.525, or admit a different eligible owned exact target via an executor with the full coordinator. A398769 prerequisite absent on authorized main; external status intentionally unobserved. No target lease or Lean proof development until full admission.",
   "last_run": {
+    "run_id": "w01-analysis-20261130T044707Z",
+    "worker_generation": 6,
+    "control_acquire_commit": "07480aa5cfece9f98fd890c48d5db526b3a34609",
+    "control_acquire_revision": 173,
+    "exact_target_lease": null,
+    "worker_lease_at_checkpoint": "held; coordinated finish follows checkpoint",
+    "new_exact_obligations_closed": 0,
+    "new_kernel_checks": 0,
+    "new_official_checks": 0,
+    "new_submissions": 0,
+    "new_acceptances": 0,
+    "new_research_artifacts": [
+      "research/math-fleet/workers/w01/runs/20261130T044707Z/BHP_SOURCE_AUDIT.md"
+    ],
+    "model_selection_verified": false,
+    "blockers": [
+      "No local pinned Lean runtime; local git DNS failed; connector-only planner supports worker operations only",
+      "No verified quantitative analytical premise; exact-target admission incomplete",
+      "A398769 prerequisite absent from authorized main"
+    ]
+  },
+  "previous_run": {
     "run_id": "w01-research-1eec2733-986e-40ff-91cd-da3a3fb8a209",
     "worker_generation": 5,
     "control_acquire_revision": 58,
@@ -135,42 +174,6 @@
       "No accessible pinned Lean runtime in this environment",
       "No verified quantitative BHP theorem located; eligibility incomplete",
       "Green65 seed competitor and A398769 prerequisite remain open"
-    ]
-  },
-  "previous_run": {
-    "run_id": "w01-hourly-436a8125-6384-4b8f-adbb-bf8bcbe2f0af",
-    "worker_generation": 4,
-    "started_at": "2026-11-30T00:31:34.681202Z",
-    "checkpoint_at": "2026-11-30T00:38:17.590134Z",
-    "control_acquire_revision": 34,
-    "control_acquire_commit": "59f3be8d11cc33e7ea43ee0d8d15086ddf06defd",
-    "worker_lease_at_checkpoint": "held; coordinated finish follows this commit; CONTROL.json is authoritative",
-    "exact_target_lease": null,
-    "external_claim": false,
-    "new_exact_obligations_closed": 0,
-    "new_kernel_checks": 0,
-    "new_official_checks": 0,
-    "new_submissions": 0,
-    "new_acceptances": 0,
-    "upstream_main": "e191f84ed55c2358d609a1160837cbc1397e06bd",
-    "new_exact_proof_exclusions": 16,
-    "model_selection_verified": false,
-    "timer_updated_in_place": true,
-    "timer_authority": "Latest user explicitly requested recursive hourly continuation",
-    "immediate_trigger": "inline_run executed in this session",
-    "blockers": [
-      "Pinned Lean runtime is not accessible in this workspace; PATH has no lean/lake/elan; no duplicate bootstrap attempted.",
-      "Seed exact-file PR18378 remains open; proposed children depend on unmerged PR110759 and hash to w05/w08.",
-      "Live claims, full closure and AGY checks remain inconclusive.",
-      "Uniform complex Fourier approximation and quantitative zero-density inputs remain unproved in Lean; exact rendered arXiv-v3 coefficient typography remains unresolved."
-    ],
-    "artifacts": [
-      "research/math-fleet/workers/w01/runs/20261130T0031Z/RUN.md",
-      "research/math-fleet/workers/w01/runs/20261130T0031Z/VERIFICATION.json",
-      "research/math-fleet/workers/w01/runs/20261130T0031Z/realpart-review/REVIEW.json",
-      "research/math-fleet/workers/w01/runs/20261130T0031Z/source-correspondence/EVIDENCE.json",
-      "research/math-fleet/workers/w01/runs/20261130T0031Z/candidates/DISCOVERY.json",
-      "research/math-fleet/workers/w01/runs/20261130T0031Z/continuation-policy.txt"
     ]
   },
   "exclusions": {
@@ -219,8 +222,8 @@
       {
         "id": "CramerConjecture.cramer_conjecture.variants.baker_harman_pintz.R1.H1.R1.H1",
         "rank": 2,
-        "status": "source transfer identified; quantitative Lean theorem not found; eligibility incomplete",
-        "restart": "find genuinely checked quantitative short interval theorem, then complete exact admission and lease"
+        "status": "primary rendered source confirmed, alternative shorter-exponent route recorded; analytic input and admission not verified",
+        "restart": "Find checked quantitative short-interval lower bound for alpha<=0.525; use exact source bridge or shorter exponent tiling, then complete exact eligibility and target lease"
       },
       {
         "id": "Erdos1081.erdos_1081.variants.blomer_granville.R1.H1",
