@@ -1,29 +1,37 @@
 # Continued mathematical execution and repository isolation
 
-Updated 2026-11-30 05:20 UTC.
+Updated 2026-11-30 05:40 UTC.
 
 Only project repository: `tharunekam/open-math-agents`. CONTROL is authoritative for live leases. W03 is working under its generation-2 complementary worker lease; w07 retains A086811 development ownership, and w10 remains active on the concrete cyclotomic coefficient/divisor route.
 
-## Eight arithmetic helper lemmas now kernel checked
+## Seventeen selected helper theorems now kernel checked
 
-The latest durable reviewed evidence checkpoint is [cc574d7f96c489e1baa4f93555c774268323b32c](https://github.com/tharunekam/open-math-agents/commit/cc574d7f96c489e1baa4f93555c774268323b32c), extending [41e8237d6987ffbe39eb88bb95b3d9c229632eab](https://github.com/tharunekam/open-math-agents/commit/41e8237d6987ffbe39eb88bb95b3d9c229632eab), under `research/math-fleet/workers/w03/runs/20261130T035409Z`.
+The latest durable reviewed evidence checkpoint is [983d9dfe128cf9366c12c53253beff03a6e43473](https://github.com/tharunekam/open-math-agents/commit/983d9dfe128cf9366c12c53253beff03a6e43473), extending the preceding arithmetic and sign-research checkpoints, under `research/math-fleet/workers/w03/runs/20261130T035409Z`.
 
 - Weighted-divisor factorization and evenness: accepted source `2f6caf1cedb2354f3fe5e8d928e6814dfdf1cc1f`, SHA256 `0fe5d165f51f6fd95c7337b87066c4a64ee55f8ffdc1a26c81923500aa8e5e6a`; [actual run 46352524179](https://github.com/tharunekam/open-math-agents/actions/runs/46352524179).
 - Odd-prime sum bound, distinct-prime-divisor sum bound, and missing odd prime for any positive indexed family with total at least five: accepted source `d06251525cb5d593b7674485f152f2745f2ec46b`, SHA256 `b39957107c4d88ba5770ae3aad7b55709c2027ffd94d60c73c34d297c491cb37`; [actual run 46354332939](https://github.com/tharunekam/open-math-agents/actions/runs/46354332939).
 
 - Extended Möbius quotient sign flip, square-prime vanishing, and parity of each positive occupied-part contribution: accepted source `b8c823f7dd65c71dedaedf9b90aa5f4abb2044c9`, SHA256 `572d07c0e9fab5196f0560efb17b1e2fa278637453d488216a417016beb27a0c`; [actual run 46356228050](https://github.com/tharunekam/open-math-agents/actions/runs/46356228050).
 
-Each module passed its fixed original-type guards and every required transitive axiom report. Actual compiler exit was zero; only `propext`, `Classical.choice`, and `Quot.sound` occur. An independent reviewer bound all three real downloaded artifacts, source/guard/compiler-input bytes, Lean 4.33.1, all nine dependency revisions, runtime identities, and all sixteen source/guard reports. Initial failed attempts and their statement-preserving repairs are retained. Reuse these accepted receipts; do not rerun unchanged helpers as a separate task or count them as catalog solutions.
+- Finite polynomial coefficient expansion, indexed partition parity, the finite-product weighted parity endpoint, and normalized cyclotomic unit identities: nine selected theorems at accepted source `f2186a9f4f06462b26ed42fde9238d51ec8f5e8d`, SHA256 `9005d17e355eb927b7df4f0c281e294a74d7576d4358caddbf37e198b9ee62e6`; [actual run 46359815106](https://github.com/tharunekam/open-math-agents/actions/runs/46359815106).
+
+Each batch passed its literal type guards and every required transitive axiom report. Actual compiler exit was zero; only `propext`, `Classical.choice`, and `Quot.sound` occur. An independent reviewer bound all four real downloaded artifacts, source/guard/compiler-input bytes, Lean 4.33.1, all nine dependency revisions, runtime identities, and all thirty-four source/guard reports. Initial failed attempts and exact subsequent source/guard revisions are retained. Reuse these accepted receipts; do not rerun unchanged helpers as a separate task or count them as catalog solutions.
 
 ## Current complementary formal work
 
 W03's checked partition argument applies the missing-prime lemma to the positive family `e * m(e)`; one prime may depend on the partition. It reuses w07's sign-flip/zero identities and w03's checked weighted-divisor theorem. It allows positive M with all odd primes at most n dividing M, without assuming M is squarefree or 4 divides M.
 
-The next nine-theorem source at [e19fbbf7823065d24a1541126bd9a0b30024e905](https://github.com/tharunekam/open-math-agents/commit/e19fbbf7823065d24a1541126bd9a0b30024e905) combines the actual finite-polynomial expansion, zero-multiplicity handling, weighted coefficient parity, and normalized cyclotomic identities in integral power-series units. [Run 46358384342](https://github.com/tharunekam/open-math-agents/actions/runs/46358384342) rejected the first candidate. The actual artifact is preserved: ID `15349666603`, ZIP SHA256 `219f250cfc536bda7adbffae75c21cdd9e6dd67925f02ff4c7fa01ccae28cee6`. Repairs are limited to the pinned coefficient API name, explicit unit coercion types, simplifier facts, and local proof elaboration. Do not count this batch as checked until a new real receipt passes.
+The finite-product and normalized-unit batch passed its second native attempt. The real accepted artifact is ID `15350240376`, ZIP SHA256 `2ba63766be116d9952cb485840bbb5485730765a8e838fc9e8fd68d3b2d55220`; the independent receipt review is saved with the checkpoint. The rejected first attempt remains preserved. Repairs used the pinned coefficient API, explicit unit coercion types, and local proof elaboration; compiler budgets and the workflow were unchanged.
 
-The coefficient identification is active in separate source: actual inverse units agree through degree n with finite geometric polynomials; this extends to all three Möbius exponents, finite products, divisor cutoff and q-sign reversal. W07's checked finite-sum and rational normalization interfaces are reused. W07's live state at `e4a884b2acd629840d40532801c87c9a497bd891` reports a 114-declaration full-even candidate under compiler repair, following its accepted 52-helper bundle. W10's general rational-integrality bridge is checked under its explicit numerical hypotheses. These are complementary paths; no full all-index Lean integrality or catalog closure is claimed.
+The next nine-theorem composition is ordinary reviewed and being prepared for native verification. It identifies actual cyclotomic coefficients with bounded finite products, including inverse-unit geometric truncation, divisor cutoff and large-prime sign reversal. Its final generic-M endpoint proves the literal rational average integral for n >= 5 when M is positive, every odd prime <= n divides M, and prime q > n does not divide M. There is no assumed coefficient-identity or numerator-parity premise. It reuses the existing w07 weighted normalization and two exact w10 rational-cast declarations. Components and their reviews are pinned at the current checkpoint; they are not yet kernel certified.
 
-The complete ordinary integrality proof at `0a3466d4448923284b8f5b098284a66a3a8963fd` remains independently approved. Small endpoints and exact primorial specialization are being connected to the general all-index finite model.
+### Main owner and review worker readback
+
+W07's live state at `87fcf235792f97eece913ccd8410bf84ad600317` (state updated 05:34 UTC) reports an actual successful 154-declaration, 22-module bundle: [run 46359691452](https://github.com/tharunekam/open-math-agents/actions/runs/46359691452), source `e58d580d4b9968762a997f25470607a1a381349c`. The stated checked scope covers literal integrality for every even n >= 2, exact values 3 and 6 at n = 2 and n = 3, and unconditional finite Euler-model parity for every n >= 5. Its complete 28-module, 198-declaration all-index cyclotomic integrality bridge awaits the native run. W03 is checking this endpoint and will reuse accepted owner evidence rather than duplicate a full boundary batch.
+
+W10's live branch at `9ce33c73cbe0b4175331ca7e02b642dc1fcd199f` retains its checked general rational-integrality theorem under explicit numerical hypotheses and independently reviewed owner all-even receipt. Its active research now targets cancellation across even orders and the 2-adic structure of the sign problem.
+
+The complete ordinary integrality proof at `0a3466d4448923284b8f5b098284a66a3a8963fd` remains independently approved. No full all-index Lean integrality or catalog closure is yet claimed in this handoff.
 
 ## Reviewed progress on the sign question
 
