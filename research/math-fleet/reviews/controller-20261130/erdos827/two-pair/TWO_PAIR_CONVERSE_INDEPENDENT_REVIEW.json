@@ -1,0 +1,75 @@
+{
+  "reviewer": "Independent mathematical and source reviewer",
+  "repository": "tharunekam/open-math-agents",
+  "reviewed_at_utc": "2026-11-30T06:39:13.941134+00:00",
+  "verdict": "PASS_ORDINARY_MATHEMATICS_AND_EXACT_SYMBOLIC_CHECKS",
+  "files": {
+    "TWO_PAIR_CONVERSE.md": {
+      "bytes": 7782,
+      "sha256": "c3585250b6da4433f6a65455c5bef66aa18e5d355dd1e6d92058c174afdb7670"
+    },
+    "check_two_pair_converse.py": {
+      "bytes": 4524,
+      "sha256": "99e224de883b34f90eeca69db0eccc8821102f912be212f6be4a02b2a0e81bb1"
+    },
+    "two_pair_report.json": {
+      "bytes": 2449,
+      "sha256": "9c3dc2bc21df714d20ba915a14f6d8cdd0469f47f0d0eedd32fb92677ad32f9d"
+    }
+  },
+  "source_comparison": [
+    {
+      "head": "baf60857ba3b526f1584628fb9c7423c5496162b",
+      "git_blob": "575f00df60652052342c31f78a2bd972e92218a1",
+      "sha256": "ede18b422b039866af919dd8d04a49b2fd724e2e885029bace15891f8c3d4a67",
+      "bytes": 195138
+    },
+    {
+      "head": "5fbcec43d4880a051fb72b13db96e218d3c6daee",
+      "git_blob": "429bf6109c7cbc3935ef661548de91735fd13a1d",
+      "sha256": "f3b05016ee2bd6bfac38157da28aba8d2fc22765d4e6ef12e4fb384e4f0991dd",
+      "bytes": 184822
+    }
+  ],
+  "independent_checks": {
+    "frozen_source_hashes_match": true,
+    "current_pinned_source_git_blob_independently_returned_by_GitHub": "429bf6109c7cbc3935ef661548de91735fd13a1d",
+    "script_exit_code": 0,
+    "stderr_empty": true,
+    "stdout_byte_matches_frozen_report": true,
+    "symbolic_identities_true": 11,
+    "four_positive_parallelogram_examples": true,
+    "orthocentric_unequal_radius_counterexample": true,
+    "concyclic_rectangle_exclusion": true,
+    "five_point_overlap_example_exactly_checked": true
+  },
+  "reasoning_review": [
+    "Similarity normalization preserves equalities and inequalities of circumradii and the affine parallelogram identity.",
+    "Noncollinearity supplies nonzero y, v, both triangle determinants, and positive C2, B2, and CD squared; nonconcyclicity selects the companion circle and excludes K=0.",
+    "The u=0 branch is handled before introducing t=v/u. In the nonvertical branch t, y, K, and y-Kt are nonzero, and 1+t^2 is positive, so the factorization loses no branch.",
+    "The parallelogram factor gives D=B-C. The only other factor gives the orthocenter and forces R(ACD)=R(ABC), contradicting r!=s.",
+    "The exact TwoPairs pattern can be relabeled into the stated two complementary shared-chord equalities; the source's forward lemma supplies the converse under general position.",
+    "Distinct unordered chords with equal endpoint sums are disjoint; their union is a parallelogram. A distinct four-set has at most one such diagonal pairing, proving P=sum_z choose(m_z,2).",
+    "For a fixed triple, the three possible fourth points have pairwise midpoints at original vertices and are distinct from those vertices; no three collinear permits at most one completion.",
+    "Therefore distinct parallelogram four-sets share at most two vertices. A fixed pair has disjoint two-point complements among the remaining 35 points, hence degree at most 17.",
+    "Counting six unordered pairs per four-set gives 6P<=666*17=11322 and P<=1887. This bound for parallelograms needs only distinctness and no three collinear."
+  ],
+  "source_scope": {
+    "forward_parallelogram_radius_pairs_found": true,
+    "forward_parallelogram_mem_twoPairFourSets_found": true,
+    "fan_four_cycle_to_parallelogram_found": true,
+    "general_two_pair_to_parallelogram_reverse_found": false,
+    "absence_claim_is_bounded_to_pinned_sources": true
+  },
+  "limitations": {
+    "lean_checked": false,
+    "catalog_target_closed": false,
+    "erdos827_parent_closed": false,
+    "novelty_claim": false,
+    "bound_alone_claimed_to_solve_remaining_H3": false,
+    "remote_mutations_performed": false,
+    "bibliographic_claim_about_published_five_point_argument_independently_reviewed": false
+  },
+  "blocking_findings": [],
+  "independent_stdout_sha256": "9c3dc2bc21df714d20ba915a14f6d8cdd0469f47f0d0eedd32fb92677ad32f9d"
+}

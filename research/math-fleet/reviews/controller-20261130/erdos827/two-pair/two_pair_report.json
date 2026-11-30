@@ -1,0 +1,133 @@
+{
+  "scope": "ordinary_coordinate_proof_symbolic_verification_no_Lean",
+  "symbolic_checks": {
+    "companion_circle_parametrization": true,
+    "nonvertical_factorization": true,
+    "vertical_factorization": true,
+    "parallelogram_x": true,
+    "parallelogram_y": true,
+    "orthocenter_x": true,
+    "orthocenter_y": true,
+    "orthocenter_equal_squared_radius": true,
+    "first_two_completions_midpoint_A": true,
+    "first_third_completions_midpoint_B": true,
+    "last_two_completions_midpoint_C": true
+  },
+  "packing_bound_arithmetic": {
+    "point_count": 37,
+    "unordered_pairs": 666,
+    "max_disjoint_complementary_pairs": 17,
+    "pairs_per_parallelogram": 6,
+    "upper_bound": 1887,
+    "combinatorial_reasoning": "Proof in TWO_PAIR_CONVERSE.md; arithmetic alone is not the packing proof"
+  },
+  "exact_special_cases": [
+    {
+      "name": "vertical_D",
+      "gp": true,
+      "radius_squared": [
+        "5/4",
+        "5/4",
+        "85/4",
+        "85/4"
+      ]
+    },
+    {
+      "name": "right_at_A",
+      "gp": true,
+      "radius_squared": [
+        "5/4",
+        "5/4",
+        "85/4",
+        "85/4"
+      ]
+    },
+    {
+      "name": "perpendicular_diagonals",
+      "gp": true,
+      "radius_squared": [
+        "25/64",
+        "25/64",
+        "25/16",
+        "25/16"
+      ]
+    },
+    {
+      "name": "generic_parallelogram",
+      "gp": true,
+      "radius_squared": [
+        "5/2",
+        "5/2",
+        "65/2",
+        "65/2"
+      ]
+    },
+    {
+      "name": "orthocentric_branch_requires_unequal_radii",
+      "gp": true,
+      "radius_squared": [
+        "5/2",
+        "5/2",
+        "5/2",
+        "5/2"
+      ]
+    },
+    {
+      "name": "rectangle_excluded",
+      "concyclic": true
+    }
+  ],
+  "five_point_overlap_example": {
+    "points": [
+      [
+        "0",
+        "0"
+      ],
+      [
+        "1",
+        "0"
+      ],
+      [
+        "2",
+        "1"
+      ],
+      [
+        "-1",
+        "-1"
+      ],
+      [
+        "3",
+        "4"
+      ]
+    ],
+    "general_position": true,
+    "equal_radius_pairs": [
+      [
+        [
+          0,
+          1,
+          2
+        ],
+        [
+          0,
+          1,
+          3
+        ]
+      ],
+      [
+        [
+          0,
+          2,
+          3
+        ],
+        [
+          1,
+          2,
+          3
+        ]
+      ]
+    ],
+    "all_collisions_share_two_vertices": true,
+    "counterexample_to_37_point_theorem": false
+  }
+}

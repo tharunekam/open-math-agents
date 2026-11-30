@@ -1,0 +1,99 @@
+{
+  "schema_version": 1,
+  "review": "independent_complete_exact_obligation_audit",
+  "repository": "tharunekam/open-math-agents",
+  "result": "pass",
+  "scope": {
+    "closed": "oeis-a108069.R1.H1",
+    "formal_target": "OMA.R_oeis_a108069_R1.H1",
+    "meaning": "4 belongs to the range of the number of ordered positive-index factorial-product pairs",
+    "witness": 720,
+    "parent": "oeis-a108069",
+    "parent_closed": false,
+    "remaining": "oeis-a108069.R1.H2: every value of a is at most 4"
+  },
+  "source": {
+    "pr": 23,
+    "url": "https://github.com/tharunekam/open-math-agents/pull/23",
+    "head": "92a92d4152f252d5f71992bf0f904105e41b18e4",
+    "merge_commit": "18cc144b439b34ec6e759c08865f7287f3f1b913",
+    "merged_at": "2026-11-30T06:00:12Z",
+    "proof": {
+      "path": "proofs/oeis-a108069.R1.H1.lean",
+      "bytes": 2261,
+      "git_blob": "d43219a816cefcb997ba17d0c4404a60e54f9c88",
+      "sha256": "b355b5905abe4b964c77ad3869023e70fffa835ec2c1bbe5fba10bd7ded9a615",
+      "head_and_merge_exact_bytes_equal": true
+    },
+    "reduction": {
+      "path": "reductions/oeis-a108069.R1.lean",
+      "commit": "580adddf5fb8cea937b85b3b4bbec1b20b29b218",
+      "git_blob": "bca197938ab8d8e64a3512c2203e583305d68fd8"
+    },
+    "statement": {
+      "path": "statements/oeis-a108069.lean",
+      "commit": "580adddf5fb8cea937b85b3b4bbec1b20b29b218",
+      "git_blob": "ab72b74896e30fac993148732d871c82d70030b4"
+    }
+  },
+  "official": {
+    "run_id": 46362630251,
+    "run_url": "https://github.com/tharunekam/open-math-agents/actions/runs/46362630251",
+    "job_id": 141661012228,
+    "run_head": "92a92d4152f252d5f71992bf0f904105e41b18e4",
+    "checkout_merge_commit": "5e75aa1c4d3bfc132b7589c83c5976af18f8b755",
+    "checkout_base": "580adddf5fb8cea937b85b3b4bbec1b20b29b218",
+    "conclusion": "success",
+    "compile_and_audit": "success",
+    "fail_unless_accepted": "success",
+    "artifact_id": 15351202138,
+    "artifact_downloaded": true,
+    "artifact_zip_sha256": "c3b74f01ac22708d7a0517ed6c2e83b61f4577c82343ce5af78c277651c7f30b",
+    "artifact_digest_matches_job_log": true,
+    "actual_verdict": "accepted",
+    "actual_target": "OMA.R_oeis_a108069_R1.H1",
+    "actual_axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "sorry_ax": false
+  },
+  "mathematical_review": {
+    "method": "Independent integer recomputation and proof/definition inspection",
+    "positive_pairs": [
+      [
+        1,
+        6
+      ],
+      [
+        3,
+        5
+      ],
+      [
+        5,
+        3
+      ],
+      [
+        6,
+        1
+      ]
+    ],
+    "candidates_counted": 36,
+    "cutoff": "If i! * j! = 720, positivity j! >= 1 gives i! <= 720; if i >= 7 then i! >= 7! = 5040 > 720, contradiction. Symmetrically j <= 6.",
+    "lower_bounds_preserved": true,
+    "filter_inclusions": "Both directions preserve i >= 1 and j >= 1; the forward direction uses the cutoff, the reverse uses 6 <= 720.",
+    "scope_fidelity": "Exact registered H1. The parent reduction is H1 -> H2 -> IsGreatest(range a,4); H2 is not a consequence of this attainment witness.",
+    "source_reuse_credit_preserved": true
+  },
+  "ownership": {
+    "review_only": true,
+    "worker_owner_at_audit": "w01",
+    "lease_or_target_mutations": false,
+    "publication_by_reviewer": false
+  },
+  "limitations": [
+    "No new Lean compile was run by this reviewer; the actual official CI verdict and artifact were audited.",
+    "This result does not establish the all-input upper bound or parent Kane conjecture."
+  ]
+}
