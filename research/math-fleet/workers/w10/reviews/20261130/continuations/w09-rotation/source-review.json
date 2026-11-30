@@ -1,0 +1,190 @@
+{
+  "schema": "math-source-review-v1",
+  "reviewed_at": "2026-11-30T00:49:39Z",
+  "reviewer": "/root/swarm_capacity",
+  "verdict": "approved_ordinary_mathematical_proof_of_exact_proposed_H1",
+  "scope": {
+    "exact_target": "oeis-a398769.R1.H2.R1.H1",
+    "canonical_development_owner": "w01",
+    "proposed_by_reduction_pr": "https://github.com/lefttosolve2/open-math-agents/pull/116397",
+    "eligibility": "Pending reduction at the supplied checkpoint; this review does not establish current catalog eligibility or acquire a claim.",
+    "result": "The supplied ordinary mathematical argument proves both clauses of proposed H1: the piecewise offset-length bound and primitivity whenever an eligible offset exists.",
+    "excludes": [
+      "Proposed H2's full rejection assertion",
+      "The parent A398769 conjecture",
+      "Lean/kernel verification",
+      "Upstream acceptance",
+      "Mathematical novelty"
+    ],
+    "proof_author_review_independence": "Reviewer did not author the reviewed w09 argument and performed an independent exact-source mathematical audit."
+  },
+  "inputs": {
+    "research": {
+      "source_commit": "7cc1202415b18d0ff8748109025e397f7d8e7327",
+      "local_path": "/workspace/scratch/4b675341ef51/progress/scale-20261130/w09-rotation-research.md",
+      "git_blob": "0f2f71c6f9966962f7800af2bd4ef7684b4c897b",
+      "sha256": "0b0ddd9c078d34c05132bee75d40e528eac6afc175a68d3a398ebe7a01dd882a",
+      "bytes": 7998,
+      "exact_hash_verified": true
+    },
+    "pending_reduction": {
+      "repository": "lefttosolve2/open-math-agents",
+      "head": "7f3844b03bc2cda33b6323db786e47c014289d02",
+      "path": "reductions/oeis-a398769.R1.H2.R1.lean",
+      "url": "https://github.com/lefttosolve2/open-math-agents/blob/7f3844b03bc2cda33b6323db786e47c014289d02/reductions/oeis-a398769.R1.H2.R1.lean",
+      "git_blob": "91204ece0cd8806ed85ddd54711337eba9358953",
+      "sha256": "7560f5654e1016d5f6638bb8bc5469cd354bdfc630899baa97e0409ea5b0eac8",
+      "local_path": "/workspace/scratch/4b675341ef51/proof-work/review-w09-rotation-20261130/pending-reduction.lean",
+      "bytes": 4421,
+      "fetched_at_exact_head": true,
+      "exact_blob_verified": true
+    },
+    "lte_source": {
+      "repository": "leanprover-community/mathlib4",
+      "commit": "0df444a360eaa60ab8c11dca51a86af692955474",
+      "path": "Mathlib/NumberTheory/Multiplicity.lean",
+      "git_blob": "24ddc415029939eee82135bec8f7844178811ebc",
+      "sha256": "c0cdc7424b4cb6ffeea2f216ff7697de9e42fd53bd65cdca55deeb52e272d7fc",
+      "declaration": "padicValNat.pow_sub_pow",
+      "inspected": true,
+      "instantiated_on_paper": {
+        "p": 3,
+        "x": 10,
+        "y": 1,
+        "n": "positive word length"
+      },
+      "compilation_performed": false
+    }
+  },
+  "statement_fidelity": {
+    "domain": "All lists w of natural numbers, not merely canonical decimal digit lists.",
+    "hypotheses": [
+      "Every digit is3,5,7 or9",
+      "Odd w.length"
+    ],
+    "preliminary_filter": "List.range n filtered by decide(P*9 divides Nat.ofDigits10(w.rotate i))",
+    "limit": "if n^2*10^n <= P^2 then1 else2",
+    "primitive": "List.range n all decide(i=0 or w.rotate i != w)",
+    "cardinality_semantics": "Counts distinct offsets because List.range n is nodup and filtering preserves nodup; repeated numerical rotation values are still separate offsets.",
+    "no_extra_assumptions": [
+      "No digit-sum divisibility",
+      "No canonical/minimal rotation",
+      "No occurrence of3 or9",
+      "No bound on the number of5s",
+      "No full-test rejection condition",
+      "No pairwise distinct rotation values"
+    ],
+    "zero_length": "Excluded by Odd n; n>=1 follows.",
+    "matching_exact_H1": true
+  },
+  "checks": [
+    {
+      "id": "positivity-and-digit-bounds",
+      "verdict": "passed",
+      "reasoning": "Odd n gives n>=1. Each digit lies between3 and9, so P>=3^n>0. Every positive-length decimal block has numeric value strictly between0 and10^its_length."
+    },
+    {
+      "id": "gcd-divides-nine-n",
+      "verdict": "passed",
+      "reasoning": "M=9P has no prime factors other than3,5,7. For n>0,5 does not divide10^n-1. The order of10 modulo7 is6, so odd n excludes7. LTE gives v3(10^n-1)=2+v3(n), hence gcd(M,10^n-1) divides9n. No coprimality of M with10 is assumed."
+    },
+    {
+      "id": "quotient-lower-bound",
+      "verdict": "passed",
+      "reasoning": "For g=gcd(M,10^n-1) and D=M/g, g>0, D>0, D*g=9P and g<=9n. Therefore9P<=9nD and P<=nD."
+    },
+    {
+      "id": "little-endian-rotation-cancellation",
+      "verdict": "passed",
+      "reasoning": "For a positive forward gap d<n, split the rotated word into its first d digits A and remaining digits B. Nat.ofDigits is little endian, giving Ni=A+10^d B and Nj=B+10^(n-d)A. Thus10^d Nj=Ni+(10^n-1)A. Qualifying offsets imply M divides(10^n-1)A; gcd cancellation gives D divides A, hence D<=A<10^d. The identity does not cancel a factor10 and remains valid when digit5 occurs."
+    },
+    {
+      "id": "cyclic-gaps-and-offset-count",
+      "verdict": "passed",
+      "reasoning": "Any selected two or three distinct eligible offsets can be ordered cyclically. Their positive forward gaps sum to n, including the wraparound gap. Multiplication gives D^k<10^n. Rotation values need not be distinct. The filtered range length is the same count of offset positions."
+    },
+    {
+      "id": "strong-one-offset-limit",
+      "verdict": "passed",
+      "reasoning": "Two offsets give D^2<10^n. With P<=nD and n>0 this gives P^2<n^2*10^n, contradicting the exact strong branch condition n^2*10^n<=P^2."
+    },
+    {
+      "id": "universal-two-offset-limit-n-ge-five",
+      "verdict": "passed",
+      "reasoning": "For n>=5, P^3>=27^n>=n^3*10^n. Base n=5 is14348907>=12500000. Since n+1<=6n/5,10(n+1)^3<=2160n^3/125<27n^3, which propagates the inequality. Three offsets would instead give P^3<=n^3D^3<n^3*10^n."
+    },
+    {
+      "id": "small-odd-lengths",
+      "verdict": "passed",
+      "reasoning": "At n=1 the filtered range has length<=1 and the primitive boolean is automatically true. At n=3, any digit>3 gives P>=45 and P^3>=91125>27000=n^3*10^n. Otherwise w=[3,3,3], all rotation values are333, M=243 and333 mod243=90, so there are no eligible offsets. Oddness excludes n=0,2,4."
+    },
+    {
+      "id": "periodicity-and-exact-primitive-boolean",
+      "verdict": "passed",
+      "reasoning": "If0<j<n fixes w, addition of j modulo n acts on offsets in orbits of size n/gcd(n,j). That size is an odd divisor of n greater than1, hence at least3. Rotation invariance makes every offset in the orbit of a hit eligible, contradicting the universal two-offset bound. Equivalently the three offsets i,i+j,i+2j modulo n are distinct because n is odd and0<j<n. This establishes exactly the boolean requirement, not merely uniqueness of numerical rotation values."
+    }
+  ],
+  "arithmetic_spot_checks": {
+    "n5": {
+      "lhs": 14348907,
+      "rhs": 12500000
+    },
+    "induction_constant_comparison": {
+      "lhs": 2160,
+      "rhs": 3375
+    },
+    "n3_non_all_three": {
+      "lhs": 91125,
+      "rhs": 27000
+    },
+    "remainder_333_mod_243": 90,
+    "powers_10_mod_7_for_exponents_1_through_6": [
+      3,
+      2,
+      6,
+      4,
+      5,
+      1
+    ],
+    "n1_limits": {
+      "3": 2,
+      "5": 1,
+      "7": 1,
+      "9": 1
+    },
+    "role": "Checks of the finitely many arithmetic constants in the general argument, not an exhaustive search or a replacement for its universal proof."
+  },
+  "objections": [],
+  "actual_mathematical_gap_found": false,
+  "counterexample_found": false,
+  "necessary_formalization_work": [
+    "Express the gcd-prime-factor/LTE argument and quotient divisibility in the pinned Lean APIs.",
+    "Translate the little-endian block rotation identity, including wraparound, without unintended natural-subtraction truncation.",
+    "Construct two or three selected offsets from the filtered range length, order them and prove their positive gaps sum to n.",
+    "Translate the cyclic count bound to List.length and the rotation-stabilizer contradiction to List.all=true.",
+    "Obtain exact statement guards, allowed-axiom audit and independent compiled-artifact review after formalization."
+  ],
+  "limitations": {
+    "lean_compilation": false,
+    "official_checker_run": false,
+    "finite_necklace_audit_repeated": false,
+    "new_counterexample_search": false,
+    "no_eligible_examples_in_prior_finite_audit": "The reported413028-necklace audit had no qualifying offsets and is not used as proof evidence here.",
+    "current_PR_merge_or_catalog_eligibility_refreshed": false,
+    "novelty_audit_performed": false,
+    "runtime_modified": false,
+    "remote_mutations": false,
+    "external_claims": 0,
+    "public_comments": 0,
+    "submissions": 0
+  },
+  "handoff": {
+    "owner": "w01",
+    "action": "Reuse this approved ordinary proof of proposed H1 after refreshing reduction merge/catalog eligibility and existing ownership. Pin exact reviewed sources and formalize once only; obtain independent exact-hash Lean review before any submission.",
+    "w09_scope": "Complementary research/review only; no cross-shard development or publication.",
+    "stage": "research_mathematically_reviewed_not_kernel_checked",
+    "solved_parent_problem": false,
+    "new_kernel_verified_theorems": 0,
+    "new_upstream_acceptances": 0
+  }
+}

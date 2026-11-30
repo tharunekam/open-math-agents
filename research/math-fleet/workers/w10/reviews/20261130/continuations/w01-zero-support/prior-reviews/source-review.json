@@ -1,0 +1,54 @@
+{
+  "schema_version": 1,
+  "reviewer": "/root/runtime_capability",
+  "scope": "independent read-only source fidelity and existing capped-Abel argument review",
+  "verdict": "conditional argument coherent; exact source and formal analytic gates incomplete",
+  "source_artifacts": [
+    {
+      "path": "sources/Green65.H2.R1.pending.lean",
+      "sha256": "22a1fcdbc13ab8929e386fd2b5b248b0f773624779287c8a75fdc74d3fd36f55"
+    },
+    {
+      "path": "sources/previous-research.md",
+      "sha256": "fdb9edaf6858d34ef2668d0a5fcd2d2e64f44149d31e213be88ec9b899d87645"
+    }
+  ],
+  "primary_sources": [
+    {
+      "url": "https://arxiv.org/pdf/2206.08001v3",
+      "result": "DisabledError; bytes not retrieved"
+    },
+    {
+      "url": "https://ora.ox.ac.uk/objects/uuid%3A5b1c45fa-ca48-4c46-8149-c3f2bf0870f0/files/sgf06g4539",
+      "kind": "author accepted manuscript in institutional repository",
+      "access": "indexed text readable; direct PDF and screenshot HTTP403",
+      "sections": ["2.2", "4", "5.1", "6.2", "12.4", "15.2"],
+      "exact_arxiv_v3_identity_verified": false,
+      "formula_4_1_ocr_corrupted": true,
+      "web_refs": ["turn209841498view0", "turn209841498view1", "turn519622860view3", "turn519622860view4", "turn199406723view0"]
+    }
+  ],
+  "findings": {
+    "truncation": "correct under positive conductor and divisibility",
+    "conjugations": "consistent with cleaner section6 factorization; exact formula4.1 typography unverified",
+    "multiplicity_structure": "correct design; finite analytic order and finite zero support remain proof obligations; finite character support uses existing DirichletCharacter.fintype",
+    "pole_index_reconciliation": "Peer pinned-source review F4 proves at source level that primitive positive-modulus characters have LFunction(1) != 0; exact sum has no pole index, so analyticOrderAt=0 at the pole is unnecessary. Lean integration remains uncompiled.",
+    "shift": "existing notes account for length k+1 and removed j=1 term",
+    "uniformity": "constants and eventual thresholds must be independent of T and frequency; literal Lemma15.2 quotation insufficient",
+    "exponent_arithmetic": "3/4+19/720=559/720<1 is correct",
+    "counterexample_found": false
+  },
+  "reconciled_peer_review": {
+    "path": "../reviews/abel_zero_support_review.json",
+    "findings": ["F4", "F5"],
+    "mathlib_commit": "0df444a360eaa60ab8c11dca51a86af692955474",
+    "pole_exclusion_dependencies": ["DirichletCharacter.LFunction_apply_one_ne_zero", "conductor_one", "IsPrimitive", "LFunction_modOne_eq", "riemannZeta_one_ne_zero"],
+    "new_lean_check": false
+  },
+  "lean_run": false,
+  "official_checker_run": false,
+  "exact_target_proved": false,
+  "remote_mutations": false,
+  "new_proof_development": false,
+  "report": "SOURCE_FIDELITY.md"
+}

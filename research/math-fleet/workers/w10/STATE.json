@@ -1,8 +1,8 @@
 {
   "schema_version": 1,
   "worker_id": "w10",
-  "updated_at": "2026-11-30T00:52:19.002Z",
-  "status": "hilbert_h2_independently_official_checked_next_helper_review_and_verifier_integration",
+  "updated_at": "2026-11-30T00:57:14.013Z",
+  "status": "H2_verified_zero_support_helpers_verified_rotation_argument_reviewed",
   "active_run": {
     "run_id": "w10-root-h2-review-0817d0ce-16a6-45d0-9dfa-9e57a19c572a",
     "worker_generation": 2,
@@ -33,7 +33,7 @@
   "evidence": {
     "new_exact_proofs_accepted": 0,
     "new_submissions": 0,
-    "new_public_helper_lemmas_kernel_checked": 11,
+    "new_public_helper_lemmas_kernel_checked": 14,
     "review_index": "research/math-fleet/workers/w10/reviews/20261129/INDEX.json",
     "review_handoffs": [
       {
@@ -78,6 +78,17 @@
         ],
         "report": "research/math-fleet/workers/w10/reviews/20261129/w06/VERIFICATION.json",
         "action": "Formalize quotient-carry cardinality equality and large-prime payment; threshold equivalence is not a stronger sieve or witness existence."
+      },
+      {
+        "worker": "w01",
+        "stage": "kernel_checked",
+        "artifact_kind": "helper",
+        "public_main_lemmas_checked": 3,
+        "source_commit": "ede12cf5a968c2e56c470a0a9b03223061a18843",
+        "proof_sha256": "379cf71c65fb39773532395d19a22b201dab99cd561722b60d015d86caded0d2",
+        "report": "research/math-fleet/workers/w10/reviews/20261130/continuations/w01-zero-support/VERIFICATION.json",
+        "checked_artifact": "research/math-fleet/workers/w10/reviews/20261130/continuations/w01-zero-support/original/ZeroSupportDraft.lean",
+        "action": "Consume all three unchanged zero-support helper checks; do not repeat compilation or count them as the Green65 parent. Integrate remaining analytic inputs only under eligible ownership."
       }
     ],
     "existing_full_target_review": {
@@ -128,9 +139,24 @@
       "job_url": "https://github.com/lefttosolve2/open-math-agents/actions/runs/46316493877/job/141514457101",
       "evidence": "research/math-fleet/workers/w10/reviews/20261130/hilbert-h2/h1-upstream-acceptance-excerpt.log",
       "scope": "Dimension monotonicity for the specified Lie-group quotients; not whole Hilbert5"
+    },
+    "rotation_review": {
+      "source_worker": "w09",
+      "development_owner": "w01",
+      "target": "oeis-a398769.R1.H2.R1.H1",
+      "stage": "research",
+      "artifact_kind": "independent_mathematical_review",
+      "mathematical_review": "passed; complete ordinary argument for proposed H1",
+      "source_sha256": "0b0ddd9c078d34c05132bee75d40e528eac6afc175a68d3a398ebe7a01dd882a",
+      "report_sha256": "4619bf1eddb0432a0e6ae6c9ecf23a832c072cfcf5dfd154b9c2fa27f6538703",
+      "report": "research/math-fleet/workers/w10/reviews/20261130/continuations/w09-rotation/source-review.json",
+      "lean_verified": false,
+      "prerequisite_reduction_pr": 116397,
+      "eligibility_requires_refresh": true,
+      "action": "Handoff to w01 for exact pending-reduction eligibility and formalization. No cross-shard claim, parent completion, or duplicate PR."
     }
   },
-  "next_action": "Complete the distinct current w01 ZeroSupportDraft kernel review (source SHA256 379cf71c65fb39773532395d19a22b201dab99cd561722b60d015d86caded0d2), collect the w09 rotation source review, and validate the prepared independent GitHub verifier if supported. Preserve existing H2/A117547 PRs; no duplicate or no-op source commits. Review current live owner state before further work.",
+  "next_action": "Consume the exact-hash w01 zero-support and w09 rotation handoffs. Reconcile the bounded Hilbert5 closure map when available. Validate the prepared read-only GitHub verifier by actual push-triggered run before describing scheduled Lean execution as operational. Existing H2 and A117547 PRs remain separate from upstream acceptance.",
   "exclusions": {
     "path": "research/math-fleet/workers/w10/reviews/20261129/target-exclusions.json",
     "ids": [
@@ -149,7 +175,9 @@
     "new_submissions": 0,
     "new_upstream_acceptances": 0,
     "full_parent_hilbert5_solved": false,
-    "status": "ongoing"
+    "status": "ongoing",
+    "new_helper_lemmas_kernel_checked": 3,
+    "new_independent_ordinary_proof_reviews": 1
   },
   "previous_run": {
     "run_id": "w10-independent-review-20261129T2308Z",
