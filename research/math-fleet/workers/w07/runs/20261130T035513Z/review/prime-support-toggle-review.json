@@ -1,0 +1,23 @@
+{
+  "reviewed_file": "PrimeSupportToggle.lean",
+  "reviewed_bytes": 10763,
+  "reviewed_sha256": "3dbe317319ed00f32cf78a59bdc8c1edd904e03f883d5e59a3fdbe45892190a0",
+  "reviewer": "/root/cyclotomic_integrality",
+  "review_date_utc": "2026-11-30",
+  "scope": "Independent ordinary-mathematics and source-interface review; no compiler execution",
+  "verdict": "pass_with_native_elaboration_pending",
+  "native_kernel_verified_by_this_review": false,
+  "checks": {
+    "raw_positive_support_prime_avoidance": "pass: weighted sum n directly satisfies PrimeAvoidance; gcd normalization is unnecessary",
+    "prime_square_zero": "pass: if j divides d and p does not divide j, coprimality cancels j from p^2 dividing (d/j)*j; otherwise the exponent is zero by definition",
+    "multiplication_closure": "pass: d divides M, p divides M and p does not divide d suffice for d*p dividing M; no p^2 exclusion on M is imported",
+    "division_closure": "pass: local exclusion p^2 not dividing d ensures p does not divide d/p; quotient weights satisfy M/(d/p)=p*(M/d)",
+    "odd_weight_preservation": "pass: odd p and exact quotient-weight relation preserve the odd-weight divisor slice in both branches",
+    "involution_and_no_fixed_points": "pass for positive divisors with p^2 not dividing d",
+    "moebius_sign_flip": "pass: multiplicativity applies even when other square factors make both values zero",
+    "zero_complement_and_finite_involution_assembly": "pass: a supported positive-multiplicity part exists because the weighted total n is positive"
+  },
+  "imported_interface_checked": "reuse_w10/DivisorPairing.lean: quotient_weight_relation, mul_mem_divisors_of_mem_representatives, odd_weight_mul_of_mem_representatives, not_dvd_of_mul_dvd_of_square_not_dvd",
+  "remaining_obligation": "Pinned native Lean compilation and declaration audit; separately, the normalized cyclotomic finite-product coefficient bridge is not proved by this file",
+  "repository_scope": "tharunekam/open-math-agents only; no external repository or private source accessed"
+}

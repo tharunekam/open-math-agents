@@ -1,0 +1,25 @@
+{
+  "schema_version": 1,
+  "reviewer": "lean_feasibility",
+  "scope": "independent ordinary mathematical and source review; no native Lean run",
+  "source": "continuation/lean/drafts/EulerPartitionParity.lean",
+  "source_sha256": "8804a24d19ea3235124addbfda0ecc8999d196f3694c81bc974c0c1fb50c4185",
+  "declaration_count": 3,
+  "result": "pass_with_native_check_pending",
+  "checked": [
+    "The exponent specialization is moebiusExponent d(i.val+1), shared by both new modules.",
+    "The finite partition/divisor sum swap is supplied by an already kernel-checked helper.",
+    "For every partition vector the exact positive support has weighted sum n, so the raw-support prime selection and actual toggle apply.",
+    "The avoided prime is allowed to vary by partition; the proof does not require one prime to work for all partitions.",
+    "The unconditional theorem covers the finite Euler coefficient model for n>=5.",
+    "The exact cyclotomic integrality theorem explicitly assumes equality to that model on the actual odd-weight slice; the hypothesis is neither hidden nor claimed proved."
+  ],
+  "remaining": [
+    "Native compiler and axiom audit for all three declarations and new dependencies.",
+    "Prove the cyclotomic-to-finite-Euler identity, including the index1 normalization.",
+    "Handle n=3 separately for an all-index integrality result; even n=2,4 belong to the separate even bundle.",
+    "No general nonnegativity conclusion follows from this parity argument."
+  ],
+  "kernel_checked": false,
+  "full_catalogue_theorem": false
+}

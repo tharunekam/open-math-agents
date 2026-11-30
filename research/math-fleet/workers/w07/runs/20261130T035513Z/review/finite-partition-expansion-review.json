@@ -1,0 +1,49 @@
+{
+  "schema_version": 1,
+  "reviewer": "lean_feasibility",
+  "scope": "independent ordinary mathematical and source review; no native Lean run",
+  "source": "continuation/lean/drafts/FinitePartitionExpansion.lean",
+  "source_sha256": "63d57500e30802c728b818e3adc7ec83c9f5b1a0ccbe23d208060c8b56379481",
+  "declaration_count": 15,
+  "result": "pass_with_native_check_pending",
+  "finite_boundaries": [
+    "Fin n indexes exactly the positive part sizes 1 through n via i.val+1.",
+    "Fin (n+1) indexes multiplicities 0 through n inclusively; every degree-n partition has multiplicities in this range.",
+    "The partition filter is equality of the complete weighted sum to n, so no lower-degree vector contributes to coeff n.",
+    "At n=0 the empty-index function type has one vector; the finite Euler product is 1 and the symmetrized coefficient identity gives 2 on both sides.",
+    "The positive support removes precisely zero multiplicities; factorCoeff_at_zero proves omitted factors are 1.",
+    "The support-weight lemma reverses the product order only in natural multiplication, matching the exact m*t convention of PrimeSupportToggle.",
+    "The support-nonempty theorem correctly assumes n>0; the general expansion identity does not need that assumption."
+  ],
+  "interface": {
+    "part_function": "fun i : Fin n => i.val+1",
+    "multiplicity_function": "fun i => (m i).val",
+    "support": "multiplicitySupport m",
+    "positive_multiplicity": "mem_multiplicitySupport_iff",
+    "weighted_sum": "partition_weight_on_support m hm",
+    "exponent_specialization": "fun i => moebiusExponent d (i.val+1)",
+    "compatible_toggle_theorem": "two_dvd_odd_slice_partition"
+  },
+  "algebra_review": [
+    "Fintype.prod_sum distributes the finite factor sums over exactly the finite multiplicity-vector function type.",
+    "finite_prod_monomial sums all selected degrees and multiplies their integer coefficients.",
+    "The documented coeff_monomial_apply tests monomial degree = requested degree, matching multiplicityWeight m = n.",
+    "Adding the opposite-exponent expansion and restricting both products to support produces exactly symmetrizedContribution.",
+    "The statements are finite polynomial identities even for arbitrary exponent functions; no generalized-binomial convention is invoked."
+  ],
+  "remaining_obligations": [
+    "Run native Lean at the pinned toolchain and audit all 15 named declarations; API documentation is not kernel evidence.",
+    "Prove the normalized cyclotomic polynomial agrees through degree n with the finite Euler product specialized to actual Moebius exponents.",
+    "Handle d=1 normalization and small n endpoints in the eventual catalogue-formula bridge.",
+    "Future bundle inventory must explicitly allow and audit the single abbrev MultiplicityVector; current frozen114 runner intentionally rejects abbrev.",
+    "Future bundle must allow the actual unnamed noncomputable section and preserve source hashes."
+  ],
+  "api_references": [
+    "https://leanprover-community.github.io/mathlib4_docs/Mathlib/Algebra/BigOperators/Ring/Finset.html#Fintype.prod_sum",
+    "https://leanprover-community.github.io/mathlib4_docs/Mathlib/Algebra/Polynomial/Basic.html#Polynomial.monomial_mul_monomial",
+    "https://leanprover-community.github.io/mathlib4_docs/Mathlib/Algebra/Polynomial/Basic.html#Polynomial.coeff_monomial_apply"
+  ],
+  "tests_run": [],
+  "kernel_checked": false,
+  "full_catalogue_theorem": false
+}

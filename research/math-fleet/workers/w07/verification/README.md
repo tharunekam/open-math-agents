@@ -1,136 +1,125 @@
-# A086811: complete even-index integrality candidate
+# A086811: finite partition parity and the n = 3 endpoint
 
-This separate bundle assembles the exact cyclotomic formula, the finite
-coefficient argument, the actual divisor pairing, primorial/Bertrand arithmetic,
-and a symbolic proof of the `n = 2` endpoint. Its main intended conclusion is
+This isolated candidate adds the finite coefficient expansion and the actual
+partition-dependent divisor involution to the preceding even-index bundle.
+It also supplies a symbolic proof that the exact catalogue expression is `6`
+at `n = 3`, for every prime `q > 3`.
 
-\[
-\forall n,q\in\mathbb N,\quad
-n\ge2,\ \operatorname{Even}(n),\ q\text{ prime},\ q>n
-\ \Longrightarrow\ \exists z\in\mathbb Z,\quad
-\left(n\operatorname{primorial}(n)\right)
-\sum_{d\mid n\operatorname{primorial}(n)}
-\frac{[X^n]\Phi_d+[X^n]\Phi_{dq}}{2d}=z.
-\]
-
-The full catalogue statement also asks for integrality at odd indices and
-nonnegativity at every index. This bundle does not settle that conjunction.
-Its `n = 2` theorem proves the exact value `3` for every prime `q > 2`, including
-nonnegativity at that one endpoint.
+The new unconditional result concerns the finite Euler coefficient model:
+for every `n >= 5`, its sum over the actual odd-weight divisors of
+`n * primorial n` is even. The final exact-formula theorem **still assumes**
+that the cyclotomic coefficient pair equals that finite model. Proving this
+identity remains necessary for integrality at arbitrary odd indices. General
+nonnegativity remains a separate unresolved requirement.
 
 ## Verification status
 
-At assembly, this expanded bundle has **17 source modules and 114 declarations**.
-All sources and their complete declaration inventory pass `--validate-only`.
-That is a source-integrity check, not a Lean verdict. The assembled bundle still
-requires its own native compiler run, literal target guards, and all 114 axiom
-reports before its intended conclusion may be described as kernel checked.
+The bundle has **22 Lean source modules and 154 named declarations**. The fixed
+source inventory and all hashes pass `--validate-only`; that check does not
+run Lean. Each new declaration and every imported research declaration must
+pass the native compiler, root-qualified guards, and the generated axiom audit
+before this expanded bundle can receive a successful verification verdict.
 
-The original five-module, 33-declaration baseline did pass those checks at
-[selected-repository run 46353480310](https://github.com/tharunekam/open-math-agents/actions/runs/46353480310),
-head `0645beacff0bcb7bdd1b0f75597edfd59225ac83`, manifest
-`166439c03cf10cf2afae87f9fd5113db67099cf9ab7521d5ae5b6d7b30d75624`.
-Its Lean files remain byte-identical. The subsequent 52-declaration stage was
-copied with its compiler-driven `OddWeightSlice` noncomputable-section repair;
-all nine copied stage files are byte-identical to that repaired manifest.
-The repaired 52-declaration stage subsequently passed all ten compiler checks
-and its complete axiom audit at
-[run 46355178180](https://github.com/tharunekam/open-math-agents/actions/runs/46355178180),
-head `73d94c27c5b29b2a1b3be86110e3b24dc54e4656`, manifest
-`071a48317bff9fefd783b3299c04bd83485e664186f511754d6af26e2d90d515`.
+All 17 preceding even-stage source files are copied byte-identically from
+commit `e4a884b2acd629840d40532801c87c9a497bd891`, even-stage manifest
+`24379472803db0b6fb1e3318a855fa241b1912128c87e6c294ef58da44f59635`.
+That repaired stage subsequently passed all 18 compiler checks and the complete
+114-declaration axiom audit in
+[run 46357410448](https://github.com/tharunekam/open-math-agents/actions/runs/46357410448).
+Its literal all-even-index integrality theorem is therefore kernel checked.
 
-The same-repository w10 components are copied exactly, with source commits,
-Git blobs, and SHA-256 values in the manifest. `CyclotomicNumerator.lean` consists
-of three local imports followed by the byte-identical checked integration tail.
-Prior component checks support reuse; the assembled result receives a fresh run.
-Only those proof sources are reused. Their previous runtime/bootstrap is not
-copied or executed; this workflow compiles them in the isolated public Mathlib
-project used for the w07 baseline.
+The original 33 declarations passed the native compiler and axiom audit in
+[run 46353480310](https://github.com/tharunekam/open-math-agents/actions/runs/46353480310).
+The 52-declaration extension passed in
+[run 46355178180](https://github.com/tharunekam/open-math-agents/actions/runs/46355178180).
+Source reuse and those prior results do not replace the new assembled check.
 
-## Contents and exact scope
+## What the new modules prove
 
-| Modules | Declarations | Role |
+| Module | Named declarations | Exact scope |
 |---|---:|---|
-| The nine prior-stage modules | 52 | Exact rational normalization, cyclotomic base change, partition algebra, finite involution, odd-weight slice, and odd-prime supply. |
-| `PrimeAvoidance` | 5 | Bounds the sum of distinct prime factors and produces an odd prime avoiding a positive normalized support. |
-| `PrimorialArithmetic` | 6 | Supplies every numerical pairing hypothesis for the literal `n * primorial n` at even `n >= 4`. |
-| `TruncatedCyclotomicPair`, `DivisorPairing`, `CyclotomicNumerator` | 40 | Reused polynomial coefficient agreement, actual divisor partition, and conditional numerator parity. All 40 declarations are audited. |
-| `SmallIndexTwo` | 8 | Symbolic coefficient calculation and exact value at `n = 2`, for arbitrary allowed prime `q`. |
-| `EvenIntegrality` | 3 | Closes numerator parity and exact-formula integrality for all even `n >= 2`. |
-| `EvenGuards` | 0 named declarations | Root-qualified guards, including the literal catalogue formula with precisely the even-index hypotheses. |
+| The 17 preceding modules | 114 | Checked exact normalization, all-even integrality, and supporting polynomial, divisor, partition, and prime-selection results. |
+| `FinitePartitionExpansion` | 15 | Expands a finite polynomial product using multiplicity vectors for parts `1,...,n`, then removes zero multiplicities from each product. |
+| `PrimeSupportToggle` | 14 | Constructs the actual divisor involution for each partition support and proves its symmetrized contribution has even sum on the odd-weight slice. |
+| `EulerPartitionParity` | 3 | Combines those two arguments; states the remaining cyclotomic identity explicitly in a conditional exact-formula theorem. |
+| `SmallIndexThree` | 8 | Computes the six divisor coefficient pairs symbolically and proves `b(3,q)=6`, integrality, and nonnegativity at this endpoint. |
+| `PartitionGuards` | 0 named declarations | Checks the precise finite-model interfaces, the explicit bridge assumption, and the literal catalogue formula at `n=3`. |
 
-The final guards contain no unproved coefficient equality, divisor-pairing,
-prime-existence, or numerator-parity assumption. The proof modules must discharge
-those requirements themselves. `PrimeAvoidance` supports the separate uniform
-partition route; it is not needed to derive the even-index conclusion.
+The support prime divides none of the original supported part sizes. Its
+existence follows from the already specified prime-factor-sum bound and the
+sum of odd primes up to `n`. No gcd or common-valuation assumption is needed.
+Divisors containing the square of this prime contribute zero. On the remaining
+divisors, multiplication or division by the prime forms a closed involution,
+preserves odd quotient weight, has no fixed points, and reverses every relevant
+Möbius exponent. The prime may depend on the partition.
 
-## Existing-runtime verification on a device
+The finite expansion handles `n=0` consistently as an empty product, although
+the actual support-prime theorem requires `n>=5`. Multiplicities range from
+`0` through `n` inclusively, and the partition filter requires weighted degree
+exactly `n`.
 
-The runner never installs, downloads, invokes Lake, modifies Git/runtime sources,
-prints environment contents, or uploads results. Use an already prepared POSIX
-runtime with Python 3.9+, native Lean 4.33.1 at commit
-`819816b2e0a3bf405af45ae5c7af2491d8f5bee6`, and the complete pinned Mathlib graph
-at `0df444a360eaa60ab8c11dca51a86af692955474`.
+## Exact remaining bridge
 
-From this bundle directory, the proof-run command is:
+For the actual `n,q,d`, define
+
+\[
+\nu_d(j)=\begin{cases}\mu(d/j),&j\mid d,\\0,&j\nmid d.\end{cases}
+\]
+
+Let `E_n(ν)` be the finite polynomial product defined in
+`FinitePartitionExpansion.lean`. The missing equality is
+
+\[
+[X^n]\Phi_d+[X^n]\Phi_{dq}
+= [X^n]\bigl(E_n(\nu_d)+E_n(-\nu_d)\bigr)
+\]
+
+on the odd-weight divisor slice, for the catalogue hypotheses. The conditional
+theorem and its guard show this assumption in full. The normalized `d=1`
+cyclotomic factor must be treated correctly when establishing it. The small
+odd endpoint is now separate, so a successful bridge for `n>=5`, together with
+the preceding even-index theorem and `SmallIndexThree`, would cover the
+integrality conjunct. None of these parity statements proves general sign.
+
+## Existing-runtime verification
+
+Use an already prepared POSIX runtime with Python 3.9+, native Lean 4.33.1 at
+commit `819816b2e0a3bf405af45ae5c7af2491d8f5bee6`, and Mathlib
+`0df444a360eaa60ab8c11dca51a86af692955474` with its pinned prebuilt dependencies.
+From this bundle directory:
 
 ```bash
 python3 verify_lean.py \
   --project /absolute/runtime/project \
   --runtime /absolute/runtime \
   --lean /absolute/native-toolchain/bin/lean \
-  --output /absolute/new-w07-even-evidence
+  --output /absolute/new-w07-partition-evidence
 ```
 
-The output directory must be new and outside the runtime and bundle. The runtime
-owner supplies the existing regular `runtime.lock`; the runner opens it read-only
-and obtains a nonblocking shared lock. Setup or cache changes must hold the same
-lock exclusively. A native toolchain executable is required; manager shims are
-rejected before invocation.
+The runner never installs, downloads, invokes Lake, modifies Git/runtime
+sources, prints environment contents, or uploads results. The runtime owner
+provides the existing `runtime.lock`; verification takes a shared nonblocking
+lock. The output directory must be new and outside both runtime and bundle.
+No verified execution connection to the user's device has been observed;
+providing this command is not evidence of a device run.
 
-`python3 verify_lean.py --validate-only` needs no runtime. Add
-`--check-environment` to the project/runtime/native-lean arguments to verify the
-compiler, dependency revisions, tracked-source cleanliness, and prebuilt import
-availability without compiling proofs or creating an evidence directory.
-Additional dependencies of a larger existing project are not inspected,
-imported, or included in the dependency report.
+`python3 verify_lean.py --validate-only` needs no runtime. The separate
+`--check-environment` mode checks the exact native compiler and public dependency
+graph without compiling proof sources. Additional dependencies of a larger
+existing project are excluded from the import path and report.
 
-No verified execution connection to the user's device has been observed in this
-session. A prepared command is not evidence that a device run occurred. Hosted
-selected-repository checks and device checks must remain distinguishable in
-reports.
+## Inventory and audit
 
-## Guard, namespace, and axiom policy
+The only new declaration-form allowance is the exact audited abbreviation
+`OMA.Research.A086811.MultiplicityVector` in `FinitePartitionExpansion`.
+The fixed namespace, section, filename, and import lists cover these 22 modules.
+All previously reviewed runtime, locking, path, compiler, privacy, timeout,
+and axiom checks remain unchanged. `PartitionGuards` imports the preceding
+guards, and the generated audit prints axioms for all 154 named declarations.
+Only `propext`, `Classical.choice`, and `Quot.sound` are accepted.
 
-The fixed filename/import allowlist includes only these modules. A bounded
-inventory scanner accepts their exact namespace/section forms, including w10's
-`Truncated.CoeffEqThrough` namespace and its named sections. It rejects unexpected
-scope forms and derives each complete declaration name. The manifest enumerates
-all 16 truncated-coefficient declarations, all 22 divisor-pairing declarations,
-and both numerator declarations, alongside every other named declaration.
-
-`EvenGuards.lean` imports the unchanged preceding guard modules and checks the
-literal formula for both `n >= 4` and every even `n >= 2`. The generated audit
-imports `EvenGuards` and runs `#print axioms` for every manifest target. Only
-`propext`, `Classical.choice`, and `Quot.sound` are accepted.
-
-The runtime, source-path, locking, process, privacy, timeout, and axiom policies
-are otherwise the same as the reviewed prior runner. Direct native Lean uses
-fixed `LEAN_NUM_THREADS=1` and explicit prebuilt import paths. Compiler logs redact
-absolute paths. Sources are compiled only from copies in the new evidence
-directory; no existing source or checkout is changed.
-
-## Reading results
-
-The authoritative local output is `verification.json` plus sanitized `logs/*.log`.
-Only `status: kernel_checked_helpers` with every module and `AxiomAudit` exiting
-zero records a successful check of the exact manifest. The status retains the
-research-helper classification because this is a scoped contribution to the
-unresolved catalogue conjunction, not the official complete-target checker.
-
-Exit `0` also serves bundle validation or environment inspection; inspect `status`
-to distinguish these modes. Exit `10` means unavailable/incompatible runtime;
-`11` source-hash mismatch; `12` compile failure; `13` rejected axioms; `14` missing
-axiom reports; `75` busy runtime; `124` timeout; `130` interruption. Invalid input
-uses `2`, and infrastructure/I/O failure uses `70`. These failures are preserved
-without being converted into a proof-success verdict.
+The authoritative output is `verification.json` together with sanitized
+`logs/*.log`. Only `status: kernel_checked_helpers`, all module exits zero,
+and all 154 complete acceptable axiom reports constitute a successful check
+of this exact bundle. This remains a scoped research result, not an official
+complete-target checker verdict.

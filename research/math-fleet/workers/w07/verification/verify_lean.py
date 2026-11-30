@@ -27,7 +27,9 @@ NAMESPACE = "OMA.Research.A086811"
 MODULES = ("ParityPairing", "PartitionAlgebra", "WeightedNormalization", "CyclotomicBridge", "DeclarationGuards",
            "FiniteInvolution", "OddWeightSlice", "OddPrimeSupply", "ExtensionGuards",
            "PrimeAvoidance", "PrimorialArithmetic", "TruncatedCyclotomicPair", "DivisorPairing",
-           "CyclotomicNumerator", "SmallIndexTwo", "EvenIntegrality", "EvenGuards")
+           "CyclotomicNumerator", "SmallIndexTwo", "EvenIntegrality", "EvenGuards",
+           "FinitePartitionExpansion", "PrimeSupportToggle", "EulerPartitionParity",
+           "SmallIndexThree", "PartitionGuards")
 IMPORTS = {
     "ParityPairing": ["Mathlib"],
     "PartitionAlgebra": ["ParityPairing"],
@@ -47,8 +49,15 @@ IMPORTS = {
     "EvenIntegrality": ["CyclotomicBridge", "CyclotomicNumerator", "PrimorialArithmetic", "SmallIndexTwo"],
     "EvenGuards": ["ExtensionGuards", "PrimeAvoidance", "PrimorialArithmetic", "TruncatedCyclotomicPair",
                    "DivisorPairing", "CyclotomicNumerator", "SmallIndexTwo", "EvenIntegrality"],
+    "FinitePartitionExpansion": ["PartitionAlgebra"],
+    "PrimeSupportToggle": ["FiniteInvolution", "OddWeightSlice", "PrimeAvoidance", "DivisorPairing"],
+    "EulerPartitionParity": ["FinitePartitionExpansion", "PrimeSupportToggle"],
+    "SmallIndexThree": ["CyclotomicBridge", "TruncatedCyclotomicPair", "PrimorialArithmetic"],
+    "PartitionGuards": ["EvenGuards", "FinitePartitionExpansion", "PrimeSupportToggle",
+                        "EulerPartitionParity", "SmallIndexThree"],
 }
-GUARD_MODULES = {"DeclarationGuards", "ExtensionGuards", "EvenGuards"}
+GUARD_MODULES = {"DeclarationGuards", "ExtensionGuards", "EvenGuards", "PartitionGuards"}
+ABBREVIATIONS = {"FinitePartitionExpansion": {"MultiplicityVector"}}
 NAMESPACE_BLOCKS = {module: ([] if module in GUARD_MODULES else [NAMESPACE]) for module in MODULES}
 NAMESPACE_BLOCKS.update({
     "TruncatedCyclotomicPair": [NAMESPACE + ".Truncated", "CoeffEqThrough"],
@@ -57,7 +66,9 @@ NAMESPACE_BLOCKS.update({
 })
 SECTION_BLOCKS = {module: [] for module in MODULES}
 SECTION_BLOCKS.update({"CyclotomicBridge": [""], "OddWeightSlice": [""],
-                       "TruncatedCyclotomicPair": ["Semiring", "CommSemiring", "Expansion", "Cyclotomic"]})
+                       "TruncatedCyclotomicPair": ["Semiring", "CommSemiring", "Expansion", "Cyclotomic"],
+                       "FinitePartitionExpansion": [""], "PrimeSupportToggle": [""],
+                       "EulerPartitionParity": [""]})
 ALLOWED_AXIOMS = {"propext", "Classical.choice", "Quot.sound"}
 EXIT = {"invalid_bundle": 2, "runtime_not_ready": 10, "source_changed": 11,
         "compile_failed": 12, "axiom_rejected": 13, "audit_incomplete": 14,
@@ -155,12 +166,15 @@ def declaration_inventory(module: str, source: str) -> list[str]:
             if match.group(1) is not None and match.group(1) != name:
                 fail("invalid_bundle", "Named scope end does not match its opening.")
             continue
-        match = re.match(r"^(?:theorem|def)\s+([A-Za-z_][A-Za-z0-9_]*)\b", line)
+        match = re.match(r"^(theorem|def|abbrev)\s+([A-Za-z_][A-Za-z0-9_]*)\b", line)
         if match:
+            kind, name = match.groups()
+            if kind == "abbrev" and name not in ABBREVIATIONS.get(module, set()):
+                fail("invalid_bundle", "An abbreviation is outside the exact module inventory allowlist.")
             prefix = ".".join(name for kind, name in scopes if kind == "namespace")
             if not prefix:
                 fail("invalid_bundle", "Audited declarations must be inside their approved namespace.")
-            names.append(prefix + "." + match.group(1))
+            names.append(prefix + "." + name)
             continue
         if re.match(r"^(?:namespace|section|noncomputable\s+section|end)\b", line):
             fail("invalid_bundle", "An unsupported namespace or section form is outside the inventory allowlist.")
@@ -452,7 +466,7 @@ def verify(args: argparse.Namespace, manifest: dict, sources: dict[str, bytes]) 
                 fail("timeout" if code == EXIT["timeout"] else "interrupted", "Helper compilation did not finish; partial diagnostics are retained.")
             if code != 0 or re.search(r"(^|\n).*:\d+:\d+: error", log):
                 fail("compile_failed", "An allowlisted helper or declaration guard did not compile; see its log.")
-        audit = "import EvenGuards\n\n" + "\n".join(
+        audit = "import PartitionGuards\n\n" + "\n".join(
             "#print axioms _root_." + target for target in manifest["targets"]) + "\n"
         (source_dir / "AxiomAudit.lean").write_text(audit, encoding="utf-8")
         report["generated_axiom_audit_sha256"] = digest(audit.encode())

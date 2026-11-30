@@ -1,0 +1,108 @@
+{
+  "claim_limits": [
+    "This proves the proposed ordinary endpoint statement only; its Lean source still requires actual compilation and axiom auditing.",
+    "No odd-index integrality theorem for all n>=5 is supplied by this module.",
+    "Nonnegativity is established here only for the fixed index 3.",
+    "No full catalogue conjunction, submission or acceptance is claimed."
+  ],
+  "exact_divisor_table": {
+    "cyclotomic_coefficient_pairs": [
+      1,
+      -1,
+      1,
+      -1,
+      0,
+      0
+    ],
+    "divisors": [
+      1,
+      2,
+      3,
+      6,
+      9,
+      18
+    ],
+    "natural_quotient_weights": [
+      18,
+      9,
+      6,
+      3,
+      2,
+      1
+    ],
+    "scaled_value": 6,
+    "weighted_numerator": 12
+  },
+  "native_verification": {
+    "API_and_tactic_compatibility_pending": true,
+    "not_in_current_114_manifest": true,
+    "performed": false
+  },
+  "proof_review": [
+    "The prime cyclotomic geometric sum gives coefficient 1 at degree 3 whenever prime q>3.",
+    "Prime expansion by 3 gives the exact formulas Phi_9=X^6+X^3+1 and Phi_18=X^6-X^3+1.",
+    "For d>1 and q not dividing d, the expansion identity and q>3 make Phi_(dq)*Phi_d equal to 1 through degree 3. Finite inverse uniqueness therefore identifies the desired coefficient from any explicitly verified reciprocal prefix.",
+    "The scaled-index prime-exclusion lemma at n=3 excludes q from 18 and all its divisors; this handles every q>3 without testing a finite list.",
+    "Each displayed product identity is an exact polynomial identity, and its nonconstant remainder starts above degree 3.",
+    "The exact catalogue-scaled index is 18. Its six natural quotient weights applied to the computed coefficient pairs sum to 12. The previously checked normalization bridge gives 2*scaledCyclotomic=12 and thus value 6."
+  ],
+  "reciprocal_prefixes": [
+    {
+      "d": 2,
+      "degree_three_coefficient": -1,
+      "prefix": "1-X+X^2-X^3",
+      "product": "1-X^4"
+    },
+    {
+      "d": 3,
+      "degree_three_coefficient": 1,
+      "prefix": "1-X+X^3",
+      "product": "1+X^4+X^5"
+    },
+    {
+      "d": 6,
+      "degree_three_coefficient": -1,
+      "prefix": "1+X-X^3",
+      "product": "1+X^4-X^5"
+    },
+    {
+      "d": 9,
+      "degree_three_coefficient": -1,
+      "prefix": "1-X^3",
+      "product": "1-X^9"
+    },
+    {
+      "d": 18,
+      "degree_three_coefficient": 1,
+      "prefix": "1+X^3",
+      "product": "1+X^9"
+    }
+  ],
+  "remote_mutations_by_this_review": false,
+  "repository_scope": "tharunekam/open-math-agents",
+  "review_type": "independent_ordinary_mathematics_and_Lean_source_review",
+  "reviewed_at": "2026-11-30T05:08:29.993078+00:00",
+  "schema_version": 1,
+  "source": {
+    "bytes": 9511,
+    "declarations": [
+      "cyclotomic_prime_coeff_three",
+      "cyclotomic_nine_int",
+      "cyclotomic_eighteen_int",
+      "cyclotomic_mul_prime_coeff_three_of_prefix",
+      "cyclotomicPair_three_table",
+      "scaledCyclotomic_three",
+      "scaledCyclotomic_three_is_int",
+      "scaledCyclotomic_three_nonneg"
+    ],
+    "path": "continuation/lean/drafts/SmallIndexThree.lean",
+    "sha256": "3c1c7103116170a6306e277faffca5d8e111870a5497aaf75c196b0adf2f5354"
+  },
+  "source_interface_review": [
+    "The explicit coeff_one and coeff_X simplifications include the fixes identified at the n=2 endpoint.",
+    "All small computational checks concern fixed divisors or polynomial identities, not an enumeration of the universally quantified prime q.",
+    "The generic prefix helper explicitly requires d>1; d=1 is treated by the prime geometric-sum coefficient instead."
+  ],
+  "universal_statement": "For every natural prime q>3, scaledCyclotomic 3 q = 6.",
+  "verdict": "pass_symbolic_index_three_endpoint_native_Lean_check_pending"
+}

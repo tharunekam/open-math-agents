@@ -1,8 +1,8 @@
 {
   "schema_version": 1,
   "worker_id": "w07",
-  "updated_at": "2026-11-30T05:06:33.724253+00:00",
-  "status": "native_even_index_candidate_under_active_compiler_repair",
+  "updated_at": "2026-11-30T05:14:04.747401+00:00",
+  "status": "all_even_integrality_kernel_checked_extending_partition_bridge",
   "active_run": {
     "run_id": "w07-persistent-4437243b-3045-445a-87da-2913911ab8f8",
     "worker_generation": 4,
@@ -56,20 +56,22 @@
       "new_catalog_closures": 0
     },
     "kernel_checked_helpers": {
-      "run_id": 46355178180,
-      "head_sha": "73d94c27c5b29b2a1b3be86110e3b24dc54e4656",
+      "run_id": 46357410448,
+      "head_sha": "e4a884b2acd629840d40532801c87c9a497bd891",
       "conclusion": "success",
       "status": "kernel_checked_helpers",
-      "declaration_count": 52,
-      "compiler_checks": 10,
+      "declaration_count": 114,
+      "source_count": 17,
+      "compiler_checks": 18,
       "full_axiom_audit_completed": true,
       "unexpected_axioms": [],
-      "evidence": "research/math-fleet/workers/w07/runs/20261130T035513Z/ci/46355178180",
-      "independent_review": "research/math-fleet/workers/w07/runs/20261130T035513Z/review/ci-52-success-review.json"
+      "manifest_sha256": "24379472803db0b6fb1e3318a855fa241b1912128c87e6c294ef58da44f59635",
+      "evidence": "research/math-fleet/workers/w07/runs/20261130T035513Z/ci/46357410448",
+      "independent_review": "research/math-fleet/workers/w07/runs/20261130T035513Z/review/ci-114-success-review.json"
     },
-    "kernel_checked_scope": "The exact 52-declaration helper bundle passed. Complete even-index integrality is assembled in a separate 114-declaration candidate; the parent catalogue conjunction remains unresolved."
+    "kernel_checked_scope": "The literal A086811 integrality formula is kernel checked for every even n>=2 and every prime q>n. The n=2 value is exactly3. General odd-index integrality and general nonnegativity remain outside that verified result."
   },
-  "next_action": "Re-run the exact repaired 114-declaration candidate through native Lean, literal all-even formula guards and complete axiom audit; preserve every failure and make only compiler-directed repairs. Continue the separate raw-support prime toggle and finite partition coefficient expansion.",
+  "next_action": "Compile and repair the 154-declaration partition bundle, including exact n=3 value6 and unconditional finite Euler-model parity. Complete and separately verify the normalized cyclotomic-to-finite-Euler identity to discharge the explicit remaining hypothesis for n>=5. General nonnegativity remains unresolved.",
   "candidate": {
     "id": "oeis-a086811",
     "shard": 6,
@@ -106,10 +108,10 @@
     "run_path": "research/math-fleet/workers/w07/runs/20261130T035513Z",
     "previous_research_head": "24dfbc2c6ccd0b981e1ac29f03575915a5fe4991",
     "verification_bundle": "research/math-fleet/workers/w07/verification",
-    "manifest_sha256": "24379472803db0b6fb1e3318a855fa241b1912128c87e6c294ef58da44f59635",
-    "declaration_count": 114,
+    "manifest_sha256": "30696cb2fcd1a078bc1952704377fe3379d578f5473063c619f424e7470e73f9",
+    "declaration_count": 154,
     "ci_workflow": ".github/workflows/w07-research-lean.yml",
-    "ci_status": "small_index_two_coefficient_simplification_repair_awaiting_native_run",
+    "ci_status": "partition154_candidate_awaiting_exact_head_native_run",
     "kernel_checked": false,
     "device_request": "research/math-fleet/workers/w07/runs/20261130T035513Z/DEVICE_REQUEST.json",
     "device_run_observed": false,
@@ -119,32 +121,20 @@
     "new_catalog_closures": 0,
     "new_submissions": 0,
     "repository_scope": "All project reads and writes only in tharunekam/open-math-agents; pinned public Lean library dependencies are standard compilation inputs.",
-    "publication_review": "research/math-fleet/workers/w07/runs/20261130T035513Z/review/even-114-bundle-review.json",
+    "publication_review": "research/math-fleet/workers/w07/runs/20261130T035513Z/review/partition-154-bundle-review.json",
     "last_observed_ci": {
-      "run_id": 46356759471,
-      "head_sha": "1c1eb693d58b0d7c5a650ba638089fcf549235f4",
-      "conclusion": "failure",
-      "status": "compile_failed",
-      "successful_modules": [
-        "ParityPairing",
-        "PartitionAlgebra",
-        "WeightedNormalization",
-        "CyclotomicBridge",
-        "DeclarationGuards",
-        "FiniteInvolution",
-        "OddWeightSlice",
-        "OddPrimeSupply",
-        "ExtensionGuards",
-        "PrimeAvoidance",
-        "PrimorialArithmetic",
-        "TruncatedCyclotomicPair",
-        "DivisorPairing",
-        "CyclotomicNumerator"
-      ],
-      "failed_module": "SmallIndexTwo",
-      "reason": "The endpoint proof left coefficients of 1 and X at degree 2 unreduced; explicitly added the corresponding coefficient rules to five existing simp/simpa calls, with unchanged theorem statements.",
-      "full_axiom_audit_completed": false,
-      "evidence": "research/math-fleet/workers/w07/runs/20261130T035513Z/ci/46356759471"
+      "run_id": 46357410448,
+      "head_sha": "e4a884b2acd629840d40532801c87c9a497bd891",
+      "conclusion": "success",
+      "status": "kernel_checked_helpers",
+      "declaration_count": 114,
+      "source_count": 17,
+      "compiler_checks": 18,
+      "full_axiom_audit_completed": true,
+      "unexpected_axioms": [],
+      "manifest_sha256": "24379472803db0b6fb1e3318a855fa241b1912128c87e6c294ef58da44f59635",
+      "evidence": "research/math-fleet/workers/w07/runs/20261130T035513Z/ci/46357410448",
+      "independent_review": "research/math-fleet/workers/w07/runs/20261130T035513Z/review/ci-114-success-review.json"
     },
     "repair_review": "research/math-fleet/workers/w07/runs/20261130T035513Z/review/small-index-two-repair-review.json",
     "device_status": "research/math-fleet/workers/w07/runs/20261130T035513Z/DEVICE_STATUS.json",
@@ -261,19 +251,35 @@
         "reason": "The endpoint proof left coefficients of 1 and X at degree 2 unreduced; explicitly added the corresponding coefficient rules to five existing simp/simpa calls, with unchanged theorem statements.",
         "full_axiom_audit_completed": false,
         "evidence": "research/math-fleet/workers/w07/runs/20261130T035513Z/ci/46356759471"
+      },
+      {
+        "run_id": 46357410448,
+        "head_sha": "e4a884b2acd629840d40532801c87c9a497bd891",
+        "conclusion": "success",
+        "status": "kernel_checked_helpers",
+        "declaration_count": 114,
+        "source_count": 17,
+        "compiler_checks": 18,
+        "full_axiom_audit_completed": true,
+        "unexpected_axioms": [],
+        "manifest_sha256": "24379472803db0b6fb1e3318a855fa241b1912128c87e6c294ef58da44f59635",
+        "evidence": "research/math-fleet/workers/w07/runs/20261130T035513Z/ci/46357410448",
+        "independent_review": "research/math-fleet/workers/w07/runs/20261130T035513Z/review/ci-114-success-review.json"
       }
     ],
     "verified_baseline": {
-      "run_id": 46355178180,
-      "head_sha": "73d94c27c5b29b2a1b3be86110e3b24dc54e4656",
+      "run_id": 46357410448,
+      "head_sha": "e4a884b2acd629840d40532801c87c9a497bd891",
       "conclusion": "success",
       "status": "kernel_checked_helpers",
-      "declaration_count": 52,
-      "compiler_checks": 10,
+      "declaration_count": 114,
+      "source_count": 17,
+      "compiler_checks": 18,
       "full_axiom_audit_completed": true,
       "unexpected_axioms": [],
-      "evidence": "research/math-fleet/workers/w07/runs/20261130T035513Z/ci/46355178180",
-      "independent_review": "research/math-fleet/workers/w07/runs/20261130T035513Z/review/ci-52-success-review.json"
+      "manifest_sha256": "24379472803db0b6fb1e3318a855fa241b1912128c87e6c294ef58da44f59635",
+      "evidence": "research/math-fleet/workers/w07/runs/20261130T035513Z/ci/46357410448",
+      "independent_review": "research/math-fleet/workers/w07/runs/20261130T035513Z/review/ci-114-success-review.json"
     },
     "current_bundle_kernel_checked": false,
     "nonnegativity_reductions": {
@@ -292,14 +298,32 @@
       }
     },
     "same_repository_reuse_review": "research/math-fleet/workers/w07/runs/20261130T035513Z/review/w10-numerator-native-review.json",
-    "source_count": 17,
+    "source_count": 22,
     "even_integrality_checkpoint": "research/math-fleet/workers/w07/runs/20261130T035513Z/EVEN_CHECKPOINT.md",
     "even_integrality": {
       "intended_scope": "Every even n>=2 and every prime q>n, for the literal catalogue formula; exact n=2 value 3.",
-      "native_checked": false,
+      "native_checked": true,
       "source": "research/math-fleet/workers/w07/verification/EvenIntegrality.lean",
       "guard": "research/math-fleet/workers/w07/verification/EvenGuards.lean",
       "odd_index_integrality_native_checked": false,
+      "general_nonnegativity_proved": false,
+      "verified_commit": "e4a884b2acd629840d40532801c87c9a497bd891",
+      "manifest_sha256": "24379472803db0b6fb1e3318a855fa241b1912128c87e6c294ef58da44f59635",
+      "run_id": 46357410448,
+      "complete_axiom_audit": true,
+      "literal_target_guards_passed": true
+    },
+    "partition_extension": {
+      "checkpoint": "research/math-fleet/workers/w07/runs/20261130T035513Z/PARTITION_CHECKPOINT.md",
+      "native_checked": false,
+      "declarations": 154,
+      "new_scope": [
+        "Exact finite polynomial coefficient expansion over bounded multiplicity vectors.",
+        "Actual odd-weight divisor involution for an odd prime avoiding the original support.",
+        "Unconditional finite Euler-model parity for every n>=5.",
+        "Literal n=3 value6 for every prime q>3."
+      ],
+      "remaining_integrality_obligation": "Prove the actual cyclotomic coefficient pair equals the finite Euler model; this hypothesis remains explicit in the current theorem and guard.",
       "general_nonnegativity_proved": false
     }
   }
