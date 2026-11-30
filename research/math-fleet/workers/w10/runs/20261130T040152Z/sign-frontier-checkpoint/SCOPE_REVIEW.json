@@ -1,0 +1,332 @@
+{
+  "schema_version": 1,
+  "review_status": "pass_scoped_publication_review",
+  "reviewed_at_utc": "2026-11-30T06:31:22Z",
+  "repository": "tharunekam/open-math-agents",
+  "destination_branch": "research/math-fleet/w10",
+  "intended_parent_commit": "5a3cc8cda0e20156416a12fe9af58b5c9c5ecc02",
+  "frozen_payload_sha256": "d852a088d7a25ed3cdb2c37df0982785b8bf7eb785b95a9484b8a26f0f5c0cd5",
+  "frozen_payload_files": 34,
+  "frozen_content_bytes": 760783,
+  "blocking_findings": [],
+  "destination_scope": {
+    "allowed_run_prefix": "research/math-fleet/workers/w10/runs/20261130T040152Z/",
+    "allowed_state_path": "research/math-fleet/workers/w10/STATE.json",
+    "all_destinations_allowed": true,
+    "control_mutations": false,
+    "owner_source_mutations": false,
+    "workflow_mutations": false,
+    "verifier_request_mutations": false
+  },
+  "state_delta": {
+    "previous_commit": "5a3cc8cda0e20156416a12fe9af58b5c9c5ecc02",
+    "previous_git_blob": "3c68e0563e47a59292bc9766565e2b07c7c118a8",
+    "changed_json_paths": [
+      "/evidence/checked_all_index_publication",
+      "/evidence/finite_modulus_fourier_obstruction",
+      "/evidence/fixed_modulus_localization",
+      "/evidence/positive_finite_modulus_family",
+      "/next_action",
+      "/status",
+      "/updated_at"
+    ],
+    "all_other_values_unchanged": true,
+    "lease_and_ownership_fields_unchanged": true,
+    "historical_state_fields_not_reclassified_as_new_actions": true
+  },
+  "disclosure_review": {
+    "all_new_content_and_precise_state_delta_scanned": true,
+    "private_path_or_conversation_identifier_matches": 0,
+    "signed_download_locator_matches": 0,
+    "credential_shape_matches": 0,
+    "url_hosts_in_new_content": [
+      "github.com"
+    ],
+    "github_repositories_in_new_content": [
+      "tharunekam/open-math-agents"
+    ],
+    "proprietary_or_unrelated_project_material_identified": false,
+    "code_dependencies": "Standard Python libraries and the published local mathematical helper modules; no network/process/repository mutation imports identified.",
+    "limitation": "Bounded inspection of this concrete outgoing payload and its stated source lineage, not an exhaustive repository-history audit or universal secrecy guarantee."
+  },
+  "frozen_manifest_checks": [
+    {
+      "manifest": "research/math-fleet/workers/w10/runs/20261130T040152Z/finite-modulus-obstruction/independent_review/ARTIFACTS.json",
+      "sha256": "72fe421a8acb26c46fac011cf9074e59dc95db43d58edad71db176f8f8001afc",
+      "listed_files": 6,
+      "listed_content_bytes": 264315,
+      "matched": true
+    },
+    {
+      "manifest": "research/math-fleet/workers/w10/runs/20261130T040152Z/finite-modulus-obstruction/ARTIFACTS.json",
+      "sha256": "469bd2d94330150385b583aa0a881ef7910dc7a0d349a6de5cb262fc103fdb80",
+      "listed_files": 16,
+      "listed_content_bytes": 577800,
+      "matched": true
+    },
+    {
+      "manifest": "research/math-fleet/workers/w10/runs/20261130T040152Z/prime-power-sign-reduction/PUBLICATION_FILES.json",
+      "sha256": "4507c3c4426dee0dd21612a31f275641d5168eaeb38944e08d2336011760e697",
+      "listed_files": 7,
+      "listed_content_bytes": 64410,
+      "matched": true
+    },
+    {
+      "manifest": "research/math-fleet/workers/w10/runs/20261130T040152Z/finite-modulus-localization/ARTIFACTS.json",
+      "sha256": "c2e1a9ce5ae99a234ced06554a8ef39be26f7e1fac6c0670c0f2671673bc02f1",
+      "listed_files": 3,
+      "listed_content_bytes": 44642,
+      "matched": true
+    }
+  ],
+  "reproduction_bindings": {
+    "root_author_source_and_output_hashes_match": true,
+    "root_independent_source_and_output_hashes_match": true,
+    "recorded_root_outputs_byte_identical": true,
+    "certificate_factor_tables_have_1023_entries": true,
+    "independent_author_containment_record_covers_all_1023": true,
+    "saved_rational_enclosures_agree": true,
+    "prime_remainder_reproduction_records": 15,
+    "prime_remainder_records_match_saved_payload_hashes": true,
+    "bounded_result_source_hash_matches": true,
+    "scope_reviewer_reran_mathematical_algorithms": false
+  },
+  "finite_modulus_claim": {
+    "modulus": 100280245065,
+    "primitive_root_numerator": 37327641992,
+    "degree_interval_inclusive": [
+      100280245067,
+      200560490129
+    ],
+    "coefficient_strict_upper_bound": "-29/4",
+    "negative_degree_is_existential": true,
+    "specific_negative_degree_computed": false,
+    "negative_catalogue_term_claimed": false,
+    "ordinary_proof_and_exact_certificate": true,
+    "lean_kernel_check_claimed": false,
+    "earlier_numeric_certificate_consequence_is_weaker_but_consistent_with_sharper_complete_proof": true
+  },
+  "positive_family_claim": {
+    "hypotheses": [
+      "M >= 1",
+      "M has at most two distinct prime factors",
+      "n >= 2"
+    ],
+    "conclusion": "[x^n] S_M > 0",
+    "all_prime_power_exponents_covered": true,
+    "catalogue_indices_directly_covered": [
+      2,
+      3,
+      4
+    ],
+    "claim_covers_catalogue_n_ge_5": false,
+    "proof_kind": "Ordinary mathematics, supported by the saved independent reviews; not a Lean result.",
+    "fifteen_fixed_pair_extensions_use_complete_tail_period_argument": true,
+    "universal_remainder_nonnegativity_claimed": false,
+    "negative_remainder_pair_or_degree_identified": false
+  },
+  "bounded_localization_claim": {
+    "modulus": 100280245065,
+    "degree_range": [
+      2,
+      2048
+    ],
+    "coefficient_array_entries_including_zero_and_one": 2049,
+    "negative_degrees_in_tested_interval": [],
+    "minimum_degree": 211,
+    "minimum_coefficient": "5465047631/28651498590",
+    "independent_recomputation_claimed": false,
+    "beyond_bound_positivity_claimed": false,
+    "later_negative_degree_identified": false,
+    "ordinary_exact_computation_not_lean": true
+  },
+  "global_claim_boundaries": {
+    "prior_native_integrality_evidence_unchanged": true,
+    "prior_198_counts_not_added_as_new_problems": true,
+    "general_catalogue_nonnegativity_proved": false,
+    "complete_catalogue_acceptance_claimed": false,
+    "novelty_or_priority_claimed": false,
+    "floating_point_discovery_distinguished_from_exact_verification": true
+  },
+  "prior_publication_receipt": {
+    "commit": "5a3cc8cda0e20156416a12fe9af58b5c9c5ecc02",
+    "reported_file_count": 83,
+    "receipt_verified_true": true,
+    "receipt_reviewed_payload_sha256": "aec4477b93108214f9ec474af8c80ec3fee2a76cd3a76b2ec6e16f0c0dce0d86",
+    "matches_preceding_scope_review_boundary": true,
+    "entire_prior_publication_not_refetched_in_this_audit": true
+  },
+  "files": [
+    {
+      "path": "research/math-fleet/workers/w10/STATE.json",
+      "bytes": 31778,
+      "sha256": "291def261c916592193f3e800f3500d4890aa2a1cf43fd87ab11ba0c6c01fade"
+    },
+    {
+      "path": "research/math-fleet/workers/w10/runs/20261130T040152Z/all-index-checkpoint/PUBLICATION_READBACK.json",
+      "bytes": 22827,
+      "sha256": "669bcae15fd4802bcb7eee9f1a856699c71032e51df849d267c41afaeeda0ef6"
+    },
+    {
+      "path": "research/math-fleet/workers/w10/runs/20261130T040152Z/finite-modulus-localization/ARTIFACTS.json",
+      "bytes": 1128,
+      "sha256": "c2e1a9ce5ae99a234ced06554a8ef39be26f7e1fac6c0670c0f2671673bc02f1"
+    },
+    {
+      "path": "research/math-fleet/workers/w10/runs/20261130T040152Z/finite-modulus-localization/BOUNDED_REPORT.md",
+      "bytes": 3684,
+      "sha256": "11eb235f0ebe2d878db78591c86952d9be7692757c02a021c19aaeef5d90911f"
+    },
+    {
+      "path": "research/math-fleet/workers/w10/runs/20261130T040152Z/finite-modulus-localization/BOUNDED_RESULT.json",
+      "bytes": 36903,
+      "sha256": "04e60e7e984210d6bbee30e1055687b4e571dcea827590879ae5c3df15e4a79f"
+    },
+    {
+      "path": "research/math-fleet/workers/w10/runs/20261130T040152Z/finite-modulus-localization/compute_fixed_modulus.py",
+      "bytes": 4055,
+      "sha256": "816ce275031b8500997d15053080b58417b2d983cb9b515dc1a2cca21c0db371"
+    },
+    {
+      "path": "research/math-fleet/workers/w10/runs/20261130T040152Z/finite-modulus-obstruction/ARTIFACTS.json",
+      "bytes": 5462,
+      "sha256": "469bd2d94330150385b583aa0a881ef7910dc7a0d349a6de5cb262fc103fdb80"
+    },
+    {
+      "path": "research/math-fleet/workers/w10/runs/20261130T040152Z/finite-modulus-obstruction/CERTIFICATE_RUN.txt",
+      "bytes": 1986,
+      "sha256": "3ef2f8609adb962a2a0c8bd8654ae82f9c86866fc2df5f475afc81173ec62bb9"
+    },
+    {
+      "path": "research/math-fleet/workers/w10/runs/20261130T040152Z/finite-modulus-obstruction/FINITE_MODULUS_OBSTRUCTION.md",
+      "bytes": 10406,
+      "sha256": "823dab4f2e44722781ef8f848c9752dd032f226dac8da67149548214edb30521"
+    },
+    {
+      "path": "research/math-fleet/workers/w10/runs/20261130T040152Z/finite-modulus-obstruction/FOURIER_CERTIFICATE.json",
+      "bytes": 283810,
+      "sha256": "cdc5c5158d3dd4b373858c477e44e1efc28853ad6b7899a30ae0fb1835c6ce29"
+    },
+    {
+      "path": "research/math-fleet/workers/w10/runs/20261130T040152Z/finite-modulus-obstruction/PERIODIC_105.json",
+      "bytes": 964,
+      "sha256": "1fa4a4280fd595634928b72ad179113597a2f4d56a6f0d92ccc5cb92d3c11824"
+    },
+    {
+      "path": "research/math-fleet/workers/w10/runs/20261130T040152Z/finite-modulus-obstruction/PERIODIC_1155.json",
+      "bytes": 987,
+      "sha256": "e48eb6dd5aa691a13dfde4b126361dafe162f34f70486e215708a4540f282073"
+    },
+    {
+      "path": "research/math-fleet/workers/w10/runs/20261130T040152Z/finite-modulus-obstruction/PERIODIC_15015.json",
+      "bytes": 1013,
+      "sha256": "b43c60b57a73ce333dabe7e531a646b0bacb4262fa203a6d6d3329303c70165c"
+    },
+    {
+      "path": "research/math-fleet/workers/w10/runs/20261130T040152Z/finite-modulus-obstruction/UNWEIGHTED_105.json",
+      "bytes": 988,
+      "sha256": "8a23536b539133bd0d9f3d45939b3eeabb0cd20558e137408503f0be7565c0ad"
+    },
+    {
+      "path": "research/math-fleet/workers/w10/runs/20261130T040152Z/finite-modulus-obstruction/certify_fourier_obstruction.py",
+      "bytes": 6885,
+      "sha256": "3f7bda53dcc30b38baff589f01e0efbb5138e25df848cbf70e3ec6c1b83b3f27"
+    },
+    {
+      "path": "research/math-fleet/workers/w10/runs/20261130T040152Z/finite-modulus-obstruction/independent_review/ARTIFACTS.json",
+      "bytes": 1287,
+      "sha256": "72fe421a8acb26c46fac011cf9074e59dc95db43d58edad71db176f8f8001afc"
+    },
+    {
+      "path": "research/math-fleet/workers/w10/runs/20261130T040152Z/finite-modulus-obstruction/independent_review/AUTHOR_CERTIFICATE_CHECK.json",
+      "bytes": 13543,
+      "sha256": "5f6c4637ba2d95fd30bbf2104a4fdd7cc79f4bd71ba92e8558270f995e685772"
+    },
+    {
+      "path": "research/math-fleet/workers/w10/runs/20261130T040152Z/finite-modulus-obstruction/independent_review/INDEPENDENT_CERTIFICATE.json",
+      "bytes": 226224,
+      "sha256": "f7f8f40428a254626de3e543b9bae6d284829c3e0e556b745cba4415c90241b4"
+    },
+    {
+      "path": "research/math-fleet/workers/w10/runs/20261130T040152Z/finite-modulus-obstruction/independent_review/INDEPENDENT_REVIEW.md",
+      "bytes": 8872,
+      "sha256": "02df53efd8a42fdcd95c1a197b3a6c370f36eea46650894453114a5278152d45"
+    },
+    {
+      "path": "research/math-fleet/workers/w10/runs/20261130T040152Z/finite-modulus-obstruction/independent_review/REVIEW.json",
+      "bytes": 2021,
+      "sha256": "5d3548737daae48bd136e5cef2bcdc7b84e614093f24a26e867833e2dbbb0486"
+    },
+    {
+      "path": "research/math-fleet/workers/w10/runs/20261130T040152Z/finite-modulus-obstruction/independent_review/check_author_certificate.py",
+      "bytes": 5864,
+      "sha256": "d1b77fa2e300b392b95384ffaaa8a7273f2da693866e404bfa3d002ad0aee3d2"
+    },
+    {
+      "path": "research/math-fleet/workers/w10/runs/20261130T040152Z/finite-modulus-obstruction/independent_review/verify_obstruction.py",
+      "bytes": 7791,
+      "sha256": "d6a7d6581d493c6b56fbae600694b13c9109f5e99b074e81217a11498641eca9"
+    },
+    {
+      "path": "research/math-fleet/workers/w10/runs/20261130T040152Z/finite-modulus-obstruction/probe_periodic_numerator.py",
+      "bytes": 5159,
+      "sha256": "ce8ab0e0aa0802c885fe42640b7614b03cc86f85ca7436c102a9eb73468ac61a"
+    },
+    {
+      "path": "research/math-fleet/workers/w10/runs/20261130T040152Z/prime-power-sign-reduction/CERTIFICATE_REPRODUCTION.json",
+      "bytes": 6267,
+      "sha256": "11783e6c1021792d56cac6ffc0c4875aba87921366d80442f4ed3455a38f1e40"
+    },
+    {
+      "path": "research/math-fleet/workers/w10/runs/20261130T040152Z/prime-power-sign-reduction/PRIME_POWER_REDUCTION.md",
+      "bytes": 15375,
+      "sha256": "5b6a775bf6066e4ea630b6dcd37e090e8aaca1b8346f61fd6b69158b0f701c50"
+    },
+    {
+      "path": "research/math-fleet/workers/w10/runs/20261130T040152Z/prime-power-sign-reduction/PUBLICATION_FILES.json",
+      "bytes": 1211,
+      "sha256": "4507c3c4426dee0dd21612a31f275641d5168eaeb38944e08d2336011760e697"
+    },
+    {
+      "path": "research/math-fleet/workers/w10/runs/20261130T040152Z/prime-power-sign-reduction/RESULTS.json",
+      "bytes": 6367,
+      "sha256": "bc4786cdd9232008f281cc2efe4eb75de6a4a23d264b43e6988c4782d47ba1b4"
+    },
+    {
+      "path": "research/math-fleet/workers/w10/runs/20261130T040152Z/prime-power-sign-reduction/exact_prime_power_check.py",
+      "bytes": 3102,
+      "sha256": "6e6d79e399ad120726544326e313181bbbd583f0de07007b6f240abeab0851e3"
+    },
+    {
+      "path": "research/math-fleet/workers/w10/runs/20261130T040152Z/prime-power-sign-reduction/odd_obstruction_checks.json",
+      "bytes": 7467,
+      "sha256": "9d9bb67469b05b54414be32049a32b0c19cf801d7fad909a1f6a019d28c602d4"
+    },
+    {
+      "path": "research/math-fleet/workers/w10/runs/20261130T040152Z/prime-power-sign-reduction/structured_remainder_checks.json",
+      "bytes": 23510,
+      "sha256": "38f4852b8285167ef1c939da01549b2bc8d9f4eaf8e16f94604ba7569546eaac"
+    },
+    {
+      "path": "research/math-fleet/workers/w10/runs/20261130T040152Z/prime-power-sign-reduction/verify_saved_certificates.py",
+      "bytes": 2322,
+      "sha256": "ce3e672b94186fa0419b2e1ee383b97662f44a516baf3a500bda6b6b9c3f73c5"
+    },
+    {
+      "path": "research/math-fleet/workers/w10/runs/20261130T040152Z/sign-frontier-checkpoint/CHECKPOINT.md",
+      "bytes": 5613,
+      "sha256": "de3a41367905b12e8d0d7829ee6062045869fd97bfbf8d1d835e99a0254bf8c1"
+    },
+    {
+      "path": "research/math-fleet/workers/w10/runs/20261130T040152Z/sign-frontier-checkpoint/REPRODUCTION.json",
+      "bytes": 1011,
+      "sha256": "5293f1abc6bf797b095072acaef2d22708ab94eebb5ab66a8f5ea133b6a3340e"
+    },
+    {
+      "path": "research/math-fleet/workers/w10/runs/20261130T040152Z/sign-frontier-checkpoint/ROOT_MATHEMATICAL_REVIEW.md",
+      "bytes": 4901,
+      "sha256": "438b7a8f0e498b5860d135bf51acf44b6a71b4b3f3fa24525d4a9a170ec33d14"
+    }
+  ],
+  "review_operations": "Read-only payload, source, mathematical-boundary, and evidence-linkage inspection; one exact previous-state read from the selected repository. No mathematical computation rerun, GitHub or CONTROL mutation, source repair, native proof run, or frozen-payload modification."
+}

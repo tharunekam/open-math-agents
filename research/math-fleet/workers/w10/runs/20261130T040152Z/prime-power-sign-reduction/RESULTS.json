@@ -1,0 +1,240 @@
+{
+  "schema_version": 1,
+  "status": "ordinary_mathematical_proofs_and_exact_finite_certificates",
+  "kernel_checked": false,
+  "definitions": {
+    "C_d": "product_{j divides d} (1-x^j)^(mu(d/j)); C_1=1-x",
+    "S_M": "sum_{d divides M} (C_d+C_d^(-1))/(2*d)",
+    "B_p_N": "S_(p*N)(x)-S_N(x^p)/p",
+    "s_M_n": "[x^n] S_M(x)"
+  },
+  "proved_results": [
+    {
+      "name": "exact_prime_power_recurrence",
+      "hypotheses": [
+        "p is prime",
+        "N>=1",
+        "p does not divide N",
+        "a>=1"
+      ],
+      "identity": "S_(p^a*N)(x)=S_(p*N)(x)+(S_(p^(a-1)*N)(x^p)-S_N(x^p))/p",
+      "constant_correction": 0
+    },
+    {
+      "name": "iterated_remainder_decomposition",
+      "identity": "S_(p^a*N)(x)=sum_(i=0)^(a-1) p^(-i)*B_p_N(x^(p^i))+p^(-a)*S_N(x^(p^a))"
+    },
+    {
+      "name": "coefficient_stabilization",
+      "hypotheses": [
+        "n>=1",
+        "a>v_p(n)",
+        "p does not divide N"
+      ],
+      "result": "[x^n]S_(p^a*N) is independent of further increases of a"
+    },
+    {
+      "name": "prime_power_uniform_bounds",
+      "hypotheses": [
+        "p is prime",
+        "a>=0",
+        "n>=2"
+      ],
+      "lower_bound": "(p-1)/(2*p)",
+      "upper_bound": "p/(2*(p-1))"
+    },
+    {
+      "name": "one_distinct_odd_prime_family",
+      "hypotheses": [
+        "q is an odd prime",
+        "a>=0",
+        "b>=0",
+        "n>=2"
+      ],
+      "result": "[x^n]S_(2^a*q^b)>0"
+    },
+    {
+      "name": "two_distinct_odd_primes_bound",
+      "hypotheses": [
+        "p<q are distinct odd primes",
+        "a>=1",
+        "b>=1",
+        "n>=2"
+      ],
+      "lower_bound": "1/2-1/(2*p)-1/(2*q)-1/((p-1)*(q-1))",
+      "universal_lower_bound": "13/120"
+    },
+    {
+      "name": "at_most_two_distinct_prime_factors",
+      "hypotheses": [
+        "M>=1",
+        "M has at most two distinct prime factors",
+        "n>=2"
+      ],
+      "result": "[x^n]S_M>0"
+    },
+    {
+      "name": "universal_B_nonnegativity_is_false",
+      "dependency": "independently reviewed finite-modulus Fourier obstruction",
+      "result": "At least one listed prefix pair has a negative B coefficient at some degree strictly between its M=p*N and 2*M",
+      "negative_pair_identified": false,
+      "negative_degree_identified": false
+    }
+  ],
+  "existential_prefix_pairs": [
+    {
+      "p": 5,
+      "N": 3,
+      "M": 15,
+      "possible_negative_degree_strictly_between": [
+        15,
+        30
+      ]
+    },
+    {
+      "p": 7,
+      "N": 15,
+      "M": 105,
+      "possible_negative_degree_strictly_between": [
+        105,
+        210
+      ]
+    },
+    {
+      "p": 11,
+      "N": 105,
+      "M": 1155,
+      "possible_negative_degree_strictly_between": [
+        1155,
+        2310
+      ]
+    },
+    {
+      "p": 13,
+      "N": 1155,
+      "M": 15015,
+      "possible_negative_degree_strictly_between": [
+        15015,
+        30030
+      ]
+    },
+    {
+      "p": 17,
+      "N": 15015,
+      "M": 255255,
+      "possible_negative_degree_strictly_between": [
+        255255,
+        510510
+      ]
+    },
+    {
+      "p": 19,
+      "N": 255255,
+      "M": 4849845,
+      "possible_negative_degree_strictly_between": [
+        4849845,
+        9699690
+      ]
+    },
+    {
+      "p": 23,
+      "N": 4849845,
+      "M": 111546435,
+      "possible_negative_degree_strictly_between": [
+        111546435,
+        223092870
+      ]
+    },
+    {
+      "p": 29,
+      "N": 111546435,
+      "M": 3234846615,
+      "possible_negative_degree_strictly_between": [
+        3234846615,
+        6469693230
+      ]
+    },
+    {
+      "p": 31,
+      "N": 3234846615,
+      "M": 100280245065,
+      "possible_negative_degree_strictly_between": [
+        100280245065,
+        200560490130
+      ]
+    }
+  ],
+  "finite_certificate_verification": {
+    "file": "CERTIFICATE_REPRODUCTION.json",
+    "bytes": 6267,
+    "sha256": "11783e6c1021792d56cac6ffc0c4875aba87921366d80442f4ed3455a38f1e40"
+  },
+  "finite_certificate_pairs": 15,
+  "additional_moduli_searched": 0,
+  "external_obstruction": {
+    "M": 100280245065,
+    "primitive_root_exponent": 37327641992,
+    "coefficient_degree_interval_inclusive": [
+      100280245067,
+      200560490129
+    ],
+    "coefficient_strict_upper_bound": "-29/4",
+    "specified_negative_coefficient_degree": null,
+    "review_status": "independently_checked_ordinary_proof_and_exact_arithmetic",
+    "source_bindings": [
+      {
+        "file": "FINITE_MODULUS_OBSTRUCTION.md",
+        "bytes": 10406,
+        "sha256": "823dab4f2e44722781ef8f848c9752dd032f226dac8da67149548214edb30521"
+      },
+      {
+        "file": "certify_fourier_obstruction.py",
+        "bytes": 6885,
+        "sha256": "3f7bda53dcc30b38baff589f01e0efbb5138e25df848cbf70e3ec6c1b83b3f27"
+      },
+      {
+        "file": "FOURIER_CERTIFICATE.json",
+        "bytes": 283810,
+        "sha256": "cdc5c5158d3dd4b373858c477e44e1efc28853ad6b7899a30ae0fb1835c6ce29"
+      },
+      {
+        "file": "INDEPENDENT_REVIEW.md",
+        "bytes": 8872,
+        "sha256": "02df53efd8a42fdcd95c1a197b3a6c370f36eea46650894453114a5278152d45"
+      },
+      {
+        "file": "ARTIFACTS.json",
+        "bytes": 1287,
+        "sha256": "72fe421a8acb26c46fac011cf9074e59dc95db43d58edad71db176f8f8001afc"
+      }
+    ]
+  },
+  "catalogue_connection": {
+    "M_n": "n*primorial(n)",
+    "value": "M_n*[x^n]S_(M_n)",
+    "hypotheses": [
+      "n>=2",
+      "auxiliary r is prime",
+      "n<r"
+    ],
+    "checked_integration_repository": "tharunekam/open-math-agents",
+    "checked_integration_commit": "154cc07acfd97da6c42f3e215ccd9e7ce88f49b7",
+    "checked_integration_run": 46362039687,
+    "family_directly_covers_catalogue_indices": [
+      2,
+      3,
+      4
+    ],
+    "general_catalogue_nonnegativity_proved": false,
+    "catalogue_counterexample_found": false,
+    "all_index_integrality_result_unchanged": true
+  },
+  "boundaries": [
+    "No particular negative B pair or degree is identified.",
+    "No particular negative S_M degree is identified by the referenced Fourier proof.",
+    "The arbitrary-modulus obstruction does not specialize to M_n=n*primorial(n).",
+    "The positive family does not cover the prescribed modulus for n>=5.",
+    "No novelty, catalogue acceptance, or Lean kernel-check claim is made for this packet.",
+    "No repository, fleet-control, owner-source, or frozen-review mutation was performed."
+  ]
+}

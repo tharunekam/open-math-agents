@@ -1,8 +1,8 @@
 {
   "schema_version": 1,
   "worker_id": "w10",
-  "updated_at": "2026-11-30T05:58:06Z",
-  "status": "all_index_integrality_verified_nonnegativity_research_active",
+  "updated_at": "2026-11-30T06:25:20Z",
+  "status": "all_index_integrality_verified_sign_frontier_reviewed",
   "active_run": {
     "run_id": "w10-kernel-helper-20261130T035618Z-root",
     "worker_generation": 4,
@@ -492,9 +492,54 @@
       "transfer_path": "research/math-fleet/workers/w10/runs/20261130T040152Z/cross-order-research/TWO_ADIC_TRANSFER.md",
       "degree14_complete_all_even_block": "-25/9216",
       "scope": "Exact ordinary identities and independently checked block obstruction; no full-average sign result or Lean check."
+    },
+    "checked_all_index_publication": {
+      "commit": "5a3cc8cda0e20156416a12fe9af58b5c9c5ecc02",
+      "files": 83,
+      "content_bytes": 531656,
+      "exact_content_and_git_blob_readback": true,
+      "scope": "w10 research and evidence paths only; full all-index native evidence and independent reviews."
+    },
+    "finite_modulus_fourier_obstruction": {
+      "modulus": 100280245065,
+      "primitive_root_numerator": 37327641992,
+      "exists_negative_degree": {
+        "lower": 100280245067,
+        "upper": 200560490129
+      },
+      "coefficient_strict_upper_bound": "-29/4",
+      "specific_degree_computed": false,
+      "primary_certificate_sha256": "cdc5c5158d3dd4b373858c477e44e1efc28853ad6b7899a30ae0fb1835c6ce29",
+      "independent_certificate_sha256": "f7f8f40428a254626de3e543b9bae6d284829c3e0e556b745cba4415c90241b4",
+      "two_exact_algorithms_reproduced": true,
+      "author_intervals_independently_verified": 1023,
+      "native_lean_checked": false,
+      "catalogue_counterexample": false,
+      "path": "research/math-fleet/workers/w10/runs/20261130T040152Z/finite-modulus-obstruction/FINITE_MODULUS_OBSTRUCTION.md"
+    },
+    "positive_finite_modulus_family": {
+      "claim": "Every coefficient in degree n>=2 is strictly positive when M has at most two distinct prime factors.",
+      "two_odd_prime_lower_bound": "13/120",
+      "exact_prime_power_recurrence": true,
+      "native_lean_checked": false,
+      "full_catalogue_sign_proved": false,
+      "direct_catalogue_indices": [
+        2,
+        3,
+        4
+      ],
+      "path": "research/math-fleet/workers/w10/runs/20261130T040152Z/prime-power-sign-reduction/PRIME_POWER_REDUCTION.md"
+    },
+    "fixed_modulus_localization": {
+      "modulus": 100280245065,
+      "degree_bound": 2048,
+      "negative_degrees_found": [],
+      "minimum_degree": 211,
+      "minimum_coefficient": "5465047631/28651498590",
+      "scope": "One bounded exact computation only; does not establish positivity outside its tested range or identify the certified later negative degree."
     }
   },
-  "next_action": "Deliver the independently verified all-index integrality evidence to the same-repository owner and preserve its exact source and literal-formula boundary. Continue the separate finite-modulus nonnegativity investigation using the reviewed cross-order identities and degree14/106 block obstructions. Do not repeat the refuted orderwise or all-even-block positivity routes; general nonnegativity remains unresolved.",
+  "next_action": "Reuse the frozen all-index integrality result. The remaining obligation is [x^n] S_(n*primorial(n)) >= 0 for every n>=2. Continue with the prescribed degree/modulus relationship and the reviewed prime-power recurrence. Arbitrary-modulus positivity, universal prime-extension remainder positivity, and the earlier componentwise sign routes are refuted; do not repeat them. The complete catalogue target remains unresolved.",
   "exclusions": {
     "path": "research/math-fleet/workers/w10/reviews/20261129/target-exclusions.json",
     "ids": [
