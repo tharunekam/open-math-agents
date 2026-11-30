@@ -229,6 +229,7 @@ private inductive Action
   | conflict (a d : Nat)
   | forced (a d p : Nat)
   | splitAt (p : Nat)
+  deriving DecidableEq
 
 private def rawAction (s : State) (row : Option (Nat × Nat)) (p : Nat) (allow : Bool) : Action :=
   match row with
@@ -1360,10 +1361,2613 @@ private lemma check_sound (n : Nat) (s : State) (i : Nat) (ok : check n s i = tr
       · exact ih (choose s p) (2*i+1) ok.1 (choose_compatible hc hr hp)
       · exact ih (erase s p) (2*i+2) ok.2 (erase_compatible hc hp)
 
+private lemma splitClosed (s : State) (p : Nat)
+    (first : Closed (choose s p)) (second : Closed (erase s p)) : Closed s := by
+  intro c hr hb hc
+  by_cases hp : HasRed c p
+  · exact first c hr hb (choose_compatible hc hr hp)
+  · exact second c hr hb (erase_compatible hc hp)
+
+private lemma forceClosed (s : State) (a d p : Nat)
+    (cert : rawAction s (some (a,d)) 0 false = .forced a d p)
+    (next : Closed (choose s p)) : Closed s := by
+  intro c hr hb hc
+  have h := raw_sound s (some (a,d)) 0 false c hc hb
+  have hp : HasRed c p := by simpa [cert,Action.Sound] using h
+  exact next c hr hb (choose_compatible hc hr hp)
+
+private lemma conflictClosed (s : State) (a d : Nat)
+    (cert : rawAction s (some (a,d)) 0 false = .conflict a d) : Closed s := by
+  intro c _ hb hc
+  have h := raw_sound s (some (a,d)) 0 false c hc hb
+  simpa [cert,Action.Sound] using h
+
+private def cutState0 : State := initial
+
+private def cutState1 : State := choose cutState0 74
+
+private def cutState2 : State := choose cutState1 83
+
+private def cutState3 : State := choose cutState2 90
+
+private def cutState4 : State := erase cutState2 90
+
+private def cutState5 : State := choose cutState4 94
+
+private def cutState6 : State := erase cutState4 94
+
+private def cutState7 : State := choose cutState6 95
+
+private def cutState8 : State := erase cutState6 95
+
+private def cutState9 : State := choose cutState8 96
+
+private def cutState10 : State := erase cutState8 96
+
+private def cutState11 : State := choose cutState10 97
+
+private def cutState12 : State := erase cutState10 97
+
+private def cutState13 : State := erase cutState1 83
+
+private def cutState14 : State := choose cutState13 85
+
+private def cutState15 : State := choose cutState14 81
+
+private def cutState16 : State := erase cutState14 81
+
+private def cutState17 : State := choose cutState16 86
+
+private def cutState18 : State := erase cutState16 86
+
+private def cutState19 : State := choose cutState18 101
+
+private def cutState20 : State := erase cutState18 101
+
+private def cutState21 : State := choose cutState20 106
+
+private def cutState22 : State := erase cutState20 106
+
+private def cutState23 : State := erase cutState13 85
+
+private def cutState24 : State := choose cutState23 87
+
+private def cutState25 : State := choose cutState24 81
+
+private def cutState26 : State := erase cutState24 81
+
+private def cutState27 : State := choose cutState26 89
+
+private def cutState28 : State := erase cutState26 89
+
+private def cutState29 : State := choose cutState28 97
+
+private def cutState30 : State := erase cutState28 97
+
+private def cutState31 : State := choose cutState30 101
+
+private def cutState32 : State := erase cutState30 101
+
+private def cutState33 : State := erase cutState23 87
+
+private def cutState34 : State := choose cutState33 89
+
+private def cutState35 : State := choose cutState34 79
+
+private def cutState36 : State := erase cutState34 79
+
+private def cutState37 : State := choose cutState36 95
+
+private def cutState38 : State := erase cutState36 95
+
+private def cutState39 : State := choose cutState38 99
+
+private def cutState40 : State := erase cutState38 99
+
+private def cutState41 : State := choose cutState40 103
+
+private def cutState42 : State := erase cutState40 103
+
+private def cutState43 : State := erase cutState33 89
+
+private def cutState44 : State := choose cutState43 95
+
+private def cutState45 : State := choose cutState44 77
+
+private def cutState46 : State := erase cutState44 77
+
+private def cutState47 : State := choose cutState46 79
+
+private def cutState48 : State := erase cutState46 79
+
+private def cutState49 : State := choose cutState48 81
+
+private def cutState50 : State := erase cutState48 81
+
+private def cutState51 : State := erase cutState43 95
+
+private def cutState52 : State := choose cutState51 97
+
+private def cutState53 : State := erase cutState51 97
+
+private def cutState54 : State := choose cutState53 99
+
+private def cutState55 : State := erase cutState53 99
+
+private def cutState56 : State := choose cutState55 101
+
+private def cutState57 : State := erase cutState55 101
+
+private def cutState58 : State := erase cutState0 74
+
+private def cutState59 : State := choose cutState58 77
+
+private def cutState60 : State := choose cutState59 69
+
+private def cutState61 : State := choose cutState60 18
+
+private def cutState62 : State := choose cutState61 22
+
+private def cutState63 : State := erase cutState61 22
+
+private def cutState64 : State := choose cutState63 34
+
+private def cutState65 : State := erase cutState63 34
+
+private def cutState66 : State := choose cutState65 38
+
+private def cutState67 : State := erase cutState65 38
+
+private def cutState68 : State := erase cutState60 18
+
+private def cutState69 : State := choose cutState68 22
+
+private def cutState70 : State := choose cutState69 55
+
+private def cutState71 : State := erase cutState69 55
+
+private def cutState72 : State := erase cutState68 22
+
+private def cutState73 : State := choose cutState72 34
+
+private def cutState74 : State := erase cutState72 34
+
+private def cutState75 : State := choose cutState74 38
+
+private def cutState76 : State := choose cutState75 9
+
+private def cutState77 : State := erase cutState75 9
+
+private def cutState78 : State := choose cutState77 35
+
+private def cutState79 : State := erase cutState77 35
+
+private def cutState80 : State := choose cutState79 48
+
+private def cutState81 : State := erase cutState79 48
+
+private def cutState82 : State := choose cutState81 87
+
+private def cutState83 : State := erase cutState81 87
+
+private def cutState84 : State := choose cutState83 113
+
+private def cutState85 : State := erase cutState83 113
+
+private def cutState86 : State := choose cutState85 126
+
+private def cutState87 : State := erase cutState85 126
+
+private def cutState88 : State := choose cutState87 152
+
+private def cutState89 : State := erase cutState87 152
+
+private def cutState90 : State := choose cutState89 165
+
+private def cutState91 : State := erase cutState89 165
+
+private def cutState92 : State := choose cutState91 191
+
+private def cutState93 : State := choose cutState92 21
+
+private def cutState94 : State := erase cutState92 21
+
+private def cutState95 : State := choose cutState94 23
+
+private def cutState96 : State := erase cutState94 23
+
+private def cutState97 : State := erase cutState74 38
+
+private def cutState98 : State := choose cutState97 50
+
+private def cutState99 : State := choose cutState98 20
+
+private def cutState100 : State := erase cutState98 20
+
+private def cutState101 : State := erase cutState97 50
+
+private def cutState102 : State := choose cutState101 54
+
+private def cutState103 : State := erase cutState101 54
+
+private def cutState104 : State := choose cutState103 58
+
+private def cutState105 : State := erase cutState103 58
+
+private def cutState106 : State := erase cutState59 69
+
+private def cutState107 : State := choose cutState106 79
+
+private def cutState108 : State := choose cutState107 39
+
+private def cutState109 : State := erase cutState107 39
+
+private def cutState110 : State := choose cutState109 53
+
+private def cutState111 : State := erase cutState109 53
+
+private def cutState112 : State := choose cutState111 60
+
+private def cutState113 : State := erase cutState111 60
+
+private def cutState114 : State := choose cutState113 67
+
+private def cutState115 : State := erase cutState113 67
+
+private def cutState116 : State := erase cutState106 79
+
+private def cutState117 : State := choose cutState116 84
+
+private def cutState118 : State := erase cutState116 84
+
+private def cutState119 : State := choose cutState118 89
+
+private def cutState120 : State := choose cutState119 55
+
+private def cutState121 : State := erase cutState119 55
+
+private def cutState122 : State := choose cutState121 62
+
+private def cutState123 : State := erase cutState121 62
+
+private def cutState124 : State := erase cutState118 89
+
+private def cutState125 : State := choose cutState124 94
+
+private def cutState126 : State := choose cutState125 83
+
+private def cutState127 : State := erase cutState125 83
+
+private def cutState128 : State := erase cutState124 94
+
+private def cutState129 : State := choose cutState128 99
+
+private def cutState130 : State := erase cutState128 99
+
+private def cutState131 : State := choose cutState130 114
+
+private def cutState132 : State := choose cutState131 39
+
+private def cutState133 : State := erase cutState131 39
+
+private def cutState134 : State := choose cutState133 44
+
+private def cutState135 : State := choose cutState134 9
+
+private def cutState136 : State := erase cutState134 9
+
+private def cutState137 : State := choose cutState136 19
+
+private def cutState138 : State := erase cutState136 19
+
+private def cutState139 : State := erase cutState133 44
+
+private def cutState140 : State := choose cutState139 49
+
+private def cutState141 : State := erase cutState139 49
+
+private def cutState142 : State := erase cutState130 114
+
+private def cutState143 : State := choose cutState142 119
+
+private def cutState144 : State := erase cutState142 119
+
+private def cutState145 : State := choose cutState144 124
+
+private def cutState146 : State := erase cutState144 124
+
+private def cutState147 : State := erase cutState58 77
+
+private def cutState148 : State := choose cutState147 80
+
+private def cutState149 : State := choose cutState148 79
+
+private def cutState150 : State := choose cutState149 53
+
+private def cutState151 : State := erase cutState149 53
+
+private def cutState152 : State := choose cutState151 60
+
+private def cutState153 : State := erase cutState151 60
+
+private def cutState154 : State := choose cutState153 67
+
+private def cutState155 : State := erase cutState153 67
+
+private def cutState156 : State := choose cutState155 88
+
+private def cutState157 : State := erase cutState155 88
+
+private def cutState158 : State := choose cutState157 95
+
+private def cutState159 : State := erase cutState157 95
+
+private def cutState160 : State := erase cutState148 79
+
+private def cutState161 : State := choose cutState160 84
+
+private def cutState162 : State := choose cutState161 50
+
+private def cutState163 : State := erase cutState161 50
+
+private def cutState164 : State := choose cutState163 54
+
+private def cutState165 : State := erase cutState163 54
+
+private def cutState166 : State := choose cutState165 58
+
+private def cutState167 : State := erase cutState165 58
+
+private def cutState168 : State := erase cutState160 84
+
+private def cutState169 : State := choose cutState168 89
+
+private def cutState170 : State := choose cutState169 65
+
+private def cutState171 : State := erase cutState169 65
+
+private def cutState172 : State := choose cutState171 67
+
+private def cutState173 : State := erase cutState171 67
+
+private def cutState174 : State := choose cutState173 68
+
+private def cutState175 : State := erase cutState173 68
+
+private def cutState176 : State := erase cutState168 89
+
+private def cutState177 : State := choose cutState176 99
+
+private def cutState178 : State := erase cutState176 99
+
+private def cutState179 : State := choose cutState178 114
+
+private def cutState180 : State := choose cutState179 39
+
+private def cutState181 : State := erase cutState179 39
+
+private def cutState182 : State := choose cutState181 44
+
+private def cutState183 : State := erase cutState181 44
+
+private def cutState184 : State := choose cutState183 49
+
+private def cutState185 : State := erase cutState183 49
+
+private def cutState186 : State := erase cutState178 114
+
+private def cutState187 : State := choose cutState186 119
+
+private def cutState188 : State := choose cutState187 44
+
+private def cutState189 : State := erase cutState187 44
+
+private def cutState190 : State := choose cutState189 49
+
+private def cutState191 : State := choose cutState190 4
+
+private def cutState192 : State := erase cutState190 4
+
+private def cutState193 : State := choose cutState192 14
+
+private def cutState194 : State := erase cutState192 14
+
+private def cutState195 : State := erase cutState189 49
+
+private def cutState196 : State := erase cutState186 119
+
+private def cutState197 : State := choose cutState196 124
+
+private def cutState198 : State := erase cutState196 124
+
+private def cutState199 : State := choose cutState198 129
+
+private def cutState200 : State := erase cutState198 129
+
+private def cutState201 : State := choose cutState200 134
+
+private def cutState202 : State := erase cutState200 134
+
+private def cutState203 : State := erase cutState147 80
+
+private def cutState204 : State := choose cutState203 83
+
+private def cutState205 : State := choose cutState204 32
+
+private def cutState206 : State := choose cutState205 52
+
+private def cutState207 : State := erase cutState205 52
+
+private def cutState208 : State := choose cutState207 56
+
+private def cutState209 : State := erase cutState207 56
+
+private def cutState210 : State := choose cutState209 60
+
+private def cutState211 : State := erase cutState209 60
+
+private def cutState212 : State := choose cutState211 62
+
+private def cutState213 : State := erase cutState211 62
+
+private def cutState214 : State := erase cutState204 32
+
+private def cutState215 : State := choose cutState214 38
+
+private def cutState216 : State := choose cutState215 44
+
+private def cutState217 : State := erase cutState215 44
+
+private def cutState218 : State := choose cutState217 50
+
+private def cutState219 : State := erase cutState217 50
+
+private def cutState220 : State := choose cutState219 56
+
+private def cutState221 : State := erase cutState219 56
+
+private def cutState222 : State := choose cutState221 62
+
+private def cutState223 : State := erase cutState221 62
+
+private def cutState224 : State := choose cutState223 68
+
+private def cutState225 : State := erase cutState223 68
+
+private def cutState226 : State := erase cutState214 38
+
+private def cutState227 : State := choose cutState226 44
+
+private def cutState228 : State := choose cutState227 52
+
+private def cutState229 : State := erase cutState227 52
+
+private def cutState230 : State := choose cutState229 56
+
+private def cutState231 : State := erase cutState229 56
+
+private def cutState232 : State := choose cutState231 60
+
+private def cutState233 : State := erase cutState231 60
+
+private def cutState234 : State := choose cutState233 62
+
+private def cutState235 : State := choose cutState234 46
+
+private def cutState236 : State := erase cutState234 46
+
+private def cutState237 : State := erase cutState233 62
+
+private def cutState238 : State := erase cutState226 44
+
+private def cutState239 : State := choose cutState238 50
+
+private def cutState240 : State := choose cutState239 39
+
+private def cutState241 : State := choose cutState240 49
+
+private def cutState242 : State := erase cutState240 49
+
+private def cutState243 : State := erase cutState239 39
+
+private def cutState244 : State := choose cutState243 49
+
+private def cutState245 : State := erase cutState243 49
+
+private def cutState246 : State := choose cutState245 59
+
+private def cutState247 : State := erase cutState245 59
+
+private def cutState248 : State := choose cutState247 64
+
+private def cutState249 : State := erase cutState247 64
+
+private def cutState250 : State := choose cutState249 69
+
+private def cutState251 : State := erase cutState249 69
+
+private def cutState252 : State := erase cutState238 50
+
+private def cutState253 : State := choose cutState252 56
+
+private def cutState254 : State := choose cutState253 26
+
+private def cutState255 : State := erase cutState253 26
+
+private def cutState256 : State := choose cutState255 30
+
+private def cutState257 : State := erase cutState255 30
+
+private def cutState258 : State := choose cutState257 34
+
+private def cutState259 : State := erase cutState257 34
+
+private def cutState260 : State := choose cutState259 42
+
+private def cutState261 : State := erase cutState259 42
+
+private def cutState262 : State := choose cutState261 46
+
+private def cutState263 : State := erase cutState261 46
+
+private def cutState264 : State := erase cutState252 56
+
+private def cutState265 : State := choose cutState264 62
+
+private def cutState266 : State := choose cutState265 30
+
+private def cutState267 : State := erase cutState265 30
+
+private def cutState268 : State := choose cutState267 34
+
+private def cutState269 : State := erase cutState267 34
+
+private def cutState270 : State := choose cutState269 36
+
+private def cutState271 : State := choose cutState270 2
+
+private def cutState272 : State := erase cutState270 2
+
+private def cutState273 : State := choose cutState272 6
+
+private def cutState274 : State := erase cutState272 6
+
+private def cutState275 : State := choose cutState274 14
+
+private def cutState276 : State := erase cutState274 14
+
+private def cutState277 : State := choose cutState276 18
+
+private def cutState278 : State := erase cutState276 18
+
+private def cutState279 : State := erase cutState269 36
+
+private def cutState280 : State := choose cutState279 40
+
+private def cutState281 : State := choose cutState280 10
+
+private def cutState282 : State := erase cutState280 10
+
+private def cutState283 : State := erase cutState279 40
+
+private def cutState284 : State := choose cutState283 42
+
+private def cutState285 : State := erase cutState283 42
+
+private def cutState286 : State := choose cutState285 46
+
+private def cutState287 : State := erase cutState285 46
+
+private def cutState288 : State := erase cutState264 62
+
+private def cutState289 : State := choose cutState288 68
+
+private def cutState290 : State := choose cutState289 30
+
+private def cutState291 : State := erase cutState289 30
+
+private def cutState292 : State := choose cutState291 34
+
+private def cutState293 : State := erase cutState291 34
+
+private def cutState294 : State := choose cutState293 42
+
+private def cutState295 : State := erase cutState293 42
+
+private def cutState296 : State := erase cutState288 68
+
+private def cutState297 : State := choose cutState296 86
+
+private def cutState298 : State := erase cutState296 86
+
+private def cutState299 : State := choose cutState298 92
+
+private def cutState300 : State := erase cutState298 92
+
+private def cutState301 : State := choose cutState300 98
+
+private def cutState302 : State := choose cutState301 20
+
+private def cutState303 : State := erase cutState301 20
+
+private def cutState304 : State := choose cutState303 8
+
+private def cutState305 : State := erase cutState303 8
+
+private def cutState306 : State := erase cutState203 83
+
+private def cutState307 : State := choose cutState306 86
+
+private def cutState308 : State := choose cutState307 85
+
+private def cutState309 : State := choose cutState308 56
+
+private def cutState310 : State := erase cutState308 56
+
+private def cutState311 : State := choose cutState310 66
+
+private def cutState312 : State := erase cutState310 66
+
+private def cutState313 : State := erase cutState307 85
+
+private def cutState314 : State := choose cutState313 87
+
+private def cutState315 : State := choose cutState314 39
+
+private def cutState316 : State := erase cutState314 39
+
+private def cutState317 : State := choose cutState316 46
+
+private def cutState318 : State := erase cutState316 46
+
+private def cutState319 : State := choose cutState318 53
+
+private def cutState320 : State := erase cutState318 53
+
+private def cutState321 : State := erase cutState313 87
+
+private def cutState322 : State := choose cutState321 89
+
+private def cutState323 : State := choose cutState322 52
+
+private def cutState324 : State := erase cutState322 52
+
+private def cutState325 : State := choose cutState324 54
+
+private def cutState326 : State := erase cutState324 54
+
+private def cutState327 : State := choose cutState326 56
+
+private def cutState328 : State := erase cutState326 56
+
+private def cutState329 : State := choose cutState328 58
+
+private def cutState330 : State := erase cutState328 58
+
+private def cutState331 : State := erase cutState321 89
+
+private def cutState332 : State := choose cutState331 91
+
+private def cutState333 : State := erase cutState331 91
+
+private def cutState334 : State := choose cutState333 93
+
+private def cutState335 : State := erase cutState333 93
+
+private def cutState336 : State := choose cutState335 95
+
+private def cutState337 : State := choose cutState336 81
+
+private def cutState338 : State := erase cutState336 81
+
+private def cutState339 : State := erase cutState335 95
+
+private def cutState340 : State := erase cutState306 86
+
+private def cutState341 : State := choose cutState340 89
+
+private def cutState342 : State := choose cutState341 32
+
+private def cutState343 : State := choose cutState342 62
+
+private def cutState344 : State := erase cutState342 62
+
+private def cutState345 : State := choose cutState344 68
+
+private def cutState346 : State := erase cutState344 68
+
+private def cutState347 : State := erase cutState341 32
+
+private def cutState348 : State := choose cutState347 38
+
+private def cutState349 : State := choose cutState348 67
+
+private def cutState350 : State := erase cutState348 67
+
+private def cutState351 : State := choose cutState350 68
+
+private def cutState352 : State := erase cutState350 68
+
+private def cutState353 : State := erase cutState347 38
+
+private def cutState354 : State := choose cutState353 44
+
+private def cutState355 : State := erase cutState353 44
+
+private def cutState356 : State := choose cutState355 50
+
+private def cutState357 : State := choose cutState356 69
+
+private def cutState358 : State := erase cutState356 69
+
+private def cutState359 : State := choose cutState358 71
+
+private def cutState360 : State := erase cutState358 71
+
+private def cutState361 : State := erase cutState355 50
+
+private def cutState362 : State := choose cutState361 56
+
+private def cutState363 : State := choose cutState362 71
+
+private def cutState364 : State := erase cutState362 71
+
+private def cutState365 : State := erase cutState361 56
+
+private def cutState366 : State := choose cutState365 62
+
+private def cutState367 : State := choose cutState366 73
+
+private def cutState368 : State := erase cutState366 73
+
+private def cutState369 : State := choose cutState368 75
+
+private def cutState370 : State := erase cutState368 75
+
+private def cutState371 : State := erase cutState365 62
+
+private def cutState372 : State := choose cutState371 68
+
+private def cutState373 : State := choose cutState372 42
+
+private def cutState374 : State := erase cutState372 42
+
+private def cutState375 : State := erase cutState371 68
+
+private def cutState376 : State := choose cutState375 92
+
+private def cutState377 : State := erase cutState375 92
+
+private def cutState378 : State := erase cutState340 89
+
+private def cutState379 : State := choose cutState378 92
+
+private def cutState380 : State := choose cutState379 73
+
+private def cutState381 : State := choose cutState380 75
+
+private def cutState382 : State := erase cutState380 75
+
+private def cutState383 : State := erase cutState379 73
+
+private def cutState384 : State := choose cutState383 75
+
+private def cutState385 : State := erase cutState383 75
+
+private def cutState386 : State := choose cutState385 78
+
+private def cutState387 : State := erase cutState385 78
+
+private def cutState388 : State := choose cutState387 79
+
+private def cutState389 : State := erase cutState387 79
+
+private def cutState390 : State := erase cutState378 92
+
+private def cutState391 : State := choose cutState390 95
+
+private def cutState392 : State := choose cutState391 72
+
+private def cutState393 : State := erase cutState391 72
+
+private def cutState394 : State := choose cutState393 73
+
+private def cutState395 : State := erase cutState393 73
+
+private def cutState396 : State := choose cutState395 75
+
+private def cutState397 : State := erase cutState395 75
+
+private def cutState398 : State := choose cutState397 76
+
+private def cutState399 : State := erase cutState397 76
+
+private def cutState400 : State := choose cutState399 79
+
+private def cutState401 : State := erase cutState399 79
+
+private def cutState402 : State := erase cutState390 95
+
+private def cutState403 : State := choose cutState402 98
+
+private def cutState404 : State := choose cutState403 53
+
+private def cutState405 : State := erase cutState403 53
+
+private def cutState406 : State := choose cutState405 56
+
+private def cutState407 : State := erase cutState405 56
+
+private def cutState408 : State := choose cutState407 59
+
+private def cutState409 : State := erase cutState407 59
+
+private def cutState410 : State := choose cutState409 62
+
+private def cutState411 : State := erase cutState409 62
+
+private def cutState412 : State := choose cutState411 65
+
+private def cutState413 : State := erase cutState411 65
+
+private def cutState414 : State := choose cutState413 68
+
+private def cutState415 : State := erase cutState413 68
+
+private def cutState416 : State := erase cutState402 98
+
+private def cutState417 : State := choose cutState416 101
+
+private def cutState418 : State := choose cutState417 68
+
+private def cutState419 : State := erase cutState417 68
+
+private def cutState420 : State := choose cutState419 62
+
+private def cutState421 : State := erase cutState419 62
+
+private def cutState422 : State := choose cutState421 56
+
+private def cutState423 : State := erase cutState421 56
+
+private def cutState424 : State := erase cutState416 101
+
+private def cutState425 : State := choose cutState424 107
+
+private def cutState426 : State := choose cutState425 68
+
+private def cutState427 : State := erase cutState425 68
+
+private def cutState428 : State := choose cutState427 62
+
+private def cutState429 : State := erase cutState427 62
+
+private def cutState430 : State := erase cutState424 107
+
 set_option maxHeartbeats 0 in
 set_option maxRecDepth 30000 in
-private theorem finiteObstruction : Closed initial :=
-  check_sound 218 initial 0 (by decide +kernel)
+private theorem cutProof3 : Closed cutState3 :=
+  check_sound 218 cutState3 7 (by decide +kernel)
+
+set_option maxHeartbeats 0 in
+set_option maxRecDepth 30000 in
+private theorem cutProof5 : Closed cutState5 :=
+  check_sound 218 cutState5 17 (by decide +kernel)
+
+set_option maxHeartbeats 0 in
+set_option maxRecDepth 30000 in
+private theorem cutProof7 : Closed cutState7 :=
+  check_sound 218 cutState7 37 (by decide +kernel)
+
+set_option maxHeartbeats 0 in
+set_option maxRecDepth 30000 in
+private theorem cutProof9 : Closed cutState9 :=
+  check_sound 218 cutState9 77 (by decide +kernel)
+
+set_option maxHeartbeats 0 in
+set_option maxRecDepth 30000 in
+private theorem cutProof11 : Closed cutState11 :=
+  check_sound 218 cutState11 157 (by decide +kernel)
+
+set_option maxHeartbeats 0 in
+set_option maxRecDepth 30000 in
+private theorem cutProof12 : Closed cutState12 :=
+  check_sound 218 cutState12 158 (by decide +kernel)
+
+private theorem cutProof10 : Closed cutState10 :=
+  splitClosed cutState10 97 cutProof11 cutProof12
+
+private theorem cutProof8 : Closed cutState8 :=
+  splitClosed cutState8 96 cutProof9 cutProof10
+
+private theorem cutProof6 : Closed cutState6 :=
+  splitClosed cutState6 95 cutProof7 cutProof8
+
+private theorem cutProof4 : Closed cutState4 :=
+  splitClosed cutState4 94 cutProof5 cutProof6
+
+private theorem cutProof2 : Closed cutState2 :=
+  splitClosed cutState2 90 cutProof3 cutProof4
+
+set_option maxHeartbeats 0 in
+set_option maxRecDepth 30000 in
+private theorem cutProof15 : Closed cutState15 :=
+  check_sound 218 cutState15 19 (by decide +kernel)
+
+set_option maxHeartbeats 0 in
+set_option maxRecDepth 30000 in
+private theorem cutProof17 : Closed cutState17 :=
+  check_sound 218 cutState17 41 (by decide +kernel)
+
+set_option maxHeartbeats 0 in
+set_option maxRecDepth 30000 in
+private theorem cutProof19 : Closed cutState19 :=
+  check_sound 218 cutState19 85 (by decide +kernel)
+
+set_option maxHeartbeats 0 in
+set_option maxRecDepth 30000 in
+private theorem cutProof21 : Closed cutState21 :=
+  check_sound 218 cutState21 173 (by decide +kernel)
+
+set_option maxHeartbeats 0 in
+set_option maxRecDepth 30000 in
+private theorem cutProof22 : Closed cutState22 :=
+  check_sound 218 cutState22 174 (by decide +kernel)
+
+private theorem cutProof20 : Closed cutState20 :=
+  splitClosed cutState20 106 cutProof21 cutProof22
+
+private theorem cutProof18 : Closed cutState18 :=
+  splitClosed cutState18 101 cutProof19 cutProof20
+
+private theorem cutProof16 : Closed cutState16 :=
+  splitClosed cutState16 86 cutProof17 cutProof18
+
+private theorem cutProof14 : Closed cutState14 :=
+  splitClosed cutState14 81 cutProof15 cutProof16
+
+set_option maxHeartbeats 0 in
+set_option maxRecDepth 30000 in
+private theorem cutProof25 : Closed cutState25 :=
+  check_sound 218 cutState25 43 (by decide +kernel)
+
+set_option maxHeartbeats 0 in
+set_option maxRecDepth 30000 in
+private theorem cutProof27 : Closed cutState27 :=
+  check_sound 218 cutState27 89 (by decide +kernel)
+
+set_option maxHeartbeats 0 in
+set_option maxRecDepth 30000 in
+private theorem cutProof29 : Closed cutState29 :=
+  check_sound 218 cutState29 181 (by decide +kernel)
+
+set_option maxHeartbeats 0 in
+set_option maxRecDepth 30000 in
+private theorem cutProof31 : Closed cutState31 :=
+  check_sound 218 cutState31 365 (by decide +kernel)
+
+set_option maxHeartbeats 0 in
+set_option maxRecDepth 30000 in
+private theorem cutProof32 : Closed cutState32 :=
+  check_sound 218 cutState32 366 (by decide +kernel)
+
+private theorem cutProof30 : Closed cutState30 :=
+  splitClosed cutState30 101 cutProof31 cutProof32
+
+private theorem cutProof28 : Closed cutState28 :=
+  splitClosed cutState28 97 cutProof29 cutProof30
+
+private theorem cutProof26 : Closed cutState26 :=
+  splitClosed cutState26 89 cutProof27 cutProof28
+
+private theorem cutProof24 : Closed cutState24 :=
+  splitClosed cutState24 81 cutProof25 cutProof26
+
+set_option maxHeartbeats 0 in
+set_option maxRecDepth 30000 in
+private theorem cutProof35 : Closed cutState35 :=
+  check_sound 218 cutState35 91 (by decide +kernel)
+
+set_option maxHeartbeats 0 in
+set_option maxRecDepth 30000 in
+private theorem cutProof37 : Closed cutState37 :=
+  check_sound 218 cutState37 185 (by decide +kernel)
+
+set_option maxHeartbeats 0 in
+set_option maxRecDepth 30000 in
+private theorem cutProof39 : Closed cutState39 :=
+  check_sound 218 cutState39 373 (by decide +kernel)
+
+set_option maxHeartbeats 0 in
+set_option maxRecDepth 30000 in
+private theorem cutProof41 : Closed cutState41 :=
+  check_sound 218 cutState41 749 (by decide +kernel)
+
+set_option maxHeartbeats 0 in
+set_option maxRecDepth 30000 in
+private theorem cutProof42 : Closed cutState42 :=
+  check_sound 218 cutState42 750 (by decide +kernel)
+
+private theorem cutProof40 : Closed cutState40 :=
+  splitClosed cutState40 103 cutProof41 cutProof42
+
+private theorem cutProof38 : Closed cutState38 :=
+  splitClosed cutState38 99 cutProof39 cutProof40
+
+private theorem cutProof36 : Closed cutState36 :=
+  splitClosed cutState36 95 cutProof37 cutProof38
+
+private theorem cutProof34 : Closed cutState34 :=
+  splitClosed cutState34 79 cutProof35 cutProof36
+
+set_option maxHeartbeats 0 in
+set_option maxRecDepth 30000 in
+private theorem cutProof45 : Closed cutState45 :=
+  check_sound 218 cutState45 187 (by decide +kernel)
+
+set_option maxHeartbeats 0 in
+set_option maxRecDepth 30000 in
+private theorem cutProof47 : Closed cutState47 :=
+  check_sound 218 cutState47 377 (by decide +kernel)
+
+set_option maxHeartbeats 0 in
+set_option maxRecDepth 30000 in
+private theorem cutProof49 : Closed cutState49 :=
+  check_sound 218 cutState49 757 (by decide +kernel)
+
+set_option maxHeartbeats 0 in
+set_option maxRecDepth 30000 in
+private theorem cutProof50 : Closed cutState50 :=
+  check_sound 218 cutState50 758 (by decide +kernel)
+
+private theorem cutProof48 : Closed cutState48 :=
+  splitClosed cutState48 81 cutProof49 cutProof50
+
+private theorem cutProof46 : Closed cutState46 :=
+  splitClosed cutState46 79 cutProof47 cutProof48
+
+private theorem cutProof44 : Closed cutState44 :=
+  splitClosed cutState44 77 cutProof45 cutProof46
+
+set_option maxHeartbeats 0 in
+set_option maxRecDepth 30000 in
+private theorem cutProof52 : Closed cutState52 :=
+  check_sound 218 cutState52 189 (by decide +kernel)
+
+set_option maxHeartbeats 0 in
+set_option maxRecDepth 30000 in
+private theorem cutProof54 : Closed cutState54 :=
+  check_sound 218 cutState54 381 (by decide +kernel)
+
+set_option maxHeartbeats 0 in
+set_option maxRecDepth 30000 in
+private theorem cutProof56 : Closed cutState56 :=
+  check_sound 218 cutState56 765 (by decide +kernel)
+
+set_option maxHeartbeats 0 in
+set_option maxRecDepth 30000 in
+private theorem cutProof57 : Closed cutState57 :=
+  check_sound 218 cutState57 766 (by decide +kernel)
+
+private theorem cutProof55 : Closed cutState55 :=
+  splitClosed cutState55 101 cutProof56 cutProof57
+
+private theorem cutProof53 : Closed cutState53 :=
+  splitClosed cutState53 99 cutProof54 cutProof55
+
+private theorem cutProof51 : Closed cutState51 :=
+  splitClosed cutState51 97 cutProof52 cutProof53
+
+private theorem cutProof43 : Closed cutState43 :=
+  splitClosed cutState43 95 cutProof44 cutProof51
+
+private theorem cutProof33 : Closed cutState33 :=
+  splitClosed cutState33 89 cutProof34 cutProof43
+
+private theorem cutProof23 : Closed cutState23 :=
+  splitClosed cutState23 87 cutProof24 cutProof33
+
+private theorem cutProof13 : Closed cutState13 :=
+  splitClosed cutState13 85 cutProof14 cutProof23
+
+private theorem cutProof1 : Closed cutState1 :=
+  splitClosed cutState1 83 cutProof2 cutProof13
+
+set_option maxHeartbeats 0 in
+set_option maxRecDepth 30000 in
+private theorem cutProof62 : Closed cutState62 :=
+  check_sound 218 cutState62 47 (by decide +kernel)
+
+set_option maxHeartbeats 0 in
+set_option maxRecDepth 30000 in
+private theorem cutProof64 : Closed cutState64 :=
+  check_sound 218 cutState64 97 (by decide +kernel)
+
+set_option maxHeartbeats 0 in
+set_option maxRecDepth 30000 in
+private theorem cutProof66 : Closed cutState66 :=
+  check_sound 218 cutState66 197 (by decide +kernel)
+
+set_option maxHeartbeats 0 in
+set_option maxRecDepth 30000 in
+private theorem cutProof67 : Closed cutState67 :=
+  check_sound 218 cutState67 198 (by decide +kernel)
+
+private theorem cutProof65 : Closed cutState65 :=
+  splitClosed cutState65 38 cutProof66 cutProof67
+
+private theorem cutProof63 : Closed cutState63 :=
+  splitClosed cutState63 34 cutProof64 cutProof65
+
+private theorem cutProof61 : Closed cutState61 :=
+  splitClosed cutState61 22 cutProof62 cutProof63
+
+set_option maxHeartbeats 0 in
+set_option maxRecDepth 30000 in
+private theorem cutProof70 : Closed cutState70 :=
+  check_sound 218 cutState70 99 (by decide +kernel)
+
+set_option maxHeartbeats 0 in
+set_option maxRecDepth 30000 in
+private theorem cutProof71 : Closed cutState71 :=
+  check_sound 218 cutState71 100 (by decide +kernel)
+
+private theorem cutProof69 : Closed cutState69 :=
+  splitClosed cutState69 55 cutProof70 cutProof71
+
+set_option maxHeartbeats 0 in
+set_option maxRecDepth 30000 in
+private theorem cutProof73 : Closed cutState73 :=
+  check_sound 218 cutState73 101 (by decide +kernel)
+
+set_option maxHeartbeats 0 in
+set_option maxRecDepth 30000 in
+private theorem cutProof76 : Closed cutState76 :=
+  check_sound 218 cutState76 411 (by decide +kernel)
+
+set_option maxHeartbeats 0 in
+set_option maxRecDepth 30000 in
+private theorem cutProof78 : Closed cutState78 :=
+  check_sound 218 cutState78 825 (by decide +kernel)
+
+set_option maxHeartbeats 0 in
+set_option maxRecDepth 30000 in
+private theorem cutProof80 : Closed cutState80 :=
+  check_sound 218 cutState80 1653 (by decide +kernel)
+
+set_option maxHeartbeats 0 in
+set_option maxRecDepth 30000 in
+private theorem cutProof82 : Closed cutState82 :=
+  check_sound 218 cutState82 3309 (by decide +kernel)
+
+set_option maxHeartbeats 0 in
+set_option maxRecDepth 30000 in
+private theorem cutProof84 : Closed cutState84 :=
+  check_sound 218 cutState84 6621 (by decide +kernel)
+
+set_option maxHeartbeats 0 in
+set_option maxRecDepth 30000 in
+private theorem cutProof86 : Closed cutState86 :=
+  check_sound 218 cutState86 13245 (by decide +kernel)
+
+set_option maxHeartbeats 0 in
+set_option maxRecDepth 30000 in
+private theorem cutProof88 : Closed cutState88 :=
+  check_sound 218 cutState88 26493 (by decide +kernel)
+
+set_option maxHeartbeats 0 in
+set_option maxRecDepth 30000 in
+private theorem cutProof90 : Closed cutState90 :=
+  check_sound 218 cutState90 52989 (by decide +kernel)
+
+set_option maxHeartbeats 0 in
+set_option maxRecDepth 30000 in
+private theorem cutProof93 : Closed cutState93 :=
+  check_sound 218 cutState93 105981 (by decide +kernel)
+
+set_option maxHeartbeats 0 in
+set_option maxRecDepth 30000 in
+private theorem cutProof95 : Closed cutState95 :=
+  check_sound 218 cutState95 211965 (by decide +kernel)
+
+set_option maxHeartbeats 0 in
+set_option maxRecDepth 30000 in
+private theorem cutProof96 : Closed cutState96 :=
+  check_sound 218 cutState96 211966 (by decide +kernel)
+
+private theorem cutProof94 : Closed cutState94 :=
+  splitClosed cutState94 23 cutProof95 cutProof96
+
+private theorem cutProof92 : Closed cutState92 :=
+  splitClosed cutState92 21 cutProof93 cutProof94
+
+private theorem cutProof91 : Closed cutState91 :=
+  forceClosed cutState91 9 13 191 (by decide +kernel) cutProof92
+
+private theorem cutProof89 : Closed cutState89 :=
+  splitClosed cutState89 165 cutProof90 cutProof91
+
+private theorem cutProof87 : Closed cutState87 :=
+  splitClosed cutState87 152 cutProof88 cutProof89
+
+private theorem cutProof85 : Closed cutState85 :=
+  splitClosed cutState85 126 cutProof86 cutProof87
+
+private theorem cutProof83 : Closed cutState83 :=
+  splitClosed cutState83 113 cutProof84 cutProof85
+
+private theorem cutProof81 : Closed cutState81 :=
+  splitClosed cutState81 87 cutProof82 cutProof83
+
+private theorem cutProof79 : Closed cutState79 :=
+  splitClosed cutState79 48 cutProof80 cutProof81
+
+private theorem cutProof77 : Closed cutState77 :=
+  splitClosed cutState77 35 cutProof78 cutProof79
+
+private theorem cutProof75 : Closed cutState75 :=
+  splitClosed cutState75 9 cutProof76 cutProof77
+
+set_option maxHeartbeats 0 in
+set_option maxRecDepth 30000 in
+private theorem cutProof99 : Closed cutState99 :=
+  check_sound 218 cutState99 827 (by decide +kernel)
+
+set_option maxHeartbeats 0 in
+set_option maxRecDepth 30000 in
+private theorem cutProof100 : Closed cutState100 :=
+  check_sound 218 cutState100 828 (by decide +kernel)
+
+private theorem cutProof98 : Closed cutState98 :=
+  splitClosed cutState98 20 cutProof99 cutProof100
+
+set_option maxHeartbeats 0 in
+set_option maxRecDepth 30000 in
+private theorem cutProof102 : Closed cutState102 :=
+  check_sound 218 cutState102 829 (by decide +kernel)
+
+set_option maxHeartbeats 0 in
+set_option maxRecDepth 30000 in
+private theorem cutProof104 : Closed cutState104 :=
+  check_sound 218 cutState104 1661 (by decide +kernel)
+
+set_option maxHeartbeats 0 in
+set_option maxRecDepth 30000 in
+private theorem cutProof105 : Closed cutState105 :=
+  check_sound 218 cutState105 1662 (by decide +kernel)
+
+private theorem cutProof103 : Closed cutState103 :=
+  splitClosed cutState103 58 cutProof104 cutProof105
+
+private theorem cutProof101 : Closed cutState101 :=
+  splitClosed cutState101 54 cutProof102 cutProof103
+
+private theorem cutProof97 : Closed cutState97 :=
+  splitClosed cutState97 50 cutProof98 cutProof101
+
+private theorem cutProof74 : Closed cutState74 :=
+  splitClosed cutState74 38 cutProof75 cutProof97
+
+private theorem cutProof72 : Closed cutState72 :=
+  splitClosed cutState72 34 cutProof73 cutProof74
+
+private theorem cutProof68 : Closed cutState68 :=
+  splitClosed cutState68 22 cutProof69 cutProof72
+
+private theorem cutProof60 : Closed cutState60 :=
+  splitClosed cutState60 18 cutProof61 cutProof68
+
+set_option maxHeartbeats 0 in
+set_option maxRecDepth 30000 in
+private theorem cutProof108 : Closed cutState108 :=
+  check_sound 218 cutState108 51 (by decide +kernel)
+
+set_option maxHeartbeats 0 in
+set_option maxRecDepth 30000 in
+private theorem cutProof110 : Closed cutState110 :=
+  check_sound 218 cutState110 105 (by decide +kernel)
+
+set_option maxHeartbeats 0 in
+set_option maxRecDepth 30000 in
+private theorem cutProof112 : Closed cutState112 :=
+  check_sound 218 cutState112 213 (by decide +kernel)
+
+set_option maxHeartbeats 0 in
+set_option maxRecDepth 30000 in
+private theorem cutProof114 : Closed cutState114 :=
+  check_sound 218 cutState114 429 (by decide +kernel)
+
+set_option maxHeartbeats 0 in
+set_option maxRecDepth 30000 in
+private theorem cutProof115 : Closed cutState115 :=
+  check_sound 218 cutState115 430 (by decide +kernel)
+
+private theorem cutProof113 : Closed cutState113 :=
+  splitClosed cutState113 67 cutProof114 cutProof115
+
+private theorem cutProof111 : Closed cutState111 :=
+  splitClosed cutState111 60 cutProof112 cutProof113
+
+private theorem cutProof109 : Closed cutState109 :=
+  splitClosed cutState109 53 cutProof110 cutProof111
+
+private theorem cutProof107 : Closed cutState107 :=
+  splitClosed cutState107 39 cutProof108 cutProof109
+
+set_option maxHeartbeats 0 in
+set_option maxRecDepth 30000 in
+private theorem cutProof117 : Closed cutState117 :=
+  check_sound 218 cutState117 53 (by decide +kernel)
+
+set_option maxHeartbeats 0 in
+set_option maxRecDepth 30000 in
+private theorem cutProof120 : Closed cutState120 :=
+  check_sound 218 cutState120 219 (by decide +kernel)
+
+set_option maxHeartbeats 0 in
+set_option maxRecDepth 30000 in
+private theorem cutProof122 : Closed cutState122 :=
+  check_sound 218 cutState122 441 (by decide +kernel)
+
+set_option maxHeartbeats 0 in
+set_option maxRecDepth 30000 in
+private theorem cutProof123 : Closed cutState123 :=
+  check_sound 218 cutState123 442 (by decide +kernel)
+
+private theorem cutProof121 : Closed cutState121 :=
+  splitClosed cutState121 62 cutProof122 cutProof123
+
+private theorem cutProof119 : Closed cutState119 :=
+  splitClosed cutState119 55 cutProof120 cutProof121
+
+set_option maxHeartbeats 0 in
+set_option maxRecDepth 30000 in
+private theorem cutProof126 : Closed cutState126 :=
+  check_sound 218 cutState126 443 (by decide +kernel)
+
+set_option maxHeartbeats 0 in
+set_option maxRecDepth 30000 in
+private theorem cutProof127 : Closed cutState127 :=
+  check_sound 218 cutState127 444 (by decide +kernel)
+
+private theorem cutProof125 : Closed cutState125 :=
+  splitClosed cutState125 83 cutProof126 cutProof127
+
+set_option maxHeartbeats 0 in
+set_option maxRecDepth 30000 in
+private theorem cutProof129 : Closed cutState129 :=
+  check_sound 218 cutState129 445 (by decide +kernel)
+
+set_option maxHeartbeats 0 in
+set_option maxRecDepth 30000 in
+private theorem cutProof132 : Closed cutState132 :=
+  check_sound 218 cutState132 1787 (by decide +kernel)
+
+set_option maxHeartbeats 0 in
+set_option maxRecDepth 30000 in
+private theorem cutProof135 : Closed cutState135 :=
+  check_sound 218 cutState135 7155 (by decide +kernel)
+
+set_option maxHeartbeats 0 in
+set_option maxRecDepth 30000 in
+private theorem cutProof137 : Closed cutState137 :=
+  check_sound 218 cutState137 14313 (by decide +kernel)
+
+set_option maxHeartbeats 0 in
+set_option maxRecDepth 30000 in
+private theorem cutProof138 : Closed cutState138 :=
+  check_sound 218 cutState138 14314 (by decide +kernel)
+
+private theorem cutProof136 : Closed cutState136 :=
+  splitClosed cutState136 19 cutProof137 cutProof138
+
+private theorem cutProof134 : Closed cutState134 :=
+  splitClosed cutState134 9 cutProof135 cutProof136
+
+set_option maxHeartbeats 0 in
+set_option maxRecDepth 30000 in
+private theorem cutProof140 : Closed cutState140 :=
+  check_sound 218 cutState140 7157 (by decide +kernel)
+
+set_option maxHeartbeats 0 in
+set_option maxRecDepth 30000 in
+private theorem cutProof141 : Closed cutState141 :=
+  check_sound 218 cutState141 7158 (by decide +kernel)
+
+private theorem cutProof139 : Closed cutState139 :=
+  splitClosed cutState139 49 cutProof140 cutProof141
+
+private theorem cutProof133 : Closed cutState133 :=
+  splitClosed cutState133 44 cutProof134 cutProof139
+
+private theorem cutProof131 : Closed cutState131 :=
+  splitClosed cutState131 39 cutProof132 cutProof133
+
+set_option maxHeartbeats 0 in
+set_option maxRecDepth 30000 in
+private theorem cutProof143 : Closed cutState143 :=
+  check_sound 218 cutState143 1789 (by decide +kernel)
+
+set_option maxHeartbeats 0 in
+set_option maxRecDepth 30000 in
+private theorem cutProof145 : Closed cutState145 :=
+  check_sound 218 cutState145 3581 (by decide +kernel)
+
+set_option maxHeartbeats 0 in
+set_option maxRecDepth 30000 in
+private theorem cutProof146 : Closed cutState146 :=
+  check_sound 218 cutState146 3582 (by decide +kernel)
+
+private theorem cutProof144 : Closed cutState144 :=
+  splitClosed cutState144 124 cutProof145 cutProof146
+
+private theorem cutProof142 : Closed cutState142 :=
+  splitClosed cutState142 119 cutProof143 cutProof144
+
+private theorem cutProof130 : Closed cutState130 :=
+  splitClosed cutState130 114 cutProof131 cutProof142
+
+private theorem cutProof128 : Closed cutState128 :=
+  splitClosed cutState128 99 cutProof129 cutProof130
+
+private theorem cutProof124 : Closed cutState124 :=
+  splitClosed cutState124 94 cutProof125 cutProof128
+
+private theorem cutProof118 : Closed cutState118 :=
+  splitClosed cutState118 89 cutProof119 cutProof124
+
+private theorem cutProof116 : Closed cutState116 :=
+  splitClosed cutState116 84 cutProof117 cutProof118
+
+private theorem cutProof106 : Closed cutState106 :=
+  splitClosed cutState106 79 cutProof107 cutProof116
+
+private theorem cutProof59 : Closed cutState59 :=
+  splitClosed cutState59 69 cutProof60 cutProof106
+
+set_option maxHeartbeats 0 in
+set_option maxRecDepth 30000 in
+private theorem cutProof150 : Closed cutState150 :=
+  check_sound 218 cutState150 55 (by decide +kernel)
+
+set_option maxHeartbeats 0 in
+set_option maxRecDepth 30000 in
+private theorem cutProof152 : Closed cutState152 :=
+  check_sound 218 cutState152 113 (by decide +kernel)
+
+set_option maxHeartbeats 0 in
+set_option maxRecDepth 30000 in
+private theorem cutProof154 : Closed cutState154 :=
+  check_sound 218 cutState154 229 (by decide +kernel)
+
+set_option maxHeartbeats 0 in
+set_option maxRecDepth 30000 in
+private theorem cutProof156 : Closed cutState156 :=
+  check_sound 218 cutState156 461 (by decide +kernel)
+
+set_option maxHeartbeats 0 in
+set_option maxRecDepth 30000 in
+private theorem cutProof158 : Closed cutState158 :=
+  check_sound 218 cutState158 925 (by decide +kernel)
+
+set_option maxHeartbeats 0 in
+set_option maxRecDepth 30000 in
+private theorem cutProof159 : Closed cutState159 :=
+  check_sound 218 cutState159 926 (by decide +kernel)
+
+private theorem cutProof157 : Closed cutState157 :=
+  splitClosed cutState157 95 cutProof158 cutProof159
+
+private theorem cutProof155 : Closed cutState155 :=
+  splitClosed cutState155 88 cutProof156 cutProof157
+
+private theorem cutProof153 : Closed cutState153 :=
+  splitClosed cutState153 67 cutProof154 cutProof155
+
+private theorem cutProof151 : Closed cutState151 :=
+  splitClosed cutState151 60 cutProof152 cutProof153
+
+private theorem cutProof149 : Closed cutState149 :=
+  splitClosed cutState149 53 cutProof150 cutProof151
+
+set_option maxHeartbeats 0 in
+set_option maxRecDepth 30000 in
+private theorem cutProof162 : Closed cutState162 :=
+  check_sound 218 cutState162 115 (by decide +kernel)
+
+set_option maxHeartbeats 0 in
+set_option maxRecDepth 30000 in
+private theorem cutProof164 : Closed cutState164 :=
+  check_sound 218 cutState164 233 (by decide +kernel)
+
+set_option maxHeartbeats 0 in
+set_option maxRecDepth 30000 in
+private theorem cutProof166 : Closed cutState166 :=
+  check_sound 218 cutState166 469 (by decide +kernel)
+
+set_option maxHeartbeats 0 in
+set_option maxRecDepth 30000 in
+private theorem cutProof167 : Closed cutState167 :=
+  check_sound 218 cutState167 470 (by decide +kernel)
+
+private theorem cutProof165 : Closed cutState165 :=
+  splitClosed cutState165 58 cutProof166 cutProof167
+
+private theorem cutProof163 : Closed cutState163 :=
+  splitClosed cutState163 54 cutProof164 cutProof165
+
+private theorem cutProof161 : Closed cutState161 :=
+  splitClosed cutState161 50 cutProof162 cutProof163
+
+set_option maxHeartbeats 0 in
+set_option maxRecDepth 30000 in
+private theorem cutProof170 : Closed cutState170 :=
+  check_sound 218 cutState170 235 (by decide +kernel)
+
+set_option maxHeartbeats 0 in
+set_option maxRecDepth 30000 in
+private theorem cutProof172 : Closed cutState172 :=
+  check_sound 218 cutState172 473 (by decide +kernel)
+
+set_option maxHeartbeats 0 in
+set_option maxRecDepth 30000 in
+private theorem cutProof174 : Closed cutState174 :=
+  check_sound 218 cutState174 949 (by decide +kernel)
+
+set_option maxHeartbeats 0 in
+set_option maxRecDepth 30000 in
+private theorem cutProof175 : Closed cutState175 :=
+  check_sound 218 cutState175 950 (by decide +kernel)
+
+private theorem cutProof173 : Closed cutState173 :=
+  splitClosed cutState173 68 cutProof174 cutProof175
+
+private theorem cutProof171 : Closed cutState171 :=
+  splitClosed cutState171 67 cutProof172 cutProof173
+
+private theorem cutProof169 : Closed cutState169 :=
+  splitClosed cutState169 65 cutProof170 cutProof171
+
+set_option maxHeartbeats 0 in
+set_option maxRecDepth 30000 in
+private theorem cutProof177 : Closed cutState177 :=
+  check_sound 218 cutState177 237 (by decide +kernel)
+
+set_option maxHeartbeats 0 in
+set_option maxRecDepth 30000 in
+private theorem cutProof180 : Closed cutState180 :=
+  check_sound 218 cutState180 955 (by decide +kernel)
+
+set_option maxHeartbeats 0 in
+set_option maxRecDepth 30000 in
+private theorem cutProof182 : Closed cutState182 :=
+  check_sound 218 cutState182 1913 (by decide +kernel)
+
+set_option maxHeartbeats 0 in
+set_option maxRecDepth 30000 in
+private theorem cutProof184 : Closed cutState184 :=
+  check_sound 218 cutState184 3829 (by decide +kernel)
+
+set_option maxHeartbeats 0 in
+set_option maxRecDepth 30000 in
+private theorem cutProof185 : Closed cutState185 :=
+  check_sound 218 cutState185 3830 (by decide +kernel)
+
+private theorem cutProof183 : Closed cutState183 :=
+  splitClosed cutState183 49 cutProof184 cutProof185
+
+private theorem cutProof181 : Closed cutState181 :=
+  splitClosed cutState181 44 cutProof182 cutProof183
+
+private theorem cutProof179 : Closed cutState179 :=
+  splitClosed cutState179 39 cutProof180 cutProof181
+
+set_option maxHeartbeats 0 in
+set_option maxRecDepth 30000 in
+private theorem cutProof188 : Closed cutState188 :=
+  check_sound 218 cutState188 1915 (by decide +kernel)
+
+set_option maxHeartbeats 0 in
+set_option maxRecDepth 30000 in
+private theorem cutProof191 : Closed cutState191 :=
+  check_sound 218 cutState191 7667 (by decide +kernel)
+
+set_option maxHeartbeats 0 in
+set_option maxRecDepth 30000 in
+private theorem cutProof193 : Closed cutState193 :=
+  check_sound 218 cutState193 15337 (by decide +kernel)
+
+set_option maxHeartbeats 0 in
+set_option maxRecDepth 30000 in
+private theorem cutProof194 : Closed cutState194 :=
+  check_sound 218 cutState194 15338 (by decide +kernel)
+
+private theorem cutProof192 : Closed cutState192 :=
+  splitClosed cutState192 14 cutProof193 cutProof194
+
+private theorem cutProof190 : Closed cutState190 :=
+  splitClosed cutState190 4 cutProof191 cutProof192
+
+set_option maxHeartbeats 0 in
+set_option maxRecDepth 30000 in
+private theorem cutProof195 : Closed cutState195 :=
+  check_sound 218 cutState195 3834 (by decide +kernel)
+
+private theorem cutProof189 : Closed cutState189 :=
+  splitClosed cutState189 49 cutProof190 cutProof195
+
+private theorem cutProof187 : Closed cutState187 :=
+  splitClosed cutState187 44 cutProof188 cutProof189
+
+set_option maxHeartbeats 0 in
+set_option maxRecDepth 30000 in
+private theorem cutProof197 : Closed cutState197 :=
+  check_sound 218 cutState197 1917 (by decide +kernel)
+
+set_option maxHeartbeats 0 in
+set_option maxRecDepth 30000 in
+private theorem cutProof199 : Closed cutState199 :=
+  check_sound 218 cutState199 3837 (by decide +kernel)
+
+set_option maxHeartbeats 0 in
+set_option maxRecDepth 30000 in
+private theorem cutProof201 : Closed cutState201 :=
+  check_sound 218 cutState201 7677 (by decide +kernel)
+
+set_option maxHeartbeats 0 in
+set_option maxRecDepth 30000 in
+private theorem cutProof202 : Closed cutState202 :=
+  check_sound 218 cutState202 7678 (by decide +kernel)
+
+private theorem cutProof200 : Closed cutState200 :=
+  splitClosed cutState200 134 cutProof201 cutProof202
+
+private theorem cutProof198 : Closed cutState198 :=
+  splitClosed cutState198 129 cutProof199 cutProof200
+
+private theorem cutProof196 : Closed cutState196 :=
+  splitClosed cutState196 124 cutProof197 cutProof198
+
+private theorem cutProof186 : Closed cutState186 :=
+  splitClosed cutState186 119 cutProof187 cutProof196
+
+private theorem cutProof178 : Closed cutState178 :=
+  splitClosed cutState178 114 cutProof179 cutProof186
+
+private theorem cutProof176 : Closed cutState176 :=
+  splitClosed cutState176 99 cutProof177 cutProof178
+
+private theorem cutProof168 : Closed cutState168 :=
+  splitClosed cutState168 89 cutProof169 cutProof176
+
+private theorem cutProof160 : Closed cutState160 :=
+  splitClosed cutState160 84 cutProof161 cutProof168
+
+private theorem cutProof148 : Closed cutState148 :=
+  splitClosed cutState148 79 cutProof149 cutProof160
+
+set_option maxHeartbeats 0 in
+set_option maxRecDepth 30000 in
+private theorem cutProof206 : Closed cutState206 :=
+  check_sound 218 cutState206 119 (by decide +kernel)
+
+set_option maxHeartbeats 0 in
+set_option maxRecDepth 30000 in
+private theorem cutProof208 : Closed cutState208 :=
+  check_sound 218 cutState208 241 (by decide +kernel)
+
+set_option maxHeartbeats 0 in
+set_option maxRecDepth 30000 in
+private theorem cutProof210 : Closed cutState210 :=
+  check_sound 218 cutState210 485 (by decide +kernel)
+
+set_option maxHeartbeats 0 in
+set_option maxRecDepth 30000 in
+private theorem cutProof212 : Closed cutState212 :=
+  check_sound 218 cutState212 973 (by decide +kernel)
+
+set_option maxHeartbeats 0 in
+set_option maxRecDepth 30000 in
+private theorem cutProof213 : Closed cutState213 :=
+  check_sound 218 cutState213 974 (by decide +kernel)
+
+private theorem cutProof211 : Closed cutState211 :=
+  splitClosed cutState211 62 cutProof212 cutProof213
+
+private theorem cutProof209 : Closed cutState209 :=
+  splitClosed cutState209 60 cutProof210 cutProof211
+
+private theorem cutProof207 : Closed cutState207 :=
+  splitClosed cutState207 56 cutProof208 cutProof209
+
+private theorem cutProof205 : Closed cutState205 :=
+  splitClosed cutState205 52 cutProof206 cutProof207
+
+set_option maxHeartbeats 0 in
+set_option maxRecDepth 30000 in
+private theorem cutProof216 : Closed cutState216 :=
+  check_sound 218 cutState216 243 (by decide +kernel)
+
+set_option maxHeartbeats 0 in
+set_option maxRecDepth 30000 in
+private theorem cutProof218 : Closed cutState218 :=
+  check_sound 218 cutState218 489 (by decide +kernel)
+
+set_option maxHeartbeats 0 in
+set_option maxRecDepth 30000 in
+private theorem cutProof220 : Closed cutState220 :=
+  check_sound 218 cutState220 981 (by decide +kernel)
+
+set_option maxHeartbeats 0 in
+set_option maxRecDepth 30000 in
+private theorem cutProof222 : Closed cutState222 :=
+  check_sound 218 cutState222 1965 (by decide +kernel)
+
+set_option maxHeartbeats 0 in
+set_option maxRecDepth 30000 in
+private theorem cutProof224 : Closed cutState224 :=
+  check_sound 218 cutState224 3933 (by decide +kernel)
+
+set_option maxHeartbeats 0 in
+set_option maxRecDepth 30000 in
+private theorem cutProof225 : Closed cutState225 :=
+  check_sound 218 cutState225 3934 (by decide +kernel)
+
+private theorem cutProof223 : Closed cutState223 :=
+  splitClosed cutState223 68 cutProof224 cutProof225
+
+private theorem cutProof221 : Closed cutState221 :=
+  splitClosed cutState221 62 cutProof222 cutProof223
+
+private theorem cutProof219 : Closed cutState219 :=
+  splitClosed cutState219 56 cutProof220 cutProof221
+
+private theorem cutProof217 : Closed cutState217 :=
+  splitClosed cutState217 50 cutProof218 cutProof219
+
+private theorem cutProof215 : Closed cutState215 :=
+  splitClosed cutState215 44 cutProof216 cutProof217
+
+set_option maxHeartbeats 0 in
+set_option maxRecDepth 30000 in
+private theorem cutProof228 : Closed cutState228 :=
+  check_sound 218 cutState228 491 (by decide +kernel)
+
+set_option maxHeartbeats 0 in
+set_option maxRecDepth 30000 in
+private theorem cutProof230 : Closed cutState230 :=
+  check_sound 218 cutState230 985 (by decide +kernel)
+
+set_option maxHeartbeats 0 in
+set_option maxRecDepth 30000 in
+private theorem cutProof232 : Closed cutState232 :=
+  check_sound 218 cutState232 1973 (by decide +kernel)
+
+set_option maxHeartbeats 0 in
+set_option maxRecDepth 30000 in
+private theorem cutProof235 : Closed cutState235 :=
+  check_sound 218 cutState235 7899 (by decide +kernel)
+
+set_option maxHeartbeats 0 in
+set_option maxRecDepth 30000 in
+private theorem cutProof236 : Closed cutState236 :=
+  check_sound 218 cutState236 7900 (by decide +kernel)
+
+private theorem cutProof234 : Closed cutState234 :=
+  splitClosed cutState234 46 cutProof235 cutProof236
+
+set_option maxHeartbeats 0 in
+set_option maxRecDepth 30000 in
+private theorem cutProof237 : Closed cutState237 :=
+  check_sound 218 cutState237 3950 (by decide +kernel)
+
+private theorem cutProof233 : Closed cutState233 :=
+  splitClosed cutState233 62 cutProof234 cutProof237
+
+private theorem cutProof231 : Closed cutState231 :=
+  splitClosed cutState231 60 cutProof232 cutProof233
+
+private theorem cutProof229 : Closed cutState229 :=
+  splitClosed cutState229 56 cutProof230 cutProof231
+
+private theorem cutProof227 : Closed cutState227 :=
+  splitClosed cutState227 52 cutProof228 cutProof229
+
+set_option maxHeartbeats 0 in
+set_option maxRecDepth 30000 in
+private theorem cutProof241 : Closed cutState241 :=
+  check_sound 218 cutState241 1975 (by decide +kernel)
+
+set_option maxHeartbeats 0 in
+set_option maxRecDepth 30000 in
+private theorem cutProof242 : Closed cutState242 :=
+  check_sound 218 cutState242 1976 (by decide +kernel)
+
+private theorem cutProof240 : Closed cutState240 :=
+  splitClosed cutState240 49 cutProof241 cutProof242
+
+set_option maxHeartbeats 0 in
+set_option maxRecDepth 30000 in
+private theorem cutProof244 : Closed cutState244 :=
+  check_sound 218 cutState244 1977 (by decide +kernel)
+
+set_option maxHeartbeats 0 in
+set_option maxRecDepth 30000 in
+private theorem cutProof246 : Closed cutState246 :=
+  check_sound 218 cutState246 3957 (by decide +kernel)
+
+set_option maxHeartbeats 0 in
+set_option maxRecDepth 30000 in
+private theorem cutProof248 : Closed cutState248 :=
+  check_sound 218 cutState248 7917 (by decide +kernel)
+
+set_option maxHeartbeats 0 in
+set_option maxRecDepth 30000 in
+private theorem cutProof250 : Closed cutState250 :=
+  check_sound 218 cutState250 15837 (by decide +kernel)
+
+set_option maxHeartbeats 0 in
+set_option maxRecDepth 30000 in
+private theorem cutProof251 : Closed cutState251 :=
+  check_sound 218 cutState251 15838 (by decide +kernel)
+
+private theorem cutProof249 : Closed cutState249 :=
+  splitClosed cutState249 69 cutProof250 cutProof251
+
+private theorem cutProof247 : Closed cutState247 :=
+  splitClosed cutState247 64 cutProof248 cutProof249
+
+private theorem cutProof245 : Closed cutState245 :=
+  splitClosed cutState245 59 cutProof246 cutProof247
+
+private theorem cutProof243 : Closed cutState243 :=
+  splitClosed cutState243 49 cutProof244 cutProof245
+
+private theorem cutProof239 : Closed cutState239 :=
+  splitClosed cutState239 39 cutProof240 cutProof243
+
+set_option maxHeartbeats 0 in
+set_option maxRecDepth 30000 in
+private theorem cutProof254 : Closed cutState254 :=
+  check_sound 218 cutState254 1979 (by decide +kernel)
+
+set_option maxHeartbeats 0 in
+set_option maxRecDepth 30000 in
+private theorem cutProof256 : Closed cutState256 :=
+  check_sound 218 cutState256 3961 (by decide +kernel)
+
+set_option maxHeartbeats 0 in
+set_option maxRecDepth 30000 in
+private theorem cutProof258 : Closed cutState258 :=
+  check_sound 218 cutState258 7925 (by decide +kernel)
+
+set_option maxHeartbeats 0 in
+set_option maxRecDepth 30000 in
+private theorem cutProof260 : Closed cutState260 :=
+  check_sound 218 cutState260 15853 (by decide +kernel)
+
+set_option maxHeartbeats 0 in
+set_option maxRecDepth 30000 in
+private theorem cutProof262 : Closed cutState262 :=
+  check_sound 218 cutState262 31709 (by decide +kernel)
+
+set_option maxHeartbeats 0 in
+set_option maxRecDepth 30000 in
+private theorem cutProof263 : Closed cutState263 :=
+  check_sound 218 cutState263 31710 (by decide +kernel)
+
+private theorem cutProof261 : Closed cutState261 :=
+  splitClosed cutState261 46 cutProof262 cutProof263
+
+private theorem cutProof259 : Closed cutState259 :=
+  splitClosed cutState259 42 cutProof260 cutProof261
+
+private theorem cutProof257 : Closed cutState257 :=
+  splitClosed cutState257 34 cutProof258 cutProof259
+
+private theorem cutProof255 : Closed cutState255 :=
+  splitClosed cutState255 30 cutProof256 cutProof257
+
+private theorem cutProof253 : Closed cutState253 :=
+  splitClosed cutState253 26 cutProof254 cutProof255
+
+set_option maxHeartbeats 0 in
+set_option maxRecDepth 30000 in
+private theorem cutProof266 : Closed cutState266 :=
+  check_sound 218 cutState266 3963 (by decide +kernel)
+
+set_option maxHeartbeats 0 in
+set_option maxRecDepth 30000 in
+private theorem cutProof268 : Closed cutState268 :=
+  check_sound 218 cutState268 7929 (by decide +kernel)
+
+set_option maxHeartbeats 0 in
+set_option maxRecDepth 30000 in
+private theorem cutProof271 : Closed cutState271 :=
+  check_sound 218 cutState271 31723 (by decide +kernel)
+
+set_option maxHeartbeats 0 in
+set_option maxRecDepth 30000 in
+private theorem cutProof273 : Closed cutState273 :=
+  check_sound 218 cutState273 63449 (by decide +kernel)
+
+set_option maxHeartbeats 0 in
+set_option maxRecDepth 30000 in
+private theorem cutProof275 : Closed cutState275 :=
+  check_sound 218 cutState275 126901 (by decide +kernel)
+
+set_option maxHeartbeats 0 in
+set_option maxRecDepth 30000 in
+private theorem cutProof277 : Closed cutState277 :=
+  check_sound 218 cutState277 253805 (by decide +kernel)
+
+set_option maxHeartbeats 0 in
+set_option maxRecDepth 30000 in
+private theorem cutProof278 : Closed cutState278 :=
+  check_sound 218 cutState278 253806 (by decide +kernel)
+
+private theorem cutProof276 : Closed cutState276 :=
+  splitClosed cutState276 18 cutProof277 cutProof278
+
+private theorem cutProof274 : Closed cutState274 :=
+  splitClosed cutState274 14 cutProof275 cutProof276
+
+private theorem cutProof272 : Closed cutState272 :=
+  splitClosed cutState272 6 cutProof273 cutProof274
+
+private theorem cutProof270 : Closed cutState270 :=
+  splitClosed cutState270 2 cutProof271 cutProof272
+
+set_option maxHeartbeats 0 in
+set_option maxRecDepth 30000 in
+private theorem cutProof281 : Closed cutState281 :=
+  check_sound 218 cutState281 63451 (by decide +kernel)
+
+set_option maxHeartbeats 0 in
+set_option maxRecDepth 30000 in
+private theorem cutProof282 : Closed cutState282 :=
+  check_sound 218 cutState282 63452 (by decide +kernel)
+
+private theorem cutProof280 : Closed cutState280 :=
+  splitClosed cutState280 10 cutProof281 cutProof282
+
+set_option maxHeartbeats 0 in
+set_option maxRecDepth 30000 in
+private theorem cutProof284 : Closed cutState284 :=
+  check_sound 218 cutState284 63453 (by decide +kernel)
+
+set_option maxHeartbeats 0 in
+set_option maxRecDepth 30000 in
+private theorem cutProof286 : Closed cutState286 :=
+  check_sound 218 cutState286 126909 (by decide +kernel)
+
+set_option maxHeartbeats 0 in
+set_option maxRecDepth 30000 in
+private theorem cutProof287 : Closed cutState287 :=
+  check_sound 218 cutState287 126910 (by decide +kernel)
+
+private theorem cutProof285 : Closed cutState285 :=
+  splitClosed cutState285 46 cutProof286 cutProof287
+
+private theorem cutProof283 : Closed cutState283 :=
+  splitClosed cutState283 42 cutProof284 cutProof285
+
+private theorem cutProof279 : Closed cutState279 :=
+  splitClosed cutState279 40 cutProof280 cutProof283
+
+private theorem cutProof269 : Closed cutState269 :=
+  splitClosed cutState269 36 cutProof270 cutProof279
+
+private theorem cutProof267 : Closed cutState267 :=
+  splitClosed cutState267 34 cutProof268 cutProof269
+
+private theorem cutProof265 : Closed cutState265 :=
+  splitClosed cutState265 30 cutProof266 cutProof267
+
+set_option maxHeartbeats 0 in
+set_option maxRecDepth 30000 in
+private theorem cutProof290 : Closed cutState290 :=
+  check_sound 218 cutState290 7931 (by decide +kernel)
+
+set_option maxHeartbeats 0 in
+set_option maxRecDepth 30000 in
+private theorem cutProof292 : Closed cutState292 :=
+  check_sound 218 cutState292 15865 (by decide +kernel)
+
+set_option maxHeartbeats 0 in
+set_option maxRecDepth 30000 in
+private theorem cutProof294 : Closed cutState294 :=
+  check_sound 218 cutState294 31733 (by decide +kernel)
+
+set_option maxHeartbeats 0 in
+set_option maxRecDepth 30000 in
+private theorem cutProof295 : Closed cutState295 :=
+  check_sound 218 cutState295 31734 (by decide +kernel)
+
+private theorem cutProof293 : Closed cutState293 :=
+  splitClosed cutState293 42 cutProof294 cutProof295
+
+private theorem cutProof291 : Closed cutState291 :=
+  splitClosed cutState291 34 cutProof292 cutProof293
+
+private theorem cutProof289 : Closed cutState289 :=
+  splitClosed cutState289 30 cutProof290 cutProof291
+
+set_option maxHeartbeats 0 in
+set_option maxRecDepth 30000 in
+private theorem cutProof297 : Closed cutState297 :=
+  check_sound 218 cutState297 7933 (by decide +kernel)
+
+set_option maxHeartbeats 0 in
+set_option maxRecDepth 30000 in
+private theorem cutProof299 : Closed cutState299 :=
+  check_sound 218 cutState299 15869 (by decide +kernel)
+
+set_option maxHeartbeats 0 in
+set_option maxRecDepth 30000 in
+private theorem cutProof302 : Closed cutState302 :=
+  check_sound 218 cutState302 31741 (by decide +kernel)
+
+set_option maxHeartbeats 0 in
+set_option maxRecDepth 30000 in
+private theorem cutProof304 : Closed cutState304 :=
+  check_sound 218 cutState304 63485 (by decide +kernel)
+
+set_option maxHeartbeats 0 in
+set_option maxRecDepth 30000 in
+private theorem cutProof305 : Closed cutState305 :=
+  check_sound 218 cutState305 63486 (by decide +kernel)
+
+private theorem cutProof303 : Closed cutState303 :=
+  splitClosed cutState303 8 cutProof304 cutProof305
+
+private theorem cutProof301 : Closed cutState301 :=
+  splitClosed cutState301 20 cutProof302 cutProof303
+
+private theorem cutProof300 : Closed cutState300 :=
+  forceClosed cutState300 32 6 98 (by decide +kernel) cutProof301
+
+private theorem cutProof298 : Closed cutState298 :=
+  splitClosed cutState298 92 cutProof299 cutProof300
+
+private theorem cutProof296 : Closed cutState296 :=
+  splitClosed cutState296 86 cutProof297 cutProof298
+
+private theorem cutProof288 : Closed cutState288 :=
+  splitClosed cutState288 68 cutProof289 cutProof296
+
+private theorem cutProof264 : Closed cutState264 :=
+  splitClosed cutState264 62 cutProof265 cutProof288
+
+private theorem cutProof252 : Closed cutState252 :=
+  splitClosed cutState252 56 cutProof253 cutProof264
+
+private theorem cutProof238 : Closed cutState238 :=
+  splitClosed cutState238 50 cutProof239 cutProof252
+
+private theorem cutProof226 : Closed cutState226 :=
+  splitClosed cutState226 44 cutProof227 cutProof238
+
+private theorem cutProof214 : Closed cutState214 :=
+  splitClosed cutState214 38 cutProof215 cutProof226
+
+private theorem cutProof204 : Closed cutState204 :=
+  splitClosed cutState204 32 cutProof205 cutProof214
+
+set_option maxHeartbeats 0 in
+set_option maxRecDepth 30000 in
+private theorem cutProof309 : Closed cutState309 :=
+  check_sound 218 cutState309 247 (by decide +kernel)
+
+set_option maxHeartbeats 0 in
+set_option maxRecDepth 30000 in
+private theorem cutProof311 : Closed cutState311 :=
+  check_sound 218 cutState311 497 (by decide +kernel)
+
+set_option maxHeartbeats 0 in
+set_option maxRecDepth 30000 in
+private theorem cutProof312 : Closed cutState312 :=
+  check_sound 218 cutState312 498 (by decide +kernel)
+
+private theorem cutProof310 : Closed cutState310 :=
+  splitClosed cutState310 66 cutProof311 cutProof312
+
+private theorem cutProof308 : Closed cutState308 :=
+  splitClosed cutState308 56 cutProof309 cutProof310
+
+set_option maxHeartbeats 0 in
+set_option maxRecDepth 30000 in
+private theorem cutProof315 : Closed cutState315 :=
+  check_sound 218 cutState315 499 (by decide +kernel)
+
+set_option maxHeartbeats 0 in
+set_option maxRecDepth 30000 in
+private theorem cutProof317 : Closed cutState317 :=
+  check_sound 218 cutState317 1001 (by decide +kernel)
+
+set_option maxHeartbeats 0 in
+set_option maxRecDepth 30000 in
+private theorem cutProof319 : Closed cutState319 :=
+  check_sound 218 cutState319 2005 (by decide +kernel)
+
+set_option maxHeartbeats 0 in
+set_option maxRecDepth 30000 in
+private theorem cutProof320 : Closed cutState320 :=
+  check_sound 218 cutState320 2006 (by decide +kernel)
+
+private theorem cutProof318 : Closed cutState318 :=
+  splitClosed cutState318 53 cutProof319 cutProof320
+
+private theorem cutProof316 : Closed cutState316 :=
+  splitClosed cutState316 46 cutProof317 cutProof318
+
+private theorem cutProof314 : Closed cutState314 :=
+  splitClosed cutState314 39 cutProof315 cutProof316
+
+set_option maxHeartbeats 0 in
+set_option maxRecDepth 30000 in
+private theorem cutProof323 : Closed cutState323 :=
+  check_sound 218 cutState323 1003 (by decide +kernel)
+
+set_option maxHeartbeats 0 in
+set_option maxRecDepth 30000 in
+private theorem cutProof325 : Closed cutState325 :=
+  check_sound 218 cutState325 2009 (by decide +kernel)
+
+set_option maxHeartbeats 0 in
+set_option maxRecDepth 30000 in
+private theorem cutProof327 : Closed cutState327 :=
+  check_sound 218 cutState327 4021 (by decide +kernel)
+
+set_option maxHeartbeats 0 in
+set_option maxRecDepth 30000 in
+private theorem cutProof329 : Closed cutState329 :=
+  check_sound 218 cutState329 8045 (by decide +kernel)
+
+set_option maxHeartbeats 0 in
+set_option maxRecDepth 30000 in
+private theorem cutProof330 : Closed cutState330 :=
+  check_sound 218 cutState330 8046 (by decide +kernel)
+
+private theorem cutProof328 : Closed cutState328 :=
+  splitClosed cutState328 58 cutProof329 cutProof330
+
+private theorem cutProof326 : Closed cutState326 :=
+  splitClosed cutState326 56 cutProof327 cutProof328
+
+private theorem cutProof324 : Closed cutState324 :=
+  splitClosed cutState324 54 cutProof325 cutProof326
+
+private theorem cutProof322 : Closed cutState322 :=
+  splitClosed cutState322 52 cutProof323 cutProof324
+
+set_option maxHeartbeats 0 in
+set_option maxRecDepth 30000 in
+private theorem cutProof332 : Closed cutState332 :=
+  check_sound 218 cutState332 1005 (by decide +kernel)
+
+set_option maxHeartbeats 0 in
+set_option maxRecDepth 30000 in
+private theorem cutProof334 : Closed cutState334 :=
+  check_sound 218 cutState334 2013 (by decide +kernel)
+
+set_option maxHeartbeats 0 in
+set_option maxRecDepth 30000 in
+private theorem cutProof337 : Closed cutState337 :=
+  check_sound 218 cutState337 8059 (by decide +kernel)
+
+set_option maxHeartbeats 0 in
+set_option maxRecDepth 30000 in
+private theorem cutProof338 : Closed cutState338 :=
+  check_sound 218 cutState338 8060 (by decide +kernel)
+
+private theorem cutProof336 : Closed cutState336 :=
+  splitClosed cutState336 81 cutProof337 cutProof338
+
+set_option maxHeartbeats 0 in
+set_option maxRecDepth 30000 in
+private theorem cutProof339 : Closed cutState339 :=
+  check_sound 218 cutState339 4030 (by decide +kernel)
+
+private theorem cutProof335 : Closed cutState335 :=
+  splitClosed cutState335 95 cutProof336 cutProof339
+
+private theorem cutProof333 : Closed cutState333 :=
+  splitClosed cutState333 93 cutProof334 cutProof335
+
+private theorem cutProof331 : Closed cutState331 :=
+  splitClosed cutState331 91 cutProof332 cutProof333
+
+private theorem cutProof321 : Closed cutState321 :=
+  splitClosed cutState321 89 cutProof322 cutProof331
+
+private theorem cutProof313 : Closed cutState313 :=
+  splitClosed cutState313 87 cutProof314 cutProof321
+
+private theorem cutProof307 : Closed cutState307 :=
+  splitClosed cutState307 85 cutProof308 cutProof313
+
+set_option maxHeartbeats 0 in
+set_option maxRecDepth 30000 in
+private theorem cutProof343 : Closed cutState343 :=
+  check_sound 218 cutState343 503 (by decide +kernel)
+
+set_option maxHeartbeats 0 in
+set_option maxRecDepth 30000 in
+private theorem cutProof345 : Closed cutState345 :=
+  check_sound 218 cutState345 1009 (by decide +kernel)
+
+set_option maxHeartbeats 0 in
+set_option maxRecDepth 30000 in
+private theorem cutProof346 : Closed cutState346 :=
+  check_sound 218 cutState346 1010 (by decide +kernel)
+
+private theorem cutProof344 : Closed cutState344 :=
+  splitClosed cutState344 68 cutProof345 cutProof346
+
+private theorem cutProof342 : Closed cutState342 :=
+  splitClosed cutState342 62 cutProof343 cutProof344
+
+set_option maxHeartbeats 0 in
+set_option maxRecDepth 30000 in
+private theorem cutProof349 : Closed cutState349 :=
+  check_sound 218 cutState349 1011 (by decide +kernel)
+
+set_option maxHeartbeats 0 in
+set_option maxRecDepth 30000 in
+private theorem cutProof351 : Closed cutState351 :=
+  check_sound 218 cutState351 2025 (by decide +kernel)
+
+set_option maxHeartbeats 0 in
+set_option maxRecDepth 30000 in
+private theorem cutProof352 : Closed cutState352 :=
+  check_sound 218 cutState352 2026 (by decide +kernel)
+
+private theorem cutProof350 : Closed cutState350 :=
+  splitClosed cutState350 68 cutProof351 cutProof352
+
+private theorem cutProof348 : Closed cutState348 :=
+  splitClosed cutState348 67 cutProof349 cutProof350
+
+set_option maxHeartbeats 0 in
+set_option maxRecDepth 30000 in
+private theorem cutProof354 : Closed cutState354 :=
+  check_sound 218 cutState354 1013 (by decide +kernel)
+
+set_option maxHeartbeats 0 in
+set_option maxRecDepth 30000 in
+private theorem cutProof357 : Closed cutState357 :=
+  check_sound 218 cutState357 4059 (by decide +kernel)
+
+set_option maxHeartbeats 0 in
+set_option maxRecDepth 30000 in
+private theorem cutProof359 : Closed cutState359 :=
+  check_sound 218 cutState359 8121 (by decide +kernel)
+
+set_option maxHeartbeats 0 in
+set_option maxRecDepth 30000 in
+private theorem cutProof360 : Closed cutState360 :=
+  check_sound 218 cutState360 8122 (by decide +kernel)
+
+private theorem cutProof358 : Closed cutState358 :=
+  splitClosed cutState358 71 cutProof359 cutProof360
+
+private theorem cutProof356 : Closed cutState356 :=
+  splitClosed cutState356 69 cutProof357 cutProof358
+
+set_option maxHeartbeats 0 in
+set_option maxRecDepth 30000 in
+private theorem cutProof363 : Closed cutState363 :=
+  check_sound 218 cutState363 8123 (by decide +kernel)
+
+set_option maxHeartbeats 0 in
+set_option maxRecDepth 30000 in
+private theorem cutProof364 : Closed cutState364 :=
+  check_sound 218 cutState364 8124 (by decide +kernel)
+
+private theorem cutProof362 : Closed cutState362 :=
+  splitClosed cutState362 71 cutProof363 cutProof364
+
+set_option maxHeartbeats 0 in
+set_option maxRecDepth 30000 in
+private theorem cutProof367 : Closed cutState367 :=
+  check_sound 218 cutState367 16251 (by decide +kernel)
+
+set_option maxHeartbeats 0 in
+set_option maxRecDepth 30000 in
+private theorem cutProof369 : Closed cutState369 :=
+  check_sound 218 cutState369 32505 (by decide +kernel)
+
+set_option maxHeartbeats 0 in
+set_option maxRecDepth 30000 in
+private theorem cutProof370 : Closed cutState370 :=
+  check_sound 218 cutState370 32506 (by decide +kernel)
+
+private theorem cutProof368 : Closed cutState368 :=
+  splitClosed cutState368 75 cutProof369 cutProof370
+
+private theorem cutProof366 : Closed cutState366 :=
+  splitClosed cutState366 73 cutProof367 cutProof368
+
+set_option maxHeartbeats 0 in
+set_option maxRecDepth 30000 in
+private theorem cutProof373 : Closed cutState373 :=
+  check_sound 218 cutState373 32507 (by decide +kernel)
+
+set_option maxHeartbeats 0 in
+set_option maxRecDepth 30000 in
+private theorem cutProof374 : Closed cutState374 :=
+  check_sound 218 cutState374 32508 (by decide +kernel)
+
+private theorem cutProof372 : Closed cutState372 :=
+  splitClosed cutState372 42 cutProof373 cutProof374
+
+set_option maxHeartbeats 0 in
+set_option maxRecDepth 30000 in
+private theorem cutProof376 : Closed cutState376 :=
+  check_sound 218 cutState376 32509 (by decide +kernel)
+
+set_option maxHeartbeats 0 in
+set_option maxRecDepth 30000 in
+private theorem cutProof377 : Closed cutState377 :=
+  check_sound 218 cutState377 32510 (by decide +kernel)
+
+private theorem cutProof375 : Closed cutState375 :=
+  splitClosed cutState375 92 cutProof376 cutProof377
+
+private theorem cutProof371 : Closed cutState371 :=
+  splitClosed cutState371 68 cutProof372 cutProof375
+
+private theorem cutProof365 : Closed cutState365 :=
+  splitClosed cutState365 62 cutProof366 cutProof371
+
+private theorem cutProof361 : Closed cutState361 :=
+  splitClosed cutState361 56 cutProof362 cutProof365
+
+private theorem cutProof355 : Closed cutState355 :=
+  splitClosed cutState355 50 cutProof356 cutProof361
+
+private theorem cutProof353 : Closed cutState353 :=
+  splitClosed cutState353 44 cutProof354 cutProof355
+
+private theorem cutProof347 : Closed cutState347 :=
+  splitClosed cutState347 38 cutProof348 cutProof353
+
+private theorem cutProof341 : Closed cutState341 :=
+  splitClosed cutState341 32 cutProof342 cutProof347
+
+set_option maxHeartbeats 0 in
+set_option maxRecDepth 30000 in
+private theorem cutProof381 : Closed cutState381 :=
+  check_sound 218 cutState381 1015 (by decide +kernel)
+
+set_option maxHeartbeats 0 in
+set_option maxRecDepth 30000 in
+private theorem cutProof382 : Closed cutState382 :=
+  check_sound 218 cutState382 1016 (by decide +kernel)
+
+private theorem cutProof380 : Closed cutState380 :=
+  splitClosed cutState380 75 cutProof381 cutProof382
+
+set_option maxHeartbeats 0 in
+set_option maxRecDepth 30000 in
+private theorem cutProof384 : Closed cutState384 :=
+  check_sound 218 cutState384 1017 (by decide +kernel)
+
+set_option maxHeartbeats 0 in
+set_option maxRecDepth 30000 in
+private theorem cutProof386 : Closed cutState386 :=
+  check_sound 218 cutState386 2037 (by decide +kernel)
+
+set_option maxHeartbeats 0 in
+set_option maxRecDepth 30000 in
+private theorem cutProof388 : Closed cutState388 :=
+  check_sound 218 cutState388 4077 (by decide +kernel)
+
+set_option maxHeartbeats 0 in
+set_option maxRecDepth 30000 in
+private theorem cutProof389 : Closed cutState389 :=
+  check_sound 218 cutState389 4078 (by decide +kernel)
+
+private theorem cutProof387 : Closed cutState387 :=
+  splitClosed cutState387 79 cutProof388 cutProof389
+
+private theorem cutProof385 : Closed cutState385 :=
+  splitClosed cutState385 78 cutProof386 cutProof387
+
+private theorem cutProof383 : Closed cutState383 :=
+  splitClosed cutState383 75 cutProof384 cutProof385
+
+private theorem cutProof379 : Closed cutState379 :=
+  splitClosed cutState379 73 cutProof380 cutProof383
+
+set_option maxHeartbeats 0 in
+set_option maxRecDepth 30000 in
+private theorem cutProof392 : Closed cutState392 :=
+  check_sound 218 cutState392 1019 (by decide +kernel)
+
+set_option maxHeartbeats 0 in
+set_option maxRecDepth 30000 in
+private theorem cutProof394 : Closed cutState394 :=
+  check_sound 218 cutState394 2041 (by decide +kernel)
+
+set_option maxHeartbeats 0 in
+set_option maxRecDepth 30000 in
+private theorem cutProof396 : Closed cutState396 :=
+  check_sound 218 cutState396 4085 (by decide +kernel)
+
+set_option maxHeartbeats 0 in
+set_option maxRecDepth 30000 in
+private theorem cutProof398 : Closed cutState398 :=
+  check_sound 218 cutState398 8173 (by decide +kernel)
+
+set_option maxHeartbeats 0 in
+set_option maxRecDepth 30000 in
+private theorem cutProof400 : Closed cutState400 :=
+  check_sound 218 cutState400 16349 (by decide +kernel)
+
+set_option maxHeartbeats 0 in
+set_option maxRecDepth 30000 in
+private theorem cutProof401 : Closed cutState401 :=
+  check_sound 218 cutState401 16350 (by decide +kernel)
+
+private theorem cutProof399 : Closed cutState399 :=
+  splitClosed cutState399 79 cutProof400 cutProof401
+
+private theorem cutProof397 : Closed cutState397 :=
+  splitClosed cutState397 76 cutProof398 cutProof399
+
+private theorem cutProof395 : Closed cutState395 :=
+  splitClosed cutState395 75 cutProof396 cutProof397
+
+private theorem cutProof393 : Closed cutState393 :=
+  splitClosed cutState393 73 cutProof394 cutProof395
+
+private theorem cutProof391 : Closed cutState391 :=
+  splitClosed cutState391 72 cutProof392 cutProof393
+
+set_option maxHeartbeats 0 in
+set_option maxRecDepth 30000 in
+private theorem cutProof404 : Closed cutState404 :=
+  check_sound 218 cutState404 2043 (by decide +kernel)
+
+set_option maxHeartbeats 0 in
+set_option maxRecDepth 30000 in
+private theorem cutProof406 : Closed cutState406 :=
+  check_sound 218 cutState406 4089 (by decide +kernel)
+
+set_option maxHeartbeats 0 in
+set_option maxRecDepth 30000 in
+private theorem cutProof408 : Closed cutState408 :=
+  check_sound 218 cutState408 8181 (by decide +kernel)
+
+set_option maxHeartbeats 0 in
+set_option maxRecDepth 30000 in
+private theorem cutProof410 : Closed cutState410 :=
+  check_sound 218 cutState410 16365 (by decide +kernel)
+
+set_option maxHeartbeats 0 in
+set_option maxRecDepth 30000 in
+private theorem cutProof412 : Closed cutState412 :=
+  check_sound 218 cutState412 32733 (by decide +kernel)
+
+set_option maxHeartbeats 0 in
+set_option maxRecDepth 30000 in
+private theorem cutProof414 : Closed cutState414 :=
+  check_sound 218 cutState414 65469 (by decide +kernel)
+
+set_option maxHeartbeats 0 in
+set_option maxRecDepth 30000 in
+private theorem cutProof415 : Closed cutState415 :=
+  check_sound 218 cutState415 65470 (by decide +kernel)
+
+private theorem cutProof413 : Closed cutState413 :=
+  splitClosed cutState413 68 cutProof414 cutProof415
+
+private theorem cutProof411 : Closed cutState411 :=
+  splitClosed cutState411 65 cutProof412 cutProof413
+
+private theorem cutProof409 : Closed cutState409 :=
+  splitClosed cutState409 62 cutProof410 cutProof411
+
+private theorem cutProof407 : Closed cutState407 :=
+  splitClosed cutState407 59 cutProof408 cutProof409
+
+private theorem cutProof405 : Closed cutState405 :=
+  splitClosed cutState405 56 cutProof406 cutProof407
+
+private theorem cutProof403 : Closed cutState403 :=
+  splitClosed cutState403 53 cutProof404 cutProof405
+
+set_option maxHeartbeats 0 in
+set_option maxRecDepth 30000 in
+private theorem cutProof418 : Closed cutState418 :=
+  check_sound 218 cutState418 4091 (by decide +kernel)
+
+set_option maxHeartbeats 0 in
+set_option maxRecDepth 30000 in
+private theorem cutProof420 : Closed cutState420 :=
+  check_sound 218 cutState420 8185 (by decide +kernel)
+
+set_option maxHeartbeats 0 in
+set_option maxRecDepth 30000 in
+private theorem cutProof422 : Closed cutState422 :=
+  check_sound 218 cutState422 16373 (by decide +kernel)
+
+set_option maxHeartbeats 0 in
+set_option maxRecDepth 30000 in
+private theorem cutProof423 : Closed cutState423 :=
+  check_sound 218 cutState423 16374 (by decide +kernel)
+
+private theorem cutProof421 : Closed cutState421 :=
+  splitClosed cutState421 56 cutProof422 cutProof423
+
+private theorem cutProof419 : Closed cutState419 :=
+  splitClosed cutState419 62 cutProof420 cutProof421
+
+private theorem cutProof417 : Closed cutState417 :=
+  splitClosed cutState417 68 cutProof418 cutProof419
+
+set_option maxHeartbeats 0 in
+set_option maxRecDepth 30000 in
+private theorem cutProof426 : Closed cutState426 :=
+  check_sound 218 cutState426 8187 (by decide +kernel)
+
+set_option maxHeartbeats 0 in
+set_option maxRecDepth 30000 in
+private theorem cutProof428 : Closed cutState428 :=
+  check_sound 218 cutState428 16377 (by decide +kernel)
+
+set_option maxHeartbeats 0 in
+set_option maxRecDepth 30000 in
+private theorem cutProof429 : Closed cutState429 :=
+  check_sound 218 cutState429 16378 (by decide +kernel)
+
+private theorem cutProof427 : Closed cutState427 :=
+  splitClosed cutState427 62 cutProof428 cutProof429
+
+private theorem cutProof425 : Closed cutState425 :=
+  splitClosed cutState425 68 cutProof426 cutProof427
+
+set_option maxHeartbeats 0 in
+set_option maxRecDepth 30000 in
+private theorem cutProof430 : Closed cutState430 :=
+  check_sound 218 cutState430 4094 (by decide +kernel)
+
+private theorem cutProof424 : Closed cutState424 :=
+  splitClosed cutState424 107 cutProof425 cutProof430
+
+private theorem cutProof416 : Closed cutState416 :=
+  splitClosed cutState416 101 cutProof417 cutProof424
+
+private theorem cutProof402 : Closed cutState402 :=
+  splitClosed cutState402 98 cutProof403 cutProof416
+
+private theorem cutProof390 : Closed cutState390 :=
+  splitClosed cutState390 95 cutProof391 cutProof402
+
+private theorem cutProof378 : Closed cutState378 :=
+  splitClosed cutState378 92 cutProof379 cutProof390
+
+private theorem cutProof340 : Closed cutState340 :=
+  splitClosed cutState340 89 cutProof341 cutProof378
+
+private theorem cutProof306 : Closed cutState306 :=
+  splitClosed cutState306 86 cutProof307 cutProof340
+
+private theorem cutProof203 : Closed cutState203 :=
+  splitClosed cutState203 83 cutProof204 cutProof306
+
+private theorem cutProof147 : Closed cutState147 :=
+  splitClosed cutState147 80 cutProof148 cutProof203
+
+private theorem cutProof58 : Closed cutState58 :=
+  splitClosed cutState58 77 cutProof59 cutProof147
+
+private theorem cutProof0 : Closed cutState0 :=
+  splitClosed cutState0 74 cutProof1 cutProof58
+
+private theorem finiteObstruction : Closed initial := cutProof0
 
 private def Forces (c : Nat → Bool) : Prop :=
   ∃ (b : Bool) (a d : Nat), 0 < d ∧ a + (if b then 2 else 14)*d < 218 ∧
