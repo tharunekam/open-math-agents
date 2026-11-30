@@ -2683,6 +2683,7 @@ private theorem fourColors_eq_omissions (Q : Finset α) (col : Finset α → ℝ
 
 /- An abstract enumeration keeps the geometric proof independent of the
 implementation of the equivalence that chose the four vertices. -/
+set_option maxHeartbeats 1600000 in
 private theorem noThreeOne_omissions (X Q : Finset ℝ²)
     (gp : InGeneralPosition (X : Set ℝ²)) (col : Finset ℝ² → ℝ)
     (track : ∀ T ⊆ X, T.card = 3 → ∀ r,
