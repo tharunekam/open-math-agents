@@ -1,0 +1,66 @@
+{
+  "schema": "independent-a390799-frozen-proof-review-v1",
+  "decision": "PASS_SOURCE_AND_FINITE_ARITHMETIC_PENDING_CLEAN_CANDIDATE_CHECK",
+  "repository": "tharunekam/open-math-agents",
+  "target": "oeis-a390799.R1.H1",
+  "proof": {
+    "bytes": 464,
+    "sha256": "0658e3a7c4bdbeaa1aa4c41e24a1d2b3ab7afd93c566edf2ae4f1fb4f6939f0e",
+    "git_blob": "3dfdfc9d76798c91afe333d7fe6e9fbb40cce390"
+  },
+  "canonical_readback_main": "a5547af8ad059a4e10a2e646fbc09b30e330e529",
+  "admission": {
+    "owner_worker": "w01",
+    "owner_worker_generation": 10,
+    "target_generation": 1,
+    "control_revision": 445,
+    "control_commit": "1451424827f68e41e1dc27eaf32c87a010e87701",
+    "evidence_source": "Owner message; this reviewer performed no ownership mutation."
+  },
+  "reviewed_checks": [
+    "Exact source allowlist: two imports, literal OMA.solution at the registered H1, three introductions, and one finite interval split followed by decide +kernel.",
+    "The canonical reduction requires exactly the positive natural cases 1 through 40. Pinned IntervalCases parses 0 < n and n <= 40 into those 40 closed cases.",
+    "Two independent native coordinate enumerations agree for all 40 cases, using separate subset-sum and interval-coverage practical-number algorithms. All counts are positive.",
+    "Canonical statement and reduction bytes, official checker/linter blobs, and catalog blob match the fresh immutable main readback.",
+    "The existing pinned interface review resolves finite prime/subset predicates and all computational data operations. No decision of the entire unbounded universal proposition is requested.",
+    "The proof does not call the admitted statement theorem. Actual transitive axiom exclusion must still be established by the official checker."
+  ],
+  "packet": {
+    "inputs.json": {
+      "bytes": 1600,
+      "sha256": "be733c5593622bbbdb282b199367c0d6cff506ac93db85b78f20a27cbbdc7b3d"
+    },
+    "audit_candidate.py": {
+      "bytes": 6638,
+      "sha256": "16183c3c15252301de024a33d00c5f2273e287c54307630e0b716da35f7b6e21"
+    },
+    "PROOF_REVIEW.json": {
+      "bytes": 10140,
+      "sha256": "5c5bc7bffbe2dc2ef166fad008c0d2d5b17041b61a685e03d2ba92ca4ad05140"
+    },
+    "CANONICAL_SOURCE_READBACK.json": {
+      "bytes": 1852,
+      "sha256": "b51805345c0f4b2e3fb7d801245535449d2c26cc188ff2856bd10d2d34d1eb26"
+    },
+    "CANDIDATE_READBACK.json": {
+      "bytes": 2238,
+      "sha256": "308c43b10b4554f24f47ec3a11e9111b500c0e10a97f2a784168a8ea4f7c43c3"
+    }
+  },
+  "prior_source_review": {
+    "path": "continuation_triage/next_intake/oeis-a390799/SOURCE_AND_DECIDABILITY_REVIEW.json",
+    "bytes": 11715,
+    "sha256": "1d6654624c8027469eba2707fd872931f3edc8fdeced18639ade4f08a87863a0"
+  },
+  "remaining_gate": "Run the unchanged official checker at the frozen candidate commit. Verify exit 0, exact verdict and target, source bytes, and actual allowed-axiom report before owner-authorized publication.",
+  "candidate_commit_frozen": true,
+  "lean_executed": false,
+  "official_checker_acceptance": false,
+  "normal_pr_acceptance": false,
+  "unrestricted_H2_or_parent_proved": false,
+  "reviewer_modified_proof": false,
+  "reviewer_remote_mutation": false,
+  "candidate_head": "b8bc4b8970bd097be0985092c68c3f4b818f2958",
+  "base_head": "8a95228c01bfece5b4f3cc7b4dd32aa6aae57751",
+  "candidate_sole_parent_and_one_added_proof_independently_verified": true
+}

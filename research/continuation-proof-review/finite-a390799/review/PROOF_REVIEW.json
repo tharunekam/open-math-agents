@@ -1,0 +1,537 @@
+{
+  "schema": "independent-a390799-literal-source-and-arithmetic-audit-v1",
+  "decision": "PASS_SOURCE_AND_FINITE_MATHEMATICS_PENDING_LEAN",
+  "target": "oeis-a390799.R1.H1",
+  "source_identities": {
+    "proof": {
+      "bytes": 464,
+      "sha256": "0658e3a7c4bdbeaa1aa4c41e24a1d2b3ab7afd93c566edf2ae4f1fb4f6939f0e",
+      "git_blob": "3dfdfc9d76798c91afe333d7fe6e9fbb40cce390"
+    },
+    "statement": {
+      "bytes": 1039,
+      "sha256": "3eae71a7ae0aa5f37071c808376573c8ffb69f8b535aabdeb42cc9709bcf904d",
+      "git_blob": "dbcfdfc59bdd14830120e34e4a70a0298f4d660f"
+    },
+    "reduction": {
+      "bytes": 674,
+      "sha256": "9b8d6845fa21ade8bf583de05c0e53cf061d758cf6e82cb33bc0e9ab9da12987",
+      "git_blob": "ad60a7489dacdfd5cac1f0e9c211c1250fbfe161"
+    }
+  },
+  "literal_proof_body_allowlist_passed": true,
+  "forbidden_or_unreviewed_constructs_present": false,
+  "exact_target": "OMA.R_oeis_a390799_R1.H1",
+  "exact_final_declaration": "OMA.solution",
+  "interval_cases_scope": {
+    "domain": "Nat",
+    "lower_assumption": "0 < n",
+    "upper_assumption": "n <= 40",
+    "inclusive_case_range": [
+      1,
+      40
+    ],
+    "closed_case_count": 40,
+    "pinned_tactic_source": "https://github.com/leanprover-community/mathlib4/blob/0df444a360eaa60ab8c11dca51a86af692955474/Mathlib/Tactic/IntervalCases.lean",
+    "static_reason": "The pinned tactic parses strict lower bounds and inclusive upper bounds; Bound.asLower turns the strict lower bound 0 into 1 and Bound.asUpper keeps the inclusive upper bound 40. It selects the strongest applicable bounds.",
+    "unbounded_forall_decision_used": false,
+    "zero_case": "Excluded by 0 < n; separately, the native count at 0 is zero."
+  },
+  "arithmetic_audit": {
+    "two_independent_coordinate_enumerations_agree": true,
+    "practical_subset_and_interval_coverage_checks_agree_through12": true,
+    "all40_registered_positive_cases_have_explicit_witnesses": true,
+    "minimum_count": 1,
+    "maximum_count": 8,
+    "cases": [
+      {
+        "n": 1,
+        "count": 1,
+        "witness": {
+          "x": 0,
+          "y": 0,
+          "p": 1,
+          "q": 1,
+          "u": 1,
+          "v": 0
+        }
+      },
+      {
+        "n": 2,
+        "count": 1,
+        "witness": {
+          "x": 1,
+          "y": 0,
+          "p": 3,
+          "q": 1,
+          "u": 1,
+          "v": 0
+        }
+      },
+      {
+        "n": 3,
+        "count": 1,
+        "witness": {
+          "x": 0,
+          "y": 1,
+          "p": 1,
+          "q": 3,
+          "u": 1,
+          "v": 0
+        }
+      },
+      {
+        "n": 4,
+        "count": 3,
+        "witness": {
+          "x": 0,
+          "y": 0,
+          "p": 1,
+          "q": 1,
+          "u": 1,
+          "v": 1
+        }
+      },
+      {
+        "n": 5,
+        "count": 2,
+        "witness": {
+          "x": 1,
+          "y": 0,
+          "p": 3,
+          "q": 1,
+          "u": 1,
+          "v": 1
+        }
+      },
+      {
+        "n": 6,
+        "count": 2,
+        "witness": {
+          "x": 0,
+          "y": 1,
+          "p": 1,
+          "q": 3,
+          "u": 1,
+          "v": 1
+        }
+      },
+      {
+        "n": 7,
+        "count": 3,
+        "witness": {
+          "x": 0,
+          "y": 0,
+          "p": 1,
+          "q": 1,
+          "u": 2,
+          "v": 1
+        }
+      },
+      {
+        "n": 8,
+        "count": 1,
+        "witness": {
+          "x": 1,
+          "y": 0,
+          "p": 3,
+          "q": 1,
+          "u": 2,
+          "v": 1
+        }
+      },
+      {
+        "n": 9,
+        "count": 3,
+        "witness": {
+          "x": 0,
+          "y": 0,
+          "p": 1,
+          "q": 1,
+          "u": 3,
+          "v": 0
+        }
+      },
+      {
+        "n": 10,
+        "count": 3,
+        "witness": {
+          "x": 1,
+          "y": 0,
+          "p": 3,
+          "q": 1,
+          "u": 3,
+          "v": 0
+        }
+      },
+      {
+        "n": 11,
+        "count": 1,
+        "witness": {
+          "x": 0,
+          "y": 1,
+          "p": 1,
+          "q": 3,
+          "u": 3,
+          "v": 0
+        }
+      },
+      {
+        "n": 12,
+        "count": 4,
+        "witness": {
+          "x": 0,
+          "y": 0,
+          "p": 1,
+          "q": 1,
+          "u": 3,
+          "v": 1
+        }
+      },
+      {
+        "n": 13,
+        "count": 4,
+        "witness": {
+          "x": 0,
+          "y": 0,
+          "p": 1,
+          "q": 1,
+          "u": 1,
+          "v": 2
+        }
+      },
+      {
+        "n": 14,
+        "count": 2,
+        "witness": {
+          "x": 0,
+          "y": 1,
+          "p": 1,
+          "q": 3,
+          "u": 3,
+          "v": 1
+        }
+      },
+      {
+        "n": 15,
+        "count": 3,
+        "witness": {
+          "x": 0,
+          "y": 1,
+          "p": 1,
+          "q": 3,
+          "u": 1,
+          "v": 2
+        }
+      },
+      {
+        "n": 16,
+        "count": 4,
+        "witness": {
+          "x": 0,
+          "y": 0,
+          "p": 1,
+          "q": 1,
+          "u": 2,
+          "v": 2
+        }
+      },
+      {
+        "n": 17,
+        "count": 4,
+        "witness": {
+          "x": 0,
+          "y": 2,
+          "p": 1,
+          "q": 5,
+          "u": 3,
+          "v": 0
+        }
+      },
+      {
+        "n": 18,
+        "count": 3,
+        "witness": {
+          "x": 0,
+          "y": 1,
+          "p": 1,
+          "q": 3,
+          "u": 2,
+          "v": 2
+        }
+      },
+      {
+        "n": 19,
+        "count": 5,
+        "witness": {
+          "x": 0,
+          "y": 0,
+          "p": 1,
+          "q": 1,
+          "u": 4,
+          "v": 1
+        }
+      },
+      {
+        "n": 20,
+        "count": 5,
+        "witness": {
+          "x": 0,
+          "y": 2,
+          "p": 1,
+          "q": 5,
+          "u": 3,
+          "v": 1
+        }
+      },
+      {
+        "n": 21,
+        "count": 4,
+        "witness": {
+          "x": 0,
+          "y": 0,
+          "p": 1,
+          "q": 1,
+          "u": 3,
+          "v": 2
+        }
+      },
+      {
+        "n": 22,
+        "count": 7,
+        "witness": {
+          "x": 0,
+          "y": 3,
+          "p": 1,
+          "q": 7,
+          "u": 1,
+          "v": 1
+        }
+      },
+      {
+        "n": 23,
+        "count": 4,
+        "witness": {
+          "x": 0,
+          "y": 1,
+          "p": 1,
+          "q": 3,
+          "u": 3,
+          "v": 2
+        }
+      },
+      {
+        "n": 24,
+        "count": 3,
+        "witness": {
+          "x": 0,
+          "y": 2,
+          "p": 1,
+          "q": 5,
+          "u": 2,
+          "v": 2
+        }
+      },
+      {
+        "n": 25,
+        "count": 6,
+        "witness": {
+          "x": 0,
+          "y": 3,
+          "p": 1,
+          "q": 7,
+          "u": 2,
+          "v": 1
+        }
+      },
+      {
+        "n": 26,
+        "count": 1,
+        "witness": {
+          "x": 1,
+          "y": 3,
+          "p": 3,
+          "q": 7,
+          "u": 2,
+          "v": 1
+        }
+      },
+      {
+        "n": 27,
+        "count": 3,
+        "witness": {
+          "x": 0,
+          "y": 2,
+          "p": 1,
+          "q": 5,
+          "u": 4,
+          "v": 1
+        }
+      },
+      {
+        "n": 28,
+        "count": 7,
+        "witness": {
+          "x": 0,
+          "y": 0,
+          "p": 1,
+          "q": 1,
+          "u": 1,
+          "v": 3
+        }
+      },
+      {
+        "n": 29,
+        "count": 4,
+        "witness": {
+          "x": 0,
+          "y": 2,
+          "p": 1,
+          "q": 5,
+          "u": 3,
+          "v": 2
+        }
+      },
+      {
+        "n": 30,
+        "count": 5,
+        "witness": {
+          "x": 0,
+          "y": 1,
+          "p": 1,
+          "q": 3,
+          "u": 1,
+          "v": 3
+        }
+      },
+      {
+        "n": 31,
+        "count": 7,
+        "witness": {
+          "x": 0,
+          "y": 0,
+          "p": 1,
+          "q": 1,
+          "u": 2,
+          "v": 3
+        }
+      },
+      {
+        "n": 32,
+        "count": 4,
+        "witness": {
+          "x": 1,
+          "y": 0,
+          "p": 3,
+          "q": 1,
+          "u": 2,
+          "v": 3
+        }
+      },
+      {
+        "n": 33,
+        "count": 2,
+        "witness": {
+          "x": 0,
+          "y": 1,
+          "p": 1,
+          "q": 3,
+          "u": 2,
+          "v": 3
+        }
+      },
+      {
+        "n": 34,
+        "count": 5,
+        "witness": {
+          "x": 0,
+          "y": 3,
+          "p": 1,
+          "q": 7,
+          "u": 2,
+          "v": 2
+        }
+      },
+      {
+        "n": 35,
+        "count": 4,
+        "witness": {
+          "x": 1,
+          "y": 3,
+          "p": 3,
+          "q": 7,
+          "u": 2,
+          "v": 2
+        }
+      },
+      {
+        "n": 36,
+        "count": 5,
+        "witness": {
+          "x": 0,
+          "y": 0,
+          "p": 1,
+          "q": 1,
+          "u": 3,
+          "v": 3
+        }
+      },
+      {
+        "n": 37,
+        "count": 8,
+        "witness": {
+          "x": 0,
+          "y": 3,
+          "p": 1,
+          "q": 7,
+          "u": 4,
+          "v": 1
+        }
+      },
+      {
+        "n": 38,
+        "count": 5,
+        "witness": {
+          "x": 0,
+          "y": 1,
+          "p": 1,
+          "q": 3,
+          "u": 3,
+          "v": 3
+        }
+      },
+      {
+        "n": 39,
+        "count": 6,
+        "witness": {
+          "x": 0,
+          "y": 0,
+          "p": 1,
+          "q": 1,
+          "u": 6,
+          "v": 1
+        }
+      },
+      {
+        "n": 40,
+        "count": 5,
+        "witness": {
+          "x": 1,
+          "y": 0,
+          "p": 3,
+          "q": 1,
+          "u": 6,
+          "v": 1
+        }
+      }
+    ]
+  },
+  "scope": "Existing finite H1 only; unrestricted H2 and parent are unresolved.",
+  "proof_source_modified_by_reviewer": false,
+  "lean_executed": false,
+  "kernel_acceptance": false,
+  "official_checker_acceptance": false,
+  "normal_pr_acceptance": false,
+  "remote_mutation_performed": false,
+  "next_gate": "Check these exact bytes at the real clean candidate commit using the unchanged official checker, exact-target guard, and actual allowed-axiom audit."
+}

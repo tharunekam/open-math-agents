@@ -16,7 +16,7 @@ import time
 
 REPOSITORY = "tharunekam/open-math-agents"
 SUPPORT_REF = "refs/heads/research/continuation-proof-review-20261130"
-TARGETS = {"oeis-a276825.R1.H1", "oeis-a387940.R1.H1"}
+TARGETS = {"oeis-a390799.R1.H1"}
 FC_COMMIT = "9097e2f90e66d2f6244209cb1c07f7120d17ec53"
 MATHLIB_COMMIT = "0df444a360eaa60ab8c11dca51a86af692955474"
 CHECKER_BLOB = "0863c4994bab16c572c45e96c10ce850144e9a47"

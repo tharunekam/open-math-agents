@@ -21,9 +21,9 @@ jobs:
     timeout-minutes: 60
     strategy:
       fail-fast: false
-      max-parallel: 2
+      max-parallel: 1
       matrix:
-        id: [oeis-a276825.R1.H1, oeis-a387940.R1.H1]
+        id: [oeis-a390799.R1.H1]
     env:
       ELAN_HOME: /mnt/oma/elan
       OMA_FC: /mnt/oma/fc
@@ -47,7 +47,7 @@ jobs:
           from pathlib import Path
           manifest = json.loads(Path('runner/research/continuation-proof-review/clean/inputs.json').read_text())
           target = os.environ['PROBLEM_ID']
-          assert target in {'oeis-a276825.R1.H1', 'oeis-a387940.R1.H1'}
+          assert target in {'oeis-a390799.R1.H1'}
           assert manifest['repository'] == 'tharunekam/open-math-agents'
           head = manifest['proofs'][target]['candidate_head']
           assert re.fullmatch(r'[0-9a-f]{40}', head), 'Fill the actual clean candidate commit before triggering this workflow'

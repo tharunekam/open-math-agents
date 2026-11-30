@@ -1,0 +1,95 @@
+{
+  "actual_lean_result_pending": true,
+  "candidate": {
+    "comparison": {
+      "ahead_by": 1,
+      "behind_by": 0,
+      "files": [
+        {
+          "filename": "proofs/oeis-a390799.R1.H1.lean",
+          "sha": "3dfdfc9d76798c91afe333d7fe6e9fbb40cce390",
+          "status": "added"
+        }
+      ],
+      "total_commits": 1
+    },
+    "parents": [
+      "8a95228c01bfece5b4f3cc7b4dd32aa6aae57751"
+    ],
+    "sha": "b8bc4b8970bd097be0985092c68c3f4b818f2958",
+    "tree": "64ffafbefc5233452f443b42eaa0c8ed88bb3df6"
+  },
+  "commit_allowlist": [
+    ".github/workflows/continuation-proof-review.yml",
+    "research/continuation-proof-review/run_clean_finite.py",
+    "research/continuation-proof-review/clean/inputs.json"
+  ],
+  "concrete_blockers": [],
+  "decision": "PASS_EXACT_SINGLE_TARGET_EXECUTION_PACKET",
+  "exact_target": "OMA.R_oeis_a390799_R1.H1",
+  "inherited_runtime_setup": {
+    "identity": {
+      "bytes": 1169,
+      "git_blob": "a3266824bae09128e5f8b811dc677115355d7c3e",
+      "sha256": "d3d13049562831e9ce1cb8836c291a82e94c2266c33ba97c6439e519ff152b4d"
+    },
+    "support_parent": "2ba6683aebd81582744e2661d31dcabba4070193"
+  },
+  "local_lean_execution": false,
+  "manifest": {
+    "bytes": 1600,
+    "git_blob": "329d5b0cb8385dd4b8c6ba3397286aef4dca07ac",
+    "sha256": "be733c5593622bbbdb282b199367c0d6cff506ac93db85b78f20a27cbbdc7b3d"
+  },
+  "manifest_repository_destination": "research/continuation-proof-review/clean/inputs.json",
+  "manifest_source_file": "continuation_a390799/review/inputs.json",
+  "only_dispatch_changes": "Runner target set, workflow matrix and inline allowlist become singleton A390799; max-parallel becomes 1. Every other runner/workflow byte is identical to the previously reviewed clean-head execution packet.",
+  "pre_dispatch_identity_requirement": "Commit these exact three frozen byte strings on the reviewed support branch and read back their identities plus the unchanged inherited setup before dispatch. The manifest body above is the authoritative frozen source even if the local hosted staging copy is not yet populated.",
+  "profile_review_sha256": "bff0d42de36de15cba55c1f009eeb3c90a81ce445931406d90b79e745ef1e4b2",
+  "proof_source_bindings": {
+    "proofs/oeis-a390799.R1.H1.lean": {
+      "bytes": 464,
+      "git_blob": "3dfdfc9d76798c91afe333d7fe6e9fbb40cce390",
+      "sha256": "0658e3a7c4bdbeaa1aa4c41e24a1d2b3ab7afd93c566edf2ae4f1fb4f6939f0e"
+    },
+    "reductions/oeis-a390799.R1.lean": {
+      "bytes": 674,
+      "git_blob": "ad60a7489dacdfd5cac1f0e9c211c1250fbfe161",
+      "sha256": "9b8d6845fa21ade8bf583de05c0e53cf061d758cf6e82cb33bc0e9ab9da12987"
+    },
+    "statements/oeis-a390799.lean": {
+      "bytes": 1039,
+      "git_blob": "dbcfdfc59bdd14830120e34e4a70a0298f4d660f",
+      "sha256": "3eae71a7ae0aa5f37071c808376573c8ffb69f8b535aabdeb42cc9709bcf904d"
+    }
+  },
+  "remote_mutations_by_reviewer": false,
+  "repository": "tharunekam/open-math-agents",
+  "runner": {
+    "bytes": 10577,
+    "git_blob": "cd70c9933964e8aaf5e7ea3946da9c413d6b7449",
+    "sha256": "189d0cb2910662bf259c802b9132648e1d8c002ad3cbf287ff74c2e60a1db112"
+  },
+  "schema": "independent-a390799-frozen-execution-review-v1",
+  "source_review_scope": "Proof is the 464-byte exact registered H1 statement for positive n <= 40, using interval_cases and decide +kernel. The independent mathematical/native case audit is provided separately by repo_triage; this review binds that corrected source to the concrete immutable candidate and execution gates.",
+  "unchanged_catalog_data_tree": {
+    "mode": "040000",
+    "path": "data",
+    "sha": "757ad802ff8cf5247b8f61d9b6c8f24e4da2bcd6",
+    "type": "tree",
+    "url": "https://api.github.com/repos/tharunekam/open-math-agents/git/trees/757ad802ff8cf5247b8f61d9b6c8f24e4da2bcd6"
+  },
+  "unchanged_gates": [
+    "Separate immutable support/candidate checkouts and exact committed-source authentication.",
+    "One canonical proof addition with exact candidate HEAD and sole parent.",
+    "Original checker/linter, root-qualified registered target guard and actual transitive axiom audit.",
+    "Pinned runtime setup/formal-conjectures/Mathlib/Lean; original process and job bounds.",
+    "Fresh artifact directory, actual exit code and exact verdict/source binding, failure remains failure.",
+    "No proof copied into candidate, no ownership/submission/merge action, normal PR acceptance stays false."
+  ],
+  "workflow": {
+    "bytes": 3731,
+    "git_blob": "fbd373da24f879952606e17e93a59d90ed8b878f",
+    "sha256": "0ef02c6d988a91f90647707bd25e7399703487384ca9fd8d394e8e40cf3a9822"
+  }
+}
