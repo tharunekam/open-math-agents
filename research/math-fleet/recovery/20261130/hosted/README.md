@@ -502,3 +502,44 @@ change only the source or verifier component implicated by the actual error.
 Before the first run, targeted adapter checks passed for allowed and empty axiom
 sets and rejection of forbidden, missing, or duplicate reports, changed source
 bytes, and absent result evidence. These checks are not Lean compilation.
+
+## Latest ordinary geometric and shadow continuation
+
+The separately frozen `../W08ThirdShadow-notes.md` retains the isolated-vertex
+term G = F + 2Z and uses a third shadow moment. Its exact standard-library audit
+checks all 32768 complementary six-graphs, the degree polynomial, local packing,
+and the zero-, one-, and two-extra-triangle cases. Root independently read and
+replayed the packet; the record is `../W08ThirdShadow-review.json`.
+
+The subsequent `../W08ConicShadowBudget-notes.md` connects the fixed-parallelogram
+canonical conic to the eighteen-point cap. This gives at most seven full-six
+extension pairs for each parallelogram. Stronger charges for the same conic
+families give B <= (32/3)x + M3 and B <= 16x + M3/2. A noncircular refinement
+then limits each center to four antipodal pairs and improves the full-six count
+to 3f6 <= 2x. Under the stated ordinary K=61 assumptions, the resulting bounds
+are G <= 266, x <= 7, f6 <= 4, at most four partial dense classes, and at least
+57 full apex-radius pairs. A radius full at two apices has at least thirteen
+additional triangles avoiding both apices. The independent root review and
+exact replay are in `../W08ConicShadowBudget-review.json`.
+
+The same packet preserves an exact aggregate profile with G = 264. It satisfies
+the displayed scalar and shadow moments, a multiset of six-graph types, and
+37 separate local partitions. It is not a global bad-four family, coloring,
+or planar counterexample. Its role is to show precisely which geometric
+compatibility is still missing from those scalar constraints.
+
+`../W08TwinFullFanCenters-notes.md` proves exact center and alternating-sum
+identities, restricts common-link components, and excludes the five-, six-,
+and seven-point twin-full residuals. Its eight-point integer example has
+rainbow five-subsets. In contrast, `../W08NoRainbowEight-notes.md` gives an
+exact eight-point configuration on xy = 1 with two full same-radius links
+and no rainbow five-subset. Both are independently replayed in their adjacent
+root review JSON files. The latter example rules out a blanket local
+impossibility even with no-rainbow5; it does not satisfy the GP37 global counts.
+
+These additions are ordinary proofs, finite exact audits, and carefully scoped
+examples. They do not change the twenty-eight accepted Lean sources, the active
+request, checker, workflow, or official catalogue status. The remaining GP37
+core and parent problem are still unresolved. The checked chain and these
+continuations are reviewable in draft PR #120 on an isolated branch containing
+only the W08 recovery directory and its dedicated helper workflow.

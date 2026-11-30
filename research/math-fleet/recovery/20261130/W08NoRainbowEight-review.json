@@ -1,0 +1,187 @@
+{
+  "schema_version": 1,
+  "repository": "tharunekam/open-math-agents",
+  "reviewer": "root",
+  "status": "independent_ordinary_review_passed",
+  "lean_check": false,
+  "official_checked": false,
+  "catalog_obligation_closed": false,
+  "parent_problem_solved": false,
+  "inputs": [
+    {
+      "path": "W08NoRainbowEight-notes.md",
+      "sha256": "5a863f4cf4d411416ebae1faef81c7adc5c1fe1ce3ffff06bea9eae775fa6593"
+    },
+    {
+      "path": "hosted/audit_no_rainbow_eight.py",
+      "sha256": "7dfb9ec93aefd6997066a90d1f804d66eeacfb625d71b660d1f26abe4d972121"
+    }
+  ],
+  "mathematical_review": [
+    "Read the complete proof and exact quadratic-field implementation before execution.",
+    "Reviewed irreducibility, the positive-root interval, parameter distinctness, the noncollinearity formula, and the signed four-product criterion.",
+    "Checked the common radius identity and both C3-plus-C4 full links.",
+    "Reviewed the complete 48-plus-8 partition of five-subsets proving no rainbow5, independently of enumeration."
+  ],
+  "execution": {
+    "exit_code": 0,
+    "exact_output": {
+      "status": "exact_ordinary_algebra_passed",
+      "lean_check": false,
+      "point_model": "(t,1/t)",
+      "parameters": {
+        "a": {
+          "coefficient": "1",
+          "v_exponent": 0
+        },
+        "b": {
+          "coefficient": "-1",
+          "v_exponent": 0
+        },
+        "u": {
+          "coefficient": "3/2",
+          "v_exponent": 0
+        },
+        "minus_u": {
+          "coefficient": "-3/2",
+          "v_exponent": 0
+        },
+        "v": {
+          "coefficient": "1",
+          "v_exponent": 1
+        },
+        "minus_v": {
+          "coefficient": "-1",
+          "v_exponent": 1
+        },
+        "c": {
+          "coefficient": "2",
+          "v_exponent": 0
+        },
+        "d": {
+          "coefficient": "1/2",
+          "v_exponent": 0
+        }
+      },
+      "V_definition": "v^2 = (281 + 5*sqrt(2185))/234; v>0",
+      "V_bounds": [
+        "2",
+        "9/4"
+      ],
+      "irreducible_polynomial": [
+        117,
+        -281,
+        52
+      ],
+      "discriminant": 54625,
+      "four_products_checked_not_one": 70,
+      "four_product_cases_by_v_exponent": {
+        "0": 15,
+        "1": 40,
+        "2": 15
+      },
+      "triangle_radius_squares_checked": 56,
+      "common_radius_square": {
+        "constant": "25/8",
+        "V_coefficient": "0"
+      },
+      "full_links": {
+        "a": {
+          "edges": [
+            [
+              "b",
+              "c"
+            ],
+            [
+              "b",
+              "d"
+            ],
+            [
+              "u",
+              "v"
+            ],
+            [
+              "u",
+              "minus_v"
+            ],
+            [
+              "minus_u",
+              "v"
+            ],
+            [
+              "minus_u",
+              "minus_v"
+            ],
+            [
+              "c",
+              "d"
+            ]
+          ],
+          "degrees": {
+            "b": 2,
+            "u": 2,
+            "minus_u": 2,
+            "v": 2,
+            "minus_v": 2,
+            "c": 2,
+            "d": 2
+          }
+        },
+        "b": {
+          "edges": [
+            [
+              "a",
+              "c"
+            ],
+            [
+              "a",
+              "d"
+            ],
+            [
+              "u",
+              "v"
+            ],
+            [
+              "u",
+              "minus_v"
+            ],
+            [
+              "minus_u",
+              "v"
+            ],
+            [
+              "minus_u",
+              "minus_v"
+            ],
+            [
+              "c",
+              "d"
+            ]
+          ],
+          "degrees": {
+            "a": 2,
+            "u": 2,
+            "minus_u": 2,
+            "v": 2,
+            "minus_v": 2,
+            "c": 2,
+            "d": 2
+          }
+        }
+      },
+      "five_sets_checked": 56,
+      "five_sets_with_antipodal_pair": 48,
+      "five_sets_without_antipodal_pair": 8,
+      "distinct_squared_radius_count_histogram": {
+        "5": 16,
+        "6": 8,
+        "7": 24,
+        "9": 8
+      },
+      "rainbow_five_count": 0,
+      "scope": "Eight points only; no claim for odd cardinality37 or the K61 budgets."
+    }
+  },
+  "scope": "Exactly eight points on xy=1. This is neither a GP37 counterexample nor a realization of the K=61 global counts."
+}
+

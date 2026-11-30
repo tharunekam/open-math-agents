@@ -1,0 +1,251 @@
+{
+  "schema_version": 1,
+  "repository": "tharunekam/open-math-agents",
+  "reviewer": "root",
+  "status": "independent_ordinary_review_passed",
+  "lean_check": false,
+  "official_checked": false,
+  "catalog_obligation_closed": false,
+  "parent_problem_solved": false,
+  "inputs": [
+    {
+      "path": "W08TwinFullFanCenters-notes.md",
+      "sha256": "cf1cbacd9c800c042d854228459abf8b16e8126b7f68b5f98e44698a33cbe86e"
+    },
+    {
+      "path": "hosted/audit_twin_full_centers.py",
+      "sha256": "77d3edf3e4984bcc8aa1b8bfd2637f767fae7fc97f78f29286afed9b48123f81"
+    }
+  ],
+  "mathematical_review": [
+    "Reviewed the circumcenter incidence equations and common-neighbor sum.",
+    "Checked common three-edge path closure, permitted intersection components, and the special chord-completion edge.",
+    "Independently derived the seven-point obstruction and checked the signed radius-difference calculation; reviewed the five- and six-point cases.",
+    "Reviewed the common-C4 removal argument and the precise eight-point survivor scope."
+  ],
+  "execution": {
+    "exit_code": 0,
+    "exact_output": {
+      "status": "exact_ordinary_arithmetic_passed",
+      "lean_check": false,
+      "points": {
+        "a": [
+          -39,
+          0
+        ],
+        "b": [
+          39,
+          0
+        ],
+        "c": [
+          0,
+          117
+        ],
+        "d": [
+          0,
+          13
+        ],
+        "u": [
+          -69,
+          -72
+        ],
+        "v": [
+          46,
+          -17
+        ],
+        "minus_u": [
+          69,
+          72
+        ],
+        "minus_v": [
+          -46,
+          17
+        ]
+      },
+      "radius": 65,
+      "general_position": {
+        "triples_checked": 56,
+        "minimum_absolute_double_area": 156,
+        "four_sets_checked": 70,
+        "minimum_absolute_circle_determinant": 896376
+      },
+      "full_links": {
+        "a": {
+          "edges": [
+            [
+              "b",
+              "c"
+            ],
+            [
+              "b",
+              "d"
+            ],
+            [
+              "c",
+              "d"
+            ],
+            [
+              "u",
+              "v"
+            ],
+            [
+              "u",
+              "minus_v"
+            ],
+            [
+              "v",
+              "minus_u"
+            ],
+            [
+              "minus_u",
+              "minus_v"
+            ]
+          ],
+          "degrees": {
+            "b": 2,
+            "c": 2,
+            "d": 2,
+            "u": 2,
+            "v": 2,
+            "minus_u": 2,
+            "minus_v": 2
+          }
+        },
+        "b": {
+          "edges": [
+            [
+              "a",
+              "c"
+            ],
+            [
+              "a",
+              "d"
+            ],
+            [
+              "c",
+              "d"
+            ],
+            [
+              "u",
+              "v"
+            ],
+            [
+              "u",
+              "minus_v"
+            ],
+            [
+              "v",
+              "minus_u"
+            ],
+            [
+              "minus_u",
+              "minus_v"
+            ]
+          ],
+          "degrees": {
+            "a": 2,
+            "c": 2,
+            "d": 2,
+            "u": 2,
+            "v": 2,
+            "minus_u": 2,
+            "minus_v": 2
+          }
+        }
+      },
+      "five_sets_checked": 56,
+      "rainbow_five_count": 8,
+      "rainbow_witness": [
+        "a",
+        "c",
+        "d",
+        "u",
+        "minus_u"
+      ],
+      "rainbow_witness_squared_radii": [
+        {
+          "triangle": [
+            "a",
+            "c",
+            "d"
+          ],
+          "value": "4225"
+        },
+        {
+          "triangle": [
+            "a",
+            "c",
+            "u"
+          ],
+          "value": "1900405"
+        },
+        {
+          "triangle": [
+            "a",
+            "c",
+            "minus_u"
+          ],
+          "value": "220545/49"
+        },
+        {
+          "triangle": [
+            "a",
+            "d",
+            "u"
+          ],
+          "value": "5064085/961"
+        },
+        {
+          "triangle": [
+            "a",
+            "d",
+            "minus_u"
+          ],
+          "value": "267865/9"
+        },
+        {
+          "triangle": [
+            "a",
+            "u",
+            "minus_u"
+          ],
+          "value": "129285/4"
+        },
+        {
+          "triangle": [
+            "c",
+            "d",
+            "u"
+          ],
+          "value": "13478257/529"
+        },
+        {
+          "triangle": [
+            "c",
+            "d",
+            "minus_u"
+          ],
+          "value": "1553617/529"
+        },
+        {
+          "triangle": [
+            "c",
+            "u",
+            "minus_u"
+          ],
+          "value": "5543785/529"
+        },
+        {
+          "triangle": [
+            "d",
+            "u",
+            "minus_u"
+          ],
+          "value": "161481385/529"
+        }
+      ]
+    }
+  },
+  "scope": "The integer GP8 survivor has eight rainbow5 subsets and refutes only a blanket obstruction from twin fullness and general position."
+}
+

@@ -1,0 +1,244 @@
+{
+  "schema_version": 1,
+  "repository": "tharunekam/open-math-agents",
+  "reviewer": "root",
+  "status": "independent_ordinary_review_passed",
+  "lean_check": false,
+  "official_checked": false,
+  "catalog_obligation_closed": false,
+  "parent_problem_solved": false,
+  "inputs": [
+    {
+      "path": "W08ConicShadowBudget-notes.md",
+      "sha256": "5bea320cc8fa404429b1d4d23ec84db1736d7236a2f195f5944554166f79fec3"
+    },
+    {
+      "path": "W08ConicShadowBudget-audit.py",
+      "sha256": "5b846c236bb38ca5d4cafe6afdb97d1539621cb2a16f2847a0840ea76e237b2e"
+    }
+  ],
+  "primary_source_checks": [
+    {
+      "commit": "7ba7373fb51429b6450b14efb39fb033a3b1db9c",
+      "blob": "5140a001ee49429de4729d1dcec13f81a8f7ba0e",
+      "path": "research/erdos827-continuation/round3/shadow/PARALLELOGRAM_SIX.md"
+    },
+    {
+      "commit": "7ba7373fb51429b6450b14efb39fb033a3b1db9c",
+      "blob": "7781c7997ce2ac3565154df71e5781d9d32c0948",
+      "path": "research/erdos827-continuation/round3/shadow/FULL_SIX_K61.md"
+    }
+  ],
+  "mathematical_review": [
+    "Read the exact fixed-parallelogram canonical-conic source and the coverage boundary in the K61 source.",
+    "Reviewed conic uniqueness, degenerate-line exclusion, the union cap18, disjoint antipodal extension pairs and the three-parallelogram double count.",
+    "Independently derived B<=16x+M3/2 and reviewed the stronger32x/3+M3 bound; reviewed the common-family and mixed-five disjointness requirements.",
+    "Checked the noncircular cap7 to x<=7 to cap2 bootstrap, all elimination coefficients, and f6<=4.",
+    "Independently supplied the parity G even and partial-fiber bound F>=59J-J^2, excluding J5 and giving at least57 full pairs.",
+    "Reviewed the extra-triangle incidence sum giving T>=13.",
+    "Read and exactly replayed the scalar, six-graph histogram and37 separate local-partition witness; these data are not asserted to be one global coloring or geometric realization."
+  ],
+  "root_separate_arithmetic_check": {
+    "status": "independent_exact_coefficient_checks_passed",
+    "conic_cases": 9996,
+    "max_B_minus_M_per_q": "32/3",
+    "equality_s_p": [
+      [
+        8,
+        4
+      ]
+    ],
+    "third_shadow_x_coefficient": "2148",
+    "third_shadow_RHS": 16056,
+    "G_upper": 267,
+    "x_upper": 7,
+    "T_lower": 13
+  },
+  "execution": {
+    "exit_code": 0,
+    "exact_output": {
+      "bounds": {
+        "G_even_upper_bound": 266,
+        "full_six_upper_bound": 4,
+        "minimum_extra_triangles": 13,
+        "minimum_full_pairs": 57,
+        "partial_loss_values_J_0_to_5": [
+          0,
+          58,
+          114,
+          168,
+          220,
+          270
+        ],
+        "x_upper_bound": 7
+      },
+      "conic_charge_checks": {
+        "integer_cases": 9996,
+        "maxima": [
+          "32/3",
+          "16"
+        ],
+        "maximizers": [
+          [
+            [
+              8,
+              4
+            ]
+          ],
+          [
+            [
+              10,
+              5
+            ],
+            [
+              12,
+              6
+            ]
+          ]
+        ]
+      },
+      "geometric_or_global_realization_claim": false,
+      "local_partitions": {
+        "apices": 37,
+        "fiber_counts": {
+          "2": 33,
+          "6": 26,
+          "12": 1741,
+          "36": 61
+        },
+        "packing_slack": 264,
+        "partner_count": 307518
+      },
+      "six_graph_histogram": {
+        "degree_counts": {
+          "0": 3492384,
+          "1": 10042592,
+          "4": 155200,
+          "5": 258528
+        },
+        "full_five_pairs": 53253,
+        "full_six": 0,
+        "six_sets": 2324784,
+        "triangles": 142080,
+        "types": [
+          {
+            "degrees": [
+              4,
+              4,
+              5,
+              5,
+              5,
+              5
+            ],
+            "full_five_pairs": 6,
+            "multiplicity": 8875,
+            "name": "K6_minus_edge",
+            "triangles": 16
+          },
+          {
+            "degrees": [
+              4,
+              4,
+              4,
+              4,
+              5,
+              5
+            ],
+            "full_five_pairs": 1,
+            "multiplicity": 3,
+            "name": "K6_minus_two_matching_edges",
+            "triangles": 12
+          },
+          {
+            "degrees": [
+              4,
+              4,
+              4,
+              4,
+              4,
+              4
+            ],
+            "full_five_pairs": 0,
+            "multiplicity": 3,
+            "name": "K6_minus_perfect_matching",
+            "triangles": 8
+          },
+          {
+            "degrees": [
+              1,
+              4,
+              4,
+              4,
+              4,
+              5
+            ],
+            "full_five_pairs": 0,
+            "multiplicity": 2,
+            "name": "K5_with_pendant",
+            "triangles": 10
+          },
+          {
+            "degrees": [
+              0,
+              1,
+              1,
+              1,
+              1,
+              4
+            ],
+            "full_five_pairs": 0,
+            "multiplicity": 137412,
+            "name": "K14_and_isolate",
+            "triangles": 0
+          },
+          {
+            "degrees": [
+              1,
+              1,
+              1,
+              1,
+              1,
+              5
+            ],
+            "full_five_pairs": 0,
+            "multiplicity": 223020,
+            "name": "K15",
+            "triangles": 0
+          },
+          {
+            "degrees": [
+              1,
+              1,
+              1,
+              1,
+              1,
+              1
+            ],
+            "full_five_pairs": 0,
+            "multiplicity": 1396307,
+            "name": "perfect_matching",
+            "triangles": 0
+          },
+          {
+            "degrees": [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "full_five_pairs": 0,
+            "multiplicity": 559162,
+            "name": "empty",
+            "triangles": 0
+          }
+        ]
+      },
+      "status": "PASS_EXACT_SCALAR_AND_MOMENT_AUDIT",
+      "witness_G": 264
+    }
+  },
+  "scope": "Ordinary K61 deductions using stated actual geometric counts and earlier classification replays. The accepted Lean conic-cap theorem is compatible with the required subset normalization; this whole composition is not kernel checked."
+}
+
