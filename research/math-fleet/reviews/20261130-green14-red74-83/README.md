@@ -1,6 +1,6 @@
 # Green14 gap 112, red 74 and red 83: independent exact-source review
 
-The exact leaf `Green14.W_3_15.R1.H1.R1.H2.R1.H2.R1.H1.R1.H1` passes independent mathematical and source review. Two different finite calculations support the same literal statement. Hosted Lean acceptance is a separate gate; at this packet's creation, the normal checker run was still in progress.
+The exact leaf `Green14.W_3_15.R1.H1.R1.H2.R1.H2.R1.H1.R1.H1` passes independent mathematical and source review. Two different finite calculations support the same literal statement. The normal hosted checker has now accepted this exact source, and proof PR 38 has merged into main with unchanged proof bytes. The preserved receipt binds these separate gates.
 
 ## Exact conclusion and source
 
@@ -34,8 +34,8 @@ g++ -std=c++17 -O2 independent_coloring_dpll.cpp -o independent_coloring_dpll
 python check_coloring_trace.py independent_coloring.trace
 ```
 
-These reproduce ordinary exact computations, not a new Lean invocation. The pending native gate is [normal run 46374304483](https://github.com/tharunekam/open-math-agents/actions/runs/46374304483), job `141698102353`. The actual completed verdict and transitive axiom report must be inspected before recording native acceptance of this exact file. Earlier parent or research-matrix checks do not substitute for that result.
+These reproduce ordinary exact computations, not a new Lean invocation. The completed native gate is [normal run 46374304483](https://github.com/tharunekam/open-math-agents/actions/runs/46374304483), job `141698102353`. The downloaded original artifact has SHA-256 `2a6a259baca0cd6b9fd253e991dc108694b631bdde8a2bc3dbeab4a8857fa971`, matching GitHub's digest. Its actual verdict accepts the exact registered H1 and reports only `propext`, `Classical.choice`, and `Quot.sound`. The archived log contains benign proposition-as-definition warnings and one actual solution axiom report. Source, checker, lint, workflow, actual CI merge, and final main merge bindings are recorded in `HOSTED_RECEIPT.json`; run `python audit_hosted.py` to replay the local receipt checks. The normal artifact contains the verdict and PR number, not a full runtime compilation unit; the expected guard is reconstructed from the unchanged checker.
 
 ## Scope and adoption
 
-This is an additive review proposal into the live w04 owner's research branch. It changes no worker state, leases, CONTROL, submitted proof, checker, or workflow. The snapshot files are evidence under the review directory. This exact child does not by itself close its three sibling color cases, the modular parent, or the full van der Waerden problem. Preserve the source hash while reconciling the actual normal-check verdict, then let the live owner carry the proof PR through disposition.
+This is an additive review proposal into the live w04 owner's research branch. It changes no worker state, leases, CONTROL, submitted proof, checker, or workflow. The snapshot files are evidence under the review directory. This exact child does not by itself close its three sibling color cases, the modular parent, or the full van der Waerden problem. The live owner completed proof publication at main merge `7ebd31f312e008e4ab3c633acc6b36d22688cd82`; an independent fetch of the merged file confirms the same proof blob. This packet preserves the independent source and receipt reviews of that completed exact leaf.
