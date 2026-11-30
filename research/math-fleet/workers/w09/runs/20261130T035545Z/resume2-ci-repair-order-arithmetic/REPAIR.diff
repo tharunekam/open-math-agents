@@ -1,0 +1,12 @@
+--- original/AffineOrderArithmetic.lean
++++ repair/AffineOrderArithmetic.lean
+@@ -65,7 +65,8 @@
+     (p ^ d) ^ (d + 1) = p ^ (d * (d + 1)) := by rw [pow_mul]
+     _ ≤ (2 ^ (p - 1)) ^ (d * (d + 1)) :=
+       Nat.pow_le_pow_left (le_two_pow_pred p (by omega)) _
+-    _ = 2 ^ ((p - 1) * (d * (d + 1))) := by rw [pow_mul]
++    _ = 2 ^ ((p - 1) * (d * (d + 1))) :=
++      (pow_mul 2 (p - 1) (d * (d + 1))).symm
+     _ ≤ 2 ^ (2 * (p ^ d - 1)) :=
+       Nat.pow_le_pow_right (by omega) (affine_exponent_le p d hp)
+     _ = 4 ^ (p ^ d - 1) := by rw [pow_mul]; norm_num

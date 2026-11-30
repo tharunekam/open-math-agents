@@ -1,0 +1,40 @@
+{
+  "repository": "tharunekam/open-math-agents",
+  "reviewed_at": "2026-11-30T07:58:55.220428+00:00",
+  "reviewer": "/root",
+  "guard_author": "/root/counting_formalization",
+  "independent": true,
+  "source_sha256": "323239183d7a315301f24a8db30919d58999d9ac18f44465d1c09351085d1869",
+  "guards": [
+    {
+      "kind": "theorems",
+      "sha256": "6803da5ba89ac228a06c304193322bb98d1598f0e456896df4328f8865a821dc",
+      "pairs": 31,
+      "bytes": 8213,
+      "all_expanded_full_types_read": true
+    },
+    {
+      "kind": "definitions",
+      "sha256": "774ccc417f6fe2c11dfe7d94fdea2b40f6940b8b7e7b98a92757952565e09b8a",
+      "pairs": 11,
+      "bytes": 3233,
+      "all_expanded_full_types_read": true
+    }
+  ],
+  "verdict": "pass_complete_guard_type_source_review_only",
+  "selected_pairs": 42,
+  "expected_actual_reports": 84,
+  "checks": [
+    "All31 theorem guards retain the complete original hypotheses and conclusions, including the three reused dependency theorems.",
+    "Inherited group universes and instances are explicitly generalized without adding finite or nontrivial assumptions.",
+    "Actual quotient normality letI terms are retained in commutativity and power statements.",
+    "The prime and dimension projections are root-qualified versions of the exact stored fields.",
+    "All11 constructive definitions have data-valued def guards with exact types; the three original noncomputable declarations remain noncomputable.",
+    "Chain concatenation and pullback preserve the exact indexed endpoints, dimension sum order, and factor-order product order.",
+    "Canonical dimension definitions do not acquire an unwarranted finiteness hypothesis.",
+    "All42 root-qualified references and argument orders were inspected; all84 requested source/guard report names are distinct."
+  ],
+  "corrections_requested": [],
+  "kernel_checked": false,
+  "actual_compiler_reports": false
+}

@@ -1,0 +1,96 @@
+{
+  "repository": "tharunekam/open-math-agents",
+  "reviewed_at": "2026-11-30T07:53:49.795753+00:00",
+  "reviewer": "/root/live_proof_review",
+  "guard_author": "/root",
+  "independent": true,
+  "verdict": "pass_exact_type_guard_and_source_review_only",
+  "source": {
+    "path": "resume2-large-orbit-arithmetic/LargeOrbitCostArithmetic.lean",
+    "sha256": "3dc635abb78f49aaf8d03acd3ef3307668f1a228068abb1cc431a99f62dc06f6",
+    "bytes": 9082
+  },
+  "source_extension": {
+    "path": "resume2-large-orbit-arithmetic/LargeOrbitCostExtension.lean",
+    "sha256": "452750fc9c1f179feb81496dcb8bc6c00e68e15a0dcfe8430f6753a8d88dd78b"
+  },
+  "guard": {
+    "path": "resume2-next-structural-request/guards/LargeOrbitCostArithmetic.guard.lean",
+    "sha256": "a77313ecc81e617649fc7957c1fd168a8ac26cd760f041782431d6839b095874",
+    "git_blob": "1cbc08dc14be0858b14bbf7940441adc3525db73",
+    "bytes": 2512
+  },
+  "prior_independent_mathematics_review": {
+    "path": "resume2-large-orbit-arithmetic-review/REVIEW.json",
+    "sha256": "7b1d1c1969dfb92a697f9f81e7b0604e40ed57995118db7d08853f774654f6f3"
+  },
+  "declaration_pairs": [
+    {
+      "name": "LargeOrbitCostArithmetic.cubic_le_64_mul_two_pow_pred",
+      "guard_name": "OMA.Research.LargeOrbitCostArithmetic.Guards.cubic_le_64_mul_two_pow_pred"
+    },
+    {
+      "name": "LargeOrbitCostArithmetic.dyadic_primitive_cost",
+      "guard_name": "OMA.Research.LargeOrbitCostArithmetic.Guards.dyadic_primitive_cost"
+    },
+    {
+      "name": "LargeOrbitCostArithmetic.sqrt_small_relative_to_degree",
+      "guard_name": "OMA.Research.LargeOrbitCostArithmetic.Guards.sqrt_small_relative_to_degree"
+    },
+    {
+      "name": "LargeOrbitCostArithmetic.sqrt_sum_le_product",
+      "guard_name": "OMA.Research.LargeOrbitCostArithmetic.Guards.sqrt_sum_le_product"
+    },
+    {
+      "name": "LargeOrbitCostArithmetic.recurrence_256",
+      "guard_name": "OMA.Research.LargeOrbitCostArithmetic.Guards.recurrence_256"
+    },
+    {
+      "name": "LargeOrbitCostArithmetic.recurrence_256_of_dyadic",
+      "guard_name": "OMA.Research.LargeOrbitCostArithmetic.Guards.recurrence_256_of_dyadic"
+    },
+    {
+      "name": "LargeOrbitCostArithmetic.primitive_256_of_dyadic",
+      "guard_name": "OMA.Research.LargeOrbitCostArithmetic.Guards.primitive_256_of_dyadic"
+    },
+    {
+      "name": "LargeOrbitCostArithmetic.threshold_square_root",
+      "guard_name": "OMA.Research.LargeOrbitCostArithmetic.Guards.threshold_square_root"
+    },
+    {
+      "name": "LargeOrbitCostArithmetic.tuple_budget_at_threshold",
+      "guard_name": "OMA.Research.LargeOrbitCostArithmetic.Guards.tuple_budget_at_threshold"
+    }
+  ],
+  "pair_count": 9,
+  "expected_actual_axiom_reports": 18,
+  "all_nine_normalized_headers_exact": true,
+  "all_nine_root_qualified_source_references_exact": true,
+  "source_and_guard_policy": "pass_unchanged_adapter",
+  "assembled_sha256": "cef55574f006f45cf94b1580d3584e449d250bc0e34f74b60b7f466ffbcb4d00",
+  "audit_suffix_sha256": "d33d5ac7a25f97fd1cb0912bf2887eaa912a638e530d5584fc9f42eb444b8731",
+  "audit_suffix_bytes": 1434,
+  "manual_checks": [
+    "The nine theorem headers match the exact frozen source after whitespace normalization, with no hidden section variables or omitted premises.",
+    "All nine source references are explicitly root-qualified and select the intended declarations once each; their explicit application arguments follow the source binder order.",
+    "The cubic guard retains natural m and its lower bound 1 <= m, including the small base cases.",
+    "The dyadic primitive-cost guard preserves the natural m/r inputs, natural predecessor exponent, coercions into the reals, and the real x <= m premise; it adds no x >= 0 premise.",
+    "The small-relative-square-root guard keeps real r and x, r >= 2 and 1+x <= r; the square-root product guard separately keeps x >= 0 and y >= 1.",
+    "The generic 256 recurrence preserves all six real parameters and all seven displayed inequalities; neither a nor r is silently constrained to be nonnegative.",
+    "The specialized dyadic recurrence retains both real logarithm-surrogate bounds x <= m and 1+x <= r, and the full multiplication-form cost premise.",
+    "The primitive bound keeps natural k and its m*(m+1) budget, with no extra positivity requirement on the real x.",
+    "The threshold guard fixes exactly sqrt(67108864)=8192; the tuple-budget guard retains natural k/n, the real casted cost premise, and conclusion 32*k <= n, including n=0.",
+    "No guard introduces an induced-module estimate, a group-generation premise or conclusion, a solved H2 claim, a new import, or an executable directive."
+  ],
+  "corrections_requested": [],
+  "review_script_sha256": "a5a74f59856f03ea8381395a3aa79d2d0dc47e93cb6954f18257f292d8e1b08d",
+  "guard_or_source_edited": false,
+  "request_created_or_modified": false,
+  "compiler_executed": false,
+  "kernel_checked": false,
+  "actual_axiom_reports_observed": false,
+  "remaining_gates": [
+    "Bind immutable source and guard commits when preparing the authorized request.",
+    "Compile with the unchanged pinned verifier and inspect all actual selected axiom reports."
+  ]
+}

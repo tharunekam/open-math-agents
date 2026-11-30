@@ -1,0 +1,453 @@
+{
+  "status": "pass_textual_full_type_coverage_and_pure_policy_preflight_only",
+  "source": {
+    "path": "resume2-elementary-series/ElementaryNormalSeries.lean",
+    "sha256": "323239183d7a315301f24a8db30919d58999d9ac18f44465d1c09351085d1869",
+    "bytes": 26138,
+    "git_blob": "1c77d5e470244cc538500b45600f1a91b88b1028"
+  },
+  "source_unchanged": true,
+  "source_review": {
+    "path": "resume2-elementary-series-review/REVIEW.json",
+    "sha256": "f8a6080bacc92a0b42de16fb957061e74426ca2c325ec76f1fca36b1d6c1a3f3",
+    "bytes": 2780,
+    "git_blob": "4c2874b33f1b7b24ff93ccd3fb730532ea394b72"
+  },
+  "adapter": {
+    "path": "resume2-helper-request/adapter/verify.py",
+    "sha256": "e56a51a15f49fe7b4b234144450a0b0733100d151a8c20820f0b756f2af2afcf",
+    "bytes": 24604,
+    "git_blob": "d53a17bf75a46212c8b9df658bfbea31e96bc28f"
+  },
+  "public_theorems": 31,
+  "exact_dependency_theorems_included": 3,
+  "new_source_theorems": 28,
+  "constructive_definitions": 11,
+  "all_definitions_guarded_by_named_defs": true,
+  "all_42_full_expanded_type_headers_match": true,
+  "two_canonical_letI_normal_structures_retained": true,
+  "canonical_dimension_definitions_aliased_without_added_finiteness": true,
+  "two_helpers_have_distinct_source_and_guard_report_names": true,
+  "all_84_report_names_distinct": true,
+  "guard_fragments": [
+    {
+      "fragment": "theorems",
+      "pairs": 31,
+      "actual_reports_required": 62,
+      "guard": {
+        "path": "resume2-next-structural-request/guards/ElementaryNormalSeries.theorems.guard.lean",
+        "sha256": "6803da5ba89ac228a06c304193322bb98d1598f0e456896df4328f8865a821dc",
+        "bytes": 8213,
+        "git_blob": "9ee98ac46d5d37a889769edfcf7e9852696cbe9c"
+      },
+      "full_types": [
+        {
+          "source_name": "LargeOrbitTransport.normal_comap_explicit",
+          "guard_name": "OMA.Research.ElementaryNormalSeries.TheoremGuards.normal_comap_explicit",
+          "kind": "theorem",
+          "noncomputable": false,
+          "inherited_binders": "{G : Type u} [Group G] {B : Type v} [Group B]",
+          "full_expanded_header_equal": true,
+          "normalized_header_sha256": "7aa9e0d5e2a32a229b29ed697e613eec6077912aa26fb1d7a1e4eb94c0839bf4"
+        },
+        {
+          "source_name": "LargeOrbitTransport.comap_top_eq_top",
+          "guard_name": "OMA.Research.ElementaryNormalSeries.TheoremGuards.comap_top_eq_top",
+          "kind": "theorem",
+          "noncomputable": false,
+          "inherited_binders": "{G : Type u} [Group G] {B : Type v} [Group B]",
+          "full_expanded_header_equal": true,
+          "normalized_header_sha256": "9135a112b7c04f85ed575af4c99c7fa29bca2412bbf806ee260cfa879d1a45f9"
+        },
+        {
+          "source_name": "PrimitiveSolubleAction.exists_normal_elem_abelian",
+          "guard_name": "OMA.Research.ElementaryNormalSeries.TheoremGuards.exists_normal_elem_abelian",
+          "kind": "theorem",
+          "noncomputable": false,
+          "inherited_binders": "",
+          "full_expanded_header_equal": true,
+          "normalized_header_sha256": "2f98edc45d373d8bb9091fcebb411f83837eb37169236ea238dd1fef7600f99e"
+        },
+        {
+          "source_name": "ElementaryNormalSeries.normal_bot_explicit",
+          "guard_name": "OMA.Research.ElementaryNormalSeries.TheoremGuards.normal_bot_explicit",
+          "kind": "theorem",
+          "noncomputable": false,
+          "inherited_binders": "{G : Type u} [Group G]",
+          "full_expanded_header_equal": true,
+          "normalized_header_sha256": "daffe28d43d950290274d5553597238d5d7bfbd7dab0cca37a87bb32f5424b5b"
+        },
+        {
+          "source_name": "ElementaryNormalSeries.card_bot",
+          "guard_name": "OMA.Research.ElementaryNormalSeries.TheoremGuards.card_bot",
+          "kind": "theorem",
+          "noncomputable": false,
+          "inherited_binders": "{G : Type u} [Group G]",
+          "full_expanded_header_equal": true,
+          "normalized_header_sha256": "914a04677cd716a47441ab033d0d12f7a345586dd71ff32c600ccbaa7b9e0b56"
+        },
+        {
+          "source_name": "ElementaryNormalSeries.card_top",
+          "guard_name": "OMA.Research.ElementaryNormalSeries.TheoremGuards.card_top",
+          "kind": "theorem",
+          "noncomputable": false,
+          "inherited_binders": "{G : Type u} [Group G]",
+          "full_expanded_header_equal": true,
+          "normalized_header_sha256": "9534708d2fe29a0ffe6c24c56673022fdafc808ef68b459a28370d406ddcede1"
+        },
+        {
+          "source_name": "ElementaryNormalSeries.card_pos",
+          "guard_name": "OMA.Research.ElementaryNormalSeries.TheoremGuards.card_pos",
+          "kind": "theorem",
+          "noncomputable": false,
+          "inherited_binders": "{G : Type u} [Group G]",
+          "full_expanded_header_equal": true,
+          "normalized_header_sha256": "a6e94d34f4981fc13c02e414c7507ccf86064ccba054253ab8f6e298b886068f"
+        },
+        {
+          "source_name": "ElementaryNormalSeries.card_range_of_surjective",
+          "guard_name": "OMA.Research.ElementaryNormalSeries.TheoremGuards.card_range_of_surjective",
+          "kind": "theorem",
+          "noncomputable": false,
+          "inherited_binders": "{G : Type u} [Group G] {B : Type v} [Group B]",
+          "full_expanded_header_equal": true,
+          "normalized_header_sha256": "4be724708ce4aec2d8a6ced5600312c5945a6ad158eaa209751ef4f37d5ab811"
+        },
+        {
+          "source_name": "ElementaryNormalSeries.card_eq_target_mul_kernel",
+          "guard_name": "OMA.Research.ElementaryNormalSeries.TheoremGuards.card_eq_target_mul_kernel",
+          "kind": "theorem",
+          "noncomputable": false,
+          "inherited_binders": "{G : Type u} [Group G] {B : Type v} [Group B]",
+          "full_expanded_header_equal": true,
+          "normalized_header_sha256": "faa15e9ed6df7d646c48f69f6519339609ee0bddae8451d440d80927bd1d85b1"
+        },
+        {
+          "source_name": "ElementaryNormalSeries.comapProjection_surjective",
+          "guard_name": "OMA.Research.ElementaryNormalSeries.TheoremGuards.comapProjection_surjective",
+          "kind": "theorem",
+          "noncomputable": false,
+          "inherited_binders": "{G : Type u} [Group G] {B : Type v} [Group B]",
+          "full_expanded_header_equal": true,
+          "normalized_header_sha256": "2b3ed336a76172079797cfa3ffae56e99a568ea6e03999fccd6530e7275a86f9"
+        },
+        {
+          "source_name": "ElementaryNormalSeries.card_comap_of_surjective",
+          "guard_name": "OMA.Research.ElementaryNormalSeries.TheoremGuards.card_comap_of_surjective",
+          "kind": "theorem",
+          "noncomputable": false,
+          "inherited_binders": "{G : Type u} [Group G] {B : Type v} [Group B]",
+          "full_expanded_header_equal": true,
+          "normalized_header_sha256": "8ae1510fd7f9082caf39fd4e556eb2de55285a940d452cfc062354f97a953529"
+        },
+        {
+          "source_name": "ElementaryNormalSeries.card_eq_pow_primeDimension",
+          "guard_name": "OMA.Research.ElementaryNormalSeries.TheoremGuards.card_eq_pow_primeDimension",
+          "kind": "theorem",
+          "noncomputable": false,
+          "inherited_binders": "{G : Type u} [Group G]",
+          "full_expanded_header_equal": true,
+          "normalized_header_sha256": "92bdc13b3fdb64333929582aed6f24c5a6e85cf08fc966ce3552e4bb8f52aa12"
+        },
+        {
+          "source_name": "ElementaryNormalSeries.Chain.card_eq",
+          "guard_name": "OMA.Research.ElementaryNormalSeries.TheoremGuards.chain_card_eq",
+          "kind": "theorem",
+          "noncomputable": false,
+          "inherited_binders": "{G : Type u} [Group G]",
+          "full_expanded_header_equal": true,
+          "normalized_header_sha256": "e417d8b9e2dbaf6e355af26e77dbc1dca7404fdc471c4ca71278a99cf94a5d3f"
+        },
+        {
+          "source_name": "ElementaryNormalSeries.Chain.two_pow_dimension_le",
+          "guard_name": "OMA.Research.ElementaryNormalSeries.TheoremGuards.chain_two_pow_dimension_le",
+          "kind": "theorem",
+          "noncomputable": false,
+          "inherited_binders": "{G : Type u} [Group G]",
+          "full_expanded_header_equal": true,
+          "normalized_header_sha256": "7e8d87b652db342e51319b7127ccc5e06b212318fe48ce652497d0c1c38abc72"
+        },
+        {
+          "source_name": "ElementaryNormalSeries.Chain.lower_normal",
+          "guard_name": "OMA.Research.ElementaryNormalSeries.TheoremGuards.chain_lower_normal",
+          "kind": "theorem",
+          "noncomputable": false,
+          "inherited_binders": "{G : Type u} [Group G]",
+          "full_expanded_header_equal": true,
+          "normalized_header_sha256": "747c311f866183add6a3ca7013eb034218aaaeeef5dee1697e4a846872c0fd15"
+        },
+        {
+          "source_name": "ElementaryNormalSeries.Chain.upper_normal",
+          "guard_name": "OMA.Research.ElementaryNormalSeries.TheoremGuards.chain_upper_normal",
+          "kind": "theorem",
+          "noncomputable": false,
+          "inherited_binders": "{G : Type u} [Group G]",
+          "full_expanded_header_equal": true,
+          "normalized_header_sha256": "fc951e0a17936494fa1a19604e8871eba2c5639c72aa8911099925d1965c89f1"
+        },
+        {
+          "source_name": "ElementaryNormalSeries.Chain.lower_le_upper",
+          "guard_name": "OMA.Research.ElementaryNormalSeries.TheoremGuards.chain_lower_le_upper",
+          "kind": "theorem",
+          "noncomputable": false,
+          "inherited_binders": "{G : Type u} [Group G]",
+          "full_expanded_header_equal": true,
+          "normalized_header_sha256": "f935865159b24c9b689c8eb48ed4dbcd15a9e618217bdf74bc3b92672cc86f63"
+        },
+        {
+          "source_name": "ElementaryNormalSeries.ElementaryLayer.factor_normal",
+          "guard_name": "OMA.Research.ElementaryNormalSeries.TheoremGuards.layer_factor_normal",
+          "kind": "theorem",
+          "noncomputable": false,
+          "inherited_binders": "{G : Type u} [Group G]",
+          "full_expanded_header_equal": true,
+          "normalized_header_sha256": "2bea72bed352fad4b73e203fc3c8458884b87fd00b46dbf89eb16f4360d04b76"
+        },
+        {
+          "source_name": "ElementaryNormalSeries.mul_right_cancel_of_pos",
+          "guard_name": "OMA.Research.ElementaryNormalSeries.TheoremGuards.mul_right_cancel_of_pos",
+          "kind": "theorem",
+          "noncomputable": false,
+          "inherited_binders": "",
+          "full_expanded_header_equal": true,
+          "normalized_header_sha256": "381557d20fa8e7fecb6d9737b9fa374bdaf662d677490c279fe823c987888b72"
+        },
+        {
+          "source_name": "ElementaryNormalSeries.ElementaryLayer.factor_card",
+          "guard_name": "OMA.Research.ElementaryNormalSeries.TheoremGuards.layer_factor_card",
+          "kind": "theorem",
+          "noncomputable": false,
+          "inherited_binders": "{G : Type u} [Group G]",
+          "full_expanded_header_equal": true,
+          "normalized_header_sha256": "1c2f175a8c2ad23b0ddc605d93df97317e3ffcd6739c374328f052e6412f034b"
+        },
+        {
+          "source_name": "ElementaryNormalSeries.ElementaryLayer.factor_commutative",
+          "guard_name": "OMA.Research.ElementaryNormalSeries.TheoremGuards.layer_factor_commutative",
+          "kind": "theorem",
+          "noncomputable": false,
+          "inherited_binders": "{G : Type u} [Group G]",
+          "full_expanded_header_equal": true,
+          "normalized_header_sha256": "a38c14cf3e9e02d690f0d6bfe73385ca294940e7881d3b57a54b3f7513c218ba"
+        },
+        {
+          "source_name": "ElementaryNormalSeries.ElementaryLayer.factor_power",
+          "guard_name": "OMA.Research.ElementaryNormalSeries.TheoremGuards.layer_factor_power",
+          "kind": "theorem",
+          "noncomputable": false,
+          "inherited_binders": "{G : Type u} [Group G]",
+          "full_expanded_header_equal": true,
+          "normalized_header_sha256": "0b6d95ad49912276c89826e5f4ae314b2ae2e949507452fa992d5b38cfbf4d07"
+        },
+        {
+          "source_name": "ElementaryNormalSeries.exponent_le_of_power_le",
+          "guard_name": "OMA.Research.ElementaryNormalSeries.TheoremGuards.exponent_le_of_power_le",
+          "kind": "theorem",
+          "noncomputable": false,
+          "inherited_binders": "",
+          "full_expanded_header_equal": true,
+          "normalized_header_sha256": "31f74a899b9bca09c1599aa4e22370bd74279553d0b438fa4961b1dfcd28582c"
+        },
+        {
+          "source_name": "ElementaryNormalSeries.ElementaryLayer.factorDimension_eq",
+          "guard_name": "OMA.Research.ElementaryNormalSeries.TheoremGuards.layer_factorDimension_eq",
+          "kind": "theorem",
+          "noncomputable": false,
+          "inherited_binders": "{G : Type u} [Group G]",
+          "full_expanded_header_equal": true,
+          "normalized_header_sha256": "51b007f68f1e4e56fed1bdee32aab60cb73939c4691dbb921ef91258698d245c"
+        },
+        {
+          "source_name": "ElementaryNormalSeries.quotient_card_lt",
+          "guard_name": "OMA.Research.ElementaryNormalSeries.TheoremGuards.quotient_card_lt",
+          "kind": "theorem",
+          "noncomputable": false,
+          "inherited_binders": "{G : Type u} [Group G]",
+          "full_expanded_header_equal": true,
+          "normalized_header_sha256": "6f55d33c650112314bdda4ff23785e8031e09612ee48cb3f1e38db37a14c1cbc"
+        },
+        {
+          "source_name": "ElementaryNormalSeries.comap_bot_quotient",
+          "guard_name": "OMA.Research.ElementaryNormalSeries.TheoremGuards.comap_bot_quotient",
+          "kind": "theorem",
+          "noncomputable": false,
+          "inherited_binders": "{G : Type u} [Group G]",
+          "full_expanded_header_equal": true,
+          "normalized_header_sha256": "50e5860f92954aa1ff852b32d5410558ec6b9f521646ab1571d1710af0d1e620"
+        },
+        {
+          "source_name": "ElementaryNormalSeries.exists_chain_of_card",
+          "guard_name": "OMA.Research.ElementaryNormalSeries.TheoremGuards.exists_chain_of_card",
+          "kind": "theorem",
+          "noncomputable": false,
+          "inherited_binders": "",
+          "full_expanded_header_equal": true,
+          "normalized_header_sha256": "8d54ddbe01256ce2152ed5cd7e577cc54031cddfcfe6255aaf6146eab974ea0d"
+        },
+        {
+          "source_name": "ElementaryNormalSeries.exists_elementary_chain",
+          "guard_name": "OMA.Research.ElementaryNormalSeries.TheoremGuards.exists_elementary_chain",
+          "kind": "theorem",
+          "noncomputable": false,
+          "inherited_binders": "{G : Type u} [Group G]",
+          "full_expanded_header_equal": true,
+          "normalized_header_sha256": "49b5be891a58fcbfc11289119a59ad9a92aff8c2bd01fa82d2d24e5d00a9d9d0"
+        },
+        {
+          "source_name": "ElementaryNormalSeries.dimension_le_of_two_pow_le",
+          "guard_name": "OMA.Research.ElementaryNormalSeries.TheoremGuards.dimension_le_of_two_pow_le",
+          "kind": "theorem",
+          "noncomputable": false,
+          "inherited_binders": "",
+          "full_expanded_header_equal": true,
+          "normalized_header_sha256": "51936e2e66221bc60ab994777cf9b4e1f5d154ea5acec7c7fb4ca5507dc8e75a"
+        },
+        {
+          "source_name": "ElementaryNormalSeries.exists_chain_of_dyadic_order",
+          "guard_name": "OMA.Research.ElementaryNormalSeries.TheoremGuards.exists_chain_of_dyadic_order",
+          "kind": "theorem",
+          "noncomputable": false,
+          "inherited_binders": "{G : Type u} [Group G]",
+          "full_expanded_header_equal": true,
+          "normalized_header_sha256": "6dc6e8bec78ff6a4abf2867a70e67bfe48ffcac1adf21218b887e547b8dad2b5"
+        },
+        {
+          "source_name": "ElementaryNormalSeries.exists_chain_of_affine_order_budget",
+          "guard_name": "OMA.Research.ElementaryNormalSeries.TheoremGuards.exists_chain_of_affine_order_budget",
+          "kind": "theorem",
+          "noncomputable": false,
+          "inherited_binders": "{G : Type u} [Group G]",
+          "full_expanded_header_equal": true,
+          "normalized_header_sha256": "560caaa8c4878661ddeeb33e081504ce08adb3e6559f18d22ad2e5b701dbf30b"
+        }
+      ],
+      "assembled_sha256": "5df18246ac4df2cbffe898b9c18698c70e9cd8118b758eb6481a34f3b14ceac3",
+      "assembled_bytes": 39306,
+      "audit_sha256": "56264cc5c6046370d56544236b8ee9711e1afbb7d0b67139484ff806c1a5bf40",
+      "policy": "pass"
+    },
+    {
+      "fragment": "definitions",
+      "pairs": 11,
+      "actual_reports_required": 22,
+      "guard": {
+        "path": "resume2-next-structural-request/guards/ElementaryNormalSeries.definitions.guard.lean",
+        "sha256": "774ccc417f6fe2c11dfe7d94fdea2b40f6940b8b7e7b98a92757952565e09b8a",
+        "bytes": 3233,
+        "git_blob": "0c1fbe7c47e6664dc3f8360cd0aca3c59072f8f2"
+      },
+      "full_types": [
+        {
+          "source_name": "ElementaryNormalSeries.comapProjection",
+          "guard_name": "OMA.Research.ElementaryNormalSeries.DefinitionGuards.comapProjection",
+          "kind": "def",
+          "noncomputable": false,
+          "inherited_binders": "{G : Type u} [Group G] {B : Type v} [Group B]",
+          "full_expanded_header_equal": true,
+          "normalized_header_sha256": "cd102ec2a663762f220c97cdee02acb246c235d6060fc1974ec8893ab3d2ff52"
+        },
+        {
+          "source_name": "ElementaryNormalSeries.comapProjectionKernelEquiv",
+          "guard_name": "OMA.Research.ElementaryNormalSeries.DefinitionGuards.comapProjectionKernelEquiv",
+          "kind": "def",
+          "noncomputable": false,
+          "inherited_binders": "{G : Type u} [Group G] {B : Type v} [Group B]",
+          "full_expanded_header_equal": true,
+          "normalized_header_sha256": "6f32aa6f6ab5f6f7f2eac83ec4506d84fc408acfe43ddeedfa29e83c8701fa88"
+        },
+        {
+          "source_name": "ElementaryNormalSeries.commGroupOfCommuting",
+          "guard_name": "OMA.Research.ElementaryNormalSeries.DefinitionGuards.commGroupOfCommuting",
+          "kind": "def",
+          "noncomputable": false,
+          "inherited_binders": "{G : Type u} [Group G]",
+          "full_expanded_header_equal": true,
+          "normalized_header_sha256": "57fa281fd67cca59241a13075fd92128ae6f1f062d644d22f950433e386c0c79"
+        },
+        {
+          "source_name": "ElementaryNormalSeries.primeTorsionModule",
+          "guard_name": "OMA.Research.ElementaryNormalSeries.DefinitionGuards.primeTorsionModule",
+          "kind": "def",
+          "noncomputable": false,
+          "inherited_binders": "{V : Type u} [AddCommGroup V]",
+          "full_expanded_header_equal": true,
+          "normalized_header_sha256": "51599df6931f9fd431a70ef6929c51b289be1d0d83486afe6afc6d69a46c8f50"
+        },
+        {
+          "source_name": "ElementaryNormalSeries.primeDimension",
+          "guard_name": "OMA.Research.ElementaryNormalSeries.DefinitionGuards.primeDimension",
+          "kind": "def",
+          "noncomputable": true,
+          "inherited_binders": "{G : Type u} [Group G]",
+          "full_expanded_header_equal": true,
+          "normalized_header_sha256": "ebbe779f09b4c3e66ab1313d167a6a1135d08feaaa5e9d8da88b4c871e206fce"
+        },
+        {
+          "source_name": "ElementaryNormalSeries.pullbackLayer",
+          "guard_name": "OMA.Research.ElementaryNormalSeries.DefinitionGuards.pullbackLayer",
+          "kind": "def",
+          "noncomputable": false,
+          "inherited_binders": "{G : Type u} [Group G] {B : Type v} [Group B]",
+          "full_expanded_header_equal": true,
+          "normalized_header_sha256": "45d00a70f031c212a847ad35ccb916b07eaa04db83b021a67344ae18aeab9d1e"
+        },
+        {
+          "source_name": "ElementaryNormalSeries.Chain.concat",
+          "guard_name": "OMA.Research.ElementaryNormalSeries.DefinitionGuards.chain_concat",
+          "kind": "def",
+          "noncomputable": false,
+          "inherited_binders": "{G : Type u} [Group G]",
+          "full_expanded_header_equal": true,
+          "normalized_header_sha256": "fb4d2fcfcba93ecfa1568a3fd46ad3beff90c05d930554545829d2f24194b3ac"
+        },
+        {
+          "source_name": "ElementaryNormalSeries.Chain.pullback",
+          "guard_name": "OMA.Research.ElementaryNormalSeries.DefinitionGuards.chain_pullback",
+          "kind": "def",
+          "noncomputable": false,
+          "inherited_binders": "{G : Type u} [Group G] {B : Type v} [Group B]",
+          "full_expanded_header_equal": true,
+          "normalized_header_sha256": "97804a7b27d7315309860ecdaa6117fdb5f822e796a9e77f2939fb1f70654c7a"
+        },
+        {
+          "source_name": "ElementaryNormalSeries.lowerInsideEquiv",
+          "guard_name": "OMA.Research.ElementaryNormalSeries.DefinitionGuards.lowerInsideEquiv",
+          "kind": "def",
+          "noncomputable": false,
+          "inherited_binders": "{G : Type u} [Group G]",
+          "full_expanded_header_equal": true,
+          "normalized_header_sha256": "40ca759728e3896c745524a756b6229e01983fb8c69f7972e443083c0ea3a2e4"
+        },
+        {
+          "source_name": "ElementaryNormalSeries.ElementaryLayer.factorDimension",
+          "guard_name": "OMA.Research.ElementaryNormalSeries.DefinitionGuards.factorDimension",
+          "kind": "def",
+          "noncomputable": true,
+          "inherited_binders": "{G : Type u} [Group G]",
+          "full_expanded_header_equal": true,
+          "normalized_header_sha256": "ade5050ba115936b5161c4f1533db46847e89bc6aa8a1b243470ca249c07c93d"
+        },
+        {
+          "source_name": "ElementaryNormalSeries.layerOfElementaryNormal",
+          "guard_name": "OMA.Research.ElementaryNormalSeries.DefinitionGuards.layerOfElementaryNormal",
+          "kind": "def",
+          "noncomputable": true,
+          "inherited_binders": "{G : Type u} [Group G]",
+          "full_expanded_header_equal": true,
+          "normalized_header_sha256": "91b9941b5dc0ed7710c224394a80f754be2b598a5a1628564fc9c3203f144875"
+        }
+      ],
+      "assembled_sha256": "1461b3752fef0b32513e973a6af5a3be6f5ab56e013b4c1f330853c17b7c1180",
+      "assembled_bytes": 31083,
+      "audit_sha256": "2dfa8546c4123f57cf058b618637a61dedfcdf4e3436f3f89a35c057a65f6327",
+      "policy": "pass"
+    }
+  ],
+  "no_request_or_commit_binding_created": true,
+  "independent_guard_review": "pending",
+  "compiled": false,
+  "kernel_checked": false,
+  "actual_axioms_checked": false,
+  "no_source_edits": true,
+  "no_remote_actions": true
+}

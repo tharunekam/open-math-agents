@@ -1,0 +1,319 @@
+{
+  "status": "complete bounded source assembly; no compiler run or target acceptance",
+  "base_inputs": [
+    {
+      "role": "structural_transfer",
+      "path": "resume2-structural-transfer/StructuralTransfer.lean",
+      "sha256": "5bfb79c5b4e737aa7c2f8a3522fc99903a89280eddcd606eab451ccb1b184955",
+      "bytes": 249302,
+      "git_blob": "95aeac11416ecab4fbf76d4476c986b15f95dccd"
+    },
+    {
+      "role": "affine_order_arithmetic",
+      "path": "resume2-container-order/AffineOrderArithmetic.lean",
+      "sha256": "b24b96ed83a9bf709cd8c8930a3506093910401f2b3c61d1912a912a4b1e38b1",
+      "bytes": 2698,
+      "git_blob": "6e4a5c7f833c9baa579f49c767fbca6601b842ad"
+    },
+    {
+      "role": "actual_order_extension",
+      "path": "resume2-container-order/ContainerOrder.inc",
+      "sha256": "8f93696e317d898b3e548f9ddae90c0e7c867de71b9d316f13ffc6745340544f",
+      "bytes": 12309,
+      "git_blob": "3cb5bd99ca55cc340f870dc263f1b001812ff5f3"
+    },
+    {
+      "role": "new_final_corollary",
+      "path": "resume2-final-conditional-assembly/FinalConditionalExtension.inc",
+      "sha256": "e3e4ec41a43e906f0d625099a2448fb3c69acd3036f487a21e7111a15a6ac8e5",
+      "bytes": 990,
+      "git_blob": "eec0edde3cb5c5155df97e5597e009d28c279dff"
+    }
+  ],
+  "exact_dependency_repairs": [
+    {
+      "role": "linear_and_generator",
+      "old": {
+        "path": "resume2-linear-cardinality/LinearAutomorphismSubgroupBound.lean",
+        "sha256": "020c981aaca41ce522290a8fbed4e7545e48da0ca4aea1b58e350ad58e9634d9",
+        "bytes": 20751,
+        "git_blob": "bef9d396239af4560ca6c085ca30631b12d7ace6"
+      },
+      "new": {
+        "path": "resume2-ci-repair-linear/LinearAutomorphismSubgroupBound.lean",
+        "sha256": "52714416471ba4c96f7b48b7da6ef6202e57545fdd2a374ad13feebd8f7735da",
+        "bytes": 20763,
+        "git_blob": "bda9a220757c950d56cd875cfd61da3c1e7c3f43"
+      },
+      "whole_body_replacements": 1
+    },
+    {
+      "role": "factorization_chain",
+      "old": {
+        "path": "resume2-counting/FactorizationChainCount.lean",
+        "sha256": "a4277d148c8384f2e61b97e1c3dafc0ff329ca730666f3ecbe756e9322f5830f",
+        "bytes": 9121,
+        "git_blob": "a74c6c7956698e470de34a2bc403c48897c42c13"
+      },
+      "new": {
+        "path": "resume2-ci-repair-chain/FactorizationChainCount.lean",
+        "sha256": "919c815cffb460cf738aeeb50ff7b5aaf63960d52cc5d9503cbc1c984d1bc300",
+        "bytes": 9187,
+        "git_blob": "732cea975433efcda3ceca73f3186d875d97e0c9"
+      },
+      "whole_body_replacements": 1
+    },
+    {
+      "role": "kernel_lift_counting",
+      "old": {
+        "path": "resume2-counting/KernelLiftCounting.lean",
+        "sha256": "9e98d91b0311de3e3573fc33d8e0f74109069c2f9321257e79bfa64e14148974",
+        "bytes": 11103,
+        "git_blob": "7ab4100a0e0b0af734ac1375811c711fe1942206"
+      },
+      "new": {
+        "path": "resume2-ci-repair-kernel/KernelLiftCounting.lean",
+        "sha256": "970e64b20a3b86c67eb310a60d90d597dfa2758ebd998eb5ded446ba90902133",
+        "bytes": 11139,
+        "git_blob": "2cffafd0f892771e269d58c3613d8e56263f493d"
+      },
+      "whole_body_replacements": 1
+    }
+  ],
+  "all_replacements_reversible": true,
+  "all_existing_theorem_headers_preserved": true,
+  "public_theorems_including_new_corollary": 353,
+  "private_theorems": 8,
+  "new_public_corollaries": 1,
+  "nested_repaired_generator_occurrences": 1,
+  "known_unqualified_closure_le_mpr_sites_remaining": 0,
+  "additional_proof_edits_beyond_exact_repair_blocks": 0,
+  "untrimmed_sha256": "7e8edf44f37ce2a4d36228a91503e4a472f66012572a43cbd735400776fcd89b",
+  "untrimmed_bytes": 265400,
+  "over_source_cap_before_trimming": 3256,
+  "removed_module_comments": [
+    {
+      "original_start_line": 3,
+      "original_end_line": 3,
+      "bytes": 136,
+      "sha256": "a3da6acf03e5020d9c7192aa363ed37c7feddbefb9af4d52e02a78e2175abaff"
+    },
+    {
+      "original_start_line": 5,
+      "original_end_line": 5,
+      "bytes": 64,
+      "sha256": "c7052bc2376a7d6bff8b47661abbc2d5d6c302f61381e768237663d47be65b8e"
+    },
+    {
+      "original_start_line": 8,
+      "original_end_line": 9,
+      "bytes": 123,
+      "sha256": "65cc56e5aa38b57732b03dc85d59b0437e52f6c58cbc459dfebe784c68d2aed3"
+    },
+    {
+      "original_start_line": 11,
+      "original_end_line": 18,
+      "bytes": 369,
+      "sha256": "8ab908948633d46cb501c78f26ef49e220d47720a41620e20ce35cca8d3219b9"
+    },
+    {
+      "original_start_line": 427,
+      "original_end_line": 427,
+      "bytes": 49,
+      "sha256": "b22ea7404fb9e4880bd83208d5a2e3b122b38af1af912aac8a5bf6b0043768e5"
+    },
+    {
+      "original_start_line": 429,
+      "original_end_line": 434,
+      "bytes": 314,
+      "sha256": "b1da293c450c2b125308d3a3946fdc1d41d097a843c0aa06a219996959f4d858"
+    },
+    {
+      "original_start_line": 601,
+      "original_end_line": 601,
+      "bytes": 51,
+      "sha256": "8a9b8aa1c0df81cbe9c585e0cf09cc261509bb9d16df0c3a8eb91aa446b19c64"
+    },
+    {
+      "original_start_line": 662,
+      "original_end_line": 666,
+      "bytes": 238,
+      "sha256": "d636506ca270e5275d616b5a65ae0fcb158ea3f0aa426785f4dd98190da4f883"
+    },
+    {
+      "original_start_line": 859,
+      "original_end_line": 862,
+      "bytes": 166,
+      "sha256": "358aaa04f3f3f7854f771ca5be89ea8134e3a48cc345723966061f347741c59d"
+    },
+    {
+      "original_start_line": 935,
+      "original_end_line": 940,
+      "bytes": 318,
+      "sha256": "9ebbe94f4280c60dafceb54237532b4843c34ef28b4a19217b00ae660b629526"
+    },
+    {
+      "original_start_line": 1104,
+      "original_end_line": 1109,
+      "bytes": 191,
+      "sha256": "83f1642fb5e47910323b396237fd5517658decd2fc1ab6e60a8f27d70f6d3cbc"
+    },
+    {
+      "original_start_line": 1113,
+      "original_end_line": 1122,
+      "bytes": 437,
+      "sha256": "bbb6ed3760f617955aae184d4dd14992bec1eeec0278501bf79da389fd25e775"
+    },
+    {
+      "original_start_line": 1328,
+      "original_end_line": 1334,
+      "bytes": 308,
+      "sha256": "688e40f770139334a30cc2d313188f478de8afed2e34d172a7e4b82e3cb3fa5f"
+    },
+    {
+      "original_start_line": 1452,
+      "original_end_line": 1458,
+      "bytes": 248,
+      "sha256": "c207b985a87393b00dbe808e578c806e31c93c20affdbe589f289c3a78435554"
+    },
+    {
+      "original_start_line": 1638,
+      "original_end_line": 1645,
+      "bytes": 365,
+      "sha256": "e2e69644fd2acb7551b993c49951a5e038bf5d9dbf6e8013ea61ed0f8d5e05c7"
+    },
+    {
+      "original_start_line": 1771,
+      "original_end_line": 1776,
+      "bytes": 285,
+      "sha256": "0b75b87d866014600c76968b393df955baaa2f11dce236b29b6e8a51c2bdd315"
+    },
+    {
+      "original_start_line": 1944,
+      "original_end_line": 1950,
+      "bytes": 298,
+      "sha256": "417d01ca47b2619e8b16ebff5904e7f28b40e329a6c4513feea7378ead6c7877"
+    },
+    {
+      "original_start_line": 2360,
+      "original_end_line": 2368,
+      "bytes": 427,
+      "sha256": "76233c396109854d47b2d184f2fe8430cf6ee2c65181fee21e29e367883753f3"
+    },
+    {
+      "original_start_line": 2777,
+      "original_end_line": 2781,
+      "bytes": 237,
+      "sha256": "73a8d7e18383e7058f40d0e79984b99364a95eac8d5dbf443171b727617768c1"
+    },
+    {
+      "original_start_line": 3080,
+      "original_end_line": 3083,
+      "bytes": 155,
+      "sha256": "91e5ac0e2efe2f3ef77bfefc9d2d128b8088d42365b260d333f6f4888466f64a"
+    },
+    {
+      "original_start_line": 3663,
+      "original_end_line": 3673,
+      "bytes": 506,
+      "sha256": "ad3b040a1a6ecf1d425d1520395b334b3f5ebe576e32eb41565e6122e541c39e"
+    },
+    {
+      "original_start_line": 3970,
+      "original_end_line": 3973,
+      "bytes": 127,
+      "sha256": "3bddad58039bb41b165a8372082df326f77bc41d0254e398989107e496dcbc2d"
+    },
+    {
+      "original_start_line": 4132,
+      "original_end_line": 4135,
+      "bytes": 158,
+      "sha256": "9c5ae6a364635f219652abbb59812eb7ddd9f2d1a6a40edbcb6c3b6386d481bc"
+    },
+    {
+      "original_start_line": 4271,
+      "original_end_line": 4278,
+      "bytes": 391,
+      "sha256": "e156e9f48bdbb5c5d2ff9433b6abae7671a04c98db73f00a3220f624eac58b92"
+    },
+    {
+      "original_start_line": 4539,
+      "original_end_line": 4550,
+      "bytes": 570,
+      "sha256": "0c86fb2312d00bb635b443a448fee44127e43f3f8478807ae9e8746a9df75fb7"
+    },
+    {
+      "original_start_line": 4808,
+      "original_end_line": 4814,
+      "bytes": 288,
+      "sha256": "14dabfeefcccfc99f7ba9b42069e3a5a51b4eb934476bd3ce255928559d1809e"
+    },
+    {
+      "original_start_line": 4902,
+      "original_end_line": 4907,
+      "bytes": 315,
+      "sha256": "580d58d0b45b758f0303a761bfabc301a43865d6a5ea68e4f70d2e1fce71e7bb"
+    },
+    {
+      "original_start_line": 5389,
+      "original_end_line": 5394,
+      "bytes": 307,
+      "sha256": "2f64a1adb89bca8abd152f5b49929f4eca09efbe5c65477072c3521f9672dbaf"
+    },
+    {
+      "original_start_line": 5583,
+      "original_end_line": 5586,
+      "bytes": 158,
+      "sha256": "3d4ffbe64584208c7cb6af6efe9879c145cd4925bf6801023dc6f541951f0295"
+    },
+    {
+      "original_start_line": 5661,
+      "original_end_line": 5667,
+      "bytes": 315,
+      "sha256": "a92eb2043c7b6a495936fa918d94153a56be49835c6cd4b3d7ea8cf6f0656e74"
+    },
+    {
+      "original_start_line": 5874,
+      "original_end_line": 5879,
+      "bytes": 316,
+      "sha256": "09f7f9a5f6acfa0f0f6d7dc61da7f61d1acde08ff7be013035e60e5d0c820a3f"
+    },
+    {
+      "original_start_line": 5994,
+      "original_end_line": 5999,
+      "bytes": 271,
+      "sha256": "9d7a71f300f533cfcc1dfe5ad0013c8feac4503de799fb7353066f8d1c9a10c5"
+    },
+    {
+      "original_start_line": 6066,
+      "original_end_line": 6071,
+      "bytes": 300,
+      "sha256": "6c478419af90af70850f5423ed7cccf21527c74f534b9e84a73307620299d28e"
+    },
+    {
+      "original_start_line": 6317,
+      "original_end_line": 6321,
+      "bytes": 251,
+      "sha256": "fbe80400e11b9a51ae713b14d8a33f567c2b214c05b97707bd144e15ea2e1711"
+    }
+  ],
+  "module_comments_removed": 34,
+  "module_comment_bytes": 9052,
+  "newline_bytes_retained": 162,
+  "comment_stripped_code_equal_with_exact_newlines_and_indentation": true,
+  "candidate": {
+    "path": "resume2-final-conditional-assembly/FinalConditionalH2.lean",
+    "sha256": "e436403923a6b8187ba426c9fe527d5de2efe3ce15dfdaafe02e12f712fd2fdc",
+    "bytes": 256510,
+    "git_blob": "bbb6c3db2d07410dc0dee2b68b461a69723f56da"
+  },
+  "source_cap": 262144,
+  "headroom_bytes": 5634,
+  "single_Mathlib_import": true,
+  "source_policy": "pass unchanged adapter",
+  "remaining_mathematical_premise": "Existence of C satisfying FinLargeOrbitTupleBound C.",
+  "no_dependencies_omitted": true,
+  "no_new_compilation": true,
+  "no_immutable_request_binding": true,
+  "no_remote_action": true
+}

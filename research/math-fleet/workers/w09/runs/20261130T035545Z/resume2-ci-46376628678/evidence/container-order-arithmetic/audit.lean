@@ -1,0 +1,12 @@
+#print axioms _root_.ContainerOrderArithmetic.succ_le_two_pow
+#print axioms _root_.OMA.Research.ContainerOrderArithmetic.Guards.succ_le_two_pow
+#print axioms _root_.ContainerOrderArithmetic.le_two_pow_pred
+#print axioms _root_.OMA.Research.ContainerOrderArithmetic.Guards.le_two_pow_pred
+#print axioms _root_.ContainerOrderArithmetic.geometric_identity
+#print axioms _root_.OMA.Research.ContainerOrderArithmetic.Guards.geometric_identity
+#print axioms _root_.ContainerOrderArithmetic.quadratic_le_two_geometric
+#print axioms _root_.OMA.Research.ContainerOrderArithmetic.Guards.quadratic_le_two_geometric
+#print axioms _root_.ContainerOrderArithmetic.affine_exponent_le
+#print axioms _root_.OMA.Research.ContainerOrderArithmetic.Guards.affine_exponent_le
+#print axioms _root_.ContainerOrderArithmetic.affine_parameter_bound
+#print axioms _root_.OMA.Research.ContainerOrderArithmetic.Guards.affine_parameter_bound

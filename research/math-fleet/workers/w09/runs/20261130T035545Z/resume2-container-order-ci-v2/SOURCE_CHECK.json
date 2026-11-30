@@ -1,0 +1,92 @@
+{
+  "status": "versioned source candidate; no new Lean run",
+  "base": {
+    "path": "resume2-container-order/ContainerOrder.lean",
+    "sha256": "4349807139c40fa744a7fa34eba4d6c1f7dab095a2827a531e3f6329d2c163ae",
+    "bytes": 199233,
+    "git_blob": "03e6a15bb9d5b50a75907be59222cb436054f855"
+  },
+  "candidate": {
+    "path": "resume2-container-order-ci-v2/ContainerOrder.lean",
+    "sha256": "ced0c85293037deda795f4893ae1db2ecc525c99e78804e5d4cdbcd6d8ab0709",
+    "bytes": 199311,
+    "git_blob": "6d0e81f685835b6ff19ffa2a22ea7b1094f0d11e"
+  },
+  "exact_block_mapping": [
+    {
+      "role": "linear_and_generator",
+      "old": {
+        "path": "resume2-linear-cardinality/LinearAutomorphismSubgroupBound.lean",
+        "sha256": "020c981aaca41ce522290a8fbed4e7545e48da0ca4aea1b58e350ad58e9634d9",
+        "bytes": 20751,
+        "git_blob": "bef9d396239af4560ca6c085ca30631b12d7ace6"
+      },
+      "new": {
+        "path": "resume2-ci-repair-linear/LinearAutomorphismSubgroupBound.lean",
+        "sha256": "52714416471ba4c96f7b48b7da6ef6202e57545fdd2a374ad13feebd8f7735da",
+        "bytes": 20763,
+        "git_blob": "bda9a220757c950d56cd875cfd61da3c1e7c3f43"
+      },
+      "old_normalized_body_sha256": "7a00cc032dca01245a0f0bd7a2359f9ecb5f6b51c71b7e1055515966fd999102",
+      "new_normalized_body_sha256": "068aa2ec79bc4664d79df0835d5376d2bb2f0cd0dc44378132e90005f42ee4f3",
+      "occurrences_replaced": 1,
+      "old_start_line": 1104
+    },
+    {
+      "role": "factorization_chain",
+      "old": {
+        "path": "resume2-counting/FactorizationChainCount.lean",
+        "sha256": "a4277d148c8384f2e61b97e1c3dafc0ff329ca730666f3ecbe756e9322f5830f",
+        "bytes": 9121,
+        "git_blob": "a74c6c7956698e470de34a2bc403c48897c42c13"
+      },
+      "new": {
+        "path": "resume2-ci-repair-chain/FactorizationChainCount.lean",
+        "sha256": "919c815cffb460cf738aeeb50ff7b5aaf63960d52cc5d9503cbc1c984d1bc300",
+        "bytes": 9187,
+        "git_blob": "732cea975433efcda3ceca73f3186d875d97e0c9"
+      },
+      "old_normalized_body_sha256": "0c4f1e8f9e4a6367c114df245c95b358f7e1fedaed2f2779a5437b7f6e1e67d4",
+      "new_normalized_body_sha256": "073e5f67610e0166b0e7d66cb1ca9ab2a44006c85e04dd4a79cb80ccd41a2467",
+      "occurrences_replaced": 1,
+      "old_start_line": 2360
+    }
+  ],
+  "nested_repaired_generator": {
+    "path": "resume2-ci-repair-linear/FiniteGroupGeneratorBound.lean",
+    "sha256": "13e71b206a61a0b0d03f27dccdfd3c49a6d23d474a94db0993bf716f1f2442a9",
+    "bytes": 8369,
+    "git_blob": "c9a88a45d7cea4eca75ed90284cf03b43bf952e4"
+  },
+  "nested_repaired_generator_body_occurrences": 1,
+  "additional_closure_le_API_edits": 0,
+  "reason": "All three proven closure_le issues in this bundle lie inside the replaced generator/linear block; no remaining such site exists.",
+  "all_edits": [
+    "Three closure_le applications changed to the explicit target-subgroup API, inherited from the exact repaired linear source.",
+    "One embedded generator SHA comment updated, inherited from that same exact source.",
+    "One congrArg codomain projection annotation added, inherited from the exact repaired chain source."
+  ],
+  "reverse_replacements_recover_all_original_bytes": true,
+  "public_theorem_headers_preserved": 270,
+  "private_theorem_headers_preserved": 8,
+  "order_extension_unchanged": {
+    "path": "resume2-container-order/ContainerOrder.inc",
+    "sha256": "8f93696e317d898b3e548f9ddae90c0e7c867de71b9d316f13ffc6745340544f",
+    "bytes": 12309,
+    "git_blob": "3cb5bd99ca55cc340f870dc263f1b001812ff5f3"
+  },
+  "arithmetic_source_unchanged": {
+    "path": "resume2-container-order/AffineOrderArithmetic.lean",
+    "sha256": "b24b96ed83a9bf709cd8c8930a3506093910401f2b3c61d1912a912a4b1e38b1",
+    "bytes": 2698,
+    "git_blob": "6e4a5c7f833c9baa579f49c767fbca6601b842ad"
+  },
+  "other_body_changes": 0,
+  "unchanged_adapter_source_policy": "pass",
+  "source_cap": 262144,
+  "within_source_cap": true,
+  "no_frozen_source_modified": true,
+  "no_request_or_verifier_modified": true,
+  "no_remote_action": true,
+  "no_compilation_claim": true
+}

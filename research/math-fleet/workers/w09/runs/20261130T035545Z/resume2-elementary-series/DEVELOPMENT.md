@@ -2,7 +2,7 @@
 
 ## Status and scope
 
-This is a frozen source candidate for independent mathematical and Lean source review. It has not been compiled, kernel-checked, or supplied with actual axiom reports. The unchanged helper adapter's lexical source policy passed. No request, workflow, checker, prior frozen helper, remote branch, or other repository was modified.
+This frozen source candidate has passed independent mathematical and Lean source review by /root; compilation remains pending. It has not been compiled, kernel-checked, or supplied with actual axiom reports. The unchanged helper adapter's lexical source policy passed. No request, workflow, checker, prior frozen helper, remote branch, or other repository was modified.
 
 The standalone source is `ElementaryNormalSeries.lean`, SHA-256 `323239183d7a315301f24a8db30919d58999d9ac18f44465d1c09351085d1869` (26,138 bytes). It contains 31 public theorem bodies: three exact dependency excerpts and 28 new bodies. There are 11 explicit definitions, one structure, and one inductive family. The selected dependency excerpts are taken from the reviewed sources in this same repository; this package does not copy the unrelated tuple-closure code from those larger bundles.
 
@@ -48,7 +48,7 @@ The components, in order after the single import, are:
 3. `ElementaryFactorInterpretation.inc`: the actual factor quotient, its cardinal/commutativity/power statements, and canonical module dimension equality.
 4. `ElementarySeriesExistence.inc`: actual quotient induction and the full group-order/dimension-budget corollaries.
 
-`ASSEMBLY_CHECKS.json` records the complete declaration inventory and exact hashes. The independent source review and compilation gates are both pending. No earlier source-only review is treated as compiler evidence.
+`ASSEMBLY_CHECKS.json` records the complete declaration inventory and exact hashes. Independent source review passed with no correction: `resume2-elementary-series-review/REVIEW.json`, SHA-256 `f8a6080bacc92a0b42de16fb957061e74426ca2c325ec76f1fca36b1d6c1a3f3`. The compilation gate remains pending. No earlier source-only review is treated as compiler evidence.
 
 ## Boundaries and remaining work
 

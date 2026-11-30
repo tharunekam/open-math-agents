@@ -1,0 +1,47 @@
+--- frozen/ContainerOrder.lean
++++ ci-v2/ContainerOrder.lean
+@@ -1108,7 +1108,7 @@
+ No compilation or kernel acceptance is claimed. See DEVELOPMENT.md.
+ -/
+ 
+-/- Begin exact body: FiniteGroupGeneratorBound.lean; SHA-256 35a58cdb63aa80097e303d8be9b15040f04f087726b33d0b00b8653d05b2936e. -/
++/- Begin exact body: FiniteGroupGeneratorBound.lean; SHA-256 13e71b206a61a0b0d03f27dccdfd3c49a6d23d474a94db0993bf716f1f2442a9. -/
+ 
+ /-!
+ Elementary generator bounds from an upper bound on finite group order.
+@@ -1138,14 +1138,14 @@
+ theorem closure_le_closure_prepend {t : ℕ} (g : G) (x : Fin t → G) :
+     Subgroup.closure (Set.range x) ≤
+       Subgroup.closure (Set.range (prepend g x)) := by
+-  apply Subgroup.closure_le.mpr
++  apply (Subgroup.closure_le _).mpr
+   rintro _ ⟨i, rfl⟩
+   exact Subgroup.subset_closure ⟨i.succ, by simp [prepend]⟩
+ 
+ theorem closure_prepend_le {t : ℕ} (H : Subgroup G) (g : G) (x : Fin t → G)
+     (hg : g ∈ H) (hx : Subgroup.closure (Set.range x) ≤ H) :
+     Subgroup.closure (Set.range (prepend g x)) ≤ H := by
+-  apply Subgroup.closure_le.mpr
++  apply (Subgroup.closure_le _).mpr
+   rintro _ ⟨i, rfl⟩
+   refine Fin.cases ?_ ?_ i
+   · simpa [prepend] using hg
+@@ -1249,7 +1249,7 @@
+   | zero =>
+       let x : Fin 0 → G := Fin.elim0
+       refine ⟨x, ?_, Or.inr ?_⟩
+-      · apply Subgroup.closure_le.mpr
++      · apply (Subgroup.closure_le _).mpr
+         rintro _ ⟨i, rfl⟩
+         exact Fin.elim0 i
+       · simpa only [pow_zero] using
+@@ -2583,7 +2583,8 @@
+   have hinjective : Function.Injective toPositive := by
+     intro l m heq
+     apply Subtype.ext
+-    exact congrArg Subtype.val heq
++    exact congrArg
++      (fun z : {l : List ℕ // (∀ a ∈ l, 0 < a) ∧ l.sum ≤ n} => z.1) heq
+   let _ : Finite {l : List ℕ // (∀ a ∈ l, 0 < a) ∧ l.sum ≤ n} :=
+     finite_bounded_positive_lists n
+   let _ : Finite {l : List ℕ // (∀ a ∈ l, 2 ≤ a) ∧ l.prod = n} :=

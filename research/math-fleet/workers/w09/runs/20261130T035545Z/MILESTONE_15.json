@@ -1,0 +1,110 @@
+{
+  "schema_version": 1,
+  "repository": "tharunekam/open-math-agents",
+  "updated_at": "2026-11-30T08:00:01.109768Z",
+  "run_id": "w09-resume-proof-1796010856475",
+  "worker_generation": 3,
+  "status": "51_foundational_pairs_kernel_checked_single_order_arithmetic_rewrite_repair",
+  "same_repository_merged_steps_this_run": 2,
+  "new_parent_conjectures_closed": 0,
+  "new_accepted_helper_pairs": 51,
+  "previous_accepted_exponent_pairs": 5,
+  "total_distinct_selected_kernel_checked_pairs": 56,
+  "all_new_math_kernel_checked": false,
+  "actual_repair_run": {
+    "repository": "tharunekam/open-math-agents",
+    "checked_at": "2026-11-30T07:57:38.479464+00:00",
+    "run_id": 46376628678,
+    "job_id": 141707149200,
+    "artifact_id": 15356229036,
+    "workflow_commit": "e8fbcc85d58981d07e09bec76b2d274f5c8d2ed6",
+    "verification_key": "ff42ce93c5737fc01dceefe8f5fae452c46c218f7e46d926f5d1758c799a21ba",
+    "artifact_sha256": "34dc07d68da0d32a7b5d582ba0a9c22ea42e28ab0842bcb742d8470b2a9631e1",
+    "artifact_member_checksums_verified": 36,
+    "compiler_and_dependencies_unchanged": true,
+    "batch_status": "rejected",
+    "accepted_helpers": [
+      {
+        "id": "bounded-orbit-kernel-lift-counting",
+        "pairs": 12,
+        "source_sha256": "970e64b20a3b86c67eb310a60d90d597dfa2758ebd998eb5ded446ba90902133",
+        "guard_sha256": "1f8fb553a0932223530d7adda314214e39944282609b8aec7b210651a2897ee5",
+        "actual_axiom_reports": 24
+      },
+      {
+        "id": "linear-automorphism-subgroup-bound",
+        "pairs": 26,
+        "source_sha256": "52714416471ba4c96f7b48b7da6ef6202e57545fdd2a374ad13feebd8f7735da",
+        "guard_sha256": "83320a0277f4e9530053357c187724eed3edac8a67a611f5d13df0ae84788950",
+        "actual_axiom_reports": 52
+      },
+      {
+        "id": "factorization-chain-count",
+        "pairs": 13,
+        "source_sha256": "919c815cffb460cf738aeeb50ff7b5aaf63960d52cc5d9503cbc1c984d1bc300",
+        "guard_sha256": "f53e7fe7c319a1711e3616d7e7182dc4552d8aa8932ba6d402cdd1f0a3bc0c0f",
+        "actual_axiom_reports": 26
+      }
+    ],
+    "rejected_helpers": [
+      {
+        "id": "container-order-arithmetic",
+        "pairs": 6,
+        "log_sha256": "56f9e979db17f276a9277fe499aaaeb14032bac51f6833617af120506a1ac97a"
+      }
+    ],
+    "catalog_acceptance": false,
+    "parent_H2_closed": false,
+    "next_action": "Repair rejected sources without weakening their theorem types or guards, publish new immutable bytes, then submit the repaired bounded batch."
+  },
+  "reviewed_candidate_hashes": {
+    "resume2-ci-repair-final-review/REVIEW.json": "073bd13ff4ad3480f8aef61ac90e11398ebb136d546f327266d1f0ea0d459d09",
+    "resume2-elementary-series-review/REVIEW.json": "f8a6080bacc92a0b42de16fb957061e74426ca2c325ec76f1fca36b1d6c1a3f3",
+    "resume2-elementary-layer-action/ElementaryLayerAction.lean": "db242f0ffeea79b8a316dc244b5b4b8847244d52dcd6f7093e9d3991c57999c2",
+    "resume2-elementary-layer-action-review/REVIEW.json": "406a43faf7037baf14eac8ce61a2b3ee02d210bcd7bf2bc05fef9522487b1b9f",
+    "resume2-final-conditional-assembly/FinalConditionalH2.lean": "e436403923a6b8187ba426c9fe527d5de2efe3ce15dfdaafe02e12f712fd2fdc",
+    "resume2-final-conditional-review/REVIEW.json": "2d8759b24f2737bd5b2722c1a00512741cb687c28ad3c8718f66d623255f3576",
+    "resume2-next-structural-request-review/ELEMENTARY_GUARD_REVIEW.json": "62363dbbac716e3c36bfaaed4f2cc217041a3b328164765120451bc8e73d9332",
+    "resume2-next-structural-request-review/ARITHMETIC_GUARD_REVIEW.json": "0e73af14ad5b0202c92f8da1df90c7db5991fad62d9c06d2c5865c6016f46a16",
+    "resume2-ci-repair-order-arithmetic/AffineOrderArithmetic.lean": "7c4e352f68ffa78fe1c473135181c91cb29f1de04b2b5bddd5e7bd4b4fb86751"
+  },
+  "remaining_arithmetic_diagnostic": {
+    "helper": "container-order-arithmetic",
+    "originating_errors": 1,
+    "problem": "Generic pow_mul rewriting expands the inner product exponent first.",
+    "repair": "Use the explicit symmetric pow_mul identity at the exact base and exponents.",
+    "repaired_source_sha256": "7c4e352f68ffa78fe1c473135181c91cb29f1de04b2b5bddd5e7bd4b4fb86751",
+    "all_six_statements_and_guard_unchanged": true,
+    "independent_repair_review": "in_progress",
+    "repair_kernel_checked": false
+  },
+  "next_batch_plan": {
+    "helpers": 4,
+    "pairs": 64,
+    "components": [
+      "full conditional H2 and order arithmetic/order guards:19",
+      "elementary series theorem guards:31",
+      "elementary series constructive definition guards:11",
+      "three concluding recurrence interfaces:3"
+    ],
+    "source_reassembly_required": "Replace the one diagnosed arithmetic body with its reviewed corrected revision; preserve frozen prior candidate."
+  },
+  "new_source_reviewed_algebra": [
+    "Actual elementary normal-factor series and dimension budget.",
+    "Actual ambient conjugation representation on each canonical prime-field factor."
+  ],
+  "scope": {
+    "only_project_repository": "tharunekam/open-math-agents",
+    "other_worker_branch_mutation": false,
+    "official_checker_modified": false,
+    "public_pinned_dependencies_only": true,
+    "proprietary_or_other_conversation_material_introduced": false
+  },
+  "remaining": [
+    "Review the one-line arithmetic repair and reassemble the full conditional source.",
+    "Run the full counting/order dependency bundle and actual elementary series through the pinned compiler.",
+    "Construct actual intersection/power factor modules.",
+    "Prove the deep induced-module quantitative ordinary generating-tuple bound.",
+    "Full H2 remains open."
+  ]
+}

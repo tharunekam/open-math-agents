@@ -1,0 +1,183 @@
+{
+  "namespace": "ElementaryLayerAction",
+  "universe": "u",
+  "opened_namespace": "ElementaryNormalSeries",
+  "source_primitives_requiring_root_qualification_in_guards": [
+    "ElementaryNormalSeries.ElementaryLayer",
+    "ElementaryNormalSeries.ElementaryLayer.factor_normal",
+    "ElementaryLayerAction.upperConjugation",
+    "ElementaryLayerAction.quotientConjugation",
+    "ElementaryLayerAction.factorCommGroup",
+    "ElementaryLayerAction.factorModule",
+    "ElementaryLayerAction.linearConjugationHom"
+  ],
+  "declarations": [
+    {
+      "name": "ElementaryLayerAction.upperConjugation",
+      "kind": "def",
+      "ambient_binders": "{G : Type u} [Group G] {L K : Subgroup G}",
+      "header_as_written": "def upperConjugation (layer : ElementaryLayer L K) (g : G) : K \u2192* K",
+      "additional_assumptions": []
+    },
+    {
+      "name": "ElementaryLayerAction.upperConjugation_one",
+      "kind": "theorem",
+      "ambient_binders": "{G : Type u} [Group G] {L K : Subgroup G}",
+      "header_as_written": "theorem upperConjugation_one (layer : ElementaryLayer L K) (x : K) :\n    upperConjugation layer 1 x = x",
+      "additional_assumptions": []
+    },
+    {
+      "name": "ElementaryLayerAction.upperConjugation_mul",
+      "kind": "theorem",
+      "ambient_binders": "{G : Type u} [Group G] {L K : Subgroup G}",
+      "header_as_written": "theorem upperConjugation_mul (layer : ElementaryLayer L K) (g h : G) (x : K) :\n    upperConjugation layer (g * h) x =\n      upperConjugation layer g (upperConjugation layer h x)",
+      "additional_assumptions": []
+    },
+    {
+      "name": "ElementaryLayerAction.upperConjugation_preserves_lower",
+      "kind": "theorem",
+      "ambient_binders": "{G : Type u} [Group G] {L K : Subgroup G}",
+      "header_as_written": "theorem upperConjugation_preserves_lower (layer : ElementaryLayer L K) (g : G) :\n    L.comap K.subtype \u2264 (L.comap K.subtype).comap (upperConjugation layer g)",
+      "additional_assumptions": []
+    },
+    {
+      "name": "ElementaryLayerAction.quotientConjugation",
+      "kind": "def",
+      "ambient_binders": "{G : Type u} [Group G] {L K : Subgroup G}",
+      "header_as_written": "def quotientConjugation (layer : ElementaryLayer L K) (g : G) :\n    letI : (L.comap K.subtype).Normal := layer.factor_normal\n    (K \u29f8 L.comap K.subtype) \u2192* (K \u29f8 L.comap K.subtype)",
+      "additional_assumptions": []
+    },
+    {
+      "name": "ElementaryLayerAction.quotientConjugation_mk",
+      "kind": "theorem",
+      "ambient_binders": "{G : Type u} [Group G] {L K : Subgroup G}",
+      "header_as_written": "theorem quotientConjugation_mk (layer : ElementaryLayer L K) (g : G) (x : K) :\n    letI : (L.comap K.subtype).Normal := layer.factor_normal\n    quotientConjugation layer g ((QuotientGroup.mk' (L.comap K.subtype)) x) =\n      (QuotientGroup.mk' (L.comap K.subtype)) (upperConjugation layer g x)",
+      "additional_assumptions": []
+    },
+    {
+      "name": "ElementaryLayerAction.quotientConjugation_one",
+      "kind": "theorem",
+      "ambient_binders": "{G : Type u} [Group G] {L K : Subgroup G}",
+      "header_as_written": "theorem quotientConjugation_one (layer : ElementaryLayer L K) :\n    letI : (L.comap K.subtype).Normal := layer.factor_normal\n    \u2200 z : K \u29f8 L.comap K.subtype, quotientConjugation layer 1 z = z",
+      "additional_assumptions": []
+    },
+    {
+      "name": "ElementaryLayerAction.quotientConjugation_mul",
+      "kind": "theorem",
+      "ambient_binders": "{G : Type u} [Group G] {L K : Subgroup G}",
+      "header_as_written": "theorem quotientConjugation_mul (layer : ElementaryLayer L K) (g h : G) :\n    letI : (L.comap K.subtype).Normal := layer.factor_normal\n    \u2200 z : K \u29f8 L.comap K.subtype,\n      quotientConjugation layer (g * h) z =\n        quotientConjugation layer g (quotientConjugation layer h z)",
+      "additional_assumptions": []
+    },
+    {
+      "name": "ElementaryLayerAction.quotientConjugation_inv_left",
+      "kind": "theorem",
+      "ambient_binders": "{G : Type u} [Group G] {L K : Subgroup G}",
+      "header_as_written": "theorem quotientConjugation_inv_left (layer : ElementaryLayer L K) (g : G) :\n    letI : (L.comap K.subtype).Normal := layer.factor_normal\n    \u2200 z : K \u29f8 L.comap K.subtype,\n      quotientConjugation layer g\u207b\u00b9 (quotientConjugation layer g z) = z",
+      "additional_assumptions": []
+    },
+    {
+      "name": "ElementaryLayerAction.quotientConjugation_inv_right",
+      "kind": "theorem",
+      "ambient_binders": "{G : Type u} [Group G] {L K : Subgroup G}",
+      "header_as_written": "theorem quotientConjugation_inv_right (layer : ElementaryLayer L K) (g : G) :\n    letI : (L.comap K.subtype).Normal := layer.factor_normal\n    \u2200 z : K \u29f8 L.comap K.subtype,\n      quotientConjugation layer g (quotientConjugation layer g\u207b\u00b9 z) = z",
+      "additional_assumptions": []
+    },
+    {
+      "name": "ElementaryLayerAction.quotientConjugationEquiv",
+      "kind": "def",
+      "ambient_binders": "{G : Type u} [Group G] {L K : Subgroup G}",
+      "header_as_written": "def quotientConjugationEquiv (layer : ElementaryLayer L K) (g : G) :\n    letI : (L.comap K.subtype).Normal := layer.factor_normal\n    (K \u29f8 L.comap K.subtype) \u2243* (K \u29f8 L.comap K.subtype)",
+      "additional_assumptions": []
+    },
+    {
+      "name": "ElementaryLayerAction.quotientConjugationHom",
+      "kind": "def",
+      "ambient_binders": "{G : Type u} [Group G] {L K : Subgroup G}",
+      "header_as_written": "def quotientConjugationHom (layer : ElementaryLayer L K) :\n    letI : (L.comap K.subtype).Normal := layer.factor_normal\n    G \u2192* ((K \u29f8 L.comap K.subtype) \u2243* (K \u29f8 L.comap K.subtype))",
+      "additional_assumptions": []
+    },
+    {
+      "name": "ElementaryLayerAction.quotientConjugation_of_mem_upper",
+      "kind": "theorem",
+      "ambient_binders": "{G : Type u} [Group G] {L K : Subgroup G}",
+      "header_as_written": "theorem quotientConjugation_of_mem_upper (layer : ElementaryLayer L K)\n    (g : G) (hg : g \u2208 K) :\n    letI : (L.comap K.subtype).Normal := layer.factor_normal\n    \u2200 z : K \u29f8 L.comap K.subtype, quotientConjugation layer g z = z",
+      "additional_assumptions": []
+    },
+    {
+      "name": "ElementaryLayerAction.factorCommGroup",
+      "kind": "def",
+      "ambient_binders": "{G : Type u} [Group G] {L K : Subgroup G}",
+      "header_as_written": "def factorCommGroup (layer : ElementaryLayer L K) :\n    letI : (L.comap K.subtype).Normal := layer.factor_normal\n    CommGroup (K \u29f8 L.comap K.subtype)",
+      "additional_assumptions": []
+    },
+    {
+      "name": "ElementaryLayerAction.factorModule",
+      "kind": "def",
+      "ambient_binders": "{G : Type u} [Group G] {L K : Subgroup G}",
+      "header_as_written": "def factorModule (layer : ElementaryLayer L K) :\n    letI : (L.comap K.subtype).Normal := layer.factor_normal\n    letI : CommGroup (K \u29f8 L.comap K.subtype) := factorCommGroup layer\n    letI : Fact layer.prime.Prime := \u27e8layer.prime_is_prime\u27e9\n    Module (ZMod layer.prime) (Additive (K \u29f8 L.comap K.subtype))",
+      "additional_assumptions": []
+    },
+    {
+      "name": "ElementaryLayerAction.additiveConjugation",
+      "kind": "def",
+      "ambient_binders": "{G : Type u} [Group G] {L K : Subgroup G}",
+      "header_as_written": "def additiveConjugation (layer : ElementaryLayer L K) (g : G) :\n    letI : (L.comap K.subtype).Normal := layer.factor_normal\n    letI : CommGroup (K \u29f8 L.comap K.subtype) := factorCommGroup layer\n    Additive (K \u29f8 L.comap K.subtype) \u2243+ Additive (K \u29f8 L.comap K.subtype)",
+      "additional_assumptions": []
+    },
+    {
+      "name": "ElementaryLayerAction.linearConjugation",
+      "kind": "def",
+      "ambient_binders": "{G : Type u} [Group G] {L K : Subgroup G}",
+      "header_as_written": "def linearConjugation (layer : ElementaryLayer L K) (g : G) :\n    letI : (L.comap K.subtype).Normal := layer.factor_normal\n    letI : CommGroup (K \u29f8 L.comap K.subtype) := factorCommGroup layer\n    letI : Fact layer.prime.Prime := \u27e8layer.prime_is_prime\u27e9\n    letI : Module (ZMod layer.prime) (Additive (K \u29f8 L.comap K.subtype)) :=\n      factorModule layer\n    Additive (K \u29f8 L.comap K.subtype) \u2243\u2097[ZMod layer.prime]\n      Additive (K \u29f8 L.comap K.subtype)",
+      "additional_assumptions": []
+    },
+    {
+      "name": "ElementaryLayerAction.linearConjugationHom",
+      "kind": "def",
+      "ambient_binders": "{G : Type u} [Group G] {L K : Subgroup G}",
+      "header_as_written": "def linearConjugationHom (layer : ElementaryLayer L K) :\n    letI : (L.comap K.subtype).Normal := layer.factor_normal\n    letI : CommGroup (K \u29f8 L.comap K.subtype) := factorCommGroup layer\n    letI : Fact layer.prime.Prime := \u27e8layer.prime_is_prime\u27e9\n    letI : Module (ZMod layer.prime) (Additive (K \u29f8 L.comap K.subtype)) :=\n      factorModule layer\n    G \u2192* (Additive (K \u29f8 L.comap K.subtype) \u2243\u2097[ZMod layer.prime]\n      Additive (K \u29f8 L.comap K.subtype))",
+      "additional_assumptions": []
+    },
+    {
+      "name": "ElementaryLayerAction.linearConjugationHom_toMul",
+      "kind": "theorem",
+      "ambient_binders": "{G : Type u} [Group G] {L K : Subgroup G}",
+      "header_as_written": "theorem linearConjugationHom_toMul (layer : ElementaryLayer L K) (g : G) :\n    letI : (L.comap K.subtype).Normal := layer.factor_normal\n    letI : CommGroup (K \u29f8 L.comap K.subtype) := factorCommGroup layer\n    letI : Fact layer.prime.Prime := \u27e8layer.prime_is_prime\u27e9\n    letI : Module (ZMod layer.prime) (Additive (K \u29f8 L.comap K.subtype)) :=\n      factorModule layer\n    \u2200 x : Additive (K \u29f8 L.comap K.subtype),\n      Additive.toMul (linearConjugationHom layer g x) =\n        quotientConjugation layer g (Additive.toMul x)",
+      "additional_assumptions": []
+    },
+    {
+      "name": "ElementaryLayerAction.linearConjugationHom_mk",
+      "kind": "theorem",
+      "ambient_binders": "{G : Type u} [Group G] {L K : Subgroup G}",
+      "header_as_written": "theorem linearConjugationHom_mk (layer : ElementaryLayer L K) (g : G) (x : K) :\n    letI : (L.comap K.subtype).Normal := layer.factor_normal\n    letI : CommGroup (K \u29f8 L.comap K.subtype) := factorCommGroup layer\n    letI : Fact layer.prime.Prime := \u27e8layer.prime_is_prime\u27e9\n    letI : Module (ZMod layer.prime) (Additive (K \u29f8 L.comap K.subtype)) :=\n      factorModule layer\n    Additive.toMul (linearConjugationHom layer g\n      (Additive.toMul.symm ((QuotientGroup.mk' (L.comap K.subtype)) x))) =\n      (QuotientGroup.mk' (L.comap K.subtype)) (upperConjugation layer g x)",
+      "additional_assumptions": []
+    },
+    {
+      "name": "ElementaryLayerAction.upper_le_linearConjugation_ker",
+      "kind": "theorem",
+      "ambient_binders": "{G : Type u} [Group G] {L K : Subgroup G}",
+      "header_as_written": "theorem upper_le_linearConjugation_ker (layer : ElementaryLayer L K) :\n    letI : (L.comap K.subtype).Normal := layer.factor_normal\n    letI : CommGroup (K \u29f8 L.comap K.subtype) := factorCommGroup layer\n    letI : Fact layer.prime.Prime := \u27e8layer.prime_is_prime\u27e9\n    letI : Module (ZMod layer.prime) (Additive (K \u29f8 L.comap K.subtype)) :=\n      factorModule layer\n    K \u2264 (linearConjugationHom layer).ker",
+      "additional_assumptions": []
+    },
+    {
+      "name": "ElementaryLayerAction.finrank_eq_dimension",
+      "kind": "theorem",
+      "ambient_binders": "{G : Type u} [Group G] {L K : Subgroup G}",
+      "header_as_written": "theorem finrank_eq_dimension [Finite G] (layer : ElementaryLayer L K) :\n    letI : (L.comap K.subtype).Normal := layer.factor_normal\n    letI : CommGroup (K \u29f8 L.comap K.subtype) := factorCommGroup layer\n    letI : Fact layer.prime.Prime := \u27e8layer.prime_is_prime\u27e9\n    letI : Module (ZMod layer.prime) (Additive (K \u29f8 L.comap K.subtype)) :=\n      factorModule layer\n    Module.finrank (ZMod layer.prime) (Additive (K \u29f8 L.comap K.subtype)) =\n      layer.dimension",
+      "additional_assumptions": [
+        "Finite G"
+      ]
+    },
+    {
+      "name": "ElementaryLayerAction.linearConjugation_range_soluble",
+      "kind": "theorem",
+      "ambient_binders": "{G : Type u} [Group G] {L K : Subgroup G}",
+      "header_as_written": "theorem linearConjugation_range_soluble [Group.IsSolvable G]\n    (layer : ElementaryLayer L K) :\n    letI : (L.comap K.subtype).Normal := layer.factor_normal\n    letI : CommGroup (K \u29f8 L.comap K.subtype) := factorCommGroup layer\n    letI : Fact layer.prime.Prime := \u27e8layer.prime_is_prime\u27e9\n    letI : Module (ZMod layer.prime) (Additive (K \u29f8 L.comap K.subtype)) :=\n      factorModule layer\n    Group.IsSolvable (linearConjugationHom layer).range",
+      "additional_assumptions": [
+        "Group.IsSolvable G"
+      ]
+    }
+  ],
+  "guard_files_created": false,
+  "request_created_or_modified": false
+}
