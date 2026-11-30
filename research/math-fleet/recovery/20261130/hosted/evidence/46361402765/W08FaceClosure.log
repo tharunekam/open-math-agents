@@ -1,0 +1,112 @@
+/home/runner/work/open-math-agents/open-math-agents/helper-evidence/sources/W08FaceClosure.lean:55:2: error: unsolved goals
+case mp.inr.inl
+α : Type u_1
+inst✝ : DecidableEq α
+a c d : α
+ac : a ≠ c
+ad : a ≠ d
+cd : c ≠ d
+T : Finset α
+v : α
+ab : a ≠ v
+bc : v ≠ c
+bd : v ≠ d
+hQ : #{a, v, c, d} = 4
+hT : T ∈ powersetCard 3 {a, v, c, d}
+heq : T = {a, v, c, d}.erase v
+⊢ {a, v, c} = {a, v, c, d}.erase v ∨
+    {a, v, d} = {a, v, c, d}.erase v ∨ {a, c, d} = {a, v, c, d}.erase v ∨ {v, c, d} = {a, v, c, d}.erase v
+
+case mp.inr.inr.inl
+α : Type u_1
+inst✝ : DecidableEq α
+a b d : α
+ab : a ≠ b
+ad : a ≠ d
+bd : b ≠ d
+T : Finset α
+v : α
+ac : a ≠ v
+bc : b ≠ v
+cd : v ≠ d
+hQ : #{a, b, v, d} = 4
+hT : T ∈ powersetCard 3 {a, b, v, d}
+heq : T = {a, b, v, d}.erase v
+⊢ {a, b, v, d}.erase v = {a, b, v} ∨
+    {a, b, d} = {a, b, v, d}.erase v ∨ {a, v, d} = {a, b, v, d}.erase v ∨ {b, v, d} = {a, b, v, d}.erase v
+
+case mp.inr.inr.inr
+α : Type u_1
+inst✝ : DecidableEq α
+a b c : α
+ab : a ≠ b
+ac : a ≠ c
+bc : b ≠ c
+T : Finset α
+v : α
+ad : a ≠ v
+bd : b ≠ v
+cd : c ≠ v
+hQ : #{a, b, c, v} = 4
+hT : T ∈ powersetCard 3 {a, b, c, v}
+heq : T = {a, b, c, v}.erase v
+⊢ {a, b, c} = {a, b, c, v}.erase v ∨
+    {a, b, v} = {a, b, c, v}.erase v ∨ {a, c, v} = {a, b, c, v}.erase v ∨ {b, c, v} = {a, b, c, v}.erase v
+/home/runner/work/open-math-agents/open-math-agents/helper-evidence/sources/W08FaceClosure.lean:59:29: warning: This simp argument is unused:
+  bc
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [heq, ab, ac, ad, bd, cd, eq_comm]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/home/runner/work/open-math-agents/open-math-agents/helper-evidence/sources/W08FaceClosure.lean:59:33: warning: This simp argument is unused:
+  bd
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [heq, ab, ac, ad, bc, cd, eq_comm]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/home/runner/work/open-math-agents/open-math-agents/helper-evidence/sources/W08FaceClosure.lean:59:37: warning: This simp argument is unused:
+  cd
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [heq, ab, ac, ad, bc, bd, eq_comm]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/home/runner/work/open-math-agents/open-math-agents/helper-evidence/sources/W08FaceClosure.lean:65:8: warning: automatically included section variable(s) unused in theorem `_private.W08FaceClosure.0.W08FaceClosure.closed_of_four_rules`:
+  [DecidableEq κ]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [DecidableEq κ] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+/home/runner/work/open-math-agents/open-math-agents/helper-evidence/sources/W08FaceClosure.lean:97:4: error: Type mismatch: After simplification, term
+  complete b a c d
+    (Eq.mpr
+      (id
+        (congrFun'
+          (congrArg LE.le
+            (Eq.trans (congrArg (insert b) (congrArg (insert a) (pair_comm c d))) (insert_comm b a {d, c})))
+          X))
+      (Eq.mp (congrFun' (congrArg LE.le (congrArg (insert a) (congrArg (insert b) (pair_comm c d)))) X) hQX))
+    (Ne.symm ab) bc bd ac ad cd
+ has type
+  color {b, c, a} = color {b, d, a} → color {b, c, a} = color {b, d, c} → color {b, c, a} = color {a, d, c}
+but is expected to have type
+  color {a, c, b} = color {a, d, b} → color {a, c, b} = color {b, d, c} → color {a, c, b} = color {a, d, c}
+/home/runner/work/open-math-agents/open-math-agents/helper-evidence/sources/W08FaceClosure.lean:101:28: error: Type mismatch: After simplification, term
+  hQX
+ has type
+  {a, b, d, c} ⊆ X
+but is expected to have type
+  {a, c, d, b} ⊆ X
+/home/runner/work/open-math-agents/open-math-agents/helper-evidence/sources/W08FaceClosure.lean:104:28: error: Type mismatch: After simplification, term
+  hQX
+ has type
+  {a, b, d, c} ⊆ X
+but is expected to have type
+  {a, c, d, b} ⊆ X
+'W08FaceClosure.four_faces' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'W08FaceClosure.threeClosed_of_canonical_completion' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'W08FaceClosure.threeClosed_of_realized_completion' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'W08FaceClosureGuard.closure_explicit' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'W08FaceClosureGuard.realized_closure_explicit' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]

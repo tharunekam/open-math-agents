@@ -1,0 +1,282 @@
+{
+  "schema_version": 1,
+  "purpose": "research_helper_kernel_check",
+  "geometry_dependencies": true,
+  "counting_dependencies": false,
+  "modules": [
+    {
+      "name": "W08ConicOrder",
+      "source_kind": "review",
+      "path": "research/math-fleet/recovery/20261130/W08ConicOrder.lean",
+      "sha256": "8781d90ca653bfd80fba90da1b4a099ce4309f6feb56a36ba7a49aee78bec6a3",
+      "audit_sha256": "8781d90ca653bfd80fba90da1b4a099ce4309f6feb56a36ba7a49aee78bec6a3",
+      "imports": [],
+      "declarations": [
+        "W08ConicOrder.variable_difference",
+        "W08ConicOrder.variable_strict_mono",
+        "W08ConicOrder.variable_mono",
+        "W08ConicOrder.virtual_comparison",
+        "W08ConicOrder.product_ge_forces_strict",
+        "W08ConicOrder.equality_forces_product_lt",
+        "W08ConicOrder.apex_difference",
+        "W08ConicOrder.single_crossing",
+        "W08ConicOrderGuards.variable_difference_explicit",
+        "W08ConicOrderGuards.virtual_comparison_explicit",
+        "W08ConicOrderGuards.product_ge_forces_strict_explicit",
+        "W08ConicOrderGuards.single_crossing_explicit"
+      ]
+    },
+    {
+      "name": "W08SevenOrder",
+      "source_kind": "review",
+      "path": "research/math-fleet/recovery/20261130/W08SevenOrder.lean",
+      "sha256": "18a5b7a621e7a5653017fa91dc60f0599db5686c59a69a9e9d46df478334b2ae",
+      "audit_sha256": "18a5b7a621e7a5653017fa91dc60f0599db5686c59a69a9e9d46df478334b2ae",
+      "imports": [],
+      "declarations": [
+        "W08SevenOrder.not_all_candidate_choices",
+        "W08SevenOrder.five_nodup_of_no_candidate",
+        "W08SevenOrder.exists_five_nodup",
+        "W08SevenOrderGuards.not_all_candidate_choices_explicit",
+        "W08SevenOrderGuards.five_nodup_of_no_candidate_explicit",
+        "W08SevenOrderGuards.exists_five_nodup_explicit"
+      ]
+    },
+    {
+      "name": "W08ConicSeven",
+      "source_kind": "review",
+      "path": "research/math-fleet/recovery/20261130/W08ConicSeven.lean",
+      "sha256": "3c3642a28777ea828627ffa2fbc955bdd2e814a4587c1673f9ca6a70b7f29a0a",
+      "audit_sha256": "3c3642a28777ea828627ffa2fbc955bdd2e814a4587c1673f9ca6a70b7f29a0a",
+      "imports": [
+        "W08ConicOrder",
+        "W08SevenOrder"
+      ],
+      "declarations": [
+        "W08ConicSeven.selected_triple",
+        "W08ConicSeven.mask_value_eq_phi",
+        "W08ConicSeven.coordinate_order",
+        "W08ConicSeven.single_crossing",
+        "W08ConicSeven.exists_five_phi_nodup",
+        "W08ConicSevenGuards.coordinate_order_explicit",
+        "W08ConicSevenGuards.single_crossing_explicit",
+        "W08ConicSevenGuards.exists_five_explicit"
+      ]
+    },
+    {
+      "name": "W08ConicScale",
+      "source_kind": "review",
+      "path": "research/math-fleet/recovery/20261130/W08ConicScale.lean",
+      "sha256": "4d7f86b40b11710bbd0a857401ceec83e410db6a1f1cba6a1aadd3ada5dd53b9",
+      "audit_sha256": "4d7f86b40b11710bbd0a857401ceec83e410db6a1f1cba6a1aadd3ada5dd53b9",
+      "imports": [
+        "W08ConicOrder"
+      ],
+      "declarations": [
+        "W08ConicScale.normalization_positive",
+        "W08ConicScale.squared_radius_eq_scaled_phi",
+        "W08ConicScale.squared_radius_comparison",
+        "W08ConicScale.nonnegative_radius_comparison",
+        "W08ConicScaleGuards.normalization_positive_explicit",
+        "W08ConicScaleGuards.scale_identity_explicit",
+        "W08ConicScaleGuards.squared_comparison_explicit",
+        "W08ConicScaleGuards.nonnegative_radius_comparison_explicit"
+      ]
+    },
+    {
+      "name": "W08ConicSelection",
+      "source_kind": "review",
+      "path": "research/math-fleet/recovery/20261130/W08ConicSelection.lean",
+      "sha256": "58a86df071c51cd9a6288447d1bbdcc8b1596cbd20bc233d89432265f40131b0",
+      "audit_sha256": "58a86df071c51cd9a6288447d1bbdcc8b1596cbd20bc233d89432265f40131b0",
+      "imports": [],
+      "declarations": [
+        "W08ConicSelection.four_threshold_iff",
+        "W08ConicSelection.eleven_selection",
+        "W08ConicSelection.ten_middle_product",
+        "W08ConicSelection.ten_middle_of_no_seven",
+        "W08ConicSelectionGuards.four_threshold_explicit",
+        "W08ConicSelectionGuards.eleven_selection_explicit",
+        "W08ConicSelectionGuards.ten_boundary_explicit",
+        "W08ConicSelectionGuards.ten_no_selection_explicit"
+      ]
+    },
+    {
+      "name": "W08ConicNineteenSelection",
+      "source_kind": "review",
+      "path": "research/math-fleet/recovery/20261130/W08ConicNineteenSelection.lean",
+      "sha256": "00ca25696ab60e28dbc0811c896356e41ded24b1396fc18d1469c11db871b091",
+      "audit_sha256": "00ca25696ab60e28dbc0811c896356e41ded24b1396fc18d1469c11db871b091",
+      "imports": [
+        "W08ConicSelection"
+      ],
+      "declarations": [
+        "W08ConicNineteenSelection.even_normalized_strictMono",
+        "W08ConicNineteenSelection.middle_boundary_gap",
+        "W08ConicNineteenSelection.seven_selection",
+        "W08ConicNineteenSelectionGuards.even_order_explicit",
+        "W08ConicNineteenSelectionGuards.middle_gap_explicit",
+        "W08ConicNineteenSelectionGuards.seven_selection_explicit"
+      ]
+    },
+    {
+      "name": "W08OrderedParameters",
+      "source_kind": "review",
+      "path": "research/math-fleet/recovery/20261130/W08OrderedParameters.lean",
+      "sha256": "7b22fd6fcbd8c1e51c5595df81eec1af9d23089e6e545a1355ef6691797a208b",
+      "audit_sha256": "7b22fd6fcbd8c1e51c5595df81eec1af9d23089e6e545a1355ef6691797a208b",
+      "imports": [],
+      "declarations": [
+        "W08OrderedParameters.exists_ordered_parameters",
+        "W08OrderedParameters.exists_nineteen",
+        "W08OrderedParametersGuards.nineteen_explicit"
+      ]
+    },
+    {
+      "name": "W08HyperbolaSupport",
+      "source_kind": "review",
+      "path": "research/math-fleet/recovery/20261130/W08HyperbolaSupport.lean",
+      "sha256": "922561bfbc9008bf20fbdc7ead0b1591ddefe3ac8419338335d5a567f22fda50",
+      "audit_sha256": "922561bfbc9008bf20fbdc7ead0b1591ddefe3ac8419338335d5a567f22fda50",
+      "imports": [],
+      "declarations": [
+        "OMA.FanHyperbola.main_ineq",
+        "W08HyperbolaSupportGuards.main_ineq_explicit",
+        "OMA.FanHyperbola.key_of_apex_sum",
+        "OMA.FanHyperbola.main_ineq_29_7",
+        "W08HyperbolaSupportGuards.main_ineq_29_7_explicit"
+      ]
+    },
+    {
+      "name": "W08ConicRadius",
+      "source_kind": "review",
+      "path": "research/math-fleet/recovery/20261130/W08ConicRadius.lean",
+      "sha256": "84253eba8ad0137e46b4701a82ad91554ced63d677e35d581fa35884e1d5cd82",
+      "audit_sha256": "84253eba8ad0137e46b4701a82ad91554ced63d677e35d581fa35884e1d5cd82",
+      "imports": [
+        "W08HyperbolaSupport"
+      ],
+      "declarations": [
+        "W08ConicRadius.point_injective",
+        "W08ConicRadius.chord_dist_sq",
+        "W08ConicRadius.radiusSq_pos",
+        "W08ConicRadius.radius_sq",
+        "W08ConicRadius.center_dist_sq",
+        "W08ConicRadius.center_dist",
+        "W08ConicRadius.onCircle",
+        "W08ConicRadius.center_unique",
+        "W08ConicRadius.onCircle_iff",
+        "W08ConicRadius.radiusSq_difference",
+        "W08ConicRadius.radius_eq_iff",
+        "W08ConicRadius.fourth_circle_residual",
+        "W08ConicRadius.four_onCircle_of_product",
+        "W08ConicRadius.positive_product_of_equal_radius",
+        "W08ConicRadius.same_branch_four_onCircle",
+        "W08ConicRadiusGuards.center_dist_sq_explicit",
+        "W08ConicRadiusGuards.onCircle_iff_explicit",
+        "W08ConicRadiusGuards.radius_eq_iff_explicit",
+        "W08ConicRadiusGuards.four_onCircle_explicit",
+        "W08ConicRadiusGuards.same_branch_four_onCircle_explicit"
+      ]
+    },
+    {
+      "name": "W08ConicNormalization",
+      "source_kind": "review",
+      "path": "research/math-fleet/recovery/20261130/W08ConicNormalization.lean",
+      "sha256": "fe763fa7bfdc3b705ad315cc05e3d09c8d132e2bc77389fed885017adb53e9e6",
+      "audit_sha256": "fe763fa7bfdc3b705ad315cc05e3d09c8d132e2bc77389fed885017adb53e9e6",
+      "imports": [
+        "W08HyperbolaSupport"
+      ],
+      "declarations": [
+        "OMA.FanHyperbola.on_hyp",
+        "OMA.FanHyperbola.label",
+        "W08ConicNormalization.centered_cf",
+        "W08ConicNormalization.normalize_cf",
+        "W08ConicNormalization.normalize_fan_support",
+        "W08ConicNormalization.normalize_of_fan_cover",
+        "W08ConicNormalizationGuards.normalization_explicit",
+        "W08ConicNormalizationGuards.fan_support_explicit",
+        "W08ConicNormalizationGuards.fan_cover_explicit"
+      ]
+    },
+    {
+      "name": "W08ConicTransfer",
+      "source_kind": "review",
+      "path": "research/math-fleet/recovery/20261130/W08ConicTransfer.lean",
+      "sha256": "33dbdc6ed8099e646182a38dced9b7ae3ae4d883db999e3f3ab2c24e2ec7cdda",
+      "audit_sha256": "33dbdc6ed8099e646182a38dced9b7ae3ae4d883db999e3f3ab2c24e2ec7cdda",
+      "imports": [
+        "W08ConicRadius",
+        "W08ConicNormalization"
+      ],
+      "declarations": [
+        "W08ConicRadius.onCircle_iff",
+        "W08ConicNormalization.normalize_of_fan_cover",
+        "W08ConicTransfer.onCircle_image_iff",
+        "W08ConicTransfer.hasDistinct_of_image",
+        "W08ConicTransfer.parameter_ne_zero",
+        "W08ConicTransfer.point_eq",
+        "W08ConicTransfer.parameter_injOn",
+        "W08ConicTransfer.parameter_image",
+        "W08ConicTransfer.onCircle_triple_iff",
+        "W08ConicTransfer.color_triple_eq_radius",
+        "W08ConicTransfer.parameters_of_fan_cover",
+        "W08ConicTransferGuards.isometry_circle_explicit",
+        "W08ConicTransferGuards.parameters_explicit",
+        "W08ConicTransferGuards.original_radius_explicit",
+        "W08ConicTransferGuards.same_color_explicit",
+        "W08ConicTransferGuards.fan_cover_explicit"
+      ]
+    },
+    {
+      "name": "W08ConicCap",
+      "source_kind": "review",
+      "path": "research/math-fleet/recovery/20261130/W08ConicCap.lean",
+      "sha256": "57caf3133008088a7cd16e7b44cafae9f565c7b046503d66cd08f72c3abc5111",
+      "audit_sha256": "57caf3133008088a7cd16e7b44cafae9f565c7b046503d66cd08f72c3abc5111",
+      "imports": [
+        "W08ConicTransfer",
+        "W08ConicScale",
+        "W08ConicSeven",
+        "W08ConicNineteenSelection",
+        "W08OrderedParameters"
+      ],
+      "declarations": [
+        "W08ConicRadius.four_onCircle_of_product",
+        "W08ConicTransfer.onCircle_image_iff",
+        "W08ConicScale.squared_radius_eq_scaled_phi",
+        "W08ConicSeven.exists_five_phi_nodup",
+        "W08ConicNineteenSelection.seven_selection",
+        "W08OrderedParameters.exists_nineteen",
+        "W08ConicCap.coordinate_four_product_ne",
+        "W08ConicCap.nineteen_on_normalized",
+        "W08ConicCap.normalized_card_le_eighteen",
+        "W08ConicCapGuards.positive_four_product_excluded_explicit",
+        "W08ConicCapGuards.nineteen_explicit",
+        "W08ConicCapGuards.card_cap_explicit"
+      ]
+    },
+    {
+      "name": "W08ConicFanCap",
+      "source_kind": "review",
+      "path": "research/math-fleet/recovery/20261130/W08ConicFanCap.lean",
+      "sha256": "475201f55cd5f74ff0a92cf7fae79b4f07c65df125e38dd796f9ffbda2dbbd1c",
+      "audit_sha256": "475201f55cd5f74ff0a92cf7fae79b4f07c65df125e38dd796f9ffbda2dbbd1c",
+      "imports": [
+        "W08ConicCap"
+      ],
+      "declarations": [
+        "W08ConicNormalization.normalize_fan_support",
+        "W08ConicCap.normalized_card_le_eighteen",
+        "OMA.FanHyperbola.swap_sum",
+        "W08ConicFanCap.supported_union_card_le_eighteen",
+        "W08ConicFanCap.external_apices_le_fourteen",
+        "W08ConicFanCap.fan_incidence_le_fourteen_support",
+        "W08ConicFanCapGuards.supported_union_explicit",
+        "W08ConicFanCapGuards.external_apices_explicit",
+        "W08ConicFanCapGuards.incidence_explicit"
+      ]
+    }
+  ]
+}

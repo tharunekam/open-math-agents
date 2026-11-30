@@ -1,0 +1,91 @@
+/home/runner/work/open-math-agents/open-math-agents/helper-evidence/sources/W08ConicNormalization.lean:68:25: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+/home/runner/work/open-math-agents/open-math-agents/helper-evidence/sources/W08ConicNormalization.lean:68:25: warning: Unused tactic linter: `ring` does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+/home/runner/work/open-math-agents/open-math-agents/helper-evidence/sources/W08ConicNormalization.lean:92:54: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+/home/runner/work/open-math-agents/open-math-agents/helper-evidence/sources/W08ConicNormalization.lean:100:54: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+/home/runner/work/open-math-agents/open-math-agents/helper-evidence/sources/W08ConicNormalization.lean:130:10: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  ((normalMap M w) a).ofLp ((fun i => i) ⟨0, ⋯⟩)
+in the target expression
+  (((normalMap M w) b).ofLp 0 - ((normalMap M w) a).ofLp 0) *
+        (((normalMap M w) c).ofLp 1 - ((normalMap M w) a).ofLp 1) -
+      (((normalMap M w) b).ofLp 1 - ((normalMap M w) a).ofLp 1) *
+        (((normalMap M w) c).ofLp 0 - ((normalMap M w) a).ofLp 0) =
+    0
+
+case «0»
+X S : Finset ℝ²
+M : ℝ²
+w : Circle
+gp : InGeneralPosition ↑X
+hSX : S ⊆ X
+a b c : ℝ²
+hab : a ≠ b
+hac : a ≠ c
+hbc : b ≠ c
+haS : a ∈ S
+hbS : b ∈ S
+hcS : c ∈ S
+h : ¬#({x ∈ S | ((normalMap M w) x).ofLp ((fun i => i) ⟨0, ⋯⟩) = 0}) ≤ 2
+hthree : 2 < #({x ∈ S | ((normalMap M w) x).ofLp ((fun i => i) ⟨0, ⋯⟩) = 0})
+ha : a ∈ {x ∈ S | ((normalMap M w) x).ofLp ((fun i => i) ⟨0, ⋯⟩) = 0}
+hb : b ∈ {x ∈ S | ((normalMap M w) x).ofLp ((fun i => i) ⟨0, ⋯⟩) = 0}
+hc : c ∈ {x ∈ S | ((normalMap M w) x).ofLp ((fun i => i) ⟨0, ⋯⟩) = 0}
+hai : ((normalMap M w) a).ofLp ((fun i => i) ⟨0, ⋯⟩) = 0
+hbi : ((normalMap M w) b).ofLp ((fun i => i) ⟨0, ⋯⟩) = 0
+hci : ((normalMap M w) c).ofLp ((fun i => i) ⟨0, ⋯⟩) = 0
+⊢ (((normalMap M w) b).ofLp 0 - ((normalMap M w) a).ofLp 0) *
+        (((normalMap M w) c).ofLp 1 - ((normalMap M w) a).ofLp 1) -
+      (((normalMap M w) b).ofLp 1 - ((normalMap M w) a).ofLp 1) *
+        (((normalMap M w) c).ofLp 0 - ((normalMap M w) a).ofLp 0) =
+    0
+/home/runner/work/open-math-agents/open-math-agents/helper-evidence/sources/W08ConicNormalization.lean:132:10: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  ((normalMap M w) a).ofLp ((fun i => i) ⟨1, ⋯⟩)
+in the target expression
+  (((normalMap M w) b).ofLp 0 - ((normalMap M w) a).ofLp 0) *
+        (((normalMap M w) c).ofLp 1 - ((normalMap M w) a).ofLp 1) -
+      (((normalMap M w) b).ofLp 1 - ((normalMap M w) a).ofLp 1) *
+        (((normalMap M w) c).ofLp 0 - ((normalMap M w) a).ofLp 0) =
+    0
+
+case «1»
+X S : Finset ℝ²
+M : ℝ²
+w : Circle
+gp : InGeneralPosition ↑X
+hSX : S ⊆ X
+a b c : ℝ²
+hab : a ≠ b
+hac : a ≠ c
+hbc : b ≠ c
+haS : a ∈ S
+hbS : b ∈ S
+hcS : c ∈ S
+h : ¬#({x ∈ S | ((normalMap M w) x).ofLp ((fun i => i) ⟨1, ⋯⟩) = 0}) ≤ 2
+hthree : 2 < #({x ∈ S | ((normalMap M w) x).ofLp ((fun i => i) ⟨1, ⋯⟩) = 0})
+ha : a ∈ {x ∈ S | ((normalMap M w) x).ofLp ((fun i => i) ⟨1, ⋯⟩) = 0}
+hb : b ∈ {x ∈ S | ((normalMap M w) x).ofLp ((fun i => i) ⟨1, ⋯⟩) = 0}
+hc : c ∈ {x ∈ S | ((normalMap M w) x).ofLp ((fun i => i) ⟨1, ⋯⟩) = 0}
+hai : ((normalMap M w) a).ofLp ((fun i => i) ⟨1, ⋯⟩) = 0
+hbi : ((normalMap M w) b).ofLp ((fun i => i) ⟨1, ⋯⟩) = 0
+hci : ((normalMap M w) c).ofLp ((fun i => i) ⟨1, ⋯⟩) = 0
+⊢ (((normalMap M w) b).ofLp 0 - ((normalMap M w) a).ofLp 0) *
+        (((normalMap M w) c).ofLp 1 - ((normalMap M w) a).ofLp 1) -
+      (((normalMap M w) b).ofLp 1 - ((normalMap M w) a).ofLp 1) *
+        (((normalMap M w) c).ofLp 0 - ((normalMap M w) a).ofLp 0) =
+    0
+'OMA.FanHyperbola.on_hyp' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.FanHyperbola.label' depends on axioms: [propext, Classical.choice, Quot.sound]
+'W08ConicNormalization.centered_cf' depends on axioms: [propext, Classical.choice, Quot.sound]
+'W08ConicNormalization.normalize_cf' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'W08ConicNormalization.normalize_fan_support' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'W08ConicNormalization.normalize_of_fan_cover' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'W08ConicNormalizationGuards.normalization_explicit' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'W08ConicNormalizationGuards.fan_support_explicit' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'W08ConicNormalizationGuards.fan_cover_explicit' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]

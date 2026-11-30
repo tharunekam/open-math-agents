@@ -1,0 +1,138 @@
+{
+  "compiler": {
+    "axiom_output_observed": false,
+    "executed": false,
+    "new_guards_compiled": false,
+    "new_incidence_draft_compiled": false,
+    "official_checker_executed": false
+  },
+  "context_blobs": {
+    "research/math-fleet/workers/w08/STATE.json": "d925cf1162556d7928ac399d794c6457d69f8fd7",
+    "research/math-fleet/workers/w08/erdos827/COLLISION_BUDGET.md": "dbe8dadd6d58f0aab36d90f05a41e33d49b7eb7d",
+    "research/math-fleet/workers/w08/erdos827/check_budget.py": "491e67ce2cadc00fb7ef922d544b8308a8698277"
+  },
+  "dependency_blobs": {
+    "proofs/Erdos827.erdos_827.variants.n_five_le.R1.H3.R3.H2.R1.H2.R1.H1.lean": "539af7db7a44feb966eea5d1717522efa1acd6d1",
+    "reductions/Erdos827.erdos_827.variants.n_five_le.R1.H3.R1.lean": "e23a6b8d42c153db20905ce35cf8bcd7a39c7c1f",
+    "reductions/Erdos827.erdos_827.variants.n_five_le.R1.H3.R3.H2.R1.H2.R1.lean": "c3e56cbd1c987fcf7e94daddea78eb94ae4afa1e",
+    "reductions/Erdos827.erdos_827.variants.n_five_le.R1.H3.R3.lean": "c4bc6066d8748f3c38ba0e280c4bd90fac92d7f3"
+  },
+  "executed_audit": {
+    "arithmetic_relaxation_witness": {
+      "A": 22644,
+      "E": 106227,
+      "E1": 257742,
+      "EX": 31968,
+      "I": 3330,
+      "d": 11322,
+      "d22": 0,
+      "d4": 0,
+      "deficit": 0
+    },
+    "command": "python3 research/math-fleet/recovery/20261130/w08-review-audit.py",
+    "exit_code": 0,
+    "finite_face_colorings": 256,
+    "incidence_flags": 12,
+    "patterns_requiring_geometry_exclusion": 48,
+    "universal_coefficient_certificates": 5
+  },
+  "guard_builder": {
+    "assembled_module_bytes": 4374,
+    "assembled_module_sha256": "386a18cdf6c1246aae5e65b52e83b210ee9a1953fd8a91da22e73b100aa6bd17",
+    "assembly_smoke_check_exit_code": 0,
+    "byte_pinned_source_verified": true,
+    "final_guard_binders": "_root_.Nat",
+    "lean_executed": false,
+    "root_recheck_exit_code": 0,
+    "source_unchanged": true,
+    "temporary_source_and_assembly_removed": true
+  },
+  "packet_files": [
+    {
+      "bytes": 2730,
+      "path": "research/math-fleet/recovery/20261130/w08-CollisionBudget.guards.lean",
+      "sha256": "2ef2f780e906bb0cf3ef3e998a08329c1f0f074ab2f156aa2bf13ab0b9d425bc"
+    },
+    {
+      "bytes": 1626,
+      "path": "research/math-fleet/recovery/20261130/w08-IncidenceCountDraft.lean",
+      "sha256": "2c17408c15db090c13b92c2cd999593da7165af20e66755962ba469c398add18"
+    },
+    {
+      "bytes": 1151,
+      "path": "research/math-fleet/recovery/20261130/w08-build-guard.py",
+      "sha256": "2d6cfc979264410cb4e4bb470ed162bf94b0f1edfd8d35179de76e5050c301a8"
+    },
+    {
+      "bytes": 2216,
+      "path": "research/math-fleet/recovery/20261130/w08-review-audit.json",
+      "sha256": "a282b772b15641ee7343c12cac4c503709abc2c20cddef7c7d9cc0a3a78316f0"
+    },
+    {
+      "bytes": 5824,
+      "path": "research/math-fleet/recovery/20261130/w08-review-audit.py",
+      "sha256": "297724c8f200a52f144a9ad895595580e892f27cd45e061c80500f8a3671279d"
+    },
+    {
+      "bytes": 11828,
+      "path": "research/math-fleet/recovery/20261130/w08-review.md",
+      "sha256": "e3f51425a95ec4338111405babd6c645a2aa4d2e3945f22dc9e831bb6e69d557"
+    }
+  ],
+  "remaining_obligations": [
+    "Compile exact five-source-theorem guards and observe allowed axioms.",
+    "Compile or repair generic four-set incidence-card draft, then preserve tri_bound witness map under the incident filter.",
+    "Transfer complete_block through exact radius_coloring to exclude (3,1) and classify per-four-set multiplicities.",
+    "Prove unique union/chord fiber decompositions and natural-subtraction deficit sum.",
+    "Construct clean-five-set selections and aggregate vertex_bound4 with correct incidence multiplicities.",
+    "Establish geometric fan/radius constraints; the numeric inequalities alone have a simultaneous model."
+  ],
+  "repository": "tharunekam/open-math-agents",
+  "review_date_utc": "2026-11-30",
+  "reviewer": {
+    "agent": "/root/workspace_recovery",
+    "independent_of_original_w08_author": true,
+    "new_incidence_draft_independently_reviewed": true,
+    "new_incidence_draft_review_scope": "mathematical statement and source structure only; no elaboration or kernel verification"
+  },
+  "root_verification": {
+    "audit_command": "python3 research/math-fleet/recovery/20261130/w08-review-audit.py",
+    "audit_exit_code": 0,
+    "audit_output_matches_saved_json": true,
+    "checked_at_utc": "2026-11-30T03:27:09.435254+00:00",
+    "guard_assembly_exit_code": 0,
+    "lean_executed": false,
+    "source_hash_verified": true
+  },
+  "schema": "independent-complementary-source-review-v1",
+  "scope": {
+    "control_mutated": false,
+    "geometric_counterexample_claimed": false,
+    "lease_mutated": false,
+    "new_catalog_obligations_closed": 0,
+    "new_submissions": 0,
+    "worker_branch_mutated": false
+  },
+  "second_independent_review": {
+    "agent": "/root/fractional_bound_review",
+    "checks": [
+      "exact tri_bound witness retained in incidence filter",
+      "12*d3 bound needs no disjointness or injectivity",
+      "complete_block and radius_coloring justify separate d3=d4 implication",
+      "five arithmetic conclusions and explicit guard types match pinned source",
+      "incidence draft has correct mathematical specification"
+    ],
+    "lean_executed": false,
+    "verdict": "mathematical and source review pass after natural-number domain wording clarification"
+  },
+  "source": {
+    "bytes": 1643,
+    "commit": "9022c04362ddea54f83818720ab39cf3251986c7",
+    "git_blob": "9bb6440afaf9b962473406ef884e4c22fd0778ea",
+    "local_exact_bytes_verified": true,
+    "path": "research/math-fleet/workers/w08/erdos827/CollisionBudget.lean",
+    "published_duplicate": false,
+    "sha256": "8581337f2dd89aaa7a3e0b098fecb382eff0f4b4016cc3dbdcfe242b9a25ec22"
+  },
+  "verdict": "mathematical_pass_for_five_conditional_arithmetic_helpers; geometry_and_Lean_compilation_not_certified"
+}

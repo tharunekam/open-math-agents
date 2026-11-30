@@ -1,0 +1,4 @@
+import OMAReductions.R_Erdos827_erdos_827_variants_n_five_le_R1_H3_R1
+
+#print axioms _root_.Erdos827Fan.complete_block
+#print axioms _root_.Erdos827Fan.radius_coloring

@@ -1,0 +1,591 @@
+{
+  "catalog_obligation_closed": false,
+  "checks": [
+    {
+      "audit_sha256": "922561bfbc9008bf20fbdc7ead0b1591ddefe3ac8419338335d5a567f22fda50",
+      "axioms": {
+        "OMA.FanHyperbola.key_of_apex_sum": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "OMA.FanHyperbola.main_ineq": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "OMA.FanHyperbola.main_ineq_29_7": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "W08HyperbolaSupportGuards.main_ineq_29_7_explicit": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "W08HyperbolaSupportGuards.main_ineq_explicit": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ]
+      },
+      "command": [
+        "/mnt/oma/elan/bin/lake",
+        "env",
+        "python3",
+        "-I",
+        "-c",
+        "import os,sys; old=os.environ.get('LEAN_PATH',''); os.environ['LEAN_PATH']=sys.argv[1]+(os.pathsep+old if old else ''); os.execvp('lean',['lean',*sys.argv[2:]])",
+        "/home/runner/work/open-math-agents/open-math-agents/helper-evidence/sources",
+        "-R",
+        "/home/runner/work/open-math-agents/open-math-agents/helper-evidence/sources",
+        "-o",
+        "/home/runner/work/open-math-agents/open-math-agents/helper-evidence/sources/W08HyperbolaSupport.olean",
+        "/home/runner/work/open-math-agents/open-math-agents/helper-evidence/sources/W08HyperbolaSupport.lean"
+      ],
+      "elapsed_seconds": 17.026,
+      "environment_sha256": "4c8a20dde08aeea2f735a4d93dd238aa970b9f269e608c62160d04b0e3fb1531",
+      "exit_code": 0,
+      "geometry_environment_sha256": "3924dfdd325b3468a5e4077d2c96c65512afbba15c5cd50a74555672ce13ba74",
+      "log": "W08HyperbolaSupport.log",
+      "log_sha256": "5e798b7698489d097f5cfb8d3febed2b3dea33ae1d066f1ac525912ebbe29460",
+      "name": "W08HyperbolaSupport",
+      "olean_sha256": "b62a67725386422d18a47e2f2cf67e7ae54782da94930a7ad82c871c9f17470a",
+      "prepared_sha256": "0900041b4ad1101aca8b413c5f8e7c138a7808e9f30136fc1e40c5363661e02b",
+      "source_sha256": "922561bfbc9008bf20fbdc7ead0b1591ddefe3ac8419338335d5a567f22fda50",
+      "source_unchanged": true,
+      "stage": "geometry",
+      "status": "kernel_checked",
+      "timed_out": false,
+      "timeout_seconds": 300
+    },
+    {
+      "audit_sha256": "84253eba8ad0137e46b4701a82ad91554ced63d677e35d581fa35884e1d5cd82",
+      "axioms": {
+        "W08ConicRadius.center_dist": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "W08ConicRadius.center_dist_sq": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "W08ConicRadius.center_unique": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "W08ConicRadius.chord_dist_sq": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "W08ConicRadius.four_onCircle_of_product": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "W08ConicRadius.fourth_circle_residual": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "W08ConicRadius.onCircle": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "W08ConicRadius.onCircle_iff": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "W08ConicRadius.point_injective": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "W08ConicRadius.positive_product_of_equal_radius": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "W08ConicRadius.radiusSq_difference": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "W08ConicRadius.radiusSq_pos": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "W08ConicRadius.radius_eq_iff": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "W08ConicRadius.radius_sq": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "W08ConicRadius.same_branch_four_onCircle": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "W08ConicRadiusGuards.center_dist_sq_explicit": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "W08ConicRadiusGuards.four_onCircle_explicit": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "W08ConicRadiusGuards.onCircle_iff_explicit": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "W08ConicRadiusGuards.radius_eq_iff_explicit": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "W08ConicRadiusGuards.same_branch_four_onCircle_explicit": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ]
+      },
+      "command": [
+        "/mnt/oma/elan/bin/lake",
+        "env",
+        "python3",
+        "-I",
+        "-c",
+        "import os,sys; old=os.environ.get('LEAN_PATH',''); os.environ['LEAN_PATH']=sys.argv[1]+(os.pathsep+old if old else ''); os.execvp('lean',['lean',*sys.argv[2:]])",
+        "/home/runner/work/open-math-agents/open-math-agents/helper-evidence/sources",
+        "-R",
+        "/home/runner/work/open-math-agents/open-math-agents/helper-evidence/sources",
+        "-o",
+        "/home/runner/work/open-math-agents/open-math-agents/helper-evidence/sources/W08ConicRadius.olean",
+        "/home/runner/work/open-math-agents/open-math-agents/helper-evidence/sources/W08ConicRadius.lean"
+      ],
+      "elapsed_seconds": 4.781,
+      "environment_sha256": "4c8a20dde08aeea2f735a4d93dd238aa970b9f269e608c62160d04b0e3fb1531",
+      "exit_code": 0,
+      "geometry_environment_sha256": "3924dfdd325b3468a5e4077d2c96c65512afbba15c5cd50a74555672ce13ba74",
+      "log": "W08ConicRadius.log",
+      "log_sha256": "cf1a178bc84e08966c32bc812ee65e74a2edc4d4840503562f9f3e309c9c2d7e",
+      "name": "W08ConicRadius",
+      "olean_sha256": "f87c9ddd98baf86015b8e7c657397a27b76b962c525d842b93486f6a2c0b25d8",
+      "prepared_sha256": "0900041b4ad1101aca8b413c5f8e7c138a7808e9f30136fc1e40c5363661e02b",
+      "source_sha256": "84253eba8ad0137e46b4701a82ad91554ced63d677e35d581fa35884e1d5cd82",
+      "source_unchanged": true,
+      "stage": "geometry",
+      "status": "kernel_checked",
+      "timed_out": false,
+      "timeout_seconds": 300
+    },
+    {
+      "audit_sha256": "fe763fa7bfdc3b705ad315cc05e3d09c8d132e2bc77389fed885017adb53e9e6",
+      "axioms": {
+        "OMA.FanHyperbola.label": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "OMA.FanHyperbola.on_hyp": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "W08ConicNormalization.centered_cf": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "W08ConicNormalization.normalize_cf": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "W08ConicNormalization.normalize_fan_support": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "W08ConicNormalization.normalize_of_fan_cover": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "W08ConicNormalizationGuards.fan_cover_explicit": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "W08ConicNormalizationGuards.fan_support_explicit": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "W08ConicNormalizationGuards.normalization_explicit": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ]
+      },
+      "command": [
+        "/mnt/oma/elan/bin/lake",
+        "env",
+        "python3",
+        "-I",
+        "-c",
+        "import os,sys; old=os.environ.get('LEAN_PATH',''); os.environ['LEAN_PATH']=sys.argv[1]+(os.pathsep+old if old else ''); os.execvp('lean',['lean',*sys.argv[2:]])",
+        "/home/runner/work/open-math-agents/open-math-agents/helper-evidence/sources",
+        "-R",
+        "/home/runner/work/open-math-agents/open-math-agents/helper-evidence/sources",
+        "-o",
+        "/home/runner/work/open-math-agents/open-math-agents/helper-evidence/sources/W08ConicNormalization.olean",
+        "/home/runner/work/open-math-agents/open-math-agents/helper-evidence/sources/W08ConicNormalization.lean"
+      ],
+      "elapsed_seconds": 4.378,
+      "environment_sha256": "4c8a20dde08aeea2f735a4d93dd238aa970b9f269e608c62160d04b0e3fb1531",
+      "exit_code": 0,
+      "geometry_environment_sha256": "3924dfdd325b3468a5e4077d2c96c65512afbba15c5cd50a74555672ce13ba74",
+      "log": "W08ConicNormalization.log",
+      "log_sha256": "95fd0f52024c9f5e18539c7a3bc9822235651655304f6593b84434c97676d8da",
+      "name": "W08ConicNormalization",
+      "olean_sha256": "034c8cca5934eccdc45b352f2d1d1f39c2a8a59f1c92593c6cc6fa9a9c98fe02",
+      "prepared_sha256": "0900041b4ad1101aca8b413c5f8e7c138a7808e9f30136fc1e40c5363661e02b",
+      "source_sha256": "fe763fa7bfdc3b705ad315cc05e3d09c8d132e2bc77389fed885017adb53e9e6",
+      "source_unchanged": true,
+      "stage": "geometry",
+      "status": "kernel_checked",
+      "timed_out": false,
+      "timeout_seconds": 300
+    }
+  ],
+  "environment": {
+    "formal_conjectures_commit": "9097e2f90e66d2f6244209cb1c07f7120d17ec53",
+    "lean_num_threads": "1",
+    "mathlib_commit": "0df444a360eaa60ab8c11dca51a86af692955474",
+    "packages": [
+      {
+        "commit": "0df444a360eaa60ab8c11dca51a86af692955474",
+        "name": "mathlib"
+      },
+      {
+        "commit": "b7eb3304aeae834b12dda98993a37f6a41f6f0bb",
+        "name": "plausible"
+      },
+      {
+        "commit": "5f4d51b81cbd3f6b32b156bfad9056621a040404",
+        "name": "LeanSearchClient"
+      },
+      {
+        "commit": "16f02aa7642864af59f1ff0e384a015994db9118",
+        "name": "importGraph"
+      },
+      {
+        "commit": "4be2e3d5087eeb272cf5a8853b8f9dd025ef5957",
+        "name": "proofwidgets"
+      },
+      {
+        "commit": "3448c0bcc5ce01b2d1546e483ec3620e32df3d0e",
+        "name": "aesop"
+      },
+      {
+        "commit": "92c15be17b7caf78c2ad767ec40f89052d908d81",
+        "name": "Qq"
+      },
+      {
+        "commit": "4488d40d070b9700d4d5a6aa342f0d40c31b2a2d",
+        "name": "batteries"
+      },
+      {
+        "commit": "6130a47896ce867c6a4a55373441e59e565bad0f",
+        "name": "Cli"
+      }
+    ],
+    "prepared_sha256": "0900041b4ad1101aca8b413c5f8e7c138a7808e9f30136fc1e40c5363661e02b",
+    "runner_runtime": "isolated hosted runner; no catalogue checker",
+    "versions": {
+      "lake": "Lake version 5.0.0-src+819816b (Lean version 4.33.1)",
+      "lean": "Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)"
+    }
+  },
+  "faults": [],
+  "foundation_stage": {
+    "environment_sha256": "4c8a20dde08aeea2f735a4d93dd238aa970b9f269e608c62160d04b0e3fb1531",
+    "geometry_environment_sha256": null,
+    "modules": [],
+    "prepared_sha256": "0900041b4ad1101aca8b413c5f8e7c138a7808e9f30136fc1e40c5363661e02b",
+    "records_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+    "stage": "foundations",
+    "status": "kernel_checked"
+  },
+  "geometry_environment": {
+    "build": {
+      "command": [
+        "/mnt/oma/elan/bin/lake",
+        "build",
+        "OMAReductions.R_Erdos827_erdos_827_variants_n_five_le_R1_H3_R1"
+      ],
+      "cwd": "/mnt/oma/fc",
+      "elapsed_seconds": 17.656,
+      "exit_code": 0,
+      "log": "geometry/build.log",
+      "log_sha256": "630b54e420a51ffba442274dda47a708365be22e6af63cbf483bdb9d902a5d05",
+      "started_utc": "2026-11-30T07:49:36.364500+00:00",
+      "timed_out": false,
+      "timeout_seconds": 900
+    },
+    "build_targets": [
+      "OMAReductions.R_Erdos827_erdos_827_variants_n_five_le_R1_H3_R1"
+    ],
+    "catalog_obligation_closed": false,
+    "counting_dependencies": false,
+    "dependency_root": "/mnt/oma/fc",
+    "exclusive_runtime_lock": "/mnt/oma/runtime.lock",
+    "formal_conjectures_commit": "9097e2f90e66d2f6244209cb1c07f7120d17ec53",
+    "formal_conjectures_repository": "google-deepmind/formal-conjectures",
+    "helper_axioms": {
+      "Erdos827Fan.complete_block": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "Erdos827Fan.radius_coloring": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "lakefile_base_sha256": "738c804c3de5a7e7146e87ae08e0274dd117d52f477e08cd3dd9f3260cdc579c",
+    "lakefile_installed_sha256": "ce57c8faadfb689a04b7122efbbd4f3878cf93d90e02f11a645ad8c42bfb7107",
+    "lean_commit": "819816b2e0a3bf405af45ae5c7af2491d8f5bee6",
+    "lean_toolchain": "leanprover/lean4:v4.33.1",
+    "manifest_sha256": "c8ffc0d59f492007162fe54c68396e4b9f2f305fcf69210a7fbaf0b18fcd8cd9",
+    "mathlib_commit": "0df444a360eaa60ab8c11dca51a86af692955474",
+    "new_submission": false,
+    "official_checked": false,
+    "packages": [
+      {
+        "commit": "0df444a360eaa60ab8c11dca51a86af692955474",
+        "name": "mathlib"
+      },
+      {
+        "commit": "b7eb3304aeae834b12dda98993a37f6a41f6f0bb",
+        "name": "plausible"
+      },
+      {
+        "commit": "5f4d51b81cbd3f6b32b156bfad9056621a040404",
+        "name": "LeanSearchClient"
+      },
+      {
+        "commit": "16f02aa7642864af59f1ff0e384a015994db9118",
+        "name": "importGraph"
+      },
+      {
+        "commit": "4be2e3d5087eeb272cf5a8853b8f9dd025ef5957",
+        "name": "proofwidgets"
+      },
+      {
+        "commit": "3448c0bcc5ce01b2d1546e483ec3620e32df3d0e",
+        "name": "aesop"
+      },
+      {
+        "commit": "92c15be17b7caf78c2ad767ec40f89052d908d81",
+        "name": "Qq"
+      },
+      {
+        "commit": "4488d40d070b9700d4d5a6aa342f0d40c31b2a2d",
+        "name": "batteries"
+      },
+      {
+        "commit": "6130a47896ce867c6a4a55373441e59e565bad0f",
+        "name": "Cli"
+      }
+    ],
+    "probe": {
+      "command": [
+        "/mnt/oma/elan/bin/lake",
+        "env",
+        "lean",
+        "-R",
+        "/home/runner/work/open-math-agents/open-math-agents/helper-evidence/geometry",
+        "/home/runner/work/open-math-agents/open-math-agents/helper-evidence/geometry/W08GeometryDependencyProbe.lean"
+      ],
+      "cwd": "/mnt/oma/fc",
+      "elapsed_seconds": 3.27,
+      "exit_code": 0,
+      "log": "geometry/axioms.log",
+      "log_sha256": "f32d071278d558da919b3a33aec17e58c0c5cfd3cd4fe21e6685eab67e3a3ade",
+      "started_utc": "2026-11-30T07:49:54.023328+00:00",
+      "timed_out": false,
+      "timeout_seconds": 120
+    },
+    "probe_source_sha256": "2104253fc2c340b0e23fa7ec389b7bd65a0f2e5c9a73f9a9aadfefc52bf4234b",
+    "probe_status": "kernel_checked",
+    "purpose": "research_helper_geometry_dependencies",
+    "repository": "tharunekam/open-math-agents",
+    "review_commit": "9634482c61469a5362afb4281e44de7ecf6d71a0",
+    "run_attempt": "1",
+    "run_id": "46376227309",
+    "schema_version": 1,
+    "source_commit": "9022c04362ddea54f83818720ab39cf3251986c7",
+    "source_root": "/home/runner/work/open-math-agents/open-math-agents/w08-source",
+    "sources": [
+      {
+        "bytes": 3306,
+        "destination": "/mnt/oma/fc/OMAReductions/R_Erdos827_erdos_827_variants_n_five_le_R1.lean",
+        "git_blob": "b148a6f5eda651dda96e6687c9f37e4ff36b2f66",
+        "module": "OMAReductions.R_Erdos827_erdos_827_variants_n_five_le_R1",
+        "olean_path": "/mnt/oma/fc/.lake/build/lib/lean/OMAReductions/R_Erdos827_erdos_827_variants_n_five_le_R1.olean",
+        "olean_sha256": "9851b799341ab5194d9729e0fcab2d089635f1f8f74fe415283516f52e2f4fe6",
+        "sha256": "fc8b6b7a8fb4e1e71e0c5143ac0c6b6894f552c3e116854270ed3bc8232d8f46",
+        "source_commit": "9022c04362ddea54f83818720ab39cf3251986c7",
+        "source_path": "reductions/Erdos827.erdos_827.variants.n_five_le.R1.lean"
+      },
+      {
+        "bytes": 32865,
+        "destination": "/mnt/oma/fc/OMAReductions/R_Erdos827_erdos_827_variants_n_five_le_R1_H3_R1.lean",
+        "git_blob": "e23a6b8d42c153db20905ce35cf8bcd7a39c7c1f",
+        "module": "OMAReductions.R_Erdos827_erdos_827_variants_n_five_le_R1_H3_R1",
+        "olean_path": "/mnt/oma/fc/.lake/build/lib/lean/OMAReductions/R_Erdos827_erdos_827_variants_n_five_le_R1_H3_R1.olean",
+        "olean_sha256": "6e9b87d53126f1c0622add266d1427179549c1612577ffb02d5e7a71ff966c16",
+        "sha256": "5b3d4f59268107610c9fc9e81cce6821a4005cfa29bca8f121598860a0fb376f",
+        "source_commit": "9022c04362ddea54f83818720ab39cf3251986c7",
+        "source_path": "reductions/Erdos827.erdos_827.variants.n_five_le.R1.H3.R1.lean"
+      }
+    ],
+    "stage": "complete",
+    "status": "built",
+    "versions": {
+      "lake": "Lake version 5.0.0-src+819816b (Lean version 4.33.1)",
+      "lean": "Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)"
+    }
+  },
+  "geometry_stage": {
+    "environment_sha256": "4c8a20dde08aeea2f735a4d93dd238aa970b9f269e608c62160d04b0e3fb1531",
+    "geometry_environment_sha256": "3924dfdd325b3468a5e4077d2c96c65512afbba15c5cd50a74555672ce13ba74",
+    "modules": [
+      "W08HyperbolaSupport",
+      "W08ConicRadius",
+      "W08ConicNormalization"
+    ],
+    "prepared_sha256": "0900041b4ad1101aca8b413c5f8e7c138a7808e9f30136fc1e40c5363661e02b",
+    "records_sha256": "d26259d52a2f5462ee474abcde0b2f593916e18f43710eb5b95b7c1062e11df5",
+    "stage": "geometry",
+    "status": "kernel_checked"
+  },
+  "independent_kernel_invocation": false,
+  "new_submission": false,
+  "official_checked": false,
+  "prepared": {
+    "counting_dependencies": false,
+    "geometry_dependencies": true,
+    "modules": [
+      {
+        "audit_bytes": 58649,
+        "audit_sha256": "922561bfbc9008bf20fbdc7ead0b1591ddefe3ac8419338335d5a567f22fda50",
+        "declarations": [
+          "OMA.FanHyperbola.main_ineq",
+          "W08HyperbolaSupportGuards.main_ineq_explicit",
+          "OMA.FanHyperbola.key_of_apex_sum",
+          "OMA.FanHyperbola.main_ineq_29_7",
+          "W08HyperbolaSupportGuards.main_ineq_29_7_explicit"
+        ],
+        "imports": [],
+        "name": "W08HyperbolaSupport",
+        "path": "research/math-fleet/recovery/20261130/W08HyperbolaSupport.lean",
+        "sha256": "922561bfbc9008bf20fbdc7ead0b1591ddefe3ac8419338335d5a567f22fda50",
+        "source_bytes": 58649,
+        "source_kind": "review",
+        "stage": "geometry"
+      },
+      {
+        "audit_bytes": 17445,
+        "audit_sha256": "84253eba8ad0137e46b4701a82ad91554ced63d677e35d581fa35884e1d5cd82",
+        "declarations": [
+          "W08ConicRadius.point_injective",
+          "W08ConicRadius.chord_dist_sq",
+          "W08ConicRadius.radiusSq_pos",
+          "W08ConicRadius.radius_sq",
+          "W08ConicRadius.center_dist_sq",
+          "W08ConicRadius.center_dist",
+          "W08ConicRadius.onCircle",
+          "W08ConicRadius.center_unique",
+          "W08ConicRadius.onCircle_iff",
+          "W08ConicRadius.radiusSq_difference",
+          "W08ConicRadius.radius_eq_iff",
+          "W08ConicRadius.fourth_circle_residual",
+          "W08ConicRadius.four_onCircle_of_product",
+          "W08ConicRadius.positive_product_of_equal_radius",
+          "W08ConicRadius.same_branch_four_onCircle",
+          "W08ConicRadiusGuards.center_dist_sq_explicit",
+          "W08ConicRadiusGuards.onCircle_iff_explicit",
+          "W08ConicRadiusGuards.radius_eq_iff_explicit",
+          "W08ConicRadiusGuards.four_onCircle_explicit",
+          "W08ConicRadiusGuards.same_branch_four_onCircle_explicit"
+        ],
+        "imports": [
+          "W08HyperbolaSupport"
+        ],
+        "name": "W08ConicRadius",
+        "path": "research/math-fleet/recovery/20261130/W08ConicRadius.lean",
+        "sha256": "84253eba8ad0137e46b4701a82ad91554ced63d677e35d581fa35884e1d5cd82",
+        "source_bytes": 17445,
+        "source_kind": "review",
+        "stage": "geometry"
+      },
+      {
+        "audit_bytes": 15490,
+        "audit_sha256": "fe763fa7bfdc3b705ad315cc05e3d09c8d132e2bc77389fed885017adb53e9e6",
+        "declarations": [
+          "OMA.FanHyperbola.on_hyp",
+          "OMA.FanHyperbola.label",
+          "W08ConicNormalization.centered_cf",
+          "W08ConicNormalization.normalize_cf",
+          "W08ConicNormalization.normalize_fan_support",
+          "W08ConicNormalization.normalize_of_fan_cover",
+          "W08ConicNormalizationGuards.normalization_explicit",
+          "W08ConicNormalizationGuards.fan_support_explicit",
+          "W08ConicNormalizationGuards.fan_cover_explicit"
+        ],
+        "imports": [
+          "W08HyperbolaSupport"
+        ],
+        "name": "W08ConicNormalization",
+        "path": "research/math-fleet/recovery/20261130/W08ConicNormalization.lean",
+        "sha256": "fe763fa7bfdc3b705ad315cc05e3d09c8d132e2bc77389fed885017adb53e9e6",
+        "source_bytes": 15490,
+        "source_kind": "review",
+        "stage": "geometry"
+      }
+    ],
+    "original_w08_commit": "9022c04362ddea54f83818720ab39cf3251986c7",
+    "repository": "tharunekam/open-math-agents",
+    "request_sha256": "3c68fe6bc6c03b68969f2cc64d90faa2dfd10f39b4f0913d36684a828b5c33cb",
+    "review_commit": "9634482c61469a5362afb4281e44de7ecf6d71a0",
+    "run_attempt": "1",
+    "run_id": "46376227309",
+    "scope": "research helpers only"
+  },
+  "repository": "tharunekam/open-math-agents",
+  "review_commit": "9634482c61469a5362afb4281e44de7ecf6d71a0",
+  "run_attempt": "1",
+  "run_id": "46376227309",
+  "scope": "only the named conditional research helper statements",
+  "status": "kernel_checked",
+  "validation_errors": []
+}

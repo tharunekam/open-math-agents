@@ -1,0 +1,76 @@
+{
+  "schema_version": 1,
+  "purpose": "research_helper_kernel_check",
+  "geometry_dependencies": true,
+  "counting_dependencies": false,
+  "modules": [
+    {
+      "name": "W08HyperbolaSupport",
+      "source_kind": "review",
+      "path": "research/math-fleet/recovery/20261130/W08HyperbolaSupport.lean",
+      "sha256": "922561bfbc9008bf20fbdc7ead0b1591ddefe3ac8419338335d5a567f22fda50",
+      "audit_sha256": "922561bfbc9008bf20fbdc7ead0b1591ddefe3ac8419338335d5a567f22fda50",
+      "imports": [],
+      "declarations": [
+        "OMA.FanHyperbola.main_ineq",
+        "W08HyperbolaSupportGuards.main_ineq_explicit",
+        "OMA.FanHyperbola.key_of_apex_sum",
+        "OMA.FanHyperbola.main_ineq_29_7",
+        "W08HyperbolaSupportGuards.main_ineq_29_7_explicit"
+      ]
+    },
+    {
+      "name": "W08ConicRadius",
+      "source_kind": "review",
+      "path": "research/math-fleet/recovery/20261130/W08ConicRadius.lean",
+      "sha256": "84253eba8ad0137e46b4701a82ad91554ced63d677e35d581fa35884e1d5cd82",
+      "audit_sha256": "84253eba8ad0137e46b4701a82ad91554ced63d677e35d581fa35884e1d5cd82",
+      "imports": [
+        "W08HyperbolaSupport"
+      ],
+      "declarations": [
+        "W08ConicRadius.point_injective",
+        "W08ConicRadius.chord_dist_sq",
+        "W08ConicRadius.radiusSq_pos",
+        "W08ConicRadius.radius_sq",
+        "W08ConicRadius.center_dist_sq",
+        "W08ConicRadius.center_dist",
+        "W08ConicRadius.onCircle",
+        "W08ConicRadius.center_unique",
+        "W08ConicRadius.onCircle_iff",
+        "W08ConicRadius.radiusSq_difference",
+        "W08ConicRadius.radius_eq_iff",
+        "W08ConicRadius.fourth_circle_residual",
+        "W08ConicRadius.four_onCircle_of_product",
+        "W08ConicRadius.positive_product_of_equal_radius",
+        "W08ConicRadius.same_branch_four_onCircle",
+        "W08ConicRadiusGuards.center_dist_sq_explicit",
+        "W08ConicRadiusGuards.onCircle_iff_explicit",
+        "W08ConicRadiusGuards.radius_eq_iff_explicit",
+        "W08ConicRadiusGuards.four_onCircle_explicit",
+        "W08ConicRadiusGuards.same_branch_four_onCircle_explicit"
+      ]
+    },
+    {
+      "name": "W08ConicNormalization",
+      "source_kind": "review",
+      "path": "research/math-fleet/recovery/20261130/W08ConicNormalization.lean",
+      "sha256": "fe763fa7bfdc3b705ad315cc05e3d09c8d132e2bc77389fed885017adb53e9e6",
+      "audit_sha256": "fe763fa7bfdc3b705ad315cc05e3d09c8d132e2bc77389fed885017adb53e9e6",
+      "imports": [
+        "W08HyperbolaSupport"
+      ],
+      "declarations": [
+        "OMA.FanHyperbola.on_hyp",
+        "OMA.FanHyperbola.label",
+        "W08ConicNormalization.centered_cf",
+        "W08ConicNormalization.normalize_cf",
+        "W08ConicNormalization.normalize_fan_support",
+        "W08ConicNormalization.normalize_of_fan_cover",
+        "W08ConicNormalizationGuards.normalization_explicit",
+        "W08ConicNormalizationGuards.fan_support_explicit",
+        "W08ConicNormalizationGuards.fan_cover_explicit"
+      ]
+    }
+  ]
+}

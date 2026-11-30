@@ -1,0 +1,57 @@
+{
+  "schema_version": 1,
+  "purpose": "research_helper_kernel_check",
+  "geometry_dependencies": false,
+  "counting_dependencies": false,
+  "modules": [
+    {
+      "name": "W08ConicSelection",
+      "source_kind": "review",
+      "path": "research/math-fleet/recovery/20261130/W08ConicSelection.lean",
+      "sha256": "58a86df071c51cd9a6288447d1bbdcc8b1596cbd20bc233d89432265f40131b0",
+      "audit_sha256": "58a86df071c51cd9a6288447d1bbdcc8b1596cbd20bc233d89432265f40131b0",
+      "imports": [],
+      "declarations": [
+        "W08ConicSelection.four_threshold_iff",
+        "W08ConicSelection.eleven_selection",
+        "W08ConicSelection.ten_middle_product",
+        "W08ConicSelection.ten_middle_of_no_seven",
+        "W08ConicSelectionGuards.four_threshold_explicit",
+        "W08ConicSelectionGuards.eleven_selection_explicit",
+        "W08ConicSelectionGuards.ten_boundary_explicit",
+        "W08ConicSelectionGuards.ten_no_selection_explicit"
+      ]
+    },
+    {
+      "name": "W08ConicNineteenSelection",
+      "source_kind": "review",
+      "path": "research/math-fleet/recovery/20261130/W08ConicNineteenSelection.lean",
+      "sha256": "00ca25696ab60e28dbc0811c896356e41ded24b1396fc18d1469c11db871b091",
+      "audit_sha256": "00ca25696ab60e28dbc0811c896356e41ded24b1396fc18d1469c11db871b091",
+      "imports": [
+        "W08ConicSelection"
+      ],
+      "declarations": [
+        "W08ConicNineteenSelection.even_normalized_strictMono",
+        "W08ConicNineteenSelection.middle_boundary_gap",
+        "W08ConicNineteenSelection.seven_selection",
+        "W08ConicNineteenSelectionGuards.even_order_explicit",
+        "W08ConicNineteenSelectionGuards.middle_gap_explicit",
+        "W08ConicNineteenSelectionGuards.seven_selection_explicit"
+      ]
+    },
+    {
+      "name": "W08OrderedParameters",
+      "source_kind": "review",
+      "path": "research/math-fleet/recovery/20261130/W08OrderedParameters.lean",
+      "sha256": "42f502d1c35c6d89b5d0e38cee1d0637f940eb5c73b9b772244bae1d153460fe",
+      "audit_sha256": "42f502d1c35c6d89b5d0e38cee1d0637f940eb5c73b9b772244bae1d153460fe",
+      "imports": [],
+      "declarations": [
+        "W08OrderedParameters.exists_ordered_parameters",
+        "W08OrderedParameters.exists_nineteen",
+        "W08OrderedParametersGuards.nineteen_explicit"
+      ]
+    }
+  ]
+}

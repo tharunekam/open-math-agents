@@ -1,0 +1,111 @@
+/home/runner/work/open-math-agents/open-math-agents/helper-evidence/sources/W08NineteenSaturation.lean:73:0: warning: automatically included section variable(s) unused in theorem `W08NineteenSaturation.equal_color_inter_le_one`:
+  [DecidableEq β]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [DecidableEq β] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+/home/runner/work/open-math-agents/open-math-agents/helper-evidence/sources/W08NineteenSaturation.lean:212:43: error(lean.invalidField): Invalid field `symm`: The environment does not contain `Function.symm`, so it is not possible to project the field `symm` from an expression
+  hne
+of type `T = U → False`
+/home/runner/work/open-math-agents/open-math-agents/helper-evidence/sources/W08NineteenSaturation.lean:233:8: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  #({p ∈ ?S ×ˢ ?T | ?R p.1 p.2})
+in the target expression
+  ∑ T ∈ Triangles X a, #((TriangleClass X c a (c T)).erase T) =
+    #({p ∈ powersetCard 3 X ×ˢ powersetCard 3 X | a ∈ p.1 ∧ a ∈ p.2 ∧ p.1 ≠ p.2 ∧ c p.1 = c p.2})
+
+α : Type u_1
+β : Type u_2
+inst✝¹ : DecidableEq α
+inst✝ : DecidableEq β
+X : Finset α
+c : Finset α → β
+a : α
+⊢ ∑ T ∈ Triangles X a, #((TriangleClass X c a (c T)).erase T) =
+    #({p ∈ powersetCard 3 X ×ˢ powersetCard 3 X | a ∈ p.1 ∧ a ∈ p.2 ∧ p.1 ≠ p.2 ∧ c p.1 = c p.2})
+/home/runner/work/open-math-agents/open-math-agents/helper-evidence/sources/W08NineteenSaturation.lean:317:40: error: unsolved goals
+case this
+α : Type u_1
+β : Type u_2
+inst✝¹ : DecidableEq α
+inst✝ : DecidableEq β
+X : Finset α
+c : Finset α → β
+hX : #X = 19
+rainbow4 : ∀ Q ⊆ X, #Q = 4 → Set.InjOn c ↑(powersetCard 3 Q)
+no5 : ∀ Y ⊆ X, #Y = 5 → ¬Set.InjOn c ↑(powersetCard 3 Y)
+a : α
+ha : a ∈ X
+r : β
+hne : (TriangleClass X c a r).Nonempty
+eachA : ∀ a ∈ X, ∑ T ∈ Triangles X a, #((TriangleClass X c a (c T)).erase T) ≤ 1224
+total : ∑ a ∈ X, ∑ T ∈ Triangles X a, #((TriangleClass X c a (c T)).erase T) = ∑ a ∈ X, 1224
+⊢ ?m.186
+
+α : Type u_1
+β : Type u_2
+inst✝¹ : DecidableEq α
+inst✝ : DecidableEq β
+X : Finset α
+c : Finset α → β
+hX : #X = 19
+rainbow4 : ∀ Q ⊆ X, #Q = 4 → Set.InjOn c ↑(powersetCard 3 Q)
+no5 : ∀ Y ⊆ X, #Y = 5 → ¬Set.InjOn c ↑(powersetCard 3 Y)
+a : α
+ha : a ∈ X
+r : β
+hne : (TriangleClass X c a r).Nonempty
+eachA : ∀ a ∈ X, ∑ T ∈ Triangles X a, #((TriangleClass X c a (c T)).erase T) ≤ 1224
+total : ∑ a ∈ X, ∑ T ∈ Triangles X a, #((TriangleClass X c a (c T)).erase T) = ∑ a ∈ X, 1224
+this : ?m.186
+⊢ #(TriangleClass X c a r) = 9
+/home/runner/work/open-math-agents/open-math-agents/helper-evidence/sources/W08NineteenSaturation.lean:328:12: error: unexpected token ':='; expected 'add_aesop_rules', 'binder_predicate', 'builtin_cbv_simproc', 'builtin_dsimproc', 'builtin_simproc', 'cbv_simproc', 'def_eval_config_item', 'dsimproc', 'elab', 'elab_rules', 'grind_pattern', 'infix', 'infixl', 'infixr', 'instance', 'macro', 'macro_rules', 'notation', 'notation3', 'postfix', 'prefix', 'simproc', 'syntax' or 'unif_hint'
+/home/runner/work/open-math-agents/open-math-agents/helper-evidence/sources/W08NineteenSaturation.lean:331:13: error: unexpected token ','; expected 'add_aesop_rules', 'binder_predicate', 'builtin_cbv_simproc', 'builtin_dsimproc', 'builtin_simproc', 'cbv_simproc', 'def_eval_config_item', 'dsimproc', 'elab', 'elab_rules', 'grind_pattern', 'infix', 'infixl', 'infixr', 'instance', 'macro', 'macro_rules', 'notation', 'notation3', 'postfix', 'prefix', 'simproc', 'syntax' or 'unif_hint'
+/home/runner/work/open-math-agents/open-math-agents/helper-evidence/sources/W08NineteenSaturation.lean:453:10: warning: This simp argument is unused:
+  hba
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [hba.symm, hza, hza.symm, hzb, hzb.symm]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/home/runner/work/open-math-agents/open-math-agents/helper-evidence/sources/W08NineteenSaturation.lean:453:25: warning: This simp argument is unused:
+  hza
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [hba, hba.symm, hza.symm, hzb, hzb.symm]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/home/runner/work/open-math-agents/open-math-agents/helper-evidence/sources/W08NineteenSaturation.lean:453:40: warning: This simp argument is unused:
+  hzb
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [hba, hba.symm, hza, hza.symm, hzb.symm]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+'W08NineteenSaturation.equal_color_inter_le_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'W08NineteenSaturation.triangle_class_le_nine' depends on axioms: [propext, Classical.choice, Quot.sound]
+'W08NineteenSaturation.collision_lower' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'W08NineteenSaturation.partner_sum_eq' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'W08NineteenSaturation.triangle_class_eq_nine' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'W08NineteenSaturation.triangle_class_perfect' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'W08NineteenSaturation.link_class_card' depends on axioms: [propext, Classical.choice, Quot.sound]
+'W08NineteenSaturation.link_class_eq_nine' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'W08NineteenSaturation.link_class_perfect' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'W08NineteenSaturation.row_color_injective' depends on axioms: [propext, Classical.choice, Quot.sound]
+'W08NineteenSaturation.row_palette_eq' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'W08NineteenSaturation.palette_card_seventeen' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'W08NineteenSaturation.row_sum_eq_palette' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'W08NineteenSaturation.squared_row_sum_constant' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'W08NineteenSaturation.collision_count_eq' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'W08NineteenSaturationGuards.collision_counts_explicit' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+'W08NineteenSaturationGuards.link_saturation_explicit' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+'W08NineteenSaturationGuards.row_palette_explicit' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'W08NineteenSaturationGuards.squared_row_sum_explicit' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]

@@ -1,0 +1,59 @@
+/home/runner/work/open-math-agents/open-math-agents/helper-evidence/sources/W08ConicOrder.lean:34:30: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+/home/runner/work/open-math-agents/open-math-agents/helper-evidence/sources/W08ConicOrder.lean:40:35: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+/home/runner/work/open-math-agents/open-math-agents/helper-evidence/sources/W08ConicOrder.lean:40:35: warning: Unused tactic linter: `ring` does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+/home/runner/work/open-math-agents/open-math-agents/helper-evidence/sources/W08ConicOrder.lean:60:71: error: linarith failed to find a contradiction
+U V x y : ℝ
+hU : 0 < U
+hV : 0 < V
+hx : 0 < x
+hy : 0 < y
+hprod : 1 < U * V * x * y
+hxy : x ≤ y
+heq : ¬x = y
+a✝ : y ≤ x
+⊢ False
+failed
+/home/runner/work/open-math-agents/open-math-agents/helper-evidence/sources/W08ConicOrder.lean:82:24: error(lean.synthInstanceFailed): failed to synthesize instance of type class
+  MulRightStrictMono ℝ
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+/home/runner/work/open-math-agents/open-math-agents/helper-evidence/sources/W08ConicOrder.lean:87:24: error(lean.synthInstanceFailed): failed to synthesize instance of type class
+  MulRightStrictMono ℝ
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+/home/runner/work/open-math-agents/open-math-agents/helper-evidence/sources/W08ConicOrder.lean:124:44: error(lean.invalidField): Invalid field `mp`: The environment does not contain `Function.mp`, so it is not possible to project the field `mp` from an expression
+  mul_le_mul_left ?m.111
+of type
+  ∀ (a : ?m.105), ?m.109 * a ≤ ?m.110 * a
+/home/runner/work/open-math-agents/open-math-agents/helper-evidence/sources/W08ConicOrder.lean:124:40: error: Application type mismatch: The argument
+  hi
+has type
+  0 < i
+but is expected to have type
+  ?m.109 ≤ ?m.110
+in the application
+  mul_le_mul_left hi
+/home/runner/work/open-math-agents/open-math-agents/helper-evidence/sources/W08ConicOrder.lean:151:38: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+'W08ConicOrder.variable_difference' depends on axioms: [propext, Classical.choice, Quot.sound]
+'W08ConicOrder.variable_strict_mono' depends on axioms: [propext, Classical.choice, Quot.sound]
+'W08ConicOrder.variable_mono' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'W08ConicOrder.virtual_comparison' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'W08ConicOrder.product_ge_forces_strict' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'W08ConicOrder.equality_forces_product_lt' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'W08ConicOrder.apex_difference' depends on axioms: [propext, Classical.choice, Quot.sound]
+'W08ConicOrder.single_crossing' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'W08ConicOrderGuards.variable_difference_explicit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'W08ConicOrderGuards.virtual_comparison_explicit' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'W08ConicOrderGuards.product_ge_forces_strict_explicit' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+'W08ConicOrderGuards.single_crossing_explicit' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]

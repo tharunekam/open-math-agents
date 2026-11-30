@@ -1,0 +1,325 @@
+{
+  "catalog_obligation_closed": false,
+  "checks": [
+    {
+      "audit_sha256": "58a86df071c51cd9a6288447d1bbdcc8b1596cbd20bc233d89432265f40131b0",
+      "axioms": {
+        "W08ConicSelection.eleven_selection": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "W08ConicSelection.four_threshold_iff": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "W08ConicSelection.ten_middle_of_no_seven": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "W08ConicSelection.ten_middle_product": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "W08ConicSelectionGuards.eleven_selection_explicit": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "W08ConicSelectionGuards.four_threshold_explicit": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "W08ConicSelectionGuards.ten_boundary_explicit": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "W08ConicSelectionGuards.ten_no_selection_explicit": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ]
+      },
+      "command": [
+        "/mnt/oma/elan/bin/lake",
+        "env",
+        "python3",
+        "-I",
+        "-c",
+        "import os,sys; old=os.environ.get('LEAN_PATH',''); os.environ['LEAN_PATH']=sys.argv[1]+(os.pathsep+old if old else ''); os.execvp('lean',['lean',*sys.argv[2:]])",
+        "/home/runner/work/open-math-agents/open-math-agents/helper-evidence/sources",
+        "-R",
+        "/home/runner/work/open-math-agents/open-math-agents/helper-evidence/sources",
+        "-o",
+        "/home/runner/work/open-math-agents/open-math-agents/helper-evidence/sources/W08ConicSelection.olean",
+        "/home/runner/work/open-math-agents/open-math-agents/helper-evidence/sources/W08ConicSelection.lean"
+      ],
+      "elapsed_seconds": 11.651,
+      "environment_sha256": "58a420848bd2befb0f5b7c4282c3bef8b6d2ffa92ae4bf2dab769d5d31b5f415",
+      "exit_code": 0,
+      "geometry_environment_sha256": null,
+      "log": "W08ConicSelection.log",
+      "log_sha256": "b70bd84ba1b48c6a7b9185939084794ef68e28e5ff9347a4e56993dd7a4ca7a8",
+      "name": "W08ConicSelection",
+      "olean_sha256": "2462427286048172afe730737a56c1acdd40bb9d36a7067e9de03d9c2bca28ff",
+      "prepared_sha256": "2eb144bb8953286a4ea80e22b19f9b87538dc9f986cff6da5c87815f25139d33",
+      "source_sha256": "58a86df071c51cd9a6288447d1bbdcc8b1596cbd20bc233d89432265f40131b0",
+      "source_unchanged": true,
+      "stage": "foundations",
+      "status": "kernel_checked",
+      "timed_out": false,
+      "timeout_seconds": 300
+    },
+    {
+      "audit_sha256": "00ca25696ab60e28dbc0811c896356e41ded24b1396fc18d1469c11db871b091",
+      "axioms": {
+        "W08ConicNineteenSelection.even_normalized_strictMono": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "W08ConicNineteenSelection.middle_boundary_gap": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "W08ConicNineteenSelection.seven_selection": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "W08ConicNineteenSelectionGuards.even_order_explicit": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "W08ConicNineteenSelectionGuards.middle_gap_explicit": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "W08ConicNineteenSelectionGuards.seven_selection_explicit": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ]
+      },
+      "command": [
+        "/mnt/oma/elan/bin/lake",
+        "env",
+        "python3",
+        "-I",
+        "-c",
+        "import os,sys; old=os.environ.get('LEAN_PATH',''); os.environ['LEAN_PATH']=sys.argv[1]+(os.pathsep+old if old else ''); os.execvp('lean',['lean',*sys.argv[2:]])",
+        "/home/runner/work/open-math-agents/open-math-agents/helper-evidence/sources",
+        "-R",
+        "/home/runner/work/open-math-agents/open-math-agents/helper-evidence/sources",
+        "-o",
+        "/home/runner/work/open-math-agents/open-math-agents/helper-evidence/sources/W08ConicNineteenSelection.olean",
+        "/home/runner/work/open-math-agents/open-math-agents/helper-evidence/sources/W08ConicNineteenSelection.lean"
+      ],
+      "elapsed_seconds": 4.18,
+      "environment_sha256": "58a420848bd2befb0f5b7c4282c3bef8b6d2ffa92ae4bf2dab769d5d31b5f415",
+      "exit_code": 0,
+      "geometry_environment_sha256": null,
+      "log": "W08ConicNineteenSelection.log",
+      "log_sha256": "59118afe813871fc227e819b7c8137ddfd8c97c5c0f39519bdf271f34ad934a9",
+      "name": "W08ConicNineteenSelection",
+      "olean_sha256": "9be777a77057e9ec23923d993caf70107f564b1e397d8fd0c627d58630255868",
+      "prepared_sha256": "2eb144bb8953286a4ea80e22b19f9b87538dc9f986cff6da5c87815f25139d33",
+      "source_sha256": "00ca25696ab60e28dbc0811c896356e41ded24b1396fc18d1469c11db871b091",
+      "source_unchanged": true,
+      "stage": "foundations",
+      "status": "kernel_checked",
+      "timed_out": false,
+      "timeout_seconds": 300
+    },
+    {
+      "audit_sha256": "42f502d1c35c6d89b5d0e38cee1d0637f940eb5c73b9b772244bae1d153460fe",
+      "command": [
+        "/mnt/oma/elan/bin/lake",
+        "env",
+        "python3",
+        "-I",
+        "-c",
+        "import os,sys; old=os.environ.get('LEAN_PATH',''); os.environ['LEAN_PATH']=sys.argv[1]+(os.pathsep+old if old else ''); os.execvp('lean',['lean',*sys.argv[2:]])",
+        "/home/runner/work/open-math-agents/open-math-agents/helper-evidence/sources",
+        "-R",
+        "/home/runner/work/open-math-agents/open-math-agents/helper-evidence/sources",
+        "-o",
+        "/home/runner/work/open-math-agents/open-math-agents/helper-evidence/sources/W08OrderedParameters.olean",
+        "/home/runner/work/open-math-agents/open-math-agents/helper-evidence/sources/W08OrderedParameters.lean"
+      ],
+      "elapsed_seconds": 3.474,
+      "environment_sha256": "58a420848bd2befb0f5b7c4282c3bef8b6d2ffa92ae4bf2dab769d5d31b5f415",
+      "exit_code": 1,
+      "geometry_environment_sha256": null,
+      "log": "W08OrderedParameters.log",
+      "log_sha256": "9f697e89ad22733ff3d4352fd923c9a642c4daeeb84f8e92fe9a5d96ea9cdef5",
+      "name": "W08OrderedParameters",
+      "prepared_sha256": "2eb144bb8953286a4ea80e22b19f9b87538dc9f986cff6da5c87815f25139d33",
+      "reason": "ValueError: Lean process did not exit successfully",
+      "source_sha256": "42f502d1c35c6d89b5d0e38cee1d0637f940eb5c73b9b772244bae1d153460fe",
+      "source_unchanged": true,
+      "stage": "foundations",
+      "status": "failed",
+      "timed_out": false,
+      "timeout_seconds": 300
+    }
+  ],
+  "environment": {
+    "formal_conjectures_commit": "9097e2f90e66d2f6244209cb1c07f7120d17ec53",
+    "lean_num_threads": "1",
+    "mathlib_commit": "0df444a360eaa60ab8c11dca51a86af692955474",
+    "packages": [
+      {
+        "commit": "0df444a360eaa60ab8c11dca51a86af692955474",
+        "name": "mathlib"
+      },
+      {
+        "commit": "b7eb3304aeae834b12dda98993a37f6a41f6f0bb",
+        "name": "plausible"
+      },
+      {
+        "commit": "5f4d51b81cbd3f6b32b156bfad9056621a040404",
+        "name": "LeanSearchClient"
+      },
+      {
+        "commit": "16f02aa7642864af59f1ff0e384a015994db9118",
+        "name": "importGraph"
+      },
+      {
+        "commit": "4be2e3d5087eeb272cf5a8853b8f9dd025ef5957",
+        "name": "proofwidgets"
+      },
+      {
+        "commit": "3448c0bcc5ce01b2d1546e483ec3620e32df3d0e",
+        "name": "aesop"
+      },
+      {
+        "commit": "92c15be17b7caf78c2ad767ec40f89052d908d81",
+        "name": "Qq"
+      },
+      {
+        "commit": "4488d40d070b9700d4d5a6aa342f0d40c31b2a2d",
+        "name": "batteries"
+      },
+      {
+        "commit": "6130a47896ce867c6a4a55373441e59e565bad0f",
+        "name": "Cli"
+      }
+    ],
+    "prepared_sha256": "2eb144bb8953286a4ea80e22b19f9b87538dc9f986cff6da5c87815f25139d33",
+    "runner_runtime": "isolated hosted runner; no catalogue checker",
+    "versions": {
+      "lake": "Lake version 5.0.0-src+819816b (Lean version 4.33.1)",
+      "lean": "Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)"
+    }
+  },
+  "faults": [
+    "fault-check_foundations.json"
+  ],
+  "foundation_stage": {
+    "environment_sha256": "58a420848bd2befb0f5b7c4282c3bef8b6d2ffa92ae4bf2dab769d5d31b5f415",
+    "geometry_environment_sha256": null,
+    "modules": [
+      "W08ConicSelection",
+      "W08ConicNineteenSelection",
+      "W08OrderedParameters"
+    ],
+    "prepared_sha256": "2eb144bb8953286a4ea80e22b19f9b87538dc9f986cff6da5c87815f25139d33",
+    "records_sha256": "5f6ad92ba0566793900e346df5c82a942821464d9653211050abcb938436f510",
+    "stage": "foundations",
+    "status": "failed_or_incomplete"
+  },
+  "geometry_environment": null,
+  "geometry_stage": null,
+  "independent_kernel_invocation": false,
+  "new_submission": false,
+  "official_checked": false,
+  "prepared": {
+    "counting_dependencies": false,
+    "geometry_dependencies": false,
+    "modules": [
+      {
+        "audit_bytes": 13180,
+        "audit_sha256": "58a86df071c51cd9a6288447d1bbdcc8b1596cbd20bc233d89432265f40131b0",
+        "declarations": [
+          "W08ConicSelection.four_threshold_iff",
+          "W08ConicSelection.eleven_selection",
+          "W08ConicSelection.ten_middle_product",
+          "W08ConicSelection.ten_middle_of_no_seven",
+          "W08ConicSelectionGuards.four_threshold_explicit",
+          "W08ConicSelectionGuards.eleven_selection_explicit",
+          "W08ConicSelectionGuards.ten_boundary_explicit",
+          "W08ConicSelectionGuards.ten_no_selection_explicit"
+        ],
+        "imports": [],
+        "name": "W08ConicSelection",
+        "path": "research/math-fleet/recovery/20261130/W08ConicSelection.lean",
+        "sha256": "58a86df071c51cd9a6288447d1bbdcc8b1596cbd20bc233d89432265f40131b0",
+        "source_bytes": 13180,
+        "source_kind": "review",
+        "stage": "foundations"
+      },
+      {
+        "audit_bytes": 12457,
+        "audit_sha256": "00ca25696ab60e28dbc0811c896356e41ded24b1396fc18d1469c11db871b091",
+        "declarations": [
+          "W08ConicNineteenSelection.even_normalized_strictMono",
+          "W08ConicNineteenSelection.middle_boundary_gap",
+          "W08ConicNineteenSelection.seven_selection",
+          "W08ConicNineteenSelectionGuards.even_order_explicit",
+          "W08ConicNineteenSelectionGuards.middle_gap_explicit",
+          "W08ConicNineteenSelectionGuards.seven_selection_explicit"
+        ],
+        "imports": [
+          "W08ConicSelection"
+        ],
+        "name": "W08ConicNineteenSelection",
+        "path": "research/math-fleet/recovery/20261130/W08ConicNineteenSelection.lean",
+        "sha256": "00ca25696ab60e28dbc0811c896356e41ded24b1396fc18d1469c11db871b091",
+        "source_bytes": 12457,
+        "source_kind": "review",
+        "stage": "foundations"
+      },
+      {
+        "audit_bytes": 3164,
+        "audit_sha256": "42f502d1c35c6d89b5d0e38cee1d0637f940eb5c73b9b772244bae1d153460fe",
+        "declarations": [
+          "W08OrderedParameters.exists_ordered_parameters",
+          "W08OrderedParameters.exists_nineteen",
+          "W08OrderedParametersGuards.nineteen_explicit"
+        ],
+        "imports": [],
+        "name": "W08OrderedParameters",
+        "path": "research/math-fleet/recovery/20261130/W08OrderedParameters.lean",
+        "sha256": "42f502d1c35c6d89b5d0e38cee1d0637f940eb5c73b9b772244bae1d153460fe",
+        "source_bytes": 3164,
+        "source_kind": "review",
+        "stage": "foundations"
+      }
+    ],
+    "original_w08_commit": "9022c04362ddea54f83818720ab39cf3251986c7",
+    "repository": "tharunekam/open-math-agents",
+    "request_sha256": "7ca0b72912bb1404f7b1e22d34940910176d5207f39d2afb9223e5a6c8350d0c",
+    "review_commit": "ff745c623189203ce5c2ea924287e5e76d33d1a4",
+    "run_attempt": "1",
+    "run_id": "46384340767",
+    "scope": "research helpers only"
+  },
+  "repository": "tharunekam/open-math-agents",
+  "review_commit": "ff745c623189203ce5c2ea924287e5e76d33d1a4",
+  "run_attempt": "1",
+  "run_id": "46384340767",
+  "scope": "only the named conditional research helper statements",
+  "status": "failed_or_incomplete",
+  "validation_errors": [
+    "ValueError: incomplete or stale stage evidence: foundations"
+  ]
+}

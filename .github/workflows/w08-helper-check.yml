@@ -1,0 +1,145 @@
+name: w08-helper-check
+run-name: "W08 helper kernel checks ${{ github.sha }}"
+
+on:
+  push:
+    branches: [research/w08-collision-review-20261130]
+    paths:
+      - .github/workflows/w08-helper-check.yml
+      - research/math-fleet/recovery/20261130/hosted/check_helpers.py
+      - research/math-fleet/recovery/20261130/hosted/prepare_geometry.py
+      - research/math-fleet/recovery/20261130/hosted/request.json
+      - research/math-fleet/recovery/20261130/*.lean
+
+permissions:
+  contents: read
+
+concurrency:
+  group: math-fleet-verify
+  queue: max
+  cancel-in-progress: false
+
+jobs:
+  check:
+    if: github.repository == 'tharunekam/open-math-agents'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 115
+    env:
+      ELAN_HOME: /mnt/oma/elan
+      OMA_FC: /mnt/oma/fc
+      LEAN_NUM_THREADS: '1'
+    steps:
+      - name: Checkout exact review source in this repository
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          repository: tharunekam/open-math-agents
+          ref: ${{ github.sha }}
+          path: review
+          persist-credentials: false
+          sparse-checkout: |
+            research/math-fleet/recovery/20261130
+            research/math-fleet/tools
+
+      - name: Checkout the byte-pinned W08 and geometry source files
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          repository: tharunekam/open-math-agents
+          ref: 9022c04362ddea54f83818720ab39cf3251986c7
+          path: w08-source
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /research/math-fleet/workers/w08/erdos827/CollisionBudget.lean
+            /reductions/Erdos827.erdos_827.variants.n_five_le.R1.lean
+            /reductions/Erdos827.erdos_827.variants.n_five_le.R1.H3.R1.lean
+            /reductions/Erdos827.erdos_827.variants.n_five_le.R1.H3.R3.lean
+
+      - name: Bind source and guard bytes before setup
+        id: prepare
+        run: python3 -I review/research/math-fleet/recovery/20261130/hosted/check_helpers.py prepare
+
+      # Public compiler/library dependencies only. No other project's checker,
+      # problem claims, PRs, service credentials, or publication hooks are used.
+      - name: Prepare isolated pinned dependency checkout
+        timeout-minutes: 5
+        run: |
+          set -euo pipefail
+          sudo mkdir -p /mnt/oma
+          sudo chown "$(id -u):$(id -g)" /mnt/oma
+          (
+            flock --exclusive 9
+            git init -q "$OMA_FC"
+            git -C "$OMA_FC" remote add origin https://github.com/google-deepmind/formal-conjectures
+            git -C "$OMA_FC" fetch -q --depth 1 origin 9097e2f90e66d2f6244209cb1c07f7120d17ec53
+            git -C "$OMA_FC" checkout -q FETCH_HEAD
+          ) 9>/mnt/oma/runtime.lock
+
+      # This runner is isolated. Restore is complete before any setup/check process
+      # starts. The cache is read-only and the job never saves a modified runtime.
+      - name: Restore the default branch's trusted runtime if present
+        id: cache
+        uses: actions/cache/restore@0057852bfaa89a56745cba8c7296529d2fc39830
+        with:
+          path: |
+            /mnt/oma/elan
+            /mnt/oma/fc/.lake
+          key: lean-mnt-v1-9097e2f90e66d2f6244209cb1c07f7120d17ec53
+
+      - name: Install pinned Lean and official dependency cache if needed
+        timeout-minutes: 20
+        env:
+          CACHE_HIT: ${{ steps.cache.outputs.cache-hit }}
+        run: |
+          set -euo pipefail
+          echo "$ELAN_HOME/bin" >> "$GITHUB_PATH"
+          (
+            flock --exclusive 9
+            if [ "$CACHE_HIT" != true ]; then
+              curl -fsSL --retry 3 --retry-delay 5 --max-time 90 \
+                https://raw.githubusercontent.com/leanprover/elan/3cc76985a1becb3c03cd65c1c5007e6f186ae474/elan-init.sh \
+                -o "$GITHUB_WORKSPACE/helper-evidence/elan-init.sh"
+              echo 'a620ff1641616222c8d37c54845492004bb84d6877cdbc944dd65c1aa685bf53  helper-evidence/elan-init.sh' | sha256sum --check
+              sh "$GITHUB_WORKSPACE/helper-evidence/elan-init.sh" -y --no-modify-path --default-toolchain none
+              cd "$OMA_FC"
+              "$ELAN_HOME/bin/lake" exe cache get
+            fi
+          ) 9>/mnt/oma/runtime.lock 2>&1 | tee helper-evidence/setup.log
+
+      - name: Verify actual compiler and every dependency revision
+        run: python3 -I review/research/math-fleet/recovery/20261130/hosted/check_helpers.py environment
+
+      - name: Compile Mathlib foundations and inspect actual axioms
+        id: foundations
+        timeout-minutes: 26
+        run: |
+          bash review/research/math-fleet/tools/runtime_lock.sh shared /mnt/oma -- \
+            python3 -I review/research/math-fleet/recovery/20261130/hosted/check_helpers.py check_foundations
+
+      - name: Build pinned same-repository geometric dependencies
+        if: success() && steps.foundations.outcome == 'success' && steps.prepare.outputs.geometry == 'true'
+        timeout-minutes: 20
+        run: python3 -I review/research/math-fleet/recovery/20261130/hosted/prepare_geometry.py
+
+      - name: Revalidate foundations and compile geometric helper modules
+        if: success() && steps.foundations.outcome == 'success'
+        timeout-minutes: 37
+        run: |
+          bash review/research/math-fleet/tools/runtime_lock.sh shared /mnt/oma -- \
+            python3 -I review/research/math-fleet/recovery/20261130/hosted/check_helpers.py check_geometry
+
+      - name: Finalize helper-only evidence
+        if: always()
+        run: python3 -I review/research/math-fleet/recovery/20261130/hosted/check_helpers.py finalize
+
+      - name: Upload exact sources, logs, and result
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: w08-helper-evidence-${{ github.sha }}-${{ github.run_attempt }}
+          path: helper-evidence/
+          if-no-files-found: error
+          retention-days: 30
+
+      - name: Require successful helper kernel checks
+        if: always()
+        run: python3 -I review/research/math-fleet/recovery/20261130/hosted/check_helpers.py gate

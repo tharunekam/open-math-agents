@@ -1,0 +1,67 @@
+{
+  "schema_version": 1,
+  "purpose": "research_helper_kernel_check",
+  "geometry_dependencies": false,
+  "counting_dependencies": false,
+  "modules": [
+    {
+      "name": "W08ConicOrder",
+      "source_kind": "review",
+      "path": "research/math-fleet/recovery/20261130/W08ConicOrder.lean",
+      "sha256": "8781d90ca653bfd80fba90da1b4a099ce4309f6feb56a36ba7a49aee78bec6a3",
+      "audit_sha256": "8781d90ca653bfd80fba90da1b4a099ce4309f6feb56a36ba7a49aee78bec6a3",
+      "imports": [],
+      "declarations": [
+        "W08ConicOrder.variable_difference",
+        "W08ConicOrder.variable_strict_mono",
+        "W08ConicOrder.variable_mono",
+        "W08ConicOrder.virtual_comparison",
+        "W08ConicOrder.product_ge_forces_strict",
+        "W08ConicOrder.equality_forces_product_lt",
+        "W08ConicOrder.apex_difference",
+        "W08ConicOrder.single_crossing",
+        "W08ConicOrderGuards.variable_difference_explicit",
+        "W08ConicOrderGuards.virtual_comparison_explicit",
+        "W08ConicOrderGuards.product_ge_forces_strict_explicit",
+        "W08ConicOrderGuards.single_crossing_explicit"
+      ]
+    },
+    {
+      "name": "W08SevenOrder",
+      "source_kind": "review",
+      "path": "research/math-fleet/recovery/20261130/W08SevenOrder.lean",
+      "sha256": "18a5b7a621e7a5653017fa91dc60f0599db5686c59a69a9e9d46df478334b2ae",
+      "audit_sha256": "18a5b7a621e7a5653017fa91dc60f0599db5686c59a69a9e9d46df478334b2ae",
+      "imports": [],
+      "declarations": [
+        "W08SevenOrder.not_all_candidate_choices",
+        "W08SevenOrder.five_nodup_of_no_candidate",
+        "W08SevenOrder.exists_five_nodup",
+        "W08SevenOrderGuards.not_all_candidate_choices_explicit",
+        "W08SevenOrderGuards.five_nodup_of_no_candidate_explicit",
+        "W08SevenOrderGuards.exists_five_nodup_explicit"
+      ]
+    },
+    {
+      "name": "W08ConicSeven",
+      "source_kind": "review",
+      "path": "research/math-fleet/recovery/20261130/W08ConicSeven.lean",
+      "sha256": "3c3642a28777ea828627ffa2fbc955bdd2e814a4587c1673f9ca6a70b7f29a0a",
+      "audit_sha256": "3c3642a28777ea828627ffa2fbc955bdd2e814a4587c1673f9ca6a70b7f29a0a",
+      "imports": [
+        "W08ConicOrder",
+        "W08SevenOrder"
+      ],
+      "declarations": [
+        "W08ConicSeven.selected_triple",
+        "W08ConicSeven.mask_value_eq_phi",
+        "W08ConicSeven.coordinate_order",
+        "W08ConicSeven.single_crossing",
+        "W08ConicSeven.exists_five_phi_nodup",
+        "W08ConicSevenGuards.coordinate_order_explicit",
+        "W08ConicSevenGuards.single_crossing_explicit",
+        "W08ConicSevenGuards.exists_five_explicit"
+      ]
+    }
+  ]
+}

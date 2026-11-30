@@ -1,0 +1,272 @@
+/home/runner/work/open-math-agents/open-math-agents/helper-evidence/sources/W08AggregateBudget.lean:252:83: error: unsolved goals
+α : Type u_1
+inst✝ : DecidableEq α
+X : Finset α
+c : Finset α → ℝ
+hX : #X = 37
+edges : ∀ B ⊆ X, #B = 2 → ∀ (r : ℝ), #({z ∈ X \ B | c (insert z B) = r}) ≤ 2
+no : ∀ Y ⊆ X, #Y = 5 → ¬Set.InjOn c ↑(powersetCard 3 Y)
+closed : ∀ Q ∈ powersetCard 4 X, W08Multiplicity.ThreeClosed (powersetCard 3 Q) c
+D : Finset (Finset α) := {Q ∈ powersetCard 4 X | ¬Set.InjOn c ↑(powersetCard 3 Q)}
+hD : D = {Q ∈ powersetCard 4 X | ¬Set.InjOn c ↑(powersetCard 3 Q)}
+E : Finset (Finset α) := {Y ∈ powersetCard 5 X | ¬∃ d ∈ D, d ⊆ Y}
+hEdef : E = {Y ∈ powersetCard 5 X | ¬∃ d ∈ D, d ⊆ Y}
+dX : D ⊆ powersetCard 4 X
+p q : Finset α → Finset α
+pair : ∀ Y ∈ E, p Y ∈ powersetCard 3 X ∧ q Y ∈ powersetCard 3 X ∧ c (p Y) = c (q Y) ∧ #(p Y ∩ q Y) = 1 ∧ p Y ∪ q Y = Y
+Ea : α → Finset (Finset α) := fun a => {Y ∈ E | a ∈ p Y ∩ q Y}
+clean : ∀ Y ∈ E, ∀ g ∈ powersetCard 3 X, ∀ h ∈ powersetCard 3 X, g ≠ h → c g = c h → #(g ∪ h) = 4 → ¬g ∪ h ⊆ Y
+valid :
+  ∀ a ∈ X,
+    ∀ Y ∈ Ea a, p Y ∈ powersetCard 3 X ∧ q Y ∈ powersetCard 3 X ∧ c (p Y) = c (q Y) ∧ p Y ∩ q Y = {a} ∧ p Y ∪ q Y = Y
+cleanEa :
+  ∀ (a : α), ∀ Y ∈ Ea a, ∀ g ∈ powersetCard 3 X, ∀ h ∈ powersetCard 3 X, g ≠ h → c g = c h → #(g ∪ h) = 4 → ¬g ∪ h ⊆ Y
+vb :
+  ∀ a ∈ X,
+    2 * #(Ea a) +
+        2 *
+          ∑ g ∈ powersetCard 3 X with a ∈ g,
+            #({w₀ ∈ {x ∈ powersetCard 3 X | a ∈ x} | a ∈ g ∧ a ∈ w₀ ∧ g ≠ w₀ ∧ c g = c w₀ ∧ #(g ∩ w₀) = 2}) ≤
+      ∑ g ∈ powersetCard 3 X with a ∈ g, (#({q ∈ {x ∈ powersetCard 3 X | a ∈ x} | c q = c g}) - 1) + 630 +
+        #({g ∈ {x ∈ powersetCard 3 X | a ∈ x} |
+            2 ≤ #({w₀ ∈ {x ∈ powersetCard 3 X | a ∈ x} | a ∈ g ∧ a ∈ w₀ ∧ g ≠ w₀ ∧ c g = c w₀ ∧ #(g ∩ w₀) = 2}) ∧
+              ¬∃ w₁ ∈ {w₀ ∈ {x ∈ powersetCard 3 X | a ∈ x} | a ∈ g ∧ a ∈ w₀ ∧ g ≠ w₀ ∧ c g = c w₀ ∧ #(g ∩ w₀) = 2},
+                  ∃ w₂ ∈ {w₀ ∈ {x ∈ powersetCard 3 X | a ∈ x} | a ∈ g ∧ a ∈ w₀ ∧ g ≠ w₀ ∧ c g = c w₀ ∧ #(g ∩ w₀) = 2},
+                    w₁ ≠ w₂ ∧ #(w₁ ∩ w₂) ≠ 2})
+vb4 :
+  ∀ a ∈ X,
+    2 * #(Ea a) +
+        3 *
+          ∑ g ∈ powersetCard 3 X with a ∈ g,
+            #({w₀ ∈ {x ∈ powersetCard 3 X | a ∈ x} | a ∈ g ∧ a ∈ w₀ ∧ g ≠ w₀ ∧ c g = c w₀ ∧ #(g ∩ w₀) = 2}) ≤
+      ∑ g ∈ powersetCard 3 X with a ∈ g, (#({q ∈ {x ∈ powersetCard 3 X | a ∈ x} | c q = c g}) - 1) + 1260 +
+          2 *
+            #({g ∈ {x ∈ powersetCard 3 X | a ∈ x} |
+                2 ≤ #({w₀ ∈ {x ∈ powersetCard 3 X | a ∈ x} | a ∈ g ∧ a ∈ w₀ ∧ g ≠ w₀ ∧ c g = c w₀ ∧ #(g ∩ w₀) = 2}) ∧
+                  ¬∃ w₁ ∈ {w₀ ∈ {x ∈ powersetCard 3 X | a ∈ x} | a ∈ g ∧ a ∈ w₀ ∧ g ≠ w₀ ∧ c g = c w₀ ∧ #(g ∩ w₀) = 2},
+                      ∃
+                        w₂ ∈
+                          {w₀ ∈ {x ∈ powersetCard 3 X | a ∈ x} | a ∈ g ∧ a ∈ w₀ ∧ g ≠ w₀ ∧ c g = c w₀ ∧ #(g ∩ w₀) = 2},
+                        w₁ ≠ w₂ ∧ #(w₁ ∩ w₂) ≠ 2}) +
+        4 * #({Q ∈ powersetCard 4 (X.erase a) | OMA.FanCount.cycC c a Q})
+sumE : ∑ a ∈ X, #(Ea a) = #E
+sumA :
+  2 * #({x₀ ∈ powersetCard 3 X ×ˢ powersetCard 3 X | x₀.2 ≠ x₀.1 ∧ c x₀.2 = c x₀.1 ∧ #(x₀.1 ∩ x₀.2) = 2}) ≤
+    ∑ a ∈ X,
+      ∑ g ∈ powersetCard 3 X with a ∈ g,
+        #({w₀ ∈ {x ∈ powersetCard 3 X | a ∈ x} | a ∈ g ∧ a ∈ w₀ ∧ g ≠ w₀ ∧ c g = c w₀ ∧ #(g ∩ w₀) = 2})
+sumN :
+  ∑ a ∈ X, ∑ g ∈ powersetCard 3 X with a ∈ g, (#({q ∈ {x ∈ powersetCard 3 X | a ∈ x} | c q = c g}) - 1) ≤
+    256410 + ∑ a ∈ X, ∑ g ∈ powersetCard 3 X with a ∈ g, (#({q ∈ {x ∈ powersetCard 3 X | a ∈ x} | c q = c g}) - 12)
+sumT :
+  ∑ a ∈ X,
+      #({g ∈ {x ∈ powersetCard 3 X | a ∈ x} |
+          2 ≤ #({w₀ ∈ {x ∈ powersetCard 3 X | a ∈ x} | a ∈ g ∧ a ∈ w₀ ∧ g ≠ w₀ ∧ c g = c w₀ ∧ #(g ∩ w₀) = 2}) ∧
+            ¬∃ w₁ ∈ {w₀ ∈ {x ∈ powersetCard 3 X | a ∈ x} | a ∈ g ∧ a ∈ w₀ ∧ g ≠ w₀ ∧ c g = c w₀ ∧ #(g ∩ w₀) = 2},
+                ∃ w₂ ∈ {w₀ ∈ {x ∈ powersetCard 3 X | a ∈ x} | a ∈ g ∧ a ∈ w₀ ∧ g ≠ w₀ ∧ c g = c w₀ ∧ #(g ∩ w₀) = 2},
+                  w₁ ≠ w₂ ∧ #(w₁ ∩ w₂) ≠ 2}) ≤
+    12 * AllEqualCount X c
+rich :
+  #({Q ∈ powersetCard 4 X |
+        6 ≤
+          #({x ∈ {x ∈ powersetCard 3 X ×ˢ powersetCard 3 X | x.2 ≠ x.1 ∧ c x.2 = c x.1 ∧ #(x.1 ∩ x.2) = 2} |
+              x.1 ∪ x.2 = Q})}) =
+    AllEqualCount X c
+total :
+  2 * #E +
+      2 *
+        ∑ i ∈ X,
+          ∑ g ∈ powersetCard 3 X with i ∈ g,
+            #({w₀ ∈ {x ∈ powersetCard 3 X | i ∈ x} | i ∈ g ∧ i ∈ w₀ ∧ g ≠ w₀ ∧ c g = c w₀ ∧ #(g ∩ w₀) = 2}) ≤
+    ∑ x ∈ X, ∑ g ∈ powersetCard 3 X with x ∈ g, (#({q ∈ {x_1 ∈ powersetCard 3 X | x ∈ x_1} | c q = c g}) - 1) +
+        37 * 630 +
+      ∑ x ∈ X,
+        #({g ∈ {x_1 ∈ powersetCard 3 X | x ∈ x_1} |
+            2 ≤ #({w₀ ∈ {x_1 ∈ powersetCard 3 X | x ∈ x_1} | x ∈ g ∧ x ∈ w₀ ∧ g ≠ w₀ ∧ c g = c w₀ ∧ #(g ∩ w₀) = 2}) ∧
+              ¬∃ w₁ ∈ {w₀ ∈ {x_1 ∈ powersetCard 3 X | x ∈ x_1} | x ∈ g ∧ x ∈ w₀ ∧ g ≠ w₀ ∧ c g = c w₀ ∧ #(g ∩ w₀) = 2},
+                  ∃
+                    w₂ ∈
+                      {w₀ ∈ {x_1 ∈ powersetCard 3 X | x ∈ x_1} | x ∈ g ∧ x ∈ w₀ ∧ g ≠ w₀ ∧ c g = c w₀ ∧ #(g ∩ w₀) = 2},
+                    w₁ ≠ w₂ ∧ #(w₁ ∩ w₂) ≠ 2})
+total4 :
+  2 * #E +
+      3 *
+        ∑ i ∈ X,
+          ∑ g ∈ powersetCard 3 X with i ∈ g,
+            #({w₀ ∈ {x ∈ powersetCard 3 X | i ∈ x} | i ∈ g ∧ i ∈ w₀ ∧ g ≠ w₀ ∧ c g = c w₀ ∧ #(g ∩ w₀) = 2}) ≤
+    ∑ x ∈ X, ∑ g ∈ powersetCard 3 X with x ∈ g, (#({q ∈ {x_1 ∈ powersetCard 3 X | x ∈ x_1} | c q = c g}) - 1) +
+          37 * 1260 +
+        2 *
+          ∑ i ∈ X,
+            #({g ∈ {x ∈ powersetCard 3 X | i ∈ x} |
+                2 ≤ #({w₀ ∈ {x ∈ powersetCard 3 X | i ∈ x} | i ∈ g ∧ i ∈ w₀ ∧ g ≠ w₀ ∧ c g = c w₀ ∧ #(g ∩ w₀) = 2}) ∧
+                  ¬∃ w₁ ∈ {w₀ ∈ {x ∈ powersetCard 3 X | i ∈ x} | i ∈ g ∧ i ∈ w₀ ∧ g ≠ w₀ ∧ c g = c w₀ ∧ #(g ∩ w₀) = 2},
+                      ∃
+                        w₂ ∈
+                          {w₀ ∈ {x ∈ powersetCard 3 X | i ∈ x} | i ∈ g ∧ i ∈ w₀ ∧ g ≠ w₀ ∧ c g = c w₀ ∧ #(g ∩ w₀) = 2},
+                        w₁ ≠ w₂ ∧ #(w₁ ∩ w₂) ≠ 2}) +
+      4 * ∑ i ∈ X, #({Q ∈ powersetCard 4 (X.erase i) | OMA.FanCount.cycC c i Q})
+shadow : #({Y ∈ powersetCard 5 X | ∃ d ∈ D, d ⊆ Y}) ≤ 25 * #D + 46620
+parts : #({Y ∈ powersetCard 5 X | ∃ d ∈ D, d ⊆ Y}) + #E = 435897
+shadowFinal : 389277 ≤ #(CleanFive X c) + 25 * BadCount X c
+cap : AdjCount X c + ChordDeficit X c ≤ 22644
+Q : Finset α
+⊢ Q ∈ {Q ∈ powersetCard 4 X | ¬Set.InjOn c ↑(powersetCard 3 Q)} ↔
+    Q ∈ powersetCard 4 X ∧ ¬Set.InjOn c ↑(powersetCard 3 Q)
+/home/runner/work/open-math-agents/open-math-agents/helper-evidence/sources/W08AggregateBudget.lean:430:0: warning: This file has more than one module docstring (`/-! ... -/`). Only the first one is treated as module documentation; convert additional ones to regular comments (`/- ... -/`).
+
+Note: This linter can be disabled with `set_option linter.style.moduleDocstring false`
+/home/runner/work/open-math-agents/open-math-agents/helper-evidence/sources/W08AggregateBudget.lean:491:86: error: unsolved goals
+α : Type u_1
+inst✝ : DecidableEq α
+X : Finset α
+c : Finset α → ℝ
+Q : Finset α
+⊢ Q ∈ {Q ∈ powersetCard 4 X | ∀ x ∈ powersetCard 3 Q, ∀ y ∈ powersetCard 3 Q, c x = c y} ↔
+    Q ∈ powersetCard 4 X ∧ ∀ T ∈ powersetCard 3 Q, ∀ U ∈ powersetCard 3 Q, c T = c U
+/home/runner/work/open-math-agents/open-math-agents/helper-evidence/sources/W08AggregateBudget.lean:534:58: error: unsolved goals
+α : Type u_1
+inst✝ : DecidableEq α
+X : Finset α
+c : Finset α → ℝ
+a : α
+ha : a ∈ X
+Q : Finset α
+⊢ Q ∈
+      {Q ∈ powersetCard 4 (X.erase a) |
+        ∃ r b₁ b₂ b₃ b₄,
+          Q = {b₁, b₂, b₃, b₄} ∧ c {a, b₁, b₂} = r ∧ c {a, b₂, b₃} = r ∧ c {a, b₃, b₄} = r ∧ c {a, b₄, b₁} = r} ↔
+    Q ∈ powersetCard 4 (X.erase a) ∧
+      ∃ r b₁ b₂ b₃ b₄,
+        Q = {b₁, b₂, b₃, b₄} ∧ c {a, b₁, b₂} = r ∧ c {a, b₂, b₃} = r ∧ c {a, b₃, b₄} = r ∧ c {a, b₄, b₁} = r
+'W08AggregateBudget.coloring_budgets' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'W08AggregateBudget.color_fan_iff_geometric' depends on axioms: [propext, Classical.choice, Quot.sound]
+'W08AggregateBudget.color_fan_incidence_eq_geometric' depends on axioms: [propext, Classical.choice, Quot.sound]
+'W08AggregateBudget.geometric_budgets' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'W08AggregateBudget.geometric_excess_ge_31660' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'W08AggregateBudgetGuards.primitive_budget_explicit' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'W08AggregateBudgetGuards.fan_equivalence_explicit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'W08AggregateBudgetGuards.same_coloring_thresholds_explicit' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+'W08AggregateBudgetGuards.geometric_excess_explicit' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+/home/runner/work/open-math-agents/open-math-agents/helper-evidence/sources/W08AggregateBudget.lean:659:0: warning: This file has more than one module docstring (`/-! ... -/`). Only the first one is treated as module documentation; convert additional ones to regular comments (`/- ... -/`).
+
+Note: This linter can be disabled with `set_option linter.style.moduleDocstring false`
+/home/runner/work/open-math-agents/open-math-agents/helper-evidence/sources/W08AggregateBudget.lean:688:33: error: unsolved goals
+X : Finset ℝ²
+hX : #X = 37
+gp : InGeneralPosition ↑X
+a : ℝ²
+ha : a ∈ X
+Q : Finset ℝ²
+⊢ Q ∈
+      {Q ∈ powersetCard 4 (X.erase a) |
+        ∃ r b₁ b₂ b₃ b₄,
+          Q = {b₁, b₂, b₃, b₄} ∧
+            OnCircleOfRadius {a, b₁, b₂} r ∧
+              OnCircleOfRadius {a, b₂, b₃} r ∧ OnCircleOfRadius {a, b₃, b₄} r ∧ OnCircleOfRadius {a, b₄, b₁} r} ↔
+    Q ∈
+      {Q ∈ powersetCard 4 (X.erase a) |
+        ∃ r b₁ b₂ b₃ b₄,
+          Q = {b₁, b₂, b₃, b₄} ∧
+            OnCircleOfRadius {a, b₁, b₂} r ∧
+              OnCircleOfRadius {a, b₂, b₃} r ∧ OnCircleOfRadius {a, b₃, b₄} r ∧ OnCircleOfRadius {a, b₄, b₁} r}
+/home/runner/work/open-math-agents/open-math-agents/helper-evidence/sources/W08AggregateBudget.lean:699:31: error: unsolved goals
+X : Finset ℝ²
+hX : #X = 37
+gp : InGeneralPosition ↑X
+incidence_eq : ∑ a ∈ X, #({Q ∈ powersetCard 4 (X.erase a) | OMA.FanHyperbola.cycP a Q}) = GeometricFanIncidence X
+Q : Finset ℝ²
+⊢ Q ∈
+      {Q ∈ powersetCard 4 X |
+        ∃ a ∈ X,
+          a ∉ Q ∧
+            ∃ r b₁ b₂ b₃ b₄,
+              Q = {b₁, b₂, b₃, b₄} ∧
+                OnCircleOfRadius {a, b₁, b₂} r ∧
+                  OnCircleOfRadius {a, b₂, b₃} r ∧ OnCircleOfRadius {a, b₃, b₄} r ∧ OnCircleOfRadius {a, b₄, b₁} r} ↔
+    Q ∈
+      {Q ∈ powersetCard 4 X |
+        ∃ a ∈ X,
+          a ∉ Q ∧
+            ∃ r b₁ b₂ b₃ b₄,
+              Q = {b₁, b₂, b₃, b₄} ∧
+                OnCircleOfRadius {a, b₁, b₂} r ∧
+                  OnCircleOfRadius {a, b₂, b₃} r ∧ OnCircleOfRadius {a, b₃, b₄} r ∧ OnCircleOfRadius {a, b₄, b₁} r}
+/home/runner/work/open-math-agents/open-math-agents/helper-evidence/sources/W08AggregateBudget.lean:694:15: warning: This simp argument is unused:
+  mem_filter
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [_root_.OMA.FanHyperbola.cycP, _root_.W08FanMultiplicity.FanCycle]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/home/runner/work/open-math-agents/open-math-agents/helper-evidence/sources/W08AggregateBudget.lean:703:15: warning: This simp argument is unused:
+  mem_filter
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [_root_.OMA.FanHyperbola.cycP, _root_.W08FanMultiplicity.FanCycle]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/home/runner/work/open-math-agents/open-math-agents/helper-evidence/sources/W08AggregateBudget.lean:793:67: error: unsolved goals
+X : Finset ℝ²
+hX : #X = 37
+gp : InGeneralPosition ↑X
+a : ℝ²
+ha : a ∈ X
+Q : Finset ℝ²
+⊢ Q ∈
+      {Q ∈ powersetCard 4 (X.erase a) |
+        ∃ r b₁ b₂ b₃ b₄,
+          Q = {b₁, b₂, b₃, b₄} ∧
+            OnCircleOfRadius {a, b₁, b₂} r ∧
+              OnCircleOfRadius {a, b₂, b₃} r ∧ OnCircleOfRadius {a, b₃, b₄} r ∧ OnCircleOfRadius {a, b₄, b₁} r} ↔
+    Q ∈ powersetCard 4 (X.erase a) ∧
+      ∃ r b₁ b₂ b₃ b₄,
+        Q = {b₁, b₂, b₃, b₄} ∧
+          OnCircleOfRadius {a, b₁, b₂} r ∧
+            OnCircleOfRadius {a, b₂, b₃} r ∧ OnCircleOfRadius {a, b₃, b₄} r ∧ OnCircleOfRadius {a, b₄, b₁} r
+/home/runner/work/open-math-agents/open-math-agents/helper-evidence/sources/W08AggregateBudget.lean:807:67: error: unsolved goals
+X : Finset ℝ²
+hX : #X = 37
+gp : InGeneralPosition ↑X
+incidence_eq :
+  W08AggregateBudget.GeometricFanIncidence X =
+    ∑ a ∈ X,
+      #({Q ∈ powersetCard 4 (X.erase a) |
+          ∃ r b₁ b₂ b₃ b₄,
+            Q = {b₁, b₂, b₃, b₄} ∧
+              OnCircleOfRadius {a, b₁, b₂} r ∧
+                OnCircleOfRadius {a, b₂, b₃} r ∧ OnCircleOfRadius {a, b₃, b₄} r ∧ OnCircleOfRadius {a, b₄, b₁} r})
+Q : Finset ℝ²
+⊢ Q ∈
+      {Q ∈ powersetCard 4 X |
+        ∃ a ∈ X,
+          a ∉ Q ∧
+            ∃ r b₁ b₂ b₃ b₄,
+              Q = {b₁, b₂, b₃, b₄} ∧
+                OnCircleOfRadius {a, b₁, b₂} r ∧
+                  OnCircleOfRadius {a, b₂, b₃} r ∧ OnCircleOfRadius {a, b₃, b₄} r ∧ OnCircleOfRadius {a, b₄, b₁} r} ↔
+    Q ∈ powersetCard 4 X ∧
+      ∃ a ∈ X,
+        a ∉ Q ∧
+          ∃ r b₁ b₂ b₃ b₄,
+            Q = {b₁, b₂, b₃, b₄} ∧
+              OnCircleOfRadius {a, b₁, b₂} r ∧
+                OnCircleOfRadius {a, b₂, b₃} r ∧ OnCircleOfRadius {a, b₃, b₄} r ∧ OnCircleOfRadius {a, b₄, b₁} r
+'W08AggregateBudget.geometric_hyperbola_disjunction' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'W08AggregateBudget.geometric_strong_budgets' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'W08AggregateBudget.geometric_excess_ge_32742' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'W08AggregateBudgetGuards.hyperbola_disjunction_explicit' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+'W08AggregateBudgetGuards.same_coloring_strong_explicit' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+'W08AggregateBudgetGuards.geometric_excess_32742_explicit' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]

@@ -1,0 +1,92 @@
+/home/runner/work/open-math-agents/open-math-agents/helper-evidence/sources/W08Multiplicity.lean:68:46: error: unsolved goals
+case pos
+α : Type u_1
+κ : Type u_2
+inst✝¹ : DecidableEq α
+inst✝ : DecidableEq κ
+color : α → κ
+a b c d : α
+hab : ¬a = b
+hac : ¬a = c
+had : ¬a = d
+hbc : ¬b = c
+hbd : ¬b = d
+hcd : ¬c = d
+ead : color a = color d
+ebd : color b = color d
+ecd : color c = color d
+⊢ ∀ (x : α), a = x ∨ b = x ∨ c = x ∨ d = x → ∀ (y : α), a = y ∨ b = y ∨ c = y ∨ d = y → color x = color y
+
+case pos
+α : Type u_1
+κ : Type u_2
+inst✝¹ : DecidableEq α
+inst✝ : DecidableEq κ
+color : α → κ
+a b c d : α
+hab : ¬a = b
+hac : ¬a = c
+had : ¬a = d
+hbc : ¬b = c
+hbd : ¬b = d
+hcd : ¬c = d
+eab : color a = color b
+ebd : ¬color b = color d
+ecd : color c = color d
+⊢ ∀ (x : α),
+    a = x ∨ b = x ∨ c = x ∨ d = x →
+      2 =
+        #(if color b = color x then insert a (insert b (if color d = color x then {c, d} else ∅))
+          else if color d = color x then {c, d} else ∅)
+
+case neg
+α : Type u_1
+κ : Type u_2
+inst✝¹ : DecidableEq α
+inst✝ : DecidableEq κ
+color : α → κ
+a b c d : α
+hab : ¬a = b
+hac : ¬a = c
+had : ¬a = d
+hbc : ¬b = c
+hbd : ¬b = d
+hcd : ¬c = d
+eac : color a = color c
+ebd : color b = color d
+ecd : ¬color c = color d
+⊢ ∀ (x : α),
+    a = x ∨ b = x ∨ c = x ∨ d = x →
+      2 =
+        #(if color c = color x then insert a (if color d = color x then {b, c, d} else {c})
+          else if color d = color x then {b, d} else ∅)
+
+case neg
+α : Type u_1
+κ : Type u_2
+inst✝¹ : DecidableEq α
+inst✝ : DecidableEq κ
+color : α → κ
+a b c d : α
+hab : ¬a = b
+hac : ¬a = c
+had : ¬a = d
+hbc : ¬b = c
+hbd : ¬b = d
+hcd : ¬c = d
+ead : color a = color d
+ebc : color b = color c
+ecd : ¬color c = color d
+⊢ ∀ (x : α),
+    a = x ∨ b = x ∨ c = x ∨ d = x →
+      2 =
+        #(if color d = color x then insert a (if color c = color x then {b, c, d} else {d})
+          else if color c = color x then {b, c} else ∅)
+'W08Multiplicity.four_color_cases' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'W08Multiplicity.local_count_identity' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'W08Multiplicity.six_le_iff_all_equal' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'W08Multiplicity.count_eq_four_iff_two_two' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'W08Multiplicity.count_values' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'W08Multiplicity.sum_local_count_identity' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'W08MultiplicityGuard.local_count_explicit' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'W08MultiplicityGuard.threshold_explicit' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]

@@ -1,0 +1,176 @@
+{
+  "catalog_obligation_closed": false,
+  "checks": [
+    {
+      "audit_sha256": "3cc58f790febb9fc49e5f0660d163c1fffcbf6d29c1732ceb01334da34bc7dd7",
+      "command": [
+        "/mnt/oma/elan/bin/lake",
+        "env",
+        "python3",
+        "-I",
+        "-c",
+        "import os,sys; old=os.environ.get('LEAN_PATH',''); os.environ['LEAN_PATH']=sys.argv[1]+(os.pathsep+old if old else ''); os.execvp('lean',['lean',*sys.argv[2:]])",
+        "/home/runner/work/open-math-agents/open-math-agents/helper-evidence/sources",
+        "-R",
+        "/home/runner/work/open-math-agents/open-math-agents/helper-evidence/sources",
+        "-o",
+        "/home/runner/work/open-math-agents/open-math-agents/helper-evidence/sources/W08Multiplicity.olean",
+        "/home/runner/work/open-math-agents/open-math-agents/helper-evidence/sources/W08Multiplicity.lean"
+      ],
+      "elapsed_seconds": 13.643,
+      "exit_code": 1,
+      "log": "W08Multiplicity.log",
+      "name": "W08Multiplicity",
+      "reason": "Lean process did not exit successfully",
+      "source_sha256": "3cc58f790febb9fc49e5f0660d163c1fffcbf6d29c1732ceb01334da34bc7dd7",
+      "source_unchanged": true,
+      "status": "failed",
+      "timed_out": false
+    },
+    {
+      "exit_code": null,
+      "name": "W08PairAggregation",
+      "reason": "a required local module did not pass its kernel/axiom check",
+      "source_sha256": "ea1d3ebd49473410315d21ea588c96e667a674ded8f970e9c87433e7613ab50b",
+      "status": "blocked_dependency"
+    },
+    {
+      "exit_code": null,
+      "name": "W08FaceClosure",
+      "reason": "a required local module did not pass its kernel/axiom check",
+      "source_sha256": "0d216ab3059dc4da2f3e9f3c31b3743b537c5ae58e3a0293417c4a8aef9cfe3e",
+      "status": "blocked_dependency"
+    }
+  ],
+  "environment": {
+    "formal_conjectures_commit": "9097e2f90e66d2f6244209cb1c07f7120d17ec53",
+    "lean_num_threads": "1",
+    "mathlib_commit": "0df444a360eaa60ab8c11dca51a86af692955474",
+    "packages": [
+      {
+        "commit": "0df444a360eaa60ab8c11dca51a86af692955474",
+        "name": "mathlib"
+      },
+      {
+        "commit": "b7eb3304aeae834b12dda98993a37f6a41f6f0bb",
+        "name": "plausible"
+      },
+      {
+        "commit": "5f4d51b81cbd3f6b32b156bfad9056621a040404",
+        "name": "LeanSearchClient"
+      },
+      {
+        "commit": "16f02aa7642864af59f1ff0e384a015994db9118",
+        "name": "importGraph"
+      },
+      {
+        "commit": "4be2e3d5087eeb272cf5a8853b8f9dd025ef5957",
+        "name": "proofwidgets"
+      },
+      {
+        "commit": "3448c0bcc5ce01b2d1546e483ec3620e32df3d0e",
+        "name": "aesop"
+      },
+      {
+        "commit": "92c15be17b7caf78c2ad767ec40f89052d908d81",
+        "name": "Qq"
+      },
+      {
+        "commit": "4488d40d070b9700d4d5a6aa342f0d40c31b2a2d",
+        "name": "batteries"
+      },
+      {
+        "commit": "6130a47896ce867c6a4a55373441e59e565bad0f",
+        "name": "Cli"
+      }
+    ],
+    "runner_runtime": "isolated hosted runner; no catalogue checker",
+    "versions": {
+      "lake": "Lake version 5.0.0-src+819816b (Lean version 4.33.1)",
+      "lean": "Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)"
+    }
+  },
+  "faults": [
+    "fault-check.json"
+  ],
+  "independent_kernel_invocation": false,
+  "new_submission": false,
+  "official_checked": false,
+  "prepared": {
+    "modules": [
+      {
+        "audit_bytes": 9482,
+        "audit_sha256": "3cc58f790febb9fc49e5f0660d163c1fffcbf6d29c1732ceb01334da34bc7dd7",
+        "declarations": [
+          "W08Multiplicity.four_color_cases",
+          "W08Multiplicity.local_count_identity",
+          "W08Multiplicity.six_le_iff_all_equal",
+          "W08Multiplicity.count_eq_four_iff_two_two",
+          "W08Multiplicity.count_values",
+          "W08Multiplicity.sum_local_count_identity",
+          "W08MultiplicityGuard.local_count_explicit",
+          "W08MultiplicityGuard.threshold_explicit"
+        ],
+        "imports": [],
+        "name": "W08Multiplicity",
+        "path": "research/math-fleet/recovery/20261130/W08Multiplicity.lean",
+        "sha256": "3cc58f790febb9fc49e5f0660d163c1fffcbf6d29c1732ceb01334da34bc7dd7",
+        "source_bytes": 9482,
+        "source_kind": "review"
+      },
+      {
+        "audit_bytes": 13094,
+        "audit_sha256": "ea1d3ebd49473410315d21ea588c96e667a674ded8f970e9c87433e7613ab50b",
+        "declarations": [
+          "W08PairAggregation.union_mem_foursets",
+          "W08PairAggregation.union_fiber_eq",
+          "W08PairAggregation.shared_edge_count_eq_sum",
+          "W08PairAggregation.four_face_card",
+          "W08PairAggregation.global_count_identity",
+          "W08PairAggregation.rich_foursets_eq_all_equal",
+          "W08PairAggregationGuards.decomposition_explicit",
+          "W08PairAggregationGuards.global_identity_explicit",
+          "W08PairAggregationGuards.rich_family_explicit"
+        ],
+        "imports": [
+          "W08Multiplicity"
+        ],
+        "name": "W08PairAggregation",
+        "path": "research/math-fleet/recovery/20261130/W08PairAggregation.lean",
+        "sha256": "ea1d3ebd49473410315d21ea588c96e667a674ded8f970e9c87433e7613ab50b",
+        "source_bytes": 13094,
+        "source_kind": "review"
+      },
+      {
+        "audit_bytes": 8758,
+        "audit_sha256": "0d216ab3059dc4da2f3e9f3c31b3743b537c5ae58e3a0293417c4a8aef9cfe3e",
+        "declarations": [
+          "W08FaceClosure.four_faces",
+          "W08FaceClosure.threeClosed_of_canonical_completion",
+          "W08FaceClosure.threeClosed_of_realized_completion",
+          "W08FaceClosureGuard.closure_explicit",
+          "W08FaceClosureGuard.realized_closure_explicit"
+        ],
+        "imports": [
+          "W08Multiplicity"
+        ],
+        "name": "W08FaceClosure",
+        "path": "research/math-fleet/recovery/20261130/W08FaceClosure.lean",
+        "sha256": "0d216ab3059dc4da2f3e9f3c31b3743b537c5ae58e3a0293417c4a8aef9cfe3e",
+        "source_bytes": 8758,
+        "source_kind": "review"
+      }
+    ],
+    "original_w08_commit": "9022c04362ddea54f83818720ab39cf3251986c7",
+    "repository": "tharunekam/open-math-agents",
+    "request_sha256": "9c9dcf50f10a98abd8e9365c7f1fe0266fa0d8e6deb52b57979e0963a443ae79",
+    "review_commit": "1221498a534ad5b8525fa865af7d71e1da15f64c",
+    "scope": "research helpers only"
+  },
+  "repository": "tharunekam/open-math-agents",
+  "review_commit": "1221498a534ad5b8525fa865af7d71e1da15f64c",
+  "run_attempt": "1",
+  "run_id": "46354456999",
+  "scope": "only the named conditional research helper statements",
+  "status": "failed_or_incomplete"
+}

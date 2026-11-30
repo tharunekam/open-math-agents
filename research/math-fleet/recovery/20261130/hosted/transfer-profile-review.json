@@ -1,0 +1,151 @@
+{
+  "baseline_verifier_sha256": "367c49d418c489604ab86b1f2b0075db4a3771b73bbc96b3cee34a67d1b2b9e5",
+  "cases": [
+    {
+      "accepted": true,
+      "case": "exact_transfer_four",
+      "expected_acceptance": true,
+      "reason": null
+    },
+    {
+      "accepted": true,
+      "case": "prior_conic_three",
+      "expected_acceptance": true,
+      "reason": null
+    },
+    {
+      "accepted": true,
+      "case": "prior_conic_two",
+      "expected_acceptance": true,
+      "reason": null
+    },
+    {
+      "accepted": true,
+      "case": "mathlib_scale_two",
+      "expected_acceptance": true,
+      "reason": null
+    },
+    {
+      "accepted": true,
+      "case": "prior_algebra_three",
+      "expected_acceptance": true,
+      "reason": null
+    },
+    {
+      "accepted": true,
+      "case": "prior_aggregate_twelve",
+      "expected_acceptance": true,
+      "reason": null
+    },
+    {
+      "accepted": true,
+      "case": "prior_geometry_core",
+      "expected_acceptance": true,
+      "reason": null
+    },
+    {
+      "accepted": false,
+      "case": "transfer_without_normalization",
+      "expected_acceptance": false,
+      "reason": "conic transfer requires the checked normalization"
+    },
+    {
+      "accepted": false,
+      "case": "missing_transfer_imports",
+      "expected_acceptance": false,
+      "reason": "unexpected conic-radius local import graph"
+    },
+    {
+      "accepted": false,
+      "case": "reversed_transfer_imports",
+      "expected_acceptance": false,
+      "reason": "unexpected conic-radius local import graph"
+    },
+    {
+      "accepted": false,
+      "case": "geometry_flag_disabled",
+      "expected_acceptance": false,
+      "reason": "request exceeds its bounded local module count"
+    },
+    {
+      "accepted": false,
+      "case": "transfer_alone",
+      "expected_acceptance": false,
+      "reason": "unexpected geometry dependency graph"
+    },
+    {
+      "accepted": false,
+      "case": "false_counting_profile",
+      "expected_acceptance": false,
+      "reason": "unexpected aggregate counting dependency graph"
+    },
+    {
+      "accepted": false,
+      "case": "extra_module_in_transfer_profile",
+      "expected_acceptance": false,
+      "reason": "unexpected geometry dependency graph"
+    },
+    {
+      "accepted": false,
+      "case": "wrong_normalization_import",
+      "expected_acceptance": false,
+      "reason": "unexpected conic-radius local import graph"
+    },
+    {
+      "accepted": false,
+      "case": "changed_source_hash",
+      "expected_acceptance": false,
+      "reason": "source SHA256 mismatch: research/math-fleet/recovery/20261130/W08ConicTransfer.lean"
+    },
+    {
+      "accepted": false,
+      "case": "changed_audit_hash",
+      "expected_acceptance": false,
+      "reason": "assembled hash mismatch"
+    },
+    {
+      "accepted": false,
+      "case": "missing_axiom_command",
+      "expected_acceptance": false,
+      "reason": "expected axiom command absent: W08ConicTransfer.not_present"
+    },
+    {
+      "accepted": false,
+      "case": "duplicate_report",
+      "expected_acceptance": false,
+      "reason": "missing or duplicated expected declarations"
+    },
+    {
+      "accepted": false,
+      "case": "non_topological_graph",
+      "expected_acceptance": false,
+      "reason": "local imports must name earlier checked modules"
+    },
+    {
+      "accepted": false,
+      "case": "duplicate_module",
+      "expected_acceptance": false,
+      "reason": "duplicate module"
+    },
+    {
+      "accepted": false,
+      "case": "geometry_module_limit",
+      "expected_acceptance": false,
+      "reason": "request exceeds its bounded local module count"
+    },
+    {
+      "accepted": false,
+      "case": "foundation_module_limit",
+      "expected_acceptance": false,
+      "reason": "request exceeds its bounded local module count"
+    }
+  ],
+  "catalog_obligation_closed": false,
+  "kernel_invocation": false,
+  "official_checked": false,
+  "purpose": "targeted_source_and_profile_preparation_review",
+  "removed_transfer_changes_reproduce_baseline": true,
+  "repository": "tharunekam/open-math-agents",
+  "transfer_source_sha256": "74af0b8d29d9e91fcf96d1a337e3c1036a5de6a44f099d4394bcbbfe33f01094",
+  "verifier_sha256": "cc028668dd577c63577145a2b845ada7f9d2a847dd32418ed2c0b10b91586b1b"
+}

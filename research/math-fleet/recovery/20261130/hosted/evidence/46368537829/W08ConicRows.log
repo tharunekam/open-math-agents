@@ -1,0 +1,104 @@
+/home/runner/work/open-math-agents/open-math-agents/helper-evidence/sources/W08ConicRows.lean:50:30: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+/home/runner/work/open-math-agents/open-math-agents/helper-evidence/sources/W08ConicRows.lean:84:76: error: unsolved goals
+U : Finset ℝ
+A K u : ℝ
+hA : A ≠ 0
+hK : K ≠ 0
+nonzero : ∀ v ∈ U, v ≠ 0
+hu : u ∈ U
+hu0 : u ≠ 0
+sum_values : ∑ v ∈ U.erase u, v = ∑ v ∈ U, v - u
+sum_inverses : ∑ v ∈ U.erase u, 1 / v = ∑ v ∈ U, 1 / v - 1 / u
+erased_card : ↑(#(U.erase u)) = ↑(#U) - 1
+⊢ ∑ x ∈ U.erase u, (A * u + K) * x + (K ^ 2 + K ^ 3 / (A * u)) * ∑ i ∈ U.erase u, 1 / i +
+      (K * (↑(#(U.erase u)) * A + ↑(#(U.erase u)) * u) +
+        K ^ 2 * (↑(#(U.erase u)) * (1 / A) + ↑(#(U.erase u)) * (1 / u))) =
+    (A * u + K) * ∑ v ∈ U.erase u, v + (K ^ 2 + K ^ 3 / (A * u)) * ∑ i ∈ U.erase u, 1 / i +
+      ↑(#(U.erase u)) * (K * (A + u) + K ^ 2 * (1 / A + 1 / u))
+/home/runner/work/open-math-agents/open-math-agents/helper-evidence/sources/W08ConicRows.lean:91:45: error: unsolved goals
+U : Finset ℝ
+A K C : ℝ
+n : ℕ
+hn : 4 < n
+h0 : n ≠ 0
+h1 : n ≠ 1
+h2 : n ≠ 2
+h3 : n ≠ 3
+h4 : n ≠ 4
+⊢ ((Polynomial.C A * ∑ x ∈ U, Polynomial.C x + (↑(#U) - Polynomial.C 2) * Polynomial.C K) * Polynomial.X ^ 3).coeff n +
+          ((Polynomial.C K * ((↑(#U) - 1) * Polynomial.C A + ∑ x ∈ U, Polynomial.C x) +
+                      Polynomial.C ((↑(#U) - 1) * K ^ 2 / A) +
+                    Polynomial.C K ^ 2 * ∑ x ∈ U, Polynomial.C x⁻¹ -
+                  Polynomial.C 4 * Polynomial.C K * Polynomial.C C) *
+                Polynomial.X ^ 2).coeff
+            n +
+        (((↑(#U) - Polynomial.C 2) * Polynomial.C K ^ 2 + Polynomial.C ((K ^ 3 * ∑ x ∈ U, x⁻¹) / A)) *
+              Polynomial.X).coeff
+          n +
+      (Polynomial.C (-K ^ 3 / A)).coeff n =
+    0
+/home/runner/work/open-math-agents/open-math-agents/helper-evidence/sources/W08ConicRows.lean:99:23: warning: This simp argument is unused:
+  Polynomial.coeff_C_mul_X_pow
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [RowPolynomial, h0, h1, h2, h3, h4]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/home/runner/work/open-math-agents/open-math-agents/helper-evidence/sources/W08ConicRows.lean:99:53: warning: This simp argument is unused:
+  h0
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [RowPolynomial, Polynomial.coeff_C_mul_X_pow, h1, h2, h3, h4]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/home/runner/work/open-math-agents/open-math-agents/helper-evidence/sources/W08ConicRows.lean:99:57: warning: This simp argument is unused:
+  h1
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [RowPolynomial, Polynomial.coeff_C_mul_X_pow, h0, h2, h3, h4]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/home/runner/work/open-math-agents/open-math-agents/helper-evidence/sources/W08ConicRows.lean:99:61: warning: This simp argument is unused:
+  h2
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [RowPolynomial, Polynomial.coeff_C_mul_X_pow, h0, h1, h3, h4]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/home/runner/work/open-math-agents/open-math-agents/helper-evidence/sources/W08ConicRows.lean:99:65: warning: This simp argument is unused:
+  h3
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [RowPolynomial, Polynomial.coeff_C_mul_X_pow, h0, h1, h2, h4]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/home/runner/work/open-math-agents/open-math-agents/helper-evidence/sources/W08ConicRows.lean:102:44: error: unsolved goals
+U : Finset ℝ
+A K C : ℝ
+⊢ -A +
+          ((Polynomial.C A * ∑ x ∈ U, Polynomial.C x + (↑(#U) - Polynomial.C 2) * Polynomial.C K) *
+                Polynomial.X ^ 3).coeff
+            4 +
+        ((Polynomial.C K * ((↑(#U) - 1) * Polynomial.C A + ∑ x ∈ U, Polynomial.C x) +
+                    Polynomial.C ((↑(#U) - 1) * K ^ 2 / A) +
+                  Polynomial.C K ^ 2 * ∑ x ∈ U, Polynomial.C x⁻¹ -
+                Polynomial.C 4 * Polynomial.C K * Polynomial.C C) *
+              Polynomial.X ^ 2).coeff
+          4 +
+      ((↑(#U) - Polynomial.C 2) * Polynomial.C K ^ 2).coeff 3 =
+    -A
+/home/runner/work/open-math-agents/open-math-agents/helper-evidence/sources/W08ConicRows.lean:114:32: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+'W08ConicRows.scaled_row_formula' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'W08ConicRows.row_polynomial_eval' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'W08ConicRows.uniform_rows_card_le_four' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'W08ConicRows.no_uniform_rows_eighteen' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'W08ConicRows.positive_no_uniform_rows_eighteen' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'W08ConicRowsGuards.scaled_row_explicit' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'W08ConicRowsGuards.cleared_row_explicit' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'W08ConicRowsGuards.card_bound_explicit' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'W08ConicRowsGuards.eighteen_explicit' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'W08ConicRowsGuards.positive_eighteen_explicit' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
