@@ -1,0 +1,56 @@
+{
+  "status": "INDEPENDENT_NARROW_REPAIR_REVIEW_PASS_KERNEL_PENDING",
+  "reviewer": "/root",
+  "repository": "tharunekam/open-math-agents",
+  "actual_failed_run": 46369328699,
+  "bindings": {
+    "append": {
+      "path": "fleet_control/continuation/h2_local_statistics/H2LocalPoolStatistics.append.lean",
+      "bytes": 13544,
+      "sha256": "3b3aef438b56713112daf5637768651b3bca9111de2910ed8640c72788deb108"
+    },
+    "source": {
+      "path": "fleet_control/continuation/h2_local_statistics/H2LocalPoolStatistics.lean",
+      "bytes": 48446,
+      "sha256": "4c2290386a82bc85ca1d74d5aecfccf0dfdab25fe796de07e9521952b18242af"
+    },
+    "guard": {
+      "path": "fleet_control/continuation/h2_local_statistics/H2LocalPoolStatistics.guard.lean",
+      "bytes": 3924,
+      "sha256": "a5a693eafa66c3b90431e80624e371aeedf15fe351842d3b7e278a2bf68e985d"
+    },
+    "declarations": {
+      "path": "fleet_control/continuation/h2_local_statistics/declarations.json",
+      "bytes": 291,
+      "sha256": "cfc40eb9f206352b3b6b923adab819dc6563da131ffff5de1deba7e21c380d40"
+    },
+    "repair_record": {
+      "path": "fleet_control/continuation/h2_local_statistics/REPAIR_FROM_46369328699.json",
+      "bytes": 2985,
+      "sha256": "eb7dd84fcaa923d07e6b434508fd7fd2484c345c87c6f138cba5559d88fe4c31"
+    },
+    "repair_diff": {
+      "path": "fleet_control/continuation/h2_local_statistics/REPAIR_FROM_46369328699.diff",
+      "bytes": 1078,
+      "sha256": "984fb1d9416e717173e11ab5ce6ba1bb7e26e7bada6864d143a2f2d317173501"
+    },
+    "actual_log": {
+      "path": "continuation/ci/46369328699/local-pool-statistics/compile.log",
+      "bytes": 11801,
+      "sha256": "c31f5fc67503a767e84295987d8a531630510dc7a9d1204859477d634a425998"
+    }
+  },
+  "checks": {
+    "exactly_two_substitutions": true,
+    "public_headers_unchanged": true,
+    "guard_and_map_bytes_unchanged": true,
+    "dependency_prefix_unchanged": true,
+    "all_other_proof_bytes_unchanged": true,
+    "no_heartbeat_or_runner_change": true
+  },
+  "mathematical_review": "Both local X, label and w are exactly let abbreviations for the actual_label_fiber_card statement. A direct application supplies the same cardinality equality required by the original row/column mean arguments. The equality lemma body, the two public statements, their pointwise and mean conclusions, and all other proof bytes are unchanged. Removing broad simplification addresses the observed Lean.Meta.acLt exhaustion without weakening the goals.",
+  "limits": "Actual compilation of these revised complete declarations remains required; this review neither grants partial credit from the failed run nor predicts compiler success.",
+  "compiler_invocations": 0,
+  "tests_run": 0,
+  "root_modified_author_bytes": false
+}

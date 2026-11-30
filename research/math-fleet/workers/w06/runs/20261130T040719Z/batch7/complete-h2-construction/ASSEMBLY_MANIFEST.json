@@ -1,0 +1,102 @@
+{
+  "id": "complete-h2-construction",
+  "status": "independent_source_reviews_pass_kernel_uncompiled",
+  "source_declarations": 3,
+  "expected_axiom_reports": 6,
+  "components": [
+    {
+      "id": "optional-pool",
+      "source_included_separately": false,
+      "source": {
+        "bytes": 12380,
+        "sha256": "c09c59488684b5c73fed21013dfbec7d1baa8131f7088f968d8c76839d90b7ec",
+        "git_blob": "9de92c2607e8331ef437018d6630c410f74e4e0d"
+      },
+      "original_guard": {
+        "bytes": 5651,
+        "sha256": "b349389233db70fac13735201fc783e26193a9dab98a1bd6de6a21087907354a",
+        "git_blob": "982fc4a9943b3c241ad63eab9cda045b0110acde"
+      },
+      "declarations": [
+        {
+          "name": "FleetH2OptionalPool.exists_optional_pool",
+          "guard_name": "FleetH2OptionalPoolGuard.exists_optional_pool_guard"
+        }
+      ],
+      "source_review": {
+        "md": {
+          "bytes": 3516,
+          "sha256": "17a9dab636b735a7c7ad5f223e2a3f6c95e71b7f3bd220df3bbb98d09d4b6e08",
+          "git_blob": "6255077fbac99ff460c3d16cb5e0d6c8621ba614"
+        },
+        "json": {
+          "bytes": 5504,
+          "sha256": "ffcc9cbe85d761cc585a1aeb2d2e00824f32f66d064238e84280ef054614027c",
+          "git_blob": "6288f6ce089b84236a94be337c19ea767f514a6a"
+        }
+      }
+    },
+    {
+      "id": "h2-completion",
+      "source_included_separately": false,
+      "source": {
+        "bytes": 12568,
+        "sha256": "59030a638d914d3ab5c8eb7535ca92e40f4563a0331b1f2cd9f5c1c9216e6b46",
+        "git_blob": "af17db441394580f6ae6a587ec084285bd6f7dca"
+      },
+      "original_guard": {
+        "bytes": 3184,
+        "sha256": "c550b349566320fd17a6e9b2265454699f54f82896cfb42d0d8c29e0a4590864",
+        "git_blob": "8f922e1121d89fc68a373f63a459ef745c06a757"
+      },
+      "declarations": [
+        {
+          "name": "FleetH2Completion.finite_h2",
+          "guard_name": "FleetH2CompletionGuard.finite_h2_guard"
+        },
+        {
+          "name": "FleetH2Completion.h2_matching_exists",
+          "guard_name": "FleetH2CompletionGuard.original_h2_guard"
+        }
+      ],
+      "source_review": {
+        "md": {
+          "bytes": 4235,
+          "sha256": "0a070713ebe6a8d8e9650b0a23505e84079f9ac6ff6404805ec3cff8c47a493a",
+          "git_blob": "7303867797bd60737b6048373f0e1b8d8d6bc449"
+        },
+        "json": {
+          "bytes": 5558,
+          "sha256": "ef9f1ab2c9a16d3a645324261478af1d8df5324cf89459ad735c27c204ade4d9",
+          "git_blob": "fa0d7393058051ce6c85c59507699416bf94f463"
+        }
+      }
+    }
+  ],
+  "additional_dependencies": [],
+  "dependency_selection_note": "Preserve the full independently bound dependency-aware assembly byte for byte. Its manifest records every exact component/range, duplicate-import removal, embedded dependency and explicit omission. Only optional-pool and the two full H2 declarations are newly selected here; accounting is selected in its separate helper.",
+  "source_segments": [],
+  "source": {
+    "bytes": 251169,
+    "sha256": "fb515f271b83471cade5cab448091e0270b39b8f069148e39b410fcab13a6f95",
+    "git_blob": "0a40292aa6725493c2fb05de696d349cc849653e"
+  },
+  "guard": {
+    "bytes": 8716,
+    "sha256": "6c232d90ac6fa654d48fdaea17c6608a090a1fb2e21be85e594ad8d30e8c2555",
+    "git_blob": "91aa6f49015d916784e679873a5b7aba09232ec2"
+  },
+  "assembled": {
+    "bytes": 260253,
+    "sha256": "7e4da9df99808b9cf4ba499c2f12aed932b46710051de83b3235fcfe173b252c",
+    "git_blob": "b5fb134302436801c4c7d4c970a792978ffb5485"
+  },
+  "audit_suffix": {
+    "bytes": 364,
+    "sha256": "30888eb6c66314fd80a4e040a34da372b80d2ec7118a2d683be9860ba10ab589",
+    "git_blob": "418598ee91c17b10c66fcae864cd3819a39c9bc5"
+  },
+  "transformation": "Preserve the single reviewed source byte for byte; remove only standalone guard axiom-print lines.",
+  "compiler_invocations_by_assembly": 0,
+  "adapter_policy": "pass"
+}

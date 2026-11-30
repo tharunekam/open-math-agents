@@ -1,0 +1,80 @@
+{
+  "status": "independent_source_review_pass_kernel_verdict_pending",
+  "reviewer": "/root/fleet_w01_w05",
+  "scope": "Four new H2HistoryLoads statements, attempted proof bodies, private normalization bridges, literal guards, and unchanged FrozenTestHistory assembly boundary.",
+  "author_files_modified": false,
+  "compiler_invocations": 0,
+  "tests_run": false,
+  "bindings": {
+    "source": {
+      "path": "session-local/continuation/h2-history-loads/H2HistoryLoads.lean",
+      "sha256": "63ae723688266c8d6b02478a9fc9cfe74c0dc7f28481ece39f28fbfa1f749927",
+      "bytes": 20745
+    },
+    "append": {
+      "path": "session-local/continuation/h2-history-loads/H2HistoryLoads.append.lean",
+      "sha256": "aacfe429c76a6ee600314bd6bac63bc1269ac7270ca04fe442cfab59743ae322",
+      "bytes": 7167
+    },
+    "guard": {
+      "path": "session-local/continuation/h2-history-loads/H2HistoryLoads.guard.lean",
+      "sha256": "ff0e8c0bc38ad9959c5256785a30349682fcfe8ec752a4e6a5b258da11d195a9",
+      "bytes": 3254
+    },
+    "declarations": {
+      "path": "session-local/continuation/h2-history-loads/declarations.json",
+      "sha256": "d911ecf6bfd80c5130203dcf5f323f52332f2cc8d7826db0d8eb7d7f806f2477",
+      "bytes": 553
+    },
+    "author_freeze": {
+      "path": "session-local/continuation/h2-history-loads/SOURCE_FREEZE.json",
+      "sha256": "7a5a925fb4ded751821d1f1228518f9ad057830c6351f18a2012266674049044",
+      "bytes": 1546
+    },
+    "dependency": {
+      "path": "session-local/fleet_w06_w10/continuation/frozen_tests/FrozenTestHistory.lean",
+      "sha256": "79c6c34b347fc27795f32ed18d035457afb5dc22922a0551e3fcf64c93b1cedd",
+      "bytes": 13576
+    }
+  },
+  "guard_checks": [
+    {
+      "name": "FleetH2HistoryLoads.current_history_is_frozen",
+      "literal_guard_statement_equal": true,
+      "head_sha256": "82c9fd72a9ddd7882068c9ab8195794cde2edd71884547b5b1bb5dbc6346feb3"
+    },
+    {
+      "name": "FleetH2HistoryLoads.empty_frozen_used",
+      "literal_guard_statement_equal": true,
+      "head_sha256": "4f9e43db1cc337aff0bd2d62c39294074ce81163162be391dcb0dbef299df24f"
+    },
+    {
+      "name": "FleetH2HistoryLoads.row_loss_increment",
+      "literal_guard_statement_equal": true,
+      "head_sha256": "bd706aef8744e6d6f7f44dee289be1c4a935ff261160ede78c5286bfa72f4b8d"
+    },
+    {
+      "name": "FleetH2HistoryLoads.column_loss_increment",
+      "literal_guard_statement_equal": true,
+      "head_sha256": "de927be1525d4d33c9b5159d4fd5bef97a76b1b891cbe045f5a8ac08bfd51648"
+    }
+  ],
+  "dependency_assembly": "PASS: exact dependency bytes + two newline bytes + exact append bytes.",
+  "mathematics": {
+    "current_history_is_frozen": "PASS: exact assigned-domain hypothesis forces all current/future host entries to none; restriction before u therefore equals old and current-host tokens are unassigned.",
+    "empty_frozen_used": "PASS: both branches are none, so no destination has an existential witness.",
+    "row_loss_increment": "PASS: pre-v restriction sees the u update iff u<v; freshness makes old and chosen same-guest used sets disjoint. Restrict to D v intersect A k, rotate intersections, and cast the exact natural cardinal identity to reals.",
+    "column_loss_increment": "PASS: arbitrary real weighted frozen-indicator identity is instantiated with the allowed-set eligibility mask. Boolean cases rewrite the product of indicators to the explicit eligible conjunction; the outer destination and chronology masks are retained."
+  },
+  "assumption_and_interface_findings": [
+    "No complete schedule, matching availability, injectivity, or averaged count is assumed in these accounting lemmas.",
+    "Token is intentionally generic, and specializes directly to the original H2 Sigma of omitted guest leaves without replacing that domain.",
+    "Freshness is explicitly relative to old, not only the restricted history; this is supplied by the intended legal-history pool choice.",
+    "Within-choice injection is not needed for set-union accounting. The separate matching lift supplies it for token-count transport.",
+    "Column increments being zero when y is outside D u is not asserted here; the separate choice destination-membership field supplies that later.",
+    "No source-assumption or literal-guard weakening found."
+  ],
+  "API_review": "No definite elaboration defect found by source inspection. Explicit pointwise and Finset.ext bridges handle concrete Fin canonical/classical instance seams without weakening statements; actual compilation still required for rewrite matching and exact_mod_cast.",
+  "required_source_changes": [],
+  "full_H2_closure_claim": false
+}

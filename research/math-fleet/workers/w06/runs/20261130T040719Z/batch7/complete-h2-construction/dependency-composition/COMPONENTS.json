@@ -1,0 +1,268 @@
+{
+  "schema_version": 1,
+  "repository": "tharunekam/open-math-agents",
+  "status": "exact_review_bound_round6_repairs_pinned_final_source_still_uncompiled",
+  "pure_adapter": {
+    "path": "continuation/w06-runner/research/math-fleet/workers/w06/helper-verifier/verify.py",
+    "sha256": "84d9656a8efb25a34647e77b24eb9132ae7826640c70201dff588b430febb83f"
+  },
+  "components": [
+    {
+      "id": "local_host_bundle",
+      "path": "fleet_w01_w05/h2-local-host-pool-continuation/H2LocalHostPool.lean",
+      "sha256": "1be55423e3a72fb81248eb215cdce771897871c78ac2d537876273832d819be3",
+      "selection": "whole",
+      "requires": [],
+      "provides": [
+        "local_host_pool",
+        "parameters",
+        "tokens",
+        "incidence",
+        "variance_cuts",
+        "factors",
+        "allowed_incidence"
+      ],
+      "review_binding": {
+        "md": {
+          "path": "fleet_w06_w10/continuation/local_host_repair6_review/INDEPENDENT_REVIEW.md",
+          "sha256": "967cb07be0ecae2f59921f5a9be5dd0ea324b7b20c8a9c44b5cd8124553f517a"
+        },
+        "json": {
+          "path": "fleet_w06_w10/continuation/local_host_repair6_review/INDEPENDENT_REVIEW.json",
+          "sha256": "56da2ae00201f31224def4ce2eddbea0859e34a3b4a7ae1fb83a5d3266732181"
+        }
+      }
+    },
+    {
+      "id": "matching",
+      "path": "continuation/ci/46363804420/matching-damage/source.lean",
+      "sha256": "383c3ba9bc6ac47f30b6632c3a626b059a6d63fe5e09d8dc9838b82690cf2d47",
+      "selection": "remove_leading_mathlib_import",
+      "requires": [],
+      "provides": [
+        "matching"
+      ]
+    },
+    {
+      "id": "statistics",
+      "path": "fleet_control/continuation/h2_local_statistics/H2LocalPoolStatistics.append.lean",
+      "sha256": "3b3aef438b56713112daf5637768651b3bca9111de2910ed8640c72788deb108",
+      "selection": "whole",
+      "requires": [
+        "matching",
+        "tokens",
+        "parameters"
+      ],
+      "provides": [
+        "statistics"
+      ],
+      "review_binding": {
+        "md": {
+          "path": "continuation/reviews/local-statistics-repair6/INDEPENDENT_REVIEW.md",
+          "sha256": "95344fbfe53c37694da689d2d9ea470cfa7d590a9172b4ee57378cfd19195fb5"
+        },
+        "json": {
+          "path": "continuation/reviews/local-statistics-repair6/INDEPENDENT_REVIEW.json",
+          "sha256": "7290b74297d1748df19a0dc699d559227f22ca1d97b188b3864d32dc20b49b52"
+        }
+      }
+    },
+    {
+      "id": "potential",
+      "path": "continuation/published/research/math-fleet/workers/w06/runs/20261130T040719Z/potential-schedule/verifier-input/source.lean",
+      "sha256": "17244f225fa92ff7a2150c0356114f54fe948e4bd5f65d7f7834d6bb275c75e2",
+      "selection": "remove_leading_mathlib_import",
+      "requires": [],
+      "provides": [
+        "potential"
+      ]
+    },
+    {
+      "id": "host_history",
+      "path": "continuation/h2-history/HostHistory.lean",
+      "sha256": "1d2d8b8bd4a46bba0700479a36005a1439f2e8a9f63b50debf3e1170ab588817",
+      "selection": "remove_leading_mathlib_import",
+      "requires": [],
+      "provides": [
+        "host_history"
+      ]
+    },
+    {
+      "id": "concrete_schedule",
+      "path": "fleet_w06_w10/continuation/concrete_history_schedule/ConcreteHistorySchedule.append.lean",
+      "sha256": "ccd76851d11db263d13476c40dc4087b3b5ad081dcbb1a894796f89a6d718278",
+      "selection": "whole",
+      "requires": [
+        "host_history",
+        "potential"
+      ],
+      "provides": [
+        "concrete_schedule"
+      ]
+    },
+    {
+      "id": "frozen_tests",
+      "path": "fleet_w06_w10/continuation/frozen_tests/FrozenTestHistory.append.lean",
+      "sha256": "c4e35cf91c44e4788ce5c056f97998414c4b43833a5cdba25c31a571d915a3bf",
+      "selection": "whole",
+      "requires": [
+        "host_history"
+      ],
+      "provides": [
+        "frozen_tests"
+      ]
+    },
+    {
+      "id": "history_loads",
+      "path": "continuation/h2-history-loads/H2HistoryLoads.append.lean",
+      "sha256": "aacfe429c76a6ee600314bd6bac63bc1269ac7270ca04fe442cfab59743ae322",
+      "selection": "whole",
+      "requires": [
+        "frozen_tests"
+      ],
+      "provides": [
+        "history_loads"
+      ]
+    },
+    {
+      "id": "choice_lift",
+      "path": "fleet_w01_w05/h2-choice-lift-continuation/MatchingChoiceLift.append.lean",
+      "sha256": "a52b0b8ebf4e85e625b1fa0bba8bbecfabc42214a157fe28c9fd22011a930503",
+      "selection": "whole",
+      "requires": [
+        "host_history"
+      ],
+      "provides": [
+        "choice_lift"
+      ],
+      "review_binding": {
+        "md": {
+          "path": "continuation/reviews/choice-lift-repair6/INDEPENDENT_REVIEW.md",
+          "sha256": "ffe400d0cf3be04fe85692c7206e547f893cf300df0e5ad2980db49df2ec14dd"
+        },
+        "json": {
+          "path": "continuation/reviews/choice-lift-repair6/INDEPENDENT_REVIEW.json",
+          "sha256": "7f817fbaa9a8a05d69fda5e4f9e0e5f4975f781f3bb2bd8aa76a361208e2caa6"
+        }
+      }
+    },
+    {
+      "id": "load_budget",
+      "path": "fleet_w06_w10/continuation/h2_budget/H2LoadBudget.lean",
+      "sha256": "03a3d8991235fbdc9d9839d2aedc7be8c2cb43f14b3614c9c38a2b1f42d840cd",
+      "selection": "remove_leading_mathlib_import",
+      "requires": [],
+      "provides": [
+        "load_budget"
+      ]
+    },
+    {
+      "id": "test_budget",
+      "path": "continuation/h2-test-budget/H2TestBudget.append.lean",
+      "sha256": "f25970e10aa249a1505262def602dc121edb8d51243ab6adcb06b5c9580f47fc",
+      "selection": "whole",
+      "requires": [
+        "potential",
+        "load_budget"
+      ],
+      "provides": [
+        "test_budget"
+      ]
+    },
+    {
+      "id": "credit_totals",
+      "path": "fleet_w01_w05/h2-credit-continuation/H2CreditTotals.lean",
+      "sha256": "3cc9fcf728a7b0ea38aba336a9cea9416eb632aa05e80d7cb0b53d84e79c0d3a",
+      "selection": "remove_leading_mathlib_import",
+      "requires": [],
+      "provides": [
+        "credit_totals"
+      ]
+    },
+    {
+      "id": "credit_prefixes",
+      "path": "fleet_w06_w10/continuation/credit_prefixes/FrozenCreditPrefixes.append.lean",
+      "sha256": "27eaa0fac86ff8c14128f910927b9c13ae1a96e8d2635e51a40b20373ab6d2cd",
+      "selection": "whole",
+      "requires": [
+        "credit_totals"
+      ],
+      "provides": [
+        "credit_prefixes"
+      ]
+    },
+    {
+      "id": "accounting",
+      "path": "fleet_w06_w10/continuation/h2_concrete_accounting/H2ConcreteAccounting.append.lean",
+      "sha256": "d97afabfdc71093e4f0d2e9ce3ce14c9545d00480923fda0b847b4862799a79a",
+      "selection": "whole",
+      "requires": [
+        "concrete_schedule",
+        "history_loads",
+        "test_budget",
+        "credit_prefixes"
+      ],
+      "provides": [
+        "accounting"
+      ]
+    },
+    {
+      "id": "optional_pool",
+      "path": "fleet_w01_w05/h2-optional-pool-continuation/H2OptionalPool.append.lean",
+      "sha256": "c09c59488684b5c73fed21013dfbec7d1baa8131f7088f968d8c76839d90b7ec",
+      "selection": "whole",
+      "requires": [
+        "local_host_pool",
+        "statistics",
+        "choice_lift",
+        "accounting"
+      ],
+      "provides": [
+        "optional_pool"
+      ]
+    },
+    {
+      "id": "root_completion",
+      "path": "continuation/h2-completion/H2Completion.append.lean",
+      "sha256": "59030a638d914d3ab5c8eb7535ca92e40f4563a0331b1f2cd9f5c1c9216e6b46",
+      "selection": "whole",
+      "requires": [
+        "optional_pool",
+        "accounting",
+        "test_budget",
+        "concrete_schedule",
+        "parameters",
+        "tokens"
+      ],
+      "provides": [
+        "root_completion"
+      ]
+    }
+  ],
+  "embedded_dependencies": [
+    {
+      "path": "fleet_w06_w10/continuation/h2_parameters/H2ParameterChoices.lean",
+      "sha256": "d150b0bb32e0f57210b659bb76d3e91717a87a0467746c9152d2cfb61d30ee41",
+      "provided_in": "local_host_bundle"
+    },
+    {
+      "path": "fleet_w01_w05/h2-token-continuation/LeafTokenReconstruction.lean",
+      "sha256": "262118ffcdb4414e9eb4628738221decd052f0785e527339176e687642dba3c1",
+      "provided_in": "local_host_bundle"
+    }
+  ],
+  "omitted_fragments": [
+    {
+      "path": "fleet_w01_w05/h2-optional-pool-continuation/TestDefinition.lean",
+      "reason": "Full H2TestBudget append already provides FleetH2TestBudget.Test."
+    },
+    {
+      "path": "fleet_w01_w05/h2-optional-pool-continuation/AccountingDefinitions.lean",
+      "reason": "Full accounting append already provides its Test alias and all six concrete definitions."
+    },
+    {
+      "path": "fleet_control/continuation/h2_local_statistics/H2LocalPoolStatistics.lean",
+      "reason": "Only the statistics append is selected; matching, parameters, tokens, and credits are each provided exactly once elsewhere."
+    }
+  ]
+}

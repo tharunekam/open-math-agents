@@ -1,0 +1,89 @@
+--- before-run-46369328699/H2LocalHostPool.append.lean
++++ H2LocalHostPool.append.lean
+@@ -141,7 +141,7 @@
+         convert FleetAllowedIncidence.column_card_eq_sum_label_fibers label (D u) A y using 1
+         all_goals
+           first
+-          | (apply Finset.sum_congr rfl
++          | (apply Finset.sum_congr (by ext k; simp only [Finset.mem_univ])
+              intro k hk
+              by_cases hA : y.val ∈ A k <;>
+                simp only [hA, if_true, if_false] <;>
+@@ -201,7 +201,7 @@
+           label (D u) A used y using 1
+         all_goals
+           first
+-          | (apply Finset.sum_congr rfl
++          | (apply Finset.sum_congr (by ext k; simp only [Finset.mem_univ])
+              intro k hk
+              by_cases hmask : y.val ∈ A k ∧ y.val ∈ used k <;>
+                simp only [hmask, if_true, if_false] <;>
+@@ -221,20 +221,60 @@
+     FleetResidualPool.exists_matching_pool_of_labelled_residual_bounds
+       label R R' μ p m W hμ hμOne hp.le hm hW hpSmall hWsmall hsize
+       bal hcardBounds
+-      (by intro k; simpa only [Finset.filter_congr_decidable] using hcap k)
+-      (by intro x; simpa only [Finset.filter_congr_decidable] using rowBounds x)
+-      (by intro y; simpa only [Finset.filter_congr_decidable] using columnBound y)
+-      (by intro x x' hne; simpa only [Finset.filter_congr_decidable] using codegreeBound x x' hne)
++      (by
++        intro k
++        convert hcap k using 1 <;>
++          apply congrArg (fun c : ℕ => (c : ℝ)) <;>
++          apply congrArg Finset.card <;>
++          ext z <;> simp only [Finset.mem_filter, Finset.mem_univ, true_and])
++      (by
++        intro x
++        constructor
++        · convert (rowBounds x).1 using 1 <;>
++            apply congrArg (fun c : ℕ => (c : ℝ)) <;>
++            apply congrArg Finset.card <;>
++            ext z <;> simp only [Finset.mem_filter, Finset.mem_univ, true_and]
++        · convert (rowBounds x).2 using 1 <;>
++            apply congrArg (fun c : ℕ => (c : ℝ)) <;>
++            apply congrArg Finset.card <;>
++            ext z <;> simp only [Finset.mem_filter, Finset.mem_univ, true_and])
++      (by
++        intro y
++        convert columnBound y using 1 <;>
++          apply congrArg (fun c : ℕ => (c : ℝ)) <;>
++          apply congrArg Finset.card <;>
++          ext z <;> simp only [Finset.mem_filter, Finset.mem_univ, true_and])
++      (by
++        intro x x' hne
++        convert codegreeBound x x' hne using 1 <;>
++          apply congrArg (fun c : ℕ => (c : ℝ)) <;>
++          apply congrArg Finset.card <;>
++          ext z <;> simp only [Finset.mem_filter, Finset.mem_univ, true_and])
+       (fun x y h => h.1)
+-      (by intro x; simpa only [Finset.filter_congr_decidable] using rowLoss x)
+-      (by intro y; simpa only [Finset.filter_congr_decidable] using columnLoss y)
++      (by
++        intro x
++        convert rowLoss x using 1 <;>
++          apply congrArg (fun c : ℕ => (c : ℝ)) <;>
++          apply congrArg Finset.card <;>
++          ext z <;> simp only [Finset.mem_filter, Finset.mem_univ, true_and])
++      (by
++        intro y
++        convert columnLoss y using 1 <;>
++          apply congrArg (fun c : ℕ => (c : ℝ)) <;>
++          apply congrArg Finset.card <;>
++          ext z <;> simp only [Finset.mem_filter, Finset.mem_univ, true_and])
+   refine ⟨P, hPcard, hPne, ?_, ?_, ?_⟩
+   · intro f hf t
+     exact hlegal f hf t
+   · intro t y
+-    simpa only [Finset.filter_congr_decidable] using hsparse t y
++    convert hsparse t y using 1 <;>
++      apply congrArg Finset.card <;>
++      ext f <;> simp only [Finset.mem_filter]
+   · intro t y
+-    simpa only [Finset.filter_congr_decidable] using hfrequency t y
++    convert hfrequency t y using 1 <;>
++      apply congrArg (fun c : ℕ => (c : ℝ) / (P.card : ℝ)) <;>
++      apply congrArg Finset.card <;>
++      ext f <;> simp only [Finset.mem_filter]
+ 
+ end FleetH2LocalPool
+ 

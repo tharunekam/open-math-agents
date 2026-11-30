@@ -1,0 +1,13 @@
+--- before/ResidualLabelledMatchingPool.append.lean
++++ after/ResidualLabelledMatchingPool.append.lean
+@@ -30,8 +30,8 @@
+     ((S.filter P).card : ℝ) =
+         ∑ x ∈ S, if P x then (1 : ℝ) else 0 :=
+       (sum_indicator_eq_card S P).symm
+-    _ = ∑ x ∈ S, (if Q x then (1 : ℝ) else 0) +
+-        (if P x ∧ ¬ Q x then (1 : ℝ) else 0) := by
++    _ = ∑ x ∈ S, ((if Q x then (1 : ℝ) else 0) +
++        (if P x ∧ ¬ Q x then (1 : ℝ) else 0)) := by
+       apply Finset.sum_congr rfl
+       intro x hx
+       by_cases hQ : Q x

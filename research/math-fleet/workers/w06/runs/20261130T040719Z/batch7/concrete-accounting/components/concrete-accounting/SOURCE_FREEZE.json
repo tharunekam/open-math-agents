@@ -1,0 +1,109 @@
+{
+  "status": "complete_attempt_uncompiled_awaiting_independent_review",
+  "scope": "tharunekam/open-math-agents; local complementary w06 accounting packet only",
+  "append_sha256": "d97afabfdc71093e4f0d2e9ce3ce14c9545d00480923fda0b847b4862799a79a",
+  "append_bytes": 12317,
+  "source_sha256": "ae7bfc45247e097c480ac73293e7e05c93282a929805ef0f0163f3ee26ebfeaf",
+  "source_bytes": 83671,
+  "guard_sha256": "f67c177c73c8297f8cef88945f2b4652db15586f660bb464bf0fd4e6ac63e099",
+  "guard_bytes": 7996,
+  "map_sha256": "22b010e5cfb0bbac0bdcfbf9eb270130c488e6503ed5382090e8ea4c86c381dc",
+  "assembled_sha256": "4495dd97d679412f2c1d9c7afe91001e31e3eb9a5df6c50b9d5bd8608cbccc66",
+  "audit_sha256": "caefed6e46256f45329295724976c83310bcdd363f02854aa34ae51bc3ee8d3b",
+  "expected_paired_axiom_reports": 8,
+  "declarations": [
+    {
+      "name": "FleetH2Construction.initial_accounting",
+      "guard_name": "FleetH2ConstructionGuard.initial_accounting_guard"
+    },
+    {
+      "name": "FleetH2Construction.load_accounting_step",
+      "guard_name": "FleetH2ConstructionGuard.load_accounting_step_guard"
+    },
+    {
+      "name": "FleetH2Construction.credit_accounting_step",
+      "guard_name": "FleetH2ConstructionGuard.credit_accounting_step_guard"
+    },
+    {
+      "name": "FleetH2Construction.credit_allowance_bounds",
+      "guard_name": "FleetH2ConstructionGuard.credit_allowance_bounds_guard"
+    }
+  ],
+  "dependencies": [
+    {
+      "path": "fleet_w06_w10/continuation/concrete_history_schedule/ConcreteHistorySchedule.lean",
+      "sha256": "34d33e726ff94b9d4ecade789255471c174d5f7852d0456c0d91f2251033f4ae",
+      "bytes": 33630,
+      "normalized_sha256": "34d33e726ff94b9d4ecade789255471c174d5f7852d0456c0d91f2251033f4ae",
+      "transformation": "identity",
+      "evidence_at_freeze": "All four source declarations clean in actual run 46365944251; final guard repair awaits a later complete helper acceptance."
+    },
+    {
+      "path": "fleet_w06_w10/continuation/h2_budget/H2LoadBudget.lean",
+      "sha256": "03a3d8991235fbdc9d9839d2aedc7be8c2cb43f14b3614c9c38a2b1f42d840cd",
+      "bytes": 3673,
+      "normalized_sha256": "eb3bd355982c07bf0c5678c5d667b105fda965547aa181627868bd5f144a12b6",
+      "transformation": "Remove exactly the leading duplicate import Mathlib line.",
+      "evidence_at_freeze": "Four declarations kernel checked in actual run 46357744652."
+    },
+    {
+      "path": "continuation/h2-test-budget/H2TestBudget.append.lean",
+      "sha256": "f25970e10aa249a1505262def602dc121edb8d51243ab6adcb06b5c9580f47fc",
+      "bytes": 4841,
+      "normalized_sha256": "f25970e10aa249a1505262def602dc121edb8d51243ab6adcb06b5c9580f47fc",
+      "transformation": "identity",
+      "evidence_at_freeze": "Actual run 46365944251 arithmetic repair independently reviewed; repaired source remains pending compiler acceptance."
+    },
+    {
+      "path": "fleet_w06_w10/continuation/frozen_tests/FrozenTestHistory.append.lean",
+      "sha256": "c4e35cf91c44e4788ce5c056f97998414c4b43833a5cdba25c31a571d915a3bf",
+      "bytes": 5899,
+      "normalized_sha256": "c4e35cf91c44e4788ce5c056f97998414c4b43833a5cdba25c31a571d915a3bf",
+      "transformation": "identity",
+      "evidence_at_freeze": "Four declarations and all literal guards kernel checked in actual run 46365944251."
+    },
+    {
+      "path": "continuation/h2-history-loads/H2HistoryLoads.append.lean",
+      "sha256": "aacfe429c76a6ee600314bd6bac63bc1269ac7270ca04fe442cfab59743ae322",
+      "bytes": 7167,
+      "normalized_sha256": "aacfe429c76a6ee600314bd6bac63bc1269ac7270ca04fe442cfab59743ae322",
+      "transformation": "identity",
+      "evidence_at_freeze": "Four concrete history-load proof attempts; independent review/actual compilation tracked by root."
+    },
+    {
+      "path": "fleet_w01_w05/h2-credit-continuation/H2CreditTotals.lean",
+      "sha256": "3cc9fcf728a7b0ea38aba336a9cea9416eb632aa05e80d7cb0b53d84e79c0d3a",
+      "bytes": 7848,
+      "normalized_sha256": "c9048b9260a3684ab2e350f65351be1fe05bea74ad5fdd2ad202d1c81d6f55f5",
+      "transformation": "Remove exactly the leading duplicate import Mathlib line.",
+      "evidence_at_freeze": "Two credit-total declarations kernel checked in actual run 46360777107."
+    },
+    {
+      "path": "fleet_w06_w10/continuation/credit_prefixes/FrozenCreditPrefixes.append.lean",
+      "sha256": "27eaa0fac86ff8c14128f910927b9c13ae1a96e8d2635e51a40b20373ab6d2cd",
+      "bytes": 8312,
+      "normalized_sha256": "27eaa0fac86ff8c14128f910927b9c13ae1a96e8d2635e51a40b20373ab6d2cd",
+      "transformation": "identity",
+      "evidence_at_freeze": "Five complete attempts independently reviewed PASS by root; compilation pending."
+    }
+  ],
+  "assembly": "Join normalized dependency bytes in the listed order, then append bytes, with exactly two newline bytes between components. No proof edits, import invention, or print-command stripping occurs in these components.",
+  "pure_adapter_path": "continuation/w06-runner/research/math-fleet/workers/w06/helper-verifier/verify.py",
+  "pure_adapter_sha256": "84d9656a8efb25a34647e77b24eb9132ae7826640c70201dff588b430febb83f",
+  "adapter_policy": "PASS",
+  "compiler_invocations": 0,
+  "source_header_sha256": {
+    "initial_accounting": "51bc70d9102e8369268681a12f04ab55698ec230db2a0f20e05d24d289556422",
+    "load_accounting_step": "b90b118982253d0c32327f5c825c9ef89fa2223277dc0fb76e01790bf4afb038",
+    "credit_accounting_step": "9b2eeef1e6c96fa0540a3ff80b177a41af77f7d89735a130ce84a17463d68151",
+    "credit_allowance_bounds": "8b8a67f6b88889baf773c698b29bab5387e525e03c672ad63ec35d1aa1925dc6"
+  },
+  "guard_header_sha256": {
+    "initial_accounting_guard": "8c4b593bdde8edaa81c62baac0b1fc78729b64770d0f6254b23c5d24128a7119",
+    "load_accounting_step_guard": "d1ab62642923eacac3d4040e0e8f49ae1a2a84250853ff50dc16daa0f755f4ce",
+    "credit_accounting_step_guard": "73500ce56dcc25dba4a3131d3c82a283dabef5697b43a7f853e2b6c0f4dee31b",
+    "credit_allowance_bounds_guard": "71cbeaa430c9985798eda3d946b272991ccb2427e59dae49604d28a03f5e3fcb"
+  },
+  "guard_expansion": "Explicit literal let-bound U, Ch, L, a, C, inc formulas; raw sum test type; all four ValidHistory clauses; literal assignment and initial exponential sum.",
+  "boundary": "Accounting only. No nonempty legal matching pool, small-increment/mean premise, full schedule, embedding, or H2 conclusion is assumed or proved here."
+}

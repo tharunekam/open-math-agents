@@ -1,0 +1,22 @@
+--- before-run-46369328699/H2LocalPoolStatistics.append.lean
++++ H2LocalPoolStatistics.append.lean
+@@ -86,8 +86,7 @@
+   let β : ℝ := 4 / (μ * p * (n : ℝ))
+   obtain ⟨hP, hβnonneg, hβ⟩ := pool_card_and_reciprocal P n μ p hsize hcard
+   have hfiber : ((Finset.univ : Finset X).filter fun t => label t = k).card = w := by
+-    simpa only [X, label, w, Finset.filter_congr_decidable] using
+-      actual_label_fiber_card n C host u k
++    exact actual_label_fiber_card n C host u k
+   have hRcard : R.card = (D u ∩ D v).card := by
+     apply Finset.card_bij (fun y _ => y.val)
+     · intro y hy
+@@ -201,8 +200,7 @@
+   obtain ⟨hP, hβnonneg, hβ⟩ := pool_card_and_reciprocal P n μ p hsize hcard
+   have hfiber (k : Set.Icc 2 n) :
+       ((Finset.univ : Finset X).filter fun t => label t = k).card = w u k := by
+-    simpa only [X, label, w, Finset.filter_congr_decidable] using
+-      actual_label_fiber_card n C host u k
++    exact actual_label_fiber_card n C host u k
+   by_cases hy : y ∈ D u
+   · let z : Y := ⟨y, hy⟩
+     have hcolumn (f : X ≃ Y) :

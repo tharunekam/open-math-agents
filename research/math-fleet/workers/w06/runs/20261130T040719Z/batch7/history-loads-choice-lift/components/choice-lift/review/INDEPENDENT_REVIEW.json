@@ -1,0 +1,58 @@
+{
+  "status": "INDEPENDENT_NARROW_REPAIR_REVIEW_PASS_KERNEL_PENDING",
+  "reviewer": "/root",
+  "repository": "tharunekam/open-math-agents",
+  "actual_failed_run": 46369328699,
+  "bindings": {
+    "append": {
+      "path": "fleet_w01_w05/h2-choice-lift-continuation/MatchingChoiceLift.append.lean",
+      "bytes": 13461,
+      "sha256": "a52b0b8ebf4e85e625b1fa0bba8bbecfabc42214a157fe28c9fd22011a930503"
+    },
+    "source": {
+      "path": "fleet_w01_w05/h2-choice-lift-continuation/MatchingChoiceLift.lean",
+      "bytes": 21139,
+      "sha256": "3176211c2dbcdf1d9415df403e3f3df4b62311b2251cc8df7e37120bd1d4dc59"
+    },
+    "guard": {
+      "path": "fleet_w01_w05/h2-choice-lift-continuation/MatchingChoiceLift.guard.lean",
+      "bytes": 8074,
+      "sha256": "5c039820f94f82be1978b7cd59e6f9c96ba139bd23efe4adc35ba694c40405c2"
+    },
+    "declarations": {
+      "path": "fleet_w01_w05/h2-choice-lift-continuation/declarations.json",
+      "bytes": 1302,
+      "sha256": "fa79a80d6d12b3abc89799bf77ec0a483e1843cfaf54d7e409ebc17f9922b220"
+    },
+    "repair_record": {
+      "path": "fleet_w01_w05/h2-choice-lift-continuation/REPAIR_FROM_46369328699.json",
+      "bytes": 2040,
+      "sha256": "22f06d848bff29ddc81248e0a65e62cac80065d9ce75d4249fc07042c1bf383e"
+    },
+    "repair_diff": {
+      "path": "fleet_w01_w05/h2-choice-lift-continuation/REPAIR_FROM_46369328699.diff",
+      "bytes": 452,
+      "sha256": "07615c64c3ec71eed34d0d10065bbe560fa298006e0a49d2df264925c60d4ec0"
+    },
+    "actual_log": {
+      "path": "continuation/ci/46369328699/history-loads-choice-lift/compile.log",
+      "bytes": 4985,
+      "sha256": "7a16480da039f1e25ae21ee148d706dfbf31f8180be007d98fa45b6d9606df42"
+    }
+  },
+  "checks": {
+    "exactly_one_scoped_option_line_added": true,
+    "option": "set_option maxHeartbeats 800000 in",
+    "scope": "FleetMatchingLift.h2_lift_pool_operations only",
+    "all_statement_and_proof_bytes_unchanged": true,
+    "guards_and_declaration_map_unchanged": true,
+    "dependency_prefix_unchanged": true,
+    "no_unlimited_resource_setting": true,
+    "external_wall_timeout_threads_pins_workflow_unchanged": true
+  },
+  "rationale": "The actual complete log has one source declaration whnf timeout at the default 200000 heartbeats and the corresponding downstream missing constant guard diagnostic. A finite 800000 allowance for only that command gives the same proof a larger elaboration budget. The independent original mathematical review remains applicable because every statement and proof byte is unchanged. Other clean subsidiary reports in the failed module still do not receive credit.",
+  "limits": "Only a new full accepted compiler run and clean paired reports can accept the repaired module. No eventual success or full H2 closure is inferred.",
+  "compiler_invocations": 0,
+  "tests_run": 0,
+  "root_modified_author_bytes": false
+}

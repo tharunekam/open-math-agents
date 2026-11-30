@@ -1,0 +1,10 @@
+--- before-run-46369328699/MatchingChoiceLift.append.lean
++++ MatchingChoiceLift.append.lean
+@@ -237,6 +237,7 @@
+       exact if_neg (hnotimage x)
+     exact hleft.trans hright.symm
+ 
++set_option maxHeartbeats 800000 in
+ /-- Direct original-H2-domain adapter. The input is only a pool of legal local
+ matchings; no schedule, completed embedding, or averaged count is assumed.
+ Its exact image pool has the same size and every real test sum, while each

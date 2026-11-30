@@ -1,0 +1,84 @@
+{
+  "id": "concrete-accounting",
+  "status": "independent_source_reviews_pass_kernel_uncompiled",
+  "source_declarations": 4,
+  "expected_axiom_reports": 8,
+  "components": [
+    {
+      "id": "concrete-accounting",
+      "source_included_separately": true,
+      "source": {
+        "bytes": 83671,
+        "sha256": "ae7bfc45247e097c480ac73293e7e05c93282a929805ef0f0163f3ee26ebfeaf",
+        "git_blob": "c99527ba7f8531b142c57ba01654c4d9cc50af06"
+      },
+      "original_guard": {
+        "bytes": 7996,
+        "sha256": "f67c177c73c8297f8cef88945f2b4652db15586f660bb464bf0fd4e6ac63e099",
+        "git_blob": "64eba484aced8e496936eac09999b10c1199c3f1"
+      },
+      "declarations": [
+        {
+          "name": "FleetH2Construction.initial_accounting",
+          "guard_name": "FleetH2ConstructionGuard.initial_accounting_guard"
+        },
+        {
+          "name": "FleetH2Construction.load_accounting_step",
+          "guard_name": "FleetH2ConstructionGuard.load_accounting_step_guard"
+        },
+        {
+          "name": "FleetH2Construction.credit_accounting_step",
+          "guard_name": "FleetH2ConstructionGuard.credit_accounting_step_guard"
+        },
+        {
+          "name": "FleetH2Construction.credit_allowance_bounds",
+          "guard_name": "FleetH2ConstructionGuard.credit_allowance_bounds_guard"
+        }
+      ],
+      "source_review": {
+        "md": {
+          "bytes": 3490,
+          "sha256": "5fda5b709bce481d696392907fd2877f03a50c454a392fb539c5d6219ea6c2e6",
+          "git_blob": "2b84713757d806d660180036c8b60fe8ee96fee9"
+        },
+        "json": {
+          "bytes": 8807,
+          "sha256": "a1df9daf9f47cc6af3d6f8adb0ce1f752dd18eb0e041ed0805e6d5fdcd91a87e",
+          "git_blob": "51e6565b129b8ec44a95b9b73eac4abd21c336bf"
+        }
+      }
+    }
+  ],
+  "additional_dependencies": [],
+  "dependency_selection_note": null,
+  "source_segments": [
+    {
+      "bytes": 83671,
+      "sha256": "ae7bfc45247e097c480ac73293e7e05c93282a929805ef0f0163f3ee26ebfeaf",
+      "git_blob": "c99527ba7f8531b142c57ba01654c4d9cc50af06"
+    }
+  ],
+  "source": {
+    "bytes": 83671,
+    "sha256": "ae7bfc45247e097c480ac73293e7e05c93282a929805ef0f0163f3ee26ebfeaf",
+    "git_blob": "c99527ba7f8531b142c57ba01654c4d9cc50af06"
+  },
+  "guard": {
+    "bytes": 7996,
+    "sha256": "f67c177c73c8297f8cef88945f2b4652db15586f660bb464bf0fd4e6ac63e099",
+    "git_blob": "64eba484aced8e496936eac09999b10c1199c3f1"
+  },
+  "assembled": {
+    "bytes": 92217,
+    "sha256": "4495dd97d679412f2c1d9c7afe91001e31e3eb9a5df6c50b9d5bd8608cbccc66",
+    "git_blob": "5f5a52e2adabb94aed50cc8a43beea4772c62650"
+  },
+  "audit_suffix": {
+    "bytes": 546,
+    "sha256": "caefed6e46256f45329295724976c83310bcdd363f02854aa34ae51bc3ee8d3b",
+    "git_blob": "b7479e5ee18f951f8c304133e16153d83193c141"
+  },
+  "transformation": "Preserve the single reviewed source byte for byte; remove only standalone guard axiom-print lines.",
+  "compiler_invocations_by_assembly": 0,
+  "adapter_policy": "pass"
+}

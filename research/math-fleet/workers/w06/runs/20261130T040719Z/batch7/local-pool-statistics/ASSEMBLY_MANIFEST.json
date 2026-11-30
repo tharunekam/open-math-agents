@@ -1,0 +1,218 @@
+{
+  "id": "local-pool-statistics",
+  "status": "independent_source_reviews_pass_kernel_uncompiled",
+  "source_declarations": 10,
+  "expected_axiom_reports": 20,
+  "components": [
+    {
+      "id": "residual-pool",
+      "source_included_separately": false,
+      "source": {
+        "bytes": 73000,
+        "sha256": "bac57b0570e03caf95cb8030c6812509f167ac6b7381430709bb27ebec231137",
+        "git_blob": "11fc82619b210f41eb5c88d3547b22166e2a9999"
+      },
+      "original_guard": {
+        "bytes": 2290,
+        "sha256": "7674f70835d925dc06cdb156529d716d866a67da56378740e43e905dc9b0ab90",
+        "git_blob": "c4dd1893bdb6077c2af74d18357c9d41a1b3b899"
+      },
+      "declarations": [
+        {
+          "name": "FleetResidualPool.exists_matching_pool_of_labelled_residual_bounds",
+          "guard_name": "FleetResidualPoolGuard.exists_matching_pool_of_labelled_residual_bounds_guard"
+        }
+      ],
+      "source_review": {
+        "md": {
+          "bytes": 1699,
+          "sha256": "a87da76f6df6b1005b1e3e605142757acd76430410fb2856fecbed25489bd953",
+          "git_blob": "710574722a96ce9c535260e7bd606e86dc5e31ac"
+        },
+        "json": {
+          "bytes": 2918,
+          "sha256": "e8839b029a8e13b5088ed64d06d0e4b9cf8e7675a50dd3565ff928afc0097e89",
+          "git_blob": "82823c4817b5fdd86a05a0fb717cc5ce40ef109d"
+        }
+      }
+    },
+    {
+      "id": "allowed-incidence",
+      "source_included_separately": false,
+      "source": {
+        "bytes": 18170,
+        "sha256": "6a91d3368dc35c771ea39fc58ef97857f3ff7d38c0d11e85905a2eb57dd42c5b",
+        "git_blob": "71955c9eb9c50919b88a6930f0948c8443c37d10"
+      },
+      "original_guard": {
+        "bytes": 4093,
+        "sha256": "c37747fb91689c9333ecb3f204099480195ec00fe318696dd1b5755365393486",
+        "git_blob": "6d745c56d953bdd0154f7773ee11d4f0b4fbedc5"
+      },
+      "declarations": [
+        {
+          "name": "FleetAllowedIncidence.row_card_eq_intersection",
+          "guard_name": "FleetAllowedIncidenceGuard.row_card_eq_intersection_guard"
+        },
+        {
+          "name": "FleetAllowedIncidence.codegree_card_eq_intersection",
+          "guard_name": "FleetAllowedIncidenceGuard.codegree_card_eq_intersection_guard"
+        },
+        {
+          "name": "FleetAllowedIncidence.column_card_eq_sum_label_fibers",
+          "guard_name": "FleetAllowedIncidenceGuard.column_card_eq_sum_label_fibers_guard"
+        },
+        {
+          "name": "FleetAllowedIncidence.lost_row_card_eq_intersection",
+          "guard_name": "FleetAllowedIncidenceGuard.lost_row_card_eq_intersection_guard"
+        },
+        {
+          "name": "FleetAllowedIncidence.lost_column_card_eq_sum_label_fibers",
+          "guard_name": "FleetAllowedIncidenceGuard.lost_column_card_eq_sum_label_fibers_guard"
+        },
+        {
+          "name": "FleetAllowedIncidence.h2_host_fiber_counts_and_positive",
+          "guard_name": "FleetAllowedIncidenceGuard.h2_host_fiber_counts_and_positive_guard"
+        }
+      ],
+      "source_review": {
+        "md": {
+          "bytes": 2556,
+          "sha256": "f10081a83a5876deb19b13f1f0080fff1df6e9a037fdf68e02f6ca10d92b1be6",
+          "git_blob": "ffe9332be0268aa8abc4c5e6395c9597a2e5995a"
+        },
+        "json": {
+          "bytes": 3810,
+          "sha256": "cdc4d8c619dc06598f44ff2d4344cf3358a4896d0e9eb98c2ff13094ddc7bdb1",
+          "git_blob": "5f899d679f3e44a1518ba85b514944674991bf49"
+        }
+      }
+    },
+    {
+      "id": "local-host-pool",
+      "source_included_separately": true,
+      "source": {
+        "bytes": 103948,
+        "sha256": "1be55423e3a72fb81248eb215cdce771897871c78ac2d537876273832d819be3",
+        "git_blob": "b9ac6b53d8502be201702c7515d2f64bafaf5686"
+      },
+      "original_guard": {
+        "bytes": 2470,
+        "sha256": "41294d4b16d0af82832249303bc1b2c6fe28fabf6df74b10abc647a7204b8df3",
+        "git_blob": "78395b7c88ff62e1dae5786aa6144d190a8c66f0"
+      },
+      "declarations": [
+        {
+          "name": "FleetH2LocalPool.local_host_pool",
+          "guard_name": "FleetH2LocalPoolGuard.local_host_pool_guard"
+        }
+      ],
+      "source_review": {
+        "md": {
+          "bytes": 3588,
+          "sha256": "967cb07be0ecae2f59921f5a9be5dd0ea324b7b20c8a9c44b5cd8124553f517a",
+          "git_blob": "5ac2f910ef24cb145b4f77242fab3ea56f77703e"
+        },
+        "json": {
+          "bytes": 4524,
+          "sha256": "56da2ae00201f31224def4ce2eddbea0859e34a3b4a7ae1fb83a5d3266732181",
+          "git_blob": "d9f5ac6ff169f9ddc72574e3c010b3904f96f990"
+        }
+      }
+    },
+    {
+      "id": "local-statistics",
+      "source_included_separately": true,
+      "source": {
+        "bytes": 13544,
+        "sha256": "3b3aef438b56713112daf5637768651b3bca9111de2910ed8640c72788deb108",
+        "git_blob": "5076744b0379b6c50a30b1ed1ff6d16e5542e001"
+      },
+      "original_guard": {
+        "bytes": 3924,
+        "sha256": "a5a693eafa66c3b90431e80624e371aeedf15fe351842d3b7e278a2bf68e985d",
+        "git_blob": "fd78ded73130bd60e52b247a2bf7ac11f83b03ad"
+      },
+      "declarations": [
+        {
+          "name": "FleetH2LocalStatistics.row_pool_statistics",
+          "guard_name": "FleetH2LocalStatisticsGuard.row_pool_statistics_guard"
+        },
+        {
+          "name": "FleetH2LocalStatistics.column_pool_statistics",
+          "guard_name": "FleetH2LocalStatisticsGuard.column_pool_statistics_guard"
+        }
+      ],
+      "source_review": {
+        "md": {
+          "bytes": 1245,
+          "sha256": "95344fbfe53c37694da689d2d9ea470cfa7d590a9172b4ee57378cfd19195fb5",
+          "git_blob": "2c94bba4355ee42924b0335ec15bf9c2650c3789"
+        },
+        "json": {
+          "bytes": 2757,
+          "sha256": "7290b74297d1748df19a0dc699d559227f22ca1d97b188b3864d32dc20b49b52",
+          "git_blob": "e323af4baf4493821b4f4546ba4a30a5363aa6e9"
+        }
+      }
+    }
+  ],
+  "additional_dependencies": [
+    {
+      "role": "accepted_dependency_not_selected_for_new_credit",
+      "accepted_run_id": 46363804420,
+      "source_reference": {
+        "commit": "8eac5df8dadc0925a8fa86e806ad13ffb1b59bab",
+        "path": "research/math-fleet/workers/w06/runs/20261130T040719Z/batch4/matching-damage/verifier-input/source.lean",
+        "git_blob": "01c74916a825c351c9a2f0be5fca2be5f881b60e",
+        "sha256": "383c3ba9bc6ac47f30b6632c3a626b059a6d63fe5e09d8dc9838b82690cf2d47"
+      },
+      "identity": {
+        "bytes": 11615,
+        "sha256": "383c3ba9bc6ac47f30b6632c3a626b059a6d63fe5e09d8dc9838b82690cf2d47",
+        "git_blob": "01c74916a825c351c9a2f0be5fca2be5f881b60e"
+      }
+    }
+  ],
+  "dependency_selection_note": "Exact repaired local-host bundle, accepted matching-damage source, and reviewed statistics append. The token and parameter dependencies occur once in the local-host bundle. Unused standalone statistics dependencies are omitted explicitly.",
+  "source_segments": [
+    {
+      "bytes": 103948,
+      "sha256": "1be55423e3a72fb81248eb215cdce771897871c78ac2d537876273832d819be3",
+      "git_blob": "b9ac6b53d8502be201702c7515d2f64bafaf5686"
+    },
+    {
+      "bytes": 11615,
+      "sha256": "383c3ba9bc6ac47f30b6632c3a626b059a6d63fe5e09d8dc9838b82690cf2d47",
+      "git_blob": "01c74916a825c351c9a2f0be5fca2be5f881b60e"
+    },
+    {
+      "bytes": 13544,
+      "sha256": "3b3aef438b56713112daf5637768651b3bca9111de2910ed8640c72788deb108",
+      "git_blob": "5076744b0379b6c50a30b1ed1ff6d16e5542e001"
+    }
+  ],
+  "source": {
+    "bytes": 129097,
+    "sha256": "e55e47c3baebb086475536b1d0da01c1ae599b8dda3090cdc64958df17793223",
+    "git_blob": "278ceaa743c2e3d459cba8f979601775ad3b7f62"
+  },
+  "guard": {
+    "bytes": 11375,
+    "sha256": "d0f786a923999bc8f78b32ef7048e1194aa33d397bebac7bdc2bed9595e6ea7a",
+    "git_blob": "aa195865da21f0ba9e8771d980343a9aa3278615"
+  },
+  "assembled": {
+    "bytes": 142024,
+    "sha256": "9b55c550572d505c64e91ad9966c2880277186e959c73178845b8f9b01e78a1b",
+    "git_blob": "6924969d252aa0068edea706de460e7c031d2688"
+  },
+  "audit_suffix": {
+    "bytes": 1548,
+    "sha256": "552f6c19137e8f84c7ad0521f7ad91b7349fc40f26ec25889048c84140be1462",
+    "git_blob": "8b06057f0a559a76a20eb3ac0551836ba0797938"
+  },
+  "transformation": "Retain a single import Mathlib header; concatenate component sources after removing only their import lines; concatenate literal guards after removing only standalone axiom-print lines.",
+  "compiler_invocations_by_assembly": 0,
+  "adapter_policy": "pass"
+}

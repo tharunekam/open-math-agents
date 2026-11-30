@@ -1,0 +1,60 @@
+{
+  "reviewer": "/root/fleet_control",
+  "author": "/root/fleet_w01_w05",
+  "repository": "tharunekam/open-math-agents",
+  "verdict": "PASS_NARROW_SOURCE_REPAIR_REVIEW",
+  "kernel_status": "RERUN_PENDING",
+  "actual_failed_run": 46363804420,
+  "actual_failed_helper": "residual-pool",
+  "actual_diagnostic_lines": [
+    1406,
+    1406
+  ],
+  "actual_log_sha256": "cfd7e648464c6f8fe484bfff22efd40aa9317340cc926d967d2db151f3912573",
+  "previous_source_sha256": "a321a39dc59c6616b6c1bf449f05d8f546f27b7c8ba4febb9da2572e8f849710",
+  "source": {
+    "path": "fleet_w01_w05/h2-residual-pool-continuation/ResidualLabelledMatchingPool.lean",
+    "bytes": 73000,
+    "sha256": "bac57b0570e03caf95cb8030c6812509f167ac6b7381430709bb27ebec231137"
+  },
+  "guard": {
+    "path": "fleet_w01_w05/h2-residual-pool-continuation/ResidualLabelledMatchingPool.guard.lean",
+    "bytes": 2290,
+    "sha256": "7674f70835d925dc06cdb156529d716d866a67da56378740e43e905dc9b0ab90"
+  },
+  "declarations": {
+    "path": "fleet_w01_w05/h2-residual-pool-continuation/declarations.json",
+    "bytes": 192,
+    "sha256": "8e58614b03bc0fcfb0ada118658c6891fd928d60e38eb3ceb62e296e6ffbcad0"
+  },
+  "repair_diff": {
+    "path": "fleet_w01_w05/h2-residual-pool-continuation/REPAIR_FROM_46363804420.diff",
+    "bytes": 551,
+    "sha256": "7512ce71620f8e87c03f1d5a2ddc650a7b662a737fbc5b110d6c7ca1c89e4911"
+  },
+  "edits": [
+    "Add exactly one pair of parentheses around the sum of two indicator terms in the private filter-loss decomposition, keeping both occurrences of x within the finite-sum binder."
+  ],
+  "reasoning": "The actual compiler reported the two out-of-scope x occurrences at line 1406. The added parentheses give the intended sum of the two per-element indicators, so sum_congr and subsequent sum_add_distrib apply to the intended equality. The private calculation has the same mathematical content; all public statements, guards, declaration names, and dependency bytes are unchanged.",
+  "public_statement_headers_byte_identical": true,
+  "raw_guard_bytes_unchanged": true,
+  "declaration_map_unchanged": true,
+  "mathematical_hypothesis_weakening": false,
+  "adapter_policy": "PASS",
+  "assembled_sha256": "69245d092489799fdbb291ed8f2c286bbe5b66e2830095a638f9237eef81bc40",
+  "normalized_guard_sha256": "9131fae863df5354a79a0078039d504ee277162081d67a501d5d4390f04129f3",
+  "expected_axiom_reports": 2,
+  "definite_remaining_source_defects": [],
+  "compiler_invocations": 0,
+  "tests_rerun": 0,
+  "remote_mutations": 0,
+  "author_files_modified": false,
+  "append": {
+    "path": "fleet_w01_w05/h2-residual-pool-continuation/ResidualLabelledMatchingPool.append.lean",
+    "bytes": 11727,
+    "sha256": "8b3f7330b96e039d31c17371da15be0211c3c7d65fef3ee91302923451bfd30a"
+  },
+  "exact_added_bytes": 2,
+  "all_dependency_bytes_unchanged": true,
+  "report_markdown_sha256": "a87da76f6df6b1005b1e3e605142757acd76430410fb2856fecbed25489bd953"
+}

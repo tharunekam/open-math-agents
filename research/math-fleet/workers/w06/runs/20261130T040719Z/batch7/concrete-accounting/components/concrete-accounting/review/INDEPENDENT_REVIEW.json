@@ -1,0 +1,148 @@
+{
+  "repository": "tharunekam/open-math-agents",
+  "reviewer": "/root/fleet_control",
+  "author": "/root/fleet_w06_w10",
+  "verdict": "PASS_ordinary_math_guard_semantics_and_source_binding",
+  "kernel_status": "UNCOMPILED",
+  "compiler_invocations": 0,
+  "author_files_modified": false,
+  "bindings": {
+    "H2ConcreteAccounting.append.lean": {
+      "bytes": 12317,
+      "sha256": "d97afabfdc71093e4f0d2e9ce3ce14c9545d00480923fda0b847b4862799a79a",
+      "git_blob": "5d7dd46993ef2057001eec55adcca43f80462d6b"
+    },
+    "H2ConcreteAccounting.lean": {
+      "bytes": 83671,
+      "sha256": "ae7bfc45247e097c480ac73293e7e05c93282a929805ef0f0163f3ee26ebfeaf",
+      "git_blob": "c99527ba7f8531b142c57ba01654c4d9cc50af06"
+    },
+    "H2ConcreteAccounting.guard.lean": {
+      "bytes": 7996,
+      "sha256": "f67c177c73c8297f8cef88945f2b4652db15586f660bb464bf0fd4e6ac63e099",
+      "git_blob": "64eba484aced8e496936eac09999b10c1199c3f1"
+    },
+    "declarations.json": {
+      "bytes": 557,
+      "sha256": "22b010e5cfb0bbac0bdcfbf9eb270130c488e6503ed5382090e8ea4c86c381dc",
+      "git_blob": "d7f1e559682c985768371e9485fb964b0e8b8392"
+    },
+    "SOURCE_FREEZE.json": {
+      "bytes": 6381,
+      "sha256": "b060086144960672fd1d424854709098bd70d2e7a5049e416cf7938f892c6dd6",
+      "git_blob": "5b5201b66172957f4ae3f999c1c832c48a6bee9c"
+    }
+  },
+  "assembled": {
+    "bytes": 92217,
+    "sha256": "4495dd97d679412f2c1d9c7afe91001e31e3eb9a5df6c50b9d5bd8608cbccc66",
+    "git_blob": "5f5a52e2adabb94aed50cc8a43beea4772c62650"
+  },
+  "audit_suffix": {
+    "bytes": 546,
+    "sha256": "caefed6e46256f45329295724976c83310bcdd363f02854aa34ae51bc3ee8d3b",
+    "git_blob": "b7479e5ee18f951f8c304133e16153d83193c141"
+  },
+  "source_declarations": 4,
+  "expected_paired_axiom_reports": 8,
+  "definitions_reviewed": [
+    "usedAt",
+    "chosenAt",
+    "load",
+    "allowance",
+    "credit",
+    "increment"
+  ],
+  "type_alias": "Test n is exactly (Fin n × Set.Icc 2 n) ⊕ (Fin n × Fin n)",
+  "statement_checks": {
+    "initial_accounting": "PASS: the empty optional history gives every frozen used set empty; every row/column load and stage-zero credit is zero. Each exponential is exp(0)=1, including W=0, so potential is exactly the actual test cardinality.",
+    "load_accounting_step": "PASS: ValidHistory domain gives assigned iff host.val<t. Hence all current-host tokens are unassigned. Freshness makes old and chosen same-label destination sets disjoint; the reviewed concrete row/column identities give exact updates with chronology u<v and destination y in D(v) retained.",
+    "credit_accounting_step": "PASS: the exact finite prefix adds the unique Fin n element with value t under t<n; no future-host credit enters the recurrence.",
+    "credit_allowance_bounds": "PASS: Nat weights are nonnegative. Explicit transports identify concrete allowances/prefixes with the reviewed generic bundles. Row bound8p²n/μ² is enlarged to25p²n/μ²; the column bound already has25. All stages, including stages beyond n, are covered."
+  },
+  "guard_semantics": {
+    "mode": "Manually compared explicit let-bound formulas and expanded propositions against the exact concrete definitions; this is not a claim of literal byte-identical source and guard heads.",
+    "initial": "U, L, a and C are literal values, not arbitrary parameters. The test sum and exponential potential are fully expanded, with the empty history typed explicitly.",
+    "load_step": "All four ValidHistory conjuncts, assignment, U, Ch, L and increment are expanded with identical quantifiers and masks.",
+    "credit_step_and_bounds": "Both guards expand a and C with the same chronology, destination and allowed-set eligibility conditions and the same constants."
+  },
+  "api_and_instance_review": [
+    "Generic-to-Fin row intersection cards use Finset.ext and mem_inter.",
+    "Column sum transports split actual membership conditions explicitly; no generic versus concrete intersection is silently identified.",
+    "All load/guard formula comparisons use concrete Fin types; assignment is transported by pointwise equality before rewriting.",
+    "The finite-prefix conjunction projections .1 and .2.2.1 match the reviewed bundle statements.",
+    "No definite new elaboration defect found by inspection; simp, convert, congrArg and nlinarith success still requires actual Lean."
+  ],
+  "edge_cases": [
+    "Initial accounting permits empty Token and n=0; it needs no finite Token instance and no positive W premise.",
+    "Step theorems require t<n explicitly, so the current host exists.",
+    "The allowance bound requires μ,p,n positive, μ≤1 and p≤1/4 exactly where the generic bounds do.",
+    "No local-choice injection is needed for these set accounting identities; token-count transport and matching legality remain separate interfaces."
+  ],
+  "dependencies": [
+    {
+      "path": "fleet_w06_w10/continuation/concrete_history_schedule/ConcreteHistorySchedule.lean",
+      "sha256": "34d33e726ff94b9d4ecade789255471c174d5f7852d0456c0d91f2251033f4ae",
+      "bytes": 33630,
+      "normalized_sha256": "34d33e726ff94b9d4ecade789255471c174d5f7852d0456c0d91f2251033f4ae",
+      "transformation": "identity",
+      "evidence_at_freeze": "All four source declarations clean in actual run 46365944251; final guard repair awaits a later complete helper acceptance."
+    },
+    {
+      "path": "fleet_w06_w10/continuation/h2_budget/H2LoadBudget.lean",
+      "sha256": "03a3d8991235fbdc9d9839d2aedc7be8c2cb43f14b3614c9c38a2b1f42d840cd",
+      "bytes": 3673,
+      "normalized_sha256": "eb3bd355982c07bf0c5678c5d667b105fda965547aa181627868bd5f144a12b6",
+      "transformation": "Remove exactly the leading duplicate import Mathlib line.",
+      "evidence_at_freeze": "Four declarations kernel checked in actual run 46357744652."
+    },
+    {
+      "path": "continuation/h2-test-budget/H2TestBudget.append.lean",
+      "sha256": "f25970e10aa249a1505262def602dc121edb8d51243ab6adcb06b5c9580f47fc",
+      "bytes": 4841,
+      "normalized_sha256": "f25970e10aa249a1505262def602dc121edb8d51243ab6adcb06b5c9580f47fc",
+      "transformation": "identity",
+      "evidence_at_freeze": "Actual run 46365944251 arithmetic repair independently reviewed; repaired source remains pending compiler acceptance."
+    },
+    {
+      "path": "fleet_w06_w10/continuation/frozen_tests/FrozenTestHistory.append.lean",
+      "sha256": "c4e35cf91c44e4788ce5c056f97998414c4b43833a5cdba25c31a571d915a3bf",
+      "bytes": 5899,
+      "normalized_sha256": "c4e35cf91c44e4788ce5c056f97998414c4b43833a5cdba25c31a571d915a3bf",
+      "transformation": "identity",
+      "evidence_at_freeze": "Four declarations and all literal guards kernel checked in actual run 46365944251."
+    },
+    {
+      "path": "continuation/h2-history-loads/H2HistoryLoads.append.lean",
+      "sha256": "aacfe429c76a6ee600314bd6bac63bc1269ac7270ca04fe442cfab59743ae322",
+      "bytes": 7167,
+      "normalized_sha256": "aacfe429c76a6ee600314bd6bac63bc1269ac7270ca04fe442cfab59743ae322",
+      "transformation": "identity",
+      "evidence_at_freeze": "Four concrete history-load proof attempts; independent review/actual compilation tracked by root."
+    },
+    {
+      "path": "fleet_w01_w05/h2-credit-continuation/H2CreditTotals.lean",
+      "sha256": "3cc9fcf728a7b0ea38aba336a9cea9416eb632aa05e80d7cb0b53d84e79c0d3a",
+      "bytes": 7848,
+      "normalized_sha256": "c9048b9260a3684ab2e350f65351be1fe05bea74ad5fdd2ad202d1c81d6f55f5",
+      "transformation": "Remove exactly the leading duplicate import Mathlib line.",
+      "evidence_at_freeze": "Two credit-total declarations kernel checked in actual run 46360777107."
+    },
+    {
+      "path": "fleet_w06_w10/continuation/credit_prefixes/FrozenCreditPrefixes.append.lean",
+      "sha256": "27eaa0fac86ff8c14128f910927b9c13ae1a96e8d2635e51a40b20373ab6d2cd",
+      "bytes": 8312,
+      "normalized_sha256": "27eaa0fac86ff8c14128f910927b9c13ae1a96e8d2635e51a40b20373ab6d2cd",
+      "transformation": "identity",
+      "evidence_at_freeze": "Five complete attempts independently reviewed PASS by root; compilation pending."
+    }
+  ],
+  "assembly": "Exact seven dependency segments in freeze order, two duplicate leading imports removed exactly, two newline bytes between segments, then exact new append. No other proof bytes changed.",
+  "remaining_boundaries": [
+    "Nonempty legal pool construction, bounded and mean increments, adaptive scheduling and final H2 reconstruction are not conclusions of this packet.",
+    "Several dependencies remain source-reviewed rather than accepted as complete hosted modules; their status is preserved in dependency evidence.",
+    "Actual hosted Lean elaboration and all eight clean paired reports remain necessary."
+  ],
+  "required_source_changes": [],
+  "full_H2_closure_claim": false
+}

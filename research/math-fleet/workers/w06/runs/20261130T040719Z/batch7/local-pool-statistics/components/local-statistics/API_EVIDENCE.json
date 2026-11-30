@@ -1,0 +1,38 @@
+[
+  {
+    "repository": "tharunekam/open-math-agents",
+    "commit": "04ed0fa875d29820eba49c1a95f8ff835764b2af",
+    "path": "proofs/mo-383368.lean",
+    "git_blob": "466aeedfe2a14769e1e52ceb2ecceee7cc06d63b",
+    "snippets": [
+      {
+        "line": 70,
+        "excerpt": "    outDegree G (Equiv.refl _) v = forwardCount v := by\n  unfold outDegree forwardCount\n  apply congrArg Finset.card\n  apply Finset.filter_congr_decidable\n\nset_option maxRecDepth 100000 in\nset_option maxHeartbeats 8000000 in"
+      },
+      {
+        "line": 155,
+        "excerpt": "  have hIn : inDegree G rank (c i) =\n      (Finset.univ.filter (fun w => G.Adj (c i) w ∧ rank w < rank (c i))).card := by\n    unfold inDegree\n    exact congrArg Finset.card (Finset.filter_congr_decidable _ _ _)\n  have hOut : outDegree G rank (c i) =\n      (Finset.univ.filter (fun w => G.Adj (c i) w ∧ rank (c i) < rank w)).card := by\n    unfold outDegree"
+      },
+      {
+        "line": 159,
+        "excerpt": "  have hOut : outDegree G rank (c i) =\n      (Finset.univ.filter (fun w => G.Adj (c i) w ∧ rank (c i) < rank w)).card := by\n    unfold outDegree\n    exact congrArg Finset.card (Finset.filter_congr_decidable _ _ _)\n  have ha : a ≤ inDegree G rank (c i) := by\n    rw [hIn]\n    unfold a"
+      }
+    ]
+  },
+  {
+    "repository": "tharunekam/open-math-agents",
+    "commit": "04ed0fa875d29820eba49c1a95f8ff835764b2af",
+    "path": "proofs/oeis-a008927.lean",
+    "git_blob": "7d68665882bb8fd680863c5a2022607b760c8bdc",
+    "snippets": [
+      {
+        "line": 1350,
+        "excerpt": "      have hs : (R : ℝ) ≤ -coinScore w := by rw [coinScore_eq_count]; linarith\n      exact hs.trans (neg_le_abs _)\n    _ ≤ _ := by\n      simpa only [prob, Finset.filter_congr_decidable] using coin_tail_bound N hp\n\nlemma upper_count_concentration {N R : ℕ} (hR : 0 < R) :\n    prob N (fun w => N/2+2*R+1 < coinCount w) ≤"
+      },
+      {
+        "line": 1365,
+        "excerpt": "      have hs : (R : ℝ) ≤ coinScore w := by rw [coinScore_eq_count]; linarith\n      exact hs.trans (le_abs_self _)\n    _ ≤ _ := by\n      simpa only [prob, Finset.filter_congr_decidable] using coin_tail_bound N hp\n\nend OEISA008927Proof\n"
+      }
+    ]
+  }
+]

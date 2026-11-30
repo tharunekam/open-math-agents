@@ -1,0 +1,58 @@
+{
+  "assembly": "Ordered exact components joined by two newline bytes; only the listed duplicate import removals and Test-definition extraction.",
+  "dependencies": [
+    {
+      "path": "session-local/fleet_w01_w05/h2-local-host-pool-continuation/H2LocalHostPool.lean",
+      "sha256": "1be55423e3a72fb81248eb215cdce771897871c78ac2d537876273832d819be3",
+      "bytes": 103948,
+      "transformation": "none"
+    },
+    {
+      "path": "session-local/continuation/h2-history/HostHistory.lean",
+      "sha256": "1d2d8b8bd4a46bba0700479a36005a1439f2e8a9f63b50debf3e1170ab588817",
+      "bytes": 7676,
+      "transformation": "Remove only one leading import Mathlib line"
+    },
+    {
+      "path": "session-local/fleet_w01_w05/h2-choice-lift-continuation/MatchingChoiceLift.append.lean",
+      "sha256": "a52b0b8ebf4e85e625b1fa0bba8bbecfabc42214a157fe28c9fd22011a930503",
+      "bytes": 13461,
+      "transformation": "none"
+    },
+    {
+      "path": "session-local/fleet_w06_w10/continuation/matching_damage/MatchingPoolDamage.lean",
+      "sha256": "383c3ba9bc6ac47f30b6632c3a626b059a6d63fe5e09d8dc9838b82690cf2d47",
+      "bytes": 11615,
+      "transformation": "Remove only one leading import Mathlib line"
+    },
+    {
+      "path": "session-local/fleet_control/continuation/h2_local_statistics/H2LocalPoolStatistics.append.lean",
+      "sha256": "3b3aef438b56713112daf5637768651b3bca9111de2910ed8640c72788deb108",
+      "bytes": 13544,
+      "transformation": "none"
+    },
+    {
+      "path": "session-local/continuation/h2-test-budget/H2TestBudget.append.lean",
+      "sha256": "f25970e10aa249a1505262def602dc121edb8d51243ab6adcb06b5c9580f47fc",
+      "bytes": 4841,
+      "transformation": "Extract only the exact Test abbreviation, adding namespace boundaries; no theorem copied.",
+      "extracted_fragment": {
+        "path": "session-local/fleet_w01_w05/h2-optional-pool-continuation/TestDefinition.lean",
+        "sha256": "8e4adc6b3b41c56af626acaed77299038c3b3202761d43cd625892055cc3d6c1",
+        "bytes": 121
+      }
+    },
+    {
+      "path": "session-local/fleet_w06_w10/continuation/h2_concrete_accounting/H2ConcreteAccounting.append.lean",
+      "sha256": "d97afabfdc71093e4f0d2e9ce3ce14c9545d00480923fda0b847b4862799a79a",
+      "bytes": 12317,
+      "transformation": "Exact prefix containing Test and the six concrete definitions, before the first private theorem; add only namespace/section closures.",
+      "extracted_fragment": {
+        "path": "session-local/fleet_w01_w05/h2-optional-pool-continuation/AccountingDefinitions.lean",
+        "sha256": "250833fb5ba07aa4df07385424bd46bdab6a1936f3a4333386b6ef5d907f3dc0",
+        "bytes": 2923
+      }
+    }
+  ],
+  "shared_omissions": "Parameters, token, and allowed-incidence proofs already occur in the local-host bundle; do not duplicate them from the statistics flat source."
+}

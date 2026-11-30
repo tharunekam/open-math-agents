@@ -1,0 +1,65 @@
+{
+  "repository": "tharunekam/open-math-agents",
+  "run_id": 46369328699,
+  "workflow_commit": "20a45715acd3e690164007f9d2dcc6831954a3b4",
+  "diagnostic_log": {
+    "path": "continuation/ci/46369328699/local-pool-statistics/compile.log",
+    "bytes": 11801,
+    "sha256": "c31f5fc67503a767e84295987d8a531630510dc7a9d1204859477d634a425998",
+    "git_blob": "8ea43970b4955e25562e3b0718a73580db3f051e"
+  },
+  "actual_failed_intake_source_sha256": "5dc8804443a6d6f71c962598c6f3aa4b2ff5358da117c7c8195ea961ace093ed",
+  "observed_diagnostics": [
+    "assembled.lean:2623:4: simp heartbeat exhaustion at Lean.Meta.acLt; declaration timeout at2583",
+    "assembled.lean:2738:4: simp heartbeat exhaustion at Lean.Meta.acLt; declaration timeout at2685",
+    "Downstream unknown source constants in the two guards; neither failed theorem received acceptance."
+  ],
+  "change": "Replace exactly two hfiber simp-normalization proofs by direct exact applications of actual_label_fiber_card. X, label and w are local let abbreviations of that exact concrete statement.",
+  "public_statement_headers_unchanged": true,
+  "raw_and_intake_guards_unchanged": true,
+  "declaration_map_unchanged": true,
+  "dependency_prefix_unchanged": true,
+  "private_proof_bodies_unchanged": true,
+  "heartbeat_settings_changed": false,
+  "checker_or_workflow_changed": false,
+  "original_append": {
+    "bytes": 13668,
+    "sha256": "96275d50048dd10177ca479a6cff7f873b4c5dce9b2e62e408cdbb7a6f9cc03c",
+    "git_blob": "e90755fbfc7130a6f4a4d3cde29cd02d17604c9c"
+  },
+  "repaired_append": {
+    "bytes": 13544,
+    "sha256": "3b3aef438b56713112daf5637768651b3bca9111de2910ed8640c72788deb108",
+    "git_blob": "5076744b0379b6c50a30b1ed1ff6d16e5542e001"
+  },
+  "repaired_standalone": {
+    "bytes": 48446,
+    "sha256": "4c2290386a82bc85ca1d74d5aecfccf0dfdab25fe796de07e9521952b18242af",
+    "git_blob": "0c75be0ffc75ee08742caa8b65a69e464616ae57"
+  },
+  "raw_guard": {
+    "bytes": 3924,
+    "sha256": "a5a693eafa66c3b90431e80624e371aeedf15fe351842d3b7e278a2bf68e985d",
+    "git_blob": "fd78ded73130bd60e52b247a2bf7ac11f83b03ad"
+  },
+  "intake_guard": {
+    "bytes": 3668,
+    "sha256": "9f013e2d2698bace3f81f52ded8072c945922ab59a1f33813c2a9071f5e24940",
+    "git_blob": "ce0fb629ede9fbfa49f5e09734949076f2110e0f"
+  },
+  "declarations": {
+    "bytes": 291,
+    "sha256": "cfc40eb9f206352b3b6b923adab819dc6563da131ffff5de1deba7e21c380d40",
+    "git_blob": "1570e2f3ccd22e3cb150b07f43caaa4b8cf6926f"
+  },
+  "repaired_assembled": {
+    "bytes": 52402,
+    "sha256": "a1222f246f88c19daf82e1c75320bebe8cb67df9567bf6eb836d3fcd5d5f9740",
+    "git_blob": "0d67f790ec5ac3c19d400c136b099b8b2e068392"
+  },
+  "status": "NARROW_SOURCE_REPAIR_UNCOMPILED_INDEPENDENT_REVIEW_PENDING",
+  "compiler_invocations_for_revision": 0,
+  "tests_run": 0,
+  "remote_mutations": 0,
+  "remaining": "The complete declaration bodies still require actual Lean execution. No success is inferred from replacing the two observed expensive simplifications."
+}

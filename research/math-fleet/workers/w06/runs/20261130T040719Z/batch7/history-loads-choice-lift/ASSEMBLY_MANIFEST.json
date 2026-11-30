@@ -1,0 +1,153 @@
+{
+  "id": "history-loads-choice-lift",
+  "status": "independent_source_reviews_pass_kernel_uncompiled",
+  "source_declarations": 13,
+  "expected_axiom_reports": 26,
+  "components": [
+    {
+      "id": "history-loads",
+      "source_included_separately": true,
+      "source": {
+        "bytes": 20745,
+        "sha256": "63ae723688266c8d6b02478a9fc9cfe74c0dc7f28481ece39f28fbfa1f749927",
+        "git_blob": "7b91feb28248354895b61bbca1297f4f51bc4e11"
+      },
+      "original_guard": {
+        "bytes": 3254,
+        "sha256": "ff0e8c0bc38ad9959c5256785a30349682fcfe8ec752a4e6a5b258da11d195a9",
+        "git_blob": "9941ad1de382e3b540822d3a827b7a55f163c661"
+      },
+      "declarations": [
+        {
+          "name": "FleetH2HistoryLoads.current_history_is_frozen",
+          "guard_name": "FleetH2HistoryLoadsGuard.current_history_is_frozen_guard"
+        },
+        {
+          "name": "FleetH2HistoryLoads.empty_frozen_used",
+          "guard_name": "FleetH2HistoryLoadsGuard.empty_frozen_used_guard"
+        },
+        {
+          "name": "FleetH2HistoryLoads.row_loss_increment",
+          "guard_name": "FleetH2HistoryLoadsGuard.row_loss_increment_guard"
+        },
+        {
+          "name": "FleetH2HistoryLoads.column_loss_increment",
+          "guard_name": "FleetH2HistoryLoadsGuard.column_loss_increment_guard"
+        }
+      ],
+      "source_review": {
+        "md": {
+          "bytes": 3553,
+          "sha256": "9cdccef0ccebe29cfeef71efd12cd3f1057fcbc2db9495866363ede256754f3f",
+          "git_blob": "56f92bdc3aa2399ba62698f9a944e09dd06221dc"
+        },
+        "json": {
+          "bytes": 4738,
+          "sha256": "9165e3a65728c236b67e6ad8e6cdb200109ac5a176c073a7edfd43788945f9a3",
+          "git_blob": "81dce9727a93b8fcc56194e9791bc4982ae22307"
+        }
+      }
+    },
+    {
+      "id": "choice-lift",
+      "source_included_separately": true,
+      "source": {
+        "bytes": 13461,
+        "sha256": "a52b0b8ebf4e85e625b1fa0bba8bbecfabc42214a157fe28c9fd22011a930503",
+        "git_blob": "dbe5ce2f0ac048fc8c2d91e1c5fbd347b75364fa"
+      },
+      "original_guard": {
+        "bytes": 8074,
+        "sha256": "5c039820f94f82be1978b7cd59e6f9c96ba139bd23efe4adc35ba694c40405c2",
+        "git_blob": "33deb231b3cff6f1499612c87c5799335a898173"
+      },
+      "declarations": [
+        {
+          "name": "FleetMatchingLift.liftChoice_eq_some_iff",
+          "guard_name": "FleetMatchingLiftGuard.liftChoice_eq_some_iff_guard"
+        },
+        {
+          "name": "FleetMatchingLift.liftChoice_injective",
+          "guard_name": "FleetMatchingLiftGuard.liftChoice_injective_guard"
+        },
+        {
+          "name": "FleetMatchingLift.liftChoice_structure",
+          "guard_name": "FleetMatchingLiftGuard.liftChoice_structure_guard"
+        },
+        {
+          "name": "FleetMatchingLift.liftChoice_allowed_fresh",
+          "guard_name": "FleetMatchingLiftGuard.liftChoice_allowed_fresh_guard"
+        },
+        {
+          "name": "FleetMatchingLift.lift_pool_card_sum",
+          "guard_name": "FleetMatchingLiftGuard.lift_pool_card_sum_guard"
+        },
+        {
+          "name": "FleetMatchingLift.mem_chosen_destinations_iff",
+          "guard_name": "FleetMatchingLiftGuard.mem_chosen_destinations_iff_guard"
+        },
+        {
+          "name": "FleetMatchingLift.chosen_intersection_card_eq_local_count",
+          "guard_name": "FleetMatchingLiftGuard.chosen_intersection_card_eq_local_count_guard"
+        },
+        {
+          "name": "FleetMatchingLift.weighted_chosen_indicator_eq_local_sum",
+          "guard_name": "FleetMatchingLiftGuard.weighted_chosen_indicator_eq_local_sum_guard"
+        },
+        {
+          "name": "FleetMatchingLift.h2_lift_pool_operations",
+          "guard_name": "FleetMatchingLiftGuard.h2_lift_pool_operations_guard"
+        }
+      ],
+      "source_review": {
+        "md": {
+          "bytes": 1304,
+          "sha256": "ffe400d0cf3be04fe85692c7206e547f893cf300df0e5ad2980db49df2ec14dd",
+          "git_blob": "9b0985354f1f54952eef236d8e94a3cc40f68c11"
+        },
+        "json": {
+          "bytes": 2870,
+          "sha256": "7f817fbaa9a8a05d69fda5e4f9e0e5f4975f781f3bb2bd8aa76a361208e2caa6",
+          "git_blob": "dcc23490397b94f68ff411cde5440600487151d0"
+        }
+      }
+    }
+  ],
+  "additional_dependencies": [],
+  "dependency_selection_note": "Exact history-loads source plus repaired choice-lift append. The unchanged HostHistory body is present once.",
+  "source_segments": [
+    {
+      "bytes": 20745,
+      "sha256": "63ae723688266c8d6b02478a9fc9cfe74c0dc7f28481ece39f28fbfa1f749927",
+      "git_blob": "7b91feb28248354895b61bbca1297f4f51bc4e11"
+    },
+    {
+      "bytes": 13461,
+      "sha256": "a52b0b8ebf4e85e625b1fa0bba8bbecfabc42214a157fe28c9fd22011a930503",
+      "git_blob": "dbe5ce2f0ac048fc8c2d91e1c5fbd347b75364fa"
+    }
+  ],
+  "source": {
+    "bytes": 34209,
+    "sha256": "195bb33c476fdad7dd0bb7110c29c6d61b9a438148c4163727ec1754e7c3fede",
+    "git_blob": "f7df9fa074f4e1c8e8dd7e188de9b94249355b03"
+  },
+  "guard": {
+    "bytes": 10175,
+    "sha256": "72d69bfb815faf8aeb2765b022d7b089a1b4b80b947992b4af6b62e01f42efc7",
+    "git_blob": "59331167a448391a57314cd97384f64971e73e02"
+  },
+  "assembled": {
+    "bytes": 46211,
+    "sha256": "957cb8069b255241bf0ba66d501920433b5e4661ee6c28260a594b5d7fe0c0fa",
+    "git_blob": "736e6998771e58cd5001b342388c9a8f803c2038"
+  },
+  "audit_suffix": {
+    "bytes": 1823,
+    "sha256": "ff7d8c53b62ffc009862b94a77006bc313f1d4fb43ca83d8d571bd6a7dc959dc",
+    "git_blob": "aba8beff23f5240ca3b20ccedd6d109f4c46495b"
+  },
+  "transformation": "Retain a single import Mathlib header; concatenate component sources after removing only their import lines; concatenate literal guards after removing only standalone axiom-print lines.",
+  "compiler_invocations_by_assembly": 0,
+  "adapter_policy": "pass"
+}

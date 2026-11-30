@@ -1,0 +1,103 @@
+{
+  "reviewer": "/root/fleet_w06_w10",
+  "author": "/root/fleet_w01_w05",
+  "verdict": "PASS_SOURCE_MATH_BINDING",
+  "kernel_status": "UNCOMPILED_REPAIR_RERUN_REQUIRED",
+  "actual_failed_run": 46369328699,
+  "files": {
+    "append": {
+      "path": "fleet_w01_w05/h2-local-host-pool-continuation/H2LocalHostPool.append.lean",
+      "sha256": "81c10ce054a0f3dfb79c4f7ef9d8de21d3a2042321bda0fb2870d77be1e3c63b",
+      "bytes": 12789
+    },
+    "source": {
+      "path": "fleet_w01_w05/h2-local-host-pool-continuation/H2LocalHostPool.lean",
+      "sha256": "1be55423e3a72fb81248eb215cdce771897871c78ac2d537876273832d819be3",
+      "bytes": 103948
+    },
+    "raw_guard": {
+      "path": "fleet_w01_w05/h2-local-host-pool-continuation/H2LocalHostPool.guard.lean",
+      "sha256": "41294d4b16d0af82832249303bc1b2c6fe28fabf6df74b10abc647a7204b8df3",
+      "bytes": 2470
+    },
+    "declarations": {
+      "path": "fleet_w01_w05/h2-local-host-pool-continuation/declarations.json",
+      "sha256": "9490021d4486e695ceee3a15ce3830a4a62f284751d1dd739413b60cd18d0a72",
+      "bytes": 124
+    },
+    "before_append": {
+      "path": "fleet_w01_w05/h2-local-host-pool-continuation/before-run-46369328699/H2LocalHostPool.append.lean",
+      "sha256": "7fa13561fb768f1b0d0dda3b74e9eaf78c703a60ab1e95aa8f0bb664ce2533c9",
+      "bytes": 11320
+    },
+    "before_source": {
+      "path": "fleet_w01_w05/h2-local-host-pool-continuation/before-run-46369328699/H2LocalHostPool.lean",
+      "sha256": "a4145474629b5dcb05da2191cb9c8f37da3cffedd0d506a35a306f452e408109",
+      "bytes": 102479
+    },
+    "diff": {
+      "path": "fleet_w01_w05/h2-local-host-pool-continuation/REPAIR_FROM_46369328699.diff",
+      "sha256": "63f25f68a93b0d4b2c48e25617a4009ab1044e5974580a63809d79aa54b1c981",
+      "bytes": 3927
+    },
+    "actual_source": {
+      "path": "continuation/ci/46369328699/local-pool-statistics/source.lean",
+      "sha256": "5dc8804443a6d6f71c962598c6f3aa4b2ff5358da117c7c8195ea961ace093ed",
+      "bytes": 127752
+    },
+    "actual_guard": {
+      "path": "continuation/ci/46369328699/local-pool-statistics/guard.lean",
+      "sha256": "d0f786a923999bc8f78b32ef7048e1194aa33d397bebac7bdc2bed9595e6ea7a",
+      "bytes": 11375
+    },
+    "actual_log": {
+      "path": "continuation/ci/46369328699/local-pool-statistics/compile.log",
+      "sha256": "c31f5fc67503a767e84295987d8a531630510dc7a9d1204859477d634a425998",
+      "bytes": 11801
+    }
+  },
+  "checks": {
+    "public_statement_byte_unchanged": true,
+    "raw_guard_byte_unchanged": true,
+    "declarations_byte_unchanged": true,
+    "all_dependency_prefix_bytes_unchanged": true,
+    "source_is_exact_old_dependency_prefix_plus_new_append": true,
+    "before_source_body_occurs_once_in_actual_artifact": true,
+    "before_append_occurs_once_in_actual_artifact": true,
+    "normalized_guard_occurs_once_in_actual_guard_artifact": true,
+    "stored_diff_is_exact": true,
+    "source_policy": "PASS",
+    "guard_policy": "PASS",
+    "no_sign_or_schedule_premise_added": true,
+    "same_pool_and_frequency_denominator": true
+  },
+  "actual_wrapper_error_lines": [
+    2243,
+    2254,
+    2255,
+    2256,
+    2257,
+    2259,
+    2260,
+    2265,
+    2267
+  ],
+  "normalized_guard_sha256": "bf5acefa53385413ce68aaf49e6b8a23590b62d49d1768f9b60b3365298f7c48",
+  "normalized_guard_removed_print_lines": 2,
+  "standalone_adapter_assembled_sha256": "a36c892fe9ad84b5bb5510ff2a69853542b9438385de10ceb4453e377f7521ab",
+  "expected_paired_reports": 2,
+  "mathematical_review": [
+    "Two Finset.sum_congr base equalities identify finite universes extensionally; sum indices and summands are unchanged.",
+    "All six residual premise groups transfer the same filter cardinalities through Nat-to-Real casts; both row inequalities remain present.",
+    "Sparse endpoint count and frequency use the identical finite pool; only filter representation changes.",
+    "Local m unfolds to p*n/2, so the ceiling in the conclusion is unchanged.",
+    "The first six source premises, both eligible loss bounds, positive-token use, and lack of a completed-schedule premise are preserved byte for byte."
+  ],
+  "new_api_or_tactic_risk": "The extensional transports match existing accepted same-repository patterns. Actual elaboration and axiom acceptance remain a rerun obligation; no compiler success inferred from source review.",
+  "compiler_invocations": 0,
+  "tests_run": false,
+  "author_files_modified": false,
+  "actual_artifacts_modified": false,
+  "remote_writes": false,
+  "requested_fixes": []
+}
