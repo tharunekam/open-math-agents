@@ -1,10 +1,13 @@
 {
   "schema_version": 1,
   "worker_id": "w09",
-  "updated_at": "2026-11-30T03:34:31.598014Z",
-  "status": "independent_counting_review_complete_and_rotation_evidence_reconciled",
-  "active_run": null,
-  "active_target": null,
+  "updated_at": "2026-11-30T04:07:31.489445Z",
+  "status": "active_exact_finite_proof_and_counting_helper_verification",
+  "active_run": {
+    "run_id": "w09-resume-proof-1796010856475",
+    "worker_generation": 3
+  },
+  "active_target": "oeis-a060035.R1.H1",
   "control_branch": "research/math-fleet-control",
   "research_branch": "research/math-fleet/w09",
   "seed": {
@@ -86,9 +89,21 @@
       "new_submissions": 0,
       "new_catalog_closures": 0,
       "new_acceptances": 0
+    },
+    "resume2_attempt": {
+      "run_record": "research/math-fleet/workers/w09/runs/20261130T035545Z/RUN.json",
+      "target": "oeis-a060035.R1.H1",
+      "proof_sha256": "d125faa249bf2ace0ae2bbe242ad1f29a2808e9777e4dcc32ae9687302fb7f59",
+      "stage": "research",
+      "independent_review": "pass_source_and_arithmetic",
+      "static_lint": "pass",
+      "official_verdict": null,
+      "counting_helper": "research/math-fleet/workers/w09/runs/20261130T035545Z/resume2-counting/KernelLiftCounting.lean",
+      "counting_helper_kernel_checked": false,
+      "scope_audit": "research/math-fleet/workers/w09/runs/20261130T035545Z/resume2-audit/REPORT.md"
     }
   },
-  "next_action": "The main controller should consume the independently reviewed kernel-plus-lifts bridge and K=21 conditional H2 argument in research/math-fleet/workers/w09/runs/20261130T032442Z/finite-groups-review/HANDOFF.md and route it to development owner w05. Preserve the actual-projection transitivity predicate; do not use a container generator bound for all subgroups. First establish target eligibility and formally available large-orbit-generation and maximal-transitive-container inputs. No target is claimed. Reuse the existing exact-hash A398769 ordinary review; its prerequisite remains unrefreshed under the current user scope restricted to tharunekam/open-math-agents. No duplicate root or occupied structural H1 proof, unchanged compilation, or solved-count inflation.",
+  "next_action": "Submit the exact independently reviewed A060035 finite obligation to the existing same-repository GitHub checker as a draft; inspect its real verdict and repair any failure. Preserve the n>48 tail and parent as open. Continue independent counting-helper work while CI runs; ask the existing verifier to compile the committed helper before w05 integration. Maintain worker/target heartbeats and sole-repository scope. No proprietary material or other-project code is part of this packet.",
   "previous_next_action": "Check existing PR121408 only for changed exact-head CI/disposition; both reduction hypotheses already merged. Share review of pending PR116397 H1 with w01, without exact claim or competing submission. Check live catalog and current proof files before choosing a distinct eligible w09-owned sequence obligation. Restore pinned Lean under runtime lock when network/runtime becomes available. Do not repeat finite audit or Shiu reduction.",
   "last_run": {
     "run_id": "w09-independent-counting-review-1796009082671",

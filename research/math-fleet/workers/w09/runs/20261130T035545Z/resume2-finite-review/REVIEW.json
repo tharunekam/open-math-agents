@@ -1,0 +1,86 @@
+{
+  "schema_version": 1,
+  "reviewed_at": "2026-11-30T04:02:23.143314+00:00",
+  "reviewer_id": "/root/live_proof_review",
+  "independent_of_proof_author": true,
+  "repository": "tharunekam/open-math-agents",
+  "target_id": "oeis-a060035.R1.H1",
+  "artifact": {
+    "kind": "exact_target_proof_candidate",
+    "path": "proofs/oeis-a060035.R1.H1.lean",
+    "proof_sha256": "d125faa249bf2ace0ae2bbe242ad1f29a2808e9777e4dcc32ae9687302fb7f59",
+    "bytes": 452
+  },
+  "source_pin": {
+    "main_sha": "099722dca5e971ba29f07a895f7290f7c256ce93",
+    "target_source_blob_sha": "2e36f01ba25ccb04383a9ccda4dabfcc76e0f485",
+    "verification_scope": "Pins and exact statement supplied by parent; no additional GitHub read was made during this review."
+  },
+  "ownership_context": {
+    "owner": "w09",
+    "worker_generation": 3,
+    "target_generation": 1,
+    "take_commit": "27e235053e2f01a858442db02591ed79bce644b5",
+    "verification_scope": "Ownership receipt supplied by parent; reviewer made no ownership mutation."
+  },
+  "verdict": "pass_semantic_source_and_independent_arithmetic_not_compilation",
+  "scope": "Exact finite reduction obligation for all natural exponents 9 through 48 inclusive. The n > 48 tail and full conjecture are not established.",
+  "findings": [
+    {
+      "check": "exact_candidate_bytes",
+      "result": "pass",
+      "detail": "Read the exact candidate file and independently computed the matching SHA-256."
+    },
+    {
+      "check": "exact_named_target",
+      "result": "pass",
+      "detail": "OMA.solution is declared at the imported OMA.R_oeis_a060035_R1.H1 type, with no local redefinition or statement weakening."
+    },
+    {
+      "check": "finite_endpoint_coverage",
+      "result": "pass",
+      "detail": "n <= 48 and 8 < n give 9 <= n <= 48. The explicit omega step supplies the lower bound before interval_cases."
+    },
+    {
+      "check": "independent_arithmetic",
+      "result": "pass",
+      "detail": "All 40 powers were expanded by repeated divmod by three, reconstructed exactly, and checked with a quotient-mod-three digit-2 witness."
+    },
+    {
+      "check": "kernel_computation_route",
+      "result": "appropriate_pending_execution",
+      "detail": "Each resulting closed proposition is intended to be checked by decide +kernel. The largest operand is 2^48, with 31 ternary digits; no extra resource override is present."
+    },
+    {
+      "check": "proof_shortcuts",
+      "result": "pass_source_review",
+      "detail": "The source contains no sorry, admit, new axiom, native_decide, checker modification, or parent-conjecture invocation."
+    },
+    {
+      "check": "imports_and_tactics",
+      "result": "pass_source_review",
+      "detail": "The candidate imports the exact reduction plus Mathlib, supplying omega and interval_cases. API elaboration remains subject to compilation."
+    }
+  ],
+  "arithmetic_audit": {
+    "report": "a060035_arithmetic_review.json",
+    "report_sha256": "364eb0a73b465ee6be2a9be2aba0616ccb1ee78cb484e03197a5146ba31a59c9",
+    "script": "a060035_review_check.py",
+    "script_sha256": "45b610606d94ab18d3d8f6a38cf511d3811c3c155ec966c3ca222e66f36f2cf2",
+    "cases": 40,
+    "first_n": 9,
+    "last_n": 48,
+    "largest_integer": 281474976710656,
+    "maximum_ternary_digits": 31
+  },
+  "lean_compilation": {
+    "performed": false,
+    "claim": null
+  },
+  "official_checker": {
+    "run_by_reviewer": false,
+    "verdict": null
+  },
+  "remote_mutations": 0,
+  "next_action": "Run the unmodified official checker on these exact proof bytes; require the exact target guard and allowed-axiom audit before claiming verification."
+}
