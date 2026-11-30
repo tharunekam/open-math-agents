@@ -1,8 +1,8 @@
 {
   "schema_version": 1,
   "worker_id": "w09",
-  "updated_at": "2026-11-30T05:04:56.287666Z",
-  "status": "helpers_queued_expanding_container_formalization",
+  "updated_at": "2026-11-30T05:27:35.273710Z",
+  "status": "consolidated_helper_request_reviewed_affine_and_family_proofs_advancing",
   "active_run": {
     "run_id": "w09-resume-proof-1796010856475",
     "worker_generation": 3
@@ -123,7 +123,7 @@
       ],
       "complete_evidence": "research/math-fleet/workers/w09/runs/20261130T035545Z/resume2-a350860/verification/COMPLETE.json"
     },
-    "resume2_latest_milestone": "research/math-fleet/workers/w09/runs/20261130T035545Z/MILESTONE_5.json",
+    "resume2_latest_milestone": "research/math-fleet/workers/w09/runs/20261130T035545Z/MILESTONE_6.json",
     "resume2_helper_queue": {
       "created_at": "2026-11-30T04:41:21Z",
       "repository": "tharunekam/open-math-agents",
@@ -178,9 +178,21 @@
         "independent_source_review": "pass",
         "kernel_checked": false
       }
-    ]
+    ],
+    "resume2_consolidated_helper_request": {
+      "path": "research/math-fleet/workers/w09/runs/20261130T035545Z/resume2-container-request/request.json",
+      "sha256": "4ac503295b4aa3c91bc66b24b78b1046ff3cb69acd6f55a161ae50a0b6e43999",
+      "git_blob": "fb73be46701d173321e7fa83b2fa36761e69f647",
+      "verification_key": "95af2b667e252a69f2a12294c4fb9b934e823ffbc889c22ef349fe32e75d2dc3",
+      "helper_count": 4,
+      "public_source_guard_pairs": 56,
+      "required_actual_axiom_reports": 112,
+      "independent_final_review": "research/math-fleet/workers/w09/runs/20261130T035545Z/resume2-container-request-review/FINAL_REQUEST_REVIEW.json",
+      "independent_final_review_sha256": "0852f0789fc70405de60e0483cc41ea9334f6f766bf0ae120356b3d7ba175dab",
+      "kernel_checked": false
+    }
   },
-  "next_action": "Coordinate queued request-only PR9 and PR14 with the live w10 owner, preserving its active work. Inspect actual compiler/axiom results before promoting any helper to kernel_checked. Finish independent review of the degree-chain count and package the reviewed exponent and finite-linear composition helpers with full guards. Continue the primitive affine and imprimitive wreath constructions. A117547 is excluded as already closed by its existing reduction hypotheses; do not count or publish a redundant root assembly. Full H2 and the two finite-step parent conjectures remain open.",
+  "next_action": "Queue the reviewed four-helper request against a freshly read w10 head and coordinate its live owner; supersede our still-unmerged PR9 and PR14 only after the replacement exists. Inspect actual CI and all 112 actual axiom reports before claiming acceptance. Finish independent review and preservation of affine-coordinate and dependent-family candidates, then continue primitive extraction, wreath construction, labelled orbit assembly, and the large-orbit generator input. Full H2 and the finite-step parent conjectures remain open.",
   "previous_next_action": "Check existing PR121408 only for changed exact-head CI/disposition; both reduction hypotheses already merged. Share review of pending PR116397 H1 with w01, without exact claim or competing submission. Check live catalog and current proof files before choosing a distinct eligible w09-owned sequence obligation. Restore pinned Lean under runtime lock when network/runtime becomes available. Do not repeat finite audit or Shiu reduction.",
   "last_run": {
     "run_id": "w09-independent-counting-review-1796009082671",

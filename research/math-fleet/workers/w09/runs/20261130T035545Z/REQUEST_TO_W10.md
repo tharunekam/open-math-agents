@@ -93,3 +93,17 @@ Further candidates now cover the actual ordered-factorization chain bound,
 finite-linear subgroup bound, and real exponent arithmetic. Their exact source
 status and independent reviews are in MILESTONE_5.json. None is claimed kernel
 checked. Affine/wreath constructions and the large-orbit generator theorem remain.
+
+
+## Consolidated four-helper packet ready
+
+The exact final request and independent review are now preserved in this run's
+`resume2-container-request` and `resume2-container-request-review` folders.
+Request SHA-256: `4ac503295b4aa3c91bc66b24b78b1046ff3cb69acd6f55a161ae50a0b6e43999`.
+Verification key: `95af2b667e252a69f2a12294c4fb9b934e823ffbc889c22ef349fe32e75d2dc3`.
+The 56 public theorem/guard pairs require 112 actual axiom reports. Kernel lift,
+finite generators plus linear subgroup counting, ordered chain counting, and
+exponent arithmetic are included. The separately developing affine and dependent
+family candidates are excluded. PR9 and PR14 will be superseded only after the
+freshly based consolidated request-only PR exists. The live w10 owner coordinates
+the one-commit squash and execution. No compiler or acceptance claim is made.

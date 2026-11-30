@@ -1,0 +1,10 @@
+#print axioms _root_.BoundedOrbitExponent.degree_square_budget
+#print axioms _root_.OMA.Research.BoundedOrbitExponent.Guards.degree_square_budget
+#print axioms _root_.BoundedOrbitExponent.small_large_exponent_budget
+#print axioms _root_.OMA.Research.BoundedOrbitExponent.Guards.small_large_exponent_budget
+#print axioms _root_.BoundedOrbitExponent.count_of_kernel_lifts
+#print axioms _root_.OMA.Research.BoundedOrbitExponent.Guards.count_of_kernel_lifts
+#print axioms _root_.BoundedOrbitExponent.container_overhead_exponent
+#print axioms _root_.OMA.Research.BoundedOrbitExponent.Guards.container_overhead_exponent
+#print axioms _root_.BoundedOrbitExponent.absorb_container_overhead
+#print axioms _root_.OMA.Research.BoundedOrbitExponent.Guards.absorb_container_overhead

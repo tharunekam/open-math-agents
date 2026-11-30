@@ -1,0 +1,392 @@
+{
+  "artifact_kind": "preparation_metadata_not_a_verifier_request",
+  "schema_version": 1,
+  "repository": "tharunekam/open-math-agents",
+  "request_created": false,
+  "proposed_request_id": "w09-coarse-container-helpers-20261130",
+  "proposed_purpose": "kernel_helper",
+  "status": "three_new_guard_commits_and_chain_independent_guard_review_pending",
+  "helpers": [
+    {
+      "id": "bounded-orbit-kernel-lift-counting",
+      "source": {
+        "commit": "18f3b8c2fa36fcb7fb6352e7424ca46ced77fd11",
+        "path": "research/math-fleet/workers/w09/runs/20261130T035545Z/resume2-counting/KernelLiftCounting.lean",
+        "git_blob": "7ab4100a0e0b0af734ac1375811c711fe1942206",
+        "sha256": "9e98d91b0311de3e3573fc33d8e0f74109069c2f9321257e79bfa64e14148974"
+      },
+      "guard": {
+        "commit": "533b4209d0714ed1e5c212ff5124387b229ccc7b",
+        "path": "research/math-fleet/workers/w09/runs/20261130T035545Z/resume2-helper-request/guards/KernelLiftCounting.guard.lean",
+        "git_blob": "3e48a9aa6d8f3f8f6e69b73193e9bde2b3c5ae49",
+        "sha256": "1f8fb553a0932223530d7adda314214e39944282609b8aec7b210651a2897ee5"
+      },
+      "declarations": [
+        {
+          "name": "BoundedOrbitCounting.eq_inf_ker_sup_of_lifts",
+          "guard_name": "OMA.Research.BoundedOrbitCounting.Guards.eq_inf_ker_sup_of_lifts"
+        },
+        {
+          "name": "BoundedOrbitCounting.eq_inf_ker_sup_of_map_eq",
+          "guard_name": "OMA.Research.BoundedOrbitCounting.Guards.eq_inf_ker_sup_of_map_eq"
+        },
+        {
+          "name": "BoundedOrbitCounting.eq_inf_ker_sup_closure_of_projected_generators",
+          "guard_name": "OMA.Research.BoundedOrbitCounting.Guards.eq_inf_ker_sup_closure_of_projected_generators"
+        },
+        {
+          "name": "BoundedOrbitCounting.exists_lifted_generators",
+          "guard_name": "OMA.Research.BoundedOrbitCounting.Guards.exists_lifted_generators"
+        },
+        {
+          "name": "BoundedOrbitCounting.exists_pad_generating_tuple",
+          "guard_name": "OMA.Research.BoundedOrbitCounting.Guards.exists_pad_generating_tuple"
+        },
+        {
+          "name": "BoundedOrbitCounting.card_family_le_seed_mul_pow",
+          "guard_name": "OMA.Research.BoundedOrbitCounting.Guards.card_family_le_seed_mul_pow"
+        },
+        {
+          "name": "BoundedOrbitCounting.card_family_le_kernel_mul_pow",
+          "guard_name": "OMA.Research.BoundedOrbitCounting.Guards.card_family_le_kernel_mul_pow"
+        },
+        {
+          "name": "BoundedOrbitCounting.inf_secondKer_eq_firstKernel_map",
+          "guard_name": "OMA.Research.BoundedOrbitCounting.Guards.inf_secondKer_eq_firstKernel_map"
+        },
+        {
+          "name": "BoundedOrbitCounting.exists_product_kernel_lift_tuple",
+          "guard_name": "OMA.Research.BoundedOrbitCounting.Guards.exists_product_kernel_lift_tuple"
+        },
+        {
+          "name": "BoundedOrbitCounting.card_product_subgroup_family",
+          "guard_name": "OMA.Research.BoundedOrbitCounting.Guards.card_product_subgroup_family"
+        },
+        {
+          "name": "BoundedOrbitCounting.card_product_subgroup_family_all_kernels",
+          "guard_name": "OMA.Research.BoundedOrbitCounting.Guards.card_product_subgroup_family_all_kernels"
+        },
+        {
+          "name": "BoundedOrbitCounting.card_product_subgroup_family_of_short_generators",
+          "guard_name": "OMA.Research.BoundedOrbitCounting.Guards.card_product_subgroup_family_of_short_generators"
+        }
+      ],
+      "declarations_file": "declarations/KernelLiftCounting.json",
+      "source_local_path": "resume2-counting/KernelLiftCounting.lean",
+      "guard_local_path": "resume2-helper-request/guards/KernelLiftCounting.guard.lean",
+      "source_readback": "previous independent immutable readback recorded in resume2-helper-request-review/REVIEW.json",
+      "guard_review": "previous independent helper-request review; unchanged source and guard",
+      "declaration_pairs": 12,
+      "required_actual_axiom_reports": 24,
+      "assembled_sha256": "ef380d1f0fb4e0362d9253384bf190ff03055f0e7da93c6cfc916f4cda0d90b7",
+      "input_bytes": 16371,
+      "declarations_sha256": "f055959a39db95b9576f9f262b09591b7be72136a1f1a423f86024cab54c0199"
+    },
+    {
+      "id": "linear-automorphism-subgroup-bound",
+      "source": {
+        "commit": "b7487bb8baef2445763bf9302d3f9f1dc8d76d9e",
+        "path": "research/math-fleet/workers/w09/runs/20261130T035545Z/resume2-linear-cardinality/LinearAutomorphismSubgroupBound.lean",
+        "git_blob": "bef9d396239af4560ca6c085ca30631b12d7ace6",
+        "sha256": "020c981aaca41ce522290a8fbed4e7545e48da0ca4aea1b58e350ad58e9634d9"
+      },
+      "guard": {
+        "commit": null,
+        "path": "research/math-fleet/workers/w09/runs/20261130T035545Z/resume2-container-request/guards/LinearAutomorphismSubgroupBound.guard.lean",
+        "git_blob": "ad2af023480d30f2e8513e8ab768a6ba23a48b05",
+        "sha256": "83320a0277f4e9530053357c187724eed3edac8a67a611f5d13df0ae84788950"
+      },
+      "declarations": [
+        {
+          "name": "FiniteGroupGeneratorBound.mem_closure_prepend",
+          "guard_name": "OMA.Research.LinearAutomorphismSubgroupBound.Guards.mem_closure_prepend"
+        },
+        {
+          "name": "FiniteGroupGeneratorBound.closure_le_closure_prepend",
+          "guard_name": "OMA.Research.LinearAutomorphismSubgroupBound.Guards.closure_le_closure_prepend"
+        },
+        {
+          "name": "FiniteGroupGeneratorBound.closure_prepend_le",
+          "guard_name": "OMA.Research.LinearAutomorphismSubgroupBound.Guards.closure_prepend_le"
+        },
+        {
+          "name": "FiniteGroupGeneratorBound.closure_prepend_one_eq",
+          "guard_name": "OMA.Research.LinearAutomorphismSubgroupBound.Guards.closure_prepend_one_eq"
+        },
+        {
+          "name": "FiniteGroupGeneratorBound.exists_padding",
+          "guard_name": "OMA.Research.LinearAutomorphismSubgroupBound.Guards.exists_padding"
+        },
+        {
+          "name": "FiniteGroupGeneratorBound.two_mul_card_le_of_mem_not_mem",
+          "guard_name": "OMA.Research.LinearAutomorphismSubgroupBound.Guards.two_mul_card_le_of_mem_not_mem"
+        },
+        {
+          "name": "FiniteGroupGeneratorBound.exists_tuple_with_order_growth",
+          "guard_name": "OMA.Research.LinearAutomorphismSubgroupBound.Guards.exists_tuple_with_order_growth"
+        },
+        {
+          "name": "FiniteGroupGeneratorBound.subgroup_exists_generating_tuple_of_card_le",
+          "guard_name": "OMA.Research.LinearAutomorphismSubgroupBound.Guards.subgroup_exists_generating_tuple_of_card_le"
+        },
+        {
+          "name": "FiniteGroupGeneratorBound.every_subgroup_generated_by_tuple",
+          "guard_name": "OMA.Research.LinearAutomorphismSubgroupBound.Guards.every_subgroup_generated_by_tuple"
+        },
+        {
+          "name": "FiniteGroupGeneratorBound.card_subgroup_le_pow_of_card_le",
+          "guard_name": "OMA.Research.LinearAutomorphismSubgroupBound.Guards.card_subgroup_le_pow_of_card_le"
+        },
+        {
+          "name": "CoarseContainerArithmetic.fourth_succ_le_twice",
+          "guard_name": "OMA.Research.LinearAutomorphismSubgroupBound.Guards.fourth_succ_le_twice"
+        },
+        {
+          "name": "CoarseContainerArithmetic.fourth_le_64_mul_two_pow_pred",
+          "guard_name": "OMA.Research.LinearAutomorphismSubgroupBound.Guards.fourth_le_64_mul_two_pow_pred"
+        },
+        {
+          "name": "CoarseContainerArithmetic.add_le_mul_of_two_le",
+          "guard_name": "OMA.Research.LinearAutomorphismSubgroupBound.Guards.add_le_mul_of_two_le"
+        },
+        {
+          "name": "CoarseContainerArithmetic.list_sum_le_prod_of_two_le",
+          "guard_name": "OMA.Research.LinearAutomorphismSubgroupBound.Guards.list_sum_le_prod_of_two_le"
+        },
+        {
+          "name": "CoarseContainerArithmetic.pow_sq_le_two_pow_of_fourth_bound",
+          "guard_name": "OMA.Research.LinearAutomorphismSubgroupBound.Guards.pow_sq_le_two_pow_of_fourth_bound"
+        },
+        {
+          "name": "CoarseContainerArithmetic.pow_sq_le_two_pow_of_dyadic_bound",
+          "guard_name": "OMA.Research.LinearAutomorphismSubgroupBound.Guards.pow_sq_le_two_pow_of_dyadic_bound"
+        },
+        {
+          "name": "LinearAutomorphismCardinality.card_linearEquiv_le_card_fun",
+          "guard_name": "OMA.Research.LinearAutomorphismSubgroupBound.Guards.card_linearEquiv_le_card_fun"
+        },
+        {
+          "name": "LinearAutomorphismCardinality.two_le_card_field",
+          "guard_name": "OMA.Research.LinearAutomorphismSubgroupBound.Guards.two_le_card_field"
+        },
+        {
+          "name": "LinearAutomorphismCardinality.card_linearMap_eq_pow_finrank_sq",
+          "guard_name": "OMA.Research.LinearAutomorphismSubgroupBound.Guards.card_linearMap_eq_pow_finrank_sq"
+        },
+        {
+          "name": "LinearAutomorphismCardinality.card_linearEquiv_le_pow_finrank_sq",
+          "guard_name": "OMA.Research.LinearAutomorphismSubgroupBound.Guards.card_linearEquiv_le_pow_finrank_sq"
+        },
+        {
+          "name": "LinearAutomorphismCardinality.exponent_le_of_pow_le_two_pow",
+          "guard_name": "OMA.Research.LinearAutomorphismSubgroupBound.Guards.exponent_le_of_pow_le_two_pow"
+        },
+        {
+          "name": "LinearAutomorphismCardinality.exists_dyadic_bracket",
+          "guard_name": "OMA.Research.LinearAutomorphismSubgroupBound.Guards.exists_dyadic_bracket"
+        },
+        {
+          "name": "LinearAutomorphismCardinality.card_linearEquiv_le_two_pow_sq",
+          "guard_name": "OMA.Research.LinearAutomorphismSubgroupBound.Guards.card_linearEquiv_le_two_pow_sq"
+        },
+        {
+          "name": "LinearAutomorphismSubgroupBound.card_subgroup_linearEquiv_le_of_dyadic",
+          "guard_name": "OMA.Research.LinearAutomorphismSubgroupBound.Guards.card_subgroup_linearEquiv_le_of_dyadic"
+        },
+        {
+          "name": "LinearAutomorphismSubgroupBound.card_subgroup_linearEquiv_le_of_card_eq",
+          "guard_name": "OMA.Research.LinearAutomorphismSubgroupBound.Guards.card_subgroup_linearEquiv_le_of_card_eq"
+        },
+        {
+          "name": "LinearAutomorphismSubgroupBound.card_subgroup_linearEquiv_le",
+          "guard_name": "OMA.Research.LinearAutomorphismSubgroupBound.Guards.card_subgroup_linearEquiv_le"
+        }
+      ],
+      "declarations_file": "linear-automorphism-subgroup-bound.declarations.json",
+      "source_local_path": "resume2-linear-cardinality/LinearAutomorphismSubgroupBound.lean",
+      "guard_local_path": "resume2-container-request/guards/LinearAutomorphismSubgroupBound.guard.lean",
+      "source_readback": "independently fetched exact source at listed commit and matched local bytes",
+      "guard_review": {
+        "status": "pass_independent_exact_type_reference_policy_and_assembly_review",
+        "reviewer": "/root/live_proof_review",
+        "path": "../resume2-container-guard-review/REVIEW.json",
+        "sha256": "dff36344ad15c4029800392f5e0d80c4057157933001be57eb32e6945c61064d",
+        "compiler_or_actual_axiom_evidence": false
+      },
+      "declaration_pairs": 26,
+      "required_actual_axiom_reports": 52,
+      "assembled_sha256": "8099576d7363806d871395f6549a386ae643d64ff931b9451c548896e5ec3b57",
+      "input_bytes": 28675,
+      "declarations_sha256": "10708696c730a9dd14c102e2288c94c1905fa5b4eb2d98c51056384069c59bc7"
+    },
+    {
+      "id": "factorization-chain-count",
+      "source": {
+        "commit": "b7487bb8baef2445763bf9302d3f9f1dc8d76d9e",
+        "path": "research/math-fleet/workers/w09/runs/20261130T035545Z/resume2-counting/FactorizationChainCount.lean",
+        "git_blob": "a74c6c7956698e470de34a2bc403c48897c42c13",
+        "sha256": "a4277d148c8384f2e61b97e1c3dafc0ff329ca730666f3ecbe756e9322f5830f"
+      },
+      "guard": {
+        "commit": null,
+        "path": "research/math-fleet/workers/w09/runs/20261130T035545Z/resume2-container-request/guards/FactorizationChainCount.guard.lean",
+        "git_blob": "867e345eb0bd88bd61773a8a8da443d41dba1e90",
+        "sha256": "f53e7fe7c319a1711e3616d7e7182dc4552d8aa8932ba6d402cdd1f0a3bc0c0f"
+      },
+      "declarations": [
+        {
+          "name": "FactorizationChainCount.mem_endpoints_cons",
+          "guard_name": "OMA.Research.FactorizationChainCount.Guards.mem_endpoints_cons"
+        },
+        {
+          "name": "FactorizationChainCount.head_mem_endpoints",
+          "guard_name": "OMA.Research.FactorizationChainCount.Guards.head_mem_endpoints"
+        },
+        {
+          "name": "FactorizationChainCount.head_le_of_mem_endpoints",
+          "guard_name": "OMA.Research.FactorizationChainCount.Guards.head_le_of_mem_endpoints"
+        },
+        {
+          "name": "FactorizationChainCount.endpoint_pos",
+          "guard_name": "OMA.Research.FactorizationChainCount.Guards.endpoint_pos"
+        },
+        {
+          "name": "FactorizationChainCount.endpoint_le_sum",
+          "guard_name": "OMA.Research.FactorizationChainCount.Guards.endpoint_le_sum"
+        },
+        {
+          "name": "FactorizationChainCount.tail_endpoint_mem_of_cons_eq",
+          "guard_name": "OMA.Research.FactorizationChainCount.Guards.tail_endpoint_mem_of_cons_eq"
+        },
+        {
+          "name": "FactorizationChainCount.endpoints_injective_on_positive",
+          "guard_name": "OMA.Research.FactorizationChainCount.Guards.endpoints_injective_on_positive"
+        },
+        {
+          "name": "FactorizationChainCount.endpoint_mem_of_code_eq",
+          "guard_name": "OMA.Research.FactorizationChainCount.Guards.endpoint_mem_of_code_eq"
+        },
+        {
+          "name": "FactorizationChainCount.endpointCode_injective_on_bounded_positive_lists",
+          "guard_name": "OMA.Research.FactorizationChainCount.Guards.endpointCode_injective_on_bounded_positive_lists"
+        },
+        {
+          "name": "FactorizationChainCount.finite_bounded_positive_lists",
+          "guard_name": "OMA.Research.FactorizationChainCount.Guards.finite_bounded_positive_lists"
+        },
+        {
+          "name": "FactorizationChainCount.card_bounded_positive_lists_le",
+          "guard_name": "OMA.Research.FactorizationChainCount.Guards.card_bounded_positive_lists_le"
+        },
+        {
+          "name": "FactorizationChainCount.sum_le_prod_of_two_le",
+          "guard_name": "OMA.Research.FactorizationChainCount.Guards.sum_le_prod_of_two_le"
+        },
+        {
+          "name": "FactorizationChainCount.card_factorization_chains_le",
+          "guard_name": "OMA.Research.FactorizationChainCount.Guards.card_factorization_chains_le"
+        }
+      ],
+      "declarations_file": "declarations/FactorizationChainCount.json",
+      "source_local_path": "resume2-counting/FactorizationChainCount.lean",
+      "guard_local_path": "resume2-container-request/guards/FactorizationChainCount.guard.lean",
+      "source_readback": "independently fetched exact source at listed commit and matched local bytes",
+      "guard_review": "independent root guard review pending; source review passed at hash 78fba771cd2509a72a804dc30ba966e691da2b54fa6ee2422fa285ce3aa0a02e",
+      "declaration_pairs": 13,
+      "required_actual_axiom_reports": 26,
+      "assembled_sha256": "78c70d432fc6f8c9075e4a8a556479d276724a7652d2a378a4c9f59fece29adf",
+      "input_bytes": 12830,
+      "declarations_sha256": "55dc89fbba71b59baef2df993df0be30e09c83a8a79a41f4b417005b5c34704d"
+    },
+    {
+      "id": "bounded-orbit-exponent",
+      "source": {
+        "commit": "b7487bb8baef2445763bf9302d3f9f1dc8d76d9e",
+        "path": "research/math-fleet/workers/w09/runs/20261130T035545Z/resume2-counting/BoundedOrbitExponent.lean",
+        "git_blob": "cbb48dd0011c99fc9f4a65ea8512cfdaaa138f47",
+        "sha256": "13042841c7038cbb93e0c9095e00b519bd7ac0e0360092fda5a036ba40d0dbb9"
+      },
+      "guard": {
+        "commit": null,
+        "path": "research/math-fleet/workers/w09/runs/20261130T035545Z/resume2-container-request/guards/BoundedOrbitExponent.guard.lean",
+        "git_blob": "b44c84aa405cc7cf70300712e7384508670794ef",
+        "sha256": "a416410b646136d4305948635b29866bbbda33739df23b2ba86064e4f6fe0115"
+      },
+      "declarations": [
+        {
+          "name": "BoundedOrbitExponent.degree_square_budget",
+          "guard_name": "OMA.Research.BoundedOrbitExponent.Guards.degree_square_budget"
+        },
+        {
+          "name": "BoundedOrbitExponent.small_large_exponent_budget",
+          "guard_name": "OMA.Research.BoundedOrbitExponent.Guards.small_large_exponent_budget"
+        },
+        {
+          "name": "BoundedOrbitExponent.count_of_kernel_lifts",
+          "guard_name": "OMA.Research.BoundedOrbitExponent.Guards.count_of_kernel_lifts"
+        },
+        {
+          "name": "BoundedOrbitExponent.container_overhead_exponent",
+          "guard_name": "OMA.Research.BoundedOrbitExponent.Guards.container_overhead_exponent"
+        },
+        {
+          "name": "BoundedOrbitExponent.absorb_container_overhead",
+          "guard_name": "OMA.Research.BoundedOrbitExponent.Guards.absorb_container_overhead"
+        }
+      ],
+      "declarations_file": "bounded-orbit-exponent.declarations.json",
+      "source_local_path": "resume2-counting/BoundedOrbitExponent.lean",
+      "guard_local_path": "resume2-container-request/guards/BoundedOrbitExponent.guard.lean",
+      "source_readback": "independently fetched corrected source at listed commit and matched local bytes",
+      "guard_review": {
+        "status": "pass_independent_exact_type_reference_policy_and_assembly_review",
+        "reviewer": "/root/live_proof_review",
+        "path": "../resume2-container-guard-review/REVIEW.json",
+        "sha256": "dff36344ad15c4029800392f5e0d80c4057157933001be57eb32e6945c61064d",
+        "compiler_or_actual_axiom_evidence": false
+      },
+      "declaration_pairs": 5,
+      "required_actual_axiom_reports": 10,
+      "assembled_sha256": "89a998fefd2ee7101403754ffd23532ccaa7513ba2573e2159313ff82487c3c2",
+      "input_bytes": 6418,
+      "declarations_sha256": "c25f9885545d58b3e788e814738c378e18d831a59a816b4fe1bd0f489937cd3b"
+    }
+  ],
+  "helper_count": 4,
+  "public_declaration_pairs": 56,
+  "required_actual_axiom_reports": 112,
+  "distinct_expected_axiom_names": 112,
+  "input_bytes": 64294,
+  "adapter_limit_checks": {
+    "max_helpers_4": true,
+    "max_32_pairs_per_helper": true,
+    "max_64_pairs_per_batch": true,
+    "source_and_guard_policy_pass": true,
+    "assembly_root_reference_checks_pass": true,
+    "source_each_at_most_262144_bytes": true,
+    "guard_each_at_most_65536_bytes": true,
+    "aggregate_inputs_at_most_1048576_bytes": true,
+    "future_request_at_most_32768_bytes": true
+  },
+  "all_source_refs_immutable": true,
+  "pending_guard_commit_count": 3,
+  "private_theorems_named": false,
+  "private_dependency_policy": "Private supporting lemmas are transitively covered by the named public declarations; no unstable private declaration names are requested.",
+  "public_dependencies_in_linear_bundle": "Exact frozen generator and arithmetic bodies included once each; do not add separate generator/arithmetic helpers to this consolidated four-helper batch.",
+  "future_request_changed_path": "research/math-fleet/helper-verifier/request.json",
+  "workflow_or_adapter_changes": false,
+  "compiler_run": false,
+  "actual_axiom_reports_observed": false,
+  "remote_writes": false,
+  "remaining_gates": [
+    "Finish independent reviews of all new guard files.",
+    "Commit new guards in the sole repository and independently read back exact immutable bytes and refs.",
+    "Bind a final canonical request only after those immutable guard commits are supplied.",
+    "Refresh live w10 owner, tip, active request and queue before deciding whether to consolidate queued proposals.",
+    "Preserve live owner and active request; final owner-coordinated squash must be one non-merge commit based on refreshed w10 tip.",
+    "Existing CI must enforce file mode 100644 and exact hashes, elaborate all full types, and inspect 112 actual axiom reports."
+  ],
+  "independent_mode_observation": "Remote file modes have not been independently observed by this preparer; existing CI enforces 100644.",
+  "prospective_request_bytes_after_40_hex_guard_commits": 14516,
+  "prospective_verification_key": "95af2b667e252a69f2a12294c4fb9b934e823ffbc889c22ef349fe32e75d2dc3"
+}

@@ -1,0 +1,92 @@
+{
+  "schema_version": 1,
+  "status": "pass_full_local_request_schema_policy_hash_and_assembly_preflight",
+  "checked_at": "2026-11-30T05:15:30.727577+00:00",
+  "repository": "tharunekam/open-math-agents",
+  "request_sha256": "4ac503295b4aa3c91bc66b24b78b1046ff3cb69acd6f55a161ae50a0b6e43999",
+  "request_git_blob": "fb73be46701d173321e7fa83b2fa36761e69f647",
+  "request_bytes": 14516,
+  "verification_key": "95af2b667e252a69f2a12294c4fb9b934e823ffbc889c22ef349fe32e75d2dc3",
+  "adapter_sha256": "e56a51a15f49fe7b4b234144450a0b0733100d151a8c20820f0b756f2af2afcf",
+  "adapter_git_blob": "d53a17bf75a46212c8b9df658bfbea31e96bc28f",
+  "adapter_independently_rechecked_unchanged_at_w10_commit": "4b975a949271ed3f354c75fb25891e224b587d54",
+  "full_schema_validation_pass": true,
+  "local_provenance_consistency_function_pass": true,
+  "source_and_guard_hash_and_blob_match": true,
+  "all_required_actual_axiom_names_explicit": true,
+  "helper_count": 4,
+  "public_declaration_pairs": 56,
+  "required_actual_axiom_reports": 112,
+  "distinct_expected_axiom_names": 112,
+  "total_input_bytes": 64294,
+  "components": [
+    {
+      "id": "bounded-orbit-kernel-lift-counting",
+      "source_and_guard_hash_blob_checks": true,
+      "source_and_guard_policy": true,
+      "root_qualified_source_reference_assembly_check": true,
+      "declaration_pairs": 12,
+      "required_actual_axiom_reports": 24,
+      "assembled_sha256": "ef380d1f0fb4e0362d9253384bf190ff03055f0e7da93c6cfc916f4cda0d90b7",
+      "assembled_bytes": 18407
+    },
+    {
+      "id": "linear-automorphism-subgroup-bound",
+      "source_and_guard_hash_blob_checks": true,
+      "source_and_guard_policy": true,
+      "root_qualified_source_reference_assembly_check": true,
+      "declaration_pairs": 26,
+      "required_actual_axiom_reports": 52,
+      "assembled_sha256": "8099576d7363806d871395f6549a386ae643d64ff931b9451c548896e5ec3b57",
+      "assembled_bytes": 33343
+    },
+    {
+      "id": "factorization-chain-count",
+      "source_and_guard_hash_blob_checks": true,
+      "source_and_guard_policy": true,
+      "root_qualified_source_reference_assembly_check": true,
+      "declaration_pairs": 13,
+      "required_actual_axiom_reports": 26,
+      "assembled_sha256": "78c70d432fc6f8c9075e4a8a556479d276724a7652d2a378a4c9f59fece29adf",
+      "assembled_bytes": 14940
+    },
+    {
+      "id": "bounded-orbit-exponent",
+      "source_and_guard_hash_blob_checks": true,
+      "source_and_guard_policy": true,
+      "root_qualified_source_reference_assembly_check": true,
+      "declaration_pairs": 5,
+      "required_actual_axiom_reports": 10,
+      "assembled_sha256": "89a998fefd2ee7101403754ffd23532ccaa7513ba2573e2159313ff82487c3c2",
+      "assembled_bytes": 7192
+    }
+  ],
+  "guard_review_refs": [
+    {
+      "path": "resume2-helper-request-review/REVIEW.json",
+      "sha256": "425a4a75ff82c98408bc76c3610d787adcf1639b583b57a992a5baccd65abe49"
+    },
+    {
+      "path": "resume2-container-guard-review/REVIEW.json",
+      "sha256": "dff36344ad15c4029800392f5e0d80c4057157933001be57eb32e6945c61064d"
+    },
+    {
+      "path": "resume2-container-request-review/CHAIN_GUARD_REVIEW.json",
+      "sha256": "8da59c4ce4292fa709a39f68f7a8b5134035d7934b01ba01b736954eb3bc8e95"
+    }
+  ],
+  "kernel_checked": false,
+  "compiler_execution": false,
+  "actual_axiom_reports_observed": false,
+  "source_tree_mode_verified_by_preparer": false,
+  "workflow_event_or_merge_validated": false,
+  "request_submitted_or_accepted": false,
+  "remote_mutations": false,
+  "remaining_ci_obligations": [
+    "Verify same-repository immutable tree paths, regular nonexecutable 100644 modes, source/guard blob IDs and hashes.",
+    "Check actual event, one-commit parent relationship and allowed request-only changed path.",
+    "Compile all four assembled inputs and exact guard types under existing pinned public runtime dependencies.",
+    "Inspect exactly one actual axiom report for each of the 112 named source/guard declarations under existing allowed-axiom policy."
+  ],
+  "queue_gate": "Root must refresh live w10 owner, head, active request and queue; preserve live ownership and coordinate any final single-commit squash or consolidation."
+}
