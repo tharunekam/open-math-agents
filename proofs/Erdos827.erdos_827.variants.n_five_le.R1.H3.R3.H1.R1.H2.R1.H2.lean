@@ -45,7 +45,8 @@ private lemma pairs_by_color {β : Type*} [DecidableEq β] (S : Finset β)
         ext q
         simp only [mem_filter, mem_erase]
         tauto
-      rw [e, card_erase_of_mem (mem_filter.mpr ⟨hp, rfl⟩)] <;> rfl
+      have inClass : p ∈ S.filter (fun q => c q = c p) := mem_filter.mpr ⟨hp, rfl⟩
+      rw [e, card_erase_of_mem inClass] <;> rfl
     _ = _ := fiber_sum S c R hr (fun r => n S c r - 1)
 
 private lemma star_card (X : Finset α) (a : α) (ha : a ∈ X) (k : ℕ)
@@ -140,7 +141,9 @@ private lemma colored (X : Finset α) (c : Finset α → ℝ) (hX : X.card = 37)
   have double : (∑ a ∈ X, ∑ p ∈ L a, K p) = 2 * ∑ p ∈ P, K p := by
     calc
       _ = ∑ a ∈ X, ∑ p ∈ P, if a ∈ p then K p else 0 :=
-        sum_congr rfl fun a _ => by rw [L, sum_filter]
+        sum_congr rfl fun a _ => by
+          change (∑ p ∈ P.filter (a ∈ ·), K p) = _
+          rw [sum_filter]
       _ = ∑ p ∈ P, ∑ a ∈ X, if a ∈ p then K p else 0 := sum_comm
       _ = ∑ p ∈ P, 2 * K p := by
         apply sum_congr rfl
