@@ -14,14 +14,6 @@
   },
   "events": [
     {
-      "at": "2026-11-30T08:34:38Z",
-      "op": "heartbeat",
-      "revision": 457,
-      "run_id": "w05-root-catalog-33b0382d-1c69-4d72-8db3-041ac0ef4e2d",
-      "target": "Erdos1052.erdos_1052.R1.H2.R1.H1.R1.H1.R1.H1.R1.H2.R3.H4.R1.H1.R1.H1.R1.H1.R1.H2",
-      "worker": "w05"
-    },
-    {
       "at": "2026-11-30T08:35:07Z",
       "op": "heartbeat",
       "revision": 458,
@@ -812,9 +804,17 @@
       "run_id": "w08-controller-graph-continuation-20261130T0851Z",
       "target": "oeis-a352632.R1.H1",
       "worker": "w08"
+    },
+    {
+      "at": "2026-11-30T11:09:10.094771Z",
+      "op": "release_target",
+      "revision": 557,
+      "run_id": "w08-controller-graph-continuation-20261130T0851Z",
+      "target": "oeis-a352632.R1.H1",
+      "worker": "w08"
     }
   ],
-  "revision": 556,
+  "revision": 557,
   "schema_version": 1,
   "targets": {
     "Erdos1013.erdos_1013.parts.ii.R2.H1": {
@@ -3096,16 +3096,7 @@
     },
     "oeis-a352632.R1.H1": {
       "generation": 2,
-      "lease": {
-        "expires_at": "2026-11-30T12:30:03.104718Z",
-        "heartbeat_at": "2026-11-30T11:00:03.104718Z",
-        "run_id": "w08-controller-graph-continuation-20261130T0851Z",
-        "started_at": "2026-11-30T08:52:56.132286Z",
-        "target": "oeis-a352632.R1.H1",
-        "target_generation": 2,
-        "worker": "w08",
-        "worker_generation": 5
-      },
+      "lease": null,
       "publish_intent": {
         "branch": "math-fleet/proof/4b908fbdf2dfe1838e98bc4883a87678e741368e81a18852edfd0f9704e7e905",
         "expires_at": "2026-11-30T11:12:33.281460Z",
@@ -3402,7 +3393,7 @@
       }
     }
   },
-  "updated_at": "2026-11-30T11:09:00.786939Z",
+  "updated_at": "2026-11-30T11:09:10.094771Z",
   "upstream_repository": "tharunekam/open-math-agents",
   "workers": {
     "w01": {
@@ -3489,7 +3480,7 @@
         "heartbeat_at": "2026-11-30T11:00:03.104718Z",
         "run_id": "w08-controller-graph-continuation-20261130T0851Z",
         "started_at": "2026-11-30T08:52:56.132286Z",
-        "target": "oeis-a352632.R1.H1",
+        "target": null,
         "worker_generation": 5
       }
     },
