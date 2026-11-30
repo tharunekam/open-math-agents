@@ -1,3 +1,13 @@
+# Current execution: w06 round2
+
+Run: https://github.com/tharunekam/open-math-agents/actions/runs/46357744652
+
+The current four-helper request has corrected potential6/incidence4 and new cut5/budget4. It is owned by the live w06 worker. Do not independently dispatch it. The first run returned nine kernel-checked uniform/CRT source declarations and rejected both other modules; its full evidence and independent audit are preserved under this run directory. Reuse exact successful identities and preserve rejected diagnostics. No parent conjecture is closed.
+
+Earlier chronological handoffs below are retained for provenance and are superseded by STATE.
+
+---
+
 # Execution update: w06 owns the running helper batch
 
 The19-declaration request is now submitted to the independently reviewed w06-scoped workflow at bdff32f1a3323f7d281cef6e44baa1f057303564. It shares the existing serial verification lane and retains the same pinned runtime and evidence contract. No w10 file or live request was changed.

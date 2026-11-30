@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "worker_id": "w06",
-  "updated_at": "2026-11-30T05:07:37.444377+00:00",
+  "updated_at": "2026-11-30T05:11:43.439598+00:00",
   "status": "nineteen_reviewed_helper_declarations_ready_for_kernel_pipeline",
   "active_run": "w06-complementary-lean-7cf1dcf2-f795-4b3e-bd68-1c5966f2a8e2",
   "active_target": null,
@@ -52,7 +52,7 @@
       "finite_crt_not_global_witness": true
     }
   },
-  "next_action": "Pin the exact repaired potential6/incidence4 sources and first-check cut5/budget4 sources into a four-helper request, then observe actual compiler evidence. Reuse the nine checked uniform/CRT declarations; never count rejected-module or inherited declarations as accepted. H2 schedule instantiation and parent conjectures remain open.",
+  "next_action": "Observe run46357744652 for the exact repaired potential/incidence and first cut/budget batch. Independent source reviews are complete; kernel results remain pending. Retain nine successful uniform/CRT declarations from the first run. Continue source-specific H2 credit and finite-relation bridges while preserving guards and the active worker fences.",
   "last_run": {
     "run_id": "w06-review-221cf78b-b4dc-4810-8f88-155ef6185a83",
     "worker_generation": 2,
@@ -180,7 +180,8 @@
     "source_review": "First-run uniform4/CRT5 kernel checked; potential6/incidence4 compiler-guided repairs independently reviewed; cuts5/budget4 independently reviewed and first compile pending.",
     "new_helper_declaration_candidates": 28,
     "actual_compiled_helper_modules": 4,
-    "new_kernel_checked_declarations": 9
+    "new_kernel_checked_declarations": 9,
+    "last_verification_run_id": 46357744652
   },
   "pending_verification": {
     "crt_progression_obstruction": {
@@ -220,14 +221,15 @@
       "declarations": "research/math-fleet/workers/w06/runs/20261130T040719Z/potential-schedule/verifier-input/declarations.json",
       "source_sha256": "c6ea54a6a76fd084418f6502b062f75bb760e6f4dd41e79a93fc538e17cddfc9",
       "guard_sha256": "0bce013edd421c6da30e3581ca2a15f4fade7f1efe5e73c97658395829343915",
-      "source_commit": "977acec1dcbb84b1b9bd4efa2582611349e83232",
+      "source_commit": "c2ecb1d3aa578007613629f8b3155974963de942",
       "source_review": "pass",
       "kernel_status": "not_run",
       "parent_closed": false,
       "request": "research/math-fleet/workers/w06/runs/20261130T040719Z/VERIFIER_REQUEST_BATCH.json",
-      "status": "compiler_guided_repair_review_pass_rerun_pending",
+      "status": "queued_for_actual_compiler",
       "rejected_run_id": 46356373035,
-      "guards_unchanged": true
+      "guards_unchanged": true,
+      "run_id": 46357744652
     },
     "finite-crt": {
       "source": "research/math-fleet/workers/w06/runs/20261130T040719Z/finite-crt/verifier-input/source.lean",
@@ -251,14 +253,15 @@
       "declarations": "research/math-fleet/workers/w06/runs/20261130T040719Z/incidence-second-moment/verifier-input/declarations.json",
       "source_sha256": "03636edb331d0edacd79aa536ab81455b1b3a383e2207e156eb64ba2d2d937dd",
       "guard_sha256": "4d831e427a800183a2f31e01dc1b65ffb36d7b9b280897a15bdc93b94f7d6101",
-      "source_commit": "977acec1dcbb84b1b9bd4efa2582611349e83232",
+      "source_commit": "c2ecb1d3aa578007613629f8b3155974963de942",
       "source_review": "pass",
       "kernel_status": "not_run",
       "parent_closed": false,
       "request": "research/math-fleet/workers/w06/runs/20261130T040719Z/VERIFIER_REQUEST_BATCH.json",
-      "status": "compiler_guided_repair_review_pass_rerun_pending",
+      "status": "queued_for_actual_compiler",
       "rejected_run_id": 46356373035,
-      "guards_unchanged": true
+      "guards_unchanged": true,
+      "run_id": 46357744652
     },
     "reviewed_helper_batch": {
       "request": "research/math-fleet/workers/w06/helper-verifier/request.json",
@@ -287,14 +290,56 @@
       "independent_artifact_audit": "passed_exact_nine_source_declarations_eighteen_axiom_reports_with_two_rejected_modules_preserved"
     },
     "variance-cuts": {
-      "status": "source_review_pass_first_compile_pending",
+      "status": "queued_for_actual_compiler",
       "directory": "research/math-fleet/workers/w06/runs/20261130T040719Z/variance-cuts",
-      "named_declarations": 5
+      "named_declarations": 5,
+      "run_id": 46357744652,
+      "source_commit": "c2ecb1d3aa578007613629f8b3155974963de942"
     },
     "h2-budget": {
-      "status": "source_review_pass_first_compile_pending",
+      "status": "queued_for_actual_compiler",
       "directory": "research/math-fleet/workers/w06/runs/20261130T040719Z/h2-budget",
-      "named_declarations": 4
+      "named_declarations": 4,
+      "run_id": 46357744652,
+      "source_commit": "c2ecb1d3aa578007613629f8b3155974963de942"
+    },
+    "round2": {
+      "status": "submitted_actual_verification_pending",
+      "execution_owner": "w06 current lease",
+      "request_id": "w06-repairs-and-h2-bridges-c2ecb1d3aa57",
+      "execution_commit": "64edc176203c540b494756f3ac89ca6fbed96fe8",
+      "source_commit": "c2ecb1d3aa578007613629f8b3155974963de942",
+      "run_id": 46357744652,
+      "run_url": "https://github.com/tharunekam/open-math-agents/actions/runs/46357744652",
+      "request_path": "research/math-fleet/workers/w06/helper-verifier/request.json",
+      "helpers": [
+        {
+          "id": "potential-schedule",
+          "declarations": 6,
+          "source_sha256": "17244f225fa92ff7a2150c0356114f54fe948e4bd5f65d7f7834d6bb275c75e2",
+          "guard_sha256": "0bce013edd421c6da30e3581ca2a15f4fade7f1efe5e73c97658395829343915"
+        },
+        {
+          "id": "incidence-second-moment",
+          "declarations": 4,
+          "source_sha256": "e3ec2bbdb9b5622c84c2c527c79fb4845d63248cab2bec21703a5e3546e78bd8",
+          "guard_sha256": "4d831e427a800183a2f31e01dc1b65ffb36d7b9b280897a15bdc93b94f7d6101"
+        },
+        {
+          "id": "variance-cuts",
+          "declarations": 5,
+          "source_sha256": "5f16123d03e48d8b2e2a837d022b1e50549e1544b14afb285217c082e108ab9b",
+          "guard_sha256": "dd159f07250346f66d0ceeccabaa68a2d007a01f95c94d6ef789970d6d05fd6f"
+        },
+        {
+          "id": "h2-budget",
+          "declarations": 4,
+          "source_sha256": "03a3d8991235fbdc9d9839d2aedc7be8c2cb43f14b3614c9c38a2b1f42d840cd",
+          "guard_sha256": "a2cb4815daf1b16138701e19d010d4581368de71d8cfdbdfdb02aee774454dd2"
+        }
+      ],
+      "declarations": 19,
+      "do_not_duplicate": true
     }
   },
   "main_subchat_handoff": "research/math-fleet/workers/w06/runs/20261130T040719Z/REQUEST_TO_W10.md",
