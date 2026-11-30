@@ -1,0 +1,214 @@
+{
+  "schema_version": 1,
+  "status": "pass_source_and_full_guards_after_exact_observed_error_repair_pending_actual_compilation",
+  "repository": "tharunekam/open-math-agents",
+  "published_snapshot_commit": null,
+  "reviewer_role": "independent mathematical and pinned-API reviewer",
+  "combined_source": {
+    "filename": "ColorCoverCompletion.lean",
+    "bytes": 49002,
+    "sha256": "8899c8b4cbfff7c1df9798a027cd74c877aa6aebc7d1f92e44ef60794530d538",
+    "git_blob": "7a52269fd37927d8ff7a3a1cb7df9ef9d107dc0b"
+  },
+  "combined_guards": {
+    "filename": "ColorCoverCompletionGuards.lean",
+    "bytes": 17912,
+    "sha256": "ec324b3330b1fb66aa3b53e654a3587aafbaa1893a9e3e7e88b0acb918655376",
+    "git_blob": "e844a006b6b2a51e0f1cbcdd2d530b626c05647c"
+  },
+  "prefix_binding": {
+    "immutable_prior19_source_bytes": 26499,
+    "immutable_prior19_source_sha256": "d2f938656c0f4f355a9ca512c64949e9e5011037b76790ee746f0d485e288282",
+    "immutable_prior19_source_git_blob": "bf8df4708fb2b379458a2e062a80432a29af78ae",
+    "immutable_prior19_guard_bytes": 9400,
+    "immutable_prior19_guard_sha256": "a2f7bf755d6889cb1c15256019e3014af0b0383d2e58659a3976cf5115f54484",
+    "immutable_prior19_guard_git_blob": "2b93272e323d75499b280f39feacaef5cef92463",
+    "exact_immutable_prefixes": true,
+    "source_delta_from_recurrence": "exactly remove the observed bad 34-byte change line, then append the reviewed MinimumDecomposition and CoverBudget files, with two newline separators",
+    "guard_delta_from_recurrence": "retain exact recurrence guard prefix then append the two reviewed full guard files, with two newline separators",
+    "no_other_edits": true
+  },
+  "reviewed_appendices": [
+    {
+      "filename": "FiniteTransportAppend.lean",
+      "bytes": 3488,
+      "sha256": "5829a408e3ef56be884acad1ce32f6d3a15ef7c5406acfb12360df65c655d260",
+      "git_blob": "7ca8bd2ddf08c36ece5be7da262e8cdde6600c28"
+    },
+    {
+      "filename": "LiteralRecurrenceAppend.lean",
+      "bytes": 6239,
+      "sha256": "766969dd7cbb24a465c2d75507cf9de3992a12152ca80692aa742bd5d2d25090",
+      "git_blob": "48cc27baa22d6cea8d9cb2b930e396e8bdf2dff1"
+    },
+    {
+      "filename": "FiniteTransportGuardsAppend.lean",
+      "bytes": 1982,
+      "sha256": "1c27aedf8ead4c76909e3d72da6a2cb58e1ef7c33875fcd0741fc5ad9e0a5953",
+      "git_blob": "f2836229e109984f5c3d332c985e07d8874536b1"
+    },
+    {
+      "filename": "LiteralRecurrenceGuardsAppend.lean",
+      "bytes": 1040,
+      "sha256": "bf0c47e100d6f4fd94285e52035ee7aad17318fffd4d5b2a3114743c6f16a939",
+      "git_blob": "83f82a06721b1e1bed2507e843f44cd2e97a2320"
+    },
+    {
+      "filename": "MinimumDecompositionAppend.lean",
+      "bytes": 4021,
+      "sha256": "50564eada813fdecdd1ff44a61e1523d67bfe5df88e18b23580f3975a1f114e4",
+      "git_blob": "b2a87b9077f74cd0059a0e96dba888e11b3124b8"
+    },
+    {
+      "filename": "MinimumDecompositionGuardsAppend.lean",
+      "bytes": 1447,
+      "sha256": "33eac692ae862b11d2c826083a7d37af8fee0dc970442ac6d699573d0d1d10ff",
+      "git_blob": "d62f6f09c2ad2f8e915e34fba1ce7dfff4566ea2"
+    },
+    {
+      "filename": "CoverBudgetAppend.lean",
+      "bytes": 2854,
+      "sha256": "9f88795412fcbbffaf35ca02b0b850beaa3f6c8644960bd5d0181f4c36ca3609",
+      "git_blob": "528068e699430337c3201f19289ad46e4f611279"
+    },
+    {
+      "filename": "CoverBudgetGuardsAppend.lean",
+      "bytes": 1029,
+      "sha256": "5323407dd21c0dc4fd85627360ecf77ff8b5b1c75de17509e1e626841c8a00fe",
+      "git_blob": "2cbc4882edf7306d6fd1ddfc4f548cef3d4ec80e"
+    }
+  ],
+  "selected_theorems": [
+    "full_neighborhood_cover",
+    "full_neighborhood_extension",
+    "independent_cover_card",
+    "tau_le_of_independent_cover",
+    "independent_cover_at_tau",
+    "tau_le_card",
+    "independent_cover_of_finite_family",
+    "independent_cover_map_iso",
+    "triangle_free_exact_witness",
+    "literal_minimum_cover_recurrence",
+    "tau_base_eq_clone_card_of_literal_minimum",
+    "literal_cover_budget_iff"
+  ],
+  "mathematical_findings": [
+    "Finite family transport reindexes the actual family with Fintype.equivFin and its inverse, preserving its cardinality and full coloring property.",
+    "Graph-isomorphism transport uses inverse-image independent sets and pulls back each coloring along the graph homomorphism; it preserves the exact palette and family size.",
+    "Positive exact chromatic witnesses are constructed inductively from the neighborhood extension, with the one-vertex empty graph as the one-color base case.",
+    "Both outer natural-number defining sets in the recurrence have explicit witnesses before any minimum membership lemma is invoked.",
+    "The upper recurrence inequality uses an attained cover of a cost-minimizing base, constructs its triangle-free extension, and relabels the finite vertex type onto Fin.",
+    "The lower recurrence inequality uses a minimum-order successor-chromatic graph, explicitly obtains a vertex from noncolorability, and applies the previously verified literal-minimum base theorem.",
+    "The reverse decomposition supplies an actual independent covering family. Finite reindexing and graph-isomorphism transport put that family on a Fin-indexed base before bounding tau.",
+    "All cardinal equalities account for original vertices, clone vertices and the single apex. The recurrence's chromatic shifts agree in the source, defining sets and guard.",
+    "The guard expands the cover infimum completely through tau, HasIndependentCover and Covers, preserving every quantified proper coloring and every omitted apex color.",
+    "Every minimum-order graph's vertex decomposition attains the exact cover minimum. The upper bound is its actual neighborhood cover; the reverse inequality replaces it with an attained minimum cover and compares finite graph orders.",
+    "The final cancellation in the decomposition theorem first removes the apex one from the right of both expressions, then removes the unchanged original order from the left.",
+    "The pointwise weighted budget theorem attains an actual minimum cost and its cover in the forward direction; the reverse direction inserts an arbitrary explicit cover using tau's lower-bound property.",
+    "The weighted budget theorem permits weight zero because graph/cover existence is already established and the proof uses only monotonic multiplication, without division or positive-weight cancellation."
+  ],
+  "guard_findings": [
+    "Finite-family transport retains arbitrary independent vertex and family universes and assumes only Fintype J, family independence and the full cover property.",
+    "Isomorphism transport retains arbitrary independent source and target vertex universes, with no added finiteness or triangle-free hypothesis.",
+    "Positive exact witnesses include every natural k, including zero.",
+    "The recurrence retains hk>0. Its base palette is k+1 and target chromatic number is cast(k+1)+1.",
+    "All three infimum occurrences in the fully expanded recurrence guard use the actual canonical constant _root_.InfSet.sInf.",
+    "The fully expanded recurrence statement is definitionally identical to the source after unfolding tau, HasIndependentCover and Covers.",
+    "All four guard proofs reference the root-qualified corresponding source theorem. No scope weakening or replacement definition was found.",
+    "The decomposition guard retains arbitrary vertex universe, all three finite type instances, positive shifted index, triangle-freeness, noncolorability and the exact literal minimum hypothesis.",
+    "The decomposition conclusion expands tau into the full finite independent-cover infimum on OriginalAt, with every palette quantifier at k+1.",
+    "The weighted budget guard retains arbitrary natural weight and budget, and expands HasIndependentCover and Covers into a complete explicit independent family condition.",
+    "All 31 source theorem declarations and 31 independent guard declarations are present; the next run must select all twelve unaccepted pairs and return 24 actual source/guard axiom reports."
+  ],
+  "edge_cases": {
+    "base_palette_one_excluded_by_hk": true,
+    "unrestricted_transport_universes": true,
+    "finite_index_type_may_be_empty": true,
+    "minimum_sets_nonempty_before_attainment": true,
+    "positive_graph_existence_includes_k_zero": true
+  },
+  "pinned_apis": {
+    "mathlib_commit": "0df444a360eaa60ab8c11dca51a86af692955474",
+    "files": [
+      {
+        "path": "Mathlib/Combinatorics/SimpleGraph/Coloring/Vertex.lean",
+        "git_blob": "8116036b084a495c605567b6888bbf1adfc8bee1",
+        "checked": [
+          "chromaticNumber_congr",
+          "chromaticNumber_bot",
+          "chromaticNumber_eq_iff_colorable_not_colorable",
+          "colorable_zero_iff",
+          "Colorable.mono"
+        ]
+      },
+      {
+        "path": "Mathlib/Combinatorics/SimpleGraph/Maps.lean",
+        "git_blob": "f3d3129244c99f620ce228df926c0cad29d716bc",
+        "checked": [
+          "Hom.comp",
+          "Hom.map_adj",
+          "RelIso.apply_symm_apply",
+          "RelIso.symm_apply_apply",
+          "overFin",
+          "overFinIso"
+        ]
+      },
+      {
+        "path": "Mathlib/Order/Lattice/Nat.lean",
+        "git_blob": "a16dcb6fe4b5cfebaf1d74107b55a6f4afe47df1",
+        "checked": [
+          "Nat.sInf_mem",
+          "Nat.sInf_le"
+        ]
+      },
+      {
+        "path": "Mathlib/Order/SetNotation.lean",
+        "git_blob": "7704edbb335989410bd491805f6bbad58a10a1a4",
+        "checked": [
+          "InfSet.sInf canonical projection"
+        ]
+      }
+    ]
+  },
+  "lexical_policy": {
+    "status": "pass",
+    "verifier_commit": "bbd03cf51dffbae70b761c0cd3d89c4d61adaf8c",
+    "verifier_git_blob": "30c9292859b1742cf86e683e12cffccf1b9d50cc",
+    "extracted_pure_functions": [
+      "require",
+      "stripped_comments",
+      "check_source_policy"
+    ],
+    "source_imports": [
+      "Mathlib.Data.Fintype.Option",
+      "Mathlib.Data.Fintype.Sum",
+      "Mathlib.Combinatorics.SimpleGraph.Coloring.Vertex"
+    ],
+    "guard_imports": []
+  },
+  "concrete_mathematical_defect_found": false,
+  "concrete_pinned_api_defect_found": false,
+  "actual_compilation_performed_by_reviewer": false,
+  "expected_new_theorem_pairs": 12,
+  "expected_new_actual_axiom_reports": 24,
+  "total_source_and_guard_theorem_pairs": 31,
+  "actual_catalog_h3_imported": false,
+  "Erdos1013_R2_H2_solved": false,
+  "novelty_claimed": false,
+  "remote_mutations": 0,
+  "repair": {
+    "failed_run": 46372381553,
+    "previous_precompile_review_did_not_detect_elaboration_mismatch": true,
+    "previous_run_new_acceptance_count": 0,
+    "removed_line": "    change G.Adj (e.symm (e v)) x",
+    "removed_bytes_including_newline": 34,
+    "statement_or_guard_changes": false,
+    "revised_filename": "FiniteCoverMinimumAppend.lean",
+    "revised_bytes": 3058,
+    "revised_sha256": "b2c719f6d8c7fc053894081ee6f3da482eca10d00023a77246f05b11aafb52dc",
+    "revised_git_blob": "19be792cad8120ec2cd9719356724aa104eddce0",
+    "reintroducing_only_removed_line_reconstructs_previous_exact_source": true,
+    "rationale": "The original goal and hx remain in neighborSet-membership form. Simplifying the inverse equivalence directly avoids the unnecessary adjacency-form elaboration mismatch."
+  },
+  "review_is_kernel_acceptance": false
+}

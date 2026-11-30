@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "worker_id": "w10",
-  "updated_at": "2026-11-30T07:34:18Z",
+  "updated_at": "2026-11-30T07:43:20Z",
   "status": "active_color_cover_recurrence_verification",
   "active_run": {
     "run_id": "w10-color-cover-recurrence-20261130T0711Z",
@@ -790,8 +790,30 @@
       "selected_new_statement_pairs": 12,
       "expected_actual_reports": 24,
       "source_review": "pass",
-      "compiler_status": "pending_fresh_request",
-      "R2_H2_solved": false
+      "compiler_status": "queued_for_hosted_runner",
+      "R2_H2_solved": false,
+      "request_commit": "cc6ee20ac5fe679e84b014fed2b3778f265e06e1",
+      "actual_run_id": 46374809334
+    },
+    "blowup_packet": {
+      "source_path": "research/math-fleet/workers/w10/runs/20261130T0711Z-color-cover/ColorCoverBlowup.lean",
+      "guard_path": "research/math-fleet/workers/w10/runs/20261130T0711Z-color-cover/ColorCoverBlowupGuards.lean",
+      "identity": {
+        "source": {
+          "bytes": 51445,
+          "sha256": "5e2342bb000b27f8e57488ceb504f74ba00af8fac13323bee20255f3c55c0b6c",
+          "git_blob": "c02245b9a2c2913e296e5632287a5a5829b5a2d5"
+        },
+        "guard": {
+          "bytes": 19782,
+          "sha256": "7f16489ddac24065ace2e48fc72c24ad5e9beac12c5e0827c2abc3f68570431d",
+          "git_blob": "cff6316392bf1bf83e50914c692b09bf241a6d93"
+        }
+      },
+      "selected_new_statement_pairs": 2,
+      "expected_actual_reports": 4,
+      "source_review": "pass",
+      "compiler_status": "not_requested_until_completion_result_is_consumed"
     }
   }
 }
