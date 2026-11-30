@@ -1,10 +1,15 @@
 {
   "schema_version": 1,
   "worker_id": "w01",
-  "updated_at": "2026-11-30T06:29:56Z",
-  "status": "complete_four_exact_intermediate_proofs_merged",
-  "active_run": null,
-  "active_target": null,
+  "updated_at": "2026-11-30T06:51:54.595Z",
+  "status": "verification_pending_exact_erdos386_forall_H1",
+  "active_run": {
+    "run_id": "w01-scheduled-20261130T0645Z",
+    "worker_generation": 8,
+    "target_generation": 1,
+    "control_take_commit": "f8cca1e5db1a12f2b67c90a387ce417c26abf417"
+  },
+  "active_target": "Erdos386.erdos_386.variants.forall.R1.H1",
   "control_branch": "research/math-fleet-control",
   "research_branch": "research/math-fleet/w01",
   "seed": {
@@ -126,7 +131,7 @@
       "independent_new_review": false
     }
   },
-  "next_action": "On the next worker run, acquire a new worker lease, refresh admission for Erdos386.erdos_386.variants.forall.R1.H1 using the saved continuation, then acquire its exact target lease and prove the primeFactors image identity. Four completed proof PRs need no resubmission. All parent H2 obligations remain separate.",
+  "next_action": "Inspect the exact-head hosted verification run for Erdos386 forall R1.H1; repair actual diagnostics if any; obtain independent proof and adapter/artifact review at identical SHA256. Recheck admission, original full-coordinator publication intent and exact target fences before any proof PR. H2 is not closed.",
   "last_run": {
     "run_id": "w01-exact-finite-20261130T0520Z",
     "worker_generation": 7,
@@ -325,8 +330,65 @@
     "private_ids_committed": false,
     "other_tasks_changed": false
   },
-  "current_run_path": "research/math-fleet/workers/w01/runs/20261130T0520Z",
-  "current_work": null,
+  "current_run_path": "research/math-fleet/workers/w01/runs/20261130T0645Z",
+  "current_work": {
+    "target": "Erdos386.erdos_386.variants.forall.R1.H1",
+    "stage": "research",
+    "verification": "verification_pending",
+    "proof_path": "proofs/Erdos386.erdos_386.variants.forall.R1.H1.lean",
+    "proof_sha256": "d7f0fb23af15cf3c80dc03de661054856a62d6e9caeac1b96514f9e1b8f894b2",
+    "proof_git_blob": "3af10fba1e5bc582b3bc421d902358224bb099f2",
+    "main_pin": "5f6ad4f06bff89441b747a758069a716ffaac40e",
+    "reduction_blob": "f2d927ee05b287659bb3b02ce45a606f44dba3e2",
+    "sibling_blob": "3815f101ea32b6a2f549b962ede403bba77dc93c",
+    "worker_generation": 8,
+    "target_generation": 1,
+    "target_lease_commit": "f8cca1e5db1a12f2b67c90a387ce417c26abf417",
+    "admission": {
+      "prior_snapshot": "research/math-fleet/workers/w01/runs/20261130T0520Z/continuation/NEXT_TARGET.md",
+      "main_compare_changed_paths": [
+        "proofs/Erdos324.erdos_324.R1.H1.lean"
+      ],
+      "open_prs": [
+        26,
+        22,
+        20,
+        17,
+        16,
+        3
+      ],
+      "all_changed_files_checked": true,
+      "control_revision": 336,
+      "no_target_or_override_before_take": true,
+      "local_pending_settled_status_overrides_matches": 0,
+      "local_issue_search_matches": 0,
+      "legacy_external_status": "intentionally unobserved"
+    },
+    "runtime": {
+      "local_lean": null,
+      "local_lake": null,
+      "local_python": "/opt/pyvenv/bin/python3",
+      "local_git_dns_unresolved": true,
+      "hosted_verification_workflow": ".github/workflows/math-fleet-w01-erdos386-forall-verify.yml",
+      "checker": "e191f84ed55c2358d609a1160837cbc1397e06bd",
+      "checker_script_blob": "0863c4994bab16c572c45e96c10ce850144e9a47",
+      "verifier": "e7ef1b98250fda5d75b8dfbcb111e063e2d31bf8",
+      "lean": "4.33.1",
+      "formal_conjectures": "9097e2f90e66d2f6244209cb1c07f7120d17ec53",
+      "mathlib": "0df444a360eaa60ab8c11dca51a86af692955474"
+    },
+    "independent_review": "pending; no independent subagent tool exposed",
+    "model_selection_verified": false,
+    "kernel_checked": false,
+    "official_checked": false,
+    "submitted": false,
+    "accepted": false,
+    "parent_closed": false,
+    "wrapper_sha256": "77fccaab0360f17a31f19daee1d33bbd5c98b7e20fc6c04283c837aac7d81565",
+    "workflow_sha256": "6015f689f6d76195021c237646d4bd6b3d4edda3cb34e55fe3f226af32e7d645",
+    "wrapper_template_blob": "c0526cf532b615baf5343d02c1c26dd263a6a2bc",
+    "workflow_template_blob": "5c5a0bf71599ad8b0c17c3498024a571f7a98a47"
+  },
   "current_run_completed_checks": [
     {
       "target": "oeis-a350012.R1.H1",
@@ -455,7 +517,7 @@
     "full_parent_conjectures_solved": 0,
     "legacy_upstream_submission_claimed": false
   },
-  "legacy_fields_scope": "Seed, source_checkpoint, evidence, last_run and previous_run preserve earlier history. current_run_summary, current_work and current_run_completed_checks describe this run.",
+  "legacy_fields_scope": "All earlier evidence, last_run, current_run_summary and current_run_completed_checks describe prior completed runs, retained unchanged. current_work and active_run describe the new exact Erdos386 conditional proof.",
   "next_run_candidate": {
     "id": "Erdos386.erdos_386.variants.forall.R1.H1",
     "status": "unclaimed_research_lead_no_proof_authored",

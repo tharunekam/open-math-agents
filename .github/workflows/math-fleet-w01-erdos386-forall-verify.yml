@@ -1,0 +1,151 @@
+name: math-fleet-w01-erdos386-forall-verify
+run-name: "Verify Erdős 386 forall R1.H1 · ${{ github.sha }}"
+
+on:
+  push:
+    branches: [research/math-fleet/w01]
+    paths:
+      - .github/workflows/math-fleet-w01-erdos386-forall-verify.yml
+      - research/math-fleet/workers/w01/verify_erdos386_forall.py
+      - proofs/Erdos386.erdos_386.variants.forall.R1.H1.lean
+
+permissions:
+  contents: read
+
+concurrency:
+  group: math-fleet-w01-a350012-verify
+  queue: max
+  cancel-in-progress: false
+
+jobs:
+  verify:
+    if: github.repository == 'tharunekam/open-math-agents'
+    runs-on: ubuntu-24.04
+    # Official limits: 20 minutes for imports, then 30 minutes for the proof.
+    # This leaves a bounded setup period and time to upload failure evidence.
+    timeout-minutes: 95
+    env:
+      ELAN_HOME: ${{ github.workspace }}/.elan
+      OMA_FC: ${{ github.workspace }}/fc
+      LEAN_NUM_THREADS: '1'
+    steps:
+      - name: Check out the proof, driver and workflow at the pushed owner commit
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          ref: ${{ github.sha }}
+          path: source
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /.github/workflows/math-fleet-w01-erdos386-forall-verify.yml
+            /proofs/Erdos386.erdos_386.variants.forall.R1.H1.lean
+            /research/math-fleet/workers/w01/verify_erdos386_forall.py
+
+      - name: Check out the previously tested verifier from the owner repository
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          ref: e7ef1b98250fda5d75b8dfbcb111e063e2d31bf8
+          path: control
+          persist-credentials: false
+          sparse-checkout: |
+            .github/workflows
+            research/math-fleet/verifier
+
+      - name: Check out the exact official checker bytes from the owner repository
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          ref: e191f84ed55c2358d609a1160837cbc1397e06bd
+          path: checker
+          persist-credentials: false
+          sparse-checkout: |
+            tools
+            data
+            reductions
+            statements
+
+      - name: Fetch the public pinned formal-conjectures build input anonymously
+        shell: bash
+        run: |
+          set -euo pipefail
+          unset GH_TOKEN GITHUB_TOKEN GIT_ASKPASS SSH_ASKPASS
+          export GIT_TERMINAL_PROMPT=0
+          export GIT_CONFIG_NOSYSTEM=1 GIT_CONFIG_GLOBAL=/dev/null
+          unset GIT_CONFIG_COUNT GIT_CONFIG_PARAMETERS
+          git init --quiet fc
+          git -C fc remote add origin https://github.com/google-deepmind/formal-conjectures.git
+          git -C fc -c credential.helper= -c http.extraHeader= fetch --no-tags --depth=1 origin 9097e2f90e66d2f6244209cb1c07f7120d17ec53
+          git -C fc checkout --quiet --detach 9097e2f90e66d2f6244209cb1c07f7120d17ec53
+
+      - name: Verify source hashes, toolchain pins and official lint
+        run: python3 -I source/research/math-fleet/workers/w01/verify_erdos386_forall.py prepare
+
+      - name: Restore exact trusted compiler and dependency cache
+        id: cache
+        uses: actions/cache/restore@0057852bfaa89a56745cba8c7296529d2fc39830 # v4
+        with:
+          path: |
+            ${{ github.workspace }}/.elan
+            ${{ github.workspace }}/fc/.lake
+          key: math-fleet-v1-${{ runner.os }}-${{ runner.arch }}-lean4.33.1-fc9097e2f90e66d2f6244209cb1c07f7120d17ec53-mathlib0df444a360eaa60ab8c11dca51a86af692955474-checkere191f84ed55c2358d609a1160837cbc1397e06bd
+
+      - name: Install pinned Lean and retrieve pinned dependency cache
+        timeout-minutes: 20
+        env:
+          CACHE_HIT: ${{ steps.cache.outputs.cache-hit }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          unset GH_TOKEN GITHUB_TOKEN GIT_ASKPASS SSH_ASKPASS GIT_CONFIG_COUNT GIT_CONFIG_PARAMETERS
+          export GIT_TERMINAL_PROMPT=0 GIT_CONFIG_NOSYSTEM=1 GIT_CONFIG_GLOBAL=/dev/null
+          echo "$ELAN_HOME/bin" >> "$GITHUB_PATH"
+          {
+            if [ "$CACHE_HIT" != true ]; then
+              curl -fsSL --retry 3 --retry-delay 5 --max-time 90 \
+                https://raw.githubusercontent.com/leanprover/elan/3cc76985a1becb3c03cd65c1c5007e6f186ae474/elan-init.sh \
+                -o evidence/elan-init.sh
+              echo 'a620ff1641616222c8d37c54845492004bb84d6877cdbc944dd65c1aa685bf53  evidence/elan-init.sh' | sha256sum --check
+              sh evidence/elan-init.sh -y --no-modify-path --default-toolchain none
+              cd "$OMA_FC"
+              "$ELAN_HOME/bin/lake" exe cache get
+            else
+              echo 'Restored exact cache; dependency and compiler identity checks follow.'
+            fi
+          } 2>&1 | tee "$GITHUB_WORKSPACE/evidence/setup.log"
+
+      - name: Record actual compiler versions and check every dependency revision
+        run: python3 -I source/research/math-fleet/workers/w01/verify_erdos386_forall.py environment
+
+      # Save only the trusted bootstrap/dependencies. Never save after compiling a proof.
+      - name: Save trusted cache before any submitted proof executes
+        if: steps.cache.outputs.cache-hit != 'true'
+        uses: actions/cache/save@0057852bfaa89a56745cba8c7296529d2fc39830 # v4
+        with:
+          path: |
+            ${{ github.workspace }}/.elan
+            ${{ github.workspace }}/fc/.lake
+          key: ${{ steps.cache.outputs.cache-primary-key }}
+
+      - name: Run unmodified official checker and capture complete evidence
+        timeout-minutes: 52
+        run: python3 -I source/research/math-fleet/workers/w01/verify_erdos386_forall.py check
+
+      - name: Bind actual guard, full axiom report and exit code
+        if: always()
+        run: python3 -I source/research/math-fleet/workers/w01/verify_erdos386_forall.py finalize
+
+      - name: Upload actual verification evidence
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+        with:
+          name: math-fleet-w01-erdos386-forall-${{ github.sha }}-${{ github.run_attempt }}
+          path: evidence/
+          if-no-files-found: error
+          retention-days: 30
+
+      - name: Show real proof diagnostics and statement-guard evidence
+        if: always()
+        run: python3 -I source/research/math-fleet/workers/w01/verify_erdos386_forall.py report
+
+      - name: Require acceptance for the pushed proof
+        if: always()
+        run: python3 -I source/research/math-fleet/workers/w01/verify_erdos386_forall.py gate
