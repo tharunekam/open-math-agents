@@ -1,0 +1,420 @@
+{
+  "repository": "tharunekam/open-math-agents",
+  "reviewer": "/root/fleet_control",
+  "verdict": "PASS_exact_final_dependency_binding",
+  "kernel_status": "UNCOMPILED",
+  "source": {
+    "bytes": 251169,
+    "sha256": "fb515f271b83471cade5cab448091e0270b39b8f069148e39b410fcab13a6f95",
+    "git_blob": "0a40292aa6725493c2fb05de696d349cc849653e"
+  },
+  "input_manifest": {
+    "bytes": 8751,
+    "sha256": "7bc9220e4ecfa41251751fd5ef892f1b203adf8f73a337c606c99d698d183847",
+    "git_blob": "7653dea141b2221a978068d2e2ff1674aec0bcdc"
+  },
+  "assembly_manifest": {
+    "bytes": 17801,
+    "sha256": "5113a01567f86cb3ebaa02567b1c8e72d4331ad5bdc8d1f8a5b76bf9feb1a9f5",
+    "git_blob": "d7fcf42fc36f254e1fdae375fbf1d213a6a0acd4"
+  },
+  "source_limit_bytes": 262144,
+  "remaining_source_bytes": 10975,
+  "components": [
+    {
+      "id": "local_host_bundle",
+      "path": "fleet_w01_w05/h2-local-host-pool-continuation/H2LocalHostPool.lean",
+      "original": {
+        "bytes": 103948,
+        "sha256": "1be55423e3a72fb81248eb215cdce771897871c78ac2d537876273832d819be3",
+        "git_blob": "b9ac6b53d8502be201702c7515d2f64bafaf5686"
+      },
+      "selected": {
+        "bytes": 103948,
+        "sha256": "1be55423e3a72fb81248eb215cdce771897871c78ac2d537876273832d819be3",
+        "git_blob": "b9ac6b53d8502be201702c7515d2f64bafaf5686"
+      },
+      "output_byte_range": [
+        0,
+        103948
+      ],
+      "selection": "whole",
+      "independent_repair_review": {
+        "md": "967cb07be0ecae2f59921f5a9be5dd0ea324b7b20c8a9c44b5cd8124553f517a",
+        "json": "56da2ae00201f31224def4ce2eddbea0859e34a3b4a7ae1fb83a5d3266732181"
+      }
+    },
+    {
+      "id": "matching",
+      "path": "continuation/ci/46363804420/matching-damage/source.lean",
+      "original": {
+        "bytes": 11615,
+        "sha256": "383c3ba9bc6ac47f30b6632c3a626b059a6d63fe5e09d8dc9838b82690cf2d47",
+        "git_blob": "01c74916a825c351c9a2f0be5fca2be5f881b60e"
+      },
+      "selected": {
+        "bytes": 11600,
+        "sha256": "390774dbf32654f5bc352ea623a80a330259844d817dba852a8da10ed394f785",
+        "git_blob": "76eac21b4137139645a8a8b8bb5c567626bb4374"
+      },
+      "output_byte_range": [
+        103950,
+        115550
+      ],
+      "selection": "remove_leading_mathlib_import",
+      "independent_repair_review": {}
+    },
+    {
+      "id": "statistics",
+      "path": "fleet_control/continuation/h2_local_statistics/H2LocalPoolStatistics.append.lean",
+      "original": {
+        "bytes": 13544,
+        "sha256": "3b3aef438b56713112daf5637768651b3bca9111de2910ed8640c72788deb108",
+        "git_blob": "5076744b0379b6c50a30b1ed1ff6d16e5542e001"
+      },
+      "selected": {
+        "bytes": 13544,
+        "sha256": "3b3aef438b56713112daf5637768651b3bca9111de2910ed8640c72788deb108",
+        "git_blob": "5076744b0379b6c50a30b1ed1ff6d16e5542e001"
+      },
+      "output_byte_range": [
+        115552,
+        129096
+      ],
+      "selection": "whole",
+      "independent_repair_review": {
+        "md": "95344fbfe53c37694da689d2d9ea470cfa7d590a9172b4ee57378cfd19195fb5",
+        "json": "7290b74297d1748df19a0dc699d559227f22ca1d97b188b3864d32dc20b49b52"
+      }
+    },
+    {
+      "id": "potential",
+      "path": "continuation/published/research/math-fleet/workers/w06/runs/20261130T040719Z/potential-schedule/verifier-input/source.lean",
+      "original": {
+        "bytes": 15237,
+        "sha256": "17244f225fa92ff7a2150c0356114f54fe948e4bd5f65d7f7834d6bb275c75e2",
+        "git_blob": "92377af81f179eec4c02ce65c3d1e3e9762f6283"
+      },
+      "selected": {
+        "bytes": 15222,
+        "sha256": "f7c9eb7838e4db2c4d0c53bb2fd403969d6d3e6f185b6429f3b0115e25923112",
+        "git_blob": "4b86bd45cb9befca952a2634c328658e5f7a60eb"
+      },
+      "output_byte_range": [
+        129098,
+        144320
+      ],
+      "selection": "remove_leading_mathlib_import",
+      "independent_repair_review": {}
+    },
+    {
+      "id": "host_history",
+      "path": "continuation/h2-history/HostHistory.lean",
+      "original": {
+        "bytes": 7676,
+        "sha256": "1d2d8b8bd4a46bba0700479a36005a1439f2e8a9f63b50debf3e1170ab588817",
+        "git_blob": "972300e3a59c653996bf3642e4f9477beaa931f2"
+      },
+      "selected": {
+        "bytes": 7661,
+        "sha256": "40e5ad2a2310307c022fde527ab3476a829f11416047524c13d9f91623c2b3b7",
+        "git_blob": "6f513261536d4a5d3d7fe4a3bf9056d2faa796bf"
+      },
+      "output_byte_range": [
+        144322,
+        151983
+      ],
+      "selection": "remove_leading_mathlib_import",
+      "independent_repair_review": {}
+    },
+    {
+      "id": "concrete_schedule",
+      "path": "fleet_w06_w10/continuation/concrete_history_schedule/ConcreteHistorySchedule.append.lean",
+      "original": {
+        "bytes": 10728,
+        "sha256": "ccd76851d11db263d13476c40dc4087b3b5ad081dcbb1a894796f89a6d718278",
+        "git_blob": "3ce50864acb8df20fd34f3c38daf8fcec922ea1a"
+      },
+      "selected": {
+        "bytes": 10728,
+        "sha256": "ccd76851d11db263d13476c40dc4087b3b5ad081dcbb1a894796f89a6d718278",
+        "git_blob": "3ce50864acb8df20fd34f3c38daf8fcec922ea1a"
+      },
+      "output_byte_range": [
+        151985,
+        162713
+      ],
+      "selection": "whole",
+      "independent_repair_review": {}
+    },
+    {
+      "id": "frozen_tests",
+      "path": "fleet_w06_w10/continuation/frozen_tests/FrozenTestHistory.append.lean",
+      "original": {
+        "bytes": 5899,
+        "sha256": "c4e35cf91c44e4788ce5c056f97998414c4b43833a5cdba25c31a571d915a3bf",
+        "git_blob": "b41ed92ae5aaab058d589b3652ce208e24897db8"
+      },
+      "selected": {
+        "bytes": 5899,
+        "sha256": "c4e35cf91c44e4788ce5c056f97998414c4b43833a5cdba25c31a571d915a3bf",
+        "git_blob": "b41ed92ae5aaab058d589b3652ce208e24897db8"
+      },
+      "output_byte_range": [
+        162715,
+        168614
+      ],
+      "selection": "whole",
+      "independent_repair_review": {}
+    },
+    {
+      "id": "history_loads",
+      "path": "continuation/h2-history-loads/H2HistoryLoads.append.lean",
+      "original": {
+        "bytes": 7167,
+        "sha256": "aacfe429c76a6ee600314bd6bac63bc1269ac7270ca04fe442cfab59743ae322",
+        "git_blob": "c0bb0e0370fd299bb892590c90f2e1ee62c2e551"
+      },
+      "selected": {
+        "bytes": 7167,
+        "sha256": "aacfe429c76a6ee600314bd6bac63bc1269ac7270ca04fe442cfab59743ae322",
+        "git_blob": "c0bb0e0370fd299bb892590c90f2e1ee62c2e551"
+      },
+      "output_byte_range": [
+        168616,
+        175783
+      ],
+      "selection": "whole",
+      "independent_repair_review": {}
+    },
+    {
+      "id": "choice_lift",
+      "path": "fleet_w01_w05/h2-choice-lift-continuation/MatchingChoiceLift.append.lean",
+      "original": {
+        "bytes": 13461,
+        "sha256": "a52b0b8ebf4e85e625b1fa0bba8bbecfabc42214a157fe28c9fd22011a930503",
+        "git_blob": "dbe5ce2f0ac048fc8c2d91e1c5fbd347b75364fa"
+      },
+      "selected": {
+        "bytes": 13461,
+        "sha256": "a52b0b8ebf4e85e625b1fa0bba8bbecfabc42214a157fe28c9fd22011a930503",
+        "git_blob": "dbe5ce2f0ac048fc8c2d91e1c5fbd347b75364fa"
+      },
+      "output_byte_range": [
+        175785,
+        189246
+      ],
+      "selection": "whole",
+      "independent_repair_review": {
+        "md": "ffe400d0cf3be04fe85692c7206e547f893cf300df0e5ad2980db49df2ec14dd",
+        "json": "7f817fbaa9a8a05d69fda5e4f9e0e5f4975f781f3bb2bd8aa76a361208e2caa6"
+      }
+    },
+    {
+      "id": "load_budget",
+      "path": "fleet_w06_w10/continuation/h2_budget/H2LoadBudget.lean",
+      "original": {
+        "bytes": 3673,
+        "sha256": "03a3d8991235fbdc9d9839d2aedc7be8c2cb43f14b3614c9c38a2b1f42d840cd",
+        "git_blob": "4af1e6fbd6b5ba371ebd9856495203681380ecd9"
+      },
+      "selected": {
+        "bytes": 3658,
+        "sha256": "eb3bd355982c07bf0c5678c5d667b105fda965547aa181627868bd5f144a12b6",
+        "git_blob": "c4acf8e08b9b92bdd08a7fd7343bfc5c9dfc5630"
+      },
+      "output_byte_range": [
+        189248,
+        192906
+      ],
+      "selection": "remove_leading_mathlib_import",
+      "independent_repair_review": {}
+    },
+    {
+      "id": "test_budget",
+      "path": "continuation/h2-test-budget/H2TestBudget.append.lean",
+      "original": {
+        "bytes": 4841,
+        "sha256": "f25970e10aa249a1505262def602dc121edb8d51243ab6adcb06b5c9580f47fc",
+        "git_blob": "eb67c9d65449ab8ccbf0bebabcf27a63edd77773"
+      },
+      "selected": {
+        "bytes": 4841,
+        "sha256": "f25970e10aa249a1505262def602dc121edb8d51243ab6adcb06b5c9580f47fc",
+        "git_blob": "eb67c9d65449ab8ccbf0bebabcf27a63edd77773"
+      },
+      "output_byte_range": [
+        192908,
+        197749
+      ],
+      "selection": "whole",
+      "independent_repair_review": {}
+    },
+    {
+      "id": "credit_totals",
+      "path": "fleet_w01_w05/h2-credit-continuation/H2CreditTotals.lean",
+      "original": {
+        "bytes": 7848,
+        "sha256": "3cc9fcf728a7b0ea38aba336a9cea9416eb632aa05e80d7cb0b53d84e79c0d3a",
+        "git_blob": "b8fa8703109493c84f5a1e1b3772cf2d69c201be"
+      },
+      "selected": {
+        "bytes": 7833,
+        "sha256": "c9048b9260a3684ab2e350f65351be1fe05bea74ad5fdd2ad202d1c81d6f55f5",
+        "git_blob": "87f8ad6eee9aa568e0b4308318a802a05078f9eb"
+      },
+      "output_byte_range": [
+        197751,
+        205584
+      ],
+      "selection": "remove_leading_mathlib_import",
+      "independent_repair_review": {}
+    },
+    {
+      "id": "credit_prefixes",
+      "path": "fleet_w06_w10/continuation/credit_prefixes/FrozenCreditPrefixes.append.lean",
+      "original": {
+        "bytes": 8312,
+        "sha256": "27eaa0fac86ff8c14128f910927b9c13ae1a96e8d2635e51a40b20373ab6d2cd",
+        "git_blob": "2814efafbbdefc65b6975e0d91286d3c29963457"
+      },
+      "selected": {
+        "bytes": 8312,
+        "sha256": "27eaa0fac86ff8c14128f910927b9c13ae1a96e8d2635e51a40b20373ab6d2cd",
+        "git_blob": "2814efafbbdefc65b6975e0d91286d3c29963457"
+      },
+      "output_byte_range": [
+        205586,
+        213898
+      ],
+      "selection": "whole",
+      "independent_repair_review": {}
+    },
+    {
+      "id": "accounting",
+      "path": "fleet_w06_w10/continuation/h2_concrete_accounting/H2ConcreteAccounting.append.lean",
+      "original": {
+        "bytes": 12317,
+        "sha256": "d97afabfdc71093e4f0d2e9ce3ce14c9545d00480923fda0b847b4862799a79a",
+        "git_blob": "5d7dd46993ef2057001eec55adcca43f80462d6b"
+      },
+      "selected": {
+        "bytes": 12317,
+        "sha256": "d97afabfdc71093e4f0d2e9ce3ce14c9545d00480923fda0b847b4862799a79a",
+        "git_blob": "5d7dd46993ef2057001eec55adcca43f80462d6b"
+      },
+      "output_byte_range": [
+        213900,
+        226217
+      ],
+      "selection": "whole",
+      "independent_repair_review": {}
+    },
+    {
+      "id": "optional_pool",
+      "path": "fleet_w01_w05/h2-optional-pool-continuation/H2OptionalPool.append.lean",
+      "original": {
+        "bytes": 12380,
+        "sha256": "c09c59488684b5c73fed21013dfbec7d1baa8131f7088f968d8c76839d90b7ec",
+        "git_blob": "9de92c2607e8331ef437018d6630c410f74e4e0d"
+      },
+      "selected": {
+        "bytes": 12380,
+        "sha256": "c09c59488684b5c73fed21013dfbec7d1baa8131f7088f968d8c76839d90b7ec",
+        "git_blob": "9de92c2607e8331ef437018d6630c410f74e4e0d"
+      },
+      "output_byte_range": [
+        226219,
+        238599
+      ],
+      "selection": "whole",
+      "independent_repair_review": {}
+    },
+    {
+      "id": "root_completion",
+      "path": "continuation/h2-completion/H2Completion.append.lean",
+      "original": {
+        "bytes": 12568,
+        "sha256": "59030a638d914d3ab5c8eb7535ca92e40f4563a0331b1f2cd9f5c1c9216e6b46",
+        "git_blob": "af17db441394580f6ae6a587ec084285bd6f7dca"
+      },
+      "selected": {
+        "bytes": 12568,
+        "sha256": "59030a638d914d3ab5c8eb7535ca92e40f4563a0331b1f2cd9f5c1c9216e6b46",
+        "git_blob": "af17db441394580f6ae6a587ec084285bd6f7dca"
+      },
+      "output_byte_range": [
+        238601,
+        251169
+      ],
+      "selection": "whole",
+      "independent_repair_review": {}
+    }
+  ],
+  "component_count": 16,
+  "duplicate_import_lines_removed": 5,
+  "separator_bytes_hex": "0a0a",
+  "embedded_parameter_and_token_bodies_exactly_once": true,
+  "current_independent_review_files_bound": 18,
+  "explicit_public_declaration_catalog": {
+    "count": 126,
+    "unique_names": true,
+    "source_line_bindings_checked": true,
+    "scope": "Lexical explicit declarations only; this is not kernel acceptance or a claim about generated declarations."
+  },
+  "optional_dependency_refresh": {
+    "before": {
+      "bytes": 164272,
+      "sha256": "c75c5587e874081645963d00b02d0a07a593e58372f1d1e66d49b9ff20b98fa4",
+      "git_blob": "fb146035d5a751f89e0c6b0fada06107efa64806"
+    },
+    "after": {
+      "bytes": 165652,
+      "sha256": "29dab2a55eb3568ad9abdc50d26ccda2aa1b471ca7a8c94bb20e111870d998bd",
+      "git_blob": "fcde7f739d754ed18cedefac99fe2c92e645bf5e"
+    },
+    "rebind_record": {
+      "bytes": 8001,
+      "sha256": "241a3daa6c704253f12251ee0852923fb7492d4a67de3ace5da5eba3e639d2a1",
+      "git_blob": "0d4a07c8db425ec154c9b9d7a15c399ad0b3c11b"
+    },
+    "only_changed_component_indices": [
+      0,
+      2,
+      4
+    ],
+    "changed_families": [
+      "local-host",
+      "choice-lift",
+      "statistics"
+    ],
+    "new_append_guard_map_prototype_unchanged": true,
+    "exact_reviewed_repair_pins": true
+  },
+  "omitted_fragment_checks": [
+    "Temporary Test wrapper supplies the same single abbreviation now present once in the complete test-budget append.",
+    "Temporary accounting definitions are the exact prefix of the complete accounting append, not an alternative definition set.",
+    "Statistics standalone dependencies are provided once by the selected matching, parameter, token and credit components; the exact repaired statistics append is used."
+  ],
+  "target_statement_binding": {
+    "repository": "tharunekam/open-math-agents",
+    "commit": "528f38f78a24a16b211dc1bb4b27fe3e1b376221",
+    "path": "reductions/Erdos743.erdos_743.variants.almost_linear_degree.R2.H1.R1.lean",
+    "git_blob": "66668b714da69477fcc672afcba8906d04f32be6",
+    "sha256": "c48dd0360c7c6aa379fc0ce1ba091437ce5b97e0afbf563721346a3229f00328",
+    "exact_remote_equals_original_copy": true,
+    "original_final_source_and_final_guard_whitespace_normalized_equal": true,
+    "finite_guard_header_byte_equal": true
+  },
+  "source_math_review": "The unchanged new accounting, optional-pool and completion bodies retain their separately bound independent reviews; this report does not duplicate those mathematical reviews.",
+  "resource_boundary": "The already independently reviewed finite800000 heartbeat option remains scoped to h2_lift_pool_operations only. No assembler-added option, verifier change, or wall-time change occurs.",
+  "compiler_invocations": 0,
+  "tests_run": 0,
+  "author_files_modified": false,
+  "remote_mutations": false,
+  "limits": [
+    "This local dependency-binding PASS is prior to immutable round7 intake binding and actual compilation.",
+    "The126 lexical public declarations include dependencies and definitions and are not new acceptance credit.",
+    "No full H2, original catalog or final theorem kernel acceptance is claimed."
+  ]
+}
