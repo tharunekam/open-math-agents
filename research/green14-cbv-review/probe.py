@@ -11,7 +11,6 @@ import json
 import os
 from pathlib import Path
 import re
-import resource
 import shutil
 import signal
 import subprocess
@@ -228,12 +227,6 @@ def audit(log, returncode, module):
             "complete_target_proved": False, "official_checker_run": False}
 
 
-def memory_bound():
-    # OS address-space bound complements Lean's -M10000 allocation limit.
-    cap = 14 * 1024 ** 3
-    resource.setrlimit(resource.RLIMIT_AS, (cap, cap))
-
-
 def run_probes(fc, out):
     runtime_data = runtime(fc)
     outcomes = {}
@@ -247,7 +240,7 @@ def run_probes(fc, out):
         started = time.monotonic()
         with log_path.open("wb") as log:
             process = subprocess.Popen(command, cwd=fc, stdout=log, stderr=subprocess.STDOUT,
-                                       start_new_session=True, preexec_fn=memory_bound)
+                                       start_new_session=True)
             try:
                 code = process.wait(timeout=330)
             except subprocess.TimeoutExpired:
@@ -259,7 +252,8 @@ def run_probes(fc, out):
         result.update({"variant": variant, "source_sha256": sha(source_path.read_bytes()), "log_sha256": sha(data),
                        "resources_sha256": sha(resources_path.read_bytes()) if resources_path.exists() else None,
                        "wall_seconds": round(time.monotonic() - started, 3), "command": command,
-                       "limits": {"timeout_seconds": 300, "kill_grace_seconds": 10, "lean_memory_mib": 10000, "address_space_bytes": 14 * 1024 ** 3},
+                       "limits": {"timeout_seconds": 300, "kill_grace_seconds": 10, "lean_memory_option_mb": 10000,
+                                  "address_space_limit": "not imposed: Lean thread reservations are not resident memory"},
                        "runtime": runtime_data})
         write_json(out / (variant + "-result.json"), result)
         outcomes[variant] = result

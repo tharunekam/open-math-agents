@@ -71,7 +71,6 @@ jobs:
         id: imports
         run: |
           set -euo pipefail
-          ulimit -v 14680064
           cd "$OMA_FC"
           /usr/bin/time -v -o "$OMA_REVIEW_OUT/imports-resources.log" timeout --signal=TERM --kill-after=10s 900s lake build OMAReductions.R_Green14_W_3_15_R1_H1_R1_H2_R1_H2_R1 > "$OMA_REVIEW_OUT/imports.log" 2>&1
       - name: Run two bounded probes and audit all eight reports

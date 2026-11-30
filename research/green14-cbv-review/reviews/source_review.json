@@ -1,0 +1,201 @@
+{
+  "schema_version": 1,
+  "review_kind": "independent_source_review_of_Green14_CBV_diagnostics",
+  "stage": "research",
+  "conclusion": "PASS_SOURCE_ONLY: cut-only probes preserve their corresponding baseline except one tactic substitution. The new all-five variant preserves the optimized baseline except all five tactic substitutions. Both assembled variants append the same two exact target guards. All 215 CutEvidence obligations and the conditional endpoint scope remain explicit; no compilation or acceptance is claimed.",
+  "target_family": "Green14.W_3_15.R1.H1.R1.H2.R1.H2.R1.H1",
+  "pairs": [
+    {
+      "baseline": "green14_repair/Green15TimedSubtree.lean",
+      "baseline_sha256": "f8b855cabdaa19a188b13e81aa245f9a828e9ae8341d1c5664b3e6532703b4d7",
+      "baseline_bytes": 377439,
+      "probe": "green14_repair/Green15CbvSubtree.lean",
+      "probe_sha256": "4952ef02bcf9116a79fc693ad3d1a26077e9edea519ed30df7747139d24d9f36",
+      "probe_bytes": 377435,
+      "declaration": "private theorem timedSubtree82 : Closed cutState82",
+      "conditional_control": "green14_repair/Green15ControlDiagnostic.lean",
+      "conditional_control_sha256": "3d5924f7ce0dbdf2e1f27ea1d33863c75320f6988d42891fe480c3ddeefc1c8b",
+      "conditional_control_bytes": 377195
+    },
+    {
+      "baseline": "green14_repair/optimized-probe/Green15TimedSubtree.lean",
+      "baseline_sha256": "229b66c3166b56e5b767acf7245fe1a695badfc949843c4f01652243bf029402",
+      "baseline_bytes": 396187,
+      "probe": "green14_repair/Green15OptimizedCbvSubtree.lean",
+      "probe_sha256": "c322941c01b4a9899ad4e1e9d2a499ef2326361abb42b49082f45b3eef0d01db",
+      "probe_bytes": 396183,
+      "declaration": "private def timedSubtree82 : Closed cutState82",
+      "conditional_control": "green14_repair/optimized-probe/Green15ControlDiagnostic.lean",
+      "conditional_control_sha256": "206c69422c02acc0a8aa26a98fed1a91a90a0febde4d34638690ac7a133e1093",
+      "conditional_control_bytes": 395947
+    }
+  ],
+  "verified_source_checks": {
+    "exact_old_expression": "check_sound 218 cutState82 3309 (by decide +kernel)",
+    "exact_new_expression": "check_sound 218 cutState82 3309 (by decide_cbv)",
+    "replacement_count_per_pair": 1,
+    "entire_probe_equals_baseline_after_only_that_replacement": true,
+    "remaining_decide_kernel_occurrences_per_probe": 4,
+    "decide_cbv_occurrences_per_probe": 1,
+    "imports_definitions_tables_options_and_target_unchanged_within_each_pair": true,
+    "control_prefix_equals_corresponding_control_file_after_trailing_whitespace_normalization": true,
+    "cut_evidence_type": "structure CutEvidence : Prop",
+    "cut_evidence_fields_per_probe": 215,
+    "distinct_cut_evidence_fields_per_probe": 215,
+    "each_field_proves_correspondingly_numbered_cut_state": true,
+    "cut82_remains_a_required_evidence_field": true,
+    "conditional_conclusion": "theorem OMA.green15_diagnostic (evidence : OMA.W315Gap112.CutEvidence) : OMA.R_Green14_W_3_15_R1_H1_R1_H2_R1_H2_R1.H1",
+    "endpoint_and_finite_obstruction_explicitly_require_evidence": true,
+    "global_cut_evidence_value_or_axiom_introduced": false,
+    "axiom_opaque_constant_unsafe_initialize_run_cmd_declarations_found": [],
+    "sorry_admit_native_decide_sorryAx_ofReduceBool_markers_found": [],
+    "timed_cut82_proof_attempt_has_no_CutEvidence_parameter": true,
+    "scope": "The original nine-bit and optimized unguarded cut-only source pairs listed in pairs.",
+    "baseline_literal_decide_kernel_occurrences_per_probe": 5,
+    "remaining_inline_by_decide_kernel_occurrences_per_probe": 3,
+    "remaining_parenthesized_by_decide_kernel_occurrences_per_probe": 2
+  },
+  "tactic_provenance": {
+    "repository": "leanprover/lean4",
+    "tag": "v4.33.1",
+    "tag_commit": "819816b2e0a3bf405af45ae5c7af2491d8f5bee6",
+    "sources": [
+      {
+        "path": "src/Lean/Elab/Tactic/Cbv.lean",
+        "git_blob_sha": "73363bf98571751dc0de6c4659cb8a9b4e3f5f5c",
+        "url": "https://github.com/leanprover/lean4/blob/v4.33.1/src/Lean/Elab/Tactic/Cbv.lean",
+        "finding": "The built-in decide_cbv elaborator applies of_decide_eq_true and calls cbvDecideGoal."
+      },
+      {
+        "path": "src/Lean/Meta/Tactic/Cbv/Main.lean",
+        "git_blob_sha": "d444ffc407a56b7dae67dec365884c769d768c11",
+        "url": "https://github.com/leanprover/lean4/blob/v4.33.1/src/Lean/Meta/Tactic/Cbv/Main.lean",
+        "finding": "The symbolic evaluator produces equality proofs. cbvDecideGoal uses reflexivity or assigns the resulting equality proof after confirming a true Boolean result; false or stuck results throw an error. The inspected implementation does not replace computation with a newly asserted axiom."
+      }
+    ],
+    "default_cbv_maxSteps": 100000,
+    "runtime_behavior_observed": false
+  },
+  "interpretation": [
+    "CutEvidence is a proposition with 215 proof-valued fields. Its constructor requires those proofs; declaring the structure does not establish any field.",
+    "The diagnostic endpoint remains conditional on a supplied CutEvidence value. No full target is proved merely by compiling that conditional theorem.",
+    "The timed declaration attempts the same Closed cutState82 proposition with the same fuel 218, state, and hint 3309. A successful diagnostic would establish only that subtree.",
+    "The theorem-versus-def declaration distinction is inherited from each corresponding baseline and is unchanged by this tactic substitution."
+  ],
+  "limits": [
+    "No Lean process, compiler check, kernel acceptance, official checker, or actual axiom-report validation was performed for this review.",
+    "No performance improvement is established; the default CBV step limit may stop the probe.",
+    "Prior nine-bit-to-four-bit optimizations and the full Green14 mathematical argument were not independently revalidated by this narrow source-diff review.",
+    "Any diagnostic result must be tied to the exact probe bytes, successful process exit, and actual allowed-axiom report. Failure must not be treated as a proof even if Lean prints a declaration afterward.",
+    "One subtree does not discharge all 215 CutEvidence obligations or justify changing PR3 status.",
+    "The all-five variant intentionally changes four finite computations in the conditional-control prefix as well as the cut-82 computation. Its conditional-control prefix is consequently not byte-identical to the original control; only these evaluator substitutions change, with definitions and proposition types preserved."
+  ],
+  "mutations": {
+    "review_artifacts_only": true,
+    "proof_files_modified": false,
+    "github_writes": false,
+    "pr3_changed": false,
+    "leases_claimed": false
+  },
+  "source_review_revision": 2,
+  "supersedes_report_sha256": "982b4322123e6d6253af2a28403bd5efb9aa5d36673a1c8bb380300eed86540a",
+  "count_correction": {
+    "prior_report_field": "verified_source_checks.remaining_decide_kernel_occurrences_per_probe",
+    "prior_value": 3,
+    "correct_literal_total": 4,
+    "explanation": "The prior value counted the substring by decide +kernel, which omitted the standalone decide +kernel in base_hit. The optimized baseline has five literal sites at lines 186, 1886, 2519, 2970, and 3053. The cut-only substitution leaves four sites; three contain inline by, and two of those are parenthesized."
+  },
+  "guarded_variants_review": {
+    "generator_path": "green14_repair/patch/research/green14-cbv-review/probe.py",
+    "generator_sha256": "323e4c3128c806dc6e7151aa3cb174b7d9c18ea7c5b3a96bada83fa52424f39d",
+    "baseline_path": "green14_repair/pinned-reproduction/Green15TimedSubtree.lean",
+    "baseline_sha256": "229b66c3166b56e5b767acf7245fe1a695badfc949843c4f01652243bf029402",
+    "baseline_equals_prior_optimized_probe": true,
+    "baseline_literal_decide_kernel_occurrences": 5,
+    "baseline_tactic_locations": [
+      {
+        "line": 186,
+        "context": "standalone base_hit proof"
+      },
+      {
+        "line": 1886,
+        "context": "cutProof91 forceClosed arithmetic certificate"
+      },
+      {
+        "line": 2519,
+        "context": "cutProof300 forceClosed arithmetic certificate"
+      },
+      {
+        "line": 2970,
+        "context": "force112 blankMask membership certificate"
+      },
+      {
+        "line": 3053,
+        "context": "timedSubtree82 finite check"
+      }
+    ],
+    "guards": {
+      "suffix_sha256": "53731daa348882f3cc101427c3a1a6a9b18f80488c34314e888fcc50a56d823c",
+      "suffix_bytes": 604,
+      "suffix_matches_guard_suffix_txt": true,
+      "same_exact_suffix_for_both_variants": true,
+      "guard_count": 2,
+      "conditional_guard": "OMA.Green14CbvReview.conditionalRegisteredTargetGuard",
+      "conditional_guard_explicit_input": "evidence : _root_.OMA.W315Gap112.CutEvidence",
+      "conditional_guard_exact_target": "_root_.OMA.R_Green14_W_3_15_R1_H1_R1_H2_R1_H2_R1.H1",
+      "conditional_guard_body": "_root_.OMA.green15_diagnostic evidence",
+      "finite_guard": "OMA.W315Gap112.finiteSubtree82Guard",
+      "finite_guard_exact_target": "Closed cutState82",
+      "finite_guard_body": "timedSubtree82"
+    },
+    "variants": [
+      {
+        "variant": "cut-only",
+        "path": "green14_repair/Green14CbvCutOnly.lean",
+        "bytes": 396787,
+        "sha256": "4fc89a6f8c545a6a9bc3c675a9e7d774e9f2d7395d7fa126333f50055ba04177",
+        "body_sha256": "c322941c01b4a9899ad4e1e9d2a499ef2326361abb42b49082f45b3eef0d01db",
+        "literal_tactic_replacements": 1,
+        "remaining_literal_decide_kernel_occurrences": 4,
+        "remaining_inline_by_decide_kernel_occurrences": 3,
+        "remaining_parenthesized_by_decide_kernel_occurrences": 2,
+        "decide_cbv_occurrences": 1,
+        "exact_tactic_substitution_body_plus_identical_two_guards": true,
+        "cut_evidence_fields": 215,
+        "cut82_remains_a_required_field": true,
+        "conditional_registered_target_retains_evidence_parameter": true,
+        "axiom_print_commands": 4,
+        "new_axiom_or_unproved_evidence_constant_introduced": false
+      },
+      {
+        "variant": "all-five",
+        "path": "green14_repair/Green14CbvAllFive.lean",
+        "bytes": 396771,
+        "sha256": "4ad986fa97ec8de543cbb969e7a03ff87e5df9d6ca2df80bad220806f1bd2c82",
+        "body_sha256": "e311a5f2584fdce1a229eb5e110528acc143e903e92ce4933521fc145d7dcfad",
+        "literal_tactic_replacements": 5,
+        "remaining_literal_decide_kernel_occurrences": 0,
+        "remaining_inline_by_decide_kernel_occurrences": 0,
+        "remaining_parenthesized_by_decide_kernel_occurrences": 0,
+        "decide_cbv_occurrences": 5,
+        "exact_tactic_substitution_body_plus_identical_two_guards": true,
+        "cut_evidence_fields": 215,
+        "cut82_remains_a_required_field": true,
+        "conditional_registered_target_retains_evidence_parameter": true,
+        "axiom_print_commands": 4,
+        "new_axiom_or_unproved_evidence_constant_introduced": false
+      }
+    ],
+    "source_only": true,
+    "compiler_executed_by_reviewer": false,
+    "runtime_verification_repeated": false,
+    "primary_source_retrieval_repeated": false
+  },
+  "diagnostic_context_reported_by_parent": {
+    "head_prefix": "3a1a222",
+    "run_id": 46360447769,
+    "run_url": "https://github.com/tharunekam/open-math-agents/actions/runs/46360447769",
+    "status": "started per root message; not independently polled or evaluated by this source reviewer",
+    "acceptance_inferred": false
+  }
+}

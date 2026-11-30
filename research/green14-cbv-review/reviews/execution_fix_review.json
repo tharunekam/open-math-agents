@@ -1,0 +1,41 @@
+{
+  "assembled_sources_unchanged": {
+    "all-five": "4ad986fa97ec8de543cbb969e7a03ff87e5df9d6ca2df80bad220806f1bd2c82",
+    "cut-only": "4fc89a6f8c545a6a9bc3c675a9e7d774e9f2d7395d7fa126333f50055ba04177"
+  },
+  "blockers": [],
+  "changes": [
+    "Remove import-build virtual-address ulimit",
+    "Remove Python RLIMIT_AS helper, import, and subprocess preexec_fn",
+    "Record honestly that no added virtual-address cap is imposed"
+  ],
+  "compared_against_commit": "3a1a222b2e1d6d623873ac4e5f3c23d2d5513773",
+  "complete_target_proved": false,
+  "evidence_basis": {
+    "artifact_sha256": "91ce1fe60441b79376a50da3eceed75a9c1a0c4e51c626181bdaccc40250241b",
+    "failure": "unchanged import build terminated by signal6 with failed-to-create-thread error before any probe",
+    "max_rss_kib": 994776,
+    "run_id": 46360447769
+  },
+  "official_checker_run": false,
+  "repository": "tharunekam/open-math-agents",
+  "reviewed_at": "2026-11-30T05:41:43.487025+00:00",
+  "reviewed_sha256": {
+    ".github/workflows/green14-cbv-review.yml": "fab6a6cd86e5a2c426cfb9997d3e3b3c22c12564a5d9b05324e300ca2e394845",
+    "research/green14-cbv-review/probe.py": "5f46418818e3a2b7a9fc954ac7604fadfd11808365dcaeb9f06c80a8bf531933"
+  },
+  "reviewer": "/root/repo_triage",
+  "runtime_status": "execution fix untested until next actual run",
+  "schema_version": 1,
+  "unchanged": [
+    "Pinned mathematical inputs and runtime checks",
+    "Both complete guarded candidate sources",
+    "Provenance, source, guard and exact4-report audit functions",
+    "900-second import timeout",
+    "300-second per-probe timeout with10-second kill grace and330-second parent wait",
+    "Synchronous one-thread Lean probes and-M10000",
+    "45-minute workflow cap",
+    "Read-only GitHub token and no persisted credentials"
+  ],
+  "verdict": "pass_execution_only_fix_review"
+}

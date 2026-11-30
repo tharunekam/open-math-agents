@@ -1,0 +1,62 @@
+{
+  "diagnostic_run": 46360447769,
+  "source_commit": "3a1a222b2e1d6d623873ac4e5f3c23d2d5513773",
+  "observation": {
+    "failed_stage": "unchanged reduction import build",
+    "message": "libc++abi: terminating due to uncaught exception of type lean::exception: failed to create thread",
+    "signal": 6,
+    "elapsed_seconds": 68.38,
+    "maximum_rss_kib": 994776,
+    "probe_stage": "skipped",
+    "axiom_reports_observed": 0
+  },
+  "diagnosis": {
+    "status": "evidence-based infrastructure hypothesis; next run tests it",
+    "explanation": "The newly imposed 14 GiB RLIMIT_AS/ulimit-v bounds virtual address reservations, not resident memory. Lean creates threads with an explicitly configured stack reservation; its pthread_create failure throws the exact observed message. The earlier successful pinned import build had no added address-space cap. Removing only the added cap restores that baseline execution condition. The low observed RSS supports a reservation/startup failure and is not evidence of an oversized proof.",
+    "primary_source": "https://github.com/leanprover/lean4/blob/819816b2e0a3bf405af45ae5c7af2491d8f5bee6/src/runtime/thread.cpp",
+    "source_functions": [
+      "lthread::imp::imp: pthread_attr_setstacksize then pthread_create; throws failed to create thread",
+      "run_with_thread_stack: starts a new lthread for the main function"
+    ]
+  },
+  "fix": {
+    "removed": [
+      "workflow ulimit -v 14680064",
+      "Python resource import",
+      "Python memory_bound function",
+      "Popen preexec_fn=memory_bound"
+    ],
+    "retained": [
+      "exact pinned runtime/input/source hashes",
+      "Lean -j1 -DElab.async=false -M10000",
+      "900-second import timeout",
+      "300-second per-probe timeout and 10-second forced-kill grace",
+      "330-second parent watchdog",
+      "zero compiler exit plus exactly four complete allowed-axiom reports per variant",
+      "root-qualified conditional target guard and exact Closed cutState82 guard",
+      "two variants run sequentially with independent result files"
+    ],
+    "metadata": "No virtual-address-space cap claimed; Lean memory option recorded as 10000 MB."
+  },
+  "modified_repo_paths": [
+    ".github/workflows/green14-cbv-review.yml",
+    "research/green14-cbv-review/probe.py"
+  ],
+  "file_sha256": {
+    ".github/workflows/green14-cbv-review.yml": "fab6a6cd86e5a2c426cfb9997d3e3b3c22c12564a5d9b05324e300ca2e394845",
+    "research/green14-cbv-review/probe.py": "5f46418818e3a2b7a9fc954ac7604fadfd11808365dcaeb9f06c80a8bf531933"
+  },
+  "unchanged_assembled_source_sha256": {
+    "cut-only": "4fc89a6f8c545a6a9bc3c675a9e7d774e9f2d7395d7fa126333f50055ba04177",
+    "all-five": "4ad986fa97ec8de543cbb969e7a03ff87e5df9d6ca2df80bad220806f1bd2c82"
+  },
+  "local_validation": [
+    "Python module imports",
+    "both generated sources reproduce original exact hashes",
+    "workflow YAML parses",
+    "every workflow shell block passes bash -n"
+  ],
+  "complete_target_proved": false,
+  "official_checker_run": false,
+  "cbv_result_available": false
+}
