@@ -1,0 +1,89 @@
+{
+  "concrete_blockers": [],
+  "decision": "PASS_STATIC_EXACT_FROZEN_EXECUTION_PACKET",
+  "frozen_files": {
+    ".github/workflows/continuation-proof-review.yml": {
+      "bytes": 3773,
+      "git_blob": "d10f080b433d771c45cabc115ee012250ed353cf",
+      "sha256": "9495815e495f1ee583086db1af020800a29e43c9f7d37ae36b9bd07e183a4da4"
+    },
+    "research/continuation-proof-review/clean/inputs.json": {
+      "bytes": 2626,
+      "git_blob": "dfdf9a7f84632358507ea003d5ebb08b75beee49",
+      "sha256": "51d95adeeca8b732901b7c8e09e46b394ec81bbc0179fccbef60611e33e27724"
+    },
+    "research/continuation-proof-review/run_clean_finite.py": {
+      "bytes": 10599,
+      "git_blob": "404795fd35f59540b768bbd1f534068e4cd80000",
+      "sha256": "8ccc19fbc93d5cdfa97f2e760edb6dcc6cc2968b563ebcd6ab0a712691dade9c"
+    }
+  },
+  "gate_review": {
+    "actual_verdict_required": "Fresh result directory; real checker exit0 and actual accepted verdict required. Exact file, problem, target, theorem, import and empty errors checked; exactly one complete named OMA.solution axiom report, only propext/Classical.choice/Quot.sound and no sorryAx. Missing, malformed, rejected or timeout results cannot set checker_accepted true.",
+    "artifact_binding": "Result records workflow head separately from actual candidate head/base, proof fingerprints and actual checker_revision=candidate_head. Original proof, exact manifest, actual verdict, Lean version and checker log retained under unique fresh output directory. Pinned upload action runs on failure as well; an uploaded failure artifact is not acceptance.",
+    "clean_single_file_candidate": "Exact sole parent is bound and raw NUL-delimited diff must be precisely one added proofs/<id>.lean. Both real candidates were independently verified through immutable GitHub commit and compare responses.",
+    "no_proof_mutation": "Proof already exists in its clean commit. Every audited file is a regular committed Git blob with matching worktree bytes, proof mode100644. Candidate is never populated or rewritten by wrapper; proof, key input bytes and HEAD rechecked after checker.",
+    "permissions": "Fixed owner repository, immutable SHA refs, contents:read, pinned checkout/cache/upload actions, persist-credentials:false; no coordinator/claim/PR/merge call.",
+    "runtime": "Setup script SHA d3d13049562831e9ce1cb8836c291a82e94c2266c33ba97c6439e519ff152b4d checked before execution and by wrapper; formal-conjectures9097e2f90e66d2f6244209cb1c07f7120d17ec53, Mathlib0df444a360eaa60ab8c11dca51a86af692955474 and Lean4.33.1 commit819816b2e0a3bf405af45ae5c7af2491d8f5bee6 checked at runtime.",
+    "scope": "Required clean candidate-head hosted precheck only. normal_pr_acceptance and parent_conjecture_proved stay false. Existing support29295/e76 acceptance is not relabeled as a clean-head check.",
+    "separate_support_and_candidate_checkouts": "Support HEAD equals workflow GITHUB_SHA and exact support branch; candidate HEAD equals the full manifest commit; roots are separate and not nested. Fixed authorized repository is checked.",
+    "timeouts_and_resources": "Each Git query30s, compiler-version60s, outer checker3300s; unchanged checker import1200s/submission1800s; setup download/install/cache bounds retained; whole independent matrix job60min. At most two jobs; no cache experiment. Outer timeout produces exception/failure with checker_accepted false; GitHub job bound remains final cleanup.",
+    "unchanged_official_gate": "Checker0863c4994bab16c572c45e96c10ce850144e9a47 and linter914bb07844255fbc60d56444be5cb9542ddf0823 are bound; runner calls bash tools/check.sh in candidate checkout. Exact reduction and statement fingerprints, catalog tracked bytes and runtime source pin verified. Official root-qualified statement guard and transitive axiom check remain untouched."
+  },
+  "immutable_candidates_independently_read": [
+    {
+      "comparison": {
+        "ahead_by": 1,
+        "behind_by": 0,
+        "files": [
+          {
+            "filename": "proofs/oeis-a276825.R1.H1.lean",
+            "sha": "a33eca91bb8a46d095b87cf9fac96df0cdc03cf8",
+            "status": "added"
+          }
+        ],
+        "status": "ahead",
+        "total_commits": 1
+      },
+      "head": "16df41548b5241cecba4692285280ae25ff8825b",
+      "parents": [
+        "7ebd31f312e008e4ab3c633acc6b36d22688cd82"
+      ],
+      "source_urls": [
+        "https://api.github.com/repos/tharunekam/open-math-agents/git/commits/16df41548b5241cecba4692285280ae25ff8825b",
+        "https://api.github.com/repos/tharunekam/open-math-agents/compare/7ebd31f312e008e4ab3c633acc6b36d22688cd82...16df41548b5241cecba4692285280ae25ff8825b"
+      ],
+      "tree": "f88bb166f990be1417f8961e017e5e0fb4c46958"
+    },
+    {
+      "comparison": {
+        "ahead_by": 1,
+        "behind_by": 0,
+        "files": [
+          {
+            "filename": "proofs/oeis-a387940.R1.H1.lean",
+            "sha": "1799f2ba93a4924dd2aba1c24caeeac78bf83b70",
+            "status": "added"
+          }
+        ],
+        "status": "ahead",
+        "total_commits": 1
+      },
+      "head": "c8e1b5557cb93e20fa0bf603a8346e275356be5f",
+      "parents": [
+        "7ebd31f312e008e4ab3c633acc6b36d22688cd82"
+      ],
+      "source_urls": [
+        "https://api.github.com/repos/tharunekam/open-math-agents/git/commits/c8e1b5557cb93e20fa0bf603a8346e275356be5f",
+        "https://api.github.com/repos/tharunekam/open-math-agents/compare/7ebd31f312e008e4ab3c633acc6b36d22688cd82...c8e1b5557cb93e20fa0bf603a8346e275356be5f"
+      ],
+      "tree": "710d724bcebfee9fc8231888c3078095456f5435"
+    }
+  ],
+  "important_execution_condition": "This approval covers only the three exact frozen hashes and two immutable candidate commits above. Authenticate the actual new run/ZIP/verdict and candidate-head binding before recording official_checked or authorizing publication. Ordinary main-bound PR gate still follows.",
+  "lean_execution_performed": false,
+  "remote_mutations_performed": false,
+  "repository": "tharunekam/open-math-agents",
+  "reviewed_at_utc": "2026-11-30T07:52:37.313420+00:00",
+  "schema": "independent-clean-candidate-execution-source-review-v1"
+}
