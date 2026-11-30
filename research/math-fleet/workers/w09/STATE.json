@@ -1,8 +1,8 @@
 {
   "schema_version": 1,
   "worker_id": "w09",
-  "updated_at": "2026-11-30T05:44:24.907011Z",
-  "status": "consolidated_helper_request_queued_primitive_affine_and_family_candidates_reviewed",
+  "updated_at": "2026-11-30T06:01:25.307921Z",
+  "status": "affine_overgroups_standard_models_reviewed_block_transport_advancing",
   "active_run": {
     "run_id": "w09-resume-proof-1796010856475",
     "worker_generation": 3
@@ -123,7 +123,7 @@
       ],
       "complete_evidence": "research/math-fleet/workers/w09/runs/20261130T035545Z/resume2-a350860/verification/COMPLETE.json"
     },
-    "resume2_latest_milestone": "research/math-fleet/workers/w09/runs/20261130T035545Z/MILESTONE_7.json",
+    "resume2_latest_milestone": "research/math-fleet/workers/w09/runs/20261130T035545Z/MILESTONE_8.json",
     "resume2_helper_queue": {
       "created_at": "2026-11-30T04:41:21Z",
       "repository": "tharunekam/open-math-agents",
@@ -244,9 +244,33 @@
         "review": "resume2-labelled-review/REVIEW.json",
         "result": "Count labelled partitions by n^n and inject independent fiber permutations into permutations of their dependent sum."
       }
-    ]
+    ],
+    "resume2_actual_affine_container": {
+      "source": "resume2-affine-container/AffineContainer.lean",
+      "sha256": "2e32a88b8546e87a214580c7263017dc5e36875e89cf807843f1adc9667eccdd",
+      "independent_review": "resume2-affine-container-review/REVIEW.json",
+      "new_public_theorems": 9,
+      "result": "Actual affine subgroup, complete membership formula, translations, transitivity, kernel commutativity, actual solvability, actual finite-family bound by all linear subgroups.",
+      "kernel_checked": false
+    },
+    "resume2_standard_model": {
+      "source": "resume2-standard-coordinates/PrimitiveStandardAffine.lean",
+      "sha256": "f3616df9ca84023a7b22951303defff12d71cb16933917b74ee99e463a39a7d5",
+      "independent_review": "resume2-standard-review/REVIEW.json",
+      "new_public_theorems": 19,
+      "result": "Fixed standard vector-space coordinates, subgroup-count preservation and uniqueness of positive prime-power presentations, derived from actual primitive soluble action.",
+      "kernel_checked": false
+    },
+    "resume2_wreath_candidate": {
+      "source": "resume2-wreath/ConcreteWreathAction.lean",
+      "sha256": "291eb746fce100586830388f0313394fd85f80675b3f8112f4c6e8c6ca8c65d2",
+      "public_theorems": 26,
+      "source_review": "in_progress_by_independent_counting_formalization_agent",
+      "result": "Concrete wreath subgroup, faithful parameters and transporter inclusion, top projection/kernel embedding, finite-function solvability and actual wreath solvability.",
+      "kernel_checked": false
+    }
   },
-  "next_action": "Follow PR17 through the existing live-owner-coordinated verifier; PR9/14 were closed as superseded. Inspect actual compiler and 112 axiom reports before claiming acceptance. Preserve reviewed primitive/affine, dependent-family and labelled-partition results. Complete standard coordinates, affine/wreath overgroups, minimal-block recursion, labelled orbit coverage, and the large-orbit generator input. All full parent conjectures remain open.",
+  "next_action": "Follow PR17 through live-owner-coordinated existing verification. Prepare the separate 58-pair structural packet only after full guard review and immutable binding. Integrate the reviewed actual affine overgroups with standard coordinates and per-degree counting; finish independent wreath review and actual block-coordinate embedding, then minimal-block recursion and orbit-family cover. Supply the large-orbit generator input. No new helper is yet claimed kernel checked and the full H2 remains open.",
   "previous_next_action": "Check existing PR121408 only for changed exact-head CI/disposition; both reduction hypotheses already merged. Share review of pending PR116397 H1 with w01, without exact claim or competing submission. Check live catalog and current proof files before choosing a distinct eligible w09-owned sequence obligation. Restore pinned Lean under runtime lock when network/runtime becomes available. Do not repeat finite audit or Shiu reduction.",
   "last_run": {
     "run_id": "w09-independent-counting-review-1796009082671",

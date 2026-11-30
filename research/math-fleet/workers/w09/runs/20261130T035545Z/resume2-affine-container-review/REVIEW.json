@@ -1,0 +1,126 @@
+{
+  "repository": "tharunekam/open-math-agents",
+  "reviewer": "/root/live_proof_review",
+  "reviewed_at_utc": "2026-11-30T05:55:14.712982+00:00",
+  "verdict": "pass_ordinary_mathematics_and_source_review_only_after_targeted_rewrite_correction",
+  "source_inputs": {
+    "bundle": {
+      "path": "resume2-affine-container/AffineContainer.lean",
+      "sha256": "2e32a88b8546e87a214580c7263017dc5e36875e89cf807843f1adc9667eccdd",
+      "git_blob": "dab4eebf9e58738987a853240f1fc34e747b107b",
+      "bytes": 22685
+    },
+    "extension": {
+      "path": "resume2-affine-container/AffineContainerExtension.lean",
+      "sha256": "f5412febf95ac5a2f9c7a434975e14aeb49107ec699ecfda6caed11c1b4da4d7",
+      "git_blob": "c01a9f6bf0a7f38781adf08aa57bad128987b4f7",
+      "bytes": 6755
+    },
+    "base": {
+      "path": "resume2-affine/TranslationNormalizerAffine.lean",
+      "sha256": "5cca41d5871d5747b736d88c438ba663fe787b06e56a03b13c33b308c1787bc4",
+      "git_blob": "c83dc152031c0cf3dc2c82e4ab07e4d591ebbb93",
+      "bytes": 15828
+    }
+  },
+  "immutable_commit_status": "No new source commit was supplied for this review; conclusions bind the exact local source hashes, not an asserted remote commit.",
+  "scope": {
+    "public_theorems": 31,
+    "frozen_affine_base_theorems": 22,
+    "new_container_theorems": 9,
+    "definitions": 17,
+    "standalone_bundle_reviewed": true,
+    "all_proof_bodies_read": true,
+    "new_extension_authored_by": "/root",
+    "frozen_base_authored_by": "/root/counting_formalization"
+  },
+  "correction_history": {
+    "original_bundle_sha256": "fd94daf8111d364abb65386281c09c799915476c3dd0385d663385840dfd0bc3",
+    "original_extension_sha256": "c110b8de3b4553d4d3a5f63c75e16055f4f10a4e8268916c091e60ae548d8b64",
+    "old_text": "by rw [hfb, hfa]",
+    "new_text": "by rw [hfb (a.1.1.1 x), hfa x]",
+    "one_replacement_reconstructs_both_original_hashes": true,
+    "classification": "source-level rewrite-order correction, not observed compiler failure"
+  },
+  "no_further_source_correction_requested": true,
+  "mathematical_checks": [
+    "The normalizer condition for left translations implies the right-offset additive part g(x)-g(0), including noncommutative additive groups; its explicit inverse proves that the induced additive map is an automorphism.",
+    "Prime-field linearity is established from repeated addition; p-torsion constructs an actual ZMod p module and does not assume a linear representation.",
+    "The regular coordinates follow from transitivity and commutativity inside a concrete faithful permutation subgroup; normality uses conjugation g*a*g^-1 with the correct orientation.",
+    "The linear-part homomorphism respects composition and the translation/linear parameter pair is injective. The affine-coordinate theorem constructs a soluble linear image from a soluble source group.",
+    "linearPreimage H is the comap of H along linearPartHom; affineSubgroup H is its image through the normalizers subtype homomorphism, so both are actual subgroups.",
+    "Membership is equivalent to an explicit affine formula with linear part in H, using g(0) to identify the translation term in the reverse direction.",
+    "Every translation belongs to the constructed subgroup, giving transitivity by translation y-x.",
+    "Kernel elements have identity linear part, hence act as translations. Their commutativity follows from AddCommGroup V and faithful equality of the underlying permutations.",
+    "Solvability is derived from the commuting kernel and the assumed soluble linear subgroup H through a kernel-in-range extension, followed by the explicit surjective map to the affine subgroup; solvability of either constructed conclusion is not assumed.",
+    "For finite V, GL(V) injects into the finite function type V->V. Soluble linear subgroups form a subtype of the finite type of all linear subgroups; the explicit map from this subtype surjects onto the actual family range, proving the stated cardinal inequality."
+  ],
+  "boundary_checks": [
+    "No nontriviality of V is required. A singleton module, trivial H, and the zero translation are covered.",
+    "An additive group cannot be empty; the cardinal theorem does not silently depend on an additional inhabited-type choice.",
+    "Solvability and transitivity results do not require finite V. Only the family-cardinality theorem adds [Finite V].",
+    "No finite-dimensionality, linear-subgroup order bound, or desired affine-family count is assumed in the new container construction.",
+    "The family is the range over the subtype satisfying Group.IsSolvable H. Overcounting by all linear subgroups is valid without injectivity of the build map."
+  ],
+  "api_evidence": {
+    "same_repository_H3": {
+      "commit": "528f38f78a24a16b211dc1bb4b27fe3e1b376221",
+      "path": "proofs/Erdos1162.erdos_1162.variants.roney_dougal_tracey.R1.H2.R2.H2.R1.H1.R1.H3.lean",
+      "git_blob": "e37b5d863aa95c31b54984c8e6b60349c2e40626",
+      "sha256": "c93eaba51600544589ef550a38e3b3638f8289cb2869dc216d0f30bfda0d8d31",
+      "observations": [
+        "prime-field module construction pattern",
+        "ZMod.val_one/val_mul/val_add and modular nsmul calculation",
+        "AddEquiv.map_nsmul use",
+        "surjective homomorphism solvability transfer",
+        "Finite.of_injective DFunLike.coe DFunLike.coe_injective pattern"
+      ]
+    },
+    "current_public_dependency_documentation": {
+      "url": "https://leanprover-community.github.io/mathlib4_docs/Mathlib/GroupTheory/Solvable.html",
+      "independently_opened": true,
+      "declarations": [
+        "Group.isSolvable_of_comm",
+        "Group.isSolvable_of_ker_le_range",
+        "Group.isSolvable_of_surjective"
+      ],
+      "role": "Current documented interfaces support the new API applications; this is not proof that the pinned Mathlib revision elaborates the candidate.",
+      "other_repository_source_browsing": false
+    }
+  },
+  "lean_source_checks": [
+    "Nested subtype levels in the kernel proof are correct: kernel -> linearPreimage -> normalizers -> permutation, with three Subtype.ext steps before permutation extensionality.",
+    "linearProjection targets H and uses exactly the comap membership proof; the local phi abbreviation and its kernel use the same group operations.",
+    "The extension invocation uses the kernel inclusion as its first homomorphism and the projection to H as its second, leaving exactly the witnessed inclusion ker(phi) <= range(ker(phi).subtype).",
+    "toAffine is a homomorphism on the underlying permutation values; the membership equivalence supplies an explicit preimage of every mapped-subgroup element.",
+    "The copied CommGroup construction preserves the original subgroup Group operations definitionally, so the torsion and normality hypotheses keep their intended interpretations.",
+    "The finite cardinal proof supplies an explicit finite image instance and uses the correct directions for surjective and injective cardinal inequalities.",
+    "The full original affine body and corrected extension occur exactly once verbatim in the standalone bundle, apart from removal of the base initial import and blank line."
+  ],
+  "remaining_runtime_obligations": [
+    "Elaborate the exact corrected bundle with the established pinned Lean/Mathlib runtime.",
+    "Check inferred section parameters, local instances, subtype coercions, and the current-doc solvability APIs against that pinned revision.",
+    "Observe actual source/guard axiom reports through the unchanged verifier after any separately authorized guarded request."
+  ],
+  "scope_limitations": [
+    "The final new cardinal inequality is bounded by the number of all linear subgroups, not yet the numeric 2^(64*degree) consequence.",
+    "No full target conjecture or general permutation-group structural covering theorem is claimed by this review.",
+    "An explicit later composition can use the coordinate formula and membership equivalence to place the transported source action inside the constructed container; the present review does not claim that separate composition theorem is already declared."
+  ],
+  "static_checks": {
+    "path": "BYTE_AND_POLICY_CHECK.json",
+    "sha256": "9421d4001a18872773741561b2e04ad0ecf15236899d58cb9954a8c04ae845a5",
+    "source_policy": "pass_exact_unchanged_adapter",
+    "current_request_and_manifest_unchanged": true
+  },
+  "compiled": false,
+  "kernel_checked": false,
+  "actual_axiom_reports_observed": false,
+  "workflow_dispatched": false,
+  "github_mutations": 0,
+  "source_edits_by_reviewer": 0,
+  "human_report": {
+    "path": "REVIEW.md",
+    "sha256": "a820dd5113d0ce128fa205b2a9a6201b7edd29666add8784b8ed4256fccccfca"
+  }
+}

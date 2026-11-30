@@ -1,0 +1,75 @@
+{
+  "schema_version": 1,
+  "repository": "tharunekam/open-math-agents",
+  "updated_at": "2026-11-30T06:01:25.307921Z",
+  "run_id": "w09-resume-proof-1796010856475",
+  "worker_generation": 3,
+  "same_repository_merged_steps_this_run": 2,
+  "new_parent_conjectures_closed": 0,
+  "status": "actual_affine_overgroups_and_standard_models_reviewed_wreath_review_active",
+  "current_helper_request": {
+    "pr": 17,
+    "head": "1f9c4568cba8baeca7624f380063a4822137dc40",
+    "request_sha256": "4ac503295b4aa3c91bc66b24b78b1046ff3cb69acd6f55a161ae50a0b6e43999",
+    "pairs": 56,
+    "actual_reports_required": 112,
+    "last_observed_state": "open_mergeable_waiting_live_w10_owner",
+    "actual_result_observed": false,
+    "superseded_closed": [
+      9,
+      14
+    ]
+  },
+  "affine_container": {
+    "source": "resume2-affine-container/AffineContainer.lean",
+    "sha256": "2e32a88b8546e87a214580c7263017dc5e36875e89cf807843f1adc9667eccdd",
+    "independent_review": "resume2-affine-container-review/REVIEW.json",
+    "new_public_theorems": 9,
+    "result": "Actual affine subgroup, complete membership formula, translations, transitivity, kernel commutativity, actual solvability, actual finite-family bound by all linear subgroups.",
+    "kernel_checked": false
+  },
+  "standard_model": {
+    "source": "resume2-standard-coordinates/PrimitiveStandardAffine.lean",
+    "sha256": "f3616df9ca84023a7b22951303defff12d71cb16933917b74ee99e463a39a7d5",
+    "independent_review": "resume2-standard-review/REVIEW.json",
+    "new_public_theorems": 19,
+    "result": "Fixed standard vector-space coordinates, subgroup-count preservation and uniqueness of positive prime-power presentations, derived from actual primitive soluble action.",
+    "kernel_checked": false
+  },
+  "wreath": {
+    "source": "resume2-wreath/ConcreteWreathAction.lean",
+    "sha256": "291eb746fce100586830388f0313394fd85f80675b3f8112f4c6e8c6ca8c65d2",
+    "public_theorems": 26,
+    "source_review": "in_progress_by_independent_counting_formalization_agent",
+    "result": "Concrete wreath subgroup, faithful parameters and transporter inclusion, top projection/kernel embedding, finite-function solvability and actual wreath solvability.",
+    "kernel_checked": false
+  },
+  "future_guard_preparation": {
+    "current_request_modified": false,
+    "new_request_ready_or_submitted": false,
+    "intended_selected_pairs": 58,
+    "intended_actual_reports": 116,
+    "helpers": [
+      "AffineContainer_all31",
+      "FactorizationChoiceBound_new12",
+      "PrimitiveSolubleAffine_new5",
+      "LabelledPartitionCount_all10"
+    ],
+    "source_inputs_not_all_previously_kernel_checked": true,
+    "exact_complete_future_review_and_immutable_guard_binding_required": true
+  },
+  "next_work": [
+    "canonical per-degree affine-family coverage and numerical bound",
+    "uniform block coordinates derived from invariant relation",
+    "minimal block primitive factor and wreath recursion",
+    "labelled orbit-family cover",
+    "large-orbit generator theorem",
+    "actual compilation and axiom evidence"
+  ],
+  "scope": {
+    "only_project_repository": "tharunekam/open-math-agents",
+    "public_dependency_docs_only": "Official Mathlib documentation for the existing public dependency; no other project repository or proprietary input.",
+    "workflow_runtime_checker_policy_unchanged": true,
+    "current_docs_are_pinned_runtime_validation": false
+  }
+}

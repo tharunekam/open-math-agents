@@ -1,0 +1,86 @@
+{
+  "scope": "read-only review of exact local same-repository candidates; no remote mutation",
+  "inputs": {
+    "bundle": {
+      "path": "resume2-affine-container/AffineContainer.lean",
+      "sha256": "2e32a88b8546e87a214580c7263017dc5e36875e89cf807843f1adc9667eccdd",
+      "git_blob": "dab4eebf9e58738987a853240f1fc34e747b107b",
+      "bytes": 22685
+    },
+    "extension": {
+      "path": "resume2-affine-container/AffineContainerExtension.lean",
+      "sha256": "f5412febf95ac5a2f9c7a434975e14aeb49107ec699ecfda6caed11c1b4da4d7",
+      "git_blob": "c01a9f6bf0a7f38781adf08aa57bad128987b4f7",
+      "bytes": 6755
+    },
+    "base": {
+      "path": "resume2-affine/TranslationNormalizerAffine.lean",
+      "sha256": "5cca41d5871d5747b736d88c438ba663fe787b06e56a03b13c33b308c1787bc4",
+      "git_blob": "c83dc152031c0cf3dc2c82e4ab07e4d591ebbb93",
+      "bytes": 15828
+    }
+  },
+  "base_body_occurs_once_verbatim_after_import_removal": true,
+  "extension_occurs_once_verbatim": true,
+  "remaining_bundle_bytes": "one Mathlib import, standalone status comment, and blank lines only",
+  "source_policy": {
+    "adapter_sha256": "e56a51a15f49fe7b4b234144450a0b0733100d151a8c20820f0b756f2af2afcf",
+    "base": "pass",
+    "bundle": "pass",
+    "extension": "covered verbatim inside passing standalone bundle"
+  },
+  "public_declarations": {
+    "TranslationNormalizerAffine": [
+      "conjugation_translation_apply",
+      "normalizes_of_intertwines",
+      "additivePart_apply",
+      "affine_formula_right",
+      "additivePart_intertwines",
+      "normalizes_one",
+      "normalizes_mul",
+      "normalizes_inv",
+      "zmod_smul_eq_nsmul",
+      "linearPart_apply",
+      "affine_formula",
+      "existsUnique_linearPart",
+      "affine_parameters_injective",
+      "inCoordinates_apply",
+      "inCoordinates_intertwines",
+      "inCoordinates_injective",
+      "orbit_bijective",
+      "regularCoordinates_apply",
+      "regularCoordinates_add",
+      "regularCoordinates_normalizes",
+      "regularNormalizerHom_injective",
+      "exists_soluble_affine_coordinates"
+    ],
+    "AffineContainer": [
+      "mem_affineSubgroup_normalizer",
+      "mem_affineSubgroup_iff",
+      "translation_mem",
+      "affineSubgroup_transitive",
+      "linearProjection_kernel_comm",
+      "linearPreimage_isSolvable",
+      "toAffine_surjective",
+      "affineSubgroup_isSolvable",
+      "card_soluble_affine_family_le"
+    ]
+  },
+  "public_count": 31,
+  "definitions": {
+    "base": 13,
+    "extension": 4
+  },
+  "correction_history": {
+    "original_bundle_sha256": "fd94daf8111d364abb65386281c09c799915476c3dd0385d663385840dfd0bc3",
+    "original_extension_sha256": "c110b8de3b4553d4d3a5f63c75e16055f4f10a4e8268916c091e60ae548d8b64",
+    "old_text": "by rw [hfb, hfa]",
+    "new_text": "by rw [hfb (a.1.1.1 x), hfa x]",
+    "one_replacement_reconstructs_both_original_hashes": true,
+    "classification": "source-level rewrite-order correction, not observed compiler failure"
+  },
+  "current_request_and_manifest_unchanged": true,
+  "compiled": false,
+  "kernel_checked": false,
+  "actual_axiom_reports_observed": false
+}

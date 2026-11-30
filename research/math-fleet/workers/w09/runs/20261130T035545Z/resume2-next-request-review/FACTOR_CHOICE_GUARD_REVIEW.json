@@ -1,0 +1,204 @@
+{
+  "schema_version": 1,
+  "reviewer": "/root",
+  "guard_author": "/root/live_proof_review",
+  "independent": true,
+  "reviewed_at": "2026-11-30T05:51:30.102409+00:00",
+  "repository": "tharunekam/open-math-agents",
+  "verdict": "pass_complete_guard_types_and_root_qualification_review",
+  "source": {
+    "path": "resume2-counting/FactorizationChoiceBound.lean",
+    "sha256": "6ce928426b1857ce74ad8fd88b9663e7e5bb67d39c1cd766d81135f4dc16870b",
+    "commit": "daa7b35c14108e0dac345fe3196d0ed7b057dd4b"
+  },
+  "guard": {
+    "path": "resume2-next-request/guards/FactorizationChoiceBound.guard.lean",
+    "sha256": "8d67e72b41827ca2be6096c78ec1ec4cc86e6fb1baea1e8d2151a37ed449e3b6",
+    "git_blob": "a7815758e55fb379ebc36a70173255e9de31a991",
+    "commit": null
+  },
+  "public_declaration_pairs": 25,
+  "required_actual_axiom_reports": 50,
+  "all_source_headers_independently_compared": true,
+  "universe_binders_explicit": true,
+  "all_parameters_finiteness_and_dependent_binders_preserved": true,
+  "custom_definition_references": {
+    "endpoints": {
+      "uses": 14,
+      "all_root_qualified": true
+    },
+    "endpointCode": {
+      "uses": 3,
+      "all_root_qualified": true
+    },
+    "Choices": {
+      "uses": 7,
+      "all_root_qualified": true
+    },
+    "DegreeChains": {
+      "uses": 6,
+      "all_root_qualified": true
+    }
+  },
+  "checks": [
+    {
+      "name": "FactorizationChainCount.mem_endpoints_cons",
+      "guard_name": "OMA.Research.FactorizationChoiceBound.Guards.mem_endpoints_cons",
+      "complete_header_matches": true,
+      "root_qualified_application": true
+    },
+    {
+      "name": "FactorizationChainCount.head_mem_endpoints",
+      "guard_name": "OMA.Research.FactorizationChoiceBound.Guards.head_mem_endpoints",
+      "complete_header_matches": true,
+      "root_qualified_application": true
+    },
+    {
+      "name": "FactorizationChainCount.head_le_of_mem_endpoints",
+      "guard_name": "OMA.Research.FactorizationChoiceBound.Guards.head_le_of_mem_endpoints",
+      "complete_header_matches": true,
+      "root_qualified_application": true
+    },
+    {
+      "name": "FactorizationChainCount.endpoint_pos",
+      "guard_name": "OMA.Research.FactorizationChoiceBound.Guards.endpoint_pos",
+      "complete_header_matches": true,
+      "root_qualified_application": true
+    },
+    {
+      "name": "FactorizationChainCount.endpoint_le_sum",
+      "guard_name": "OMA.Research.FactorizationChoiceBound.Guards.endpoint_le_sum",
+      "complete_header_matches": true,
+      "root_qualified_application": true
+    },
+    {
+      "name": "FactorizationChainCount.tail_endpoint_mem_of_cons_eq",
+      "guard_name": "OMA.Research.FactorizationChoiceBound.Guards.tail_endpoint_mem_of_cons_eq",
+      "complete_header_matches": true,
+      "root_qualified_application": true
+    },
+    {
+      "name": "FactorizationChainCount.endpoints_injective_on_positive",
+      "guard_name": "OMA.Research.FactorizationChoiceBound.Guards.endpoints_injective_on_positive",
+      "complete_header_matches": true,
+      "root_qualified_application": true
+    },
+    {
+      "name": "FactorizationChainCount.endpoint_mem_of_code_eq",
+      "guard_name": "OMA.Research.FactorizationChoiceBound.Guards.endpoint_mem_of_code_eq",
+      "complete_header_matches": true,
+      "root_qualified_application": true
+    },
+    {
+      "name": "FactorizationChainCount.endpointCode_injective_on_bounded_positive_lists",
+      "guard_name": "OMA.Research.FactorizationChoiceBound.Guards.endpointCode_injective_on_bounded_positive_lists",
+      "complete_header_matches": true,
+      "root_qualified_application": true
+    },
+    {
+      "name": "FactorizationChainCount.finite_bounded_positive_lists",
+      "guard_name": "OMA.Research.FactorizationChoiceBound.Guards.finite_bounded_positive_lists",
+      "complete_header_matches": true,
+      "root_qualified_application": true
+    },
+    {
+      "name": "FactorizationChainCount.card_bounded_positive_lists_le",
+      "guard_name": "OMA.Research.FactorizationChoiceBound.Guards.card_bounded_positive_lists_le",
+      "complete_header_matches": true,
+      "root_qualified_application": true
+    },
+    {
+      "name": "FactorizationChainCount.sum_le_prod_of_two_le",
+      "guard_name": "OMA.Research.FactorizationChoiceBound.Guards.sum_le_prod_of_two_le",
+      "complete_header_matches": true,
+      "root_qualified_application": true
+    },
+    {
+      "name": "FactorizationChainCount.card_factorization_chains_le",
+      "guard_name": "OMA.Research.FactorizationChoiceBound.Guards.card_factorization_chains_le",
+      "complete_header_matches": true,
+      "root_qualified_application": true
+    },
+    {
+      "name": "FiniteDependentFamilyCount.choices_finite",
+      "guard_name": "OMA.Research.FactorizationChoiceBound.Guards.choices_finite",
+      "complete_header_matches": true,
+      "root_qualified_application": true
+    },
+    {
+      "name": "FiniteDependentFamilyCount.card_choices_le",
+      "guard_name": "OMA.Research.FactorizationChoiceBound.Guards.card_choices_le",
+      "complete_header_matches": true,
+      "root_qualified_application": true
+    },
+    {
+      "name": "FiniteDependentFamilyCount.card_sigma_le_const",
+      "guard_name": "OMA.Research.FactorizationChoiceBound.Guards.card_sigma_le_const",
+      "complete_header_matches": true,
+      "root_qualified_application": true
+    },
+    {
+      "name": "FiniteDependentFamilyCount.card_indexed_choices_le",
+      "guard_name": "OMA.Research.FactorizationChoiceBound.Guards.card_indexed_choices_le",
+      "complete_header_matches": true,
+      "root_qualified_application": true
+    },
+    {
+      "name": "FiniteDependentFamilyCount.card_range_le",
+      "guard_name": "OMA.Research.FactorizationChoiceBound.Guards.card_range_le",
+      "complete_header_matches": true,
+      "root_qualified_application": true
+    },
+    {
+      "name": "FiniteDependentFamilyCount.card_constructed_family_le",
+      "guard_name": "OMA.Research.FactorizationChoiceBound.Guards.card_constructed_family_le",
+      "complete_header_matches": true,
+      "root_qualified_application": true
+    },
+    {
+      "name": "FactorizationChoiceBound.degree_chain_sum_le",
+      "guard_name": "OMA.Research.FactorizationChoiceBound.Guards.degree_chain_sum_le",
+      "complete_header_matches": true,
+      "root_qualified_application": true
+    },
+    {
+      "name": "FactorizationChoiceBound.finite_degree_chains",
+      "guard_name": "OMA.Research.FactorizationChoiceBound.Guards.finite_degree_chains",
+      "complete_header_matches": true,
+      "root_qualified_application": true
+    },
+    {
+      "name": "FactorizationChoiceBound.card_degree_chains_le",
+      "guard_name": "OMA.Research.FactorizationChoiceBound.Guards.card_degree_chains_le",
+      "complete_header_matches": true,
+      "root_qualified_application": true
+    },
+    {
+      "name": "FactorizationChoiceBound.card_chain_choices_le",
+      "guard_name": "OMA.Research.FactorizationChoiceBound.Guards.card_chain_choices_le",
+      "complete_header_matches": true,
+      "root_qualified_application": true
+    },
+    {
+      "name": "FactorizationChoiceBound.card_chain_image_le",
+      "guard_name": "OMA.Research.FactorizationChoiceBound.Guards.card_chain_image_le",
+      "complete_header_matches": true,
+      "root_qualified_application": true
+    },
+    {
+      "name": "FactorizationChoiceBound.card_chain_image_le_65",
+      "guard_name": "OMA.Research.FactorizationChoiceBound.Guards.card_chain_image_le_65",
+      "complete_header_matches": true,
+      "root_qualified_application": true
+    }
+  ],
+  "mathematical_scope_review": "resume2-dependent-family-review/REVIEW.json",
+  "guard_only_direct_root_qualified_source_applications": true,
+  "private_source_support_lemma_not_named": true,
+  "current_56_pair_request_unchanged": true,
+  "kernel_checked": false,
+  "compiler_executed": false,
+  "actual_axiom_reports_observed": false,
+  "request_created": false,
+  "remote_guard_existence_claimed": false
+}
