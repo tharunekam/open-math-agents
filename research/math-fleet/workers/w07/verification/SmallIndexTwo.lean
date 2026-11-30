@@ -70,7 +70,8 @@ theorem cyclotomic_two_mul_prime_coeff_two {q : ℕ}
     have hk3 : k ≠ 3 := by omega
     simp [Polynomial.coeff_add, Polynomial.coeff_X_pow, hk3]
   have hinv := CoeffEqThrough.inverse_unique hba hac
-  simpa using hinv 2 (by decide : (2 : ℕ) ≤ 2)
+  simpa [Polynomial.coeff_one, Polynomial.coeff_X] using
+    hinv 2 (by decide : (2 : ℕ) ≤ 2)
 
 /-- The reciprocal prefix of Phi_4 determines the coefficient at 4q. -/
 theorem cyclotomic_four_mul_prime_coeff_two {q : ℕ}
@@ -98,17 +99,20 @@ theorem cyclotomic_four_mul_prime_coeff_two {q : ℕ}
     have hk4 : k ≠ 4 := by omega
     simp [Polynomial.coeff_sub, Polynomial.coeff_X_pow, hk4]
   have hinv := CoeffEqThrough.inverse_unique hba hac
-  simpa using hinv 2 (by decide : (2 : ℕ) ≤ 2)
+  simpa [Polynomial.coeff_one, Polynomial.coeff_X] using
+    hinv 2 (by decide : (2 : ℕ) ≤ 2)
 
 /-- The complete coefficient-pair table for the divisors of M(2) = 4. -/
 theorem cyclotomicPair_two_table {q : ℕ} (hq : q.Prime) (h2q : 2 < q) :
     cyclotomicPair 2 q 1 = 1 ∧
       cyclotomicPair 2 q 2 = 1 ∧ cyclotomicPair 2 q 4 = 0 := by
   constructor
-  · simp [cyclotomicPair, cyclotomic_prime_coeff_two hq h2q]
+  · simp [cyclotomicPair, cyclotomic_prime_coeff_two hq h2q,
+      Polynomial.coeff_one, Polynomial.coeff_X]
   constructor
-  · simp [cyclotomicPair, cyclotomic_two_mul_prime_coeff_two hq h2q]
-  · simp [cyclotomicPair, cyclotomic_four_int,
+  · simp [cyclotomicPair, cyclotomic_two_mul_prime_coeff_two hq h2q,
+      Polynomial.coeff_one, Polynomial.coeff_X]
+  · simp [cyclotomicPair, cyclotomic_four_int, Polynomial.coeff_one, Polynomial.coeff_X,
       cyclotomic_four_mul_prime_coeff_two hq h2q]
 
 /-- Exact closed value at the only even boundary below the Bertrand argument. -/

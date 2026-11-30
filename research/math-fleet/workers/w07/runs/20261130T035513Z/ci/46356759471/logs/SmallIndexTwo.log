@@ -1,0 +1,38 @@
+SmallIndexTwo.lean:37:2: warning: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+SmallIndexTwo.lean:73:2: error: Type mismatch: After simplification, term
+  hinv 2 (of_decide_eq_true (id (Eq.refl true)))
+ has type
+  (cyclotomic (2 * q) ℤ).coeff 2 = coeff 1 2 - X.coeff 2 + 1
+but is expected to have type
+  (cyclotomic (2 * q) ℤ).coeff 2 = 1
+SmallIndexTwo.lean:101:2: error: Type mismatch: After simplification, term
+  hinv 2 (of_decide_eq_true (id (Eq.refl true)))
+ has type
+  (cyclotomic (4 * q) ℤ).coeff 2 = coeff 1 2 - 1
+but is expected to have type
+  (cyclotomic (4 * q) ℤ).coeff 2 = -1
+SmallIndexTwo.lean:108:2: error: unsolved goals
+case left
+q : ℕ
+hq : Nat.Prime q
+h2q : 2 < q
+⊢ X.coeff 2 - coeff 1 2 = 0
+SmallIndexTwo.lean:110:2: error: unsolved goals
+case right.left
+q : ℕ
+hq : Nat.Prime q
+h2q : 2 < q
+⊢ X.coeff 2 + coeff 1 2 = 0
+SmallIndexTwo.lean:111:2: error: unsolved goals
+case right.right
+q : ℕ
+hq : Nat.Prime q
+h2q : 2 < q
+⊢ coeff 1 2 = 0

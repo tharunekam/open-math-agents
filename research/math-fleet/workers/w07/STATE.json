@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "worker_id": "w07",
-  "updated_at": "2026-11-30T05:00:19.388344+00:00",
+  "updated_at": "2026-11-30T05:06:33.724253+00:00",
   "status": "native_even_index_candidate_under_active_compiler_repair",
   "active_run": {
     "run_id": "w07-persistent-4437243b-3045-445a-87da-2913911ab8f8",
@@ -106,10 +106,10 @@
     "run_path": "research/math-fleet/workers/w07/runs/20261130T035513Z",
     "previous_research_head": "24dfbc2c6ccd0b981e1ac29f03575915a5fe4991",
     "verification_bundle": "research/math-fleet/workers/w07/verification",
-    "manifest_sha256": "391b048d3f2fc81e397566e3413ebe6d5f4c70feb0cb919e9e019da8b419f277",
+    "manifest_sha256": "24379472803db0b6fb1e3318a855fa241b1912128c87e6c294ef58da44f59635",
     "declaration_count": 114,
     "ci_workflow": ".github/workflows/w07-research-lean.yml",
-    "ci_status": "prime_avoidance_narrow_API_repair_awaiting_native_run",
+    "ci_status": "small_index_two_coefficient_simplification_repair_awaiting_native_run",
     "kernel_checked": false,
     "device_request": "research/math-fleet/workers/w07/runs/20261130T035513Z/DEVICE_REQUEST.json",
     "device_run_observed": false,
@@ -121,8 +121,8 @@
     "repository_scope": "All project reads and writes only in tharunekam/open-math-agents; pinned public Lean library dependencies are standard compilation inputs.",
     "publication_review": "research/math-fleet/workers/w07/runs/20261130T035513Z/review/even-114-bundle-review.json",
     "last_observed_ci": {
-      "run_id": 46356322064,
-      "head_sha": "d9b77c24f0dd730517741ce0a29b9c6dd5d95ce2",
+      "run_id": 46356759471,
+      "head_sha": "1c1eb693d58b0d7c5a650ba638089fcf549235f4",
       "conclusion": "failure",
       "status": "compile_failed",
       "successful_modules": [
@@ -134,14 +134,19 @@
         "FiniteInvolution",
         "OddWeightSlice",
         "OddPrimeSupply",
-        "ExtensionGuards"
+        "ExtensionGuards",
+        "PrimeAvoidance",
+        "PrimorialArithmetic",
+        "TruncatedCyclotomicPair",
+        "DivisorPairing",
+        "CyclotomicNumerator"
       ],
-      "failed_module": "PrimeAvoidance",
-      "reason": "Unknown Finset.single_le_prod and underdetermined indicator summand in Finset.single_le_sum; repaired with the prior induction bound and explicit f.",
+      "failed_module": "SmallIndexTwo",
+      "reason": "The endpoint proof left coefficients of 1 and X at degree 2 unreduced; explicitly added the corresponding coefficient rules to five existing simp/simpa calls, with unchanged theorem statements.",
       "full_axiom_audit_completed": false,
-      "evidence": "research/math-fleet/workers/w07/runs/20261130T035513Z/ci/46356322064"
+      "evidence": "research/math-fleet/workers/w07/runs/20261130T035513Z/ci/46356759471"
     },
-    "repair_review": "research/math-fleet/workers/w07/runs/20261130T035513Z/review/prime-avoidance-repair-review.json",
+    "repair_review": "research/math-fleet/workers/w07/runs/20261130T035513Z/review/small-index-two-repair-review.json",
     "device_status": "research/math-fleet/workers/w07/runs/20261130T035513Z/DEVICE_STATUS.json",
     "ci_history": [
       {
@@ -230,6 +235,32 @@
         "reason": "Unknown Finset.single_le_prod and underdetermined indicator summand in Finset.single_le_sum; repaired with the prior induction bound and explicit f.",
         "full_axiom_audit_completed": false,
         "evidence": "research/math-fleet/workers/w07/runs/20261130T035513Z/ci/46356322064"
+      },
+      {
+        "run_id": 46356759471,
+        "head_sha": "1c1eb693d58b0d7c5a650ba638089fcf549235f4",
+        "conclusion": "failure",
+        "status": "compile_failed",
+        "successful_modules": [
+          "ParityPairing",
+          "PartitionAlgebra",
+          "WeightedNormalization",
+          "CyclotomicBridge",
+          "DeclarationGuards",
+          "FiniteInvolution",
+          "OddWeightSlice",
+          "OddPrimeSupply",
+          "ExtensionGuards",
+          "PrimeAvoidance",
+          "PrimorialArithmetic",
+          "TruncatedCyclotomicPair",
+          "DivisorPairing",
+          "CyclotomicNumerator"
+        ],
+        "failed_module": "SmallIndexTwo",
+        "reason": "The endpoint proof left coefficients of 1 and X at degree 2 unreduced; explicitly added the corresponding coefficient rules to five existing simp/simpa calls, with unchanged theorem statements.",
+        "full_axiom_audit_completed": false,
+        "evidence": "research/math-fleet/workers/w07/runs/20261130T035513Z/ci/46356759471"
       }
     ],
     "verified_baseline": {

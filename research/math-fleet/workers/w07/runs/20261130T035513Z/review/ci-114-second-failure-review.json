@@ -1,0 +1,127 @@
+{
+  "actual_checks": [
+    {
+      "exit_code": 0,
+      "log": "logs/ParityPairing.log",
+      "module": "ParityPairing"
+    },
+    {
+      "exit_code": 0,
+      "log": "logs/PartitionAlgebra.log",
+      "module": "PartitionAlgebra"
+    },
+    {
+      "exit_code": 0,
+      "log": "logs/WeightedNormalization.log",
+      "module": "WeightedNormalization"
+    },
+    {
+      "exit_code": 0,
+      "log": "logs/CyclotomicBridge.log",
+      "module": "CyclotomicBridge"
+    },
+    {
+      "exit_code": 0,
+      "log": "logs/DeclarationGuards.log",
+      "module": "DeclarationGuards"
+    },
+    {
+      "exit_code": 0,
+      "log": "logs/FiniteInvolution.log",
+      "module": "FiniteInvolution"
+    },
+    {
+      "exit_code": 0,
+      "log": "logs/OddWeightSlice.log",
+      "module": "OddWeightSlice"
+    },
+    {
+      "exit_code": 0,
+      "log": "logs/OddPrimeSupply.log",
+      "module": "OddPrimeSupply"
+    },
+    {
+      "exit_code": 0,
+      "log": "logs/ExtensionGuards.log",
+      "module": "ExtensionGuards"
+    },
+    {
+      "exit_code": 0,
+      "log": "logs/PrimeAvoidance.log",
+      "module": "PrimeAvoidance"
+    },
+    {
+      "exit_code": 0,
+      "log": "logs/PrimorialArithmetic.log",
+      "module": "PrimorialArithmetic"
+    },
+    {
+      "exit_code": 0,
+      "log": "logs/TruncatedCyclotomicPair.log",
+      "module": "TruncatedCyclotomicPair"
+    },
+    {
+      "exit_code": 0,
+      "log": "logs/DivisorPairing.log",
+      "module": "DivisorPairing"
+    },
+    {
+      "exit_code": 0,
+      "log": "logs/CyclotomicNumerator.log",
+      "module": "CyclotomicNumerator"
+    },
+    {
+      "exit_code": 1,
+      "log": "logs/SmallIndexTwo.log",
+      "module": "SmallIndexTwo"
+    }
+  ],
+  "actual_failure_summary": "SmallIndexTwo leaves the explicit degree-two coefficients of 1 and X unreduced in two inverse-prefix calculations and in the three-entry coefficient table. The ordinary equalities are unchanged; the failing simplification requires explicit coefficient lemmas.",
+  "artifact_zip_sha256": "1758ff90dbe4c0ae5891b5bcc40235e269061e4976233c7b5c646ff75e937044",
+  "claim_limits": [
+    "Fourteen module compiler exits are observed as zero, but the final complete 114-name axiom audit was not reached.",
+    "The literal all-even theorem and its final guard have not yet compiled in this bundle."
+  ],
+  "failing_lines": [
+    73,
+    101,
+    108,
+    110,
+    111
+  ],
+  "manifest": {
+    "both_independently_recomputed": true,
+    "git_blob": "04bfe49e4fd71be024ea63225a9144d4bb13ae86",
+    "sha256": "391b048d3f2fc81e397566e3413ebe6d5f4c70feb0cb919e9e019da8b419f277",
+    "target_count": 114
+  },
+  "nonblocking_warning": "The letI style linter is not a compilation failure and need not be changed for this repair.",
+  "raw_failure_log_sha256": "eab885af599a4545e630120dc6c30148cb38cf7f52c5a76e42a3157edbfaa536",
+  "remote_mutations_by_this_review": false,
+  "repository_scope": "tharunekam/open-math-agents",
+  "review_type": "independent_actual_native_failure_evidence_review",
+  "reviewed_at": "2026-11-30T05:04:01.789610+00:00",
+  "run": {
+    "head": "1c1eb693d58b0d7c5a650ba638089fcf549235f4",
+    "id": 46356759471,
+    "job_id": 141642555122,
+    "status": "failure",
+    "url": "https://github.com/tharunekam/open-math-agents/actions/runs/46356759471"
+  },
+  "runtime_identity_checks": {
+    "lean_commit": "819816b2e0a3bf405af45ae5c7af2491d8f5bee6",
+    "lean_version": "4.33.1",
+    "mathlib_commit": "0df444a360eaa60ab8c11dca51a86af692955474"
+  },
+  "schema_version": 1,
+  "scope": {
+    "EvenGuards_attempted": false,
+    "EvenIntegrality_attempted": false,
+    "PrimeAvoidance_repair_compiles": true,
+    "PrimorialArithmetic_compiles": true,
+    "SmallIndexTwo_passed": false,
+    "final_axiom_audit_attempted": false,
+    "reused_coefficient_divisor_and_numerator_modules_compile_in_current_minimal_Mathlib_runtime": true
+  },
+  "verdict": "actual_endpoint_simplification_failure_combined_even_theorem_not_yet_checked"
+}

@@ -1,0 +1,37 @@
+{
+  "change": "Add Polynomial.coeff_one and Polynomial.coeff_X explicitly to the two inverse-prefix simpa calls and the three coefficient-table simp calls; line wrapping only accompanies these additions.",
+  "claim_limits": [
+    "The repaired endpoint has not yet been natively checked in this review.",
+    "A final successful compilation and all 114 axiom reports remain required for the proposed all-even formal result."
+  ],
+  "failure_run": {
+    "head": "1c1eb693d58b0d7c5a650ba638089fcf549235f4",
+    "id": 46356759471,
+    "job_id": 141642555122
+  },
+  "manifest": {
+    "after_sha256": "24379472803db0b6fb1e3318a855fa241b1912128c87e6c294ef58da44f59635",
+    "before_sha256": "391b048d3f2fc81e397566e3413ebe6d5f4c70feb0cb919e9e019da8b419f277",
+    "only_change_is_source_hash": true,
+    "targets_unchanged": 114
+  },
+  "mathematical_review": "Both added simplification rules evaluate the degree-two coefficients of 1 and X as zero. They address exactly the five residual goals in the actual failed run. The symbolic q>2 proof, coefficient values, index-2 value 3, all eight theorem statements and the final all-even integration are unchanged.",
+  "remote_mutations_by_this_review": false,
+  "repository_scope": "tharunekam/open-math-agents",
+  "review_type": "independent_five_simplification_site_repair_review",
+  "reviewed_at": "2026-11-30T05:06:16.571533+00:00",
+  "schema_version": 1,
+  "source": {
+    "after_sha256": "03470363b8ede34c31e35ca2ee5179ea29049ed8b50ae48b2dea672c0232fa97",
+    "before_fetched_independently_from_exact_failed_head": true,
+    "before_sha256": "fcdb7b8a7fc0e2c0ceac16c9b82d2c86fde456df3204e5a3277a4e1dd738d090",
+    "exact_reverse_delta_restores_before_hash": true,
+    "file": "SmallIndexTwo.lean"
+  },
+  "unchanged": {
+    "guards_and_quantifiers_unchanged": true,
+    "other_16_Lean_files_byte_identical": true,
+    "runner_sha256": "f924d751ead55873a43c1e020e74dc6e60c36b8066acf80c8db444b4920125cc"
+  },
+  "verdict": "pass_exact_endpoint_simplification_repair_native_rerun_pending"
+}
