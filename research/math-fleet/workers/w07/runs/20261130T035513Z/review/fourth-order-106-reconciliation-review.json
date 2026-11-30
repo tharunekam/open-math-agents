@@ -1,0 +1,110 @@
+{
+  "consequences": [
+    "Condition H asserting nonnegativity of every entire even-order component is refuted by E_(4,106)<0.",
+    "The second-order positivity theorem remains valid. General sign reasoning must handle cancellation across orders or use another representation.",
+    "Neither the full nonnegativity conjecture nor integrality is refuted. All integrality proofs and guards are independent of H.",
+    "No novelty, official checker, catalogue acceptance, or kernel-certified sign result is asserted."
+  ],
+  "exact_agreements": {
+    "E4_106": "-795980688003721797219361125442100656127118237094876034660696202765136692072899/362323737671952045531017870469653322530394732933561028386350544445361995776000000",
+    "all_even_contribution": "-3772035257404378841749155782770267769/514732183209141729240628841108078592000",
+    "all_even_partition_count": 1089,
+    "integer_enclosure": {
+      "lower": -2200776,
+      "scale": 1000000000,
+      "upper": -2192271
+    },
+    "most_negative_partition": [
+      7,
+      11,
+      11,
+      77
+    ],
+    "most_negative_term": "-42527/12522048",
+    "negative_partition_count": 2288,
+    "negative_subtotal": "-67811462028745323230657700746941772549846268314835764065631/1310821742950038711485898897771860409051647348364263424000000",
+    "ordered_compositions": 187460,
+    "partition_count": 8505,
+    "positive_subtotal": "2066680904938328115116372524911610150959866461944960661253618353828885553/41721505338569430207824413884031869149572072596600435771325229602406400000",
+    "remaining_contribution": "464795609727707286445312521179414931420112078363546888984975727226258824117119/90580934417988011382754467617413330632598683233390257096587636111340498944000000"
+  },
+  "mathematical_audit": [
+    "Expanding log C_d = -sum c_d(k) X^k/k yields an even fourth power and the 1/4! normalization. Grouping ordered compositions yields exactly 1/z_lambda, including multiplicity factorials.",
+    "Divisor-index multiplicativity turns the normalized fourth moment into the product of prime-power sums through v_p(106)+1. The root direct prime-power Ramanujan implementation matches the defining Mobius divisor sum in all three valuation cases.",
+    "Root omits primes dividing no part; for even order four their normalized local factor is (1+1/p)/(1+1/p)=1. This is valid even when that prime divides 106, since exponent >=2 terms vanish.",
+    "The frozen nondecreasing partition generator covers every positive four-part partition exactly once. Its independent DP count computes the coefficient of X^4/prod_(j=1)^4(1-X^j). The separate w10 verifier enumerates all ordered compositions without using multiplicity weights.",
+    "Root compares its direct finite local sum with the previously frozen closed formula at each partition, uses exact Fraction arithmetic, and verifies the independent partition count. Its imports execute no broader probe because the frozen script has a main guard.",
+    "The w10 ordered-composition code includes all 27 primes, uses the defining prime-power Mobius sum, divides each contribution by 24 times the product of parts, and compares the original result only after accumulation. Source review found no normalization or enumeration discrepancy.",
+    "The individual partition (7,11,11,77) has local factors 43/8 at 7 and -989/12 at 11, all others 1; dividing by z_lambda=7*11*11*77*2 gives exactly -42527/12522048.",
+    "For odd m and even r>=2, doubling every part changes only the normalized local factor at 2 by 3-2^(r-1), while z scales by 2^r. Empty cases m<r give zero on both sides. Thus the all-even block identity (3-2^(r-1))*E_(r,m)/2^r is valid; at r=4 it is -5*E_(4,m)/16.",
+    "The root reconciliation note accurately preserves prior finite positive cases and states that none included 106. It makes no claim that 106 is the first negative degree or that the full normalized coefficient is negative."
+  ],
+  "remote_mutations_by_this_review": false,
+  "repository_scope": "tharunekam/open-math-agents",
+  "review_type": "independent_source_formula_normalization_and_exact_record_reconciliation",
+  "reviewed_at": "2026-11-30T05:43:42.209843+00:00",
+  "reviewed_local_files": {
+    "math/FOURTH_ORDER_COUNTEREXAMPLE_RECONCILIATION.md": "f4e1b8eec5914bd58ecf469ab187dfafd821f5c9e0c0e5ef1bb047bf42e5814d",
+    "math/fourth_order_probe.py": "052ef5e0f52865ebc6b925d4a72a2b51ec74e81542d00aa47c33b1899949971d",
+    "math/reproduce_fourth_order_106.json": "e9ac1e6111abab655187ff98fc916f86d7f1f7acbd933774264a1dffcdd96499",
+    "math/reproduce_fourth_order_106.py": "d809b5f5ef7efd634acc20b4ee6016dc68eafd1c2d0a7fd2f0fa28e5552c74ce"
+  },
+  "same_repository_source": {
+    "files": [
+      {
+        "file": "COUNTEREXAMPLE.md",
+        "git_blob_sha1": "41f40141780d13961dc7c7efc517eddb2947c327",
+        "sha256": "d531a82b1ef38e2fffb507462b8d66616d9e151eb23878311f910a099a5e07ce"
+      },
+      {
+        "file": "COUNTEREXAMPLE_106.json",
+        "git_blob_sha1": "b9619a930f3a03da8df0fda9ae858e2fba89f699",
+        "sha256": "c0027a6f8c40b34f2b08e53e91c0f8d25786bf46206b7e29f4764059ba2fafe9"
+      },
+      {
+        "file": "certify_106.py",
+        "git_blob_sha1": "d5751edb56d0d9af7d7400792a5a125eba2ee580",
+        "sha256": "3ed1a4edbd946009c25e6d1ae14722d52fbb10f1433871c43a07901b5038ddeb"
+      },
+      {
+        "file": "INPUT_PROVENANCE.json",
+        "git_blob_sha1": "23081ee233199728de4b72883e2a9ac457193e23",
+        "sha256": "55f051cd56611fa6f1e9666786a408b20971f7f97f153b37cbdf22573736d41b"
+      },
+      {
+        "file": "INDEPENDENT_REVIEW.md",
+        "git_blob_sha1": "d4e38d18484bdd0bd3e96583e7822d9b5e38edb2",
+        "sha256": "28b61f7c0fb13a8360c50cc5518f2aff9bfd68b18c886ee5b6b8b7827d33a8a0"
+      },
+      {
+        "file": "INDEPENDENT_DEGREE106.json",
+        "git_blob_sha1": "518f686e3b85c7a7a61f3edd9acbc1e0c1c3ba21",
+        "sha256": "bc1c4915c397f8ed79cb2f8f811a48e4d26f0045a0ec86f9cca2c323ab0dfb2a"
+      },
+      {
+        "file": "verify_degree106.py",
+        "git_blob_sha1": "76316749d58122ce11c7384f39f5ad17476c9d91",
+        "sha256": "249f5ce0f59890badfa5f16af8eb7b16081f49921b125dce14c316000482502f"
+      },
+      {
+        "file": "INDEPENDENT_CERTIFICATE.json",
+        "git_blob_sha1": "ccafd9ec0dd14177b62f92d752e143315a358cef",
+        "sha256": "6c428e238c55643c0f872157a91ccd756c29ae24bf86f5d444e00b7437758664"
+      }
+    ],
+    "head": "9ce33c73cbe0b4175331ca7e02b642dc1fcd199f",
+    "url": "https://github.com/tharunekam/open-math-agents/tree/9ce33c73cbe0b4175331ca7e02b642dc1fcd199f/research/math-fleet/workers/w10/runs/20261130T040152Z/fourth-order-counterexample"
+  },
+  "schema_version": 1,
+  "verdict": "pass_whole_fourth_order_counterexample_to_H_only",
+  "verification_boundary": {
+    "broader_search_performed": false,
+    "full_e106_or_b106_computed_by_this_review": false,
+    "lean_checked": false,
+    "root_executed_complete_8505_partition_reproduction": true,
+    "this_reviewer_read_complete_reproduction_sources": true,
+    "this_reviewer_recomputed_exact_rational_record_agreements_and_enclosure": true,
+    "this_reviewer_reran_entire_8505_partition_probe": false,
+    "w10_published_independent_187460_composition_result": true
+  }
+}

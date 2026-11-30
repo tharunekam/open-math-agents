@@ -1,0 +1,339 @@
+{
+  "claim_limits": [
+    "No all-index nonnegativity result is established.",
+    "These sign proofs are ordinary mathematics, not Lean-certified.",
+    "No novelty or catalogue acceptance claim is made.",
+    "The current w03 general rational integrality composition is reported native-pending and overlaps the active w07 coefficient bridge; do not duplicate an unchanged check."
+  ],
+  "current_worker_status": {
+    "head": "8e6b971fde2d3825175cf55e0a48ad4f263394b6",
+    "next_action": "Run the reviewed nine-theorem coefficient bridge and general rational integrality composition. Complete primorial specialization and finite n = 2, 3, 4 endpoints. The complete fourth-order component at 106 is negative; full nonnegativity remains open.",
+    "reported_native_milestone": {
+      "artifact_id": 15350240376,
+      "artifact_zip_sha256": "2ba63766be116d9952cb485840bbb5485730765a8e838fc9e8fd68d3b2d55220",
+      "compiler_exit_code": 0,
+      "guard_sha256": "53ecb442c4d5e26d43fb25c51cc935700b4e69d270ab5f6d8425fecea122cab6",
+      "independent_actual_receipt_review": "pass",
+      "independent_actual_receipt_review_sha256": "0bf15a6cb490e570702a44d4f9726964925d2fb0c8cf2eccb99e9ce11a00557c",
+      "request_commit": "affd68656f48c634d17fd82037dee9211c5f7aab",
+      "required_axiom_reports": 18,
+      "run_id": 46359815106,
+      "selected_new_theorems": 9,
+      "source_commit": "f2186a9f4f06462b26ed42fde9238d51ec8f5e8d",
+      "source_sha256": "9005d17e355eb927b7df4f0c281e294a74d7576d4358caddbf37e198b9ee62e6",
+      "status": "kernel_checked",
+      "verification_key": "2a20e0fd412080c3d213d43c706eb052148b9a5db36564a7c3a96ee05a2e6beb"
+    },
+    "reported_pending_composition": {
+      "scope": "Exact rational average is integral for every n >= 5 under positive M, coverage of all odd primes <= n, and prime q > n not dividing M; primorial specialization and small endpoints remain pending.",
+      "status": "ordinary_review_pass_native_pending"
+    },
+    "state_git_blob": "b9a58dbbc7602a579926d3605394c22d0bd3968c",
+    "status": "seventeen_helpers_kernel_checked_general_rational_integrality_composition_ready",
+    "status_evidence_boundary": "Read current STATE only for native milestones; actual w03 run logs were not independently fetched in this bounded review. The mathematical source review below does not rely on those reported native milestones.",
+    "updated_at": "2026-11-30T05:38:44.340Z"
+  },
+  "established_ordinary_results": [
+    {
+      "claim": "The complete quadratic component is positive at every n>=2.",
+      "proof_review": "Every local second mixed Ramanujan moment is positive, with exact equal/unequal valuation formulas matching the independently reviewed w07 formulas. Ordered coefficient normalization includes factor 1/2."
+    },
+    {
+      "claim": "For all even r>=2 and 0<=delta<=7, the entire component E_(r,r+delta) is positive.",
+      "proof_review": "For delta<=5, a potentially negative local factor forces excess>=6. At delta6, all eleven non-one patterns group positively; r4 and r6 no-one exceptions have the stated corrections. At delta7, all fifteen patterns have one negative length-group coefficient, absorbed by the next group for r>=6 and the previous group at r4; prime totals 11 and13 justify gcd1 in the exceptional no-one cases. r2 follows from quadratic positivity."
+    },
+    {
+      "claim": "The full normalized and original coefficients are positive for every 2<=n<=11 and every prime q>n.",
+      "proof_review": "The quadratic term is positive, and every other occurring even order r>=4 has excess n-r<=7, so the complete finite sum consists of positive terms."
+    },
+    {
+      "claim": "For each fixed delta>=1, every sufficiently large even r has positive E_(r,r+delta), with the stated effective threshold and positive normalized limit.",
+      "proof_review": "For r>delta every partition has a one, so its normalized moment depends only on the excess partition. The exact finite expression sum_s B_(delta,s)/(r-s)! has leading coefficient (2+(-1)^delta)/(3*2^delta*delta!)>0. Multiplying by (r-delta)! bounds all lower terms by C_abs/(r-delta+1). The magnitude estimate |W(alpha)|<=1 gives C_abs<=p(delta), hence the explicit sufficient threshold r>=delta+3*2^delta*delta!*p(delta)."
+    }
+  ],
+  "finite_checks_scope": "Only the 11+15 algebraic table entries and their stated grouping/absorption identities were recomputed. The universal quantifiers follow from the reviewed arguments, not a sampled range.",
+  "independent_exact_table_checks": {
+    "6": {
+      "grouped_coefficients": [
+        "1/56",
+        "79/1440",
+        "89/12960",
+        "5/288",
+        "1/4608",
+        "1/46080"
+      ],
+      "partition_count": 11,
+      "rows": [
+        {
+          "non_one_parts": [
+            2,
+            2,
+            2,
+            2,
+            2,
+            2
+          ],
+          "weight": "1/46080"
+        },
+        {
+          "non_one_parts": [
+            2,
+            2,
+            2,
+            2,
+            3
+          ],
+          "weight": "1/4608"
+        },
+        {
+          "non_one_parts": [
+            2,
+            2,
+            2,
+            4
+          ],
+          "weight": "1/192"
+        },
+        {
+          "non_one_parts": [
+            2,
+            2,
+            3,
+            3
+          ],
+          "weight": "7/576"
+        },
+        {
+          "non_one_parts": [
+            2,
+            2,
+            5
+          ],
+          "weight": "1/240"
+        },
+        {
+          "non_one_parts": [
+            2,
+            3,
+            4
+          ],
+          "weight": "1/96"
+        },
+        {
+          "non_one_parts": [
+            2,
+            6
+          ],
+          "weight": "1/48"
+        },
+        {
+          "non_one_parts": [
+            3,
+            3,
+            3
+          ],
+          "weight": "-5/648"
+        },
+        {
+          "non_one_parts": [
+            3,
+            5
+          ],
+          "weight": "1/360"
+        },
+        {
+          "non_one_parts": [
+            4,
+            4
+          ],
+          "weight": "1/32"
+        },
+        {
+          "non_one_parts": [
+            7
+          ],
+          "weight": "1/56"
+        }
+      ]
+    },
+    "7": {
+      "grouped_coefficients": [
+        "1/24",
+        "577/15120",
+        "67/4320",
+        "-29/155520",
+        "37/41472",
+        "1/138240",
+        "1/1935360"
+      ],
+      "partition_count": 15,
+      "rows": [
+        {
+          "non_one_parts": [
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2
+          ],
+          "weight": "1/1935360"
+        },
+        {
+          "non_one_parts": [
+            2,
+            2,
+            2,
+            2,
+            2,
+            3
+          ],
+          "weight": "1/138240"
+        },
+        {
+          "non_one_parts": [
+            2,
+            2,
+            2,
+            2,
+            4
+          ],
+          "weight": "1/4608"
+        },
+        {
+          "non_one_parts": [
+            2,
+            2,
+            2,
+            3,
+            3
+          ],
+          "weight": "7/10368"
+        },
+        {
+          "non_one_parts": [
+            2,
+            2,
+            2,
+            5
+          ],
+          "weight": "1/4320"
+        },
+        {
+          "non_one_parts": [
+            2,
+            2,
+            3,
+            4
+          ],
+          "weight": "1/1152"
+        },
+        {
+          "non_one_parts": [
+            2,
+            2,
+            6
+          ],
+          "weight": "1/576"
+        },
+        {
+          "non_one_parts": [
+            2,
+            3,
+            3,
+            3
+          ],
+          "weight": "-5/3888"
+        },
+        {
+          "non_one_parts": [
+            2,
+            3,
+            5
+          ],
+          "weight": "1/2160"
+        },
+        {
+          "non_one_parts": [
+            2,
+            4,
+            4
+          ],
+          "weight": "1/192"
+        },
+        {
+          "non_one_parts": [
+            2,
+            7
+          ],
+          "weight": "1/336"
+        },
+        {
+          "non_one_parts": [
+            3,
+            3,
+            4
+          ],
+          "weight": "7/864"
+        },
+        {
+          "non_one_parts": [
+            3,
+            6
+          ],
+          "weight": "7/216"
+        },
+        {
+          "non_one_parts": [
+            4,
+            5
+          ],
+          "weight": "1/360"
+        },
+        {
+          "non_one_parts": [
+            8
+          ],
+          "weight": "1/24"
+        }
+      ]
+    }
+  },
+  "reconciliation": [
+    "w03 notation Q_(r,n) is the same normalized logarithmic order component called E_(r,n) in the w07/w10 notes.",
+    "These results predate this review and should be reused with attribution rather than treated as new discoveries here.",
+    "The fixed-excess theorem assumes r>delta and lets r grow; the negative fourth-order case n106,r4,delta102 is outside that region and outside the strip delta<=7.",
+    "The older LOG_MOMENT_REDUCTION text called universal componentwise positivity a candidate route. That narrative is superseded by the exact whole-group counterexample at n106; its positive theorem proofs remain valid.",
+    "No actual integrality proof requires the failed positivity condition H."
+  ],
+  "remote_mutations_by_this_review": false,
+  "repository_scope": "tharunekam/open-math-agents",
+  "review_type": "independent_ordinary_mathematical_source_review_and_current_coordination_snapshot",
+  "reviewed_at": "2026-11-30T05:46:17.129721+00:00",
+  "schema_version": 1,
+  "sources": {
+    "checkpoint": "cc574d7f96c489e1baa4f93555c774268323b32c",
+    "files": [
+      {
+        "file": "FIXED_EXCESS_DIAGONALS.md",
+        "git_blob_sha1": "653364d56d8a4000df128888766e935d4e78b770",
+        "sha256": "e10a4f2b2d88488177c1d18ca89c7f683f7279f8fd847a294f989aa8c5330d9e",
+        "url": "https://github.com/tharunekam/open-math-agents/blob/cc574d7f96c489e1baa4f93555c774268323b32c/research/math-fleet/workers/w03/runs/20261130T035409Z/nonnegativity/FIXED_EXCESS_DIAGONALS.md"
+      },
+      {
+        "file": "EXCESS_SEVEN_COROLLARY.md",
+        "git_blob_sha1": "00e45b19d818cacc8f81e28b45cae7a9b8cdd559",
+        "sha256": "292e0a0223ca417300a357f169fb12d897a0c4dd4b819312470f18be656091c9",
+        "url": "https://github.com/tharunekam/open-math-agents/blob/cc574d7f96c489e1baa4f93555c774268323b32c/research/math-fleet/workers/w03/runs/20261130T035409Z/nonnegativity/EXCESS_SEVEN_COROLLARY.md"
+      },
+      {
+        "file": "LOG_MOMENT_REDUCTION.md",
+        "git_blob_sha1": "4e666197ea8588a0966a9cc21ec5ffe9ce5fd14b",
+        "sha256": "6fbc2791fe7355a791dbd7a049ad5f3facd587e774e6f16c4ae7950a03b0e17f",
+        "url": "https://github.com/tharunekam/open-math-agents/blob/cc574d7f96c489e1baa4f93555c774268323b32c/research/math-fleet/workers/w03/runs/20261130T035409Z/nonnegativity/LOG_MOMENT_REDUCTION.md"
+      }
+    ]
+  },
+  "verdict": "pass_complementary_positive_strip_and_fixed_excess_results"
+}
