@@ -14,23 +14,6 @@
   },
   "events": [
     {
-      "at": "2026-11-30T07:46:33Z",
-      "authority": {
-        "policy_commit": "8c30cbdbe379c4b5d13be35836f705185a7cbe2b",
-        "policy_git_blob": "36eb6f4b2fd37c4338bcb342da639b9cbe18ba67",
-        "policy_path": "research/math-fleet/docs/CURRENT_USER_SCOPE.md",
-        "reason": "Current explicit user scope authorizes project operations only in tharunekam/open-math-agents; correct the historical mutable destination field."
-      },
-      "op": "migrate_repository_scope",
-      "previous_repository": "lefttosolve2/open-math-agents",
-      "repository": "tharunekam/open-math-agents",
-      "revision": 404,
-      "run_id": "w01-finite-continuation-20261130T0740Z",
-      "target": null,
-      "worker": "w01",
-      "worker_generation": 10
-    },
-    {
       "at": "2026-11-30T07:47:25.790000Z",
       "op": "heartbeat",
       "revision": 405,
@@ -821,9 +804,17 @@
       "run_id": "w05-root-catalog-33b0382d-1c69-4d72-8db3-041ac0ef4e2d",
       "target": "Erdos1052.erdos_1052.R1.H2.R1.H1.R1.H1.R1.H1.R1.H2.R3.H4.R1.H1.R1.H1.R1.H1.R1.H2",
       "worker": "w05"
+    },
+    {
+      "at": "2026-11-30T09:43:04.294908Z",
+      "op": "reconcile_publish",
+      "revision": 504,
+      "run_id": "w08-controller-graph-continuation-20261130T0851Z",
+      "target": "oeis-a343387.R1.H1",
+      "worker": "w08"
     }
   ],
-  "revision": 503,
+  "revision": 504,
   "schema_version": 1,
   "targets": {
     "Erdos1013.erdos_1013.parts.ii.R2.H1": {
@@ -2461,9 +2452,26 @@
         "head_sha": "d1ce5feac691bc05027cac9f436f42ef19c527b9",
         "nonce": "8aa3a329a5a8fe4afc2e05cc4b7c9333257affc9a05558df",
         "proof_sha256": "c57dbc9255ef9d6ee8562e415fd8ed78a59a00c1e1b775c18d994ff757045d40",
+        "reconciliation": {
+          "branch": "math-fleet/proof/d43d9c15e0f3181803ef5f3c46a711bdbc278d3f1942d8bca71f8a02088d3aa1",
+          "checked_at": "2026-11-30T09:40:53Z",
+          "complete": true,
+          "matching_pr_count": 1,
+          "source_urls": [
+            "https://api.github.com/repos/tharunekam/open-math-agents/branches/math-fleet/proof/d43d9c15e0f3181803ef5f3c46a711bdbc278d3f1942d8bca71f8a02088d3aa1",
+            "https://api.github.com/repos/tharunekam/open-math-agents/pulls?state=all&head=tharunekam%3Amath-fleet%2Fproof%2Fd43d9c15e0f3181803ef5f3c46a711bdbc278d3f1942d8bca71f8a02088d3aa1&per_page=100",
+            "https://api.github.com/repos/tharunekam/open-math-agents/pulls/119/files?per_page=100"
+          ],
+          "submission": {
+            "head_sha": "d1ce5feac691bc05027cac9f436f42ef19c527b9",
+            "path": "proofs/oeis-a343387.R1.H1.lean",
+            "pr_url": "https://github.com/tharunekam/open-math-agents/pull/119",
+            "proof_sha256": "c57dbc9255ef9d6ee8562e415fd8ed78a59a00c1e1b775c18d994ff757045d40"
+          }
+        },
         "repair_pr_url": null,
         "run_id": "w08-controller-graph-continuation-20261130T0851Z",
-        "state": "authorized",
+        "state": "reconciled_existing",
         "target": "oeis-a343387.R1.H1",
         "target_generation": 1,
         "worker": "w08",
@@ -2502,10 +2510,16 @@
             "proof_sha256": "c57dbc9255ef9d6ee8562e415fd8ed78a59a00c1e1b775c18d994ff757045d40",
             "report_ref": "https://github.com/tharunekam/open-math-agents/blob/69e9bc325180408bb389252bca1d180fd839fd21/research/math-fleet/workers/w08/runs/20261130T0851Z/a343387/official-success/hosted/verdict.json",
             "verdict": "accepted"
+          },
+          "submission": {
+            "head_sha": "d1ce5feac691bc05027cac9f436f42ef19c527b9",
+            "path": "proofs/oeis-a343387.R1.H1.lean",
+            "pr_url": "https://github.com/tharunekam/open-math-agents/pull/119",
+            "proof_sha256": "c57dbc9255ef9d6ee8562e415fd8ed78a59a00c1e1b775c18d994ff757045d40"
           }
         },
         "owner": "w08",
-        "stage": "official_checked",
+        "stage": "submitted",
         "updated_at": "2026-11-30T09:36:53.371488Z"
       }
     },
@@ -2944,7 +2958,7 @@
       }
     }
   },
-  "updated_at": "2026-11-30T09:42:23Z",
+  "updated_at": "2026-11-30T09:43:04.294908Z",
   "upstream_repository": "tharunekam/open-math-agents",
   "workers": {
     "w01": {
