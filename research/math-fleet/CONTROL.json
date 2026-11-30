@@ -14,14 +14,6 @@
   },
   "events": [
     {
-      "at": "2026-11-30T09:02:41Z",
-      "op": "heartbeat",
-      "revision": 483,
-      "run_id": "w10-color-cover-recurrence-20261130T0711Z",
-      "target": null,
-      "worker": "w10"
-    },
-    {
       "at": "2026-11-30T09:03:21.795000Z",
       "op": "heartbeat",
       "revision": 484,
@@ -812,9 +804,17 @@
       "run_id": "w07-proof-continuation-20261130T110457242Z-opio7a4",
       "target": "Erdos1052.erdos_1052.R2.H2.R2.H1.R2.H1.R3.H2.R47.H1",
       "worker": "w07"
+    },
+    {
+      "at": "2026-11-30T11:43:10Z",
+      "op": "authorize_publish",
+      "revision": 583,
+      "run_id": "w05-root-catalog-33b0382d-1c69-4d72-8db3-041ac0ef4e2d",
+      "target": "oeis-a394500.R1.H1",
+      "worker": "w05"
     }
   ],
-  "revision": 582,
+  "revision": 583,
   "schema_version": 1,
   "targets": {
     "Erdos1013.erdos_1013.parts.ii.R2.H1": {
@@ -3582,7 +3582,20 @@
         "worker": "w05",
         "worker_generation": 5
       },
-      "publish_intent": null,
+      "publish_intent": {
+        "branch": "math-fleet/proof/48500d3e9a6e3ef6d65313cb08934a1682c915ff7a98adf89046ece83294c470",
+        "expires_at": "2026-11-30T11:53:10Z",
+        "head_sha": "8c2f17114f6bd39fbc73f31b601c8d8f6c852eb0",
+        "nonce": "w05-a394500-20261130T113511Z-oelr8kfp72",
+        "proof_sha256": "2bb3743bc29a77277391da215424409dd64ea6f9b20c081b3aa7bbbca853c439",
+        "repair_pr_url": null,
+        "run_id": "w05-root-catalog-33b0382d-1c69-4d72-8db3-041ac0ef4e2d",
+        "state": "authorized",
+        "target": "oeis-a394500.R1.H1",
+        "target_generation": 1,
+        "worker": "w05",
+        "worker_generation": 5
+      },
       "record": {
         "evidence": {
           "artifact": {
@@ -3689,7 +3702,7 @@
       }
     }
   },
-  "updated_at": "2026-11-30T11:41:53.352000Z",
+  "updated_at": "2026-11-30T11:43:10Z",
   "upstream_repository": "tharunekam/open-math-agents",
   "workers": {
     "w01": {
