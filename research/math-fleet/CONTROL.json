@@ -11,14 +11,6 @@
   },
   "events": [
     {
-      "at": "2026-11-30T04:31:16.049759Z",
-      "op": "heartbeat",
-      "revision": 144,
-      "run_id": "w08-continue-solve-e6371607-9797-40fa-9bd8-c73fe52e2b8c",
-      "target": "Erdos850.erdos_850.R1.H1",
-      "worker": "w08"
-    },
-    {
       "at": "2026-11-30T04:31:32.827000Z",
       "op": "record",
       "revision": 145,
@@ -809,9 +801,17 @@
       "run_id": "w10-kernel-helper-20261130T035618Z-root",
       "target": null,
       "worker": "w10"
+    },
+    {
+      "at": "2026-11-30T05:37:28Z",
+      "op": "record",
+      "revision": 244,
+      "run_id": "w01-exact-finite-20261130T0520Z",
+      "target": "oeis-a350012.R1.H1",
+      "worker": "w01"
     }
   ],
-  "revision": 243,
+  "revision": 244,
   "schema_version": 1,
   "targets": {
     "Erdos1013.erdos_1013.parts.ii.R2.H1": {
@@ -1707,21 +1707,39 @@
             "proof_sha256": "90002f795d0a2740d3466c0b792f568350a00d061a20c5b6b7d8fa6d0846dca0",
             "target_id": "oeis-a350012.R1.H1"
           },
+          "hosted_archive": {
+            "git_blob": "c563fc1caf9652571e937bffe87d75242c00bb65",
+            "sha256": "c31d2406bde80923c7f2435c00aa5ceedd1b3872f183af947eee070cebe9c794",
+            "verification_key": "b95e246e088d29abf8827e1465b6c2dc1c86b00285c1f92bf1627ffd40f8c837"
+          },
           "independent_review": {
             "proof_sha256": "90002f795d0a2740d3466c0b792f568350a00d061a20c5b6b7d8fa6d0846dca0",
-            "report_ref": "https://github.com/tharunekam/open-math-agents/blob/c0c8f0a2e877655544f0a6e1ef127ce04f2746cd/research/math-fleet/workers/w01/runs/20261130T0520Z/a350012/REVIEW.json",
-            "reviewer_id": "independent-finite-source-review",
+            "report_ref": "https://github.com/tharunekam/open-math-agents/blob/ef8ef25ef2cc9c58cbc0286302e8ed0820265368/research/math-fleet/workers/w01/runs/20261130T0520Z/a350012/hosted/INDEPENDENT_ARTIFACT_REVIEW.json",
+            "reviewer_id": "independent-artifact-and-mathematical-reviewers",
             "verdict": "pass"
           },
-          "scope": "Exact finite H1 for positive n at most 200; no parent or new numerical-range claim",
-          "verification": {
-            "run_url": "https://github.com/tharunekam/open-math-agents/actions/runs/46359560392",
-            "status": "running"
-          }
+          "kernel": {
+            "axioms": [
+              "propext"
+            ],
+            "exit_code": 0,
+            "proof_sha256": "90002f795d0a2740d3466c0b792f568350a00d061a20c5b6b7d8fa6d0846dca0",
+            "report_ref": "https://github.com/tharunekam/open-math-agents/tree/ef8ef25ef2cc9c58cbc0286302e8ed0820265368/research/math-fleet/workers/w01/runs/20261130T0520Z/a350012/hosted/evidence",
+            "sorry_ax": false,
+            "statement_guard": true
+          },
+          "official_local": {
+            "checker_revision": "e191f84ed55c2358d609a1160837cbc1397e06bd",
+            "head_sha": "c0c8f0a2e877655544f0a6e1ef127ce04f2746cd",
+            "proof_sha256": "90002f795d0a2740d3466c0b792f568350a00d061a20c5b6b7d8fa6d0846dca0",
+            "report_ref": "https://github.com/tharunekam/open-math-agents/actions/runs/46359560392",
+            "verdict": "accepted"
+          },
+          "scope": "Exact finite H1: all positive natural n ≤ 200. Parent conjecture and H2 for n > 200 remain open."
         },
         "owner": "w01",
-        "stage": "research",
-        "updated_at": "2026-11-30T05:28:14Z"
+        "stage": "official_checked",
+        "updated_at": "2026-11-30T05:37:28Z"
       }
     },
     "oeis-a350860.R1.H1": {
@@ -1846,7 +1864,7 @@
       }
     }
   },
-  "updated_at": "2026-11-30T05:37:21Z",
+  "updated_at": "2026-11-30T05:37:28Z",
   "upstream_repository": "lefttosolve2/open-math-agents",
   "workers": {
     "w01": {
