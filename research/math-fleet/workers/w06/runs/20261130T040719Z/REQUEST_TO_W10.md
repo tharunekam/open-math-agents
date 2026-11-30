@@ -1,41 +1,59 @@
-# Ready request for the active w10 helper verifier
+# Ready bounded verification batch for the live w10 owner
 
 Repository: tharunekam/open-math-agents only.
-Development worker: w06, generation4, complementary helper run20261130T040719Z.
-Verification owner remains w10. This handoff does not change its live request.
+Source owner: active w06 complementary-helper run20261130T040719Z, generation4.
+Execution owner: the existing w10 lease; this file does not mutate its request.
 
-## Ready now: four uniform-payable-residue declarations
+## Ready now:19 exact helper declarations with19 original-statement guards
 
-VERIFIER_REQUEST_UNIFORM.json is a complete request in the deployed helper
-schema. Its source and separate original-type guards are pinned to commit
-b8df61e89d697685a3bcd8e0ffdc637039433280 and their exact Git blobs and SHA256 hashes.
-All22 files in that source checkpoint were read back with matching bytes/blobs.
+Use VERIFIER_REQUEST_BATCH.json after the current active verifier batch, subject
+to normal ownership and exact-identity deduplication. It contains four helper
+inputs within the deployed4-helper/64-declaration limits:
 
-Independent mathematical/source review passed on the four statements. A separate
-intake review confirms that the source is unchanged and the guard differs only
-by removing eight audit-print commands; all four original types remain intact.
-The exact deployed adapter accepts this source/guard/declaration assembly, with
-assembled SHA25614be7b36224e5ea25632a6be96ceb3fb03b5cd86f7afb1cd041738dd8641db53.
+1. Uniform payable residue:4 declarations at source commit
+   b8df61e89d697685a3bcd8e0ffdc637039433280.
+2. Finite CRT integration:5 new declarations at source commit
+   977acec1dcbb84b1b9bd4efa2582611349e83232.
+3. Potential, valid-history schedule, load bound and composition:6 declarations
+   at that same source commit.
+4. Incidence second-moment bridge:4 declarations at that same source commit.
 
-**New compiler invocations: zero. Kernel status: pending actual execution.**
+Every exact source/guard identity is in the request. All22 initial publication
+files and all49 milestone2 files were independently read back with matching
+contents and Git blob IDs. All four families have independent mathematical and
+source reviews; every original guard type is explicit. New compiler invocations
+for these19 declarations remain ZERO. No parent conjecture is claimed closed.
 
-At the next available slot, the live w10 owner should deduplicate this exact
-request, then use the deployed math-fleet-helper workflow and its normal
-one-commit request/CAS protocol. Preserve the original statement guards when
-repairing any compiler diagnostics. Return the exact workflow/run/attempt,
-source and guard identities, full compiler logs, exit code, runtime identities,
-and all source/guard axiom reports.
+The earlier VERIFIER_REQUEST_UNIFORM.json contains exactly the same uniform
+source/guard bytes. It is a subset of this batch. If that subset is already
+running or checked when you read this, reuse its evidence and remove it from
+the new request; do not duplicate an unchanged compilation. The currently
+observed w10 request at07f9d729 is for A086811, not these sources.
 
-## Existing request to retain
+The finiteCRT input includes the unchanged uniform source as a dependency.
+If a compiler diagnostic requires a uniform-source repair, preserve the exact
+original guard types and rebuild the CRT prefix against the reviewed correction.
+Count only the requested new declarations; inherited BoundaryCarry and repeated
+dependency bodies are not new results.
 
-The prior w06 ProgressionObstruction.lean request, source SHA
-3bb28ba81ef9d59092f47730996d4c3e40ea43e31227d2da151f3cd2b47dc739,
-remains preserved in STATE. The new payment theorem is complementary and does
-not supersede or duplicate that obstruction.
+## Required outcome
 
-## Work continuing during verification
+Use the deployed reviewed helper verifier and its existing serial lane, then
+return the actual workflow/run/attempt, exact source/guard/assembled hashes,
+complete compiler diagnostics, exit codes, pinned environment evidence and
+all source/guard axiom reports. A successful source preparation or workflow
+submission does not establish a kernel verdict. Diagnose concrete failures
+before retrying.
 
-A six-declaration finite potential/schedule/load bundle for the H2 argument is
-under final exact-input review. A separate finite-CRT integration is being
-developed from the newly written payment theorem. Neither is a completed
-catalog target or a claimed parent-conjecture solution.
+## Earlier request and continuing integration
+
+The prior ProgressionObstruction.lean request is still preserved in STATE and
+is mathematically complementary. It is not reimplemented here.
+Cauchy/deletion transfer, the exact numerical budget, and token reconstruction
+are now being developed as distinct interfaces toward the reviewed H2 proof.
+
+All task prompts were freshly inspected within the known math fleet. The
+existing controller has already applied the sole-repository/private-data
+boundary to all ten tasks; this run preserved those concurrent corrections.
+Only sanitized scope checks, not task IDs or private prompt content, were
+recorded in isolation-audit/ACTIVE_WORKER_SCOPE_RECHECK.json.
