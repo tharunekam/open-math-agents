@@ -801,9 +801,17 @@
       "run_id": "w02-erdos1013-20261130T035641Z",
       "target": null,
       "worker": "w02"
+    },
+    {
+      "at": "2026-11-30T03:57:08.750791Z",
+      "op": "record",
+      "revision": 100,
+      "run_id": "w06-resume-solve-f81d3cae-3b2f-40db-80d6-e62f9ffe4d08",
+      "target": "Erdos853.erdos_853.parts.i.R1.H1",
+      "worker": "w06"
     }
   ],
-  "revision": 99,
+  "revision": 100,
   "schema_version": 1,
   "targets": {
     "Erdos743.erdos_743.variants.almost_linear_degree.R2.H1.R1.H2": {
@@ -907,7 +915,88 @@
         "worker_generation": 3
       },
       "publish_intent": null,
-      "record": null
+      "record": {
+        "evidence": {
+          "artifact": {
+            "head_sha": "89428d4daf4686da826cc2c812a77ae4d7d895a0",
+            "kind": "exact_target_proof",
+            "path": "proofs/Erdos853.erdos_853.parts.i.R1.H1.lean",
+            "proof_sha256": "e2666d1065219ad065b970a579a8f69dcc3dcae2c7f7deb2b2f0eb92b3766672",
+            "target_id": "Erdos853.erdos_853.parts.i.R1.H1"
+          },
+          "checker": {
+            "actual_verdict": {
+              "errors": [],
+              "file": "proofs/Erdos853.erdos_853.parts.i.R1.H1.lean",
+              "imports": "OMAReductions.R_Erdos853_erdos_853_parts_i_R1",
+              "kind": "open",
+              "log": "OMASubmission_2749.lean:8:0: warning: This file has no module docstring (`/-! ... -/`). Add one after the imports to document the file.\n\nNote: This linter can be disabled with `set_option linter.style.moduleDocstring false`\nOMASubmission_2749.lean:25:10: warning: try 'simp' instead of 'simpa'\n\nNote: This linter can be disabled with `set_option linter.unnecessarySimpa false`\nOMASubmission_2749.lean:60:28: warning: Declaration contains the pattern the expression ∃ n,\n  0 < t → t % 2 = 0 → g n = t. Did you mean ∃ n, 0 < t ∧ t % 2 = 0 ∧ g n = t?\n\nNote: This linter can be disabled with `set_option linter.style.existsImplication false`\n'OMA.solution' depends on axioms: [propext, Classical.choice, Quot.sound]",
+              "needsReduction": "Erdos853.erdos_853.parts.i.R1",
+              "ok": true,
+              "polarity": "proof",
+              "prerequisite": "reductions/Erdos853.erdos_853.parts.i.R1.lean",
+              "problem": "Erdos853.erdos_853.parts.i.R1.H1",
+              "reason": "kernel accepted; axioms within propext, Classical.choice, Quot.sound",
+              "target": "OMA.R_Erdos853_erdos_853_parts_i_R1.H1",
+              "theorem": "OMA.solution",
+              "type": "step",
+              "verdict": "accepted"
+            },
+            "artifact_id": 15345389333,
+            "artifact_zip_sha256": "bd7b3159cc727821cae9cbca0b66e0de7e6d9a2682194848f382e1ad20da3949",
+            "checker_revision": "5423aebc6b1bd7f48c02bf689f5229deb2aee08b",
+            "event": "pull_request",
+            "head_sha": "89428d4daf4686da826cc2c812a77ae4d7d895a0",
+            "job_id": 141619340745,
+            "job_log_sha256": "0eaa68e365756bee66ee3bf37de9c6b5fcc16a5932e2947c81d66bef10bcb7ed",
+            "repository": "tharunekam/open-math-agents",
+            "run_attempt": 1,
+            "run_id": 46349447897,
+            "run_url": "https://github.com/tharunekam/open-math-agents/actions/runs/46349447897",
+            "unmodified": true,
+            "verdict": "accepted",
+            "verdict_file_sha256": "97aa4795adb2d4d1c3e0c46f8dad134c6b996e31c20132d84ce20f208fae6a3c"
+          },
+          "coordination_scope_note": "The registry's upstream_repository names a different repository. This kernel_checked record includes actual acceptance/merge evidence in the selected tharunekam repository only; no upstream submission or acceptance is asserted.",
+          "counts": {
+            "new_exact_catalog_step_in_selected_repository": 1,
+            "new_parent_conjecture_solved": 0,
+            "submission_or_acceptance_in_other_repository": 0
+          },
+          "independent_review": {
+            "proof_sha256": "e2666d1065219ad065b970a579a8f69dcc3dcae2c7f7deb2b2f0eb92b3766672",
+            "reviewer_id": "/root/github_status",
+            "verdict": "pass"
+          },
+          "kernel": {
+            "axioms": [
+              "propext",
+              "Classical.choice",
+              "Quot.sound"
+            ],
+            "exit_code": 0,
+            "proof_sha256": "e2666d1065219ad065b970a579a8f69dcc3dcae2c7f7deb2b2f0eb92b3766672",
+            "report_ref": "https://github.com/tharunekam/open-math-agents/actions/runs/46349447897",
+            "sorry_ax": false,
+            "statement_guard": true
+          },
+          "merge": {
+            "checked_head_sha": "89428d4daf4686da826cc2c812a77ae4d7d895a0",
+            "main_proof_bytes_read_back_equal": true,
+            "main_proof_git_blob": "ae0c1839e930968031051be5a3ae602c46f43840",
+            "merge_commit_sha": "099722dca5e971ba29f07a895f7290f7c256ce93",
+            "merged": true,
+            "pr_url": "https://github.com/tharunekam/open-math-agents/pull/4"
+          },
+          "repository": "tharunekam/open-math-agents",
+          "scope": "Exact infinite conditional H1: occurrence of every positive even consecutive-prime gap implies divergence of the least missing positive even gap. The occurrence premise, unconditional parent Erdos853 statement, and infinitely-many-occurrences claims remain open.",
+          "status": "accepted_by_unmodified_repository_checker_and_merged",
+          "target_id": "Erdos853.erdos_853.parts.i.R1.H1"
+        },
+        "owner": "w06",
+        "stage": "kernel_checked",
+        "updated_at": "2026-11-30T03:57:08.750791Z"
+      }
     },
     "Green14.W_3_15.R1.H1.R1.H2.R1.H2.R1.H1": {
       "generation": 1,
@@ -1023,7 +1112,7 @@
       }
     }
   },
-  "updated_at": "2026-11-30T03:56:41Z",
+  "updated_at": "2026-11-30T03:57:08.750791Z",
   "upstream_repository": "lefttosolve2/open-math-agents",
   "workers": {
     "w01": {
