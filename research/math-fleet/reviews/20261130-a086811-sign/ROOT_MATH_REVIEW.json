@@ -10,7 +10,9 @@
     "certify_core30.py": "7e0266fdc4262e3f302dc0faa60a32313abcb3c1b5b26525579b955c731ecab8",
     "core30_certificate.json": "598bc7830ccde089a682580afcceb4f7aabf6297c81ca339e97bbf4ecea3567b",
     "RESIDUE_BLOCKS.md": "7d77c258f4618f4cb4c46e51c1d027924a9d85001a44b056a09637471d84f59f",
-    "CONDITIONAL_OBSTRUCTION.md": "ddcd981455adbab95f4512157dcfbc1d7a3e33cb10a4e4f3f54c3ea677cd2359"
+    "CONDITIONAL_OBSTRUCTION.md": "ddcd981455adbab95f4512157dcfbc1d7a3e33cb10a4e4f3f54c3ea677cd2359",
+    "NEGATIVE_SINGLE_DIVISORS.md": "26aa41cc63ef272dfe81572082bad8d7b6edee8e241488cb30dc31856f6fb181",
+    "NEGATIVE_SINGLE_DIVISORS_REVIEW.md": "b8b33ea4b49d3b04b3562537393f8cd743bc6302e4ce39bdf636121629915e3a"
   },
   "findings": [
     "Checked squarefree orientation averaging and the exact p-squared correction 1/(p(p+1)). The prime-square case has at most one contributing prime above the square-root cutoff.",
@@ -20,7 +22,8 @@
     "Independently derived the full offset-two block and all three exponent cases; the independent reviewer separately checked this derivation. Checked the offset-three formula and union-overlap weights, including the negative weight of divisor 2 at odd degree.",
     "Checked the degree-ten conditional odd-core obstruction by explicit two-orientation expansion and prime-2 invariance at even degree.",
     "Independently verified the n=7*ell negative-layer family. Derived the n=5*ell family for even ell not divisible by 3; it was separately checked by the independent cutoff auditor.",
-    "Reviewed the exact coefficient algorithm, forced primes beyond the coefficient degree, the d=ell*rad(d) decomposition, and cancellation of optional primes beyond each requested coefficient degree. Independent original-Euler and signed-partition replays provide separate arithmetic validation."
+    "Reviewed the exact coefficient algorithm, forced primes beyond the coefficient degree, the d=ell*rad(d) decomposition, and cancellation of optional primes beyond each requested coefficient degree. Independent original-Euler and signed-partition replays provide separate arithmetic validation.",
+    "Independently checked the fixed-k uniform cyclotomic logarithm asymptotic and exact partial-binomial identity, reciprocal coefficient periodicity, anti-reciprocity of (1-x^d)/Phi_d, canonical-modulus inclusion, and the odd-index dyadic-pair normalization f_n(d)/(4*d*D_n). These establish arbitrarily large positive and negative component masses, not the sign of their complete sum. Separate independent review confirms the original and strengthened statements. The two primary literature references were opened and checked for the asserted background scope."
   ],
   "evidence_limits": {
     "lean_compilation_of_new_sign_results": false,
