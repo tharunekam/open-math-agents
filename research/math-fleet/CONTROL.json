@@ -14,14 +14,6 @@
   },
   "events": [
     {
-      "at": "2026-11-30T11:20:30.858821Z",
-      "op": "heartbeat",
-      "revision": 568,
-      "run_id": "w08-controller-graph-continuation-20261130T0851Z",
-      "target": "oeis-a267861.R1.H1",
-      "worker": "w08"
-    },
-    {
       "at": "2026-11-30T11:22:19.784000Z",
       "op": "heartbeat",
       "revision": 569,
@@ -812,9 +804,17 @@
       "run_id": "w02-20261130T1449Z-quotient-review",
       "target": null,
       "worker": "w02"
+    },
+    {
+      "at": "2026-11-30T14:50:36Z",
+      "op": "record",
+      "revision": 668,
+      "run_id": "w01-disposition-20261130T1311Z",
+      "target": "oeis-a290342.R1.H1",
+      "worker": "w01"
     }
   ],
-  "revision": 667,
+  "revision": 668,
   "schema_version": 1,
   "targets": {
     "Erdos1013.erdos_1013.parts.ii.R2.H1": {
@@ -2826,7 +2826,26 @@
         "worker_generation": 12
       },
       "publish_intent": null,
-      "record": null
+      "record": {
+        "evidence": {
+          "admission_control": "c867caac7dad5b9d7e1900f8630e037676da7a8b",
+          "artifact": {
+            "head_sha": "0457a05a52e23119978bc57b00a5f1fa8fad6c6a",
+            "kind": "exact_target_proof",
+            "path": "proofs/oeis-a290342.R1.H1.lean",
+            "proof_sha256": "d5ad21ef3556f1dfbec436461df4a24ce17d67bca43e0a150040c4d1a9c89810",
+            "target_id": "oeis-a290342.R1.H1"
+          },
+          "clean_base": "972e6293d9f0bbfcbc8930a91220e0a2021f8958",
+          "scope": "Registered H1, 2 < n and n <= 200.",
+          "source_blob": "ec578d4a957e032cb204a133b0f5d009cf07e984",
+          "source_checkpoint": "41d0d31d4283c30d7ceb14b31c7800643da48636",
+          "status": "Complete 198-case candidate awaiting independent and official verification."
+        },
+        "owner": "w01",
+        "stage": "research",
+        "updated_at": "2026-11-30T14:50:36Z"
+      }
     },
     "oeis-a303363.R1.H1": {
       "generation": 1,
@@ -4122,7 +4141,7 @@
       }
     }
   },
-  "updated_at": "2026-11-30T14:49:04.822000Z",
+  "updated_at": "2026-11-30T14:50:36Z",
   "upstream_repository": "tharunekam/open-math-agents",
   "workers": {
     "w01": {
