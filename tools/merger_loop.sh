@@ -127,7 +127,7 @@ fi
 JOB_END=$(( MERGER_JOB_START + ${MERGER_SECONDS:-20400} ))
 if (( END > JOB_END )); then END=$JOB_END; fi
 echo "merger: job deadline $(date -u -d "@$END" +%FT%TZ)"
-touch "$ROOT/queue.tsv"
+touch "$ROOT/queue.tsv" "$ROOT/quarantined-rows.tsv" || exit 1
 SLOTS=${SLOTS:-16}; declare -A SPID; LAST_REFRESH=0; LAST_OLD=0; OLDJOBS=1; LAST_CREDIT=0; REQ_SHA=""; CPID=""
 source "$ROOT/base/tools/merger_workers.sh" || exit 1
 source "$ROOT/base/tools/merger_handoff.sh" || exit 1
@@ -160,6 +160,7 @@ state_save() {
   # below saw only its provisional run marker. Release the lock before Git I/O.
   (
     flock -x -w 30 9 && ls "$ROOT/done" > "$D/done.list" || exit 1
+    cp "$ROOT/quarantined-rows.tsv" "$D/quarantined-rows.tsv" || exit 1
     if [[ -d "$ROOT/writer-turns" ]] || compgen -G "$ORDER_ROWS/[!.]*" >/dev/null; then
       python3 -I "$ROOT/base/tools/merger_turn.py" checkpoint "$ORDER_ROWS" "$D" || exit 1
     fi
@@ -187,7 +188,7 @@ state_save() {
   date -u +%s > "$D/saved" || return 1
   tail -n 400 "$ROOT/vlog.txt" > "$D/vlog.txt" 2>/dev/null || : > "$D/vlog.txt"
   { tail -n 40 "$ROOT/merger_out.txt" 2>/dev/null; } > "$D/status.txt"
-  T=$(for F in queue.tsv done.list remerge.tsv rejected.txt credit_retry.txt writer-receipt.cursor writer-turns.tsv saved vlog.txt status.txt; do
+  T=$(for F in queue.tsv done.list remerge.tsv rejected.txt credit_retry.txt writer-receipt.cursor writer-turns.tsv quarantined-rows.tsv saved vlog.txt status.txt; do
         printf '100644 blob %s\t%s\n' "$($G hash-object -w "$D/$F")" "$F"; done | $G mktree) || return 0
   C=$($G -c user.name=oma-merger -c user.email=oma-merger@users.noreply.github.com commit-tree "$T" -m "merger state") || return 0
   timeout 60 $G push -q --force origin "$C:refs/heads/merger-state" 2>/dev/null && echo "merger: state saved ($(wc -l < "$D/queue.tsv") queued)"
@@ -210,7 +211,7 @@ state_load() {  # a new merger (not a restart in place): what the previous one l
   [ $(( $(date -u +%s) - S )) -lt 43200 ] || { echo "merger: saved state too old, ignored"; return 0; }
   D=$(mktemp -d "$ROOT/state-load.XXXXXXXX") || return 1
   files=$($G ls-tree --name-only "$ref") || return 1
-  for F in queue.tsv done.list remerge.tsv rejected.txt credit_retry.txt writer-receipt.cursor writer-turns.tsv; do
+  for F in queue.tsv done.list remerge.tsv rejected.txt credit_retry.txt writer-receipt.cursor writer-turns.tsv quarantined-rows.tsv; do
     if grep -Fqx "$F" <<< "$files"; then $G show "$ref:$F" > "$D/$F" || return 1
     elif [[ $F == queue.tsv || $F == done.list ]]; then return 1
     else : > "$D/$F" || return 1; fi   # older checkpoints predate some of the retry files
@@ -224,6 +225,7 @@ state_load() {  # a new merger (not a restart in place): what the previous one l
     if [[ "$F" =~ ^[0-9]+$ && "$N" =~ ^[0-9]+$ ]]; then echo "$N" > "$ROOT/remerge/$F" || return 1; fi
   done < "$D/remerge.tsv"
   cat "$D/rejected.txt" >> "$ROOT/rejected.txt" && cat "$D/credit_retry.txt" >> "$CREDIT_RETRY_FILE" || return 1
+  cat "$D/quarantined-rows.tsv" >> "$ROOT/quarantined-rows.tsv" || return 1
   if [[ -s "$D/writer-receipt.cursor" ]]; then
     mv "$D/writer-receipt.cursor" "$ROOT/writer-receipt.cursor" || return 1
   fi
@@ -234,6 +236,66 @@ state_load() {  # a new merger (not a restart in place): what the previous one l
 }
 LAST_STATE=0
 JQ_RUN='[.id, .head_sha, .run_attempt, .html_url, .updated_at, (.conclusion // ""), (.display_title // "")] | @tsv'
+emit_finished_run() {
+  local id=$1 selection=${2:-.} row
+  [[ $id =~ ^[0-9]+$ ]] || return 1
+  # A failed gh read may write JSON to stdout with no terminating newline.
+  row=$(gh api "repos/$REPO/actions/runs/$id" --jq "select(.status == \"completed\" and .conclusion != \"cancelled\") | $selection | $JQ_RUN" 2>/dev/null) || return 1
+  [[ -n $row ]] || return 0
+  [[ $row == "$id"$'\t'* && $row != *$'\n'* ]] || return 1
+  printf '%s\n' "$row"
+}
+archive_invalid_row() {
+  local row=$1 file="$ROOT/quarantined-rows.tsv" code
+  (
+    flock -x -w 30 9 || exit 1
+    grep -Fqx -f <(printf '%s\n' "$row") -- "$file" && exit 0
+    code=$?
+    [[ $code == 1 ]] && printf '%s\n' "$row" >> "$file"
+  ) 9>> "$ROOT/review-checkpoint.lock"
+}
+recover_finished_row() {
+  local row=$1 url=$2 mode=$3 prefix="https://github.com/$REPO/actions/runs/" id live expected
+  [[ -z $mode && $url == "$prefix"* ]] || return 1
+  id=${url#"$prefix"}
+  [[ $id =~ ^[0-9]+$ && ${row%%$'\t'*} == *"$id" ]] || return 1
+  live=$(emit_finished_run "$id" 'select(.event == "pull_request" and .path == ".github/workflows/check-proof.yml")') || return 1
+  [[ -n $live ]] || return 1
+  expected="$id"$'\t'"${row#*$'\t'}"
+  [[ $expected == "$live" || $expected == "$live"$'\t' ]] || return 1
+  printf '%s\n' "$expected"
+}
+normalize_merger_queue_file() {
+  local file=$1 bad tmp n=0 value row id sha att url updated conclusion title mode recovered
+  local -A invalid=()
+  # The normal path reads each new spool once and leaves all of its bytes in place.
+  bad=$(LC_ALL=C awk -F '\t' '
+    NF {
+      key=$1 "." $3
+      if (NF < 6 || $1 == "" || $2 == "" || $3 == "" ||
+          length(key) > 250 || key !~ /^[A-Za-z0-9][A-Za-z0-9_.-]*$/) print NR
+    }
+  ' "$file") || return 1
+  [[ -n $bad ]] || return 0
+  while IFS= read -r value; do invalid[$value]=1; done <<< "$bad"
+  tmp=$(mktemp "$(dirname -- "$file")/.normalized.XXXXXXXX") || return 1
+  if ! (
+    while IFS= read -r row || [[ -n $row ]]; do
+      n=$((n + 1))
+      if [[ -z ${invalid[$n]:-} ]]; then printf '%s\n' "$row" || exit 1; continue; fi
+      archive_invalid_row "$row" || exit 1
+      IFS=$'\t' read -r id sha att url updated conclusion title mode <<< "$row"
+      if recovered=$(recover_finished_row "$row" "$url" "$mode"); then
+        printf '%s\n' "$recovered" || exit 1
+        printf '%s restored verified check run from %s\n' "$(date -u +%H:%M:%S)" "$url" >> "$ROOT/merger_out.txt"
+      else
+        echo "$(date -u +%H:%M:%S) archived malformed queue row for review" >> "$ROOT/merger_out.txt"
+      fi
+    done < "$file"
+  ) > "$tmp" || ! mv -- "$tmp" "$file"; then
+    rm -f -- "$tmp"; return 1
+  fi
+}
 remaining() { gh api rate_limit --jq '"\(.resources.core.remaining) \(.resources.core.reset)"' 2>/dev/null || echo "999 0"; }
 budget() {  # never let the repository run dry: other jobs (checks, deploys) need the API too; GraphQL is checked too
   local rem reset grem greset limit glimit gused; read -r rem reset grem greset limit glimit gused < <(gh api rate_limit --jq '"\(.resources.core.remaining) \(.resources.core.reset) \(.resources.graphql.remaining) \(.resources.graphql.reset) \(.resources.core.limit) \(.resources.graphql.limit) \(.resources.graphql.used)"' 2>/dev/null || echo "999 0 999 0 0")
@@ -382,7 +444,9 @@ scan_window() {
   if [[ "$first" == *$'\n'* ]]; then printf '%s\n' "${first#*$'\n'}"; fi
   if (( count > 100 )); then
     [[ ! -e "$ROOT/budget_low" ]] || return 1
-    gh api --paginate "$url&page=2" --jq "$rows" || return 1
+    local pages
+    pages=$(gh api --paginate "$url&page=2" --jq "$rows") || return 1
+    [[ -z $pages ]] || printf '%s\n' "$pages"
   fi
   if (( count > 1000 )); then
     echo "merger: more than 1,000 completed checks created in second $lo; batch recovery also needed" >&2
@@ -633,7 +697,12 @@ MAXS=$(( (${FREE:-0} + HAVE * SZ - 3072) / SZ )); [ "$MAXS" -lt 1 ] && MAXS=1
 echo "merger: $SLOTS slots"
 LLID="$$-$(date +%s%N)"; echo "$LLID" > "$ROOT/ledger_loop.id"; bash "$ROOT/base/tools/ledger_post.sh" loop "$LLID" & LLOOP=$!
 SPOOL="$ROOT/spool"; mkdir -p "$SPOOL"; touch watch.txt pending.txt
-spool() { local F="$SPOOL/.c.$BASHPID.$(date +%s%N)"; cat > "$F"; [ -s "$F" ] && mv "$F" "${F/\/.c./\/c.}" || rm -f "$F"; }
+spool() {
+  local F="$SPOOL/.c.$BASHPID.$(date +%s%N)"
+  # Every nonempty spool ends at a record boundary before xargs concatenates it with the next.
+  if ! LC_ALL=C awk '{ print }' > "$F"; then rm -f -- "$F"; return 1; fi
+  if [[ -s $F ]]; then mv "$F" "${F/\/.c./\/c.}"; else rm -f -- "$F"; fi
+}
 # The work is split in three processes, so that polling never leaves a slot idle:
 # - fast_poll: the check-proof runs that left the in-progress list, and the watched ones (every ~15 s);
 # - slow_poll: the 10-minute scan, the batch checker's verdicts, old verdict jobs, requeued runs, credits to resend,
@@ -682,8 +751,7 @@ poll_finished_runs() {
     if [[ -n ${listed[$id]:-} ]]; then
       printf '%s\n' "${listed[$id]}"
     else
-      gh api "repos/$REPO/actions/runs/$id" --jq "select(.status == \"completed\" and .conclusion != \"cancelled\") | $JQ_RUN" 2>/dev/null \
-        || echo "$id" >> watch.txt
+      emit_finished_run "$id" || echo "$id" >> watch.txt
     fi
   done
 }
@@ -697,7 +765,7 @@ fast_poll() {
       mv inprog.tsv prev_inprog.tsv
       mv watch.txt watch.cur 2>/dev/null || : > watch.cur; touch watch.txt
       for WID in $(sort -u watch.cur); do
-        gh api "repos/$REPO/actions/runs/$WID" --jq "select(.status == \"completed\" and .conclusion != \"cancelled\") | $JQ_RUN" 2>/dev/null || true
+        emit_finished_run "$WID" || true
       done
     } | spool
     local L=$(( 15 - $(date -u +%s) + T )); [ "$L" -gt 0 ] && sleep "$L"
@@ -809,6 +877,7 @@ pending_poll() {
     if publish_pending; then sleep 900; else sleep 180; fi
   done
 }
+normalize_merger_queue_file "$ROOT/queue.tsv" || { echo "merger: unable to prepare the saved queue" >&2; exit 1; }
 pending_poll & PNPID=$!
 fast_poll & FPID=$!
 slow_poll & SPPID=$!
@@ -832,7 +901,11 @@ while [ "$(date -u +%s)" -lt "$END" ]; do
   # what the pollers found joins the queue, oldest pull request first (every 5 s at most: the sort reads the whole queue)
   if [ $(( NOW - LAST_MERGE )) -ge 5 ] && ls "$SPOOL"/c.* >/dev/null 2>&1; then
     LAST_MERGE=$NOW; ls "$SPOOL"/c.* > spool.list || continue
-    { printf '%s\n' "${QL[@]:$QI}" && xargs -r cat < spool.list; } | awk -F'\t' 'NF >= 6 && !seen[$1]++' > all.tsv || continue
+    # Rank, deduplication and coalescing may use the run key before a worker reserves it.
+    READY=1
+    while IFS= read -r SPOOL_FILE; do normalize_merger_queue_file "$SPOOL_FILE" || { READY=0; break; }; done < spool.list
+    (( READY )) || continue
+    { printf '%s\n' "${QL[@]:$QI}" && xargs -r awk '1' < spool.list; } | awk -F'\t' 'NF >= 6 && !seen[$1]++' > all.tsv || continue
     # A paginated list of open PRs can omit an open head while other PRs
     # merge between pages. The verdict worker reads its PR directly.
     DROPPED=0

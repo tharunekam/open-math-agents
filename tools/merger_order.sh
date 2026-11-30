@@ -5,9 +5,15 @@ prepare_merger_order() {
   [[ -n "$ORDER_DIR" && -d "$ORDER_DIR" ]] || ORDER_DIR=$(mktemp -d "$ROOT/merger-order.XXXXXXXX")
 }
 
+valid_merger_key() {
+  # The longest filename used below is .<key>.tmp (five extra bytes).
+  local LC_ALL=C
+  [[ ${#1} -le 250 && $1 =~ ^[A-Za-z0-9][A-Za-z0-9_.-]*$ ]]
+}
+
 reserve_merger_turn() {
   local key=$2 row=$1
-  [[ "$key" =~ ^[A-Za-z0-9][A-Za-z0-9_.-]*$ ]] || return 1
+  valid_merger_key "$key" || return 1
   prepare_merger_order || return 1
   ORDER_SEQ=$((ORDER_SEQ + 1))
   printf -v OMA_ORDER_TICKET '%s/%012d.lock' "$ORDER_DIR" "$ORDER_SEQ"
