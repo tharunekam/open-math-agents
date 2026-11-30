@@ -4,16 +4,15 @@ import Mathlib
 /-!
 # Exact Erdős 827 R3.H2: local submission candidate
 
-PR16 diagnostic revision after the rejected first kernel run.
+PR16 diagnostic revision after the second kernel run.
 This revision has not been checked by Lean.
-The ordinary proof and modular source were independently reviewed.
-This assembly retains the frozen proof bodies, inlines the original
-chord/complete-block helpers, and adds a proved radius-coloring alias.
+The original ordinary proof and modular source were independently reviewed.
+This diagnostic revises the source in response to the compiler. The SHA256
+labels on module boundaries identify inputs to the original assembly.
 The original R1 geometry credits @ivillar and @Genbox; the original
 R3 counting credits @bnb9001 and its cited predecessors.
 Full provenance and SHA256 hashes are in SUBMISSION_MANIFEST.json.
-Imports and diagnostic axiom-report commands are the only removed
-lines from the twenty frozen local module bodies.
+The exact registered target remains the final declaration.
 -/
 
 /- Original R1 geometry: byte-exact namespace blocks one and three. -/
@@ -1969,7 +1968,9 @@ theorem card_le_four_times_keys (X : Finset α) (C : Finset (Finset α))
     · intro f hf
       obtain ⟨hfF, hfkey⟩ := mem_filter.mp hf
       have hQf : ring f = qa.1 := congrArg Prod.fst hfkey
-      simpa only [hQf] using (data f hfF).pair_mem
+      change (f.2.1.erase f.1, f.2.2.erase f.1) ∈ orderedUnequalPairs qa.1 weight
+      rw [← hQf]
+      exact (data f hfF).pair_mem
     · intro f hf g hg heq
       obtain ⟨hfF, hfkey⟩ := mem_filter.mp hf
       obtain ⟨hgF, hgkey⟩ := mem_filter.mp hg
@@ -2352,6 +2353,7 @@ def NoThreeOne (f : Fin 4 → β) : Prop :=
   (f 0 = f 2 → f 0 = f 3 → f 0 = f 1) ∧
   (f 1 = f 2 → f 1 = f 3 → f 1 = f 0)
 
+omit [DecidableEq β] in
 theorem hasCollision_iff_not_injective (f : Fin 4 → β) :
     HasCollision f ↔ ¬ Function.Injective f := by
   classical
@@ -2368,6 +2370,7 @@ theorem hasCollision_iff_not_injective (f : Fin 4 → β) :
     fin_cases i <;> fin_cases j <;>
       simp_all [HasCollision, eq_comm]
 
+omit [DecidableEq β] in
 theorem allFour_iff_constant (f : Fin 4 → β) :
     AllFour f ↔ ∀ i, f i = f 0 := by
   constructor
@@ -2379,6 +2382,7 @@ theorem allFour_iff_constant (f : Fin 4 → β) :
 /-- Exact classification of the four actual finite index colors.
 The forbidden (3,1) pattern is ruled out by NoThreeOne, not assumed away
 as an arithmetic bound. -/
+set_option maxHeartbeats 2400000 in
 theorem four_color_classification (f : Fin 4 → β) (h : NoThreeOne f) :
     pairCount f =
       2 * (if HasCollision f then 1 else 0) +
@@ -2391,6 +2395,11 @@ theorem four_color_classification (f : Fin 4 → β) (h : NoThreeOne f) :
   have huniv : (univ : Finset (Fin 4)) = {0, 1, 2, 3} := by
     ext i
     fin_cases i <;> simp
+  have count : pairCount f = ∑ i : Fin 4, ∑ j : Fin 4,
+      (if i ≠ j ∧ f i = f j then 1 else 0 : ℕ) := by
+    unfold pairCount equalPairs
+    rw [card_filter, sum_product]
+  simp only [count, huniv]
   rcases h with ⟨h012, h013, h023, h123⟩
   by_cases h01 : f 0 = f 1 <;>
     by_cases h02 : f 0 = f 2 <;>
@@ -2398,8 +2407,7 @@ theorem four_color_classification (f : Fin 4 → β) (h : NoThreeOne f) :
     by_cases h12 : f 1 = f 2 <;>
     by_cases h13 : f 1 = f 3 <;>
     by_cases h23 : f 2 = f 3 <;>
-    simp_all [pairCount, equalPairs, HasCollision, TwoPairs, AllFour,
-      card_filter, sum_product, huniv, eq_comm]
+    simp_all [HasCollision, TwoPairs, AllFour, eq_comm]
 
 /-- Sum the exact local classification over any finite family of four-faces.
 All counts are defined by finite color predicates. -/
@@ -2508,37 +2516,47 @@ theorem no_three_one {X : Finset ℝ²}
       col {a,b,c} = col {a,b,d}) ∧
     (col {a,b,d} = col {a,c,d} → col {a,b,d} = col {b,c,d} →
       col {a,b,d} = col {a,b,c})
+  have swap (i j k : ℝ²) : col {i,j,k} = col {j,i,k} := by
+    apply congrArg col
+    ext x
+    simp only [mem_insert, mem_singleton]
+    tauto
+  have rotate (i j k : ℝ²) : col {i,j,k} = col {j,k,i} := by
+    apply congrArg col
+    ext x
+    simp only [mem_insert, mem_singleton]
+    tauto
   refine ⟨?_, ?_, ?_, ?_⟩
   · intro h01 h02
     exact (fourth_face_color gp col track m ab ac ad bc bd cd
       rfl h01.symm h02.symm).symm
   · intro h01 h03
     have mb : ({b,a,c,d} : Finset ℝ²) ⊆ X := by
-      simpa [insert_comm, pair_comm] using m
-    have h := fourth_face_color gp col track mb ab.symm bc bd ac ad cd
-      (r := col {a,b,c})
-      (by simp [insert_comm, pair_comm])
-      (by simpa [insert_comm, pair_comm] using h01.symm)
-      h03.symm
-    exact h.symm
+      intro x hx
+      apply m
+      simp only [mem_insert, mem_singleton] at hx ⊢
+      tauto
+    exact (fourth_face_color gp col track mb ab.symm bc bd ac ad cd
+      (r := col {a,b,c}) (swap b a c) ((swap b a d).trans h01.symm)
+      h03.symm).symm
   · intro h02 h03
     have mc : ({c,a,b,d} : Finset ℝ²) ⊆ X := by
-      simpa [insert_comm, pair_comm] using m
-    have h := fourth_face_color gp col track mc ac.symm bc.symm cd ab ad bd
-      (r := col {a,b,c})
-      (by simp [insert_comm, pair_comm])
-      (by simpa [insert_comm, pair_comm] using h02.symm)
-      (by simpa [insert_comm, pair_comm] using h03.symm)
-    exact h.symm
+      intro x hx
+      apply m
+      simp only [mem_insert, mem_singleton] at hx ⊢
+      tauto
+    exact (fourth_face_color gp col track mc ac.symm bc.symm cd ab ad bd
+      (r := col {a,b,c}) (rotate c a b) ((swap c a d).trans h02.symm)
+      ((swap c b d).trans h03.symm)).symm
   · intro h12 h13
     have md : ({d,a,b,c} : Finset ℝ²) ⊆ X := by
-      simpa [insert_comm, pair_comm] using m
-    have h := fourth_face_color gp col track md ad.symm bd.symm cd.symm ab ac bc
-      (r := col {a,b,d})
-      (by simp [insert_comm, pair_comm])
-      (by simpa [insert_comm, pair_comm] using h12.symm)
-      (by simpa [insert_comm, pair_comm] using h13.symm)
-    exact h.symm
+      intro x hx
+      apply m
+      simp only [mem_insert, mem_singleton] at hx ⊢
+      tauto
+    exact (fourth_face_color gp col track md ad.symm bd.symm cd.symm ab ac bc
+      (r := col {a,b,d}) (rotate d a b) ((rotate d a c).trans h12.symm)
+      ((rotate d b c).trans h13.symm)).symm
 
 /-- Complete local classification for four actual points, using the original
 geometric general-position hypothesis and the original coloring interface. -/
@@ -2620,7 +2638,7 @@ noncomputable def eraseEquivFaces (Q : Finset α) (hQ : Q.card = 4) :
             ⟨fun hyx => hxT (hyx ▸ hy), hTQ hy⟩
         have hEQ : T.val = Q.erase x :=
           eq_of_subset_of_card_le hsub
-            (by rw [card_erase_of_mem hxQ, hQ, hT3]; decide)
+            (by rw [card_erase_of_mem hxQ, hQ, hT3])
         exact ⟨⟨x, hxQ⟩, Subtype.ext hEQ.symm⟩)
 
 /-- The actual face enumeration, in omitted-vertex order. -/
@@ -3014,11 +3032,11 @@ theorem parallelogram_mem_twoPairFourSets {X : Finset ℝ²}
   have n03 : ({a,b,c} : Finset ℝ²) ≠ {b,c,d} := by
     intro h
     have ha : a ∈ ({b,c,d} : Finset ℝ²) := by rw [← h]; simp
-    simpa [ab, ac, ad] using ha
+    simp [ab, ac, ad] at ha
   have n12 : ({a,b,d} : Finset ℝ²) ≠ {a,c,d} := by
     intro h
     have hb : b ∈ ({a,c,d} : Finset ℝ²) := by rw [← h]; simp
-    simpa [ab.symm, bc, bd] using hb
+    simp [ab.symm, bc, bd] at hb
   have lower : 4 ≤ (collisionFiber X col Q).card := by
     rw [fiber_eq_facePairs X Q col hQX hQ4]
     exact four_ordered_equal_pairs (Q.powersetCard 3) col f0 f3 f1 f2
@@ -3338,16 +3356,13 @@ theorem doubleFlag_admissible (X : Finset ℝ²) (c : Finset ℝ² → ℝ)
     rw [eq2]
     exact deletion.2.1
   refine ⟨ha, a0, a2, ?_, ?_, ?_⟩
-  · change W08FourCycleFiberCount.ring (a, (T0, T2)) ∈ twoPairFourSets X c
-    rw [ringeq]
+  · rw [ringeq]
     exact data.1
   · change (T0.erase a, T2.erase a) ∈
       orderedUnequalPairs (W08FourCycleFiberCount.ring (a, (T0, T2))) pointSum
     rw [ringeq, left, right]
     exact data.2.1
-  · change ∃ B ∈ (W08FourCycleFiberCount.ring (a, (T0, T2))).powersetCard 2,
-      pointSum B = pointSum (W08FourCycleFiberCount.ring (a, (T0, T2)) \ B)
-    rw [ringeq]
+  · rw [ringeq]
     exact data.2.2
 
 /-- The actual source-graph correction has at most four flags per ring/apex
@@ -3569,6 +3584,7 @@ def colorFiber (s : Finset α) (c : α → β) (r : β) : Finset α :=
   s.filter (fun x => c x = r)
 
 /-- Regroup an actual sum over items by its actual color fibers. -/
+omit [DecidableEq α] in
 theorem sum_by_color_fibers (s : Finset α) (c : α → β) (w : β → ℕ) :
     (∑ x ∈ s, w (c x)) =
       ∑ r ∈ s.image c, (colorFiber s c r).card * w r := by
