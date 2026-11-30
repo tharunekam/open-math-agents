@@ -1,0 +1,6 @@
+#print axioms _root_.MathFleetColorCover.independent_cover_complement_shape_bound
+#print axioms _root_.MathFleetColorCoverAudit.independent_cover_complement_shape_bound
+#print axioms _root_.MathFleetColorCover.independent_cover_extra_vertices_order_bound
+#print axioms _root_.MathFleetColorCoverAudit.independent_cover_extra_vertices_order_bound
+#print axioms _root_.MathFleetColorCover.partial_clone_three_normalized_extension
+#print axioms _root_.MathFleetColorCoverAudit.partial_clone_three_normalized_extension
