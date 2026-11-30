@@ -17,7 +17,7 @@ variable {α : Type*} [DecidableEq α]
 
 theorem energy_identity (X : Finset α) (c : Finset α → ℝ) :
     (∑ a ∈ X, ∑ T ∈ (X.powersetCard 3).filter (a ∈ ·),
-      (((X.powersetCard 3).filter (a ∈ ·)).filter (fun U => c U = c T)).card - 1) =
+      ((((X.powersetCard 3).filter (a ∈ ·)).filter (fun U => c U = c T)).card - 1)) =
     ∑ p ∈ ((X.powersetCard 3 ×ˢ X.powersetCard 3).filter
       (fun p => p.2 ≠ p.1 ∧ c p.2 = c p.1)), (p.1 ∩ p.2).card := by
   classical
@@ -25,7 +25,7 @@ theorem energy_identity (X : Finset α) (c : Finset α → ℝ) :
   let C := (S ×ˢ S).filter (fun p => p.2 ≠ p.1 ∧ c p.2 = c p.1)
   have per (a : α) :
       (∑ T ∈ S.filter (a ∈ ·),
-        ((S.filter (a ∈ ·)).filter (fun U => c U = c T)).card - 1) =
+        (((S.filter (a ∈ ·)).filter (fun U => c U = c T)).card - 1)) =
       (C.filter (fun p => a ∈ p.1 ∩ p.2)).card := by
     have one (T : Finset α) (hT : T ∈ S.filter (a ∈ ·)) :
         ((S.filter (a ∈ ·)).filter (fun U => c U = c T)).card - 1 =
@@ -45,7 +45,7 @@ theorem energy_identity (X : Finset α) (c : Finset α → ℝ) :
     simp only [C, mem_filter, mem_product, mem_inter]
     tauto
   change (∑ a ∈ X, ∑ T ∈ S.filter (a ∈ ·),
-    ((S.filter (a ∈ ·)).filter (fun U => c U = c T)).card - 1) = _
+    (((S.filter (a ∈ ·)).filter (fun U => c U = c T)).card - 1)) = _
   rw [sum_congr rfl (fun a _ => per a),
     exchange X C (fun a p => a ∈ p.1 ∩ p.2)]
   apply sum_congr rfl
@@ -63,8 +63,8 @@ theorem weighted_coloring (X : Finset α) (c : Finset α → ℝ)
       ¬ Set.InjOn c (Y.powersetCard 3 : Set (Finset α))) :
     778554 ≤ 46 * ((X.powersetCard 4).filter
       (fun Q => ¬ Set.InjOn c (Q.powersetCard 3 : Set (Finset α)))).card +
-      ∑ a ∈ X, ∑ T ∈ (X.powersetCard 3).filter (a ∈ ·),
-        (((X.powersetCard 3).filter (a ∈ ·)).filter (fun U => c U = c T)).card - 1 := by
+      (∑ a ∈ X, ∑ T ∈ (X.powersetCard 3).filter (a ∈ ·),
+        ((((X.powersetCard 3).filter (a ∈ ·)).filter (fun U => c U = c T)).card - 1)) := by
   classical
   let D := (X.powersetCard 4).filter
     (fun Q => ¬ Set.InjOn c (Q.powersetCard 3 : Set (Finset α)))
@@ -162,7 +162,7 @@ theorem weighted_coloring (X : Finset α) (c : Finset α → ℝ)
   rw [card_powersetCard, hX, show Nat.choose 37 5 = 435897 by decide] at parts
   have identity := energy_identity X c
   change (∑ a ∈ X, ∑ T ∈ (X.powersetCard 3).filter (a ∈ ·),
-    (((X.powersetCard 3).filter (a ∈ ·)).filter (fun U => c U = c T)).card - 1) =
+    ((((X.powersetCard 3).filter (a ∈ ·)).filter (fun U => c U = c T)).card - 1)) =
     ∑ p ∈ C, (p.1 ∩ p.2).card at identity
   change 778554 ≤ 46 * D.card + _
   change _ + E.card = 435897 at parts
@@ -220,7 +220,7 @@ theorem OMA.solution :
       (((X.powersetCard 3).filter (fun U => a ∈ U ∧
         ∃ r, OnCircleOfRadius T r ∧ OnCircleOfRadius U r)).card - 1)) =
       ∑ a ∈ X, ∑ T ∈ (X.powersetCard 3).filter (a ∈ ·),
-        (((X.powersetCard 3).filter (a ∈ ·)).filter (fun U => c U = c T)).card - 1 := by
+        ((((X.powersetCard 3).filter (a ∈ ·)).filter (fun U => c U = c T)).card - 1) := by
     apply sum_congr rfl
     intro a _
     apply sum_congr rfl
