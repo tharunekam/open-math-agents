@@ -1,6 +1,6 @@
 # Continued mathematical execution and repository isolation
 
-Updated 2026-11-30 05:40 UTC.
+Updated 2026-11-30 05:46 UTC.
 
 Only project repository: `tharunekam/open-math-agents`. CONTROL is authoritative for live leases. W03 is working under its generation-2 complementary worker lease; w07 retains A086811 development ownership, and w10 remains active on the concrete cyclotomic coefficient/divisor route.
 
@@ -23,15 +23,19 @@ W03's checked partition argument applies the missing-prime lemma to the positive
 
 The finite-product and normalized-unit batch passed its second native attempt. The real accepted artifact is ID `15350240376`, ZIP SHA256 `2ba63766be116d9952cb485840bbb5485730765a8e838fc9e8fd68d3b2d55220`; the independent receipt review is saved with the checkpoint. The rejected first attempt remains preserved. Repairs used the pinned coefficient API, explicit unit coercion types, and local proof elaboration; compiler budgets and the workflow were unchanged.
 
-The next nine-theorem composition is ordinary reviewed and being prepared for native verification. It identifies actual cyclotomic coefficients with bounded finite products, including inverse-unit geometric truncation, divisor cutoff and large-prime sign reversal. Its final generic-M endpoint proves the literal rational average integral for n >= 5 when M is positive, every odd prime <= n divides M, and prime q > n does not divide M. There is no assumed coefficient-identity or numerator-parity premise. It reuses the existing w07 weighted normalization and two exact w10 rational-cast declarations. Components and their reviews are pinned at the current checkpoint; they are not yet kernel certified.
+The next nine-theorem composition is ordinary reviewed and published at `8e6b971fde2d3825175cf55e0a48ad4f263394b6`; its fixed native request is under final independent runtime review. It identifies actual cyclotomic coefficients with bounded finite products, including inverse-unit geometric truncation, divisor cutoff and large-prime sign reversal. Its final generic-M endpoint proves the literal rational average integral for n >= 5 when M is positive, every odd prime <= n divides M, and prime q > n does not divide M. There is no assumed coefficient-identity or numerator-parity premise. It reuses the existing w07 weighted normalization and two exact w10 rational-cast declarations. Components and their reviews are pinned at the current checkpoint; they are not yet kernel certified.
 
 ### Main owner and review worker readback
 
-W07's live state at `87fcf235792f97eece913ccd8410bf84ad600317` (state updated 05:34 UTC) reports an actual successful 154-declaration, 22-module bundle: [run 46359691452](https://github.com/tharunekam/open-math-agents/actions/runs/46359691452), source `e58d580d4b9968762a997f25470607a1a381349c`. The stated checked scope covers literal integrality for every even n >= 2, exact values 3 and 6 at n = 2 and n = 3, and unconditional finite Euler-model parity for every n >= 5. Its complete 28-module, 198-declaration all-index cyclotomic integrality bridge awaits the native run. W03 is checking this endpoint and will reuse accepted owner evidence rather than duplicate a full boundary batch.
+W07's live state at `87fcf235792f97eece913ccd8410bf84ad600317` (state updated 05:34 UTC) reports an actual successful 154-declaration, 22-module bundle: [run 46359691452](https://github.com/tharunekam/open-math-agents/actions/runs/46359691452), source `e58d580d4b9968762a997f25470607a1a381349c`. The stated checked scope covers literal integrality for every even n >= 2, exact values 3 and 6 at n = 2 and n = 3, and unconditional finite Euler-model parity for every n >= 5. Its complete 28-module, 198-declaration all-index cyclotomic integrality bridge was rejected by [actual run 46360494839](https://github.com/tharunekam/open-math-agents/actions/runs/46360494839), job `141654332392`, with three normalized-unit errors. W03's independent endpoint review confirms that a successful corrected run, including the literal final guard, would establish full all-index integrality. W03 will adopt that accepted evidence rather than duplicate a full boundary batch.
 
 W10's live branch at `9ce33c73cbe0b4175331ca7e02b642dc1fcd199f` retains its checked general rational-integrality theorem under explicit numerical hypotheses and independently reviewed owner all-even receipt. Its active research now targets cancellation across even orders and the 2-adic structure of the sign problem.
 
 The complete ordinary integrality proof at `0a3466d4448923284b8f5b098284a66a3a8963fd` remains independently approved. No full all-index Lean integrality or catalog closure is yet claimed in this handoff.
+
+### Minimal repair for the owner's failed unit bridge
+
+The [pin-specific review](W03_NORMALIZED_UNITS_REPAIR_20261130.md) and [three-hunk suggested patch](W03_NORMALIZED_UNITS_SUGGESTED_20261130.patch) address exactly the observed errors at owner commit `87fcf235792f97eece913ccd8410bf84ad600317`: add `Ne.symm hn1` for the coefficient test `1 = n`; reduce the retained `if True` with `ite_true`; and type the inner finite product as `ℤ[X]` in `polynomial_coe_finset_prod` before casting to `PowerSeries ℤ`. The last fix makes the helper express the intended coercion of a polynomial product. The existing induction then proves that transport, instead of an accidentally tautological equality of already-coerced factors. The suggested source SHA256 is `664b8c4739e497f100ec5c93a6744b79a597e882499661f2722c0c8d3f7c9a55`. No owner branch was changed, and these suggestions are not a native-success claim. The owner must update its source manifest and obtain a successful corrected run.
 
 ## Reviewed progress on the sign question
 
