@@ -35,16 +35,17 @@ sufficiently large `k≥2` there exist natural numbers `n,r` and a graph
 3. there is an actual independent color-cover family indexed by `Fin r`;
 4. `m * (n + r + 1) ≤ (m + 1) * h(k)`.
 
-This is equivalent to H2 once the literal finite recurrence and its
-attainment proofs are checked. It is not a stronger unproved assumption
-silently added to H2.
+This is mathematically equivalent to H2 through the checked literal
+finite recurrence and its attainment proofs. A catalog-module wrapper
+remains a separate compilation obligation. The formulation is not a
+stronger unproved assumption silently added to H2.
 
 The forward implication chooses an attained optimal base and its attained
 minimum cover. The reverse implication constructs the corresponding
 triangle-free `(k+1)`-chromatic extension. Its order is `n+r+1`, hence
 `h(k+1)≤n+r+1`.
 
-The candidate `literal_cover_budget_iff` proves the full pointwise form
+The checked `literal_cover_budget_iff` proves the full pointwise form
 for every natural weight and budget, including zero weight. Specialize
 the budget to `(m+1)*h(k)`. The finite lower boundary `k≥2` is harmless
 for the eventual statement: enlarge any threshold to at least two.
@@ -62,7 +63,7 @@ permits replacing `r` with `tau F k`.
 
 ## New finite structural information
 
-The candidate `tau_base_eq_clone_card_of_literal_minimum` proves:
+The checked `tau_base_eq_clone_card_of_literal_minimum` proves:
 for every vertex `a` of every minimum-order triangle-free graph `G`
 at the next chromatic number,
 
@@ -85,7 +86,7 @@ increment to be sublinear.
 
 ## A concrete obstruction to an easy construction
 
-The separate candidate `independent_cover_comap_iff_of_surjective`
+The checked `independent_cover_comap_iff_of_surjective`
 proves that, whenever `p : W → V` is surjective,
 
 ```
@@ -125,7 +126,15 @@ Sources:
 - [Cover-excess restrictions and finite examples](https://github.com/tharunekam/open-math-agents/blob/d8effeb0081765561a56872267dbde2c8e870aee/research/math-fleet/workers/w02/runs/20261130T035641Z/remaining_core/cover_bounds/COVER_EXCESS.md),
   blob `50e4612ed2127ac27e5079f79e802e6a0f68218b`.
 
-All new Lean results described here are source candidates until their
-exact statements, independent guards, and actual kernel evidence are
-accepted. This note does not itself assert successful compilation.
+The fourteen additions through blowup invariance passed actual pinned
+Lean verification in owner-repository run
+[46376778981](https://github.com/tharunekam/open-math-agents/actions/runs/46376778981),
+with the complete independent guards and allowed axiom reports audited.
+Together with the nineteen previously checked statements, this gives
+thirty-three distinct checked helper theorems. This does not assert
+official catalog acceptance or a proof of R2.H2.
+
+The later isolated-extension, independent-deletion, set-incidence, and
+pointwise degree/excess appendices remain separate source candidates
+until their own exact guards and actual kernel evidence are accepted.
 

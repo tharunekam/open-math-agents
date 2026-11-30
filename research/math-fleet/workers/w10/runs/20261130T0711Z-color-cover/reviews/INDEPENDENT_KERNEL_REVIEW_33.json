@@ -1,0 +1,1005 @@
+{
+  "schema_version": 1,
+  "status": "independent_kernel_evidence_audit_pass",
+  "reviewer": "/root/verification_continuation",
+  "reviewed_at": "2026-11-30T08:10:16Z",
+  "recorded_at": "2026-11-30T08:10:16Z",
+  "source_repository": "tharunekam/open-math-agents",
+  "workflow": {
+    "run_id": 46376778981,
+    "job_id": 141708228527,
+    "run_attempt": 1,
+    "commit": "63a507f006842ecce9b7c977fa66cfd037a1d273",
+    "sole_parent": "a4632f4f9c7fa8b29d629724f37c6c2b3a7582f6",
+    "run_url": "https://github.com/tharunekam/open-math-agents/actions/runs/46376778981",
+    "event": "push",
+    "branch": "research/math-fleet/w10",
+    "conclusion": "success",
+    "changed_paths": [
+      "research/math-fleet/helper-verifier/request.json"
+    ],
+    "path": ".github/workflows/math-fleet-helper.yml",
+    "workflow_sha256": "1119fcb0d5ad50b13c6bba44db934475b13ef75126750b830930223e2584072f",
+    "adapter_path": "research/math-fleet/helper-verifier/verify.py",
+    "adapter_sha256": "e56a51a15f49fe7b4b234144450a0b0733100d151a8c20820f0b756f2af2afcf",
+    "tests_path": "research/math-fleet/helper-verifier/test_verify.py",
+    "tests_git_blob": "f247d9fd9ccc6ecf05a005f74cd517e6b69cc3de",
+    "tests_sha256": "f77823957c22b7d8c1f57eec22d1c5969c78e18ab57c89c55c632eb2af4b640f",
+    "actual_adapter_tests_passed": 28,
+    "concurrency": {
+      "group": "math-fleet-verify",
+      "queue": "max",
+      "cancel-in-progress": false
+    }
+  },
+  "request": {
+    "path": "research/math-fleet/helper-verifier/request.json",
+    "commit": "63a507f006842ecce9b7c977fa66cfd037a1d273",
+    "git_blob": "5ad3a13beec4e96626ed823504c460b6d0acc2b6",
+    "sha256": "4e4740e80ffc2987e1ab3dc2b2e0be3c7c930a5435bd1b45f033a27b2063b5db",
+    "bytes": 3349,
+    "verification_key": "f1d7e76b88e008bf64704a210330ed22bf2f00e23d2963f5fae52583cfdd8d59",
+    "content": {
+      "schema_version": 1,
+      "request_id": "color-cover-complete-repair-20261130",
+      "purpose": "kernel_helper",
+      "source_repository": "tharunekam/open-math-agents",
+      "helpers": [
+        {
+          "id": "color-cover-complete-repair",
+          "source": {
+            "commit": "a4632f4f9c7fa8b29d629724f37c6c2b3a7582f6",
+            "path": "research/math-fleet/workers/w10/runs/20261130T0711Z-color-cover/ColorCoverCompleteRepair.lean",
+            "git_blob": "a63ccf160d97b800fb3c03275d30a28a3064069e",
+            "sha256": "74a166f1991fd8e63118eb509d87804b10366f54f42706d3388a619f77f7b780"
+          },
+          "guard": {
+            "commit": "2c59a4fa10b91bd1ea1755289364dd8df6ea67d2",
+            "path": "research/math-fleet/workers/w10/runs/20261130T0711Z-color-cover/ColorCoverBlowupGuards.lean",
+            "git_blob": "cff6316392bf1bf83e50914c692b09bf241a6d93",
+            "sha256": "7f16489ddac24065ace2e48fc72c24ad5e9beac12c5e0827c2abc3f68570431d"
+          },
+          "declarations": [
+            {
+              "name": "MathFleetColorCover.full_neighborhood_cover",
+              "guard_name": "MathFleetColorCoverAudit.full_neighborhood_cover"
+            },
+            {
+              "name": "MathFleetColorCover.full_neighborhood_extension",
+              "guard_name": "MathFleetColorCoverAudit.full_neighborhood_extension"
+            },
+            {
+              "name": "MathFleetColorCover.independent_cover_card",
+              "guard_name": "MathFleetColorCoverAudit.independent_cover_card"
+            },
+            {
+              "name": "MathFleetColorCover.tau_le_of_independent_cover",
+              "guard_name": "MathFleetColorCoverAudit.tau_le_of_independent_cover"
+            },
+            {
+              "name": "MathFleetColorCover.independent_cover_at_tau",
+              "guard_name": "MathFleetColorCoverAudit.independent_cover_at_tau"
+            },
+            {
+              "name": "MathFleetColorCover.tau_le_card",
+              "guard_name": "MathFleetColorCoverAudit.tau_le_card"
+            },
+            {
+              "name": "MathFleetColorCover.independent_cover_of_finite_family",
+              "guard_name": "MathFleetColorCoverAudit.independent_cover_of_finite_family"
+            },
+            {
+              "name": "MathFleetColorCover.independent_cover_map_iso",
+              "guard_name": "MathFleetColorCoverAudit.independent_cover_map_iso"
+            },
+            {
+              "name": "MathFleetColorCover.triangle_free_exact_witness",
+              "guard_name": "MathFleetColorCoverAudit.triangle_free_exact_witness"
+            },
+            {
+              "name": "MathFleetColorCover.literal_minimum_cover_recurrence",
+              "guard_name": "MathFleetColorCoverAudit.literal_minimum_cover_recurrence"
+            },
+            {
+              "name": "MathFleetColorCover.tau_base_eq_clone_card_of_literal_minimum",
+              "guard_name": "MathFleetColorCoverAudit.tau_base_eq_clone_card_of_literal_minimum"
+            },
+            {
+              "name": "MathFleetColorCover.literal_cover_budget_iff",
+              "guard_name": "MathFleetColorCoverAudit.literal_cover_budget_iff"
+            },
+            {
+              "name": "MathFleetColorCover.independent_cover_comap_iff_of_surjective",
+              "guard_name": "MathFleetColorCoverAudit.independent_cover_comap_iff_of_surjective"
+            },
+            {
+              "name": "MathFleetColorCover.tau_comap_eq_of_surjective",
+              "guard_name": "MathFleetColorCoverAudit.tau_comap_eq_of_surjective"
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "exact_inputs": {
+    "source": {
+      "commit": "a4632f4f9c7fa8b29d629724f37c6c2b3a7582f6",
+      "path": "research/math-fleet/workers/w10/runs/20261130T0711Z-color-cover/ColorCoverCompleteRepair.lean",
+      "git_blob": "a63ccf160d97b800fb3c03275d30a28a3064069e",
+      "sha256": "74a166f1991fd8e63118eb509d87804b10366f54f42706d3388a619f77f7b780",
+      "bytes": 51453
+    },
+    "guard": {
+      "commit": "2c59a4fa10b91bd1ea1755289364dd8df6ea67d2",
+      "path": "research/math-fleet/workers/w10/runs/20261130T0711Z-color-cover/ColorCoverBlowupGuards.lean",
+      "git_blob": "cff6316392bf1bf83e50914c692b09bf241a6d93",
+      "sha256": "7f16489ddac24065ace2e48fc72c24ad5e9beac12c5e0827c2abc3f68570431d",
+      "bytes": 19782
+    },
+    "audit": {
+      "sha256": "1e7e70714f6e2ca327a174b1c8770e1378f09efaa466378286514294305e6eea",
+      "bytes": 2014,
+      "content": "#print axioms _root_.MathFleetColorCover.full_neighborhood_cover\n#print axioms _root_.MathFleetColorCoverAudit.full_neighborhood_cover\n#print axioms _root_.MathFleetColorCover.full_neighborhood_extension\n#print axioms _root_.MathFleetColorCoverAudit.full_neighborhood_extension\n#print axioms _root_.MathFleetColorCover.independent_cover_card\n#print axioms _root_.MathFleetColorCoverAudit.independent_cover_card\n#print axioms _root_.MathFleetColorCover.tau_le_of_independent_cover\n#print axioms _root_.MathFleetColorCoverAudit.tau_le_of_independent_cover\n#print axioms _root_.MathFleetColorCover.independent_cover_at_tau\n#print axioms _root_.MathFleetColorCoverAudit.independent_cover_at_tau\n#print axioms _root_.MathFleetColorCover.tau_le_card\n#print axioms _root_.MathFleetColorCoverAudit.tau_le_card\n#print axioms _root_.MathFleetColorCover.independent_cover_of_finite_family\n#print axioms _root_.MathFleetColorCoverAudit.independent_cover_of_finite_family\n#print axioms _root_.MathFleetColorCover.independent_cover_map_iso\n#print axioms _root_.MathFleetColorCoverAudit.independent_cover_map_iso\n#print axioms _root_.MathFleetColorCover.triangle_free_exact_witness\n#print axioms _root_.MathFleetColorCoverAudit.triangle_free_exact_witness\n#print axioms _root_.MathFleetColorCover.literal_minimum_cover_recurrence\n#print axioms _root_.MathFleetColorCoverAudit.literal_minimum_cover_recurrence\n#print axioms _root_.MathFleetColorCover.tau_base_eq_clone_card_of_literal_minimum\n#print axioms _root_.MathFleetColorCoverAudit.tau_base_eq_clone_card_of_literal_minimum\n#print axioms _root_.MathFleetColorCover.literal_cover_budget_iff\n#print axioms _root_.MathFleetColorCoverAudit.literal_cover_budget_iff\n#print axioms _root_.MathFleetColorCover.independent_cover_comap_iff_of_surjective\n#print axioms _root_.MathFleetColorCoverAudit.independent_cover_comap_iff_of_surjective\n#print axioms _root_.MathFleetColorCover.tau_comap_eq_of_surjective\n#print axioms _root_.MathFleetColorCoverAudit.tau_comap_eq_of_surjective\n"
+    },
+    "assembled": {
+      "sha256": "cc4ff83650373c2c17987de4ed491059a930d48a433a45c2deb8ec3b2c0ecfe2",
+      "bytes": 73253,
+      "construction": "source bytes + LF LF + guard bytes + LF LF + audit bytes"
+    },
+    "exact_bytes_independently_reconstructed_and_matched": true,
+    "source_and_guard_git_blobs_independently_matched": true
+  },
+  "artifact": {
+    "id": 15356684667,
+    "name": "math-fleet-helper-evidence-63a507f006842ecce9b7c977fa66cfd037a1d273-1",
+    "bytes": 42005,
+    "sha256": "9cf3591a797a2f4d5a33e245d9b1a53e53efafb78753f28d1948bb53d5d439c7",
+    "api_url": "https://api.github.com/repos/tharunekam/open-math-agents/actions/artifacts/15356684667",
+    "archive_api_url": "https://api.github.com/repos/tharunekam/open-math-agents/actions/artifacts/15356684667/zip",
+    "archive_downloaded_and_independently_hashed": true,
+    "digest_matches_github_metadata_and_upload_log": true,
+    "member_count": 17,
+    "manifest_sha256": "ef576438cd50cb3429c23f0236655dd5eafdf4ce77391795dc707f4aca4c4b5b",
+    "manifest_entries_verified": 16,
+    "manifest_entries": [
+      {
+        "path": "color-cover-complete-repair/assembled.lean",
+        "bytes": 73253,
+        "sha256": "cc4ff83650373c2c17987de4ed491059a930d48a433a45c2deb8ec3b2c0ecfe2"
+      },
+      {
+        "path": "color-cover-complete-repair/audit.lean",
+        "bytes": 2014,
+        "sha256": "1e7e70714f6e2ca327a174b1c8770e1378f09efaa466378286514294305e6eea"
+      },
+      {
+        "path": "color-cover-complete-repair/axioms.json",
+        "bytes": 7939,
+        "sha256": "ac616484a9a66cc3d4f41e881e78464140603a5b0f32fb2c4f6419cddbffc703"
+      },
+      {
+        "path": "color-cover-complete-repair/compile.log",
+        "bytes": 3142,
+        "sha256": "a5bb46d522f9534ab03456cbe95a5ae6dfd1ed8751b26a31c5f6f8b24975f8f3"
+      },
+      {
+        "path": "color-cover-complete-repair/guard.lean",
+        "bytes": 19782,
+        "sha256": "7f16489ddac24065ace2e48fc72c24ad5e9beac12c5e0827c2abc3f68570431d"
+      },
+      {
+        "path": "color-cover-complete-repair/invocation.json",
+        "bytes": 367,
+        "sha256": "29cbefec03d3d2238bfd33ce30e1d36c1d9848e40a5289aec806d78b94db84bc"
+      },
+      {
+        "path": "color-cover-complete-repair/source.lean",
+        "bytes": 51453,
+        "sha256": "74a166f1991fd8e63118eb509d87804b10366f54f42706d3388a619f77f7b780"
+      },
+      {
+        "path": "elan-init.sh",
+        "bytes": 9823,
+        "sha256": "a620ff1641616222c8d37c54845492004bb84d6877cdbc944dd65c1aa685bf53"
+      },
+      {
+        "path": "environment-after.json",
+        "bytes": 1262,
+        "sha256": "e396bfa1e16ad59b62f32b26ba94e27ae5f9f41e75628c85f9126d86e55e8568"
+      },
+      {
+        "path": "environment.json",
+        "bytes": 1262,
+        "sha256": "e396bfa1e16ad59b62f32b26ba94e27ae5f9f41e75628c85f9126d86e55e8568"
+      },
+      {
+        "path": "import-build.log",
+        "bytes": 42,
+        "sha256": "0107537495e862670c5c48c4a80fb5fef2241f1a0b22029bd1763df610900fbc"
+      },
+      {
+        "path": "provenance.json",
+        "bytes": 3923,
+        "sha256": "59ea9ccab32c4bd0aefa96d426f347121d02482c8b180b0116749272468a3a5a"
+      },
+      {
+        "path": "request.json",
+        "bytes": 3349,
+        "sha256": "4e4740e80ffc2987e1ab3dc2b2e0be3c7c930a5435bd1b45f033a27b2063b5db"
+      },
+      {
+        "path": "result.json",
+        "bytes": 12472,
+        "sha256": "7a461606cfa60c8b8935cc7b10dd524de7a87e4ec9dc8ca357010eab547108b9"
+      },
+      {
+        "path": "setup.log",
+        "bytes": 8466,
+        "sha256": "4d1d9faf1530eba33f6b59c88f105d3eee1b2b40818a3afe360f053f0a73d420"
+      },
+      {
+        "path": "validation.json",
+        "bytes": 401,
+        "sha256": "b81b9a120dac674559b6439e5d8c4e8290d9cf22a1840ceb58272eed0d75f0f9"
+      }
+    ],
+    "original_manifest": "cc4ff83650373c2c17987de4ed491059a930d48a433a45c2deb8ec3b2c0ecfe2  color-cover-complete-repair/assembled.lean\n1e7e70714f6e2ca327a174b1c8770e1378f09efaa466378286514294305e6eea  color-cover-complete-repair/audit.lean\nac616484a9a66cc3d4f41e881e78464140603a5b0f32fb2c4f6419cddbffc703  color-cover-complete-repair/axioms.json\na5bb46d522f9534ab03456cbe95a5ae6dfd1ed8751b26a31c5f6f8b24975f8f3  color-cover-complete-repair/compile.log\n7f16489ddac24065ace2e48fc72c24ad5e9beac12c5e0827c2abc3f68570431d  color-cover-complete-repair/guard.lean\n29cbefec03d3d2238bfd33ce30e1d36c1d9848e40a5289aec806d78b94db84bc  color-cover-complete-repair/invocation.json\n74a166f1991fd8e63118eb509d87804b10366f54f42706d3388a619f77f7b780  color-cover-complete-repair/source.lean\na620ff1641616222c8d37c54845492004bb84d6877cdbc944dd65c1aa685bf53  elan-init.sh\ne396bfa1e16ad59b62f32b26ba94e27ae5f9f41e75628c85f9126d86e55e8568  environment-after.json\ne396bfa1e16ad59b62f32b26ba94e27ae5f9f41e75628c85f9126d86e55e8568  environment.json\n0107537495e862670c5c48c4a80fb5fef2241f1a0b22029bd1763df610900fbc  import-build.log\n59ea9ccab32c4bd0aefa96d426f347121d02482c8b180b0116749272468a3a5a  provenance.json\n4e4740e80ffc2987e1ab3dc2b2e0be3c7c930a5435bd1b45f033a27b2063b5db  request.json\n7a461606cfa60c8b8935cc7b10dd524de7a87e4ec9dc8ca357010eab547108b9  result.json\n4d1d9faf1530eba33f6b59c88f105d3eee1b2b40818a3afe360f053f0a73d420  setup.log\nb81b9a120dac674559b6439e5d8c4e8290d9cf22a1840ceb58272eed0d75f0f9  validation.json\n",
+    "no_missing_or_extra_manifest_entries": true
+  },
+  "compiler_invocation": {
+    "argv": [
+      "/home/runner/work/open-math-agents/open-math-agents/.elan/bin/lake",
+      "env",
+      "lean",
+      "/home/runner/work/open-math-agents/open-math-agents/helper-evidence/color-cover-complete-repair/assembled.lean"
+    ],
+    "cwd": "/home/runner/work/open-math-agents/open-math-agents/fc",
+    "exit_code": 0,
+    "timed_out": false,
+    "timeout_seconds": 600
+  },
+  "runtime": {
+    "fc_manifest_sha256": "c8ffc0d59f492007162fe54c68396e4b9f2f305fcf69210a7fbaf0b18fcd8cd9",
+    "packages": {
+      "Cli": "6130a47896ce867c6a4a55373441e59e565bad0f",
+      "LeanSearchClient": "5f4d51b81cbd3f6b32b156bfad9056621a040404",
+      "Qq": "92c15be17b7caf78c2ad767ec40f89052d908d81",
+      "aesop": "3448c0bcc5ce01b2d1546e483ec3620e32df3d0e",
+      "batteries": "4488d40d070b9700d4d5a6aa342f0d40c31b2a2d",
+      "importGraph": "16f02aa7642864af59f1ff0e384a015994db9118",
+      "mathlib": "0df444a360eaa60ab8c11dca51a86af692955474",
+      "plausible": "b7eb3304aeae834b12dda98993a37f6a41f6f0bb",
+      "proofwidgets": "4be2e3d5087eeb272cf5a8853b8f9dd025ef5957"
+    },
+    "pins": {
+      "formal_conjectures_commit": "9097e2f90e66d2f6244209cb1c07f7120d17ec53",
+      "formal_conjectures_repository": "google-deepmind/formal-conjectures",
+      "lean_commit": "819816b2e0a3bf405af45ae5c7af2491d8f5bee6",
+      "lean_toolchain": "leanprover/lean4:v4.33.1",
+      "mathlib_commit": "0df444a360eaa60ab8c11dca51a86af692955474"
+    },
+    "versions": {
+      "elan": "elan 4.4.0 (3cc76985a 2026-11-18)",
+      "lake": "Lake version 5.0.0-src+819816b (Lean version 4.33.1)",
+      "lean": "Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)"
+    },
+    "before_after_bytes_identical": true,
+    "environment_sha256": "e396bfa1e16ad59b62f32b26ba94e27ae5f9f41e75628c85f9126d86e55e8568",
+    "environment_after_sha256": "e396bfa1e16ad59b62f32b26ba94e27ae5f9f41e75628c85f9126d86e55e8568",
+    "all_nine_pins_independently_matched_to_published_manifest": true
+  },
+  "axiom_audit": {
+    "selected_source_guard_pairs": 14,
+    "actual_named_reports": 28,
+    "accepted_reports": 28,
+    "tainted_reports": [],
+    "allowed_axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "all_names_unique_and_exact": true,
+    "multiline_actual_reports_parsed": true,
+    "actual_log_matches_axioms_json_and_result_json": true,
+    "reports": {
+      "MathFleetColorCover.full_neighborhood_cover": {
+        "actual_report": "'MathFleetColorCover.full_neighborhood_cover' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ]
+      },
+      "MathFleetColorCover.full_neighborhood_extension": {
+        "actual_report": "'MathFleetColorCover.full_neighborhood_extension' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ]
+      },
+      "MathFleetColorCover.independent_cover_at_tau": {
+        "actual_report": "'MathFleetColorCover.independent_cover_at_tau' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ]
+      },
+      "MathFleetColorCover.independent_cover_card": {
+        "actual_report": "'MathFleetColorCover.independent_cover_card' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ]
+      },
+      "MathFleetColorCover.independent_cover_comap_iff_of_surjective": {
+        "actual_report": "'MathFleetColorCover.independent_cover_comap_iff_of_surjective' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]",
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ]
+      },
+      "MathFleetColorCover.independent_cover_map_iso": {
+        "actual_report": "'MathFleetColorCover.independent_cover_map_iso' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ]
+      },
+      "MathFleetColorCover.independent_cover_of_finite_family": {
+        "actual_report": "'MathFleetColorCover.independent_cover_of_finite_family' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ]
+      },
+      "MathFleetColorCover.literal_cover_budget_iff": {
+        "actual_report": "'MathFleetColorCover.literal_cover_budget_iff' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ]
+      },
+      "MathFleetColorCover.literal_minimum_cover_recurrence": {
+        "actual_report": "'MathFleetColorCover.literal_minimum_cover_recurrence' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ]
+      },
+      "MathFleetColorCover.tau_base_eq_clone_card_of_literal_minimum": {
+        "actual_report": "'MathFleetColorCover.tau_base_eq_clone_card_of_literal_minimum' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]",
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ]
+      },
+      "MathFleetColorCover.tau_comap_eq_of_surjective": {
+        "actual_report": "'MathFleetColorCover.tau_comap_eq_of_surjective' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ]
+      },
+      "MathFleetColorCover.tau_le_card": {
+        "actual_report": "'MathFleetColorCover.tau_le_card' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ]
+      },
+      "MathFleetColorCover.tau_le_of_independent_cover": {
+        "actual_report": "'MathFleetColorCover.tau_le_of_independent_cover' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ]
+      },
+      "MathFleetColorCover.triangle_free_exact_witness": {
+        "actual_report": "'MathFleetColorCover.triangle_free_exact_witness' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ]
+      },
+      "MathFleetColorCoverAudit.full_neighborhood_cover": {
+        "actual_report": "'MathFleetColorCoverAudit.full_neighborhood_cover' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ]
+      },
+      "MathFleetColorCoverAudit.full_neighborhood_extension": {
+        "actual_report": "'MathFleetColorCoverAudit.full_neighborhood_extension' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ]
+      },
+      "MathFleetColorCoverAudit.independent_cover_at_tau": {
+        "actual_report": "'MathFleetColorCoverAudit.independent_cover_at_tau' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ]
+      },
+      "MathFleetColorCoverAudit.independent_cover_card": {
+        "actual_report": "'MathFleetColorCoverAudit.independent_cover_card' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ]
+      },
+      "MathFleetColorCoverAudit.independent_cover_comap_iff_of_surjective": {
+        "actual_report": "'MathFleetColorCoverAudit.independent_cover_comap_iff_of_surjective' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]",
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ]
+      },
+      "MathFleetColorCoverAudit.independent_cover_map_iso": {
+        "actual_report": "'MathFleetColorCoverAudit.independent_cover_map_iso' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ]
+      },
+      "MathFleetColorCoverAudit.independent_cover_of_finite_family": {
+        "actual_report": "'MathFleetColorCoverAudit.independent_cover_of_finite_family' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ]
+      },
+      "MathFleetColorCoverAudit.literal_cover_budget_iff": {
+        "actual_report": "'MathFleetColorCoverAudit.literal_cover_budget_iff' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ]
+      },
+      "MathFleetColorCoverAudit.literal_minimum_cover_recurrence": {
+        "actual_report": "'MathFleetColorCoverAudit.literal_minimum_cover_recurrence' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ]
+      },
+      "MathFleetColorCoverAudit.tau_base_eq_clone_card_of_literal_minimum": {
+        "actual_report": "'MathFleetColorCoverAudit.tau_base_eq_clone_card_of_literal_minimum' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]",
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ]
+      },
+      "MathFleetColorCoverAudit.tau_comap_eq_of_surjective": {
+        "actual_report": "'MathFleetColorCoverAudit.tau_comap_eq_of_surjective' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ]
+      },
+      "MathFleetColorCoverAudit.tau_le_card": {
+        "actual_report": "'MathFleetColorCoverAudit.tau_le_card' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ]
+      },
+      "MathFleetColorCoverAudit.tau_le_of_independent_cover": {
+        "actual_report": "'MathFleetColorCoverAudit.tau_le_of_independent_cover' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ]
+      },
+      "MathFleetColorCoverAudit.triangle_free_exact_witness": {
+        "actual_report": "'MathFleetColorCoverAudit.triangle_free_exact_witness' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ]
+      }
+    },
+    "complete_compile_log": "'MathFleetColorCover.full_neighborhood_cover' depends on axioms: [propext, Classical.choice, Quot.sound]\n'MathFleetColorCoverAudit.full_neighborhood_cover' depends on axioms: [propext, Classical.choice, Quot.sound]\n'MathFleetColorCover.full_neighborhood_extension' depends on axioms: [propext, Classical.choice, Quot.sound]\n'MathFleetColorCoverAudit.full_neighborhood_extension' depends on axioms: [propext, Classical.choice, Quot.sound]\n'MathFleetColorCover.independent_cover_card' depends on axioms: [propext, Classical.choice, Quot.sound]\n'MathFleetColorCoverAudit.independent_cover_card' depends on axioms: [propext, Classical.choice, Quot.sound]\n'MathFleetColorCover.tau_le_of_independent_cover' depends on axioms: [propext, Classical.choice, Quot.sound]\n'MathFleetColorCoverAudit.tau_le_of_independent_cover' depends on axioms: [propext, Classical.choice, Quot.sound]\n'MathFleetColorCover.independent_cover_at_tau' depends on axioms: [propext, Classical.choice, Quot.sound]\n'MathFleetColorCoverAudit.independent_cover_at_tau' depends on axioms: [propext, Classical.choice, Quot.sound]\n'MathFleetColorCover.tau_le_card' depends on axioms: [propext, Classical.choice, Quot.sound]\n'MathFleetColorCoverAudit.tau_le_card' depends on axioms: [propext, Classical.choice, Quot.sound]\n'MathFleetColorCover.independent_cover_of_finite_family' depends on axioms: [propext, Classical.choice, Quot.sound]\n'MathFleetColorCoverAudit.independent_cover_of_finite_family' depends on axioms: [propext, Classical.choice, Quot.sound]\n'MathFleetColorCover.independent_cover_map_iso' depends on axioms: [propext, Classical.choice, Quot.sound]\n'MathFleetColorCoverAudit.independent_cover_map_iso' depends on axioms: [propext, Classical.choice, Quot.sound]\n'MathFleetColorCover.triangle_free_exact_witness' depends on axioms: [propext, Classical.choice, Quot.sound]\n'MathFleetColorCoverAudit.triangle_free_exact_witness' depends on axioms: [propext, Classical.choice, Quot.sound]\n'MathFleetColorCover.literal_minimum_cover_recurrence' depends on axioms: [propext, Classical.choice, Quot.sound]\n'MathFleetColorCoverAudit.literal_minimum_cover_recurrence' depends on axioms: [propext, Classical.choice, Quot.sound]\n'MathFleetColorCover.tau_base_eq_clone_card_of_literal_minimum' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'MathFleetColorCoverAudit.tau_base_eq_clone_card_of_literal_minimum' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'MathFleetColorCover.literal_cover_budget_iff' depends on axioms: [propext, Classical.choice, Quot.sound]\n'MathFleetColorCoverAudit.literal_cover_budget_iff' depends on axioms: [propext, Classical.choice, Quot.sound]\n'MathFleetColorCover.independent_cover_comap_iff_of_surjective' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'MathFleetColorCoverAudit.independent_cover_comap_iff_of_surjective' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'MathFleetColorCover.tau_comap_eq_of_surjective' depends on axioms: [propext, Classical.choice, Quot.sound]\n'MathFleetColorCoverAudit.tau_comap_eq_of_surjective' depends on axioms: [propext, Classical.choice, Quot.sound]\n",
+    "compile_log_sha256": "a5bb46d522f9534ab03456cbe95a5ae6dfd1ed8751b26a31c5f6f8b24975f8f3",
+    "axioms_json_sha256": "ac616484a9a66cc3d4f41e881e78464140603a5b0f32fb2c4f6419cddbffc703"
+  },
+  "policy_review": {
+    "source_imports": [
+      "Mathlib.Data.Fintype.Option",
+      "Mathlib.Data.Fintype.Sum",
+      "Mathlib.Combinatorics.SimpleGraph.Coloring.Vertex"
+    ],
+    "guard_imports": [],
+    "no_forbidden_source_or_guard_tokens": true,
+    "all_selected_source_references_root_qualified": true,
+    "independent_full_type_guards_reviewed": true,
+    "local_orders_repair_only": true,
+    "guard_unchanged_from_2c59a4fa10b91bd1ea1755289364dd8df6ea67d2": true
+  },
+  "cumulative_count": {
+    "compiled_source_theorems": 33,
+    "compiled_full_type_guards": 33,
+    "accepted_additions_this_run": 14,
+    "prior_verified_theorems": 19,
+    "total_distinct_kernel_checked_theorems": 33,
+    "total_distinct_full_type_guards": 33,
+    "latest_run_actual_reports": 28,
+    "prior_source_prefix": {
+      "commit": "6da8ace79d098f3a0f1305c2bdd533a93901227b",
+      "path": "research/math-fleet/workers/w02/runs/20261130T051825Z/color-cover/ColorCoverExactMinimum.lean",
+      "sha256": "d2f938656c0f4f355a9ca512c64949e9e5011037b76790ee746f0d485e288282",
+      "git_blob": "bf8df4708fb2b379458a2e062a80432a29af78ae",
+      "preserved_byte_for_byte": true
+    },
+    "prior_guard_prefix": {
+      "commit": "478095372b183698e45881616643d3baa6136918",
+      "path": "research/math-fleet/workers/w02/runs/20261130T051825Z/color-cover/ExactMinimumGuards.lean",
+      "sha256": "a2f7bf755d6889cb1c15256019e3014af0b0383d2e58659a3976cf5115f54484",
+      "git_blob": "2b93272e323d75499b280f39feacaef5cef92463",
+      "preserved_byte_for_byte": true
+    },
+    "prior_verified_runs": [
+      46359889387,
+      46361933951,
+      46362559988,
+      46364122039
+    ],
+    "counting_rule": "The current run compiles all 33 source statements and 33 guards, but prints 28 reports for the 14 selected additions. Prior 19 statements retain their exact verified source/guard prefixes and earlier audit evidence. Rejected attempts contribute zero accepted pairs."
+  },
+  "prior_rejections": [
+    {
+      "workflow_run_id": 46372381553,
+      "workflow_commit": "8166366fcea068f0c62b2865dc90bd7c0be95e35",
+      "run_url": "https://github.com/tharunekam/open-math-agents/actions/runs/46372381553",
+      "artifact_id": 15355104873,
+      "artifact_bytes": 31558,
+      "artifact_sha256": "161cb19896210f849480d44b6fe6c434e2737872fcc9d37a49e8610f9e177763",
+      "manifest_sha256": "10f348d4414037558f501f7027dfb6d26dae1aff4cdd5996768b935c710e5632",
+      "verified_manifest_entries": 15,
+      "actual_status": "rejected",
+      "compiler_exit_code": 1,
+      "timed_out": false,
+      "actual_named_reports": 12,
+      "tainted_reports": [
+        "MathFleetColorCover.independent_cover_card",
+        "MathFleetColorCoverAudit.independent_cover_card",
+        "MathFleetColorCover.independent_cover_at_tau",
+        "MathFleetColorCoverAudit.independent_cover_at_tau",
+        "MathFleetColorCover.tau_le_card",
+        "MathFleetColorCoverAudit.tau_le_card"
+      ],
+      "accepted_new_statement_pairs": 0,
+      "exact_input_binding_verified": true,
+      "runtime_unchanged": true,
+      "pinned_packages_verified": 9,
+      "actual_adapter_tests_passed": 28,
+      "diagnostic": "One elaboration error at assembled.lean:922:4 in independent_cover_card: neighborSet membership did not simplify into an explicitly changed adjacency goal.",
+      "repair": "Delete only the unnecessary `change G.Adj (e.symm (e v)) x` line; keep the theorem statement and guard unchanged.",
+      "compile_log": "/home/runner/work/open-math-agents/open-math-agents/helper-evidence/color-cover-existence/assembled.lean:922:4: error: Type mismatch: After simplification, term\n  hx\n has type\n  x ∈ G.neighborSet v\nbut is expected to have type\n  G.Adj v x\n'MathFleetColorCover.full_neighborhood_cover' depends on axioms: [propext, Classical.choice, Quot.sound]\n'MathFleetColorCoverAudit.full_neighborhood_cover' depends on axioms: [propext, Classical.choice, Quot.sound]\n'MathFleetColorCover.full_neighborhood_extension' depends on axioms: [propext, Classical.choice, Quot.sound]\n'MathFleetColorCoverAudit.full_neighborhood_extension' depends on axioms: [propext, Classical.choice, Quot.sound]\n'MathFleetColorCover.independent_cover_card' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]\n'MathFleetColorCoverAudit.independent_cover_card' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]\n'MathFleetColorCover.tau_le_of_independent_cover' depends on axioms: [propext, Classical.choice, Quot.sound]\n'MathFleetColorCoverAudit.tau_le_of_independent_cover' depends on axioms: [propext, Classical.choice, Quot.sound]\n'MathFleetColorCover.independent_cover_at_tau' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]\n'MathFleetColorCoverAudit.independent_cover_at_tau' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]\n'MathFleetColorCover.tau_le_card' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]\n'MathFleetColorCoverAudit.tau_le_card' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]\n",
+      "evidence_file_sha256": {
+        "SHA256SUMS": "10f348d4414037558f501f7027dfb6d26dae1aff4cdd5996768b935c710e5632",
+        "color-cover-existence/assembled.lean": "eae7add0534eaa0cce16bfcb67fcecd2466f00e29fb73257bcd33a7f47100b92",
+        "color-cover-existence/audit.lean": "86ce3fe90bf017314c2237610710aa7cac0feaabd22593eb905f609436f02df2",
+        "color-cover-existence/compile.log": "78e91ecae3a12f596db8478b3f113754c9aeb217c976288e4e9568395a48d3f1",
+        "color-cover-existence/guard.lean": "ff580329b9e5c1e6c0828a7647cfcb374bf74e15334fbdbb3f1a61c9a005bdf0",
+        "color-cover-existence/invocation.json": "e24a9bf31eb6a0f19c45b8e85a06f72a996a7c3f3e4f725ae26102d935ddd7f8",
+        "color-cover-existence/source.lean": "78de585da55569eac78bdfbab7dedf0602f34b35303c8814c3d56dccb7245b66",
+        "elan-init.sh": "a620ff1641616222c8d37c54845492004bb84d6877cdbc944dd65c1aa685bf53",
+        "environment-after.json": "e396bfa1e16ad59b62f32b26ba94e27ae5f9f41e75628c85f9126d86e55e8568",
+        "environment.json": "e396bfa1e16ad59b62f32b26ba94e27ae5f9f41e75628c85f9126d86e55e8568",
+        "import-build.log": "0107537495e862670c5c48c4a80fb5fef2241f1a0b22029bd1763df610900fbc",
+        "provenance.json": "af87c08e271fb1249077023e95ea0e107462809e70671a83cd13b84f64e1f46c",
+        "request.json": "c02740ff4bbef6124357c01567ccc149ae80c442d4c1f7c7ae0f314b248eb313",
+        "result.json": "5e2d5e78fe7a5ecbe8a3642ab13dd87686e9114c33c6d55fb46469653cc678e2",
+        "setup.log": "7ef209b9be61997011465457e8fe016fc8c6896b97d069d239a587fe852c8292",
+        "validation.json": "ec01c6062bf5ac9a79f5d5fe1832c059b77925537bc0c8d3fd92ae75ebe0db02"
+      }
+    },
+    {
+      "workflow_run_id": 46374809334,
+      "workflow_commit": "cc6ee20ac5fe679e84b014fed2b3778f265e06e1",
+      "run_url": "https://github.com/tharunekam/open-math-agents/actions/runs/46374809334",
+      "artifact_id": 15357180798,
+      "artifact_bytes": 38902,
+      "artifact_sha256": "17a4204c00f78a99901cc6d11eb9ba5e983bff3539f61b174dca75a4f5b04094",
+      "manifest_sha256": "e3d435299287ba96e81cd5672f4d3d8f69c4393745edb4cc17e1fdce60b65f58",
+      "verified_manifest_entries": 15,
+      "actual_status": "rejected",
+      "compiler_exit_code": 1,
+      "timed_out": false,
+      "actual_named_reports": 24,
+      "tainted_reports": [
+        "MathFleetColorCover.literal_minimum_cover_recurrence",
+        "MathFleetColorCoverAudit.literal_minimum_cover_recurrence",
+        "MathFleetColorCover.literal_cover_budget_iff",
+        "MathFleetColorCoverAudit.literal_cover_budget_iff"
+      ],
+      "accepted_new_statement_pairs": 0,
+      "exact_input_binding_verified": true,
+      "runtime_unchanged": true,
+      "pinned_packages_verified": 9,
+      "actual_adapter_tests_passed": 28,
+      "diagnostic": "One unsolved goal at assembled.lean:1173:33 in literal_minimum_cover_recurrence: the local Orders defining set was not unfolded in the literal-minimum argument.",
+      "repair": "Change `by simp only [Fintype.card_fin]` to `by simp only [Orders, Fintype.card_fin]` at that one argument; keep statements and guards unchanged.",
+      "compile_log": "/home/runner/work/open-math-agents/open-math-agents/helper-evidence/color-cover-completion/assembled.lean:1173:33: error: unsolved goals\nk : ℕ\nhk : 0 < k\nOrders : Set ℕ := {n | ∃ H, H.CliqueFree 3 ∧ H.chromaticNumber = ↑(k + 1) + 1}\nCosts : Set ℕ := {m | ∃ n F, F.CliqueFree 3 ∧ F.chromaticNumber = ↑(k + 1) ∧ m = n + tau F (k + 1)}\nhOrders : Orders.Nonempty\nhCosts : Costs.Nonempty\nG : SimpleGraph (Fin (sInf Orders))\nhGtriangle : G.CliqueFree 3\nhGchromatic : G.chromaticNumber = ↑(k + 1) + 1\nhGnot : ¬G.Colorable (k + 1)\nhnonempty : Nonempty (Fin (sInf Orders))\na : Fin (sInf Orders) := Classical.choice hnonempty\nhN : G.IsIndepSet (G.neighborSet a)\n⊢ sInf Orders = sInf {n | ∃ H, H.CliqueFree 3 ∧ H.chromaticNumber = ↑(k + 1) + 1}\n'MathFleetColorCover.full_neighborhood_cover' depends on axioms: [propext, Classical.choice, Quot.sound]\n'MathFleetColorCoverAudit.full_neighborhood_cover' depends on axioms: [propext, Classical.choice, Quot.sound]\n'MathFleetColorCover.full_neighborhood_extension' depends on axioms: [propext, Classical.choice, Quot.sound]\n'MathFleetColorCoverAudit.full_neighborhood_extension' depends on axioms: [propext, Classical.choice, Quot.sound]\n'MathFleetColorCover.independent_cover_card' depends on axioms: [propext, Classical.choice, Quot.sound]\n'MathFleetColorCoverAudit.independent_cover_card' depends on axioms: [propext, Classical.choice, Quot.sound]\n'MathFleetColorCover.tau_le_of_independent_cover' depends on axioms: [propext, Classical.choice, Quot.sound]\n'MathFleetColorCoverAudit.tau_le_of_independent_cover' depends on axioms: [propext, Classical.choice, Quot.sound]\n'MathFleetColorCover.independent_cover_at_tau' depends on axioms: [propext, Classical.choice, Quot.sound]\n'MathFleetColorCoverAudit.independent_cover_at_tau' depends on axioms: [propext, Classical.choice, Quot.sound]\n'MathFleetColorCover.tau_le_card' depends on axioms: [propext, Classical.choice, Quot.sound]\n'MathFleetColorCoverAudit.tau_le_card' depends on axioms: [propext, Classical.choice, Quot.sound]\n'MathFleetColorCover.independent_cover_of_finite_family' depends on axioms: [propext, Classical.choice, Quot.sound]\n'MathFleetColorCoverAudit.independent_cover_of_finite_family' depends on axioms: [propext, Classical.choice, Quot.sound]\n'MathFleetColorCover.independent_cover_map_iso' depends on axioms: [propext, Classical.choice, Quot.sound]\n'MathFleetColorCoverAudit.independent_cover_map_iso' depends on axioms: [propext, Classical.choice, Quot.sound]\n'MathFleetColorCover.triangle_free_exact_witness' depends on axioms: [propext, Classical.choice, Quot.sound]\n'MathFleetColorCoverAudit.triangle_free_exact_witness' depends on axioms: [propext, Classical.choice, Quot.sound]\n'MathFleetColorCover.literal_minimum_cover_recurrence' depends on axioms: [propext,\n sorryAx,\n Classical.choice,\n Quot.sound]\n'MathFleetColorCoverAudit.literal_minimum_cover_recurrence' depends on axioms: [propext,\n sorryAx,\n Classical.choice,\n Quot.sound]\n'MathFleetColorCover.tau_base_eq_clone_card_of_literal_minimum' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'MathFleetColorCoverAudit.tau_base_eq_clone_card_of_literal_minimum' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'MathFleetColorCover.literal_cover_budget_iff' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]\n'MathFleetColorCoverAudit.literal_cover_budget_iff' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]\n",
+      "evidence_file_sha256": {
+        "SHA256SUMS": "e3d435299287ba96e81cd5672f4d3d8f69c4393745edb4cc17e1fdce60b65f58",
+        "color-cover-completion/assembled.lean": "7c876c950c139d69513bf14dd27144475ca3c6e94b793e956a1723ffc189392f",
+        "color-cover-completion/audit.lean": "356eaae660f49f126513d88375ec2253e7141bb8dfd6081467a3b91d82c244fb",
+        "color-cover-completion/compile.log": "1d6550cb6fbce0420dbeed78b2c5ea9f72c81a6139ccc1239b19a5d5dc0d7a78",
+        "color-cover-completion/guard.lean": "ec324b3330b1fb66aa3b53e654a3587aafbaa1893a9e3e7e88b0acb918655376",
+        "color-cover-completion/invocation.json": "1b4520956209120c3249facdb6c7d2fb223e18ba6305563e9de14f8f9bce3d63",
+        "color-cover-completion/source.lean": "8899c8b4cbfff7c1df9798a027cd74c877aa6aebc7d1f92e44ef60794530d538",
+        "elan-init.sh": "a620ff1641616222c8d37c54845492004bb84d6877cdbc944dd65c1aa685bf53",
+        "environment-after.json": "e396bfa1e16ad59b62f32b26ba94e27ae5f9f41e75628c85f9126d86e55e8568",
+        "environment.json": "e396bfa1e16ad59b62f32b26ba94e27ae5f9f41e75628c85f9126d86e55e8568",
+        "import-build.log": "0107537495e862670c5c48c4a80fb5fef2241f1a0b22029bd1763df610900fbc",
+        "provenance.json": "f7b8b99640798506954543d004fac0e71b726401ac7614f07c61d7ab8e2f82c6",
+        "request.json": "adec43d239a3530aeea7490f1e335cc14dc36e760960805a3d53f88fcd6701b6",
+        "result.json": "658b115683b1f9254fb76069e8f181c550a0484358d4683ca8a65a5137f1392e",
+        "setup.log": "5770c8eeb6454661005e02db99b9075d33d48955e6b3bf7d226915e2f8700995",
+        "validation.json": "0787005f2ae6513444a0f44beeb6506b03019c9f47ca47b717cb731e1f3df1cc"
+      }
+    }
+  ],
+  "actual_result": {
+    "catalog_acceptance": false,
+    "finished_at": "2026-11-30T08:03:23.826388+00:00",
+    "helpers": [
+      {
+        "assembled_sha256": "cc4ff83650373c2c17987de4ed491059a930d48a433a45c2deb8ec3b2c0ecfe2",
+        "axioms": {
+          "MathFleetColorCover.full_neighborhood_cover": {
+            "actual_report": "'MathFleetColorCover.full_neighborhood_cover' depends on axioms: [propext, Classical.choice, Quot.sound]",
+            "axioms": [
+              "Classical.choice",
+              "Quot.sound",
+              "propext"
+            ]
+          },
+          "MathFleetColorCover.full_neighborhood_extension": {
+            "actual_report": "'MathFleetColorCover.full_neighborhood_extension' depends on axioms: [propext, Classical.choice, Quot.sound]",
+            "axioms": [
+              "Classical.choice",
+              "Quot.sound",
+              "propext"
+            ]
+          },
+          "MathFleetColorCover.independent_cover_at_tau": {
+            "actual_report": "'MathFleetColorCover.independent_cover_at_tau' depends on axioms: [propext, Classical.choice, Quot.sound]",
+            "axioms": [
+              "Classical.choice",
+              "Quot.sound",
+              "propext"
+            ]
+          },
+          "MathFleetColorCover.independent_cover_card": {
+            "actual_report": "'MathFleetColorCover.independent_cover_card' depends on axioms: [propext, Classical.choice, Quot.sound]",
+            "axioms": [
+              "Classical.choice",
+              "Quot.sound",
+              "propext"
+            ]
+          },
+          "MathFleetColorCover.independent_cover_comap_iff_of_surjective": {
+            "actual_report": "'MathFleetColorCover.independent_cover_comap_iff_of_surjective' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]",
+            "axioms": [
+              "Classical.choice",
+              "Quot.sound",
+              "propext"
+            ]
+          },
+          "MathFleetColorCover.independent_cover_map_iso": {
+            "actual_report": "'MathFleetColorCover.independent_cover_map_iso' depends on axioms: [propext, Classical.choice, Quot.sound]",
+            "axioms": [
+              "Classical.choice",
+              "Quot.sound",
+              "propext"
+            ]
+          },
+          "MathFleetColorCover.independent_cover_of_finite_family": {
+            "actual_report": "'MathFleetColorCover.independent_cover_of_finite_family' depends on axioms: [propext, Classical.choice, Quot.sound]",
+            "axioms": [
+              "Classical.choice",
+              "Quot.sound",
+              "propext"
+            ]
+          },
+          "MathFleetColorCover.literal_cover_budget_iff": {
+            "actual_report": "'MathFleetColorCover.literal_cover_budget_iff' depends on axioms: [propext, Classical.choice, Quot.sound]",
+            "axioms": [
+              "Classical.choice",
+              "Quot.sound",
+              "propext"
+            ]
+          },
+          "MathFleetColorCover.literal_minimum_cover_recurrence": {
+            "actual_report": "'MathFleetColorCover.literal_minimum_cover_recurrence' depends on axioms: [propext, Classical.choice, Quot.sound]",
+            "axioms": [
+              "Classical.choice",
+              "Quot.sound",
+              "propext"
+            ]
+          },
+          "MathFleetColorCover.tau_base_eq_clone_card_of_literal_minimum": {
+            "actual_report": "'MathFleetColorCover.tau_base_eq_clone_card_of_literal_minimum' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]",
+            "axioms": [
+              "Classical.choice",
+              "Quot.sound",
+              "propext"
+            ]
+          },
+          "MathFleetColorCover.tau_comap_eq_of_surjective": {
+            "actual_report": "'MathFleetColorCover.tau_comap_eq_of_surjective' depends on axioms: [propext, Classical.choice, Quot.sound]",
+            "axioms": [
+              "Classical.choice",
+              "Quot.sound",
+              "propext"
+            ]
+          },
+          "MathFleetColorCover.tau_le_card": {
+            "actual_report": "'MathFleetColorCover.tau_le_card' depends on axioms: [propext, Classical.choice, Quot.sound]",
+            "axioms": [
+              "Classical.choice",
+              "Quot.sound",
+              "propext"
+            ]
+          },
+          "MathFleetColorCover.tau_le_of_independent_cover": {
+            "actual_report": "'MathFleetColorCover.tau_le_of_independent_cover' depends on axioms: [propext, Classical.choice, Quot.sound]",
+            "axioms": [
+              "Classical.choice",
+              "Quot.sound",
+              "propext"
+            ]
+          },
+          "MathFleetColorCover.triangle_free_exact_witness": {
+            "actual_report": "'MathFleetColorCover.triangle_free_exact_witness' depends on axioms: [propext, Classical.choice, Quot.sound]",
+            "axioms": [
+              "Classical.choice",
+              "Quot.sound",
+              "propext"
+            ]
+          },
+          "MathFleetColorCoverAudit.full_neighborhood_cover": {
+            "actual_report": "'MathFleetColorCoverAudit.full_neighborhood_cover' depends on axioms: [propext, Classical.choice, Quot.sound]",
+            "axioms": [
+              "Classical.choice",
+              "Quot.sound",
+              "propext"
+            ]
+          },
+          "MathFleetColorCoverAudit.full_neighborhood_extension": {
+            "actual_report": "'MathFleetColorCoverAudit.full_neighborhood_extension' depends on axioms: [propext, Classical.choice, Quot.sound]",
+            "axioms": [
+              "Classical.choice",
+              "Quot.sound",
+              "propext"
+            ]
+          },
+          "MathFleetColorCoverAudit.independent_cover_at_tau": {
+            "actual_report": "'MathFleetColorCoverAudit.independent_cover_at_tau' depends on axioms: [propext, Classical.choice, Quot.sound]",
+            "axioms": [
+              "Classical.choice",
+              "Quot.sound",
+              "propext"
+            ]
+          },
+          "MathFleetColorCoverAudit.independent_cover_card": {
+            "actual_report": "'MathFleetColorCoverAudit.independent_cover_card' depends on axioms: [propext, Classical.choice, Quot.sound]",
+            "axioms": [
+              "Classical.choice",
+              "Quot.sound",
+              "propext"
+            ]
+          },
+          "MathFleetColorCoverAudit.independent_cover_comap_iff_of_surjective": {
+            "actual_report": "'MathFleetColorCoverAudit.independent_cover_comap_iff_of_surjective' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]",
+            "axioms": [
+              "Classical.choice",
+              "Quot.sound",
+              "propext"
+            ]
+          },
+          "MathFleetColorCoverAudit.independent_cover_map_iso": {
+            "actual_report": "'MathFleetColorCoverAudit.independent_cover_map_iso' depends on axioms: [propext, Classical.choice, Quot.sound]",
+            "axioms": [
+              "Classical.choice",
+              "Quot.sound",
+              "propext"
+            ]
+          },
+          "MathFleetColorCoverAudit.independent_cover_of_finite_family": {
+            "actual_report": "'MathFleetColorCoverAudit.independent_cover_of_finite_family' depends on axioms: [propext, Classical.choice, Quot.sound]",
+            "axioms": [
+              "Classical.choice",
+              "Quot.sound",
+              "propext"
+            ]
+          },
+          "MathFleetColorCoverAudit.literal_cover_budget_iff": {
+            "actual_report": "'MathFleetColorCoverAudit.literal_cover_budget_iff' depends on axioms: [propext, Classical.choice, Quot.sound]",
+            "axioms": [
+              "Classical.choice",
+              "Quot.sound",
+              "propext"
+            ]
+          },
+          "MathFleetColorCoverAudit.literal_minimum_cover_recurrence": {
+            "actual_report": "'MathFleetColorCoverAudit.literal_minimum_cover_recurrence' depends on axioms: [propext, Classical.choice, Quot.sound]",
+            "axioms": [
+              "Classical.choice",
+              "Quot.sound",
+              "propext"
+            ]
+          },
+          "MathFleetColorCoverAudit.tau_base_eq_clone_card_of_literal_minimum": {
+            "actual_report": "'MathFleetColorCoverAudit.tau_base_eq_clone_card_of_literal_minimum' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]",
+            "axioms": [
+              "Classical.choice",
+              "Quot.sound",
+              "propext"
+            ]
+          },
+          "MathFleetColorCoverAudit.tau_comap_eq_of_surjective": {
+            "actual_report": "'MathFleetColorCoverAudit.tau_comap_eq_of_surjective' depends on axioms: [propext, Classical.choice, Quot.sound]",
+            "axioms": [
+              "Classical.choice",
+              "Quot.sound",
+              "propext"
+            ]
+          },
+          "MathFleetColorCoverAudit.tau_le_card": {
+            "actual_report": "'MathFleetColorCoverAudit.tau_le_card' depends on axioms: [propext, Classical.choice, Quot.sound]",
+            "axioms": [
+              "Classical.choice",
+              "Quot.sound",
+              "propext"
+            ]
+          },
+          "MathFleetColorCoverAudit.tau_le_of_independent_cover": {
+            "actual_report": "'MathFleetColorCoverAudit.tau_le_of_independent_cover' depends on axioms: [propext, Classical.choice, Quot.sound]",
+            "axioms": [
+              "Classical.choice",
+              "Quot.sound",
+              "propext"
+            ]
+          },
+          "MathFleetColorCoverAudit.triangle_free_exact_witness": {
+            "actual_report": "'MathFleetColorCoverAudit.triangle_free_exact_witness' depends on axioms: [propext, Classical.choice, Quot.sound]",
+            "axioms": [
+              "Classical.choice",
+              "Quot.sound",
+              "propext"
+            ]
+          }
+        },
+        "compiler_exit_code": 0,
+        "declarations": [
+          {
+            "guard_name": "MathFleetColorCoverAudit.full_neighborhood_cover",
+            "name": "MathFleetColorCover.full_neighborhood_cover"
+          },
+          {
+            "guard_name": "MathFleetColorCoverAudit.full_neighborhood_extension",
+            "name": "MathFleetColorCover.full_neighborhood_extension"
+          },
+          {
+            "guard_name": "MathFleetColorCoverAudit.independent_cover_card",
+            "name": "MathFleetColorCover.independent_cover_card"
+          },
+          {
+            "guard_name": "MathFleetColorCoverAudit.tau_le_of_independent_cover",
+            "name": "MathFleetColorCover.tau_le_of_independent_cover"
+          },
+          {
+            "guard_name": "MathFleetColorCoverAudit.independent_cover_at_tau",
+            "name": "MathFleetColorCover.independent_cover_at_tau"
+          },
+          {
+            "guard_name": "MathFleetColorCoverAudit.tau_le_card",
+            "name": "MathFleetColorCover.tau_le_card"
+          },
+          {
+            "guard_name": "MathFleetColorCoverAudit.independent_cover_of_finite_family",
+            "name": "MathFleetColorCover.independent_cover_of_finite_family"
+          },
+          {
+            "guard_name": "MathFleetColorCoverAudit.independent_cover_map_iso",
+            "name": "MathFleetColorCover.independent_cover_map_iso"
+          },
+          {
+            "guard_name": "MathFleetColorCoverAudit.triangle_free_exact_witness",
+            "name": "MathFleetColorCover.triangle_free_exact_witness"
+          },
+          {
+            "guard_name": "MathFleetColorCoverAudit.literal_minimum_cover_recurrence",
+            "name": "MathFleetColorCover.literal_minimum_cover_recurrence"
+          },
+          {
+            "guard_name": "MathFleetColorCoverAudit.tau_base_eq_clone_card_of_literal_minimum",
+            "name": "MathFleetColorCover.tau_base_eq_clone_card_of_literal_minimum"
+          },
+          {
+            "guard_name": "MathFleetColorCoverAudit.literal_cover_budget_iff",
+            "name": "MathFleetColorCover.literal_cover_budget_iff"
+          },
+          {
+            "guard_name": "MathFleetColorCoverAudit.independent_cover_comap_iff_of_surjective",
+            "name": "MathFleetColorCover.independent_cover_comap_iff_of_surjective"
+          },
+          {
+            "guard_name": "MathFleetColorCoverAudit.tau_comap_eq_of_surjective",
+            "name": "MathFleetColorCover.tau_comap_eq_of_surjective"
+          }
+        ],
+        "id": "color-cover-complete-repair",
+        "log": "color-cover-complete-repair/compile.log",
+        "source_guard_bytes_verified": true,
+        "status": "kernel_checked"
+      }
+    ],
+    "new_mathematical_result_claimed": false,
+    "official_checked": false,
+    "purpose": "kernel_helper",
+    "run_attempt": "1",
+    "run_id": "46376778981",
+    "status": "kernel_checked",
+    "verification_key": "f1d7e76b88e008bf64704a210330ed22bf2f00e23d2963f5fae52583cfdd8d59",
+    "workflow_commit": "63a507f006842ecce9b7c977fa66cfd037a1d273"
+  },
+  "evidence_file_sha256": {
+    "SHA256SUMS": "ef576438cd50cb3429c23f0236655dd5eafdf4ce77391795dc707f4aca4c4b5b",
+    "color-cover-complete-repair/assembled.lean": "cc4ff83650373c2c17987de4ed491059a930d48a433a45c2deb8ec3b2c0ecfe2",
+    "color-cover-complete-repair/audit.lean": "1e7e70714f6e2ca327a174b1c8770e1378f09efaa466378286514294305e6eea",
+    "color-cover-complete-repair/axioms.json": "ac616484a9a66cc3d4f41e881e78464140603a5b0f32fb2c4f6419cddbffc703",
+    "color-cover-complete-repair/compile.log": "a5bb46d522f9534ab03456cbe95a5ae6dfd1ed8751b26a31c5f6f8b24975f8f3",
+    "color-cover-complete-repair/guard.lean": "7f16489ddac24065ace2e48fc72c24ad5e9beac12c5e0827c2abc3f68570431d",
+    "color-cover-complete-repair/invocation.json": "29cbefec03d3d2238bfd33ce30e1d36c1d9848e40a5289aec806d78b94db84bc",
+    "color-cover-complete-repair/source.lean": "74a166f1991fd8e63118eb509d87804b10366f54f42706d3388a619f77f7b780",
+    "elan-init.sh": "a620ff1641616222c8d37c54845492004bb84d6877cdbc944dd65c1aa685bf53",
+    "environment-after.json": "e396bfa1e16ad59b62f32b26ba94e27ae5f9f41e75628c85f9126d86e55e8568",
+    "environment.json": "e396bfa1e16ad59b62f32b26ba94e27ae5f9f41e75628c85f9126d86e55e8568",
+    "import-build.log": "0107537495e862670c5c48c4a80fb5fef2241f1a0b22029bd1763df610900fbc",
+    "provenance.json": "59ea9ccab32c4bd0aefa96d426f347121d02482c8b180b0116749272468a3a5a",
+    "request.json": "4e4740e80ffc2987e1ab3dc2b2e0be3c7c930a5435bd1b45f033a27b2063b5db",
+    "result.json": "7a461606cfa60c8b8935cc7b10dd524de7a87e4ec9dc8ca357010eab547108b9",
+    "setup.log": "4d1d9faf1530eba33f6b59c88f105d3eee1b2b40818a3afe360f053f0a73d420",
+    "validation.json": "b81b9a120dac674559b6439e5d8c4e8290d9cf22a1840ceb58272eed0d75f0f9"
+  },
+  "kernel_checked": true,
+  "official_checked": false,
+  "catalog_acceptance": false,
+  "novelty_claimed": false,
+  "new_mathematical_result_claimed": false,
+  "R2_H2_solved": false,
+  "scope": "Helper-only kernel checking. The literal minimum-cover recurrence, optimal vertex-decomposition cover size, pointwise weighted cover-budget equivalence and surjective-comap cover invariance are accepted helper statements. The eventual R2.H2 budget is not asserted by this review."
+}
