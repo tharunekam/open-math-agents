@@ -1,0 +1,526 @@
+{
+  "schema_version": 1,
+  "repository": "tharunekam/open-math-agents",
+  "reviewer": "root",
+  "status": "independent_ordinary_review_passed",
+  "lean_check": false,
+  "official_checked": false,
+  "catalog_obligation_closed": false,
+  "parent_problem_solved": false,
+  "inputs": [
+    {
+      "path": "W08SmallTwinIntersection-notes.md",
+      "sha256": "c82737fe8fb41b5819871221a294b15707ceef1040e730fa03f9ea9ff21699fb"
+    },
+    {
+      "path": "W08SmallTwinIntersection-audit.py",
+      "sha256": "dee1c3a1d168611ef12959c2aa9695ff028a90f055151af142b134ed721bf2a1"
+    }
+  ],
+  "mathematical_review": [
+    "Reviewed the antipodal-pair to actualTwoTwo injection and the inequality choose(1+2k+l,2)<=x.",
+    "Checked common-component edge and degree counts, the optional orthocentric cd edge, and the middle-point antipode exclusion.",
+    "Independently checked the five-cycle center formula and the complementary-cycle norm equations.",
+    "Read and replayed all exact rational linear-combination certificates; the sole complementary cycle is retained as unresolved."
+  ],
+  "execution": {
+    "exit_code": 0,
+    "exact_output": {
+      "five_cycle_pairings": {
+        "coordinate_labels": [
+          "a",
+          "b",
+          "p0",
+          "p1",
+          "p2",
+          "p3",
+          "p4"
+        ],
+        "cycles": 12,
+        "records": [
+          {
+            "forced_relation": "p0=p1",
+            "relation_coefficients": [
+              "0",
+              "0",
+              "1",
+              "-1",
+              "0",
+              "0",
+              "0"
+            ],
+            "second_cycle": [
+              0,
+              1,
+              2,
+              3,
+              4
+            ],
+            "shared_edge_linear_combination": [
+              "0",
+              "-1",
+              "1",
+              "1",
+              "-1"
+            ],
+            "shared_edges": [
+              [
+                0,
+                1
+              ],
+              [
+                0,
+                4
+              ],
+              [
+                1,
+                2
+              ],
+              [
+                2,
+                3
+              ],
+              [
+                3,
+                4
+              ]
+            ],
+            "status": "excluded_by_distinctness_or_GP"
+          },
+          {
+            "forced_relation": "p0=p1",
+            "relation_coefficients": [
+              "0",
+              "0",
+              "1",
+              "-1",
+              "0",
+              "0",
+              "0"
+            ],
+            "second_cycle": [
+              0,
+              1,
+              2,
+              4,
+              3
+            ],
+            "shared_edge_linear_combination": [
+              "1",
+              "0",
+              "-1"
+            ],
+            "shared_edges": [
+              [
+                0,
+                1
+              ],
+              [
+                1,
+                2
+              ],
+              [
+                3,
+                4
+              ]
+            ],
+            "status": "excluded_by_distinctness_or_GP"
+          },
+          {
+            "forced_relation": "p0=p1",
+            "relation_coefficients": [
+              "0",
+              "0",
+              "1",
+              "-1",
+              "0",
+              "0",
+              "0"
+            ],
+            "second_cycle": [
+              0,
+              1,
+              3,
+              2,
+              4
+            ],
+            "shared_edge_linear_combination": [
+              "-1",
+              "0",
+              "1"
+            ],
+            "shared_edges": [
+              [
+                0,
+                1
+              ],
+              [
+                0,
+                4
+              ],
+              [
+                2,
+                3
+              ]
+            ],
+            "status": "excluded_by_distinctness_or_GP"
+          },
+          {
+            "forced_relation": "a+b=2*p2",
+            "relation_coefficients": [
+              "1",
+              "1",
+              "0",
+              "0",
+              "-2",
+              "0",
+              "0"
+            ],
+            "second_cycle": [
+              0,
+              1,
+              3,
+              4,
+              2
+            ],
+            "shared_edge_linear_combination": [
+              "2",
+              "0"
+            ],
+            "shared_edges": [
+              [
+                0,
+                1
+              ],
+              [
+                3,
+                4
+              ]
+            ],
+            "status": "excluded_by_distinctness_or_GP"
+          },
+          {
+            "forced_relation": "a+b=2*p4",
+            "relation_coefficients": [
+              "1",
+              "1",
+              "0",
+              "0",
+              "0",
+              "0",
+              "-2"
+            ],
+            "second_cycle": [
+              0,
+              1,
+              4,
+              2,
+              3
+            ],
+            "shared_edge_linear_combination": [
+              "2",
+              "0"
+            ],
+            "shared_edges": [
+              [
+                0,
+                1
+              ],
+              [
+                2,
+                3
+              ]
+            ],
+            "status": "excluded_by_distinctness_or_GP"
+          },
+          {
+            "forced_relation": "p2=p3",
+            "relation_coefficients": [
+              "0",
+              "0",
+              "0",
+              "0",
+              "1",
+              "-1",
+              "0"
+            ],
+            "second_cycle": [
+              0,
+              1,
+              4,
+              3,
+              2
+            ],
+            "shared_edge_linear_combination": [
+              "-1",
+              "1",
+              "0"
+            ],
+            "shared_edges": [
+              [
+                0,
+                1
+              ],
+              [
+                2,
+                3
+              ],
+              [
+                3,
+                4
+              ]
+            ],
+            "status": "excluded_by_distinctness_or_GP"
+          },
+          {
+            "forced_relation": "p0=p3",
+            "relation_coefficients": [
+              "0",
+              "0",
+              "1",
+              "0",
+              "0",
+              "-1",
+              "0"
+            ],
+            "second_cycle": [
+              0,
+              2,
+              1,
+              3,
+              4
+            ],
+            "shared_edge_linear_combination": [
+              "1",
+              "0",
+              "-1"
+            ],
+            "shared_edges": [
+              [
+                0,
+                4
+              ],
+              [
+                1,
+                2
+              ],
+              [
+                3,
+                4
+              ]
+            ],
+            "status": "excluded_by_distinctness_or_GP"
+          },
+          {
+            "forced_relation": "a+b=2*p0",
+            "relation_coefficients": [
+              "1",
+              "1",
+              "-2",
+              "0",
+              "0",
+              "0",
+              "0"
+            ],
+            "second_cycle": [
+              0,
+              2,
+              1,
+              4,
+              3
+            ],
+            "shared_edge_linear_combination": [
+              "2",
+              "0"
+            ],
+            "shared_edges": [
+              [
+                1,
+                2
+              ],
+              [
+                3,
+                4
+              ]
+            ],
+            "status": "excluded_by_distinctness_or_GP"
+          },
+          {
+            "forced_relation": "a+b=2*p1",
+            "relation_coefficients": [
+              "1",
+              "1",
+              "0",
+              "-2",
+              "0",
+              "0",
+              "0"
+            ],
+            "second_cycle": [
+              0,
+              2,
+              3,
+              1,
+              4
+            ],
+            "shared_edge_linear_combination": [
+              "2",
+              "0"
+            ],
+            "shared_edges": [
+              [
+                0,
+                4
+              ],
+              [
+                2,
+                3
+              ]
+            ],
+            "status": "excluded_by_distinctness_or_GP"
+          },
+          {
+            "second_cycle": [
+              0,
+              2,
+              4,
+              1,
+              3
+            ],
+            "shared_edges": [],
+            "status": "complementary_case_not_excluded"
+          },
+          {
+            "forced_relation": "a+b=2*p3",
+            "relation_coefficients": [
+              "1",
+              "1",
+              "0",
+              "0",
+              "0",
+              "-2",
+              "0"
+            ],
+            "second_cycle": [
+              0,
+              3,
+              1,
+              2,
+              4
+            ],
+            "shared_edge_linear_combination": [
+              "2",
+              "0"
+            ],
+            "shared_edges": [
+              [
+                0,
+                4
+              ],
+              [
+                1,
+                2
+              ]
+            ],
+            "status": "excluded_by_distinctness_or_GP"
+          },
+          {
+            "forced_relation": "p1=p2",
+            "relation_coefficients": [
+              "0",
+              "0",
+              "0",
+              "1",
+              "-1",
+              "0",
+              "0"
+            ],
+            "second_cycle": [
+              0,
+              3,
+              2,
+              1,
+              4
+            ],
+            "shared_edge_linear_combination": [
+              "-1",
+              "1",
+              "0"
+            ],
+            "shared_edges": [
+              [
+                0,
+                4
+              ],
+              [
+                1,
+                2
+              ],
+              [
+                2,
+                3
+              ]
+            ],
+            "status": "excluded_by_distinctness_or_GP"
+          }
+        ],
+        "shared_edge_distribution": {
+          "0": 1,
+          "2": 5,
+          "3": 5,
+          "5": 1
+        }
+      },
+      "intersection_count": [
+        {
+          "ordinary_common_edges_max": 16,
+          "total_including_optional_cd_max": 17,
+          "x_upper_bound": 0
+        },
+        {
+          "ordinary_common_edges_max": 17,
+          "total_including_optional_cd_max": 18,
+          "x_upper_bound": 1
+        },
+        {
+          "ordinary_common_edges_max": 17,
+          "total_including_optional_cd_max": 18,
+          "x_upper_bound": 2
+        },
+        {
+          "ordinary_common_edges_max": 18,
+          "total_including_optional_cd_max": 19,
+          "x_upper_bound": 3
+        },
+        {
+          "ordinary_common_edges_max": 18,
+          "total_including_optional_cd_max": 19,
+          "x_upper_bound": 4
+        },
+        {
+          "ordinary_common_edges_max": 18,
+          "total_including_optional_cd_max": 19,
+          "x_upper_bound": 5
+        },
+        {
+          "ordinary_common_edges_max": 19,
+          "total_including_optional_cd_max": 20,
+          "x_upper_bound": 6
+        },
+        {
+          "ordinary_common_edges_max": 19,
+          "total_including_optional_cd_max": 20,
+          "x_upper_bound": 7
+        },
+        {
+          "ordinary_common_edges_max": 19,
+          "total_including_optional_cd_max": 20,
+          "x_upper_bound": 8
+        }
+      ],
+      "scope": "ordinary linear identities and finite counting; no geometry realization or Lean claim",
+      "status": "PASS_EXACT_FINITE_AUDIT"
+    }
+  },
+  "scope": "The explicit x<=8 hypothesis is satisfied by the stronger current x<=7 bound. The five-cycle block is not a classification of all GP9 or GP37 configurations."
+}

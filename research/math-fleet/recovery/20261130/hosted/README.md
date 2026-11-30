@@ -543,3 +543,36 @@ request, checker, workflow, or official catalogue status. The remaining GP37
 core and parent problem are still unresolved. The checked chain and these
 continuations are reviewable in draft PR #120 on an isolated branch containing
 only the W08 recovery directory and its dedicated helper workflow.
+
+### Further palette and local-geometry results
+
+`../W08PaletteFifty-notes.md` sharpens the full-radius palette to at most 49.
+Fifty globally full radii force the actual local inequality
+F_a >= 16(h_a - 1), hence F >= 384 at K=61, contradicting G <= 266.
+The proof handles every number of partial dense classes. A separate exact
+partition optimization, independently replayed by root, checks 77 local states
+and gives minima 384, 442, 500, 558, 616 for zero through four partial classes.
+Its complete certificate is `palette-fifty-certificate.json`, and the review
+record is `../W08PaletteFifty-review.json`.
+
+`../W08ZeroSlackPalette-notes.md` then excludes the particular F=0, L=49 branch.
+It proves the needed support restriction and forces one radius to be full at
+all thirteen points of an actual support set. The proof uses Pinchasi's
+published theorem on pairwise intersecting unit circles, whose precise
+statement was checked against the publisher and author-institution records.
+This is an explicit external ordinary input, not a new Lean acceptance.
+The note and `../W08ZeroSlackPalette-review.json` retain the unresolved F>0 and
+L<=48 boundaries.
+
+The separate `../W08SmallTwinIntersection-notes.md` uses the small two-pairs
+budget to permit at most one common four-cycle and at most five common
+degree-two vertices. Its exact rational audit excludes eleven of twelve
+pairings of five-cycles on a common five-point block. The complementary pairing
+and general long-cycle configurations remain open.
+
+`../W08OffConicLocalEight-notes.md` gives another exact scoped counterexample:
+the two shared-chord completions can lie off the common-six conic while all
+eight points have no rainbow five. Both apex links have only six edges on
+those eight points, so this does not supply completed twin-fullness. Its
+degree-six algebraic audit and independent review identify precisely why
+propagation cannot follow from the eight-point restriction alone.

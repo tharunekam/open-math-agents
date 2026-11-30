@@ -1,0 +1,158 @@
+{
+  "schema_version": 1,
+  "repository": "tharunekam/open-math-agents",
+  "reviewer": "root",
+  "status": "independent_ordinary_review_passed",
+  "lean_check": false,
+  "official_checked": false,
+  "catalog_obligation_closed": false,
+  "parent_problem_solved": false,
+  "inputs": [
+    {
+      "path": "W08OffConicLocalEight-notes.md",
+      "sha256": "bc1a492acb67e8e047e951b63f2c7aff526382cf4fee409bc242262fb98acb9e"
+    },
+    {
+      "path": "hosted/audit_off_conic_local_eight.py",
+      "sha256": "2e93c7e3842f7fc14ce35d45b711ec06b3ae77260cbcbc89e78c79bf91632be4"
+    }
+  ],
+  "mathematical_review": [
+    "Read the complete construction and exact SymPy implementation before replay.",
+    "Independently checked the antipodal-chord radius formula, circle equation, and the three-case24+24+8 no-rainbow argument.",
+    "Reviewed the irreducibility and exact-real-embedding boundary of all nonvanishing checks.",
+    "Verified that each apex has only six radius65 edges, with c,d of degree one. The packet explicitly does not assert full links on its eight points or a completed GP37 configuration.",
+    "Reviewed the at-least-four-additional-points consequence using removal of the commonC4 and the earlier GP5-7 exclusions."
+  ],
+  "execution": {
+    "exit_code": 0,
+    "exact_output": {
+      "status": "exact_ordinary_local_algebra_passed",
+      "lean_check": false,
+      "sympy_version": "1.14.0",
+      "irreducible_polynomial_coefficients": [
+        614953,
+        -87036768,
+        2942017848,
+        15938077428,
+        -342808260912,
+        3352240073520,
+        17546330279556
+      ],
+      "chosen_real_root_interval": [
+        -13,
+        -12
+      ],
+      "number_field_degree": 6,
+      "circle_and_target_radius_equations": "exactly_zero",
+      "completion_pair_off_canonical_conic": true,
+      "nonzero_triangle_determinants": 56,
+      "nonzero_circle_determinants": 70,
+      "four_face_radius_multiplicity_partitions": {
+        "2,2": 6,
+        "1,1,2": 12,
+        "1,1,1,1": 52
+      },
+      "five_subsets_checked": 56,
+      "rainbow_five_count": 0,
+      "distinct_squared_radius_count_histogram": {
+        "5": 6,
+        "7": 2,
+        "8": 24,
+        "9": 24
+      },
+      "apex_links": {
+        "a": {
+          "edges": [
+            [
+              "b",
+              "c"
+            ],
+            [
+              "b",
+              "d"
+            ],
+            [
+              "u",
+              "v"
+            ],
+            [
+              "u",
+              "minus_v"
+            ],
+            [
+              "minus_u",
+              "v"
+            ],
+            [
+              "minus_u",
+              "minus_v"
+            ]
+          ],
+          "degrees": {
+            "b": 2,
+            "u": 2,
+            "minus_u": 2,
+            "v": 2,
+            "minus_v": 2,
+            "c": 1,
+            "d": 1
+          },
+          "full_on_eight": false
+        },
+        "b": {
+          "edges": [
+            [
+              "a",
+              "c"
+            ],
+            [
+              "a",
+              "d"
+            ],
+            [
+              "u",
+              "v"
+            ],
+            [
+              "u",
+              "minus_v"
+            ],
+            [
+              "minus_u",
+              "v"
+            ],
+            [
+              "minus_u",
+              "minus_v"
+            ]
+          ],
+          "degrees": {
+            "a": 2,
+            "u": 2,
+            "minus_u": 2,
+            "v": 2,
+            "minus_v": 2,
+            "c": 1,
+            "d": 1
+          },
+          "full_on_eight": false
+        }
+      },
+      "radius65_triangles_avoiding_both_apices": [
+        [
+          "u",
+          "c",
+          "d"
+        ],
+        [
+          "minus_u",
+          "c",
+          "d"
+        ]
+      ],
+      "scope": "The apex links have six edges and are NOT full on eight points. No completed global twin-full counterexample is asserted."
+    }
+  },
+  "scope": "An exact counterexample to propagation from the local eight-point data alone. It leaves propagation using completed global twin-fullness open."
+}

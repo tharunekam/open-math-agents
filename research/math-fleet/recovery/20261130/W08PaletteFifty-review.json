@@ -1,0 +1,181 @@
+{
+  "schema_version": 1,
+  "repository": "tharunekam/open-math-agents",
+  "reviewer": "root",
+  "status": "independent_ordinary_review_passed",
+  "lean_check": false,
+  "official_checked": false,
+  "catalog_obligation_closed": false,
+  "parent_problem_solved": false,
+  "inputs": [
+    {
+      "path": "W08PaletteFifty-notes.md",
+      "sha256": "85349bbe461c63b9bbf927b7cee3dda33403a1dc24f846e1b110d759fb6ae9de"
+    },
+    {
+      "path": "hosted/audit_palette_fifty.py",
+      "sha256": "3177730d4a39e56654aa3d4bf577ac824a06548c68d47a4b44ec7c73f0b79149"
+    },
+    {
+      "path": "hosted/palette-fifty-certificate.json",
+      "sha256": "1bf7c6f553508f0bfc532dd0d1445017d0badc18240378f6b1089adef95068b2"
+    }
+  ],
+  "mathematical_review": [
+    "Independently supplied and checked the local F_a>=16(h-1) proof from the exact dense loss and fifty palette classes.",
+    "Checked that allowing every dense class to count toward the palette is a relaxation in the required direction, even for nonpalette partial classes.",
+    "Reviewed the exceptional h2 case, the1365-multiset enumeration, and the correct exclusion of size1 classes from the required48.",
+    "Reviewed all DP domains, residue minimization, backpointers and exact attaining partitions.",
+    "The concise lower bound384 does not require the DP's J<=4 restriction; both calculations agree."
+  ],
+  "execution": {
+    "exit_code": 0,
+    "stdout_matches_saved_certificate_bytes": true,
+    "status": "exact_integer_dynamic_program_passed",
+    "short_proof_certificate": {
+      "global_bound_without_partial_count_assumption": "F >=16*(61-37)=384",
+      "general_local_palette_bound": "F_a >=48*h_a-96",
+      "partial_dense_minimum_loss": 59,
+      "non12_multisets_examined": 1365,
+      "mass558_and_loss_below52_survivors": [
+        {
+          "non12_parts": [
+            6
+          ],
+          "thin_loss": 36,
+          "padding12_count": 46,
+          "classes_of_size_at_least_two": 47
+        },
+        {
+          "non12_parts": [
+            1,
+            5
+          ],
+          "thin_loss": 46,
+          "padding12_count": 46,
+          "classes_of_size_at_least_two": 47
+        },
+        {
+          "non12_parts": [
+            7,
+            11
+          ],
+          "thin_loss": 46,
+          "padding12_count": 45,
+          "classes_of_size_at_least_two": 47
+        }
+      ],
+      "required_size_at_least_two_classes_when_h2_both_full": 48,
+      "conclusion": "F_a >=16*(h_a-1) for every apex, including h_a=0."
+    },
+    "local_feasible_states": 77,
+    "aggregate_minima": [
+      {
+        "total_partial_classes": 0,
+        "total_full_classes": 61,
+        "minimum_F_in_relaxation": 384,
+        "minimizing_apex_state_counts": [
+          {
+            "k_full": 1,
+            "j_partial": 0,
+            "apices": 13
+          },
+          {
+            "k_full": 2,
+            "j_partial": 0,
+            "apices": 24
+          }
+        ]
+      },
+      {
+        "total_partial_classes": 1,
+        "total_full_classes": 60,
+        "minimum_F_in_relaxation": 442,
+        "minimizing_apex_state_counts": [
+          {
+            "k_full": 0,
+            "j_partial": 1,
+            "apices": 1
+          },
+          {
+            "k_full": 1,
+            "j_partial": 0,
+            "apices": 12
+          },
+          {
+            "k_full": 2,
+            "j_partial": 0,
+            "apices": 24
+          }
+        ]
+      },
+      {
+        "total_partial_classes": 2,
+        "total_full_classes": 59,
+        "minimum_F_in_relaxation": 500,
+        "minimizing_apex_state_counts": [
+          {
+            "k_full": 0,
+            "j_partial": 1,
+            "apices": 2
+          },
+          {
+            "k_full": 1,
+            "j_partial": 0,
+            "apices": 11
+          },
+          {
+            "k_full": 2,
+            "j_partial": 0,
+            "apices": 24
+          }
+        ]
+      },
+      {
+        "total_partial_classes": 3,
+        "total_full_classes": 58,
+        "minimum_F_in_relaxation": 558,
+        "minimizing_apex_state_counts": [
+          {
+            "k_full": 0,
+            "j_partial": 1,
+            "apices": 3
+          },
+          {
+            "k_full": 1,
+            "j_partial": 0,
+            "apices": 10
+          },
+          {
+            "k_full": 2,
+            "j_partial": 0,
+            "apices": 24
+          }
+        ]
+      },
+      {
+        "total_partial_classes": 4,
+        "total_full_classes": 57,
+        "minimum_F_in_relaxation": 616,
+        "minimizing_apex_state_counts": [
+          {
+            "k_full": 0,
+            "j_partial": 1,
+            "apices": 4
+          },
+          {
+            "k_full": 1,
+            "j_partial": 0,
+            "apices": 9
+          },
+          {
+            "k_full": 2,
+            "j_partial": 0,
+            "apices": 24
+          }
+        ]
+      }
+    ]
+  },
+  "scope": "Ordinary actual-palette deduction L<=49 at K61,G<=266. The attaining DP partitions are not geometric realizations."
+}
