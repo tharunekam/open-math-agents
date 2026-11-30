@@ -1,0 +1,192 @@
+{
+  "checks": [
+    {
+      "exit_code": 0,
+      "log": "logs/ParityPairing.log",
+      "module": "ParityPairing"
+    },
+    {
+      "exit_code": 0,
+      "log": "logs/PartitionAlgebra.log",
+      "module": "PartitionAlgebra"
+    },
+    {
+      "exit_code": 0,
+      "log": "logs/WeightedNormalization.log",
+      "module": "WeightedNormalization"
+    },
+    {
+      "exit_code": 0,
+      "log": "logs/CyclotomicBridge.log",
+      "module": "CyclotomicBridge"
+    },
+    {
+      "exit_code": 0,
+      "log": "logs/DeclarationGuards.log",
+      "module": "DeclarationGuards"
+    },
+    {
+      "exit_code": 0,
+      "log": "logs/FiniteInvolution.log",
+      "module": "FiniteInvolution"
+    },
+    {
+      "exit_code": 0,
+      "log": "logs/OddWeightSlice.log",
+      "module": "OddWeightSlice"
+    },
+    {
+      "exit_code": 0,
+      "log": "logs/OddPrimeSupply.log",
+      "module": "OddPrimeSupply"
+    },
+    {
+      "exit_code": 0,
+      "log": "logs/ExtensionGuards.log",
+      "module": "ExtensionGuards"
+    },
+    {
+      "exit_code": 0,
+      "log": "logs/PrimeAvoidance.log",
+      "module": "PrimeAvoidance"
+    },
+    {
+      "exit_code": 0,
+      "log": "logs/PrimorialArithmetic.log",
+      "module": "PrimorialArithmetic"
+    },
+    {
+      "exit_code": 0,
+      "log": "logs/TruncatedCyclotomicPair.log",
+      "module": "TruncatedCyclotomicPair"
+    },
+    {
+      "exit_code": 0,
+      "log": "logs/DivisorPairing.log",
+      "module": "DivisorPairing"
+    },
+    {
+      "exit_code": 0,
+      "log": "logs/CyclotomicNumerator.log",
+      "module": "CyclotomicNumerator"
+    },
+    {
+      "exit_code": 0,
+      "log": "logs/SmallIndexTwo.log",
+      "module": "SmallIndexTwo"
+    },
+    {
+      "exit_code": 0,
+      "log": "logs/EvenIntegrality.log",
+      "module": "EvenIntegrality"
+    },
+    {
+      "exit_code": 0,
+      "log": "logs/EvenGuards.log",
+      "module": "EvenGuards"
+    },
+    {
+      "exit_code": 0,
+      "log": "logs/FinitePartitionExpansion.log",
+      "module": "FinitePartitionExpansion"
+    },
+    {
+      "exit_code": 0,
+      "log": "logs/PrimeSupportToggle.log",
+      "module": "PrimeSupportToggle"
+    },
+    {
+      "exit_code": 0,
+      "log": "logs/EulerPartitionParity.log",
+      "module": "EulerPartitionParity"
+    },
+    {
+      "exit_code": 0,
+      "log": "logs/SmallIndexThree.log",
+      "module": "SmallIndexThree"
+    },
+    {
+      "exit_code": 0,
+      "log": "logs/PartitionGuards.log",
+      "module": "PartitionGuards"
+    },
+    {
+      "exit_code": 0,
+      "log": "logs/SeriesPrefix.log",
+      "module": "SeriesPrefix"
+    },
+    {
+      "exit_code": 0,
+      "log": "logs/NormalizedCyclotomicUnits.log",
+      "module": "NormalizedCyclotomicUnits"
+    },
+    {
+      "exit_code": 1,
+      "log": "logs/SeriesEulerFactor.log",
+      "module": "SeriesEulerFactor"
+    }
+  ],
+  "claim_limits": [
+    "No complete all-index native integrality result is inferred.",
+    "The verified 154-target milestone remains the formal baseline.",
+    "The following notation repair must still pass actual native compilation and axiom audit."
+  ],
+  "evidence": {
+    "diagnostic_log_sha256": "ddadc678e18c1f3371fb21c6d0b9a25d0f4a4a6a3e2c4117e495ad7bc147e588",
+    "manifest_git_blob_sha1": "b217ecfb4817487ad9ec8ebd4fe2f4eee77cab27",
+    "manifest_sha256": "73b6bb7321c58a7ec159b0e3e076d4b513a070bded928f4608ad534b584e0179",
+    "raw_job_log_sha256": "6048b67069f91c4bc7d730bedc54188adb5bc145ed2bb7d9e0056e60c9923d85",
+    "source": "Independently fetched exact GitHub run, job log and manifest; parsed marked report and source diagnostics and compared with parent saved evidence."
+  },
+  "observations": [
+    "All 22 previous partition-stage sources plus SeriesPrefix and repaired NormalizedCyclotomicUnits compile with exit zero.",
+    "SeriesEulerFactor fails when \u2124[X] is parsed as indexing because the polynomial notation namespace is not open in this module. Three primary source locations are followed by unknown-identifier errors for declarations that failed to elaborate.",
+    "The completed normalized-cyclotomic module now supplies its intended polynomial-product coercion lemma, including the explicitly disclosed helper-type correction.",
+    "Style and unused-simp warnings are retained; no linter suppression or new axiom is introduced.",
+    "No full 198-target axiom audit was reached."
+  ],
+  "remote_mutations_by_this_review": false,
+  "repository_scope": "tharunekam/open-math-agents",
+  "review_type": "independent_actual_native_failure_review",
+  "reviewed_at": "2026-11-30T05:46:58.179738+00:00",
+  "run": {
+    "conclusion": "failure",
+    "head": "f38b0607bfc5c0a95542b3a2054762cd7514f667",
+    "id": 46361403146,
+    "job_id": 141657147383,
+    "url": "https://github.com/tharunekam/open-math-agents/actions/runs/46361403146"
+  },
+  "runtime": {
+    "cache_scope": "Existing prebuilt imports reused; no cache rebuild or origin attestation performed.",
+    "dependencies": {
+      "Cli": "6130a47896ce867c6a4a55373441e59e565bad0f",
+      "LeanSearchClient": "5f4d51b81cbd3f6b32b156bfad9056621a040404",
+      "Qq": "92c15be17b7caf78c2ad767ec40f89052d908d81",
+      "aesop": "3448c0bcc5ce01b2d1546e483ec3620e32df3d0e",
+      "batteries": "4488d40d070b9700d4d5a6aa342f0d40c31b2a2d",
+      "importGraph": "16f02aa7642864af59f1ff0e384a015994db9118",
+      "mathlib": "0df444a360eaa60ab8c11dca51a86af692955474",
+      "plausible": "b7eb3304aeae834b12dda98993a37f6a41f6f0bb",
+      "proofwidgets": "4be2e3d5087eeb272cf5a8853b8f9dd025ef5957"
+    },
+    "dependency_policy": "Only pinned Mathlib's exact dependency graph is inspected and imported; additional project dependencies are ignored.",
+    "lean_binary_sha256": "e8baaa71855a616dc351028f3ad2200051b0671f423a1696a100e809302d5550",
+    "lean_commit": "819816b2e0a3bf405af45ae5c7af2491d8f5bee6",
+    "lean_version": "4.33.1",
+    "mathlib_root_olean_sha256": "35ab1ec9b0fad25ed6f1f267d045812c90505d81472bcaafb6b93d0e05938ff7",
+    "prebuilt_import_directories": {
+      "Cli": "absent_directory_omitted",
+      "LeanSearchClient": "available",
+      "Qq": "available",
+      "aesop": "available",
+      "batteries": "available",
+      "importGraph": "available",
+      "mathlib": "available",
+      "plausible": "available",
+      "proofwidgets": "available"
+    },
+    "project_manifest_sha256": "f988a437d24d38fdf162bb91a474b0a39bff89696ca035f2ecbfca4ee7d0767b"
+  },
+  "schema_version": 1,
+  "verdict": "actual_compile_failure_no_full_198_claim"
+}

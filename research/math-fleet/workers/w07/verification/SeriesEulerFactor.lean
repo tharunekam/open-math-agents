@@ -48,10 +48,10 @@ theorem finiteEulerFactor_zero_exponent (n j : ℕ) :
     _ = 1 := by simp [factorCoeff_at_zero]
 
 theorem finiteEulerFactor_one_exponent (n j : ℕ) (hn : 0 < n) :
-    finiteEulerFactor n j 1 = 1 - (Polynomial.X : ℤ[X]) ^ j := by
+    finiteEulerFactor n j 1 = 1 - (Polynomial.X : Polynomial ℤ) ^ j := by
   have hterm : ∀ k : ℕ, Polynomial.monomial (j * k) (factorCoeff 1 k) =
-      (if k = 0 then (1 : ℤ[X]) else 0) -
-        (if k = 1 then (Polynomial.X : ℤ[X]) ^ j else 0) := by
+      (if k = 0 then (1 : Polynomial ℤ) else 0) -
+        (if k = 1 then (Polynomial.X : Polynomial ℤ) ^ j else 0) := by
     intro k
     by_cases hk0 : k = 0
     · subst k
@@ -68,19 +68,19 @@ theorem finiteEulerFactor_one_exponent (n j : ℕ) (hn : 0 < n) :
 
 theorem finiteEulerFactor_neg_one_exponent (n j : ℕ) :
     finiteEulerFactor n j (-1) =
-      ∑ k ∈ Finset.range (n + 1), ((Polynomial.X : ℤ[X]) ^ j) ^ k := by
+      ∑ k ∈ Finset.range (n + 1), ((Polynomial.X : Polynomial ℤ) ^ j) ^ k := by
   simp only [finiteEulerFactor_eq_sum_range, factorCoeff_neg_one,
     Polynomial.monomial_one_right_eq_X_pow, pow_mul]
 
 /-- The geometric remainder lies strictly above the requested degree. -/
 theorem finiteEulerFactor_geometric_prefix (n : ℕ) {j : ℕ} (hj : 0 < j) :
     Truncated.CoeffEqThrough n
-      ((1 - (Polynomial.X : ℤ[X]) ^ j) * finiteEulerFactor n j (-1)) 1 := by
+      ((1 - (Polynomial.X : Polynomial ℤ) ^ j) * finiteEulerFactor n j (-1)) 1 := by
   have hproduct :
-      (1 - (Polynomial.X : ℤ[X]) ^ j) * finiteEulerFactor n j (-1) =
-        1 - (Polynomial.X : ℤ[X]) ^ (j * (n + 1)) := by
+      (1 - (Polynomial.X : Polynomial ℤ) ^ j) * finiteEulerFactor n j (-1) =
+        1 - (Polynomial.X : Polynomial ℤ) ^ (j * (n + 1)) := by
     rw [finiteEulerFactor_neg_one_exponent, pow_mul]
-    exact mul_neg_geom_sum ((Polynomial.X : ℤ[X]) ^ j) (n + 1)
+    exact mul_neg_geom_sum ((Polynomial.X : Polynomial ℤ) ^ j) (n + 1)
   rw [hproduct]
   intro k hk
   have hbound : n + 1 ≤ j * (n + 1) := by

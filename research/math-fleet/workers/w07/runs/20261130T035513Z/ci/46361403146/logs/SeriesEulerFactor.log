@@ -1,0 +1,49 @@
+SeriesEulerFactor.lean:34:27: warning: This simp argument is unused:
+  Fin.sum_univ_succ
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [finiteEulerFactor, factorCoeff_at_zero]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+SeriesEulerFactor.lean:51:50: error: failed to prove index is valid, possible solutions:
+  - Use `have`-expressions to prove the index is valid
+  - Use `a[i]!` notation instead, runtime check is performed, and 'Panic' error message is produced if index is not valid
+  - Use `a[i]?` notation instead, result is an `Option` type
+  - Use `a[i]'h` notation instead, where `h` is a proof that index is valid
+X : ?m.1
+n j : ℕ
+hn : 0 < n
+⊢ ?m.13 ℤ X
+SeriesEulerFactor.lean:71:51: error: failed to prove index is valid, possible solutions:
+  - Use `have`-expressions to prove the index is valid
+  - Use `a[i]!` notation instead, runtime check is performed, and 'Panic' error message is produced if index is not valid
+  - Use `a[i]?` notation instead, result is an `Option` type
+  - Use `a[i]'h` notation instead, where `h` is a proof that index is valid
+X : ?m.1
+n j k : ℕ
+⊢ ?m.20 ℤ X
+SeriesEulerFactor.lean:78:28: error: failed to prove index is valid, possible solutions:
+  - Use `have`-expressions to prove the index is valid
+  - Use `a[i]!` notation instead, runtime check is performed, and 'Panic' error message is produced if index is not valid
+  - Use `a[i]?` notation instead, result is an `Option` type
+  - Use `a[i]'h` notation instead, where `h` is a proof that index is valid
+X : ?m.1
+n j : ℕ
+hj : 0 < j
+⊢ ?m.13 ℤ X
+SeriesEulerFactor.lean:108:42: error(lean.unknownIdentifier): Unknown identifier `finiteEulerFactor_geometric_prefix`
+SeriesEulerFactor.lean:131:10: error(lean.unknownIdentifier): Unknown identifier `finiteEulerFactor_one_exponent`
+SeriesEulerFactor.lean:129:8: warning: This simp argument is unused:
+  PowerSeries.coeff_X_pow
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [coe_oneSubPowSeriesUnit hj, Polynomial.coe_one, PowerSeries.coeff_one, hj0, Ne.symm hj0]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+SeriesEulerFactor.lean:129:61: warning: This simp argument is unused:
+  Ne.symm hj0
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [coe_oneSubPowSeriesUnit hj, Polynomial.coe_one, PowerSeries.coeff_X_pow, PowerSeries.coeff_one, hj0]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
