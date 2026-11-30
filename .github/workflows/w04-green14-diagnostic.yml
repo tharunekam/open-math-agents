@@ -98,16 +98,16 @@ jobs:
           ROOT=$PWD
           cd "$OMA_FC"
           bash "$ROOT/research/math-fleet/workers/w04/diagnostics/monitor-lean-phase.sh" imports /usr/bin/time -v timeout 1200 lake build OMAReductions.R_Green14_W_3_15_R1_H1_R1_H2_R1_H2_R1
-      - name: Check conditional control proof with normal Lean settings
+      - name: Check conditional control with synchronous bounded-memory Lean
         run: |
           ROOT=$PWD
           cd "$OMA_FC"
-          bash "$ROOT/research/math-fleet/workers/w04/diagnostics/monitor-lean-phase.sh" control /usr/bin/time -v timeout 300 lake env lean Green15ControlDiagnostic.lean
+          bash "$ROOT/research/math-fleet/workers/w04/diagnostics/monitor-lean-phase.sh" control /usr/bin/time -v timeout 300 lake env lean -j1 -DElab.async=false -M4096 Green15ControlDiagnostic.lean
       - name: Check one finite subtree with synchronous elaboration
         run: |
           ROOT=$PWD
           cd "$OMA_FC"
-          bash "$ROOT/research/math-fleet/workers/w04/diagnostics/monitor-lean-phase.sh" probe /usr/bin/time -v timeout 300 lake env lean -j1 -DElab.async=false Green15TimedSubtree.lean
+          bash "$ROOT/research/math-fleet/workers/w04/diagnostics/monitor-lean-phase.sh" probe /usr/bin/time -v timeout 300 lake env lean -j1 -DElab.async=false -M4096 Green15TimedSubtree.lean
       - uses: actions/upload-artifact@v4
         if: always()
         with:
