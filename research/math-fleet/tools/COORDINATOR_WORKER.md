@@ -100,13 +100,15 @@ planning any action:
 // fetchedSourceBlobSHA: that source file's connector-reported Git blob SHA.
 // exactControlText/fetchedControlBlobSHA: CONTROL.json at capturedBranchHeadSHA.
 // action: acquire, heartbeat, or finish, with no target lease.
-(0, eval)(adapterSourceText);
-const c = globalThis.MathFleetWorkerCoordinator;
 const sourceSHA256 = "8092f0bc5a5ed29cf083120fa4d876b712c3f1d60ac9facb5a5d7f1b43f9f622";
 const sourceBlobSHA = "e5d4552f876ef8ea58dec4075c5d2ba22e54e0bb";
+if (fetchedSourceBlobSHA !== sourceBlobSHA) {
+  throw new Error("Fetched adapter identity does not match the reviewed pin; do not evaluate");
+}
+(0, eval)(adapterSourceText);
+const c = globalThis.MathFleetWorkerCoordinator;
 if (c.sha256(adapterSourceText) !== sourceSHA256 ||
-    c.gitBlobSHA(adapterSourceText) !== sourceBlobSHA ||
-    fetchedSourceBlobSHA !== sourceBlobSHA) {
+    c.gitBlobSHA(adapterSourceText) !== sourceBlobSHA) {
   throw new Error("Reviewed adapter bytes do not match; stop and report the mismatch");
 }
 if (c.gitBlobSHA(exactControlText) !== fetchedControlBlobSHA) {
