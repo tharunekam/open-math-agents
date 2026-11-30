@@ -1,0 +1,17 @@
+{
+  "reviewer": "verification_path, independent of theorem author",
+  "artifact": "A235334-all-prime-powers.md",
+  "author_source_sha256": "1b5f9af47a47125d682748bade2f7fd8c269e108743a9d9860468bad35fac603",
+  "author_source_bytes": 6497,
+  "result": "pass_independent_ordinary_mathematical_review",
+  "exact_scope": "For any prime p and integer e≥1, if every positive complementary divisor pair of n=(2u²−1)(2u²+1), u=pᵉ, has square sum, then 2u²−1 is prime. For p=2 the premise is impossible. No restriction on the odd prime or exponent.",
+  "checked": [
+    "For p=2 the mod-16 argument for the pair (3,n/3) is valid; odd p ensures U/t is odd and 2 is invertible modulo t².",
+    "The reciprocity and repeated-prime arguments yield that A is squarefree and every prime B|A is 1 modulo 8. When A is composite, 17 ≤ B < C for its least prime factor.",
+    "The two positive even square roots give 0 < x−y < x+y < U and B(x+y)² ≤ 16U²+8U−8. Odd p yields equality of the minimum p-valuations of x,y and x−y,x+y. Both f=0 and f≥e contradict the bounds.",
+    "With 1≤f<e and t=p^f≥3, one of x±y is hU/t for a positive even h. Therefore B < (4+2/U)t² < 4t²+1. From t²|B±1 and B ≡ t² ≡ 1 mod 8, only B=2t²−1 fits. h≥4 contradicts h²B < (16+8/U)t², so h=2.",
+    "The other factor equals t(C−B). Since B<2u−1, t²<u and t² divides U/t². Adding x±y gives x/t ≡ 1 mod t². Independently Bx²=B²+4U²−1 gives (x/t)² ≡ 4 mod t². The resulting t²|3 is impossible.",
+    "The change from the finite-exponent argument to the h≥2 bound is valid. No finite case search or prior computational certification is needed for this proof."
+  ],
+  "limitations": "This does not establish corrected H1 at mixed-prime parameters or the unrestricted parent. The original H1 has u=1 as a counterexample. No Lean or official-checker verification for the all-exponents theorem was observed."
+}

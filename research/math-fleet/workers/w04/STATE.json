@@ -1,17 +1,17 @@
 {
   "schema_version": 1,
   "worker_id": "w04",
-  "updated_at": "2026-11-30T04:09:26.864Z",
-  "status": "exact_finite_proof_segmented_ci_running",
+  "updated_at": "2026-11-30T04:20:33.934Z",
+  "status": "exact_finite_proof_phase_diagnostics_running",
   "active_run": {
     "worker": "w04",
     "run_id": "w04-manual-green15-b022b869-c1f5-48cf-bb69-ded0e607cb90",
     "worker_generation": 4,
     "target": "Green14.W_3_15.R1.H1.R1.H2.R1.H2.R1.H1",
     "target_generation": 1,
-    "heartbeat_at": "2026-11-30T04:08:07Z",
-    "head": "b61708c6dec6c49920d55be52a41fc3fef0212e9",
-    "control_blob": "ebf7c13eb85e15888ac5934be3a3c02509fc3828"
+    "heartbeat_at": "2026-11-30T04:18:03Z",
+    "head": "50693342cd8fa427766de356e7611248f169ad2d",
+    "control_blob": "1db150879804c5bbad0b7ac7214b07e48b97e936"
   },
   "active_target": "Green14.W_3_15.R1.H1.R1.H2.R1.H2.R1.H1",
   "control_branch": "research/math-fleet-control",
@@ -52,7 +52,7 @@
       "base_commit": "1802130f1dd8e2b387fb77e9475d80218d2ddf04",
       "base_branch": "proof-validation/base-1802130f1dd8-0c881b18c478",
       "head_branch": "proof-validation/green14-w-3-15-h1-0c881b18c478",
-      "state": "in_progress",
+      "state": "runner_interrupted_without_lean_verdict",
       "kernel_verdict": null,
       "head_sha": "56f9ecb03a771e05ab00605a881f604ddc0e4874"
     },
@@ -60,7 +60,7 @@
     "independent_source_review": "pass",
     "official_static_lint": "pass",
     "kernel_check": "pending",
-    "official_check": "running_in_fork",
+    "official_check": "pending_after_runner_shutdown",
     "parent_closed": false,
     "new_exact_proofs_accepted": 0,
     "new_submissions": 0,
@@ -87,7 +87,34 @@
         "git_blob": "c647435815b5361cb8e8f13eeec2dcaa2e9be904",
         "bytes": 290682
       }
-    ]
+    ],
+    "ci_interruptions": [
+      {
+        "run_id": 46348556898,
+        "exit_code": 143,
+        "lean_verdict": null
+      },
+      {
+        "run_id": 46349729667,
+        "exit_code": 143,
+        "lean_verdict": null
+      },
+      {
+        "run_id": 46350795833,
+        "exit_code": 143,
+        "lean_verdict": null
+      }
+    ],
+    "phase_diagnostic": {
+      "branch": "proof-diagnostics/green14-h1-a1c993a9",
+      "commit": "2a2411db5b03223b2755fe81570c6d4a550444d1",
+      "run_id": 46351838308,
+      "url": "https://github.com/tharunekam/open-math-agents/actions/runs/46351838308",
+      "checker_blob": "0863c4994bab16c572c45e96c10ce850144e9a47",
+      "proof_blob": "ebea32ba950d155e4f74a3e5113e8d3d939b824e",
+      "state": "in_progress",
+      "purpose": "distinguish dependency compilation, proof compilation and resource termination using the unchanged checker"
+    }
   },
   "next_action": "Observe the exact-head official CI result, repair concrete compilation or runtime failure, and re-run on the changed proof only.",
   "external_claim_held": false,
@@ -116,7 +143,9 @@
     "research/math-fleet/workers/w04/runs/20261130T033818Z-green15/attempt3/INDEPENDENT_REVIEW.json",
     "research/math-fleet/workers/w04/runs/20261130T033818Z-green15/attempt3/SECOND_REVIEW.md",
     "research/math-fleet/workers/w04/runs/20261130T033818Z-green15/attempt3/PREVIOUS-RUN.log",
-    "research/math-fleet/workers/w04/runs/20261130T033818Z-green15/attempt3/Green14.W_3_15.R1.H1.R1.H2.R1.H2.R1.H1.lean"
+    "research/math-fleet/workers/w04/runs/20261130T033818Z-green15/attempt3/Green14.W_3_15.R1.H1.R1.H2.R1.H2.R1.H1.lean",
+    "research/math-fleet/workers/w04/runs/20261130T033818Z-green15/a235334-review/all-prime-powers.md",
+    "research/math-fleet/workers/w04/runs/20261130T033818Z-green15/a235334-review/ALL_PRIME_POWERS_REVIEW.json"
   ],
   "verification_pending": {
     "schema_version": 1,
@@ -205,6 +234,21 @@
       "scope": "Exact H1 refutation at u=1; source-faithful correction to u>=2; separately proved necessary conditions and a restricted H2. Unrestricted corrected H1 and H2 remain unresolved.",
       "lean_kernel": "not_run",
       "canonical_reduction_modified": false
+    },
+    {
+      "kind": "complete_restricted_theorem",
+      "target_context": "oeis-a235334.R1.H1_corrected",
+      "default_owner": "w05",
+      "scope": "For every prime p and every exponent e>=1, P((2u^2-1)(2u^2+1)) with u=p^e implies 2u^2-1 is prime. No bound on p or e and no computation. General u with two or more distinct prime factors remains unresolved.",
+      "proof_path": "research/math-fleet/workers/w04/runs/20261130T033818Z-green15/a235334-review/all-prime-powers.md",
+      "proof_sha256": "1b5f9af47a47125d682748bade2f7fd8c269e108743a9d9860468bad35fac603",
+      "independent_review_path": "research/math-fleet/workers/w04/runs/20261130T033818Z-green15/a235334-review/ALL_PRIME_POWERS_REVIEW.json",
+      "independent_review_sha256": "d5a22f3aca6ad5ed7a86c445ca268e3fe280906e88e7caa80b8a82ae4e9d7f40",
+      "independent_mathematical_review": "pass",
+      "lean_kernel": "not_run",
+      "original_h1_endpoint": "false_at_u_1",
+      "canonical_reduction_modified": false,
+      "new_catalog_closures": 0
     }
   ],
   "last_complementary_review": {
