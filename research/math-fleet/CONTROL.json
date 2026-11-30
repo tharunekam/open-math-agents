@@ -14,14 +14,6 @@
   },
   "events": [
     {
-      "at": "2026-11-30T08:09:58Z",
-      "op": "record",
-      "revision": 432,
-      "run_id": "w07-proof-continuation-20261130T0705Z",
-      "target": "Erdos1052.erdos_1052.R2.H1.R3.H2.R2.H1.R1.H2.R3.H1",
-      "worker": "w07"
-    },
-    {
       "at": "2026-11-30T08:10:05Z",
       "op": "heartbeat",
       "revision": 433,
@@ -812,9 +804,17 @@
       "run_id": "w08-controller-graph-continuation-20261130T0851Z",
       "target": "oeis-a343411.R1.H1",
       "worker": "w08"
+    },
+    {
+      "at": "2026-11-30T10:29:07Z",
+      "op": "reconcile_publish",
+      "revision": 532,
+      "run_id": "w05-root-catalog-33b0382d-1c69-4d72-8db3-041ac0ef4e2d",
+      "target": "oeis-a116943.R1.H1",
+      "worker": "w05"
     }
   ],
-  "revision": 531,
+  "revision": 532,
   "schema_version": 1,
   "targets": {
     "Erdos1013.erdos_1013.parts.ii.R2.H1": {
@@ -2034,9 +2034,26 @@
         "head_sha": "4a137106944389d015496ca4fcbc4a68621166c5",
         "nonce": "w05-a116943-20261130T102149Z-4pfar139uzf",
         "proof_sha256": "c65e2641f992e7dfdf8b5e913aa735e8be1b081e40f934d431e2680ef1aff144",
+        "reconciliation": {
+          "branch": "math-fleet/proof/2b844a9f4ee73bde92c74c97d61e658fc54ae6055d8124e60e4b28581a6c13a2",
+          "checked_at": "2026-11-30T10:29:05Z",
+          "complete": true,
+          "source_urls": [
+            "https://api.github.com/repos/tharunekam/open-math-agents/pulls/122",
+            "https://api.github.com/repos/tharunekam/open-math-agents/git/ref/heads/math-fleet/proof/2b844a9f4ee73bde92c74c97d61e658fc54ae6055d8124e60e4b28581a6c13a2",
+            "https://api.github.com/repos/tharunekam/open-math-agents/pulls?state=all&head=tharunekam%3Amath-fleet%2Fproof%2F2b844a9f4ee73bde92c74c97d61e658fc54ae6055d8124e60e4b28581a6c13a2&per_page=100",
+            "https://api.github.com/repos/tharunekam/open-math-agents/pulls/122/files"
+          ],
+          "submission": {
+            "head_sha": "4a137106944389d015496ca4fcbc4a68621166c5",
+            "path": "proofs/oeis-a116943.R1.H1.lean",
+            "pr_url": "https://github.com/tharunekam/open-math-agents/pull/122",
+            "proof_sha256": "c65e2641f992e7dfdf8b5e913aa735e8be1b081e40f934d431e2680ef1aff144"
+          }
+        },
         "repair_pr_url": null,
         "run_id": "w05-root-catalog-33b0382d-1c69-4d72-8db3-041ac0ef4e2d",
-        "state": "authorized",
+        "state": "reconciled_existing",
         "target": "oeis-a116943.R1.H1",
         "target_generation": 1,
         "worker": "w05",
@@ -2096,10 +2113,16 @@
             "seconds": 83.141,
             "verdict": "accepted"
           },
-          "scope": "All40 exponents9 through48 have a4 or a3 above the units digit in the base5 representation of2^n. The larger-exponent H2 is separate; this is a formalization of known finite values."
+          "scope": "All40 exponents9 through48 have a4 or a3 above the units digit in the base5 representation of2^n. The larger-exponent H2 is separate; this is a formalization of known finite values.",
+          "submission": {
+            "head_sha": "4a137106944389d015496ca4fcbc4a68621166c5",
+            "path": "proofs/oeis-a116943.R1.H1.lean",
+            "pr_url": "https://github.com/tharunekam/open-math-agents/pull/122",
+            "proof_sha256": "c65e2641f992e7dfdf8b5e913aa735e8be1b081e40f934d431e2680ef1aff144"
+          }
         },
         "owner": "w05",
-        "stage": "official_checked",
+        "stage": "submitted",
         "updated_at": "2026-11-30T10:20:50Z"
       }
     },
@@ -3192,7 +3215,7 @@
       }
     }
   },
-  "updated_at": "2026-11-30T10:24:08.773732Z",
+  "updated_at": "2026-11-30T10:29:07Z",
   "upstream_repository": "tharunekam/open-math-agents",
   "workers": {
     "w01": {
