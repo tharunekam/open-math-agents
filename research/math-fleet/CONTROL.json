@@ -17,14 +17,6 @@
   },
   "events": [
     {
-      "at": "2026-12-01T13:14:12.665045Z",
-      "op": "heartbeat",
-      "revision": 677,
-      "run_id": "recovery-w01-20261201T124312-c71ceb04",
-      "target": "oeis-a203278",
-      "worker": "w01"
-    },
-    {
       "at": "2026-12-01T13:21:04.164793Z",
       "op": "record",
       "revision": 678,
@@ -815,9 +807,17 @@
       "run_id": "interactive-w05-20261201T2134Z-a114786",
       "target": "oeis-a154285.R1.H1",
       "worker": "w05"
+    },
+    {
+      "at": "2026-12-01T22:39:35Z",
+      "op": "release_target",
+      "revision": 777,
+      "run_id": "interactive-w01-20261201T2130Z-8eeb505d",
+      "target": "Erdos1135.erdos_1135.R2.H1.R1.H2.R1.H1.R1.H3",
+      "worker": "w01"
     }
   ],
-  "revision": 776,
+  "revision": 777,
   "schema_version": 1,
   "targets": {
     "Erdos1013.erdos_1013.parts.ii.R2.H1": {
@@ -1345,16 +1345,7 @@
     },
     "Erdos1135.erdos_1135.R2.H1.R1.H2.R1.H1.R1.H3": {
       "generation": 1,
-      "lease": {
-        "expires_at": "2026-12-01T23:57:54Z",
-        "heartbeat_at": "2026-12-01T22:27:54Z",
-        "run_id": "interactive-w01-20261201T2130Z-8eeb505d",
-        "started_at": "2026-12-01T21:28:05.955400Z",
-        "target": "Erdos1135.erdos_1135.R2.H1.R1.H2.R1.H1.R1.H3",
-        "target_generation": 1,
-        "worker": "w01",
-        "worker_generation": 14
-      },
+      "lease": null,
       "publish_intent": {
         "branch": "math-fleet/proof/c94d854867d9ff4b14983af77afdd354ad703ec75585d8301b3b60e8f3bc2546",
         "expires_at": "2026-12-01T22:30:07Z",
@@ -4801,7 +4792,7 @@
       }
     }
   },
-  "updated_at": "2026-12-01T22:37:04Z",
+  "updated_at": "2026-12-01T22:39:35Z",
   "upstream_repository": "tharunekam/open-math-agents",
   "workers": {
     "w01": {
@@ -4811,7 +4802,7 @@
         "heartbeat_at": "2026-12-01T22:27:54Z",
         "run_id": "interactive-w01-20261201T2130Z-8eeb505d",
         "started_at": "2026-12-01T21:28:05.955400Z",
-        "target": "Erdos1135.erdos_1135.R2.H1.R1.H2.R1.H1.R1.H3",
+        "target": null,
         "worker_generation": 14
       }
     },
