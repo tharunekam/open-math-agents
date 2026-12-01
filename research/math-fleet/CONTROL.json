@@ -16,14 +16,6 @@
   },
   "events": [
     {
-      "at": "2026-11-30T12:27:43.110758Z",
-      "op": "record",
-      "revision": 600,
-      "run_id": "w08-controller-graph-continuation-20261130T0851Z",
-      "target": "oeis-a401368.R1.H1",
-      "worker": "w08"
-    },
-    {
       "at": "2026-11-30T12:28:00.166392Z",
       "op": "release_target",
       "revision": 601,
@@ -814,9 +806,17 @@
       "run_id": "recovery-w01-20261201T124312-c71ceb04",
       "target": "mo-107955",
       "worker": "w01"
+    },
+    {
+      "at": "2026-12-01T15:02:25.722592Z",
+      "op": "record",
+      "revision": 700,
+      "run_id": "recovery-w01-20261201T124312-c71ceb04",
+      "target": "mo-107955",
+      "worker": "w01"
     }
   ],
-  "revision": 699,
+  "revision": 700,
   "schema_version": 1,
   "targets": {
     "Erdos1013.erdos_1013.parts.ii.R2.H1": {
@@ -1890,7 +1890,7 @@
         "proof_sha256": "9cc7c3e2bb9bd1242e409fd1fa1dba42e60cf3424350259729c48716a6c9c249",
         "repair_pr_url": null,
         "run_id": "recovery-w01-20261201T124312-c71ceb04",
-        "state": "authorized",
+        "state": "reconciled_existing",
         "target": "mo-107955",
         "target_generation": 1,
         "worker": "w01",
@@ -1939,11 +1939,17 @@
           },
           "public_packet_manifest": "https://github.com/tharunekam/open-math-agents/blob/376c63c74f62be19390ce999572b1f890a7232b0/research/math-fleet/workers/w01/runs/20261201-mo107955-current-head/current-head/manifest.json",
           "research_commit": "376c63c74f62be19390ce999572b1f890a7232b0",
-          "scope": "Complete registered universal ordering-and-neighbor-selection bound. Classical random-ordering method is credited. No optimality, research priority, full public-question resolution or leaderboard credit claim."
+          "scope": "Complete registered universal ordering-and-neighbor-selection bound. Classical random-ordering method is credited. No optimality, research priority, full public-question resolution or leaderboard credit claim.",
+          "submission": {
+            "head_sha": "ac477a8f805255b18778d29d819e2017c2189a76",
+            "path": "proofs/mo-107955.lean",
+            "pr_url": "https://github.com/tharunekam/open-math-agents/pull/134",
+            "proof_sha256": "9cc7c3e2bb9bd1242e409fd1fa1dba42e60cf3424350259729c48716a6c9c249"
+          }
         },
         "owner": "w01",
-        "stage": "official_checked",
-        "updated_at": "2026-12-01T14:39:46.625571Z"
+        "stage": "submitted",
+        "updated_at": "2026-12-01T15:02:25.722592Z"
       }
     },
     "oeis-a060035.R1.H1": {
@@ -4356,7 +4362,7 @@
       }
     }
   },
-  "updated_at": "2026-12-01T15:00:43.051702Z",
+  "updated_at": "2026-12-01T15:02:25.722592Z",
   "upstream_repository": "tharunekam/open-math-agents",
   "workers": {
     "w01": {
