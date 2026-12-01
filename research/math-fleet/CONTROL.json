@@ -17,14 +17,6 @@
   },
   "events": [
     {
-      "at": "2026-11-30T14:47:06Z",
-      "op": "take",
-      "revision": 666,
-      "run_id": "w01-disposition-20261130T1311Z",
-      "target": "oeis-a290342.R1.H1",
-      "worker": "w01"
-    },
-    {
       "at": "2026-11-30T14:49:04.822000Z",
       "op": "acquire",
       "revision": 667,
@@ -815,9 +807,17 @@
       "run_id": "interactive-w05-20261201T2134Z-a114786",
       "target": "oeis-a114786.R1.H1",
       "worker": "w05"
+    },
+    {
+      "at": "2026-12-01T22:26:30Z",
+      "op": "record",
+      "revision": 766,
+      "run_id": "interactive-w04-20261201T2134Z-green14",
+      "target": "Green14.W_3_15.R1.H1.R1.H3.R1.H3.R1.H4",
+      "worker": "w04"
     }
   ],
-  "revision": 765,
+  "revision": 766,
   "schema_version": 1,
   "targets": {
     "Erdos1013.erdos_1013.parts.ii.R2.H1": {
@@ -1862,44 +1862,35 @@
       "record": {
         "evidence": {
           "artifact": {
-            "git_blob": "9948ee0ea4a92f440098978134fdf408cf204307",
-            "head_sha": "32e466fcaacf61991a26afa516619c4219fdf17f",
+            "head_sha": "9b239b47d0b8c852c0d6334aed95b1e57202ba37",
             "kind": "exact_target_proof",
             "path": "proofs/Green14.W_3_15.R1.H1.R1.H3.R1.H3.R1.H4.lean",
-            "proof_sha256": "701af16c1e8b11d6714bcb875174f8c555810b0ee3a4ce376eda0c18e2096046",
+            "proof_sha256": "8fd743d6b97aa4e1c9a85f3a17219b579a653c91c74b922bcc36afcb34d6ff15",
             "target_id": "Green14.W_3_15.R1.H1.R1.H3.R1.H3.R1.H4"
           },
-          "certificate_manifest": "research/math-fleet/workers/w04/runs/20261130T1336Z-blue-midpoint-H4/CERTIFICATES.json",
-          "certificates_checkpoint": "6600033995f28324042d6b45e16c73ec7db76201",
-          "finite_cases": [
-            {
-              "certificate_sha256": "1c8887379a5d3c1cbcd860a16f089bff57b39c600b9516ca862e738fba7a434f",
-              "first_red": 117,
-              "splits": 2420963
-            },
-            {
-              "certificate_sha256": "016c0fbe8258450335f328cd3030c24033d83fb5930a9ff780b5bccbf0636be4",
-              "first_red": 118,
-              "splits": 1639498
-            }
-          ],
-          "independent_review": {
-            "proof_sha256": "701af16c1e8b11d6714bcb875174f8c555810b0ee3a4ce376eda0c18e2096046",
-            "report_ref": "https://github.com/tharunekam/open-math-agents/blob/4b15633cfa58d3d96d700b9edfa7a4468644f11f/research/math-fleet/workers/w04/runs/20261130T1336Z-blue-midpoint-H4/independent_review/TRIAGE_BLUE_MIDPOINT_REVIEW.json",
-            "reviewer_id": "independent-mathematical-review",
-            "verdict": "pass_for_ordinary_and_static_source"
+          "complete_evidence_ref": "https://github.com/tharunekam/open-math-agents/tree/daaacb98c091cea4844d3da391617ead30dae40a/research/math-fleet/workers/w04/runs/20261201T2227Z-h4-balanced-full-check",
+          "full_checker": {
+            "request_commit": "158385a8322ca012f6e503fb52745a270f23252e",
+            "run_url": "https://github.com/tharunekam/open-math-agents/actions/runs/46758988346",
+            "status": "running"
           },
-          "kernel_check": "pending",
-          "official_check": "pending",
-          "proof_source_review": "Independent ordinary and exact static candidate review passed. Native verification pending.",
-          "research_checkpoint": "269c8f2e961e30169640597847cd3bbca7bcb192",
-          "status": "both finite instances exhaustively refuted; independently implemented geometric replay passed; Lean and official verdict pending",
-          "stock_lint_exit": 0,
-          "submitted": false
+          "helper_verdicts": {
+            "Cbv": "rejected_max_steps",
+            "FastLiteral": "kernel_checked",
+            "Kernel": "kernel_checked",
+            "Literal": "kernel_checked"
+          },
+          "new_independent_mathematical_discovery_count": 0,
+          "scope": "Complete exact H4 candidate with unchanged original target and soundness proofs; full Lean acceptance pending",
+          "source_review": {
+            "report_ref": "https://github.com/tharunekam/open-math-agents/blob/daaacb98c091cea4844d3da391617ead30dae40a/research/math-fleet/workers/w04/runs/20261201T2227Z-h4-balanced-full-check/INDEPENDENT_ASSEMBLY_REVIEW.json",
+            "review_sha256": "849ef2cf0c319f320d392b7308e38d2f0e2988dbba4925800fcb8709cb4481ac",
+            "verdict": "pass"
+          }
         },
         "owner": "w04",
         "stage": "research",
-        "updated_at": "2026-11-30T14:14:49Z"
+        "updated_at": "2026-12-01T22:26:30Z"
       }
     },
     "VizingConjecture.vizing_conjecture.R2.H1": {
@@ -4784,7 +4775,7 @@
       }
     }
   },
-  "updated_at": "2026-12-01T22:24:46Z",
+  "updated_at": "2026-12-01T22:26:30Z",
   "upstream_repository": "tharunekam/open-math-agents",
   "workers": {
     "w01": {
