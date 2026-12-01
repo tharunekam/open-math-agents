@@ -14,14 +14,6 @@
   },
   "events": [
     {
-      "at": "2026-11-30T11:41:04.936338Z",
-      "op": "take",
-      "revision": 581,
-      "run_id": "w08-controller-graph-continuation-20261130T0851Z",
-      "target": "oeis-a275656.R1.H1",
-      "worker": "w08"
-    },
-    {
       "at": "2026-11-30T11:41:53.352000Z",
       "op": "heartbeat",
       "revision": 582,
@@ -812,9 +804,17 @@
       "run_id": "recovery-w01-20261201T124312-c71ceb04",
       "target": "oeis-a203278",
       "worker": "w01"
+    },
+    {
+      "at": "2026-12-01T13:43:10.505670Z",
+      "op": "record",
+      "revision": 681,
+      "run_id": "recovery-w01-20261201T124312-c71ceb04",
+      "target": "oeis-a203278",
+      "worker": "w01"
     }
   ],
-  "revision": 680,
+  "revision": 681,
   "schema_version": 1,
   "targets": {
     "Erdos1013.erdos_1013.parts.ii.R2.H1": {
@@ -2597,7 +2597,7 @@
         "proof_sha256": "31e0087edcd20e511adddb356a25acf9b0483dfce97838d6bc168059c2ecf77a",
         "repair_pr_url": null,
         "run_id": "recovery-w01-20261201T124312-c71ceb04",
-        "state": "authorized",
+        "state": "reconciled_existing",
         "target": "oeis-a203278",
         "target_generation": 1,
         "worker": "w01",
@@ -2646,11 +2646,17 @@
           },
           "public_packet_manifest": "https://github.com/tharunekam/open-math-agents/blob/11b8adae1ab0cb9a7cdea9b0655594be4bf6c40a/research/math-fleet/workers/w01/runs/20261201-a203278-current-head/current-head/manifest.json",
           "research_commit": "11b8adae1ab0cb9a7cdea9b0655594be4bf6c40a",
-          "scope": "Complete original square-power triangle row-sum statement; derived closure using credited square-denominator mathematics. No additional independent discovery or leaderboard credit claim."
+          "scope": "Complete original square-power triangle row-sum statement; derived closure using credited square-denominator mathematics. No additional independent discovery or leaderboard credit claim.",
+          "submission": {
+            "head_sha": "677565a29744550c4a07f0dd77aaad4c53f5d8a6",
+            "path": "proofs/oeis-a203278.lean",
+            "pr_url": "https://github.com/tharunekam/open-math-agents/pull/132",
+            "proof_sha256": "31e0087edcd20e511adddb356a25acf9b0483dfce97838d6bc168059c2ecf77a"
+          }
         },
         "owner": "w01",
-        "stage": "official_checked",
-        "updated_at": "2026-12-01T13:21:04.164793Z"
+        "stage": "submitted",
+        "updated_at": "2026-12-01T13:43:10.505670Z"
       }
     },
     "oeis-a267861.R1.H1": {
@@ -4208,7 +4214,7 @@
       }
     }
   },
-  "updated_at": "2026-12-01T13:40:44.946154Z",
+  "updated_at": "2026-12-01T13:43:10.505670Z",
   "upstream_repository": "tharunekam/open-math-agents",
   "workers": {
     "w01": {
