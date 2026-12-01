@@ -17,14 +17,6 @@
   },
   "events": [
     {
-      "at": "2026-11-30T14:39:37Z",
-      "op": "release_target",
-      "revision": 663,
-      "run_id": "w01-disposition-20261130T1311Z",
-      "target": "oeis-a072341.R1.H1",
-      "worker": "w01"
-    },
-    {
       "at": "2026-11-30T14:44:36Z",
       "op": "heartbeat",
       "revision": 664,
@@ -815,9 +807,17 @@
       "run_id": "interactive-w01-20261201T2130Z-8eeb505d",
       "target": "Erdos1135.erdos_1135.R2.H1.R1.H2.R1.H1.R1.H3",
       "worker": "w01"
+    },
+    {
+      "at": "2026-12-01T22:23:46Z",
+      "op": "record",
+      "revision": 763,
+      "run_id": "interactive-w05-20261201T2134Z-a114786",
+      "target": "oeis-a114786.R1.H1",
+      "worker": "w05"
     }
   ],
-  "revision": 762,
+  "revision": 763,
   "schema_version": 1,
   "targets": {
     "Erdos1013.erdos_1013.parts.ii.R2.H1": {
@@ -2598,16 +2598,47 @@
       "publish_intent": null,
       "record": {
         "evidence": {
-          "artifact": "complete finite arithmetic certificate, Lean verification pending",
-          "commit": "0be8ca2faff4f46b928a797150bbb21b6b3512d3",
-          "proof_sha256": "3ee08f92b70a90178b92c3732eb649b418b752b3f5d6800d0c810e69e85ef2dd",
-          "report_ref": "research/math-fleet/workers/w05/runs/20261201T1549Z-a114786/RESEARCH.json",
-          "scope": "97 exact indices 4..100",
-          "validation": "arithmetic replay passed; Lean, independent review, official checker pending"
+          "artifact": {
+            "head_sha": "6a42706c167b2b8b0db5415259461fc46e9a4e30",
+            "kind": "exact_target_proof",
+            "path": "proofs/oeis-a114786.R1.H1.lean",
+            "proof_sha256": "cec0af8c473ffe697cdfeccd921b21c0efd764752a5f3aade107a8512573534a",
+            "target_id": "oeis-a114786.R1.H1"
+          },
+          "independent_review": {
+            "proof_sha256": "cec0af8c473ffe697cdfeccd921b21c0efd764752a5f3aade107a8512573534a",
+            "report_ref": "https://github.com/tharunekam/open-math-agents/blob/b923c27ddf70d78865af198de92e8d18a4506efd/research/math-fleet/workers/w05/runs/20261201T2223Z-a114786-final-checked/INDEPENDENT_RECEIPT_REVIEW.json",
+            "reviewer_id": "proof_recovery_review",
+            "verdict": "pass"
+          },
+          "kernel": {
+            "axioms": [
+              "propext",
+              "Classical.choice",
+              "Quot.sound"
+            ],
+            "exit_code": 0,
+            "proof_sha256": "cec0af8c473ffe697cdfeccd921b21c0efd764752a5f3aade107a8512573534a",
+            "report_ref": "https://github.com/tharunekam/open-math-agents/blob/b923c27ddf70d78865af198de92e8d18a4506efd/research/math-fleet/workers/w05/runs/20261201T2223Z-a114786-final-checked/INDEPENDENT_BINDING_AUDIT.json",
+            "sorry_ax": false,
+            "statement_guard": true
+          },
+          "new_independent_mathematical_discovery_count": 0,
+          "official_local": {
+            "artifact_id": 15546405495,
+            "artifact_sha256": "4f7d75fa92c527275b31f0b74fcedbcf8b5c9057d533b57b05c64c87fc538563",
+            "checker_revision": "e191f84ed55c2358d609a1160837cbc1397e06bd",
+            "head_sha": "6a42706c167b2b8b0db5415259461fc46e9a4e30",
+            "proof_sha256": "cec0af8c473ffe697cdfeccd921b21c0efd764752a5f3aade107a8512573534a",
+            "report_ref": "https://github.com/tharunekam/open-math-agents/blob/b923c27ddf70d78865af198de92e8d18a4506efd/research/math-fleet/workers/w05/runs/20261201T2223Z-a114786-final-checked/result.json",
+            "run_url": "https://github.com/tharunekam/open-math-agents/actions/runs/46754736955",
+            "verdict": "accepted"
+          },
+          "scope": "Exact H1: for every index 4 through 100, some positive string of digit 4 prefixed to the indexed prime is prime. All 97 cases are certified; unbounded H2 and least-prefix minimality remain unresolved."
         },
         "owner": "w05",
-        "stage": "research",
-        "updated_at": "2026-12-01T16:02:22.032741Z"
+        "stage": "official_checked",
+        "updated_at": "2026-12-01T22:23:46Z"
       }
     },
     "oeis-a116943.R1.H1": {
@@ -4734,7 +4765,7 @@
       }
     }
   },
-  "updated_at": "2026-12-01T22:20:58Z",
+  "updated_at": "2026-12-01T22:23:46Z",
   "upstream_repository": "tharunekam/open-math-agents",
   "workers": {
     "w01": {
