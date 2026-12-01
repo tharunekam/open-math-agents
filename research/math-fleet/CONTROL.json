@@ -16,14 +16,6 @@
   },
   "events": [
     {
-      "at": "2026-11-30T12:02:17.114794Z",
-      "op": "record",
-      "revision": 592,
-      "run_id": "w08-controller-graph-continuation-20261130T0851Z",
-      "target": "oeis-a275656.R1.H1",
-      "worker": "w08"
-    },
-    {
       "at": "2026-11-30T12:02:52.825301Z",
       "op": "release_target",
       "revision": 593,
@@ -814,9 +806,17 @@
       "run_id": "recovery-w01-20261201T124312-c71ceb04",
       "target": null,
       "worker": "w01"
+    },
+    {
+      "at": "2026-12-01T14:24:09.082150Z",
+      "op": "take",
+      "revision": 692,
+      "run_id": "recovery-w01-20261201T124312-c71ceb04",
+      "target": "mo-107955",
+      "worker": "w01"
     }
   ],
-  "revision": 691,
+  "revision": 692,
   "schema_version": 1,
   "targets": {
     "Erdos1013.erdos_1013.parts.ii.R2.H1": {
@@ -1869,6 +1869,21 @@
         "stage": "kernel_checked",
         "updated_at": "2026-11-30T05:06:21.348827Z"
       }
+    },
+    "mo-107955": {
+      "generation": 1,
+      "lease": {
+        "expires_at": "2026-12-01T15:54:09.082150Z",
+        "heartbeat_at": "2026-12-01T14:24:09.082150Z",
+        "run_id": "recovery-w01-20261201T124312-c71ceb04",
+        "started_at": "2026-12-01T12:43:12.522896Z",
+        "target": "mo-107955",
+        "target_generation": 1,
+        "worker": "w01",
+        "worker_generation": 13
+      },
+      "publish_intent": null,
+      "record": null
     },
     "oeis-a060035.R1.H1": {
       "generation": 1,
@@ -4280,17 +4295,17 @@
       }
     }
   },
-  "updated_at": "2026-12-01T14:23:55.629613Z",
+  "updated_at": "2026-12-01T14:24:09.082150Z",
   "upstream_repository": "tharunekam/open-math-agents",
   "workers": {
     "w01": {
       "generation": 13,
       "lease": {
-        "expires_at": "2026-12-01T15:37:43.372822Z",
-        "heartbeat_at": "2026-12-01T14:07:43.372822Z",
+        "expires_at": "2026-12-01T15:54:09.082150Z",
+        "heartbeat_at": "2026-12-01T14:24:09.082150Z",
         "run_id": "recovery-w01-20261201T124312-c71ceb04",
         "started_at": "2026-12-01T12:43:12.522896Z",
-        "target": null,
+        "target": "mo-107955",
         "worker_generation": 13
       }
     },
