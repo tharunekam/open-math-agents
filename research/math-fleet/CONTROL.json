@@ -17,14 +17,6 @@
   },
   "events": [
     {
-      "at": "2026-12-01T14:07:43.372822Z",
-      "op": "heartbeat",
-      "revision": 686,
-      "run_id": "recovery-w01-20261201T124312-c71ceb04",
-      "target": "oeis-a202941",
-      "worker": "w01"
-    },
-    {
       "at": "2026-12-01T14:10:29.311289Z",
       "op": "record",
       "revision": 687,
@@ -815,9 +807,17 @@
       "run_id": "interactive-w04-20261201T2134Z-green14",
       "target": "mo-264127.R1.H1",
       "worker": "w04"
+    },
+    {
+      "at": "2026-12-01T22:45:33Z",
+      "op": "take",
+      "revision": 786,
+      "run_id": "interactive-w04-20261201T2134Z-green14",
+      "target": "Green14.W_3_15.R1.H1.R1.H3.R1.H3.R1.H4",
+      "worker": "w04"
     }
   ],
-  "revision": 785,
+  "revision": 786,
   "schema_version": 1,
   "targets": {
     "Erdos1013.erdos_1013.parts.ii.R2.H1": {
@@ -1853,8 +1853,17 @@
       }
     },
     "Green14.W_3_15.R1.H1.R1.H3.R1.H3.R1.H4": {
-      "generation": 2,
-      "lease": null,
+      "generation": 3,
+      "lease": {
+        "expires_at": "2026-12-02T00:15:33Z",
+        "heartbeat_at": "2026-12-01T22:45:33Z",
+        "run_id": "interactive-w04-20261201T2134Z-green14",
+        "started_at": "2026-12-01T21:30:58Z",
+        "target": "Green14.W_3_15.R1.H1.R1.H3.R1.H3.R1.H4",
+        "target_generation": 3,
+        "worker": "w04",
+        "worker_generation": 7
+      },
       "publish_intent": null,
       "record": {
         "evidence": {
@@ -4829,7 +4838,7 @@
       }
     }
   },
-  "updated_at": "2026-12-01T22:45:24Z",
+  "updated_at": "2026-12-01T22:45:33Z",
   "upstream_repository": "tharunekam/open-math-agents",
   "workers": {
     "w01": {
@@ -4861,11 +4870,11 @@
     "w04": {
       "generation": 7,
       "lease": {
-        "expires_at": "2026-12-02T00:10:47Z",
-        "heartbeat_at": "2026-12-01T22:40:47Z",
+        "expires_at": "2026-12-02T00:15:33Z",
+        "heartbeat_at": "2026-12-01T22:45:33Z",
         "run_id": "interactive-w04-20261201T2134Z-green14",
         "started_at": "2026-12-01T21:30:58Z",
-        "target": null,
+        "target": "Green14.W_3_15.R1.H1.R1.H3.R1.H3.R1.H4",
         "worker_generation": 7
       }
     },
