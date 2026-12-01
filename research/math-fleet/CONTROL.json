@@ -15,14 +15,6 @@
   },
   "events": [
     {
-      "at": "2026-11-30T11:49:17.709000Z",
-      "op": "heartbeat",
-      "revision": 587,
-      "run_id": "w07-proof-continuation-20261130T110457242Z-opio7a4",
-      "target": "Erdos1052.erdos_1052.R2.H2.R2.H1.R2.H1.R3.H2.R47.H1",
-      "worker": "w07"
-    },
-    {
       "at": "2026-11-30T11:50:07.268262Z",
       "op": "heartbeat",
       "revision": 588,
@@ -813,9 +805,17 @@
       "run_id": "recovery-w01-20261201T124312-c71ceb04",
       "target": "oeis-a202941",
       "worker": "w01"
+    },
+    {
+      "at": "2026-12-01T14:10:29.311289Z",
+      "op": "record",
+      "revision": 687,
+      "run_id": "recovery-w01-20261201T124312-c71ceb04",
+      "target": "oeis-a202941",
+      "worker": "w01"
     }
   ],
-  "revision": 686,
+  "revision": 687,
   "schema_version": 1,
   "targets": {
     "Erdos1013.erdos_1013.parts.ii.R2.H1": {
@@ -2591,7 +2591,55 @@
         "worker_generation": 13
       },
       "publish_intent": null,
-      "record": null
+      "record": {
+        "evidence": {
+          "artifact": {
+            "head_sha": "5ae45cd00dfe1b9412c7664b5377123c4fbf20b1",
+            "kind": "exact_target_proof",
+            "path": "proofs/oeis-a202941.lean",
+            "proof_sha256": "cb6af47a10ead7b15a6d09d180f71af2e9604eec94813965bb9e5b2970ebf2e9",
+            "target_id": "oeis-a202941"
+          },
+          "classification": "derived_whole_target_closure",
+          "independent_discovery_increment": 0,
+          "independent_review": {
+            "current_head_binding_original_sha256": "e460446697e82ca0206c9923095bf3bad05ff15eec6c044a2024b0910f511129",
+            "proof_sha256": "cb6af47a10ead7b15a6d09d180f71af2e9604eec94813965bb9e5b2970ebf2e9",
+            "report_ref": "https://github.com/tharunekam/open-math-agents/blob/2ed78974eb75387a8738fdbddce93ab5e516e827/research/math-fleet/workers/w01/runs/20261201-a202941-current-head/current-head/reviews/receipt-binding.json",
+            "reviewer_id": "independent-semantic-review-386c088d",
+            "semantic_review_original_sha256": "386c088d077dac4b0a590a205d8dc4ea1e2f1b9d6df1ad6838c910663fe9e98f",
+            "semantic_review_ref": "https://github.com/tharunekam/open-math-agents/blob/2ed78974eb75387a8738fdbddce93ab5e516e827/research/math-fleet/workers/w01/runs/20261201-a202941-current-head/current-head/reviews/mathematical.json",
+            "verdict": "pass"
+          },
+          "kernel": {
+            "axioms": [
+              "Classical.choice",
+              "Quot.sound",
+              "propext"
+            ],
+            "exit_code": 0,
+            "proof_sha256": "cb6af47a10ead7b15a6d09d180f71af2e9604eec94813965bb9e5b2970ebf2e9",
+            "report_ref": "https://github.com/tharunekam/open-math-agents/blob/2ed78974eb75387a8738fdbddce93ab5e516e827/research/math-fleet/workers/w01/runs/20261201-a202941-current-head/current-head/evidence/verdict.json",
+            "sorry_ax": false,
+            "statement_guard": true
+          },
+          "official_local": {
+            "actual_receipt_sha256": "f59f089be2a7f0877ce49214496fac2a4ec8bcdf79257bbe7d03baefaa612785",
+            "checker_revision": "099ae122fa4a4055418e03952e297907267d30a4",
+            "head_sha": "5ae45cd00dfe1b9412c7664b5377123c4fbf20b1",
+            "proof_sha256": "cb6af47a10ead7b15a6d09d180f71af2e9604eec94813965bb9e5b2970ebf2e9",
+            "report_ref": "https://github.com/tharunekam/open-math-agents/blob/2ed78974eb75387a8738fdbddce93ab5e516e827/research/math-fleet/workers/w01/runs/20261201-a202941-current-head/current-head/evidence/receipt.json",
+            "seconds": 172.325,
+            "verdict": "accepted"
+          },
+          "public_packet_manifest": "https://github.com/tharunekam/open-math-agents/blob/2ed78974eb75387a8738fdbddce93ab5e516e827/research/math-fleet/workers/w01/runs/20261201-a202941-current-head/current-head/manifest.json",
+          "research_commit": "2ed78974eb75387a8738fdbddce93ab5e516e827",
+          "scope": "Complete original square-power triangle family, unit endpoints and every odd-prime interior divisibility statement. Derived from credited square denominator results; no new independent discovery or leaderboard credit claim."
+        },
+        "owner": "w01",
+        "stage": "official_checked",
+        "updated_at": "2026-12-01T14:10:29.311289Z"
+      }
     },
     "oeis-a203278": {
       "generation": 1,
@@ -4221,7 +4269,7 @@
       }
     }
   },
-  "updated_at": "2026-12-01T14:07:43.372822Z",
+  "updated_at": "2026-12-01T14:10:29.311289Z",
   "upstream_repository": "tharunekam/open-math-agents",
   "workers": {
     "w01": {
