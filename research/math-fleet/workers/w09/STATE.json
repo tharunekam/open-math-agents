@@ -13,8 +13,7 @@
       "updated_at": "2026-11-30T11:47:30Z"
     },
     {
-      "status": "ordinary_d8_tail_research_not_registered_closure",
-      "updated_at": "2026-12-01T15:41:00Z",
+      "next_action": "Independent mathematical review; d=8 e>0 t<20000 and d>=9 positive-reserve comparison; no full H2 closure.",
       "previous_latest_readonly_research": {
         "active_target": null,
         "checkpointed_at": "2026-12-01T14:48:50.548Z",
@@ -25,7 +24,86 @@
         "run_id": "w09-readonly-research-20261201T144536Z",
         "worker_generation": 7
       },
-      "next_action": "Independent mathematical review; d=8 e>0 t<20000 and d>=9 positive-reserve comparison; no full H2 closure."
+      "status": "ordinary_d8_tail_research_not_registered_closure",
+      "updated_at": "2026-12-01T15:41:00Z"
+    },
+    {
+      "next_action": "universal positive-reserve initial comparison d>=11, independent review and Lean formalization of all prerequisites, exact statement and official checker; exact availability unverified",
+      "previous_latest_readonly_research": {
+        "active_target": null,
+        "actual_gpp_exit": 0,
+        "actual_ubsan_exit": 0,
+        "artifacts": {
+          "MO264127_H2_D8_TAIL.md": {
+            "blob": "e21e96773178799848d8ff176ba9154827b2fa74",
+            "bytes": 9242,
+            "path": "research/math-fleet/workers/w09/runs/20261201T153400Z/MO264127_H2_D8_TAIL.md",
+            "sha256": "5515b50399f2d41f2c87f5f96f4cf170aabbd4c2981625e5880dae5c5c70261d"
+          },
+          "mo264127_d8_tail.cpp": {
+            "blob": "c1fcdff04887cad2086d032befe1e8307485a97b",
+            "bytes": 2053,
+            "path": "research/math-fleet/workers/w09/runs/20261201T153400Z/mo264127_d8_tail.cpp",
+            "sha256": "b35111bc59ae385add6cb2ca288a30f8465f170133324d2028462a81fa18af7c"
+          },
+          "mo264127_d8_tail.log": {
+            "blob": "d1f30e23fbda122dea0f7fa303b43de79c53be9a",
+            "bytes": 97,
+            "path": "research/math-fleet/workers/w09/runs/20261201T153400Z/mo264127_d8_tail.log",
+            "sha256": "f1f34269867b1ebc23f9b504e7e7fe0a0527414c99fa4b18656b2ec86afb7fd5"
+          }
+        },
+        "checkpointed_at": "2026-12-01T15:41:00Z",
+        "control_acquisition_head": "3480e291e6d60397ab982faf7a5e80e384529646",
+        "control_observed_head": "41b0abdc64e060bda8f7ac884fcca56fc9b1eece",
+        "exact_target_lease": false,
+        "independent_review": false,
+        "kernel_checked": false,
+        "main": "099ae122fa4a4055418e03952e297907267d30a4",
+        "minimum_scaled": 52014112,
+        "new_acceptances": 0,
+        "new_policy_search": "All legal arrays and c including c=0, using a lower boundary at z>=30, unlike previous restricted fixed-policy search.",
+        "new_submissions": 0,
+        "official_checker_run": false,
+        "ordinary_result": "Controlled-process W is the greatest witness for clauses 1-4; d=8 positive-reserve initial comparison for t>=20000, conditional on prior zero-reserve argument and review of exact integer certificate.",
+        "positive_reserve_initial_pairs": 364,
+        "registered_finite_certificate": false,
+        "release_planned_after_checkpoint": true,
+        "remaining_gap": "Independent mathematical review; d=8 e>0 t<20000 and d>=9 positive-reserve comparison; no full H2 closure.",
+        "run_id": "w09-bounded-policy-review-20261201T153400Z",
+        "scale": 1000000,
+        "scope": "target_free_readonly_ordinary_mathematical_research",
+        "small_time": {
+          "control_observed_head": "0ce2ddccc205637e973c0118887de614c467cc34",
+          "exact_target_lease": false,
+          "independent_review": false,
+          "kernel_checked": false,
+          "new_acceptances": 0,
+          "new_submissions": 0,
+          "official_checker_run": false,
+          "remaining_gap": "d=8 positive reserve middle time; d>=9 general positive reserve beyond the small interval; independent review and Lean/checker not run.",
+          "report": {
+            "blob": "d066b15fc4dbfe7b9968289b810d199c62dde37b",
+            "bytes": 5040,
+            "path": "research/math-fleet/workers/w09/runs/20261201T153400Z/MO264127_H2_SMALL_TIME.md",
+            "sha256": "511ce280df77af358e6c3da94ff991fdb80f50ca895d1a57e005ff2529e91f21"
+          },
+          "result": "All d>=8, all positive reserves: exact initial comparison for 0<=t<=(d^2+4d)^(-4); strict uniform gap for t>0.",
+          "run_id": "w09-bounded-policy-review-20261201T153400Z",
+          "scope": "target_free_readonly_ordinary_mathematical_research",
+          "source_pin": "972e6293d9f0bbfcbc8930a91220e0a2021f8958",
+          "target": "mo-264127.R1.H2",
+          "updated_at": "2026-12-01T15:45:10Z",
+          "worker_generation": 8
+        },
+        "statement_blob": "308e5590ce6dd34c19bad8cfb5a92ca265cc7271",
+        "statement_pin": "972e6293d9f0bbfcbc8930a91220e0a2021f8958",
+        "states": 115692,
+        "target": "mo-264127.R1.H2",
+        "worker_generation": 8
+      },
+      "status": "d10_all_time_ordinary_integer_certificate",
+      "updated_at": "2026-12-01T19:40:10Z"
     }
   ],
   "control_branch": "research/math-fleet-control",
@@ -573,6 +651,171 @@
       }
     },
     "upstream_main": "526cee6f471068240309c940a30b20757e0f2dfb",
+    "v17_all_degree_small_time": {
+      "control_observed_head": "0ce2ddccc205637e973c0118887de614c467cc34",
+      "exact_target_lease": false,
+      "independent_review": false,
+      "kernel_checked": false,
+      "new_acceptances": 0,
+      "new_submissions": 0,
+      "official_checker_run": false,
+      "remaining_gap": "d=8 positive reserve middle time; d>=9 general positive reserve beyond the small interval; independent review and Lean/checker not run.",
+      "report": {
+        "blob": "d066b15fc4dbfe7b9968289b810d199c62dde37b",
+        "bytes": 5040,
+        "path": "research/math-fleet/workers/w09/runs/20261201T153400Z/MO264127_H2_SMALL_TIME.md",
+        "sha256": "511ce280df77af358e6c3da94ff991fdb80f50ca895d1a57e005ff2529e91f21"
+      },
+      "result": "All d>=8, all positive reserves: exact initial comparison for 0<=t<=(d^2+4d)^(-4); strict uniform gap for t>0.",
+      "run_id": "w09-bounded-policy-review-20261201T153400Z",
+      "scope": "target_free_readonly_ordinary_mathematical_research",
+      "source_pin": "972e6293d9f0bbfcbc8930a91220e0a2021f8958",
+      "target": "mo-264127.R1.H2",
+      "updated_at": "2026-12-01T15:45:10Z",
+      "worker_generation": 8
+    },
+    "v17_d10_uniformization": {
+      "artifacts": {
+        "ARGUMENT.txt": {
+          "blob": "25629850598606b65c9a323a3ec103c6170658c5",
+          "bytes": 6566,
+          "path": "research/math-fleet/workers/w09/runs/20261201T193850Z/d10-uniformization/ARGUMENT.txt",
+          "sha256": "f41ac966fd472a78ce12c80e4a78b72041db3adee3690010553973019f874e27"
+        },
+        "cert_vector.cpp": {
+          "blob": "bd1d8e0e8da3f5066fac61407a41710cf9c19dea",
+          "bytes": 5603,
+          "path": "research/math-fleet/workers/w09/runs/20261201T193850Z/d10-uniformization/cert_vector.cpp",
+          "sha256": "69e0162a6bc0ee45822c80f74dd1b760c3208d8ceb49e071b53b07130ae713c4"
+        },
+        "d10.0-35.clean.log": {
+          "blob": "7e3327beaf2162dd849a19216c7177da92089a60",
+          "bytes": 346,
+          "path": "research/math-fleet/workers/w09/runs/20261201T193850Z/d10-uniformization/d10.0-35.clean.log",
+          "sha256": "ddebc8d5241abc51f826e758e321f818fac8f4c98ad1c7d71301c312e304b81b"
+        },
+        "d10.35-65.vector.log": {
+          "blob": "abc2dabd1679700a7aee1afc3a0a7f71204ddfdb",
+          "bytes": 365,
+          "path": "research/math-fleet/workers/w09/runs/20261201T193850Z/d10-uniformization/d10.35-65.vector.log",
+          "sha256": "a8449556acc530e53636999bdea91da89bf388e02d801f3c1b90f56b653ed660"
+        },
+        "d10.65-100.vector.log": {
+          "blob": "5d2e047f11bd94d2ff74234acf4ddd41697ca46f",
+          "bytes": 375,
+          "path": "research/math-fleet/workers/w09/runs/20261201T193850Z/d10-uniformization/d10.65-100.vector.log",
+          "sha256": "a5913c1ba39b8525df84c4148c67f937418c55b1d39676dfd27526c8ad954964"
+        }
+      },
+      "build": {
+        "command": "g++ -DDEG=10 -std=c++17 -O3 -march=native -fopenmp -Wall -Wextra -Werror cert_vector.cpp -o /tmp/w09d10vec",
+        "exit": 0
+      },
+      "clean_prefix_exact_match": true,
+      "control_acquisition_head": "e21f3e57a12ca5f3902fc0100c179d7332384355",
+      "control_observed_head": "e21f3e57a12ca5f3902fc0100c179d7332384355",
+      "degree": 10,
+      "exact_target_lease": false,
+      "failed_route": "scalar n14 to n26 timed out after n20, no n26 checkpoint; vectorized identical recurrence completed n94",
+      "independent_review": false,
+      "interior_states": 510678,
+      "kernel_checked": false,
+      "last_n": 94,
+      "minimum_gap": 1111135849870,
+      "minimum_successor_sum": 120080358165206,
+      "new_acceptances": 0,
+      "new_registered_closures": 0,
+      "new_submissions": 0,
+      "official_checker_run": false,
+      "ordinary_result": "all real t>=0 for d=10, conditional on earlier controlled-process and zero-reserve construction; d=8,9 prior ordinary slices not rechecked",
+      "positive_reserve_cases": 765,
+      "prior_source_sha256": "90bc66daa2c3c7674f1dd22e74a9a08c63a1f9f4bda23f3713ebe92b20321a34",
+      "registered_finite_certificate": false,
+      "release_planned_after_checkpoint": true,
+      "remaining_gap": "universal positive-reserve initial comparison d>=11, independent review and Lean formalization of all prerequisites, exact statement and official checker; exact availability unverified",
+      "report": {
+        "blob": "1bc72fdf3fff8cca12debd6c55ab56db01a43802",
+        "bytes": 4107,
+        "path": "research/math-fleet/workers/w09/runs/20261201T193850Z/d10-uniformization/RUN.json",
+        "sha256": "f388b469d33afc490ed8800d6115fdbaaae3136a2c9069a72a9fc8ffd410c4be"
+      },
+      "run_id": "w09-d10-certificate-20261201T193850Z",
+      "runs": [
+        {
+          "checkpoint_sha256": "cd13b3680692bc92540fc217105b356a2a2147c367f52cfba65e18e762ca05df",
+          "command": "OMP_NUM_THREADS=5 /tmp/w09d10vec 0 35 - d10.35.clean.bin",
+          "exit": 4
+        },
+        {
+          "checkpoint_sha256": "f8afac15a174266b887aadb4be32a94f09409586d97f6195079964be69e434e0",
+          "command": "OMP_NUM_THREADS=5 /tmp/w09d10vec 35 65 d10.35.vector.bin d10.65.vector.bin",
+          "exit": 4
+        },
+        {
+          "command": "OMP_NUM_THREADS=5 /tmp/w09d10vec 65 100 d10.65.vector.bin d10.100.vector.bin",
+          "exit": 0
+        }
+      ],
+      "scalar_vector_checkpoint_n15_sha256": "5bd0b9a167d40891dcca387d622765ec568294c6e5e81d4a7d32d6caf408c3b1",
+      "scale": 1481544000000,
+      "scope": "ordinary_research_restricted_degree_10_all_time_not_registered_closure",
+      "statement_blob": "308e5590ce6dd34c19bad8cfb5a92ca265cc7271",
+      "statement_pin": "972e6293d9f0bbfcbc8930a91220e0a2021f8958",
+      "statement_sha256": "fe56f14843835fcbfb13a369adc31a77be468dd88a1c71a4968f31ab02171458",
+      "target": "mo-264127.R1.H2",
+      "threshold": 120005064000000,
+      "updated_at": "2026-12-01T19:40:10Z",
+      "worker_generation": 9
+    },
+    "v17_d8_positive_reserve_tail": {
+      "actual_gpp_exit": 0,
+      "actual_ubsan_exit": 0,
+      "artifacts": {
+        "MO264127_H2_D8_TAIL.md": {
+          "blob": "e21e96773178799848d8ff176ba9154827b2fa74",
+          "bytes": 9242,
+          "path": "research/math-fleet/workers/w09/runs/20261201T153400Z/MO264127_H2_D8_TAIL.md",
+          "sha256": "5515b50399f2d41f2c87f5f96f4cf170aabbd4c2981625e5880dae5c5c70261d"
+        },
+        "mo264127_d8_tail.cpp": {
+          "blob": "c1fcdff04887cad2086d032befe1e8307485a97b",
+          "bytes": 2053,
+          "path": "research/math-fleet/workers/w09/runs/20261201T153400Z/mo264127_d8_tail.cpp",
+          "sha256": "b35111bc59ae385add6cb2ca288a30f8465f170133324d2028462a81fa18af7c"
+        },
+        "mo264127_d8_tail.log": {
+          "blob": "d1f30e23fbda122dea0f7fa303b43de79c53be9a",
+          "bytes": 97,
+          "path": "research/math-fleet/workers/w09/runs/20261201T153400Z/mo264127_d8_tail.log",
+          "sha256": "f1f34269867b1ebc23f9b504e7e7fe0a0527414c99fa4b18656b2ec86afb7fd5"
+        }
+      },
+      "checkpointed_at": "2026-12-01T15:41:00Z",
+      "control_acquisition_head": "3480e291e6d60397ab982faf7a5e80e384529646",
+      "control_observed_head": "41b0abdc64e060bda8f7ac884fcca56fc9b1eece",
+      "exact_target_lease": false,
+      "independent_review": false,
+      "kernel_checked": false,
+      "main": "099ae122fa4a4055418e03952e297907267d30a4",
+      "minimum_scaled": 52014112,
+      "new_acceptances": 0,
+      "new_policy_search": "All legal arrays and c including c=0, using a lower boundary at z>=30, unlike previous restricted fixed-policy search.",
+      "new_submissions": 0,
+      "official_checker_run": false,
+      "ordinary_result": "Controlled-process W is the greatest witness for clauses 1-4; d=8 positive-reserve initial comparison for t>=20000, conditional on prior zero-reserve argument and review of exact integer certificate.",
+      "positive_reserve_initial_pairs": 364,
+      "registered_finite_certificate": false,
+      "release_planned_after_checkpoint": true,
+      "remaining_gap": "Independent mathematical review; d=8 e>0 t<20000 and d>=9 positive-reserve comparison; no full H2 closure.",
+      "run_id": "w09-bounded-policy-review-20261201T153400Z",
+      "scale": 1000000,
+      "scope": "target_free_readonly_ordinary_mathematical_research",
+      "statement_blob": "308e5590ce6dd34c19bad8cfb5a92ca265cc7271",
+      "statement_pin": "972e6293d9f0bbfcbc8930a91220e0a2021f8958",
+      "states": 115692,
+      "target": "mo-264127.R1.H2",
+      "worker_generation": 8
+    },
     "v17_zero_reserve_review": {
       "canonical_ref_lookup_404": true,
       "control_acquisition_head": "f374e9293479e9302068e29d3d50609acacab1d8",
@@ -612,78 +855,6 @@
       "scope": "read_only_ordinary_mathematical_research_partial",
       "target": "mo-264127.R1.H2",
       "worker_generation": 7
-    },
-    "v17_d8_positive_reserve_tail": {
-      "scope": "target_free_readonly_ordinary_mathematical_research",
-      "target": "mo-264127.R1.H2",
-      "worker_generation": 8,
-      "control_acquisition_head": "3480e291e6d60397ab982faf7a5e80e384529646",
-      "control_observed_head": "41b0abdc64e060bda8f7ac884fcca56fc9b1eece",
-      "main": "099ae122fa4a4055418e03952e297907267d30a4",
-      "statement_pin": "972e6293d9f0bbfcbc8930a91220e0a2021f8958",
-      "statement_blob": "308e5590ce6dd34c19bad8cfb5a92ca265cc7271",
-      "artifacts": {
-        "MO264127_H2_D8_TAIL.md": {
-          "path": "research/math-fleet/workers/w09/runs/20261201T153400Z/MO264127_H2_D8_TAIL.md",
-          "sha256": "5515b50399f2d41f2c87f5f96f4cf170aabbd4c2981625e5880dae5c5c70261d",
-          "blob": "e21e96773178799848d8ff176ba9154827b2fa74",
-          "bytes": 9242
-        },
-        "mo264127_d8_tail.cpp": {
-          "path": "research/math-fleet/workers/w09/runs/20261201T153400Z/mo264127_d8_tail.cpp",
-          "sha256": "b35111bc59ae385add6cb2ca288a30f8465f170133324d2028462a81fa18af7c",
-          "blob": "c1fcdff04887cad2086d032befe1e8307485a97b",
-          "bytes": 2053
-        },
-        "mo264127_d8_tail.log": {
-          "path": "research/math-fleet/workers/w09/runs/20261201T153400Z/mo264127_d8_tail.log",
-          "sha256": "f1f34269867b1ebc23f9b504e7e7fe0a0527414c99fa4b18656b2ec86afb7fd5",
-          "blob": "d1f30e23fbda122dea0f7fa303b43de79c53be9a",
-          "bytes": 97
-        }
-      },
-      "exact_target_lease": false,
-      "official_checker_run": false,
-      "kernel_checked": false,
-      "independent_review": false,
-      "new_acceptances": 0,
-      "new_submissions": 0,
-      "registered_finite_certificate": false,
-      "ordinary_result": "Controlled-process W is the greatest witness for clauses 1-4; d=8 positive-reserve initial comparison for t>=20000, conditional on prior zero-reserve argument and review of exact integer certificate.",
-      "states": 115692,
-      "positive_reserve_initial_pairs": 364,
-      "minimum_scaled": 52014112,
-      "scale": 1000000,
-      "actual_gpp_exit": 0,
-      "actual_ubsan_exit": 0,
-      "remaining_gap": "Independent mathematical review; d=8 e>0 t<20000 and d>=9 positive-reserve comparison; no full H2 closure.",
-      "new_policy_search": "All legal arrays and c including c=0, using a lower boundary at z>=30, unlike previous restricted fixed-policy search.",
-      "run_id": "w09-bounded-policy-review-20261201T153400Z",
-      "checkpointed_at": "2026-12-01T15:41:00Z",
-      "release_planned_after_checkpoint": true
-    },
-    "v17_all_degree_small_time": {
-      "target": "mo-264127.R1.H2",
-      "scope": "target_free_readonly_ordinary_mathematical_research",
-      "run_id": "w09-bounded-policy-review-20261201T153400Z",
-      "worker_generation": 8,
-      "control_observed_head": "0ce2ddccc205637e973c0118887de614c467cc34",
-      "source_pin": "972e6293d9f0bbfcbc8930a91220e0a2021f8958",
-      "report": {
-        "path": "research/math-fleet/workers/w09/runs/20261201T153400Z/MO264127_H2_SMALL_TIME.md",
-        "sha256": "511ce280df77af358e6c3da94ff991fdb80f50ca895d1a57e005ff2529e91f21",
-        "blob": "d066b15fc4dbfe7b9968289b810d199c62dde37b",
-        "bytes": 5040
-      },
-      "result": "All d>=8, all positive reserves: exact initial comparison for 0<=t<=(d^2+4d)^(-4); strict uniform gap for t>0.",
-      "remaining_gap": "d=8 positive reserve middle time; d>=9 general positive reserve beyond the small interval; independent review and Lean/checker not run.",
-      "new_acceptances": 0,
-      "new_submissions": 0,
-      "exact_target_lease": false,
-      "independent_review": false,
-      "kernel_checked": false,
-      "official_checker_run": false,
-      "updated_at": "2026-12-01T15:45:10Z"
     }
   },
   "excluded_targets": {
@@ -721,77 +892,97 @@
     "worker_generation": 2
   },
   "latest_readonly_research": {
-    "scope": "target_free_readonly_ordinary_mathematical_research",
-    "target": "mo-264127.R1.H2",
-    "worker_generation": 8,
-    "control_acquisition_head": "3480e291e6d60397ab982faf7a5e80e384529646",
-    "control_observed_head": "41b0abdc64e060bda8f7ac884fcca56fc9b1eece",
-    "main": "099ae122fa4a4055418e03952e297907267d30a4",
-    "statement_pin": "972e6293d9f0bbfcbc8930a91220e0a2021f8958",
-    "statement_blob": "308e5590ce6dd34c19bad8cfb5a92ca265cc7271",
     "artifacts": {
-      "MO264127_H2_D8_TAIL.md": {
-        "path": "research/math-fleet/workers/w09/runs/20261201T153400Z/MO264127_H2_D8_TAIL.md",
-        "sha256": "5515b50399f2d41f2c87f5f96f4cf170aabbd4c2981625e5880dae5c5c70261d",
-        "blob": "e21e96773178799848d8ff176ba9154827b2fa74",
-        "bytes": 9242
+      "ARGUMENT.txt": {
+        "blob": "25629850598606b65c9a323a3ec103c6170658c5",
+        "bytes": 6566,
+        "path": "research/math-fleet/workers/w09/runs/20261201T193850Z/d10-uniformization/ARGUMENT.txt",
+        "sha256": "f41ac966fd472a78ce12c80e4a78b72041db3adee3690010553973019f874e27"
       },
-      "mo264127_d8_tail.cpp": {
-        "path": "research/math-fleet/workers/w09/runs/20261201T153400Z/mo264127_d8_tail.cpp",
-        "sha256": "b35111bc59ae385add6cb2ca288a30f8465f170133324d2028462a81fa18af7c",
-        "blob": "c1fcdff04887cad2086d032befe1e8307485a97b",
-        "bytes": 2053
+      "cert_vector.cpp": {
+        "blob": "bd1d8e0e8da3f5066fac61407a41710cf9c19dea",
+        "bytes": 5603,
+        "path": "research/math-fleet/workers/w09/runs/20261201T193850Z/d10-uniformization/cert_vector.cpp",
+        "sha256": "69e0162a6bc0ee45822c80f74dd1b760c3208d8ceb49e071b53b07130ae713c4"
       },
-      "mo264127_d8_tail.log": {
-        "path": "research/math-fleet/workers/w09/runs/20261201T153400Z/mo264127_d8_tail.log",
-        "sha256": "f1f34269867b1ebc23f9b504e7e7fe0a0527414c99fa4b18656b2ec86afb7fd5",
-        "blob": "d1f30e23fbda122dea0f7fa303b43de79c53be9a",
-        "bytes": 97
+      "d10.0-35.clean.log": {
+        "blob": "7e3327beaf2162dd849a19216c7177da92089a60",
+        "bytes": 346,
+        "path": "research/math-fleet/workers/w09/runs/20261201T193850Z/d10-uniformization/d10.0-35.clean.log",
+        "sha256": "ddebc8d5241abc51f826e758e321f818fac8f4c98ad1c7d71301c312e304b81b"
+      },
+      "d10.35-65.vector.log": {
+        "blob": "abc2dabd1679700a7aee1afc3a0a7f71204ddfdb",
+        "bytes": 365,
+        "path": "research/math-fleet/workers/w09/runs/20261201T193850Z/d10-uniformization/d10.35-65.vector.log",
+        "sha256": "a8449556acc530e53636999bdea91da89bf388e02d801f3c1b90f56b653ed660"
+      },
+      "d10.65-100.vector.log": {
+        "blob": "5d2e047f11bd94d2ff74234acf4ddd41697ca46f",
+        "bytes": 375,
+        "path": "research/math-fleet/workers/w09/runs/20261201T193850Z/d10-uniformization/d10.65-100.vector.log",
+        "sha256": "a5913c1ba39b8525df84c4148c67f937418c55b1d39676dfd27526c8ad954964"
       }
     },
+    "build": {
+      "command": "g++ -DDEG=10 -std=c++17 -O3 -march=native -fopenmp -Wall -Wextra -Werror cert_vector.cpp -o /tmp/w09d10vec",
+      "exit": 0
+    },
+    "clean_prefix_exact_match": true,
+    "control_acquisition_head": "e21f3e57a12ca5f3902fc0100c179d7332384355",
+    "control_observed_head": "e21f3e57a12ca5f3902fc0100c179d7332384355",
+    "degree": 10,
     "exact_target_lease": false,
-    "official_checker_run": false,
-    "kernel_checked": false,
+    "failed_route": "scalar n14 to n26 timed out after n20, no n26 checkpoint; vectorized identical recurrence completed n94",
     "independent_review": false,
+    "interior_states": 510678,
+    "kernel_checked": false,
+    "last_n": 94,
+    "minimum_gap": 1111135849870,
+    "minimum_successor_sum": 120080358165206,
     "new_acceptances": 0,
+    "new_registered_closures": 0,
     "new_submissions": 0,
+    "official_checker_run": false,
+    "ordinary_result": "all real t>=0 for d=10, conditional on earlier controlled-process and zero-reserve construction; d=8,9 prior ordinary slices not rechecked",
+    "positive_reserve_cases": 765,
+    "prior_source_sha256": "90bc66daa2c3c7674f1dd22e74a9a08c63a1f9f4bda23f3713ebe92b20321a34",
     "registered_finite_certificate": false,
-    "ordinary_result": "Controlled-process W is the greatest witness for clauses 1-4; d=8 positive-reserve initial comparison for t>=20000, conditional on prior zero-reserve argument and review of exact integer certificate.",
-    "states": 115692,
-    "positive_reserve_initial_pairs": 364,
-    "minimum_scaled": 52014112,
-    "scale": 1000000,
-    "actual_gpp_exit": 0,
-    "actual_ubsan_exit": 0,
-    "remaining_gap": "Independent mathematical review; d=8 e>0 t<20000 and d>=9 positive-reserve comparison; no full H2 closure.",
-    "new_policy_search": "All legal arrays and c including c=0, using a lower boundary at z>=30, unlike previous restricted fixed-policy search.",
-    "run_id": "w09-bounded-policy-review-20261201T153400Z",
-    "checkpointed_at": "2026-12-01T15:41:00Z",
     "release_planned_after_checkpoint": true,
-    "active_target": null,
-    "small_time": {
-      "target": "mo-264127.R1.H2",
-      "scope": "target_free_readonly_ordinary_mathematical_research",
-      "run_id": "w09-bounded-policy-review-20261201T153400Z",
-      "worker_generation": 8,
-      "control_observed_head": "0ce2ddccc205637e973c0118887de614c467cc34",
-      "source_pin": "972e6293d9f0bbfcbc8930a91220e0a2021f8958",
-      "report": {
-        "path": "research/math-fleet/workers/w09/runs/20261201T153400Z/MO264127_H2_SMALL_TIME.md",
-        "sha256": "511ce280df77af358e6c3da94ff991fdb80f50ca895d1a57e005ff2529e91f21",
-        "blob": "d066b15fc4dbfe7b9968289b810d199c62dde37b",
-        "bytes": 5040
+    "remaining_gap": "universal positive-reserve initial comparison d>=11, independent review and Lean formalization of all prerequisites, exact statement and official checker; exact availability unverified",
+    "report": {
+      "blob": "1bc72fdf3fff8cca12debd6c55ab56db01a43802",
+      "bytes": 4107,
+      "path": "research/math-fleet/workers/w09/runs/20261201T193850Z/d10-uniformization/RUN.json",
+      "sha256": "f388b469d33afc490ed8800d6115fdbaaae3136a2c9069a72a9fc8ffd410c4be"
+    },
+    "run_id": "w09-d10-certificate-20261201T193850Z",
+    "runs": [
+      {
+        "checkpoint_sha256": "cd13b3680692bc92540fc217105b356a2a2147c367f52cfba65e18e762ca05df",
+        "command": "OMP_NUM_THREADS=5 /tmp/w09d10vec 0 35 - d10.35.clean.bin",
+        "exit": 4
       },
-      "result": "All d>=8, all positive reserves: exact initial comparison for 0<=t<=(d^2+4d)^(-4); strict uniform gap for t>0.",
-      "remaining_gap": "d=8 positive reserve middle time; d>=9 general positive reserve beyond the small interval; independent review and Lean/checker not run.",
-      "new_acceptances": 0,
-      "new_submissions": 0,
-      "exact_target_lease": false,
-      "independent_review": false,
-      "kernel_checked": false,
-      "official_checker_run": false,
-      "updated_at": "2026-12-01T15:45:10Z"
-    }
+      {
+        "checkpoint_sha256": "f8afac15a174266b887aadb4be32a94f09409586d97f6195079964be69e434e0",
+        "command": "OMP_NUM_THREADS=5 /tmp/w09d10vec 35 65 d10.35.vector.bin d10.65.vector.bin",
+        "exit": 4
+      },
+      {
+        "command": "OMP_NUM_THREADS=5 /tmp/w09d10vec 65 100 d10.65.vector.bin d10.100.vector.bin",
+        "exit": 0
+      }
+    ],
+    "scalar_vector_checkpoint_n15_sha256": "5bd0b9a167d40891dcca387d622765ec568294c6e5e81d4a7d32d6caf408c3b1",
+    "scale": 1481544000000,
+    "scope": "ordinary_research_restricted_degree_10_all_time_not_registered_closure",
+    "statement_blob": "308e5590ce6dd34c19bad8cfb5a92ca265cc7271",
+    "statement_pin": "972e6293d9f0bbfcbc8930a91220e0a2021f8958",
+    "statement_sha256": "fe56f14843835fcbfb13a369adc31a77be468dd88a1c71a4968f31ab02171458",
+    "target": "mo-264127.R1.H2",
+    "threshold": 120005064000000,
+    "updated_at": "2026-12-01T19:40:10Z",
+    "worker_generation": 9
   },
   "latest_run": {
     "acquisition_commit": "2b5dd76ee2b7c651d905743ffa97b1aebea513b7",
@@ -833,6 +1024,6 @@
   },
   "source_checkpoint": "research/hourly-lean/STATE.json at research/lean-hourly-20261129",
   "status": "bounded_request_static_binding_checked_independent_review_pending",
-  "updated_at": "2026-12-01T15:45:10Z",
+  "updated_at": "2026-12-01T19:40:10Z",
   "worker_id": "w09"
 }

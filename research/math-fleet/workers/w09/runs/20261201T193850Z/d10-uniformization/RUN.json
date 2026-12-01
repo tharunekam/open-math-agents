@@ -1,0 +1,87 @@
+{
+  "artifacts": {
+    "ARGUMENT.txt": {
+      "blob": "25629850598606b65c9a323a3ec103c6170658c5",
+      "bytes": 6566,
+      "path": "research/math-fleet/workers/w09/runs/20261201T193850Z/d10-uniformization/ARGUMENT.txt",
+      "sha256": "f41ac966fd472a78ce12c80e4a78b72041db3adee3690010553973019f874e27"
+    },
+    "cert_vector.cpp": {
+      "blob": "bd1d8e0e8da3f5066fac61407a41710cf9c19dea",
+      "bytes": 5603,
+      "path": "research/math-fleet/workers/w09/runs/20261201T193850Z/d10-uniformization/cert_vector.cpp",
+      "sha256": "69e0162a6bc0ee45822c80f74dd1b760c3208d8ceb49e071b53b07130ae713c4"
+    },
+    "d10.0-35.clean.log": {
+      "blob": "7e3327beaf2162dd849a19216c7177da92089a60",
+      "bytes": 346,
+      "path": "research/math-fleet/workers/w09/runs/20261201T193850Z/d10-uniformization/d10.0-35.clean.log",
+      "sha256": "ddebc8d5241abc51f826e758e321f818fac8f4c98ad1c7d71301c312e304b81b"
+    },
+    "d10.35-65.vector.log": {
+      "blob": "abc2dabd1679700a7aee1afc3a0a7f71204ddfdb",
+      "bytes": 365,
+      "path": "research/math-fleet/workers/w09/runs/20261201T193850Z/d10-uniformization/d10.35-65.vector.log",
+      "sha256": "a8449556acc530e53636999bdea91da89bf388e02d801f3c1b90f56b653ed660"
+    },
+    "d10.65-100.vector.log": {
+      "blob": "5d2e047f11bd94d2ff74234acf4ddd41697ca46f",
+      "bytes": 375,
+      "path": "research/math-fleet/workers/w09/runs/20261201T193850Z/d10-uniformization/d10.65-100.vector.log",
+      "sha256": "a5913c1ba39b8525df84c4148c67f937418c55b1d39676dfd27526c8ad954964"
+    }
+  },
+  "build": {
+    "command": "g++ -DDEG=10 -std=c++17 -O3 -march=native -fopenmp -Wall -Wextra -Werror cert_vector.cpp -o /tmp/w09d10vec",
+    "exit": 0
+  },
+  "clean_prefix_exact_match": true,
+  "control_acquisition_head": "e21f3e57a12ca5f3902fc0100c179d7332384355",
+  "control_observed_head": "e21f3e57a12ca5f3902fc0100c179d7332384355",
+  "degree": 10,
+  "exact_target_lease": false,
+  "failed_route": "scalar n14 to n26 timed out after n20, no n26 checkpoint; vectorized identical recurrence completed n94",
+  "independent_review": false,
+  "interior_states": 510678,
+  "kernel_checked": false,
+  "last_n": 94,
+  "minimum_gap": 1111135849870,
+  "minimum_successor_sum": 120080358165206,
+  "new_acceptances": 0,
+  "new_registered_closures": 0,
+  "new_submissions": 0,
+  "official_checker_run": false,
+  "ordinary_result": "all real t>=0 for d=10, conditional on earlier controlled-process and zero-reserve construction; d=8,9 prior ordinary slices not rechecked",
+  "positive_reserve_cases": 765,
+  "prior_source_sha256": "90bc66daa2c3c7674f1dd22e74a9a08c63a1f9f4bda23f3713ebe92b20321a34",
+  "registered_finite_certificate": false,
+  "release_planned_after_checkpoint": true,
+  "remaining_gap": "universal positive-reserve initial comparison d>=11, independent review and Lean formalization of all prerequisites, exact statement and official checker; exact availability unverified",
+  "run_id": "w09-d10-certificate-20261201T193850Z",
+  "runs": [
+    {
+      "checkpoint_sha256": "cd13b3680692bc92540fc217105b356a2a2147c367f52cfba65e18e762ca05df",
+      "command": "OMP_NUM_THREADS=5 /tmp/w09d10vec 0 35 - d10.35.clean.bin",
+      "exit": 4
+    },
+    {
+      "checkpoint_sha256": "f8afac15a174266b887aadb4be32a94f09409586d97f6195079964be69e434e0",
+      "command": "OMP_NUM_THREADS=5 /tmp/w09d10vec 35 65 d10.35.vector.bin d10.65.vector.bin",
+      "exit": 4
+    },
+    {
+      "command": "OMP_NUM_THREADS=5 /tmp/w09d10vec 65 100 d10.65.vector.bin d10.100.vector.bin",
+      "exit": 0
+    }
+  ],
+  "scalar_vector_checkpoint_n15_sha256": "5bd0b9a167d40891dcca387d622765ec568294c6e5e81d4a7d32d6caf408c3b1",
+  "scale": 1481544000000,
+  "scope": "ordinary_research_restricted_degree_10_all_time_not_registered_closure",
+  "statement_blob": "308e5590ce6dd34c19bad8cfb5a92ca265cc7271",
+  "statement_pin": "972e6293d9f0bbfcbc8930a91220e0a2021f8958",
+  "statement_sha256": "fe56f14843835fcbfb13a369adc31a77be468dd88a1c71a4968f31ab02171458",
+  "target": "mo-264127.R1.H2",
+  "threshold": 120005064000000,
+  "updated_at": "2026-12-01T19:40:10Z",
+  "worker_generation": 9
+}
