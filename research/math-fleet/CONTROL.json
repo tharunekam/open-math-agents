@@ -16,14 +16,6 @@
   },
   "events": [
     {
-      "at": "2026-11-30T12:03:22.020539Z",
-      "op": "take",
-      "revision": 594,
-      "run_id": "w08-controller-graph-continuation-20261130T0851Z",
-      "target": "oeis-a401368.R1.H1",
-      "worker": "w08"
-    },
-    {
       "at": "2026-11-30T12:03:54Z",
       "op": "record",
       "revision": 595,
@@ -814,9 +806,17 @@
       "run_id": "recovery-w01-20261201T124312-c71ceb04",
       "target": "mo-107955",
       "worker": "w01"
+    },
+    {
+      "at": "2026-12-01T14:39:46.625571Z",
+      "op": "record",
+      "revision": 694,
+      "run_id": "recovery-w01-20261201T124312-c71ceb04",
+      "target": "mo-107955",
+      "worker": "w01"
     }
   ],
-  "revision": 693,
+  "revision": 694,
   "schema_version": 1,
   "targets": {
     "Erdos1013.erdos_1013.parts.ii.R2.H1": {
@@ -1883,7 +1883,55 @@
         "worker_generation": 13
       },
       "publish_intent": null,
-      "record": null
+      "record": {
+        "evidence": {
+          "artifact": {
+            "head_sha": "ac477a8f805255b18778d29d819e2017c2189a76",
+            "kind": "exact_target_proof",
+            "path": "proofs/mo-107955.lean",
+            "proof_sha256": "9cc7c3e2bb9bd1242e409fd1fa1dba42e60cf3424350259729c48716a6c9c249",
+            "target_id": "mo-107955"
+          },
+          "classification": "registered_whole_target_universal_bound",
+          "independent_discovery_increment": 0,
+          "independent_review": {
+            "current_head_binding_original_sha256": "e6db1aca7e7bf03d28d8e488af8404a5dbd1c6747efb2eab71b88198bab2759f",
+            "proof_sha256": "9cc7c3e2bb9bd1242e409fd1fa1dba42e60cf3424350259729c48716a6c9c249",
+            "report_ref": "https://github.com/tharunekam/open-math-agents/blob/376c63c74f62be19390ce999572b1f890a7232b0/research/math-fleet/workers/w01/runs/20261201-mo107955-current-head/current-head/reviews/receipt-binding.json",
+            "reviewer_id": "independent-semantic-review-41e47887",
+            "semantic_review_original_sha256": "41e478876f8329d8e12f72629e482309d7a4ed8474e8d772490f19594406cece",
+            "semantic_review_ref": "https://github.com/tharunekam/open-math-agents/blob/376c63c74f62be19390ce999572b1f890a7232b0/research/math-fleet/workers/w01/runs/20261201-mo107955-current-head/current-head/reviews/mathematical.json",
+            "verdict": "pass"
+          },
+          "kernel": {
+            "axioms": [
+              "Classical.choice",
+              "Quot.sound",
+              "propext"
+            ],
+            "exit_code": 0,
+            "proof_sha256": "9cc7c3e2bb9bd1242e409fd1fa1dba42e60cf3424350259729c48716a6c9c249",
+            "report_ref": "https://github.com/tharunekam/open-math-agents/blob/376c63c74f62be19390ce999572b1f890a7232b0/research/math-fleet/workers/w01/runs/20261201-mo107955-current-head/current-head/evidence/verdict.json",
+            "sorry_ax": false,
+            "statement_guard": true
+          },
+          "official_local": {
+            "actual_receipt_sha256": "98b991729e3cb10da4ea87cd87dc56cef6fbc99fee3b4e2463983aff9bc4d4f0",
+            "checker_revision": "099ae122fa4a4055418e03952e297907267d30a4",
+            "head_sha": "ac477a8f805255b18778d29d819e2017c2189a76",
+            "proof_sha256": "9cc7c3e2bb9bd1242e409fd1fa1dba42e60cf3424350259729c48716a6c9c249",
+            "report_ref": "https://github.com/tharunekam/open-math-agents/blob/376c63c74f62be19390ce999572b1f890a7232b0/research/math-fleet/workers/w01/runs/20261201-mo107955-current-head/current-head/evidence/receipt.json",
+            "seconds": 94.715,
+            "verdict": "accepted"
+          },
+          "public_packet_manifest": "https://github.com/tharunekam/open-math-agents/blob/376c63c74f62be19390ce999572b1f890a7232b0/research/math-fleet/workers/w01/runs/20261201-mo107955-current-head/current-head/manifest.json",
+          "research_commit": "376c63c74f62be19390ce999572b1f890a7232b0",
+          "scope": "Complete registered universal ordering-and-neighbor-selection bound. Classical random-ordering method is credited. No optimality, research priority, full public-question resolution or leaderboard credit claim."
+        },
+        "owner": "w01",
+        "stage": "official_checked",
+        "updated_at": "2026-12-01T14:39:46.625571Z"
+      }
     },
     "oeis-a060035.R1.H1": {
       "generation": 1,
@@ -4295,7 +4343,7 @@
       }
     }
   },
-  "updated_at": "2026-12-01T14:34:52.531914Z",
+  "updated_at": "2026-12-01T14:39:46.625571Z",
   "upstream_repository": "tharunekam/open-math-agents",
   "workers": {
     "w01": {
