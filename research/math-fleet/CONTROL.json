@@ -14,14 +14,6 @@
   },
   "events": [
     {
-      "at": "2026-11-30T11:33:08Z",
-      "op": "heartbeat",
-      "revision": 575,
-      "run_id": "w05-root-catalog-33b0382d-1c69-4d72-8db3-041ac0ef4e2d",
-      "target": "oeis-a394500.R1.H1",
-      "worker": "w05"
-    },
-    {
       "at": "2026-11-30T11:34:48Z",
       "op": "record",
       "revision": 576,
@@ -812,9 +804,17 @@
       "run_id": "recovery-w01-20261201T124312-c71ceb04",
       "target": null,
       "worker": "w01"
+    },
+    {
+      "at": "2026-12-01T12:55:22.513035Z",
+      "op": "take",
+      "revision": 675,
+      "run_id": "recovery-w01-20261201T124312-c71ceb04",
+      "target": "oeis-a203278",
+      "worker": "w01"
     }
   ],
-  "revision": 674,
+  "revision": 675,
   "schema_version": 1,
   "targets": {
     "Erdos1013.erdos_1013.parts.ii.R2.H1": {
@@ -2577,6 +2577,21 @@
         "updated_at": "2026-11-30T12:03:54Z"
       }
     },
+    "oeis-a203278": {
+      "generation": 1,
+      "lease": {
+        "expires_at": "2026-12-01T14:25:22.513035Z",
+        "heartbeat_at": "2026-12-01T12:55:22.513035Z",
+        "run_id": "recovery-w01-20261201T124312-c71ceb04",
+        "started_at": "2026-12-01T12:43:12.522896Z",
+        "target": "oeis-a203278",
+        "target_generation": 1,
+        "worker": "w01",
+        "worker_generation": 13
+      },
+      "publish_intent": null,
+      "record": null
+    },
     "oeis-a267861.R1.H1": {
       "generation": 2,
       "lease": {
@@ -4132,17 +4147,17 @@
       }
     }
   },
-  "updated_at": "2026-12-01T12:53:59.570391Z",
+  "updated_at": "2026-12-01T12:55:22.513035Z",
   "upstream_repository": "tharunekam/open-math-agents",
   "workers": {
     "w01": {
       "generation": 13,
       "lease": {
-        "expires_at": "2026-12-01T14:23:59.570391Z",
-        "heartbeat_at": "2026-12-01T12:53:59.570391Z",
+        "expires_at": "2026-12-01T14:25:22.513035Z",
+        "heartbeat_at": "2026-12-01T12:55:22.513035Z",
         "run_id": "recovery-w01-20261201T124312-c71ceb04",
         "started_at": "2026-12-01T12:43:12.522896Z",
-        "target": null,
+        "target": "oeis-a203278",
         "worker_generation": 13
       }
     },
