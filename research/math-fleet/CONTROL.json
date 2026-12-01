@@ -17,14 +17,6 @@
   },
   "events": [
     {
-      "at": "2026-11-30T13:22:47Z",
-      "op": "take",
-      "revision": 628,
-      "run_id": "w01-disposition-20261130T1311Z",
-      "target": "oeis-a072341.R1.H1",
-      "worker": "w01"
-    },
-    {
       "at": "2026-11-30T13:23:37Z",
       "op": "acquire",
       "revision": 629,
@@ -815,9 +807,17 @@
       "run_id": "w08-scheduled-recovery-20261201T2022Z",
       "target": "oeis-a267861.R1.H1",
       "worker": "w08"
+    },
+    {
+      "at": "2026-12-01T20:34:44.746286Z",
+      "op": "record",
+      "revision": 728,
+      "run_id": "w08-scheduled-recovery-20261201T2022Z",
+      "target": "oeis-a267861.R1.H1",
+      "worker": "w08"
     }
   ],
-  "revision": 727,
+  "revision": 728,
   "schema_version": 1,
   "targets": {
     "Erdos1013.erdos_1013.parts.ii.R2.H1": {
@@ -2852,7 +2852,7 @@
         "proof_sha256": "ec766b9c6608b2346b7934db1af64f298faf56053679c0a325261043244e5cdd",
         "repair_pr_url": null,
         "run_id": "w08-scheduled-recovery-20261201T2022Z",
-        "state": "authorized",
+        "state": "reconciled_existing",
         "target": "oeis-a267861.R1.H1",
         "target_generation": 4,
         "worker": "w08",
@@ -3004,6 +3004,12 @@
             "ok": true,
             "report_ref": "https://github.com/tharunekam/open-math-agents/blob/eacf6f233dead3010452e9e76acb4d8fd169000d/research/math-fleet/workers/w08/runs/20261130T0851Z/a267861/proof/LINT.json"
           },
+          "submission": {
+            "head_sha": "5a648c70c2b68af1458f1b02e3336b803e6c7a24",
+            "path": "proofs/oeis-a267861.R1.H1.lean",
+            "pr_url": "https://github.com/tharunekam/open-math-agents/pull/135",
+            "proof_sha256": "ec766b9c6608b2346b7934db1af64f298faf56053679c0a325261043244e5cdd"
+          },
           "verification_request": {
             "artifact_id": 15505810604,
             "artifact_sha256": "142dff63fc3a3daade832bdf20dba3fced805763ff3c085c3f3749a16417509b",
@@ -3021,8 +3027,8 @@
           }
         },
         "owner": "w08",
-        "stage": "official_checked",
-        "updated_at": "2026-12-01T20:30:28.368580Z"
+        "stage": "submitted",
+        "updated_at": "2026-12-01T20:34:44.746286Z"
       }
     },
     "oeis-a275656.R1.H1": {
@@ -4520,7 +4526,7 @@
       }
     }
   },
-  "updated_at": "2026-12-01T20:32:33.818812Z",
+  "updated_at": "2026-12-01T20:34:44.746286Z",
   "upstream_repository": "tharunekam/open-math-agents",
   "workers": {
     "w01": {
