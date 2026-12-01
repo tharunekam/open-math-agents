@@ -17,14 +17,6 @@
   },
   "events": [
     {
-      "at": "2026-11-30T13:18:28.505000Z",
-      "op": "acquire",
-      "revision": 623,
-      "run_id": "w06-20261130-route-inventory-review",
-      "target": null,
-      "worker": "w06"
-    },
-    {
       "at": "2026-11-30T13:18:50Z",
       "op": "heartbeat",
       "revision": 624,
@@ -815,9 +807,17 @@
       "run_id": "w02-a306631-bridge-20261201T1948Z",
       "target": null,
       "worker": "w02"
+    },
+    {
+      "at": "2026-12-01T20:18:16.238000Z",
+      "op": "acquire",
+      "revision": 723,
+      "run_id": "w06-20261201T2017Z-readonly-review",
+      "target": null,
+      "worker": "w06"
     }
   ],
-  "revision": 722,
+  "revision": 723,
   "schema_version": 1,
   "targets": {
     "Erdos1013.erdos_1013.parts.ii.R2.H1": {
@@ -4443,7 +4443,7 @@
       }
     }
   },
-  "updated_at": "2026-12-01T20:06:09.059000Z",
+  "updated_at": "2026-12-01T20:18:16.238000Z",
   "upstream_repository": "tharunekam/open-math-agents",
   "workers": {
     "w01": {
@@ -4495,8 +4495,15 @@
       }
     },
     "w06": {
-      "generation": 8,
-      "lease": null
+      "generation": 9,
+      "lease": {
+        "expires_at": "2026-12-01T21:48:16.238000Z",
+        "heartbeat_at": "2026-12-01T20:18:16.238000Z",
+        "run_id": "w06-20261201T2017Z-readonly-review",
+        "started_at": "2026-12-01T20:18:16.238000Z",
+        "target": null,
+        "worker_generation": 9
+      }
     },
     "w07": {
       "generation": 8,
