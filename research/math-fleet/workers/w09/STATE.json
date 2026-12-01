@@ -557,7 +557,47 @@
         "sha256": "ec7789d8e8a85e25186185ee2ff06ccfecfa94bb49518126081a72bdb7787a01"
       }
     },
-    "upstream_main": "526cee6f471068240309c940a30b20757e0f2dfb"
+    "upstream_main": "526cee6f471068240309c940a30b20757e0f2dfb",
+    "v17_zero_reserve_review": {
+      "canonical_ref_lookup_404": true,
+      "control_acquisition_head": "f374e9293479e9302068e29d3d50609acacab1d8",
+      "default_shard": 8,
+      "exact_target_lease": false,
+      "failed_route": "Restricted exact-rational fixed-policy search at d=8 for e=1..11 did not find an asymptotic coefficient below 49; not exhaustive. Extended search timed out.",
+      "full_availability_verified": false,
+      "independent_review": false,
+      "kernel_checked": false,
+      "lean_available": false,
+      "main": "099ae122fa4a4055418e03952e297907267d30a4",
+      "main_exact_proof_absent": true,
+      "main_proof_tree": "594a221e1c4dd9fc0211b625969dad986c5f9c62",
+      "main_reduction_tree": "2dbbe0f8e3ac23195f5be2b5973c32738dc7d88a",
+      "main_statement_tree": "6f1d69c374f59299e02a6b46a963c0cb5f929e01",
+      "new_acceptances": 0,
+      "new_submissions": 0,
+      "next_action": "Independent mathematical review of zero-reserve Jensen construction, then seek positive-reserve initial comparison only after exact target admission. Preserve pending 64-pair helper review and four previously accepted w09 candidates; recover original logs or legitimately check at current main before publication.",
+      "official_checker_run": false,
+      "original_statement": {
+        "blob": "308e5590ce6dd34c19bad8cfb5a92ca265cc7271",
+        "commit": "972e6293d9f0bbfcbc8930a91220e0a2021f8958",
+        "path": "reductions/mo-264127.R1.lean",
+        "sha256": "fe56f14843835fcbfb13a369adc31a77be468dd88a1c71a4968f31ab02171458"
+      },
+      "prior_optional_packet_decoded": false,
+      "proof_argument": {
+        "blob": "875082915c8b35b71a30c66be8031d958b90eaad",
+        "bytes": 4898,
+        "path": "research/math-fleet/workers/w09/runs/20261201T144536Z/MO264127_H2_ZERO_RESERVE.md",
+        "sha256": "b1d60a8a1805002cd2d39a6e116ddd2d6ff596a44f6f26092a9c3db58dda67ce"
+      },
+      "publication": false,
+      "remaining_gap": "Positive-reserve initial bound. The current extension V=exp(-dt) for positive e does not provide it.",
+      "result": "First four H2 clauses globally, fifth initial assertion when e=0 only, by convex Laplace mixture and weighted Jensen; no full H2 closure",
+      "root_a202941": "w01 assigned and submitted PR133; no duplicate development",
+      "scope": "read_only_ordinary_mathematical_research_partial",
+      "target": "mo-264127.R1.H2",
+      "worker_generation": 7
+    }
   },
   "excluded_targets": {
     "oeis-a117547": {
@@ -592,6 +632,16 @@
     "scope": "independent_cross_shard_counting_review_and_evidence_reconciliation",
     "started_at": "2026-11-30T03:24:42.671000Z",
     "worker_generation": 2
+  },
+  "latest_readonly_research": {
+    "active_target": null,
+    "checkpointed_at": "2026-12-01T14:48:50.548Z",
+    "new_acceptances": 0,
+    "new_submissions": 0,
+    "release_planned_after_checkpoint": true,
+    "report": "research/math-fleet/workers/w09/runs/20261201T144536Z/MO264127_H2_ZERO_RESERVE.md",
+    "run_id": "w09-readonly-research-20261201T144536Z",
+    "worker_generation": 7
   },
   "latest_run": {
     "acquisition_commit": "2b5dd76ee2b7c651d905743ffa97b1aebea513b7",
@@ -633,6 +683,6 @@
   },
   "source_checkpoint": "research/hourly-lean/STATE.json at research/lean-hourly-20261129",
   "status": "bounded_request_static_binding_checked_independent_review_pending",
-  "updated_at": "2026-11-30T13:42:41Z",
+  "updated_at": "2026-12-01T14:48:50.548Z",
   "worker_id": "w09"
 }
