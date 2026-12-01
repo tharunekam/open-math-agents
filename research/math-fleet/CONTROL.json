@@ -17,14 +17,6 @@
   },
   "events": [
     {
-      "at": "2026-11-30T14:24:58Z",
-      "op": "heartbeat",
-      "revision": 656,
-      "run_id": "w04-green14-closure-audit-2026-11-30T132333511Z-z74w3rzy",
-      "target": "Green14.W_3_15.R1.H1.R1.H3.R1.H3.R1.H4",
-      "worker": "w04"
-    },
-    {
       "at": "2026-11-30T14:27:05Z",
       "op": "heartbeat",
       "revision": 657,
@@ -815,9 +807,17 @@
       "run_id": "interactive-w10-20261201T2135Z-verifier",
       "target": null,
       "worker": "w10"
+    },
+    {
+      "at": "2026-12-01T22:18:05Z",
+      "op": "record",
+      "revision": 756,
+      "run_id": "interactive-w01-20261201T2130Z-8eeb505d",
+      "target": "Erdos1135.erdos_1135.R2.H1.R1.H2.R1.H1.R1.H3",
+      "worker": "w01"
     }
   ],
-  "revision": 755,
+  "revision": 756,
   "schema_version": 1,
   "targets": {
     "Erdos1013.erdos_1013.parts.ii.R2.H1": {
@@ -1365,20 +1365,38 @@
             "proof_sha256": "43a6934e744fda4c464939c51f24314743b45e516ece2f61c7bbf9935e1899ea",
             "target_id": "Erdos1135.erdos_1135.R2.H1.R1.H2.R1.H1.R1.H3"
           },
-          "current_checker_status": "pending",
-          "new_independent_mathematical_discovery_count": 0,
-          "prior_receipt_recovered": false,
-          "scope": "For all n > 2048 in the thirteen registered residue classes modulo 256, a shortcut Collatz iterate descends by at least the number of odd steps. Exact H3 only.",
-          "source_review": {
+          "independent_review": {
             "proof_sha256": "43a6934e744fda4c464939c51f24314743b45e516ece2f61c7bbf9935e1899ea",
-            "report_sha256": "77e79ce8b923123ec0220a5608db812d38c696bd3238d23d257725c3f8ba19b1",
+            "report_ref": "https://github.com/tharunekam/open-math-agents/blob/c1ffa6acd7f000e3456a4628cd24a014dbb51fe3/research/math-fleet/workers/w01/runs/20261201T2210Z-erdos1135-checked/INDEPENDENT_RECEIPT_REVIEW.json",
             "reviewer_id": "proof_recovery_review",
             "verdict": "pass"
-          }
+          },
+          "kernel": {
+            "axioms": [
+              "propext",
+              "Classical.choice",
+              "Quot.sound"
+            ],
+            "exit_code": 0,
+            "proof_sha256": "43a6934e744fda4c464939c51f24314743b45e516ece2f61c7bbf9935e1899ea",
+            "report_ref": "https://github.com/tharunekam/open-math-agents/blob/c1ffa6acd7f000e3456a4628cd24a014dbb51fe3/research/math-fleet/workers/w01/runs/20261201T2210Z-erdos1135-checked/proof.log",
+            "sorry_ax": false,
+            "statement_guard": true
+          },
+          "new_independent_mathematical_discovery_count": 0,
+          "official_local": {
+            "checker_revision": "e191f84ed55c2358d609a1160837cbc1397e06bd",
+            "head_sha": "7442df1680e180f6dc0bfd08cef6f9ffca916257",
+            "proof_sha256": "43a6934e744fda4c464939c51f24314743b45e516ece2f61c7bbf9935e1899ea",
+            "report_ref": "https://github.com/tharunekam/open-math-agents/blob/c1ffa6acd7f000e3456a4628cd24a014dbb51fe3/research/math-fleet/workers/w01/runs/20261201T2210Z-erdos1135-checked/result.json",
+            "run_url": "https://github.com/tharunekam/open-math-agents/actions/runs/46754361787",
+            "verdict": "accepted"
+          },
+          "scope": "Exact H3: for n>2048 in thirteen residue classes modulo256, a shortcut Collatz iterate descends by at least its number of odd steps. The Collatz parent remains unresolved."
         },
         "owner": "w01",
-        "stage": "research",
-        "updated_at": "2026-12-01T21:53:51Z"
+        "stage": "official_checked",
+        "updated_at": "2026-12-01T22:18:05Z"
       }
     },
     "Erdos324.erdos_324.R1.H1": {
@@ -4697,7 +4715,7 @@
       }
     }
   },
-  "updated_at": "2026-12-01T21:59:31Z",
+  "updated_at": "2026-12-01T22:18:05Z",
   "upstream_repository": "tharunekam/open-math-agents",
   "workers": {
     "w01": {
