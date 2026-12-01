@@ -17,14 +17,6 @@
   },
   "events": [
     {
-      "at": "2026-12-01T13:45:31.874870Z",
-      "op": "take",
-      "revision": 684,
-      "run_id": "recovery-w01-20261201T124312-c71ceb04",
-      "target": "oeis-a202941",
-      "worker": "w01"
-    },
-    {
       "at": "2026-12-01T13:54:51.978996Z",
       "op": "heartbeat",
       "revision": 685,
@@ -815,9 +807,17 @@
       "run_id": "interactive-w04-20261201T2134Z-green14",
       "target": "mo-264127.R1.H1",
       "worker": "w04"
+    },
+    {
+      "at": "2026-12-01T22:43:17Z",
+      "op": "record",
+      "revision": 784,
+      "run_id": "interactive-w04-20261201T2134Z-green14",
+      "target": "mo-264127.R1.H1",
+      "worker": "w04"
     }
   ],
-  "revision": 783,
+  "revision": 784,
   "schema_version": 1,
   "targets": {
     "Erdos1013.erdos_1013.parts.ii.R2.H1": {
@@ -2133,7 +2133,7 @@
         "proof_sha256": "030fcf9aae327e46a98344865d7e9f1573eb6b0e29af94d2f7e7658dcfff94b3",
         "repair_pr_url": null,
         "run_id": "interactive-w04-20261201T2134Z-green14",
-        "state": "authorized",
+        "state": "reconciled_existing",
         "target": "mo-264127.R1.H1",
         "target_generation": 1,
         "worker": "w04",
@@ -2177,11 +2177,17 @@
             "run_url": "https://github.com/tharunekam/open-math-agents/actions/runs/46760605591",
             "verdict": "accepted"
           },
-          "scope": "Exact H1: all four degree-six and five degree-seven ODE comparisons hold for every nonnegative real time under the original hypotheses. H2 and the full graph theorem remain open."
+          "scope": "Exact H1: all four degree-six and five degree-seven ODE comparisons hold for every nonnegative real time under the original hypotheses. H2 and the full graph theorem remain open.",
+          "submission": {
+            "head_sha": "20da8bbe19a43842c25a3ebaddaa73506753fc9d",
+            "path": "proofs/mo-264127.R1.H1.lean",
+            "pr_url": "https://github.com/tharunekam/open-math-agents/pull/139",
+            "proof_sha256": "030fcf9aae327e46a98344865d7e9f1573eb6b0e29af94d2f7e7658dcfff94b3"
+          }
         },
         "owner": "w04",
-        "stage": "official_checked",
-        "updated_at": "2026-12-01T22:42:00Z"
+        "stage": "submitted",
+        "updated_at": "2026-12-01T22:43:17Z"
       }
     },
     "oeis-a060035.R1.H1": {
@@ -4832,7 +4838,7 @@
       }
     }
   },
-  "updated_at": "2026-12-01T22:42:10Z",
+  "updated_at": "2026-12-01T22:43:17Z",
   "upstream_repository": "tharunekam/open-math-agents",
   "workers": {
     "w01": {
