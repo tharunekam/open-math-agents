@@ -15,14 +15,6 @@
   },
   "events": [
     {
-      "at": "2026-11-30T11:53:58Z",
-      "op": "take",
-      "revision": 589,
-      "run_id": "w05-root-catalog-33b0382d-1c69-4d72-8db3-041ac0ef4e2d",
-      "target": "oeis-a154285.R1.H1",
-      "worker": "w05"
-    },
-    {
       "at": "2026-11-30T11:58:11.975000Z",
       "op": "heartbeat",
       "revision": 590,
@@ -813,9 +805,17 @@
       "run_id": "recovery-w01-20261201T124312-c71ceb04",
       "target": "oeis-a202941",
       "worker": "w01"
+    },
+    {
+      "at": "2026-12-01T14:13:36.766637Z",
+      "op": "record",
+      "revision": 689,
+      "run_id": "recovery-w01-20261201T124312-c71ceb04",
+      "target": "oeis-a202941",
+      "worker": "w01"
     }
   ],
-  "revision": 688,
+  "revision": 689,
   "schema_version": 1,
   "targets": {
     "Erdos1013.erdos_1013.parts.ii.R2.H1": {
@@ -2598,7 +2598,7 @@
         "proof_sha256": "cb6af47a10ead7b15a6d09d180f71af2e9604eec94813965bb9e5b2970ebf2e9",
         "repair_pr_url": null,
         "run_id": "recovery-w01-20261201T124312-c71ceb04",
-        "state": "authorized",
+        "state": "reconciled_existing",
         "target": "oeis-a202941",
         "target_generation": 1,
         "worker": "w01",
@@ -2647,11 +2647,17 @@
           },
           "public_packet_manifest": "https://github.com/tharunekam/open-math-agents/blob/2ed78974eb75387a8738fdbddce93ab5e516e827/research/math-fleet/workers/w01/runs/20261201-a202941-current-head/current-head/manifest.json",
           "research_commit": "2ed78974eb75387a8738fdbddce93ab5e516e827",
-          "scope": "Complete original square-power triangle family, unit endpoints and every odd-prime interior divisibility statement. Derived from credited square denominator results; no new independent discovery or leaderboard credit claim."
+          "scope": "Complete original square-power triangle family, unit endpoints and every odd-prime interior divisibility statement. Derived from credited square denominator results; no new independent discovery or leaderboard credit claim.",
+          "submission": {
+            "head_sha": "5ae45cd00dfe1b9412c7664b5377123c4fbf20b1",
+            "path": "proofs/oeis-a202941.lean",
+            "pr_url": "https://github.com/tharunekam/open-math-agents/pull/133",
+            "proof_sha256": "cb6af47a10ead7b15a6d09d180f71af2e9604eec94813965bb9e5b2970ebf2e9"
+          }
         },
         "owner": "w01",
-        "stage": "official_checked",
-        "updated_at": "2026-12-01T14:10:29.311289Z"
+        "stage": "submitted",
+        "updated_at": "2026-12-01T14:13:36.766637Z"
       }
     },
     "oeis-a203278": {
@@ -4282,7 +4288,7 @@
       }
     }
   },
-  "updated_at": "2026-12-01T14:10:52.616982Z",
+  "updated_at": "2026-12-01T14:13:36.766637Z",
   "upstream_repository": "tharunekam/open-math-agents",
   "workers": {
     "w01": {
