@@ -17,14 +17,6 @@
   },
   "events": [
     {
-      "at": "2026-11-30T12:58:22.299000Z",
-      "op": "acquire",
-      "revision": 613,
-      "run_id": "w02-W22-recovery-20261130T1253Z",
-      "target": null,
-      "worker": "w02"
-    },
-    {
       "at": "2026-11-30T12:59:07.342000Z",
       "op": "heartbeat",
       "revision": 614,
@@ -815,9 +807,17 @@
       "run_id": "w10-e1013-sparse-ratio-20261201T154700Z",
       "target": null,
       "worker": "w10"
+    },
+    {
+      "at": "2026-12-01T15:48:08.829322Z",
+      "op": "release_target",
+      "revision": 713,
+      "run_id": "w05-resume-20261201T1541Z-a154285",
+      "target": "oeis-a154285.R1.H1",
+      "worker": "w05"
     }
   ],
-  "revision": 712,
+  "revision": 713,
   "schema_version": 1,
   "targets": {
     "Erdos1013.erdos_1013.parts.ii.R2.H1": {
@@ -2595,16 +2595,7 @@
     },
     "oeis-a154285.R1.H1": {
       "generation": 2,
-      "lease": {
-        "expires_at": "2026-12-01T17:11:59.469535Z",
-        "heartbeat_at": "2026-12-01T15:41:59.469535Z",
-        "run_id": "w05-resume-20261201T1541Z-a154285",
-        "started_at": "2026-12-01T15:41:59.469535Z",
-        "target": "oeis-a154285.R1.H1",
-        "target_generation": 2,
-        "worker": "w05",
-        "worker_generation": 6
-      },
+      "lease": null,
       "publish_intent": null,
       "record": {
         "evidence": {
@@ -4425,7 +4416,7 @@
       }
     }
   },
-  "updated_at": "2026-12-01T15:47:00.509684Z",
+  "updated_at": "2026-12-01T15:48:08.829322Z",
   "upstream_repository": "tharunekam/open-math-agents",
   "workers": {
     "w01": {
@@ -4472,7 +4463,7 @@
         "heartbeat_at": "2026-12-01T15:41:59.469535Z",
         "run_id": "w05-resume-20261201T1541Z-a154285",
         "started_at": "2026-12-01T15:41:59.469535Z",
-        "target": "oeis-a154285.R1.H1",
+        "target": null,
         "worker_generation": 6
       }
     },
