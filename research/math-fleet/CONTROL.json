@@ -17,14 +17,6 @@
   },
   "events": [
     {
-      "at": "2026-12-01T12:55:22.513035Z",
-      "op": "take",
-      "revision": 675,
-      "run_id": "recovery-w01-20261201T124312-c71ceb04",
-      "target": "oeis-a203278",
-      "worker": "w01"
-    },
-    {
       "at": "2026-12-01T13:04:42.797739Z",
       "op": "heartbeat",
       "revision": 676,
@@ -815,9 +807,17 @@
       "run_id": "interactive-w04-20261201T2134Z-green14",
       "target": "mo-264127.R1.H1",
       "worker": "w04"
+    },
+    {
+      "at": "2026-12-01T22:36:04Z",
+      "op": "record",
+      "revision": 775,
+      "run_id": "interactive-w05-20261201T2134Z-a114786",
+      "target": "oeis-a154285.R1.H1",
+      "worker": "w05"
     }
   ],
-  "revision": 774,
+  "revision": 775,
   "schema_version": 1,
   "targets": {
     "Erdos1013.erdos_1013.parts.ii.R2.H1": {
@@ -2880,63 +2880,28 @@
       "record": {
         "evidence": {
           "artifact": {
-            "head_sha": "7a6e7f0408abb8d852ea703a2867f2d9448a4ad0",
+            "head_sha": "f99e1667b087b7296c7fd0caf3dd3506412c61f6",
             "kind": "exact_target_proof",
             "path": "proofs/oeis-a154285.R1.H1.lean",
             "proof_sha256": "7ff9cd41ca2c085a8f3a80b34563afe74892655de20513b885cdbf03497b1815",
-            "scope": "finite_catalog_intermediate_H1",
             "target_id": "oeis-a154285.R1.H1"
           },
-          "clean_candidate": {
-            "base": "0359fcdc807047ee0eda3b5c83418506e3ac8874",
-            "bytes": 919,
-            "git_blob": "c1f4ef4a83928be9b5562ff35bec1e817d0bdd86",
-            "review_ref": "https://github.com/tharunekam/open-math-agents/blob/24b065432579c37547722e5273c1eace7fee73b5/research/math-fleet/workers/w05/runs/20261130T1202Z-a154285/CLEAN-HEAD-REVIEW.json",
-            "sole_changed_path": "proofs/oeis-a154285.R1.H1.lean",
-            "tree": "7e9b261118012bf472079497fd1bf7ed13dab70e"
+          "checker_request": {
+            "commit": "59cc8241ee1005af7220f0a2b62e543459de2b03",
+            "status": "queued"
           },
-          "final_eligibility": {
-            "all_open_prs": 12,
-            "canonical_branch_absent": true,
-            "checked_filenames": 529,
-            "main": "0359fcdc807047ee0eda3b5c83418506e3ac8874",
-            "matches": 0,
-            "observed_at": "2026-11-30T12:03:18Z",
-            "report_ref": "https://github.com/tharunekam/open-math-agents/blob/24b065432579c37547722e5273c1eace7fee73b5/research/math-fleet/workers/w05/runs/20261130T1202Z-a154285/PREPUBLICATION-1202.json"
-          },
-          "independent_review": {
-            "proof_sha256": "7ff9cd41ca2c085a8f3a80b34563afe74892655de20513b885cdbf03497b1815",
-            "report_ref": "https://github.com/tharunekam/open-math-agents/blob/24b065432579c37547722e5273c1eace7fee73b5/research/math-fleet/workers/w05/runs/20261130T1202Z-a154285/OFFICIAL-CLEAN-HEAD-REVIEW.json",
-            "review_sha256": "c2cf9f463563caec2da44bdce1554fd19dc33837c4554543038f4aca754579f8",
-            "reviewer_id": "max_catalog_known",
+          "complete_evidence_ref": "https://github.com/tharunekam/open-math-agents/tree/c073e3ba3dc405fba4f446ad23e60e408162fc36/research/math-fleet/workers/w05/runs/20261201T2236Z-a154285-exact-check",
+          "new_independent_mathematical_discovery_count": 0,
+          "scope": "Every natural n from5 through300 is an odd prime plus two Lucas numbers, at least one Lucas summand odd; parent and n>300 remain open",
+          "source_review": {
+            "report_ref": "https://github.com/tharunekam/open-math-agents/blob/c073e3ba3dc405fba4f446ad23e60e408162fc36/research/math-fleet/workers/w05/runs/20261201T2236Z-a154285-exact-check/INDEPENDENT_SOURCE_REVIEW.json",
+            "review_sha256": "4f30c4410864dac756361808aa030fb91476ac1ffc569b1fc910f791fbc5f41d",
             "verdict": "pass"
-          },
-          "kernel": {
-            "axioms": [
-              "propext",
-              "Classical.choice",
-              "Quot.sound"
-            ],
-            "exit_code": 0,
-            "proof_sha256": "7ff9cd41ca2c085a8f3a80b34563afe74892655de20513b885cdbf03497b1815",
-            "report_ref": "https://github.com/tharunekam/open-math-agents/blob/24b065432579c37547722e5273c1eace7fee73b5/research/math-fleet/workers/w05/runs/20261130T1202Z-a154285/verdict.json",
-            "sorry_ax": false,
-            "statement_guard": true
-          },
-          "official_local": {
-            "checker_revision": "0359fcdc807047ee0eda3b5c83418506e3ac8874",
-            "head_sha": "7a6e7f0408abb8d852ea703a2867f2d9448a4ad0",
-            "inputs_unchanged_at_candidate_base": true,
-            "proof_sha256": "7ff9cd41ca2c085a8f3a80b34563afe74892655de20513b885cdbf03497b1815",
-            "report_ref": "https://github.com/tharunekam/open-math-agents/blob/24b065432579c37547722e5273c1eace7fee73b5/research/math-fleet/workers/w05/runs/20261130T1202Z-a154285/EVIDENCE.json",
-            "seconds": 104.27,
-            "verdict": "accepted"
-          },
-          "scope": "All 296 integers from 5 through 300 are sums of an odd prime and two Lucas numbers, at least one odd. The larger-range H2 is separate. Known finite mathematics is formalized by an exact kernel-checked cover."
+          }
         },
         "owner": "w05",
-        "stage": "official_checked",
-        "updated_at": "2026-11-30T12:03:54Z"
+        "stage": "research",
+        "updated_at": "2026-12-01T22:36:04Z"
       }
     },
     "oeis-a202941": {
@@ -4821,7 +4786,7 @@
       }
     }
   },
-  "updated_at": "2026-12-01T22:31:58Z",
+  "updated_at": "2026-12-01T22:36:04Z",
   "upstream_repository": "tharunekam/open-math-agents",
   "workers": {
     "w01": {
