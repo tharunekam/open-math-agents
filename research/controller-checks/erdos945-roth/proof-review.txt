@@ -1,0 +1,12 @@
+Independent mathematical review of Erdos945.erdos_945.variants.constant.R2.H2.R1.H2
+
+Proof SHA-256: 3ed1999125c769ec2cf96f7e9eafc8e9408121d93fac8b77fd881b851926d907
+Registered parent reduction Git blob: f303884eae86ca468af453fc29e0be78d931b647
+Mathlib revision: 0df444a360eaa60ab8c11dca51a86af692955474
+Mathlib theorem: roth_3ap_theorem_nat, Mathlib/Combinatorics/Additive/Corner/Roth.lean
+
+For each s contained in (n,n+16k], subtraction of n+1 is an injection into {0,...,16k-1}. The translated set A has cardinality |s|>k, so it meets Roth's density threshold (1/16)(16k). Choosing K=cornersTheoremBound((1/16)/3) suffices uniformly, because K≤k implies K≤16k. The pinned Mathlib theorem then rules out A being three-term-arithmetic-progression-free.
+
+If a+c=2b with a,b,c in A and a≠b, the case a<b gives c>b and difference b−a. The case b<a gives c<b and difference b−c. Restoring the offset n+1 therefore yields u,u+d,u+2d in s with d>0 in every case. The proof verifies both cases and credits @git-xuan for the reduction and argument. It discharges the finite Roth lemma. The separate H1 hypothesis remains in the parent reduction.
+
+The reviewed proof has a valid mathematical argument and matches the registered H2 statement. This is a static review. Lean compilation and the axiom audit have their own hosted-verifier evidence.
