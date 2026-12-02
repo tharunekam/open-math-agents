@@ -17,14 +17,6 @@
   },
   "events": [
     {
-      "at": "2026-12-01T20:36:18.472903Z",
-      "op": "heartbeat",
-      "revision": 729,
-      "run_id": "w08-scheduled-recovery-20261201T2022Z",
-      "target": "oeis-a267861.R1.H1",
-      "worker": "w08"
-    },
-    {
       "at": "2026-12-01T20:41:39.044274Z",
       "op": "finish",
       "revision": 730,
@@ -815,9 +807,17 @@
       "run_id": "interactive-w08-20261202T0521Z-mo460505",
       "target": "mo-460505",
       "worker": "w08"
+    },
+    {
+      "at": "2026-12-02T05:21:09.570810Z",
+      "op": "record",
+      "revision": 829,
+      "run_id": "interactive-w08-20261202T0521Z-mo460505",
+      "target": "mo-460505",
+      "worker": "w08"
     }
   ],
-  "revision": 828,
+  "revision": 829,
   "schema_version": 1,
   "targets": {
     "Erdos1013.erdos_1013.parts.ii.R2.H1": {
@@ -2401,7 +2401,36 @@
         "worker_generation": 8
       },
       "publish_intent": null,
-      "record": null
+      "record": {
+        "evidence": {
+          "artifact": {
+            "head_sha": "86dafcbd1c8d7416454cc9cd5824b5f3ae640c84",
+            "kind": "research",
+            "path": "research/math-fleet/workers/w08/runs/20261202T0517Z-mo460505/obstruction.md",
+            "proof_sha256": "43d1375784b64618c15b08089566530cf8e709ff8ae08bb44ae52939c6f1ff16",
+            "target_id": "mo-460505"
+          },
+          "canonical_accepted": false,
+          "canonical_submission": null,
+          "full_original_solution": false,
+          "independent_finite_check": {
+            "algorithm": "Residue-difference enumeration independently checks bit-mask plane intersection enumeration",
+            "compatible_pairs": [
+              0,
+              0
+            ],
+            "needed_multiplier_rows": [
+              11,
+              30
+            ],
+            "report_ref": "https://github.com/tharunekam/open-math-agents/blob/86dafcbd1c8d7416454cc9cd5824b5f3ae640c84/research/math-fleet/workers/w08/runs/20261202T0517Z-mo460505/cyclic_planes_results.json"
+          },
+          "scope": "Partial obstruction only: a regular cyclic C133 must be self-normalizing at parameters(v,k,m)=(133,3,13). Full original existence question remains unresolved."
+        },
+        "owner": "w08",
+        "stage": "research",
+        "updated_at": "2026-12-02T05:21:09.570810Z"
+      }
     },
     "mo-503885": {
       "generation": 1,
@@ -5164,7 +5193,7 @@
       }
     }
   },
-  "updated_at": "2026-12-02T05:17:02.591590Z",
+  "updated_at": "2026-12-02T05:21:09.570810Z",
   "upstream_repository": "tharunekam/open-math-agents",
   "workers": {
     "w01": {
