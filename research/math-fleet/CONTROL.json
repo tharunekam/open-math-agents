@@ -17,14 +17,6 @@
   },
   "events": [
     {
-      "at": "2026-12-01T20:34:44.746286Z",
-      "op": "record",
-      "revision": 728,
-      "run_id": "w08-scheduled-recovery-20261201T2022Z",
-      "target": "oeis-a267861.R1.H1",
-      "worker": "w08"
-    },
-    {
       "at": "2026-12-01T20:36:18.472903Z",
       "op": "heartbeat",
       "revision": 729,
@@ -815,9 +807,17 @@
       "run_id": "interactive-w09-20261202T0521Z-mo511399",
       "target": "mo-511399",
       "worker": "w09"
+    },
+    {
+      "at": "2026-12-02T05:17:02.591590Z",
+      "op": "acquire",
+      "revision": 828,
+      "run_id": "interactive-w08-20261202T0521Z-mo460505",
+      "target": "mo-460505",
+      "worker": "w08"
     }
   ],
-  "revision": 827,
+  "revision": 828,
   "schema_version": 1,
   "targets": {
     "Erdos1013.erdos_1013.parts.ii.R2.H1": {
@@ -2387,6 +2387,21 @@
         "stage": "official_checked",
         "updated_at": "2026-12-02T04:27:44.639686Z"
       }
+    },
+    "mo-460505": {
+      "generation": 1,
+      "lease": {
+        "expires_at": "2026-12-02T06:47:02.591590Z",
+        "heartbeat_at": "2026-12-02T05:17:02.591590Z",
+        "run_id": "interactive-w08-20261202T0521Z-mo460505",
+        "started_at": "2026-12-02T05:17:02.591590Z",
+        "target": "mo-460505",
+        "target_generation": 1,
+        "worker": "w08",
+        "worker_generation": 8
+      },
+      "publish_intent": null,
+      "record": null
     },
     "mo-503885": {
       "generation": 1,
@@ -5149,7 +5164,7 @@
       }
     }
   },
-  "updated_at": "2026-12-02T05:16:54.517215Z",
+  "updated_at": "2026-12-02T05:17:02.591590Z",
   "upstream_repository": "tharunekam/open-math-agents",
   "workers": {
     "w01": {
@@ -5202,8 +5217,15 @@
       "lease": null
     },
     "w08": {
-      "generation": 7,
-      "lease": null
+      "generation": 8,
+      "lease": {
+        "expires_at": "2026-12-02T06:47:02.591590Z",
+        "heartbeat_at": "2026-12-02T05:17:02.591590Z",
+        "run_id": "interactive-w08-20261202T0521Z-mo460505",
+        "started_at": "2026-12-02T05:17:02.591590Z",
+        "target": "mo-460505",
+        "worker_generation": 8
+      }
     },
     "w09": {
       "generation": 11,
