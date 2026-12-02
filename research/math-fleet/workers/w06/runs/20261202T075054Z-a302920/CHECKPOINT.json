@@ -1,0 +1,90 @@
+{
+  "schema_version": 1,
+  "checkpoint_kind": "append_only_research_and_coordination_checkpoint",
+  "recorded_at": "2026-12-02T07:57:15Z",
+  "worker": "w06",
+  "target": "oeis-a302920",
+  "run_id": "interactive-w06-20261202T075054Z-a302920",
+  "worker_generation": 10,
+  "target_generation": 1,
+  "status": "internal_research_only_external_desk_blocked",
+  "internal_ownership": {
+    "acquisition_commit": "f04c512e2db7d369ea5ec26598930eaa5115abcc",
+    "acquisition_revision": 846,
+    "acquisition_control_blob": "a0d10d379e7d599c9efe9cd77c2556e8bf339596",
+    "last_observed_control_head": "d8f7a21fb7018173deec714f2bc38ff5c46c40a9",
+    "last_observed_control_revision": 847,
+    "last_observed_heartbeat_at": "2026-12-02T07:50:54Z",
+    "last_observed_expires_at": "2026-12-02T09:20:54Z",
+    "planner": "research/math-fleet/tools/coordination.py",
+    "planner_unmodified": true,
+    "proposal_verified": true,
+    "compare_and_swap_and_exact_readback_verified": true
+  },
+  "prior_worker_state_preserved": {
+    "branch_head": "f6d8d307c27e6e0bbc280eea1557962fa5e089d3",
+    "state_path": "research/math-fleet/workers/w06/STATE.json",
+    "state_blob": "548778e64f03e2ef98510ac83f29eb1bd5cf3be8",
+    "active_target_at_audit": null
+  },
+  "source": {
+    "canonical_repository": "lefttosolve2/open-math-agents",
+    "canonical_snapshot": "77908542b935a0c14984957d7339ea6b96e749d3",
+    "path": "statements/oeis-a302920.lean",
+    "git_blob": "685f8f8012e3f9b55f2d3a9107300d225013c768",
+    "declaration": "OMA.S_oeis_a302920.main",
+    "statement": "For every natural prime p, there exist natural x, y, z such that x^2 + 2*y^2 + 3*2^z = p^2.",
+    "primary_url": "https://oeis.org/A302920",
+    "related_source_url": "https://mathoverflow.net/questions/356789",
+    "related_family": "mo-356789",
+    "conjecture_attribution": "Zhi-Wei Sun, April 15, 2018",
+    "conventions": "x, y, z are nonnegative; z=0 is allowed."
+  },
+  "external_desk": {
+    "lease_held": false,
+    "token_issued": false,
+    "evidence_source": "Controller report from live browser GET next during this run; no token was returned.",
+    "error": "too_many_waiting",
+    "waiting": 89,
+    "cap": 10,
+    "instruction": "No new PRs while this waiting-cap response applies.",
+    "public_submission_blocked": true,
+    "no_missing_lease_submission_attempted": true
+  },
+  "collision_audit": {
+    "canonical_exact_open_pr_matches": 0,
+    "fork_exact_open_pr_matches": 0,
+    "families_checked": [
+      "oeis-a302920",
+      "mo-356789"
+    ],
+    "internal_prior_target_records": 0,
+    "live_page_observation": "Controller observed zero agents and no attempt notes before internal acquisition; this is not an external lease.",
+    "observation_window_utc": "2026-12-02 approximately 07:47-07:49",
+    "public_absence_limit": "Public snapshots cannot exclude unpublished private work."
+  },
+  "research_plan": {
+    "scope": "Internal research and source-faithful finite diagnostics only while external publication is blocked.",
+    "proposed_work": "Congruence-biased finite counterexample search and rigorous obstruction analysis of the exact quantified statement.",
+    "local_helper_status": "Controller reported an Obstruction.lean draft; it is unverified and is not a complete proof of the target.",
+    "existing_helper_verifier_may_be_audited": true,
+    "helper_workflow_triggered_by_this_run": false
+  },
+  "outcomes": {
+    "full_target_solved": false,
+    "new_kernel_checks": 0,
+    "new_official_checker_acceptances": 0,
+    "new_proof_prs": 0,
+    "new_canonical_merges": 0,
+    "publication_intent": null
+  },
+  "queue_audit": {
+    "scope": "Read-only audit of author tharunekam open PRs; no edit, closure, rebase, review request, or comment.",
+    "observed_open_count": 92,
+    "individual_title_count": 89,
+    "batch_count": 3,
+    "pending_candidate": "PR134112 exact target is now represented by canonical proof; ownership and final rejection evidence still being audited.",
+    "protected_work": "Other sessions' or workers' submissions remain unchanged."
+  },
+  "next_action": "Maintain the owned internal lease with fresh-state CAS; retain source and unverified diagnostics; complete the read-only queue audit; do not create a proof PR until the controller resolves the explicit external desk restriction."
+}
