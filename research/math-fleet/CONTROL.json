@@ -17,14 +17,6 @@
   },
   "events": [
     {
-      "at": "2026-12-01T21:41:38Z",
-      "op": "heartbeat",
-      "revision": 742,
-      "run_id": "interactive-w10-20261201T2135Z-verifier",
-      "target": null,
-      "worker": "w10"
-    },
-    {
       "at": "2026-12-01T21:45:00Z",
       "op": "observe_acceptance",
       "revision": 743,
@@ -815,9 +807,17 @@
       "run_id": "interactive-w10-20261202T0633Z-a401119",
       "target": "oeis-a401119",
       "worker": "w10"
+    },
+    {
+      "at": "2026-12-02T07:33:05Z",
+      "op": "acquire",
+      "revision": 842,
+      "run_id": "manual-w04-20261202-mo264127-followthrough",
+      "target": "mo-264127.R1.H1",
+      "worker": "w04"
     }
   ],
-  "revision": 841,
+  "revision": 842,
   "schema_version": 1,
   "targets": {
     "Erdos1013.erdos_1013.parts.ii.R2.H1": {
@@ -1854,16 +1854,7 @@
     },
     "Green14.W_3_15.R1.H1.R1.H3.R1.H3.R1.H4": {
       "generation": 3,
-      "lease": {
-        "expires_at": "2026-12-02T00:29:26Z",
-        "heartbeat_at": "2026-12-01T22:59:26Z",
-        "run_id": "interactive-w04-20261201T2134Z-green14",
-        "started_at": "2026-12-01T21:30:58Z",
-        "target": "Green14.W_3_15.R1.H1.R1.H3.R1.H3.R1.H4",
-        "target_generation": 3,
-        "worker": "w04",
-        "worker_generation": 7
-      },
+      "lease": null,
       "publish_intent": null,
       "record": {
         "evidence": {
@@ -2165,8 +2156,17 @@
       }
     },
     "mo-264127.R1.H1": {
-      "generation": 1,
-      "lease": null,
+      "generation": 2,
+      "lease": {
+        "expires_at": "2026-12-02T09:03:05Z",
+        "heartbeat_at": "2026-12-02T07:33:05Z",
+        "run_id": "manual-w04-20261202-mo264127-followthrough",
+        "started_at": "2026-12-02T07:33:05Z",
+        "target": "mo-264127.R1.H1",
+        "target_generation": 2,
+        "worker": "w04",
+        "worker_generation": 8
+      },
       "publish_intent": {
         "branch": "math-fleet/proof/141bc5d1f2f02d758894bcb1761b4e25c39b34001ef314912b9e499e512d1c65",
         "expires_at": "2026-12-01T22:52:10Z",
@@ -5309,7 +5309,7 @@
       "record": null
     }
   },
-  "updated_at": "2026-12-02T07:31:30.977647Z",
+  "updated_at": "2026-12-02T07:33:05Z",
   "upstream_repository": "tharunekam/open-math-agents",
   "workers": {
     "w01": {
@@ -5346,14 +5346,14 @@
       }
     },
     "w04": {
-      "generation": 7,
+      "generation": 8,
       "lease": {
-        "expires_at": "2026-12-02T00:29:26Z",
-        "heartbeat_at": "2026-12-01T22:59:26Z",
-        "run_id": "interactive-w04-20261201T2134Z-green14",
-        "started_at": "2026-12-01T21:30:58Z",
-        "target": "Green14.W_3_15.R1.H1.R1.H3.R1.H3.R1.H4",
-        "worker_generation": 7
+        "expires_at": "2026-12-02T09:03:05Z",
+        "heartbeat_at": "2026-12-02T07:33:05Z",
+        "run_id": "manual-w04-20261202-mo264127-followthrough",
+        "started_at": "2026-12-02T07:33:05Z",
+        "target": "mo-264127.R1.H1",
+        "worker_generation": 8
       }
     },
     "w05": {
