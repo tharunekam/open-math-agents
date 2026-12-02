@@ -17,14 +17,6 @@
   },
   "events": [
     {
-      "at": "2026-12-01T15:00:43.051702Z",
-      "op": "authorize_publish",
-      "revision": 699,
-      "run_id": "recovery-w01-20261201T124312-c71ceb04",
-      "target": "mo-107955",
-      "worker": "w01"
-    },
-    {
       "at": "2026-12-01T15:02:25.722592Z",
       "op": "record",
       "revision": 700,
@@ -815,9 +807,17 @@
       "run_id": "20261202T014400Z-mo259173-digit-review",
       "target": "mo-259173",
       "worker": "w05"
+    },
+    {
+      "at": "2026-12-02T02:39:59.138595Z",
+      "op": "acquire",
+      "revision": 799,
+      "run_id": "interactive-w10-20261202T023959Z-mo341854",
+      "target": "mo-341854",
+      "worker": "w10"
     }
   ],
-  "revision": 798,
+  "revision": 799,
   "schema_version": 1,
   "targets": {
     "Erdos1013.erdos_1013.parts.ii.R2.H1": {
@@ -2238,6 +2238,21 @@
         "stage": "submitted",
         "updated_at": "2026-12-01T22:43:17Z"
       }
+    },
+    "mo-341854": {
+      "generation": 1,
+      "lease": {
+        "expires_at": "2026-12-02T04:09:59.138595Z",
+        "heartbeat_at": "2026-12-02T02:39:59.138595Z",
+        "run_id": "interactive-w10-20261202T023959Z-mo341854",
+        "started_at": "2026-12-02T02:39:59.138595Z",
+        "target": "mo-341854",
+        "target_generation": 1,
+        "worker": "w10",
+        "worker_generation": 10
+      },
+      "publish_intent": null,
+      "record": null
     },
     "oeis-a060035.R1.H1": {
       "generation": 1,
@@ -4920,7 +4935,7 @@
       }
     }
   },
-  "updated_at": "2026-12-02T01:44:20.467497Z",
+  "updated_at": "2026-12-02T02:39:59.138595Z",
   "upstream_repository": "tharunekam/open-math-agents",
   "workers": {
     "w01": {
@@ -4988,14 +5003,14 @@
       "lease": null
     },
     "w10": {
-      "generation": 9,
+      "generation": 10,
       "lease": {
-        "expires_at": "2026-12-02T00:09:47Z",
-        "heartbeat_at": "2026-12-01T22:39:47Z",
-        "run_id": "interactive-w10-20261201T2135Z-verifier",
-        "started_at": "2026-12-01T21:34:22Z",
-        "target": null,
-        "worker_generation": 9
+        "expires_at": "2026-12-02T04:09:59.138595Z",
+        "heartbeat_at": "2026-12-02T02:39:59.138595Z",
+        "run_id": "interactive-w10-20261202T023959Z-mo341854",
+        "started_at": "2026-12-02T02:39:59.138595Z",
+        "target": "mo-341854",
+        "worker_generation": 10
       }
     }
   }
