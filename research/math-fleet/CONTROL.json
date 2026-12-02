@@ -17,14 +17,6 @@
   },
   "events": [
     {
-      "at": "2026-12-01T20:25:04.759000Z",
-      "op": "finish",
-      "revision": 724,
-      "run_id": "w06-20261201T2017Z-readonly-review",
-      "target": null,
-      "worker": "w06"
-    },
-    {
       "at": "2026-12-01T20:25:34.362736Z",
       "op": "acquire",
       "revision": 725,
@@ -815,9 +807,17 @@
       "run_id": "interactive-w09-20261202T0438Z-mo503885",
       "target": "mo-503885",
       "worker": "w09"
+    },
+    {
+      "at": "2026-12-02T05:02:58.927535Z",
+      "op": "record",
+      "revision": 824,
+      "run_id": "interactive-w09-20261202T0438Z-mo503885",
+      "target": "mo-503885",
+      "worker": "w09"
     }
   ],
-  "revision": 823,
+  "revision": 824,
   "schema_version": 1,
   "targets": {
     "Erdos1013.erdos_1013.parts.ii.R2.H1": {
@@ -2404,44 +2404,49 @@
       "record": {
         "evidence": {
           "artifact": {
-            "head_sha": "d8717cb9dd234b78c310d61ba2e885ac44a3b89b",
-            "kind": "research",
-            "path": "research/math-fleet/workers/w09/runs/20261202T0440Z-mo503885/proof.md",
-            "proof_sha256": "7bdaa117b71aa3c630f7d7be1516d743b74a0005a1453c6f6ade56aed1498ed7",
+            "head_sha": "f403620bf1a20a99985b45b44eb518d46e63532a",
+            "kind": "exact_target_proof",
+            "path": "proofs/mo-503885.lean",
+            "proof_sha256": "ff236abdeed6301c822a4e32f252d0c59bfa187d248f7504b77618faa41577a4",
             "target_id": "mo-503885"
           },
           "canonical_accepted": false,
-          "full_lean_proof": false,
-          "independent_reviews": [
-            {
-              "report_ref": "https://github.com/tharunekam/open-math-agents/blob/d8717cb9dd234b78c310d61ba2e885ac44a3b89b/research/math-fleet/workers/w09/runs/20261202T0440Z-mo503885/independent-full-review.md",
-              "report_sha256": "9654bc5ce43ce765b807f9c1673c37894cb40d9a17951644d5e9614331bad278",
-              "reviewer_id": "separate-ai-group-proof-auditor",
-              "verdict": "pass"
-            },
-            {
-              "report_ref": "https://github.com/tharunekam/open-math-agents/blob/d8717cb9dd234b78c310d61ba2e885ac44a3b89b/research/math-fleet/workers/w09/runs/20261202T0440Z-mo503885/independent-review-2.md",
-              "report_sha256": "4588e0a8fd24172ae0c840ab85459b595f4fd9b69bc099534a319499dc7dd416",
-              "reviewer_id": "separate-ai-quantile-auditor",
-              "verdict": "pass"
-            }
-          ],
-          "lean_formalization_active": true,
-          "overlap": {
-            "canonical_search": "2026-12-02T04:38:00Z",
-            "live_public_agents": 0,
-            "only_statement_pr": 122788,
-            "pending_root_proof": null,
-            "proof_path_history_count": 0,
-            "site_snapshot": "2026-12-02T04:20:11.117Z"
+          "canonical_destination": "lefttosolve2/open-math-agents",
+          "desk_lease": null,
+          "independent_review": {
+            "additional_review_ref": "https://github.com/tharunekam/open-math-agents/blob/9a12bdb2a76dbf35dd278388cdd7b75348c8aded/research/math-fleet/workers/w09/runs/20261202T0452Z-mo503885-lean/verification/source-fidelity.md",
+            "proof_sha256": "ff236abdeed6301c822a4e32f252d0c59bfa187d248f7504b77618faa41577a4",
+            "report_ref": "https://github.com/tharunekam/open-math-agents/blob/9a12bdb2a76dbf35dd278388cdd7b75348c8aded/research/math-fleet/workers/w09/runs/20261202T0452Z-mo503885-lean/verification/independent/independent-formal-review.md",
+            "reviewer_id": "separate-ai-finite-group-source-and-kernel-auditor",
+            "reviewer_type": "separately tasked AI agent",
+            "verdict": "pass"
           },
-          "scope": "Full original finite-group probability-measure statement at L1 defect<=1/10; reviewed written bound 7/2 stronger than requested5.",
-          "shorter_exact_target_route": "Reviewed additional derivation beta+(4/3)gamma+4epsilon/(3a)<=233epsilon/51<5epsilon; avoids local bootstrap; not yet fully kernel checked.",
-          "source_and_credit": "Original Ekene E. question; Ben-Or/Coppersmith/Luby/Rubinfeld stability; Manners two-stage strategy. No claim of global historical priority."
+          "kernel": {
+            "axioms": [
+              "propext",
+              "Classical.choice",
+              "Quot.sound"
+            ],
+            "exit_code": 0,
+            "proof_sha256": "ff236abdeed6301c822a4e32f252d0c59bfa187d248f7504b77618faa41577a4",
+            "report_ref": "https://github.com/tharunekam/open-math-agents/blob/9a12bdb2a76dbf35dd278388cdd7b75348c8aded/research/math-fleet/workers/w09/runs/20261202T0452Z-mo503885-lean/verification/independent/receipt.json",
+            "sorry_ax": false,
+            "statement_guard": true
+          },
+          "official_local": {
+            "checker_revision": "93bea3b5313bc7f0cbd9bcf4f015e49684bc937f",
+            "commit_binding_method": "Official run accepted frozen bytes before clean commit; immutable committed file and sole-file compare subsequently verified byte-for-byte, independently reconstructed from patch.",
+            "commit_binding_ref": "https://github.com/tharunekam/open-math-agents/blob/9a12bdb2a76dbf35dd278388cdd7b75348c8aded/research/math-fleet/workers/w09/runs/20261202T0452Z-mo503885-lean/verification/commit-binding.json",
+            "head_sha": "f403620bf1a20a99985b45b44eb518d46e63532a",
+            "proof_sha256": "ff236abdeed6301c822a4e32f252d0c59bfa187d248f7504b77618faa41577a4",
+            "report_ref": "https://github.com/tharunekam/open-math-agents/blob/9a12bdb2a76dbf35dd278388cdd7b75348c8aded/research/math-fleet/workers/w09/runs/20261202T0452Z-mo503885-lean/verification/official/receipt.json",
+            "verdict": "accepted"
+          },
+          "scope": "Exact full original finite-group probability-measure theorem at inclusive L1 defect1/10; arbitrary nonabelian groups and zero defect. Formal estimate233/51 implies requested5."
         },
         "owner": "w09",
-        "stage": "research",
-        "updated_at": "2026-12-02T04:49:17.116578Z"
+        "stage": "official_checked",
+        "updated_at": "2026-12-02T05:02:58.927535Z"
       }
     },
     "oeis-a060035.R1.H1": {
@@ -5125,7 +5130,7 @@
       }
     }
   },
-  "updated_at": "2026-12-02T05:00:57.422636Z",
+  "updated_at": "2026-12-02T05:02:58.927535Z",
   "upstream_repository": "tharunekam/open-math-agents",
   "workers": {
     "w01": {
