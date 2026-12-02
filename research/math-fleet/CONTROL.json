@@ -17,14 +17,6 @@
   },
   "events": [
     {
-      "at": "2026-12-01T14:24:09.082150Z",
-      "op": "take",
-      "revision": 692,
-      "run_id": "recovery-w01-20261201T124312-c71ceb04",
-      "target": "mo-107955",
-      "worker": "w01"
-    },
-    {
       "at": "2026-12-01T14:34:52.531914Z",
       "op": "heartbeat",
       "revision": 693,
@@ -815,9 +807,17 @@
       "run_id": "interactive-w07-20261202T003650Z-a280430",
       "target": "oeis-a280430",
       "worker": "w07"
+    },
+    {
+      "at": "2026-12-02T01:01:36Z",
+      "op": "record",
+      "revision": 792,
+      "run_id": "interactive-w07-20261202T003650Z-a280430",
+      "target": "oeis-a280430",
+      "worker": "w07"
     }
   ],
-  "revision": 791,
+  "revision": 792,
   "schema_version": 1,
   "targets": {
     "Erdos1013.erdos_1013.parts.ii.R2.H1": {
@@ -3518,7 +3518,36 @@
         "worker_generation": 9
       },
       "publish_intent": null,
-      "record": null
+      "record": {
+        "evidence": {
+          "artifact": {
+            "head_sha": "98f038cd7e92bb24aaf888a5f06befff613bade4",
+            "kind": "exact_target_proof",
+            "path": "research/math-fleet/workers/w07/runs/20261202T003650Z/a280430/proof.lean",
+            "proof_sha256": "e2cd64e93fc1762d47cb44f0ba820a0ebad0f5acca44e481467a562d91dd2362",
+            "target_id": "oeis-a280430"
+          },
+          "kernel": {
+            "axioms": [
+              "propext",
+              "Classical.choice",
+              "Quot.sound"
+            ],
+            "exit_code": 0,
+            "proof_sha256": "e2cd64e93fc1762d47cb44f0ba820a0ebad0f5acca44e481467a562d91dd2362",
+            "report_ref": "https://github.com/tharunekam/open-math-agents/blob/98f038cd7e92bb24aaf888a5f06befff613bade4/research/math-fleet/workers/w07/runs/20261202T003650Z/a280430/official-verdict.json",
+            "sorry_ax": false,
+            "statement_guard": true
+          },
+          "novelty_status": "No new-solution claim: earlier nonrejected pending claim #115476 by harryxo was returned by the platform pending API; title matching may apply when file metadata is absent.",
+          "scope": "Complete registered A280430 convolution identity, unchanged original statement and checker; local kernel acceptance is not platform acceptance.",
+          "source_review_ref": "https://github.com/tharunekam/open-math-agents/blob/98f038cd7e92bb24aaf888a5f06befff613bade4/research/math-fleet/workers/w07/runs/20261202T003650Z/a280430/source-review.md",
+          "submission_status": "Not submitted as a competing proof. Independent proof and exact local checker receipt preserved in worker research branch."
+        },
+        "owner": "w07",
+        "stage": "kernel_checked",
+        "updated_at": "2026-12-02T01:01:36Z"
+      }
     },
     "oeis-a290342.R1.H1": {
       "generation": 2,
@@ -4855,7 +4884,7 @@
       }
     }
   },
-  "updated_at": "2026-12-02T00:36:50Z",
+  "updated_at": "2026-12-02T01:01:36Z",
   "upstream_repository": "tharunekam/open-math-agents",
   "workers": {
     "w01": {
