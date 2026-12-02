@@ -17,14 +17,6 @@
   },
   "events": [
     {
-      "at": "2026-12-01T21:36:56Z",
-      "op": "heartbeat",
-      "revision": 739,
-      "run_id": "interactive-w01-20261201T2130Z-8eeb505d",
-      "target": "mo-138313",
-      "worker": "w01"
-    },
-    {
       "at": "2026-12-01T21:41:15Z",
       "op": "heartbeat",
       "revision": 740,
@@ -815,9 +807,17 @@
       "run_id": "interactive-w10-20261202T0633Z-a401119",
       "target": "oeis-a401119",
       "worker": "w10"
+    },
+    {
+      "at": "2026-12-02T07:22:52Z",
+      "op": "acquire",
+      "revision": 839,
+      "run_id": "interactive-w01-20261202-prime-cyclic-4e455d22",
+      "target": "research-mo-512339-prime-cyclic",
+      "worker": "w01"
     }
   ],
-  "revision": 838,
+  "revision": 839,
   "schema_version": 1,
   "targets": {
     "Erdos1013.erdos_1013.parts.ii.R2.H1": {
@@ -3864,16 +3864,7 @@
     },
     "oeis-a290342.R1.H1": {
       "generation": 2,
-      "lease": {
-        "expires_at": "2026-12-02T00:29:16Z",
-        "heartbeat_at": "2026-12-01T22:59:16Z",
-        "run_id": "interactive-w01-20261201T2130Z-8eeb505d",
-        "started_at": "2026-12-01T21:28:05.955400Z",
-        "target": "oeis-a290342.R1.H1",
-        "target_generation": 2,
-        "worker": "w01",
-        "worker_generation": 14
-      },
+      "lease": null,
       "publish_intent": null,
       "record": {
         "evidence": {
@@ -5257,20 +5248,35 @@
         "stage": "kernel_checked",
         "updated_at": "2026-11-30T05:06:02.723915Z"
       }
+    },
+    "research-mo-512339-prime-cyclic": {
+      "generation": 1,
+      "lease": {
+        "expires_at": "2026-12-02T08:52:52Z",
+        "heartbeat_at": "2026-12-02T07:22:52Z",
+        "run_id": "interactive-w01-20261202-prime-cyclic-4e455d22",
+        "started_at": "2026-12-02T07:22:52Z",
+        "target": "research-mo-512339-prime-cyclic",
+        "target_generation": 1,
+        "worker": "w01",
+        "worker_generation": 15
+      },
+      "publish_intent": null,
+      "record": null
     }
   },
-  "updated_at": "2026-12-02T06:48:27.784276Z",
+  "updated_at": "2026-12-02T07:22:52Z",
   "upstream_repository": "tharunekam/open-math-agents",
   "workers": {
     "w01": {
-      "generation": 14,
+      "generation": 15,
       "lease": {
-        "expires_at": "2026-12-02T00:29:16Z",
-        "heartbeat_at": "2026-12-01T22:59:16Z",
-        "run_id": "interactive-w01-20261201T2130Z-8eeb505d",
-        "started_at": "2026-12-01T21:28:05.955400Z",
-        "target": "oeis-a290342.R1.H1",
-        "worker_generation": 14
+        "expires_at": "2026-12-02T08:52:52Z",
+        "heartbeat_at": "2026-12-02T07:22:52Z",
+        "run_id": "interactive-w01-20261202-prime-cyclic-4e455d22",
+        "started_at": "2026-12-02T07:22:52Z",
+        "target": "research-mo-512339-prime-cyclic",
+        "worker_generation": 15
       }
     },
     "w02": {
