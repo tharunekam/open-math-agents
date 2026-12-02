@@ -17,14 +17,6 @@
   },
   "events": [
     {
-      "at": "2026-12-01T19:38:50Z",
-      "op": "acquire",
-      "revision": 718,
-      "run_id": "w09-d10-certificate-20261201T193850Z",
-      "target": null,
-      "worker": "w09"
-    },
-    {
       "at": "2026-12-01T19:42:37Z",
       "op": "finish",
       "revision": 719,
@@ -815,9 +807,17 @@
       "run_id": "interactive-w02-20261202T0402Z-mo387302",
       "target": "mo-387302",
       "worker": "w02"
+    },
+    {
+      "at": "2026-12-02T04:27:44.639686Z",
+      "op": "record",
+      "revision": 818,
+      "run_id": "interactive-w02-20261202T0402Z-mo387302",
+      "target": "mo-387302",
+      "worker": "w02"
     }
   ],
-  "revision": 817,
+  "revision": 818,
   "schema_version": 1,
   "targets": {
     "Erdos1013.erdos_1013.parts.ii.R2.H1": {
@@ -2340,32 +2340,48 @@
       "record": {
         "evidence": {
           "artifact": {
-            "head_sha": "6d6df0b88fad0791ec9b868273e521a9b544ddea",
-            "kind": "research",
-            "path": "research/math-fleet/workers/w02/runs/20261202T0405Z-mo387302/counterexample.md",
-            "proof_sha256": "eecd2e022bdefacf78f7316d050a55e1f491733b6f03e31091f3cf65297566fe",
+            "head_sha": "093ea227def3252497f8b434ccbda53c6dfd5006",
+            "kind": "exact_target_disproof",
+            "path": "proofs/mo-387302.lean",
+            "proof_sha256": "14558c3f5e7ced4b6ee433680b1bd3ec22c8abc713543089ced8b73314f80a13",
             "target_id": "mo-387302"
           },
           "canonical_accepted": false,
-          "canonical_discussion_url": "https://github.com/lefttosolve2/open-math-agents/pull/122634#issuecomment-7334582458",
-          "full_lean_proof": false,
+          "canonical_destination": "lefttosolve2/open-math-agents",
+          "existing_written_discussion": "https://github.com/lefttosolve2/open-math-agents/pull/122634#issuecomment-7334582458",
           "independent_review": {
-            "kind": "separately tasked AI mathematical and source review",
-            "report_ref": "https://github.com/tharunekam/open-math-agents/blob/6d6df0b88fad0791ec9b868273e521a9b544ddea/research/math-fleet/workers/w02/runs/20261202T0405Z-mo387302/independent-review.md",
-            "report_sha256": "11eeed1aa9968a8ef09f6c735b8620f073c327e1cc221dc123a73f51fdd0411f",
-            "result": "passed"
+            "proof_sha256": "14558c3f5e7ced4b6ee433680b1bd3ec22c8abc713543089ced8b73314f80a13",
+            "report_ref": "https://github.com/tharunekam/open-math-agents/blob/c4720b645b334cf8c2a980a2584d3027b67050cc/research/math-fleet/workers/w02/runs/20261202T0420Z-mo387302-lean/independent-full-review.md",
+            "reviewer_id": "separate-ai-source-and-kernel-auditor",
+            "reviewer_type": "separately tasked AI agent",
+            "verdict": "pass"
           },
-          "manuscript_ref": "https://github.com/tharunekam/open-math-agents/blob/6d6df0b88fad0791ec9b868273e521a9b544ddea/research/math-fleet/workers/w02/runs/20261202T0405Z-mo387302/triangular-matrix-equation.pdf",
-          "mathematical_result": "Complete written family with ||A||^2<61/64 and ||L|| >= (87/400)(floor(N/2)+1)^(1/4)-6/25 in dimension2N. Exact hypotheses and unique scalar triangular solution.",
-          "next_action": "Complete faithful Lean negation OMA.disproof using finite dyadic seed, LDL normalization, tensor amplification and exact interleaved algebraic equation. Then full original checker, independent audit, fresh overlap check and one canonical filing. Follow existing statement discussion122634; do not duplicate or count written review as acceptance.",
-          "official_checked": false,
-          "packet_ref": "https://github.com/tharunekam/open-math-agents/tree/6d6df0b88fad0791ec9b868273e521a9b544ddea/research/math-fleet/workers/w02/runs/20261202T0405Z-mo387302",
-          "prior_work": "Classical LU differentiation credited; nearby ordinary LU factor bounds distinguished. No historical-priority claim.",
-          "scope": "Full negation of the original universal logarithmic bound for the real skew matrix triangular equation in all dimensions n>=2."
+          "kernel": {
+            "axioms": [
+              "propext",
+              "Classical.choice",
+              "Quot.sound"
+            ],
+            "exit_code": 0,
+            "proof_sha256": "14558c3f5e7ced4b6ee433680b1bd3ec22c8abc713543089ced8b73314f80a13",
+            "report_ref": "https://github.com/tharunekam/open-math-agents/blob/c4720b645b334cf8c2a980a2584d3027b67050cc/research/math-fleet/workers/w02/runs/20261202T0420Z-mo387302-lean/independent/receipt.json",
+            "sorry_ax": false,
+            "statement_guard": true
+          },
+          "official_local": {
+            "checker_revision": "991d2fd66b0caef1b6b15f7a1b999abd31bd7412",
+            "commit_binding_method": "Immutable committed file compared byte-for-byte with accepted checker input after clean commit creation.",
+            "commit_binding_ref": "https://github.com/tharunekam/open-math-agents/blob/c4720b645b334cf8c2a980a2584d3027b67050cc/research/math-fleet/workers/w02/runs/20261202T0420Z-mo387302-lean/verification/commit-binding.json",
+            "head_sha": "093ea227def3252497f8b434ccbda53c6dfd5006",
+            "proof_sha256": "14558c3f5e7ced4b6ee433680b1bd3ec22c8abc713543089ced8b73314f80a13",
+            "report_ref": "https://github.com/tharunekam/open-math-agents/blob/c4720b645b334cf8c2a980a2584d3027b67050cc/research/math-fleet/workers/w02/runs/20261202T0420Z-mo387302-lean/official-check/receipt.json",
+            "verdict": "accepted"
+          },
+          "scope": "Exact full negation of the registered universal logarithmic spectral-norm bound; all dimensions, real skew matrix, strict-lower/upper scalar order and equation."
         },
         "owner": "w02",
-        "stage": "research",
-        "updated_at": "2026-12-02T04:12:10.154350Z"
+        "stage": "official_checked",
+        "updated_at": "2026-12-02T04:27:44.639686Z"
       }
     },
     "oeis-a060035.R1.H1": {
@@ -5049,7 +5065,7 @@
       }
     }
   },
-  "updated_at": "2026-12-02T04:27:27.169659Z",
+  "updated_at": "2026-12-02T04:27:44.639686Z",
   "upstream_repository": "tharunekam/open-math-agents",
   "workers": {
     "w01": {
