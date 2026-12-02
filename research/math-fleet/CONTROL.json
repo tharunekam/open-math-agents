@@ -17,14 +17,6 @@
   },
   "events": [
     {
-      "at": "2026-12-01T19:53:55.937000Z",
-      "op": "acquire",
-      "revision": 720,
-      "run_id": "w02-a306631-bridge-20261201T1948Z",
-      "target": null,
-      "worker": "w02"
-    },
-    {
       "at": "2026-12-01T20:00:12.965000Z",
       "op": "heartbeat",
       "revision": 721,
@@ -815,9 +807,17 @@
       "run_id": "interactive-w02-20261202T0402Z-mo387302",
       "target": "mo-387302",
       "worker": "w02"
+    },
+    {
+      "at": "2026-12-02T04:38:53.734932Z",
+      "op": "finish",
+      "revision": 820,
+      "run_id": "interactive-w02-20261202T0402Z-mo387302",
+      "target": "mo-387302",
+      "worker": "w02"
     }
   ],
-  "revision": 819,
+  "revision": 820,
   "schema_version": 1,
   "targets": {
     "Erdos1013.erdos_1013.parts.ii.R2.H1": {
@@ -2326,16 +2326,7 @@
     },
     "mo-387302": {
       "generation": 1,
-      "lease": {
-        "expires_at": "2026-12-02T05:57:27.169659Z",
-        "heartbeat_at": "2026-12-02T04:27:27.169659Z",
-        "run_id": "interactive-w02-20261202T0402Z-mo387302",
-        "started_at": "2026-12-02T04:02:31.844441Z",
-        "target": "mo-387302",
-        "target_generation": 1,
-        "worker": "w02",
-        "worker_generation": 19
-      },
+      "lease": null,
       "publish_intent": {
         "branch": "math-fleet/proof/709558ad9d4d0e999d1a7852883290099bef16f827e14b3f90051ff7c6b362dd",
         "expires_at": "2026-12-02T04:37:59.350356Z",
@@ -5078,7 +5069,7 @@
       }
     }
   },
-  "updated_at": "2026-12-02T04:27:59.350356Z",
+  "updated_at": "2026-12-02T04:38:53.734932Z",
   "upstream_repository": "tharunekam/open-math-agents",
   "workers": {
     "w01": {
@@ -5094,14 +5085,7 @@
     },
     "w02": {
       "generation": 19,
-      "lease": {
-        "expires_at": "2026-12-02T05:57:27.169659Z",
-        "heartbeat_at": "2026-12-02T04:27:27.169659Z",
-        "run_id": "interactive-w02-20261202T0402Z-mo387302",
-        "started_at": "2026-12-02T04:02:31.844441Z",
-        "target": "mo-387302",
-        "worker_generation": 19
-      }
+      "lease": null
     },
     "w03": {
       "generation": 3,
