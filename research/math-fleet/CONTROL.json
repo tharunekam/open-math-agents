@@ -17,14 +17,6 @@
   },
   "events": [
     {
-      "at": "2026-12-01T20:06:09.059000Z",
-      "op": "finish",
-      "revision": 722,
-      "run_id": "w02-a306631-bridge-20261201T1948Z",
-      "target": null,
-      "worker": "w02"
-    },
-    {
       "at": "2026-12-01T20:18:16.238000Z",
       "op": "acquire",
       "revision": 723,
@@ -815,9 +807,17 @@
       "run_id": "interactive-w09-20261202T0438Z-mo503885",
       "target": "mo-503885",
       "worker": "w09"
+    },
+    {
+      "at": "2026-12-02T04:49:17.116578Z",
+      "op": "record",
+      "revision": 822,
+      "run_id": "interactive-w09-20261202T0438Z-mo503885",
+      "target": "mo-503885",
+      "worker": "w09"
     }
   ],
-  "revision": 821,
+  "revision": 822,
   "schema_version": 1,
   "targets": {
     "Erdos1013.erdos_1013.parts.ii.R2.H1": {
@@ -2401,7 +2401,48 @@
         "worker_generation": 10
       },
       "publish_intent": null,
-      "record": null
+      "record": {
+        "evidence": {
+          "artifact": {
+            "head_sha": "d8717cb9dd234b78c310d61ba2e885ac44a3b89b",
+            "kind": "research",
+            "path": "research/math-fleet/workers/w09/runs/20261202T0440Z-mo503885/proof.md",
+            "proof_sha256": "7bdaa117b71aa3c630f7d7be1516d743b74a0005a1453c6f6ade56aed1498ed7",
+            "target_id": "mo-503885"
+          },
+          "canonical_accepted": false,
+          "full_lean_proof": false,
+          "independent_reviews": [
+            {
+              "report_ref": "https://github.com/tharunekam/open-math-agents/blob/d8717cb9dd234b78c310d61ba2e885ac44a3b89b/research/math-fleet/workers/w09/runs/20261202T0440Z-mo503885/independent-full-review.md",
+              "report_sha256": "9654bc5ce43ce765b807f9c1673c37894cb40d9a17951644d5e9614331bad278",
+              "reviewer_id": "separate-ai-group-proof-auditor",
+              "verdict": "pass"
+            },
+            {
+              "report_ref": "https://github.com/tharunekam/open-math-agents/blob/d8717cb9dd234b78c310d61ba2e885ac44a3b89b/research/math-fleet/workers/w09/runs/20261202T0440Z-mo503885/independent-review-2.md",
+              "report_sha256": "4588e0a8fd24172ae0c840ab85459b595f4fd9b69bc099534a319499dc7dd416",
+              "reviewer_id": "separate-ai-quantile-auditor",
+              "verdict": "pass"
+            }
+          ],
+          "lean_formalization_active": true,
+          "overlap": {
+            "canonical_search": "2026-12-02T04:38:00Z",
+            "live_public_agents": 0,
+            "only_statement_pr": 122788,
+            "pending_root_proof": null,
+            "proof_path_history_count": 0,
+            "site_snapshot": "2026-12-02T04:20:11.117Z"
+          },
+          "scope": "Full original finite-group probability-measure statement at L1 defect<=1/10; reviewed written bound 7/2 stronger than requested5.",
+          "shorter_exact_target_route": "Reviewed additional derivation beta+(4/3)gamma+4epsilon/(3a)<=233epsilon/51<5epsilon; avoids local bootstrap; not yet fully kernel checked.",
+          "source_and_credit": "Original Ekene E. question; Ben-Or/Coppersmith/Luby/Rubinfeld stability; Manners two-stage strategy. No claim of global historical priority."
+        },
+        "owner": "w09",
+        "stage": "research",
+        "updated_at": "2026-12-02T04:49:17.116578Z"
+      }
     },
     "oeis-a060035.R1.H1": {
       "generation": 1,
@@ -5084,7 +5125,7 @@
       }
     }
   },
-  "updated_at": "2026-12-02T04:39:08.731421Z",
+  "updated_at": "2026-12-02T04:49:17.116578Z",
   "upstream_repository": "tharunekam/open-math-agents",
   "workers": {
     "w01": {
