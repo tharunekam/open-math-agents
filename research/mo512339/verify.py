@@ -13,7 +13,7 @@ FC_REV = "9097e2f90e66d2f6244209cb1c07f7120d17ec53"
 MATHLIB_REV = "0df444a360eaa60ab8c11dca51a86af692955474"
 LEAN_REV = "819816b2e0a3bf405af45ae5c7af2491d8f5bee6"
 FILES = {
-    "PrimeCyclic.lean": "7b981d6484110e478067c70db0e9c7156d7e736ff2ca3588d8ed1568ad061fb6",
+    "PrimeCyclic.lean": "acb05b20319ad0c1fb6e79613a6e0e9b9784674ab2f9e47246a50f00e7f8eca3",
     "Guard.lean": "f7457fda1fa09d3885530c801e67c3c8c456c62576786a7c2b39fcfc1521b52b",
 }
 THEOREMS = ("PrimeCyclic.prime_cyclic_counterexample", "MO512339Audit.prime_cyclic_target")
