@@ -17,14 +17,6 @@
   },
   "events": [
     {
-      "at": "2026-12-01T21:32:51Z",
-      "op": "record",
-      "revision": 737,
-      "run_id": "interactive-w01-20261201T2130Z-8eeb505d",
-      "target": "mo-138313",
-      "worker": "w01"
-    },
-    {
       "at": "2026-12-01T21:34:22Z",
       "op": "acquire",
       "revision": 738,
@@ -815,9 +807,17 @@
       "run_id": "interactive-w05-20261202T0529Z-a379773-corrected-tail",
       "target": "oeis-a379773",
       "worker": "w05"
+    },
+    {
+      "at": "2026-12-02T06:38:58.387919Z",
+      "op": "acquire",
+      "revision": 837,
+      "run_id": "interactive-w10-20261202T0633Z-a401119",
+      "target": "oeis-a401119",
+      "worker": "w10"
     }
   ],
-  "revision": 836,
+  "revision": 837,
   "schema_version": 1,
   "targets": {
     "Erdos1013.erdos_1013.parts.ii.R2.H1": {
@@ -5145,6 +5145,21 @@
         "updated_at": "2026-11-30T11:45:20Z"
       }
     },
+    "oeis-a401119": {
+      "generation": 1,
+      "lease": {
+        "expires_at": "2026-12-02T08:08:58.387919Z",
+        "heartbeat_at": "2026-12-02T06:38:58.387919Z",
+        "run_id": "interactive-w10-20261202T0633Z-a401119",
+        "started_at": "2026-12-02T06:38:58.387919Z",
+        "target": "oeis-a401119",
+        "target_generation": 1,
+        "worker": "w10",
+        "worker_generation": 11
+      },
+      "publish_intent": null,
+      "record": null
+    },
     "oeis-a401368.R1.H1": {
       "generation": 1,
       "lease": null,
@@ -5244,7 +5259,7 @@
       }
     }
   },
-  "updated_at": "2026-12-02T06:22:14.755665Z",
+  "updated_at": "2026-12-02T06:38:58.387919Z",
   "upstream_repository": "tharunekam/open-math-agents",
   "workers": {
     "w01": {
@@ -5305,8 +5320,15 @@
       "lease": null
     },
     "w10": {
-      "generation": 10,
-      "lease": null
+      "generation": 11,
+      "lease": {
+        "expires_at": "2026-12-02T08:08:58.387919Z",
+        "heartbeat_at": "2026-12-02T06:38:58.387919Z",
+        "run_id": "interactive-w10-20261202T0633Z-a401119",
+        "started_at": "2026-12-02T06:38:58.387919Z",
+        "target": "oeis-a401119",
+        "worker_generation": 11
+      }
     }
   }
 }
