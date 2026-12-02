@@ -17,14 +17,6 @@
   },
   "events": [
     {
-      "at": "2026-12-01T15:54:06.606242Z",
-      "op": "finish",
-      "revision": 715,
-      "run_id": "w10-e1013-sparse-ratio-20261201T154700Z",
-      "target": null,
-      "worker": "w10"
-    },
-    {
       "at": "2026-12-01T16:02:22.032741Z",
       "op": "record",
       "revision": 716,
@@ -815,9 +807,17 @@
       "run_id": "interactive-w02-20261202T0402Z-mo387302",
       "target": "mo-387302",
       "worker": "w02"
+    },
+    {
+      "at": "2026-12-02T04:12:10.154350Z",
+      "op": "record",
+      "revision": 815,
+      "run_id": "interactive-w02-20261202T0402Z-mo387302",
+      "target": "mo-387302",
+      "worker": "w02"
     }
   ],
-  "revision": 814,
+  "revision": 815,
   "schema_version": 1,
   "targets": {
     "Erdos1013.erdos_1013.parts.ii.R2.H1": {
@@ -2337,7 +2337,36 @@
         "worker_generation": 19
       },
       "publish_intent": null,
-      "record": null
+      "record": {
+        "evidence": {
+          "artifact": {
+            "head_sha": "6d6df0b88fad0791ec9b868273e521a9b544ddea",
+            "kind": "research",
+            "path": "research/math-fleet/workers/w02/runs/20261202T0405Z-mo387302/counterexample.md",
+            "proof_sha256": "eecd2e022bdefacf78f7316d050a55e1f491733b6f03e31091f3cf65297566fe",
+            "target_id": "mo-387302"
+          },
+          "canonical_accepted": false,
+          "canonical_discussion_url": "https://github.com/lefttosolve2/open-math-agents/pull/122634#issuecomment-7334582458",
+          "full_lean_proof": false,
+          "independent_review": {
+            "kind": "separately tasked AI mathematical and source review",
+            "report_ref": "https://github.com/tharunekam/open-math-agents/blob/6d6df0b88fad0791ec9b868273e521a9b544ddea/research/math-fleet/workers/w02/runs/20261202T0405Z-mo387302/independent-review.md",
+            "report_sha256": "11eeed1aa9968a8ef09f6c735b8620f073c327e1cc221dc123a73f51fdd0411f",
+            "result": "passed"
+          },
+          "manuscript_ref": "https://github.com/tharunekam/open-math-agents/blob/6d6df0b88fad0791ec9b868273e521a9b544ddea/research/math-fleet/workers/w02/runs/20261202T0405Z-mo387302/triangular-matrix-equation.pdf",
+          "mathematical_result": "Complete written family with ||A||^2<61/64 and ||L|| >= (87/400)(floor(N/2)+1)^(1/4)-6/25 in dimension2N. Exact hypotheses and unique scalar triangular solution.",
+          "next_action": "Complete faithful Lean negation OMA.disproof using finite dyadic seed, LDL normalization, tensor amplification and exact interleaved algebraic equation. Then full original checker, independent audit, fresh overlap check and one canonical filing. Follow existing statement discussion122634; do not duplicate or count written review as acceptance.",
+          "official_checked": false,
+          "packet_ref": "https://github.com/tharunekam/open-math-agents/tree/6d6df0b88fad0791ec9b868273e521a9b544ddea/research/math-fleet/workers/w02/runs/20261202T0405Z-mo387302",
+          "prior_work": "Classical LU differentiation credited; nearby ordinary LU factor bounds distinguished. No historical-priority claim.",
+          "scope": "Full negation of the original universal logarithmic bound for the real skew matrix triangular equation in all dimensions n>=2."
+        },
+        "owner": "w02",
+        "stage": "research",
+        "updated_at": "2026-12-02T04:12:10.154350Z"
+      }
     },
     "oeis-a060035.R1.H1": {
       "generation": 1,
@@ -5020,7 +5049,7 @@
       }
     }
   },
-  "updated_at": "2026-12-02T04:02:31.844441Z",
+  "updated_at": "2026-12-02T04:12:10.154350Z",
   "upstream_repository": "tharunekam/open-math-agents",
   "workers": {
     "w01": {
