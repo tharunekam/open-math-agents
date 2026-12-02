@@ -1,0 +1,32 @@
+{
+  "artifact": "Certificate2x2.lean",
+  "sha256": "f45c79102aac814506cb684254ee0d62c8d64053fadd336867dd669bd93cc937",
+  "kind": "special_case",
+  "target": "mo-224121",
+  "full_target_proved": false,
+  "theorem": "MO224121.det_first_k_two",
+  "scope": "First inequality only, real 2x2 normal form A=diag(1+x,1), B=s*[[1+y,y*t],[y*t,1+y*t^2]], x,y,t>=0, s>0; n=2, k=2. Complex unitary normalization is not formalized.",
+  "toolchain": "Lean 4.33.1",
+  "formal_conjectures_commit": "9097e2f90e66d2f6244209cb1c07f7120d17ec53",
+  "mathlib_commit": "0df444a360eaa60ab8c11dca51a86af692955474",
+  "command": "lean -j 1 /absolute/path/to/Certificate2x2.lean",
+  "exit_code": 0,
+  "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "coefficient_certificate_axioms": [],
+  "log": "Certificate2x2.log",
+  "official_target_checker_run": false,
+  "submitted": false,
+  "accepted": false,
+  "command_context": "Executed from the pinned formal-conjectures checkout with LEAN_PATH set to its nine pinned dependencies and local build directory, while holding a shared runtime lock. The private module label _stdin in the log does not mean stdin was used.",
+  "reproduction_command": "lake env lean -j 1 /absolute/path/to/Certificate2x2.lean",
+  "independent_review": {
+    "file": "independent-review.md",
+    "sha256": "c6fee22d42bad3f041f28fe5ed6f5967215830288bff9552a7e554e3013443ae",
+    "kind": "Separate-agent source, mathematical scope and recorded log review; compiler was not rerun by the reviewer.",
+    "upstream_acceptance": false
+  }
+}
