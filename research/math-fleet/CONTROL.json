@@ -17,14 +17,6 @@
   },
   "events": [
     {
-      "at": "2026-12-01T21:53:51Z",
-      "op": "record",
-      "revision": 751,
-      "run_id": "interactive-w01-20261201T2130Z-8eeb505d",
-      "target": "Erdos1135.erdos_1135.R2.H1.R1.H2.R1.H1.R1.H3",
-      "worker": "w01"
-    },
-    {
       "at": "2026-12-01T21:58:58Z",
       "op": "heartbeat",
       "revision": 752,
@@ -815,9 +807,17 @@
       "run_id": "interactive-w06-20261202T075054Z-a302920",
       "target": "oeis-a302920",
       "worker": "w06"
+    },
+    {
+      "at": "2026-12-02T08:11:06.098954Z",
+      "op": "acquire",
+      "revision": 851,
+      "run_id": "interactive-w09-a070251-b8588a77cc3f",
+      "target": "oeis-a070251",
+      "worker": "w09"
     }
   ],
-  "revision": 850,
+  "revision": 851,
   "schema_version": 1,
   "targets": {
     "Erdos1013.erdos_1013.parts.ii.R2.H1": {
@@ -2696,6 +2696,21 @@
         "stage": "accepted",
         "updated_at": "2026-11-30T11:00:59Z"
       }
+    },
+    "oeis-a070251": {
+      "generation": 1,
+      "lease": {
+        "expires_at": "2026-12-02T09:41:06.098954Z",
+        "heartbeat_at": "2026-12-02T08:11:06.098954Z",
+        "run_id": "interactive-w09-a070251-b8588a77cc3f",
+        "started_at": "2026-12-02T08:11:06.098954Z",
+        "target": "oeis-a070251",
+        "target_generation": 1,
+        "worker": "w09",
+        "worker_generation": 12
+      },
+      "publish_intent": null,
+      "record": null
     },
     "oeis-a072341.R1.H1": {
       "generation": 2,
@@ -5321,7 +5336,7 @@
       "record": null
     }
   },
-  "updated_at": "2026-12-02T08:09:54Z",
+  "updated_at": "2026-12-02T08:11:06.098954Z",
   "upstream_repository": "tharunekam/open-math-agents",
   "workers": {
     "w01": {
@@ -5392,8 +5407,15 @@
       }
     },
     "w09": {
-      "generation": 11,
-      "lease": null
+      "generation": 12,
+      "lease": {
+        "expires_at": "2026-12-02T09:41:06.098954Z",
+        "heartbeat_at": "2026-12-02T08:11:06.098954Z",
+        "run_id": "interactive-w09-a070251-b8588a77cc3f",
+        "started_at": "2026-12-02T08:11:06.098954Z",
+        "target": "oeis-a070251",
+        "worker_generation": 12
+      }
     },
     "w10": {
       "generation": 11,
