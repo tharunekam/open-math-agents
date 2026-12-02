@@ -17,14 +17,6 @@
   },
   "events": [
     {
-      "at": "2026-12-01T14:59:10Z",
-      "op": "finish",
-      "revision": 698,
-      "run_id": "w10-e472-prefix-research-20261201T145211Z",
-      "target": null,
-      "worker": "w10"
-    },
-    {
       "at": "2026-12-01T15:00:43.051702Z",
       "op": "authorize_publish",
       "revision": 699,
@@ -815,9 +807,17 @@
       "run_id": "interactive-w05-20261202T011306Z-mo259173",
       "target": "mo-259173",
       "worker": "w05"
+    },
+    {
+      "at": "2026-12-02T01:44:20.467497Z",
+      "op": "acquire",
+      "revision": 798,
+      "run_id": "20261202T014400Z-mo259173-digit-review",
+      "target": "mo-259173",
+      "worker": "w05"
     }
   ],
-  "revision": 797,
+  "revision": 798,
   "schema_version": 1,
   "targets": {
     "Erdos1013.erdos_1013.parts.ii.R2.H1": {
@@ -2118,8 +2118,17 @@
       }
     },
     "mo-259173": {
-      "generation": 1,
-      "lease": null,
+      "generation": 2,
+      "lease": {
+        "expires_at": "2026-12-02T03:14:20.467497Z",
+        "heartbeat_at": "2026-12-02T01:44:20.467497Z",
+        "run_id": "20261202T014400Z-mo259173-digit-review",
+        "started_at": "2026-12-02T01:44:20.467497Z",
+        "target": "mo-259173",
+        "target_generation": 2,
+        "worker": "w05",
+        "worker_generation": 9
+      },
       "publish_intent": null,
       "record": {
         "evidence": {
@@ -4911,7 +4920,7 @@
       }
     }
   },
-  "updated_at": "2026-12-02T01:29:18Z",
+  "updated_at": "2026-12-02T01:44:20.467497Z",
   "upstream_repository": "tharunekam/open-math-agents",
   "workers": {
     "w01": {
@@ -4952,8 +4961,15 @@
       }
     },
     "w05": {
-      "generation": 8,
-      "lease": null
+      "generation": 9,
+      "lease": {
+        "expires_at": "2026-12-02T03:14:20.467497Z",
+        "heartbeat_at": "2026-12-02T01:44:20.467497Z",
+        "run_id": "20261202T014400Z-mo259173-digit-review",
+        "started_at": "2026-12-02T01:44:20.467497Z",
+        "target": "mo-259173",
+        "worker_generation": 9
+      }
     },
     "w06": {
       "generation": 9,
