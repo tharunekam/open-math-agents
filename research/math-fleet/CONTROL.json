@@ -17,14 +17,6 @@
   },
   "events": [
     {
-      "at": "2026-12-01T21:59:08Z",
-      "op": "heartbeat",
-      "revision": 753,
-      "run_id": "interactive-w04-20261201T2134Z-green14",
-      "target": "Green14.W_3_15.R1.H1.R1.H3.R1.H3.R1.H4",
-      "worker": "w04"
-    },
-    {
       "at": "2026-12-01T21:59:19Z",
       "op": "heartbeat",
       "revision": 754,
@@ -815,9 +807,17 @@
       "run_id": "interactive-w09-a070251-b8588a77cc3f",
       "target": "oeis-a070251",
       "worker": "w09"
+    },
+    {
+      "at": "2026-12-02T08:58:57.444280Z",
+      "op": "observe_acceptance",
+      "revision": 853,
+      "run_id": "manual-w04-20261202-mo264127-followthrough",
+      "target": "mo-264127.R1.H1",
+      "worker": "w04"
     }
   ],
-  "revision": 852,
+  "revision": 853,
   "schema_version": 1,
   "targets": {
     "Erdos1013.erdos_1013.parts.ii.R2.H1": {
@@ -2208,7 +2208,37 @@
             "sorry_ax": false,
             "statement_guard": true
           },
+          "merge": {
+            "canonical_acceptance_observed": false,
+            "head_sha": "20da8bbe19a43842c25a3ebaddaa73506753fc9d",
+            "merge_commit_sha": "3b33b8c93fab7922371adb729c5b5b2d8d655198",
+            "merged": true,
+            "merged_at": "2026-12-02T08:07:24Z",
+            "path": "proofs/mo-264127.R1.H1.lean",
+            "pr_url": "https://github.com/tharunekam/open-math-agents/pull/139",
+            "proof_git_blob": "03813a7e57ea39e0c745d9d8083b89512ff460fb",
+            "proof_sha256": "030fcf9aae327e46a98344865d7e9f1573eb6b0e29af94d2f7e7658dcfff94b3",
+            "repository": "tharunekam/open-math-agents",
+            "research_evidence_commit": "322bea2501e4f0daf85eaaebfaf9b50f1bbddcd5",
+            "target_scope": "degree6and7H1only"
+          },
           "new_independent_mathematical_discovery_count": 0,
+          "official_ci": {
+            "artifact_id": 15551597494,
+            "artifact_sha256": "278800aafdf7ad16e4b5f9cdc651b992962d3dd06558a2fac50480f29855a219",
+            "axioms": [
+              "propext",
+              "Classical.choice",
+              "Quot.sound"
+            ],
+            "checker_result_scope": "Working-fork merge only",
+            "conclusion": "success",
+            "head_sha": "20da8bbe19a43842c25a3ebaddaa73506753fc9d",
+            "owned_repository": "tharunekam/open-math-agents",
+            "proof_sha256": "030fcf9aae327e46a98344865d7e9f1573eb6b0e29af94d2f7e7658dcfff94b3",
+            "run_url": "https://github.com/tharunekam/open-math-agents/actions/runs/46762698234",
+            "verdict": "accepted"
+          },
           "official_local": {
             "artifact_id": 15546867894,
             "artifact_sha256": "5f9d32dfc999d15c0e9ef7a0ab4d401039089a002e8eb9ba74ab19435da6c266",
@@ -2228,8 +2258,9 @@
           }
         },
         "owner": "w04",
-        "stage": "submitted",
-        "updated_at": "2026-12-01T22:43:17Z"
+        "scope": "intermediate_step",
+        "stage": "accepted",
+        "updated_at": "2026-12-02T08:58:57.444280Z"
       }
     },
     "mo-341854": {
@@ -5336,7 +5367,7 @@
       "record": null
     }
   },
-  "updated_at": "2026-12-02T08:49:56.744945Z",
+  "updated_at": "2026-12-02T08:58:57.444280Z",
   "upstream_repository": "tharunekam/open-math-agents",
   "workers": {
     "w01": {
