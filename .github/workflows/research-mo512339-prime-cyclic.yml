@@ -1,0 +1,105 @@
+name: MO512339 standalone Lean verification
+run-name: MO512339 standalone verification at ${{ github.sha }}
+
+on:
+  pull_request:
+    branches: [research/mo512339-verification-base]
+    paths:
+      - .github/workflows/research-mo512339-prime-cyclic.yml
+      - research/mo512339/PrimeCyclic.lean
+      - research/mo512339/Guard.lean
+      - research/mo512339/verify.py
+
+permissions:
+  contents: read
+
+concurrency:
+  group: research-mo512339-prime-cyclic-verification
+  cancel-in-progress: false
+
+jobs:
+  verify:
+    if: github.repository == 'tharunekam/open-math-agents' && github.event.pull_request.head.repo.full_name == 'tharunekam/open-math-agents'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 75
+    env:
+      ELAN_HOME: /mnt/oma/elan
+      OMA_FC: /mnt/oma/fc
+      FC_REV: 9097e2f90e66d2f6244209cb1c07f7120d17ec53
+      LEAN_NUM_THREADS: '1'
+    steps:
+      - name: Check out exact verification inputs
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: ${{ github.sha }}
+          path: inputs
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /.github/workflows/research-mo512339-prime-cyclic.yml
+            /research/mo512339/PrimeCyclic.lean
+            /research/mo512339/Guard.lean
+            /research/mo512339/verify.py
+
+      - name: Prepare pinned FormalConjectures checkout
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p evidence
+          printf '%s\n' "$GITHUB_SHA" > evidence/trigger-commit.txt
+          sudo mkdir -p /mnt/oma
+          sudo chown "$(id -u):$(id -g)" /mnt/oma
+          git init -q "$OMA_FC"
+          git -C "$OMA_FC" remote add origin https://github.com/google-deepmind/formal-conjectures
+          git -C "$OMA_FC" fetch -q --depth 1 origin "$FC_REV"
+          git -C "$OMA_FC" checkout -q --detach FETCH_HEAD
+          test "$(git -C "$OMA_FC" rev-parse HEAD)" = "$FC_REV"
+
+      - name: Restore the canonical Lean and Mathlib cache
+        id: cache
+        uses: actions/cache/restore@0057852bfaa89a56745cba8c7296529d2fc39830
+        with:
+          key: lean-mnt-v1-9097e2f90e66d2f6244209cb1c07f7120d17ec53
+          path: |
+            /mnt/oma/elan
+            /mnt/oma/fc/.lake
+
+      - name: Prepare Lean and Mathlib on a cache miss
+        if: steps.cache.outputs.cache-hit != 'true'
+        timeout-minutes: 30
+        shell: bash
+        run: |
+          set -euo pipefail
+          {
+            curl -fsSL --retry 3 --max-time 120 \
+              https://raw.githubusercontent.com/leanprover/elan/3cc76985a1becb3c03cd65c1c5007e6f186ae474/elan-init.sh \
+              -o "$RUNNER_TEMP/mo512339-elan.sh"
+            echo "a620ff1641616222c8d37c54845492004bb84d6877cdbc944dd65c1aa685bf53  $RUNNER_TEMP/mo512339-elan.sh" | sha256sum -c -
+            sh "$RUNNER_TEMP/mo512339-elan.sh" -y --no-modify-path --default-toolchain none
+            export PATH="$ELAN_HOME/bin:$PATH"
+            cd "$OMA_FC"
+            lake exe cache get
+          } 2>&1 | tee "$GITHUB_WORKSPACE/evidence/setup.log"
+
+      - name: Compile the standalone theorem and audit its exact mathematical type and axioms
+        timeout-minutes: 40
+        shell: bash
+        run: python3 -I inputs/research/mo512339/verify.py
+
+      - name: Hash verification evidence
+        if: always()
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p evidence
+          cd evidence
+          find . -maxdepth 1 -type f ! -name SHA256SUMS -print0 | sort -z | xargs -0r sha256sum > SHA256SUMS
+
+      - name: Upload standalone proof and verification evidence
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: mo512339-standalone-${{ github.sha }}-${{ github.run_attempt }}
+          path: evidence/
+          if-no-files-found: error
+          retention-days: 30
