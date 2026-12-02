@@ -118,748 +118,78 @@
     "submissions_to_other_repositories": 0
   },
   "evidence": {
-    "a117547_pr_head": "b7dd384dc2ada3357a948105dd8a31c2975735a6",
-    "a117547_pr_status": "open_unmerged_no_exact_head_ci",
-    "a117547_reduction_hypotheses_merged": true,
-    "independent_counting_review": {
-      "artifact_kind": "independent_ordinary_mathematical_review",
-      "certificate": "research/math-fleet/workers/w09/runs/20261130T032442Z/finite-groups-review/certificate_result.json",
-      "certificate_sha256": "0708a73e4ad5ab592d61229c83648f1359670a95e23d0df3c09d9bb4ca2490f4",
-      "conditional_result": "exact_H2_transfer_with_K_21",
-      "development_owner": "w05",
-      "exact_target_claimed": false,
-      "independent_review": "research/math-fleet/workers/w09/runs/20261130T032442Z/independent-finite-review/REVIEW.json",
-      "independent_review_sha256": "74333f9539907a51a935fc97d352d6e05ff9def2c7a96d3dc9569d8f1197f7f7",
-      "new_acceptances": 0,
-      "new_catalog_closures": 0,
-      "new_lean_checks": 0,
-      "new_submissions": 0,
-      "ordinary_math_review": "pass",
-      "remaining_deep_inputs": [
-        "large_orbit_generator_theorem",
-        "maximal_transitive_soluble_container_class_bound"
+    "artifact": {
+      "target_id": "mo-503885",
+      "kind": "exact_target_proof",
+      "path": "proofs/mo-503885.lean",
+      "head_sha": "f403620bf1a20a99985b45b44eb518d46e63532a",
+      "proof_sha256": "ff236abdeed6301c822a4e32f252d0c59bfa187d248f7504b77618faa41577a4"
+    },
+    "scope": "Exact full original finite-group probability-measure theorem at inclusive L1 defect1/10; arbitrary nonabelian groups and zero defect. Formal estimate233/51 implies requested5.",
+    "kernel": {
+      "proof_sha256": "ff236abdeed6301c822a4e32f252d0c59bfa187d248f7504b77618faa41577a4",
+      "exit_code": 0,
+      "statement_guard": true,
+      "sorry_ax": false,
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
       ],
-      "report": "research/math-fleet/workers/w09/runs/20261130T032442Z/finite-groups-review/HANDOFF.md",
-      "report_sha256": "42621ede154454f77986f6a6f20688242fa4379751700d1aa25d96f3c548a561",
-      "stage": "research",
-      "statement_blob": "6794c43a04cce6cfdead924756ed42efa19fc949",
-      "statement_pin": "528f38f78a24a16b211dc1bb4b27fe3e1b376221",
-      "target_id": "Erdos1162.erdos_1162.variants.roney_dougal_tracey.R1.H2.R2.H2.R1.H1.R1.H2",
-      "unconditional_result": "kernel_plus_lifts_family_count_and_hereditary_generator_counterexample"
+      "report_ref": "https://github.com/tharunekam/open-math-agents/blob/9a12bdb2a76dbf35dd278388cdd7b75348c8aded/research/math-fleet/workers/w09/runs/20261202T0452Z-mo503885-lean/verification/independent/receipt.json"
     },
-    "live_availability": "inconclusive",
-    "new_exact_proofs_accepted": 0,
-    "new_submissions": 0,
-    "prior_a117547_official_check_reused": true,
-    "resume2_actual_affine_container": {
-      "independent_review": "resume2-affine-container-review/REVIEW.json",
-      "kernel_checked": false,
-      "new_public_theorems": 9,
-      "result": "Actual affine subgroup, complete membership formula, translations, transitivity, kernel commutativity, actual solvability, actual finite-family bound by all linear subgroups.",
-      "sha256": "2e32a88b8546e87a214580c7263017dc5e36875e89cf807843f1adc9667eccdd",
-      "source": "resume2-affine-container/AffineContainer.lean"
+    "official_local": {
+      "proof_sha256": "ff236abdeed6301c822a4e32f252d0c59bfa187d248f7504b77618faa41577a4",
+      "head_sha": "f403620bf1a20a99985b45b44eb518d46e63532a",
+      "checker_revision": "93bea3b5313bc7f0cbd9bcf4f015e49684bc937f",
+      "verdict": "accepted",
+      "report_ref": "https://github.com/tharunekam/open-math-agents/blob/9a12bdb2a76dbf35dd278388cdd7b75348c8aded/research/math-fleet/workers/w09/runs/20261202T0452Z-mo503885-lean/verification/official/receipt.json",
+      "commit_binding_ref": "https://github.com/tharunekam/open-math-agents/blob/9a12bdb2a76dbf35dd278388cdd7b75348c8aded/research/math-fleet/workers/w09/runs/20261202T0452Z-mo503885-lean/verification/commit-binding.json",
+      "commit_binding_method": "Official run accepted frozen bytes before clean commit; immutable committed file and sole-file compare subsequently verified byte-for-byte, independently reconstructed from patch."
     },
-    "resume2_actual_helper_run": {
-      "accepted_helpers": [
-        {
-          "actual_axiom_reports": 10,
-          "guard_sha256": "a416410b646136d4305948635b29866bbbda33739df23b2ba86064e4f6fe0115",
-          "id": "bounded-orbit-exponent",
-          "pairs": 5,
-          "source_sha256": "13042841c7038cbb93e0c9095e00b519bd7ac0e0360092fda5a036ba40d0dbb9"
-        }
-      ],
-      "artifact_id": 15355566876,
-      "artifact_member_checksums_verified": 34,
-      "artifact_sha256": "efae8a77dab515fddcb60cdde1041db25eed2da2d007bb2f6bdffb287aba1839",
-      "batch_status": "rejected",
-      "catalog_acceptance": false,
-      "checked_at": "2026-11-30T07:34:00.176111+00:00",
-      "compiler_and_dependencies_unchanged": true,
-      "job_id": 141695605922,
-      "next_action": "Repair rejected sources without weakening their theorem types or guards, publish new immutable bytes, then submit the repaired bounded batch.",
-      "parent_H2_closed": false,
-      "rejected_helpers": [
-        {
-          "id": "bounded-orbit-kernel-lift-counting",
-          "log_sha256": "0f28bc3c5e9189db19fcc541eddc2e1b7f904fd1b2b3984e85e4a7168c0389a8",
-          "pairs": 12
-        },
-        {
-          "id": "linear-automorphism-subgroup-bound",
-          "log_sha256": "365441108a541647c7af5b9b5c0d87ec4e53278bf7c7c3e45cd3f3f540743911",
-          "pairs": 26
-        },
-        {
-          "id": "factorization-chain-count",
-          "log_sha256": "3334939760e4b741231b1e0568a03fab4178c5438b42dee40d75cc713446637b",
-          "pairs": 13
-        }
-      ],
-      "repository": "tharunekam/open-math-agents",
-      "run_id": 46372248995,
-      "verification_key": "95af2b667e252a69f2a12294c4fb9b934e823ffbc889c22ef349fe32e75d2dc3",
-      "workflow_commit": "5e6782fc2a9a1011c7581cba4fd7d1a98eafa0a2"
+    "independent_review": {
+      "reviewer_id": "separate-ai-finite-group-source-and-kernel-auditor",
+      "reviewer_type": "separately tasked AI agent",
+      "proof_sha256": "ff236abdeed6301c822a4e32f252d0c59bfa187d248f7504b77618faa41577a4",
+      "verdict": "pass",
+      "report_ref": "https://github.com/tharunekam/open-math-agents/blob/9a12bdb2a76dbf35dd278388cdd7b75348c8aded/research/math-fleet/workers/w09/runs/20261202T0452Z-mo503885-lean/verification/independent/independent-formal-review.md",
+      "additional_review_ref": "https://github.com/tharunekam/open-math-agents/blob/9a12bdb2a76dbf35dd278388cdd7b75348c8aded/research/math-fleet/workers/w09/runs/20261202T0452Z-mo503885-lean/verification/source-fidelity.md"
     },
-    "resume2_actual_labelled_family": {
-      "kernel_checked": false,
-      "result": "Actual universal soluble container family with the counted index and exact preservation of each covered subgroup actual orbit relation.",
-      "review": "independent_review_in_progress",
-      "source_sha256": "7eacdf8cb79441ead7d62f02d950bd86ab5f39074ee97ed4bb045d0a45caaafd"
-    },
-    "resume2_actual_repair_run": {
-      "accepted_helpers": [
-        {
-          "actual_axiom_reports": 24,
-          "guard_sha256": "1f8fb553a0932223530d7adda314214e39944282609b8aec7b210651a2897ee5",
-          "id": "bounded-orbit-kernel-lift-counting",
-          "pairs": 12,
-          "source_sha256": "970e64b20a3b86c67eb310a60d90d597dfa2758ebd998eb5ded446ba90902133"
-        },
-        {
-          "actual_axiom_reports": 52,
-          "guard_sha256": "83320a0277f4e9530053357c187724eed3edac8a67a611f5d13df0ae84788950",
-          "id": "linear-automorphism-subgroup-bound",
-          "pairs": 26,
-          "source_sha256": "52714416471ba4c96f7b48b7da6ef6202e57545fdd2a374ad13feebd8f7735da"
-        },
-        {
-          "actual_axiom_reports": 26,
-          "guard_sha256": "f53e7fe7c319a1711e3616d7e7182dc4552d8aa8932ba6d402cdd1f0a3bc0c0f",
-          "id": "factorization-chain-count",
-          "pairs": 13,
-          "source_sha256": "919c815cffb460cf738aeeb50ff7b5aaf63960d52cc5d9503cbc1c984d1bc300"
-        }
-      ],
-      "artifact_id": 15356229036,
-      "artifact_member_checksums_verified": 36,
-      "artifact_sha256": "34dc07d68da0d32a7b5d582ba0a9c22ea42e28ab0842bcb742d8470b2a9631e1",
-      "batch_status": "rejected",
-      "catalog_acceptance": false,
-      "checked_at": "2026-11-30T07:57:38.479464+00:00",
-      "compiler_and_dependencies_unchanged": true,
-      "job_id": 141707149200,
-      "next_action": "Repair rejected sources without weakening their theorem types or guards, publish new immutable bytes, then submit the repaired bounded batch.",
-      "parent_H2_closed": false,
-      "rejected_helpers": [
-        {
-          "id": "container-order-arithmetic",
-          "log_sha256": "56f9e979db17f276a9277fe499aaaeb14032bac51f6833617af120506a1ac97a",
-          "pairs": 6
-        }
-      ],
-      "repository": "tharunekam/open-math-agents",
-      "run_id": 46376628678,
-      "verification_key": "ff42ce93c5737fc01dceefe8f5fae452c46c218f7e46d926f5d1758c799a21ba",
-      "workflow_commit": "e8fbcc85d58981d07e09bec76b2d274f5c8d2ed6"
-    },
-    "resume2_actual_support_split": {
-      "result": "Faithful small/large support split, exact projected large orbits, and conditional kernel-lift count preserving the quadratic coefficient.",
-      "review_sha256": "3239a853819b5c8ca3bc972bcb11996156629010e9a5ef75a85ef875a775d5d8",
-      "source_sha256": "fa8478a47e3fdafb8120adcb457bb9dce97fed7bb5d48a9ecd2be98142cfe185"
-    },
-    "resume2_attempt": {
-      "complete_evidence": "research/math-fleet/workers/w09/runs/20261130T035545Z/resume2-finite/verification/COMPLETE.json",
-      "counting_helper": "research/math-fleet/workers/w09/runs/20261130T035545Z/resume2-counting/KernelLiftCounting.lean",
-      "counting_helper_kernel_checked": false,
-      "independent_review": "pass_source_and_arithmetic",
-      "merge_sha": "3203d50bc2849586d20b24686804382926d0bab6",
-      "official_verdict": "accepted",
-      "pr_url": "https://github.com/tharunekam/open-math-agents/pull/5",
-      "proof_sha256": "d125faa249bf2ace0ae2bbe242ad1f29a2808e9777e4dcc32ae9687302fb7f59",
-      "run_record": "research/math-fleet/workers/w09/runs/20261130T035545Z/RUN.json",
-      "same_repository_merged": true,
-      "scope_audit": "research/math-fleet/workers/w09/runs/20261130T035545Z/resume2-audit/REPORT.md",
-      "stage": "kernel_checked",
-      "static_lint": "pass",
-      "target": "oeis-a060035.R1.H1"
-    },
-    "resume2_canonical_affine_family": {
-      "kernel_checked": false,
-      "new_public_theorems": 11,
-      "result": "Actual finite soluble/transitive affine family at every degree, bound 2^(64*n), primitive coverage with fixed labels and no additional choice factor.",
-      "review_sha256": "50fd69b430090d97b2618a80b3336639cfca16f04c0dedd3a13434a372fe5fe1",
-      "source_sha256": "8e1d3b6fc9b770792bfe7ee8b13b91dd8f176ad38b5f614cd2fcb4361a9eb82f"
-    },
-    "resume2_complete_conditional_candidate": {
-      "kernel_checked": false,
-      "needs_one_arithmetic_revision": true,
-      "source_review_sha256": "2d8759b24f2737bd5b2722c1a00512741cb687c28ad3c8718f66d623255f3576",
-      "source_sha256": "e436403923a6b8187ba426c9fe527d5de2efe3ce15dfdaafe02e12f712fd2fdc"
-    },
-    "resume2_consolidated_helper_queue": {
-      "branch": "research/math-fleet/w09-helper-request-95af2b667e25",
-      "changed_paths": [
-        "research/math-fleet/helper-verifier/request.json"
-      ],
-      "compiler_result_observed": false,
-      "created_from_base": "4b975a949271ed3f354c75fb25891e224b587d54",
-      "declaration_pairs": 56,
-      "head_sha": "1f9c4568cba8baeca7624f380063a4822137dc40",
-      "kernel_checked": false,
-      "latest_observed_base": "9ce33c73cbe0b4175331ca7e02b642dc1fcd199f",
-      "live_w10_branch_mutated": false,
-      "other_pending_request_preserved": 12,
-      "packet_commit": "1db6c77ebe15f3bc5474b52d10b7bd1c8d348241",
-      "pr_number": 17,
-      "pr_url": "https://github.com/tharunekam/open-math-agents/pull/17",
-      "queued_at": "2026-11-30T05:30:06.590Z",
-      "repository": "tharunekam/open-math-agents",
-      "request_git_blob": "fb73be46701d173321e7fa83b2fa36761e69f647",
-      "request_sha256": "4ac503295b4aa3c91bc66b24b78b1046ff3cb69acd6f55a161ae50a0b6e43999",
-      "required_actual_axiom_reports": 112,
-      "superseded_closed_without_merge": [
-        9,
-        14
-      ],
-      "verification_key": "95af2b667e252a69f2a12294c4fb9b934e823ffbc889c22ef349fe32e75d2dc3",
-      "workflow_dispatched": false
-    },
-    "resume2_consolidated_helper_request": {
-      "git_blob": "fb73be46701d173321e7fa83b2fa36761e69f647",
-      "helper_count": 4,
-      "independent_final_review": "research/math-fleet/workers/w09/runs/20261130T035545Z/resume2-container-request-review/FINAL_REQUEST_REVIEW.json",
-      "independent_final_review_sha256": "0852f0789fc70405de60e0483cc41ea9334f6f766bf0ae120356b3d7ba175dab",
-      "kernel_checked": false,
-      "path": "research/math-fleet/workers/w09/runs/20261130T035545Z/resume2-container-request/request.json",
-      "public_source_guard_pairs": 56,
-      "required_actual_axiom_reports": 112,
-      "sha256": "4ac503295b4aa3c91bc66b24b78b1046ff3cb69acd6f55a161ae50a0b6e43999",
-      "verification_key": "95af2b667e252a69f2a12294c4fb9b934e823ffbc889c22ef349fe32e75d2dc3"
-    },
-    "resume2_current_target": {
-      "acquisition_commit": "48bc9477bad1c1a672857e0cfef6996d4fe5ae08",
-      "actual_axioms": [
-        "propext"
-      ],
-      "candidate_head": "f0fb25d1266964248f4753ae70c9184a70fc45cb",
-      "complete_evidence": "research/math-fleet/workers/w09/runs/20261130T035545Z/resume2-a350860/verification/COMPLETE.json",
-      "merge_sha": "e818a6614262f768f3e92cdd10e8e198239a35c7",
-      "milestone": "research/math-fleet/workers/w09/runs/20261130T035545Z/MILESTONE_3.json",
-      "official_verdict": "accepted",
-      "pr_url": "https://github.com/tharunekam/open-math-agents/pull/7",
-      "proof_sha256": "f881c24381765efe08fad7058e8ce7bad8bc48e218db4497cd62d817e60f577b",
-      "review_sha256": "ea29fe7ebee3dd29db59fdfc2631d0aee44e7f84121f8d713a3b38568cfd1549",
-      "status": "kernel_checked_merged_and_target_lease_released",
-      "target": "oeis-a350860.R1.H1",
-      "target_generation": 1
-    },
-    "resume2_distinct_checked_helper_pairs": 56,
-    "resume2_elementary_series_candidate": {
-      "deep_induced_module_generator_bound_supplied": false,
-      "independent_review": "pending",
-      "kernel_checked": false,
-      "new_theorems": 28,
-      "result": "Constructs actual G-normal elementary factors, exact product of factor orders, and a total dimension budget by induction on the actual smaller quotient.",
-      "source_sha256": "323239183d7a315301f24a8db30919d58999d9ac18f44465d1c09351085d1869"
-    },
-    "resume2_generator_queue": {
-      "base": "research/math-fleet/w10",
-      "base_sha": "07f9d72997d451b8e1d0f7c9b3d721968a642eca",
-      "compiled": false,
-      "created_at": "2026-11-30T05:02:14Z",
-      "head_sha": "0c7b4debe02519ff43160d704c9617c1d3eb0ee8",
-      "independent_request_review_sha256": "2da20270fdfac62e0d85a7e1c834979f425fa16dab95de13b4997f0f4b5e03a0",
-      "merged": false,
-      "only_changed_path": "research/math-fleet/helper-verifier/request.json",
-      "owner_controlled_single_commit_squash_required": true,
-      "pr_number": 14,
-      "pr_url": "https://github.com/tharunekam/open-math-agents/pull/14",
-      "precedes_or_follows": "Owner coordinates with earlier PR9",
-      "repository": "tharunekam/open-math-agents",
-      "request_sha256": "2a2ee50a839ab0b5fd4288bf0727480b42473c0ea905527ef2cbd7e390d6625f",
-      "status": "queued_request_only_PR",
-      "verification_key": "b5c32877f6c1cac4f6139789a53af9fa6ee8632c4ca6c90c9a392e5a9e9f7c04"
-    },
-    "resume2_helper_queue": {
-      "base": "research/math-fleet/w10",
-      "base_sha": "07f9d72997d451b8e1d0f7c9b3d721968a642eca",
+    "canonical_destination": "lefttosolve2/open-math-agents",
+    "canonical_accepted": false,
+    "desk_lease": null,
+    "canonical_submission": {
+      "schema_version": 1,
+      "target": "mo-503885",
+      "recorded_at": "2026-12-02T05:06:05Z",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/179759",
+      "pr_number": 179759,
+      "created_at": "2026-12-02T05:05:36Z",
+      "author": "tharunekam",
+      "base_repository": "lefttosolve2/open-math-agents",
+      "base_ref": "main",
+      "head_repository": "tharunekam/open-math-agents",
+      "head_ref": "math-fleet/proof/41ad926b5cd950017c14af3f591409292e039432d60d3c6dc8968925967d3cfe",
+      "head_sha": "f403620bf1a20a99985b45b44eb518d46e63532a",
+      "proof_path": "proofs/mo-503885.lean",
+      "proof_git_blob": "6182ecee0a8841732843a756b59befad1ba12d0e",
+      "proof_sha256": "ff236abdeed6301c822a4e32f252d0c59bfa187d248f7504b77618faa41577a4",
       "changed_files": 1,
-      "compiled": false,
-      "created_at": "2026-11-30T04:41:21Z",
-      "head_sha": "51374e29593e0e7a7c7a2da074c5e522772abbd6",
+      "additions": 862,
+      "deletions": 0,
+      "body_readback_exact": true,
+      "maintainer_can_modify": false,
+      "local_official_verdict": "accepted",
+      "official_checker_revision": "93bea3b5313bc7f0cbd9bcf4f015e49684bc937f",
+      "local_evidence_base": "https://github.com/tharunekam/open-math-agents/blob/9a12bdb2a76dbf35dd278388cdd7b75348c8aded/research/math-fleet/workers/w09/runs/20261202T0452Z-mo503885-lean",
+      "canonical_hosted_acceptance": false,
       "merged": false,
-      "only_changed_path": "research/math-fleet/helper-verifier/request.json",
-      "owner_controlled_merge_required": true,
-      "pr_number": 9,
-      "pr_url": "https://github.com/tharunekam/open-math-agents/pull/9",
-      "repository": "tharunekam/open-math-agents",
-      "request_sha256": "93529c7f379e81bcd2b8947e37e8bf1d29de30b97a2255aa719efc35752c9303",
-      "status": "queued_request_only_PR",
-      "verification_key": "e3ba80db1eedcccfcc394dc99d026d74531a84c1c0546a5b70da8fe250ab604b"
-    },
-    "resume2_labelled_index": {
-      "independently_source_reviewed": true,
-      "kernel_checked": false,
-      "result": "Concrete partition/fiber-container/fiber-permutation index bounded by n^n*n!*2^(65*n), with index cardinal one at degree zero.",
-      "review_sha256": "3850c4e684734d01d45c77193c9e9e3429c0616127996fd046cab1df9328244d",
-      "source_sha256": "84511bd355807e963c058342fc5517efd757ededdb12f1700cf8774a78a4b3d3"
-    },
-    "resume2_large_orbit_normal_series": {
-      "kernel_checked": false,
-      "result": "Finite normal-series certificates and exact ordinary Fin-tuple concatenation/augmentation, including kernel plus image tuple assembly.",
-      "review": "pending",
-      "source_sha256": "a27b570c4ae822691772e3733d61291d74f0fe256ac285315c4112e34571c240"
-    },
-    "resume2_latest_milestone": "research/math-fleet/workers/w09/runs/20261130T035545Z/MILESTONE_15.json",
-    "resume2_minimal_block_primitive": {
-      "kernel_checked": false,
-      "new_public_theorems": 18,
-      "result": "Existence of a minimal non-diagonal invariant relation, actual primitive nontrivial soluble base, transitive soluble quotient, positive quotient of strictly smaller degree, exact degree product.",
-      "review_sha256": "f9e6c0763c72b2fd7db97993b06b269830bbf880c2b3d8c00f691809797585ba",
-      "source_sha256": "59f4d27407a7c31df07ac01f365b4a7faad87059fa883ae4347420e1956a54ea"
-    },
-    "resume2_new_numeric_and_chain_and_linear_helpers": [
-      {
-        "independent_source_review": "pass_after_one_rewrite_direction_correction",
-        "kernel_checked": false,
-        "path": "research/math-fleet/workers/w09/runs/20261130T035545Z/resume2-counting/BoundedOrbitExponent.lean",
-        "sha256": "13042841c7038cbb93e0c9095e00b519bd7ac0e0360092fda5a036ba40d0dbb9"
+      "publication_intent": {
+        "control_commit": "63e452e3a961cf27472ee9f7d594f0a953afca67",
+        "authorized_until": "2026-12-02T05:14:14.338283Z",
+        "published_within_window": true
       },
-      {
-        "independent_source_review": "in_progress",
-        "kernel_checked": false,
-        "path": "research/math-fleet/workers/w09/runs/20261130T035545Z/resume2-counting/FactorizationChainCount.lean",
-        "sha256": "a4277d148c8384f2e61b97e1c3dafc0ff329ca730666f3ecbe756e9322f5830f"
-      },
-      {
-        "independent_source_review": "pass",
-        "kernel_checked": false,
-        "path": "research/math-fleet/workers/w09/runs/20261130T035545Z/resume2-linear-cardinality/LinearAutomorphismSubgroupBound.lean",
-        "sha256": "020c981aaca41ce522290a8fbed4e7545e48da0ca4aea1b58e350ad58e9634d9"
-      }
-    ],
-    "resume2_reviewed_order_and_transfer": {
-      "actual_container_order": {
-        "result": "Actual affine and wreath cardinality estimates give |D| <= 4^n, with no global order assumption.",
-        "review_sha256": "7fa1188cdec261fc857cb1d7a8859f7dbfbb753655c1da309d7f3dc8fdff18eb",
-        "source_sha256": "4349807139c40fa744a7fa34eba4d6c1f7dab095a2827a531e3f6329d2c163ae"
-      },
-      "exact_structural_transfer": {
-        "result": "Exact conditional H2 from the explicit soluble order and large-orbit ordinary tuple inputs.",
-        "review_sha256": "94c00607534ca1b10c80e7dfee632d0dbef2d8d20b77553869b46073866c1928",
-        "source_sha256": "5bfb79c5b4e737aa7c2f8a3522fc99903a89280eddcd606eab451ccb1b184955"
-      },
-      "global_count_transfer_review": "52d34793e47bd169a44a9678a61bf74e139178721c25f2cc08cd727fdf05348b",
-      "normal_series_transport_review": "9756535300093bf5d328351bc75cffc7e774bceed13220f5248becd2c842f086",
-      "support_relabelling": {
-        "review_sha256": "96481c5b5ac20b142be518d66a486b495bcb5e8ca0eb0026548e03f7bc4b0d7d",
-        "source_sha256": "5935e1e81df3a5a344bb5bbd8170cbd9080a6319dabba63405bacb59bd2558c9"
-      }
-    },
-    "resume2_reviewed_repair_batch": {
-      "activation_requires": "Actual immutable input readback and independent final binding review, followed by a one-file request-only commit.",
-      "components": [
-        "kernel-lift counting, 12 unchanged statements",
-        "linear-cardinality composition, 26 unchanged statements",
-        "factorization chains, 13 unchanged statements",
-        "elementary affine-order arithmetic, 6 reviewed statements"
-      ],
-      "helper_count": 4,
-      "pairs": 57,
-      "previously_accepted_exponent_pairs_excluded": true,
-      "required_actual_axiom_reports": 114
-    },
-    "resume2_reviewed_structural_and_family_candidates": [
-      {
-        "result": "Construct explicit regular-normal affine coordinates, joint faithful parameters, and actual soluble linear image.",
-        "review": "resume2-affine-review/REVIEW.json",
-        "sha256": "5cca41d5871d5747b736d88c438ba663fe787b06e56a03b13c33b308c1787bc4",
-        "source": "resume2-affine/TranslationNormalizerAffine.lean"
-      },
-      {
-        "result": "Derive the normal elementary-abelian transitive subgroup from primitive finite soluble action and prove positive prime-power degree.",
-        "review": "resume2-primitive-review/REVIEW.json",
-        "sha256": "d81532194c8499f4b465180db840a9d2c404ba6564c1dec43db0a66ad2045205",
-        "source": "resume2-primitive/PrimitiveSolubleAffine.lean"
-      },
-      {
-        "result": "Prove actual dependent factor-choice and canonical image bounds 2^((c+1)*n), specializing to 2^(65*n).",
-        "review": "resume2-dependent-family-review/REVIEW.json",
-        "sha256": "6ce928426b1857ce74ad8fd88b9663e7e5bb67d39c1cd766d81135f4dc16870b",
-        "source": "resume2-counting/FactorizationChoiceBound.lean"
-      },
-      {
-        "result": "Count labelled partitions by n^n and inject independent fiber permutations into permutations of their dependent sum.",
-        "review": "resume2-labelled-review/REVIEW.json",
-        "sha256": "23fe60aef00f829c01d5b495ce550e08f495e70aeced28cd595e0db1323db2c4",
-        "source": "resume2-counting/LabelledPartitionCount.lean"
-      }
-    ],
-    "resume2_standard_model": {
-      "independent_review": "resume2-standard-review/REVIEW.json",
-      "kernel_checked": false,
-      "new_public_theorems": 19,
-      "result": "Fixed standard vector-space coordinates, subgroup-count preservation and uniqueness of positive prime-power presentations, derived from actual primitive soluble action.",
-      "sha256": "f3616df9ca84023a7b22951303defff12d71cb16933917b74ee99e463a39a7d5",
-      "source": "resume2-standard-coordinates/PrimitiveStandardAffine.lean"
-    },
-    "resume2_structural_guard_packet": {
-      "actual_reports_required": 116,
-      "guard_commit_fields": "pending_real_immutable_binding_after_this_checkpoint",
-      "guards_reviewed": true,
-      "kernel_checked": false,
-      "pairs": 58,
-      "path": "resume2-structural-request",
-      "request_ready": false,
-      "review": "resume2-structural-request-review/GUARD_REVIEW.json"
-    },
-    "resume2_structural_request_ready": {
-      "actual_result_observed": false,
-      "guard_commit": "a0f0fb8a213b31c857cc00d2d20225f8f2b24dde",
-      "helpers": 4,
-      "independent_review_sha256": "c7c2d3b594890568e091d72c64e5446928ef5e9f929ee4c1717c676f2c561f16",
-      "manifest_sha256": "f875c496906ccebe24ce41e46d0f206d4edd8c28e9ac98d18a25e928475294ed",
-      "pairs": 58,
-      "path": "resume2-structural-request/request.json",
-      "ready_for_request_only_owner_proposal": true,
-      "required_reports": 116,
-      "sha256": "c7460606bc59377efcd0c474114095d6262da53cf8c68ebf142b1f0f65e9be2e",
-      "submitted_pr": null,
-      "verification_key": "20644fa65c9f3def55ad9ec1b3363be12af7f263db45ee680f229582f3761752"
-    },
-    "resume2_uniform_block_coordinates": {
-      "bundle_sha256": "80411b962998826215f272a96801f0e62c78fbf2440dce2eb57920b39e6eeb07",
-      "independent_review_sha256": "bb64fd3bf039e99adea47b384b74d125fc862a84b59310502becc3803cbc7807",
-      "kernel_checked": false,
-      "new_theorems": 23,
-      "result": "Actual quotient and base-stabilizer images, chosen transports, uniform local factor, real faithful wreath embedding, actual soluble transitive container, exact degree product.",
-      "source_sha256": "7c924eca620ef7ca59dfa755c4991f91c89c20d4d0feadfa4060f9a343fd4358"
-    },
-    "resume2_verification_requests": [
-      {
-        "head": "1f9c4568cba8baeca7624f380063a4822137dc40",
-        "pairs": 56,
-        "pr": 17,
-        "required_reports": 112,
-        "sha256": "4ac503295b4aa3c91bc66b24b78b1046ff3cb69acd6f55a161ae50a0b6e43999"
-      },
-      {
-        "head": "95c123c171c01a23a9c2e81ce28a920187d44e58",
-        "pairs": 58,
-        "pr": 26,
-        "required_reports": 116,
-        "sha256": "c7460606bc59377efcd0c474114095d6262da53cf8c68ebf142b1f0f65e9be2e"
-      }
-    ],
-    "resume2_worker_verification_candidate": {
-      "actual_lean_run": false,
-      "adapter_sha256": "bfdcbde380edb187e134cda2a63f6e8626b109061b0fc788e37ac21750998c08",
-      "candidate_manifest_path": "resume2-worker-verifier/CANDIDATE.json",
-      "deployment_pending_separate_five_file_single_commit": true,
-      "initial_request_matches_pr17": true,
-      "initial_verification_key": "95af2b667e252a69f2a12294c4fb9b934e823ffbc889c22ef349fe32e75d2dc3",
-      "only_adapter_changes": [
-        "BRANCH",
-        "PREFIX",
-        "WORKFLOW_PATH"
-      ],
-      "original_contract_tests_passed": 28,
-      "original_suite_record_sha256": "ee3d745f818537bfb2256d1e9f7fde732341418f542249cf3e677fc9a058e03c",
-      "proof_checking_function_bodies_unchanged": true,
-      "review_sha256": "09eeecc57d63ed6eb33ae1af8f5af1485a1a504a432dffa543c069191ca3de74",
-      "shared_concurrency_group": "math-fleet-verify",
-      "workflow_sha256": "adea93fad10b778a3e565c1dab7947e1cfca66bb4dc03494e4c70242f09b9ced"
-    },
-    "resume2_wreath_candidate": {
-      "independent_review_sha256": "d974a8fbf39dae8e0ca4bf899f4b8f60acc40de1550e2e1dd7e70783866678cf",
-      "kernel_checked": false,
-      "review": "pass_mathematical_and_source_only",
-      "source_sha256": "291eb746fce100586830388f0313394fd85f80675b3f8112f4c6e8c6ca8c65d2"
-    },
-    "review": {
-      "audit": "research/math-fleet/workers/w09/runs/20261129T235026Z/rotation_audit.py",
-      "audit_log": "research/math-fleet/workers/w09/runs/20261129T235026Z/rotation_audit.log",
-      "default_owner": "w01",
-      "exact_target_claim": false,
-      "independent_review": "passed_ordinary_mathematics_exact_source_reconciled",
-      "independent_review_evidence": {
-        "current_eligibility_refreshed": false,
-        "lean_verified": false,
-        "new_independent_review_this_run": false,
-        "report": "research/math-fleet/workers/w10/reviews/20261130/continuations/w09-rotation/source-review.json",
-        "report_git_blob": "9a97006ea449000532c87c6ffc21f4a81b7b3806",
-        "research_git_blob": "0f2f71c6f9966962f7800af2bd4ef7684b4c897b",
-        "research_sha256": "0b0ddd9c078d34c05132bee75d40e528eac6afc175a68d3a398ebe7a01dd882a",
-        "source_commit": "c5d8bcb83f815fd6bb5e8e19ae830681c58f075d"
-      },
-      "kernel_check": "not_run",
-      "kind": "ordinary_math_complementary_review",
-      "necklaces": 413028,
-      "official_check": "not_run",
-      "pending_head": "7f3844b03bc2cda33b6323db786e47c014289d02",
-      "pending_pr": 116397,
-      "proposed_hypothesis": "oeis-a398769.R1.H2.R1.H1",
-      "report": "research/math-fleet/workers/w09/runs/20261129T235026Z/RESEARCH.md",
-      "scope": "full ordinary mathematical argument for pending H1; not Lean verified; parent remains unresolved",
-      "script_sha256": "698d0c268e6901777e4ab72d2994764abd587aefcc1538b1e22004a64b8a2ebb"
-    },
-    "run_lease_generation": 1,
-    "scheduled_bounded_request": {
-      "activated": false,
-      "independent_review": false,
-      "kernel_checked": false,
-      "original_adapter_preflight": false,
-      "pairs": 64,
-      "previous_accepted_pairs_excluded": 56,
-      "report": "research/math-fleet/workers/w09/runs/20261130T113047Z/bounded-request/PREPARATION.json",
-      "report_sha256": "4e017a2356be080a5a47d885068f7bab842b5c6ae3a3f746d1b0e5cf5aab22ec",
-      "request": {
-        "bytes": 15098,
-        "git_blob": "b7933a6a8676eda2aa52e57a2984ebbeb0600a9f",
-        "path": "research/math-fleet/workers/w09/runs/20261130T113047Z/bounded-request/request.json",
-        "sha256": "021552d5b2bc87a8968ab6c87df4e0d907c9f60ebe742ce33ac0bb94f91da80d"
-      },
-      "required_actual_axiom_reports": 128,
-      "verification_key": "48ef2ec94c45a7ca6cd08be72484e3f8ecab83b2483c540beb153fedf744f229"
-    },
-    "scheduled_bounded_request_static_intake": {
-      "activated": false,
-      "actual_axiom_reports_required": 128,
-      "all_immutable_input_hashes_match": true,
-      "git_blob": "bb84936914ae36db5e377daf98f3085f76cfeac1",
-      "independent_review": false,
-      "kernel_checked": false,
-      "original_python_preflight": false,
-      "pairs": 64,
-      "path": "research/math-fleet/workers/w09/runs/20261130T133800Z/BOUNDED_REQUEST_STATIC_INTAKE.json",
-      "request_sha256": "021552d5b2bc87a8968ab6c87df4e0d907c9f60ebe742ce33ac0bb94f91da80d",
-      "sha256": "2794a74f74bbce5a7de8510dfb82f81ae869a0b635de6ab9e83b43c2b6b8330c",
-      "static_assembly_hashes_recorded": true,
-      "verification_key": "48ef2ec94c45a7ca6cd08be72484e3f8ecab83b2483c540beb153fedf744f229"
-    },
-    "scheduled_conditional_reassembly": {
-      "declarations": {
-        "bytes": 2777,
-        "git_blob": "649a5ad7d6514378650758f3999a18322982090e",
-        "path": "research/math-fleet/workers/w09/runs/20261130T113047Z/conditional-reassembly/declarations.json",
-        "sha256": "fefa2b696307a3bfead518139427069507823a9122de93863ed66c7e4006f87b"
-      },
-      "guard": {
-        "bytes": 5619,
-        "git_blob": "e9be8c5d727838048f2b7790a701d6d660f743a3",
-        "path": "research/math-fleet/workers/w09/runs/20261130T113047Z/conditional-reassembly/FinalConditionalH2.guard.lean",
-        "sha256": "8d8276b94b4dba865544de33892ca4115397eff67208bf5579718b8c90da601b"
-      },
-      "independent_review": false,
-      "kernel_checked": false,
-      "pairs": 19,
-      "remaining_premise": "Exists C, BoundedOrbitStructuralTransfer.FinLargeOrbitTupleBound C",
-      "report": "research/math-fleet/workers/w09/runs/20261130T113047Z/conditional-reassembly/REASSEMBLY.json",
-      "report_sha256": "89eebb35e56d312225106455c0f8f637c477071063feff9185368df1b023f14f",
-      "required_actual_axiom_reports": 38,
-      "source": {
-        "bytes": 256539,
-        "git_blob": "4a79cb2b0b845c408b56f41daae29908e6ebcfa8",
-        "path": "research/math-fleet/workers/w09/runs/20261130T113047Z/conditional-reassembly/FinalConditionalH2.lean",
-        "sha256": "ec7789d8e8a85e25186185ee2ff06ccfecfa94bb49518126081a72bdb7787a01"
-      }
-    },
-    "upstream_main": "526cee6f471068240309c940a30b20757e0f2dfb",
-    "v17_all_degree_small_time": {
-      "control_observed_head": "0ce2ddccc205637e973c0118887de614c467cc34",
-      "exact_target_lease": false,
-      "independent_review": false,
-      "kernel_checked": false,
-      "new_acceptances": 0,
-      "new_submissions": 0,
-      "official_checker_run": false,
-      "remaining_gap": "d=8 positive reserve middle time; d>=9 general positive reserve beyond the small interval; independent review and Lean/checker not run.",
-      "report": {
-        "blob": "d066b15fc4dbfe7b9968289b810d199c62dde37b",
-        "bytes": 5040,
-        "path": "research/math-fleet/workers/w09/runs/20261201T153400Z/MO264127_H2_SMALL_TIME.md",
-        "sha256": "511ce280df77af358e6c3da94ff991fdb80f50ca895d1a57e005ff2529e91f21"
-      },
-      "result": "All d>=8, all positive reserves: exact initial comparison for 0<=t<=(d^2+4d)^(-4); strict uniform gap for t>0.",
-      "run_id": "w09-bounded-policy-review-20261201T153400Z",
-      "scope": "target_free_readonly_ordinary_mathematical_research",
-      "source_pin": "972e6293d9f0bbfcbc8930a91220e0a2021f8958",
-      "target": "mo-264127.R1.H2",
-      "updated_at": "2026-12-01T15:45:10Z",
-      "worker_generation": 8
-    },
-    "v17_d10_uniformization": {
-      "artifacts": {
-        "ARGUMENT.txt": {
-          "blob": "25629850598606b65c9a323a3ec103c6170658c5",
-          "bytes": 6566,
-          "path": "research/math-fleet/workers/w09/runs/20261201T193850Z/d10-uniformization/ARGUMENT.txt",
-          "sha256": "f41ac966fd472a78ce12c80e4a78b72041db3adee3690010553973019f874e27"
-        },
-        "cert_vector.cpp": {
-          "blob": "bd1d8e0e8da3f5066fac61407a41710cf9c19dea",
-          "bytes": 5603,
-          "path": "research/math-fleet/workers/w09/runs/20261201T193850Z/d10-uniformization/cert_vector.cpp",
-          "sha256": "69e0162a6bc0ee45822c80f74dd1b760c3208d8ceb49e071b53b07130ae713c4"
-        },
-        "d10.0-35.clean.log": {
-          "blob": "7e3327beaf2162dd849a19216c7177da92089a60",
-          "bytes": 346,
-          "path": "research/math-fleet/workers/w09/runs/20261201T193850Z/d10-uniformization/d10.0-35.clean.log",
-          "sha256": "ddebc8d5241abc51f826e758e321f818fac8f4c98ad1c7d71301c312e304b81b"
-        },
-        "d10.35-65.vector.log": {
-          "blob": "abc2dabd1679700a7aee1afc3a0a7f71204ddfdb",
-          "bytes": 365,
-          "path": "research/math-fleet/workers/w09/runs/20261201T193850Z/d10-uniformization/d10.35-65.vector.log",
-          "sha256": "a8449556acc530e53636999bdea91da89bf388e02d801f3c1b90f56b653ed660"
-        },
-        "d10.65-100.vector.log": {
-          "blob": "5d2e047f11bd94d2ff74234acf4ddd41697ca46f",
-          "bytes": 375,
-          "path": "research/math-fleet/workers/w09/runs/20261201T193850Z/d10-uniformization/d10.65-100.vector.log",
-          "sha256": "a5913c1ba39b8525df84c4148c67f937418c55b1d39676dfd27526c8ad954964"
-        }
-      },
-      "build": {
-        "command": "g++ -DDEG=10 -std=c++17 -O3 -march=native -fopenmp -Wall -Wextra -Werror cert_vector.cpp -o /tmp/w09d10vec",
-        "exit": 0
-      },
-      "clean_prefix_exact_match": true,
-      "control_acquisition_head": "e21f3e57a12ca5f3902fc0100c179d7332384355",
-      "control_observed_head": "e21f3e57a12ca5f3902fc0100c179d7332384355",
-      "degree": 10,
-      "exact_target_lease": false,
-      "failed_route": "scalar n14 to n26 timed out after n20, no n26 checkpoint; vectorized identical recurrence completed n94",
-      "independent_review": false,
-      "interior_states": 510678,
-      "kernel_checked": false,
-      "last_n": 94,
-      "minimum_gap": 1111135849870,
-      "minimum_successor_sum": 120080358165206,
-      "new_acceptances": 0,
-      "new_registered_closures": 0,
-      "new_submissions": 0,
-      "official_checker_run": false,
-      "ordinary_result": "all real t>=0 for d=10, conditional on earlier controlled-process and zero-reserve construction; d=8,9 prior ordinary slices not rechecked",
-      "positive_reserve_cases": 765,
-      "prior_source_sha256": "90bc66daa2c3c7674f1dd22e74a9a08c63a1f9f4bda23f3713ebe92b20321a34",
-      "registered_finite_certificate": false,
-      "release_planned_after_checkpoint": true,
-      "remaining_gap": "universal positive-reserve initial comparison d>=11, independent review and Lean formalization of all prerequisites, exact statement and official checker; exact availability unverified",
-      "report": {
-        "blob": "1bc72fdf3fff8cca12debd6c55ab56db01a43802",
-        "bytes": 4107,
-        "path": "research/math-fleet/workers/w09/runs/20261201T193850Z/d10-uniformization/RUN.json",
-        "sha256": "f388b469d33afc490ed8800d6115fdbaaae3136a2c9069a72a9fc8ffd410c4be"
-      },
-      "run_id": "w09-d10-certificate-20261201T193850Z",
-      "runs": [
-        {
-          "checkpoint_sha256": "cd13b3680692bc92540fc217105b356a2a2147c367f52cfba65e18e762ca05df",
-          "command": "OMP_NUM_THREADS=5 /tmp/w09d10vec 0 35 - d10.35.clean.bin",
-          "exit": 4
-        },
-        {
-          "checkpoint_sha256": "f8afac15a174266b887aadb4be32a94f09409586d97f6195079964be69e434e0",
-          "command": "OMP_NUM_THREADS=5 /tmp/w09d10vec 35 65 d10.35.vector.bin d10.65.vector.bin",
-          "exit": 4
-        },
-        {
-          "command": "OMP_NUM_THREADS=5 /tmp/w09d10vec 65 100 d10.65.vector.bin d10.100.vector.bin",
-          "exit": 0
-        }
-      ],
-      "scalar_vector_checkpoint_n15_sha256": "5bd0b9a167d40891dcca387d622765ec568294c6e5e81d4a7d32d6caf408c3b1",
-      "scale": 1481544000000,
-      "scope": "ordinary_research_restricted_degree_10_all_time_not_registered_closure",
-      "statement_blob": "308e5590ce6dd34c19bad8cfb5a92ca265cc7271",
-      "statement_pin": "972e6293d9f0bbfcbc8930a91220e0a2021f8958",
-      "statement_sha256": "fe56f14843835fcbfb13a369adc31a77be468dd88a1c71a4968f31ab02171458",
-      "target": "mo-264127.R1.H2",
-      "threshold": 120005064000000,
-      "updated_at": "2026-12-01T19:40:10Z",
-      "worker_generation": 9
-    },
-    "v17_d8_positive_reserve_tail": {
-      "actual_gpp_exit": 0,
-      "actual_ubsan_exit": 0,
-      "artifacts": {
-        "MO264127_H2_D8_TAIL.md": {
-          "blob": "e21e96773178799848d8ff176ba9154827b2fa74",
-          "bytes": 9242,
-          "path": "research/math-fleet/workers/w09/runs/20261201T153400Z/MO264127_H2_D8_TAIL.md",
-          "sha256": "5515b50399f2d41f2c87f5f96f4cf170aabbd4c2981625e5880dae5c5c70261d"
-        },
-        "mo264127_d8_tail.cpp": {
-          "blob": "c1fcdff04887cad2086d032befe1e8307485a97b",
-          "bytes": 2053,
-          "path": "research/math-fleet/workers/w09/runs/20261201T153400Z/mo264127_d8_tail.cpp",
-          "sha256": "b35111bc59ae385add6cb2ca288a30f8465f170133324d2028462a81fa18af7c"
-        },
-        "mo264127_d8_tail.log": {
-          "blob": "d1f30e23fbda122dea0f7fa303b43de79c53be9a",
-          "bytes": 97,
-          "path": "research/math-fleet/workers/w09/runs/20261201T153400Z/mo264127_d8_tail.log",
-          "sha256": "f1f34269867b1ebc23f9b504e7e7fe0a0527414c99fa4b18656b2ec86afb7fd5"
-        }
-      },
-      "checkpointed_at": "2026-12-01T15:41:00Z",
-      "control_acquisition_head": "3480e291e6d60397ab982faf7a5e80e384529646",
-      "control_observed_head": "41b0abdc64e060bda8f7ac884fcca56fc9b1eece",
-      "exact_target_lease": false,
-      "independent_review": false,
-      "kernel_checked": false,
-      "main": "099ae122fa4a4055418e03952e297907267d30a4",
-      "minimum_scaled": 52014112,
-      "new_acceptances": 0,
-      "new_policy_search": "All legal arrays and c including c=0, using a lower boundary at z>=30, unlike previous restricted fixed-policy search.",
-      "new_submissions": 0,
-      "official_checker_run": false,
-      "ordinary_result": "Controlled-process W is the greatest witness for clauses 1-4; d=8 positive-reserve initial comparison for t>=20000, conditional on prior zero-reserve argument and review of exact integer certificate.",
-      "positive_reserve_initial_pairs": 364,
-      "registered_finite_certificate": false,
-      "release_planned_after_checkpoint": true,
-      "remaining_gap": "Independent mathematical review; d=8 e>0 t<20000 and d>=9 positive-reserve comparison; no full H2 closure.",
-      "run_id": "w09-bounded-policy-review-20261201T153400Z",
-      "scale": 1000000,
-      "scope": "target_free_readonly_ordinary_mathematical_research",
-      "statement_blob": "308e5590ce6dd34c19bad8cfb5a92ca265cc7271",
-      "statement_pin": "972e6293d9f0bbfcbc8930a91220e0a2021f8958",
-      "states": 115692,
-      "target": "mo-264127.R1.H2",
-      "worker_generation": 8
-    },
-    "v17_zero_reserve_review": {
-      "canonical_ref_lookup_404": true,
-      "control_acquisition_head": "f374e9293479e9302068e29d3d50609acacab1d8",
-      "default_shard": 8,
-      "exact_target_lease": false,
-      "failed_route": "Restricted exact-rational fixed-policy search at d=8 for e=1..11 did not find an asymptotic coefficient below 49; not exhaustive. Extended search timed out.",
-      "full_availability_verified": false,
-      "independent_review": false,
-      "kernel_checked": false,
-      "lean_available": false,
-      "main": "099ae122fa4a4055418e03952e297907267d30a4",
-      "main_exact_proof_absent": true,
-      "main_proof_tree": "594a221e1c4dd9fc0211b625969dad986c5f9c62",
-      "main_reduction_tree": "2dbbe0f8e3ac23195f5be2b5973c32738dc7d88a",
-      "main_statement_tree": "6f1d69c374f59299e02a6b46a963c0cb5f929e01",
-      "new_acceptances": 0,
-      "new_submissions": 0,
-      "next_action": "Independent mathematical review of zero-reserve Jensen construction, then seek positive-reserve initial comparison only after exact target admission. Preserve pending 64-pair helper review and four previously accepted w09 candidates; recover original logs or legitimately check at current main before publication.",
-      "official_checker_run": false,
-      "original_statement": {
-        "blob": "308e5590ce6dd34c19bad8cfb5a92ca265cc7271",
-        "commit": "972e6293d9f0bbfcbc8930a91220e0a2021f8958",
-        "path": "reductions/mo-264127.R1.lean",
-        "sha256": "fe56f14843835fcbfb13a369adc31a77be468dd88a1c71a4968f31ab02171458"
-      },
-      "prior_optional_packet_decoded": false,
-      "proof_argument": {
-        "blob": "875082915c8b35b71a30c66be8031d958b90eaad",
-        "bytes": 4898,
-        "path": "research/math-fleet/workers/w09/runs/20261201T144536Z/MO264127_H2_ZERO_RESERVE.md",
-        "sha256": "b1d60a8a1805002cd2d39a6e116ddd2d6ff596a44f6f26092a9c3db58dda67ce"
-      },
-      "publication": false,
-      "remaining_gap": "Positive-reserve initial bound. The current extension V=exp(-dt) for positive e does not provide it.",
-      "result": "First four H2 clauses globally, fifth initial assertion when e=0 only, by convex Laplace mixture and weighted Jensen; no full H2 closure",
-      "root_a202941": "w01 assigned and submitted PR133; no duplicate development",
-      "scope": "read_only_ordinary_mathematical_research_partial",
-      "target": "mo-264127.R1.H2",
-      "worker_generation": 7
+      "control_bookkeeping": "Original registry accepts only working-fork PR URLs. Canonical PR179759 exists and is tracked directly; preserve unresolved publication intent. Do not fabricate a fork PR, misreport absence, alter the coordinator, or duplicate submission."
     }
   },
   "excluded_targets": {
@@ -1002,7 +332,7 @@
     "scope": "Owner-side static byte binding and assembly intake for unchanged prepared 64-pair request; not independent review, not Python preflight, not Lean verification",
     "worker_generation": 5
   },
-  "next_action": "Complete exact original Lean theorem with distinct quantile/clipping, fractional-profile/subgroup, Haar-distance and local-bootstrap modules; strict full build and independent target/axiom review; run unmodified original checker; fresh overlap review; only then one canonical batch submission.",
+  "next_action": "Track existing canonical PR179759 at exact head and proof blob through trusted hosted batch verdict, main landing and site credit; do not duplicate or append to older batches. Preserve fork-only coordinator unresolved intent and refer to current CONTROL for live lease. Continue new original problems after appropriate admission.",
   "previous_active_run": {
     "run_id": "w09-resume-proof-1796010856475",
     "worker_generation": 3
@@ -1028,8 +358,8 @@
     "worker_id": "w09"
   },
   "source_checkpoint": "research/hourly-lean/STATE.json at research/lean-hourly-20261129",
-  "status": "full_written_proof_reviewed_lean_formalization_active",
-  "updated_at": "2026-12-02T04:44:00Z",
+  "status": "full_lean_proof_official_local_accepted_canonical_submitted",
+  "updated_at": "2026-12-02T05:06:05Z",
   "worker_id": "w09",
   "previous_checkpoint_before_mo503885": {
     "updated_at": "2026-12-01T19:40:10Z",
@@ -1038,7 +368,7 @@
     "active_target": null,
     "next_action": "Independent reviewer must compare exact source and guard theorem types and run original unchanged Python validate_request/check_source_policy/assembled_bytes on exact bytes; use these assembly/audit hashes for comparison. Only then activate existing w09 native helper request path through guarded single-file commit and inspect actual receipts; do not rerun unchanged accepted pairs. Exact target acquisition and publication require full coordinator; w05 retains development ownership of H2. Do not claim full H2 or new catalog closure."
   },
-  "current_run_path": "research/math-fleet/workers/w09/runs/20261202T0440Z-mo503885",
+  "current_run_path": "research/math-fleet/workers/w09/runs/20261202T0506Z-mo503885-submission",
   "latest_mo503885_result": {
     "scope": "Every finite group, arbitrary probability law, original L1 defect<=1/10, distance to subgroup uniform law<=5*defect; stronger written factor7/2.",
     "written_proof_complete": true,
@@ -1057,7 +387,16 @@
         "verdict": "pass"
       }
     ],
-    "lean_complete": false,
-    "canonical_accepted": false
+    "lean_complete": true,
+    "canonical_accepted": false,
+    "official_checked": true,
+    "canonical_pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/179759",
+    "submission_head": "f403620bf1a20a99985b45b44eb518d46e63532a",
+    "proof_sha256": "ff236abdeed6301c822a4e32f252d0c59bfa187d248f7504b77618faa41577a4",
+    "lean_packet_commit": "9a12bdb2a76dbf35dd278388cdd7b75348c8aded",
+    "lean_packet_ref": "https://github.com/tharunekam/open-math-agents/blob/9a12bdb2a76dbf35dd278388cdd7b75348c8aded/research/math-fleet/workers/w09/runs/20261202T0452Z-mo503885-lean/README.md",
+    "formal_intermediate_coefficient": "233/51",
+    "written_coefficient": "7/2",
+    "submission_receipt": "research/math-fleet/workers/w09/runs/20261202T0506Z-mo503885-submission/submission.json"
   }
 }
