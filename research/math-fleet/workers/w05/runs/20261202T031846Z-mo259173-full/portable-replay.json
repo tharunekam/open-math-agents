@@ -1,0 +1,46 @@
+{
+  "verified_at_utc": "2026-12-02T03:06:38+00:00",
+  "result": "Both local kernel replays completed successfully.",
+  "replays": [
+    {
+      "command": "bash check.sh /path/to/formal-conjectures",
+      "exit_code": 0,
+      "proof": "FullClassification.lean",
+      "proof_sha256": "fe1ebb8205b867a0827f99a4dbfb9e40d6ffe8641c2eb8e135b930db06f7e5a9",
+      "warnings_as_errors": true,
+      "script_sha256": "fe953f3afae81d4eeb6b5e48fc3164c5028da62010c89ac3174a9e3f9f6d9b1b",
+      "audit_sha256": "260fd0c1523b6edc4228cd8742167012abd6b4af081ab644e39a67f0084d896b",
+      "checked_declarations": [
+        "MO259173.Positive.full_classification",
+        "MO259173.Positive.admissible_prime_power",
+        "MO259173.Negative.prime_power_of_admissible"
+      ]
+    },
+    {
+      "command": "bash submission/replay.sh /path/to/formal-conjectures",
+      "exit_code": 0,
+      "proof": "submission/proofs/mo-259173-ideal-degree.lean",
+      "proof_sha256": "ec1f830384f54a6246d5c65a48b2d3e0b1081ce72e9293707f5c6812ffb9275a",
+      "statement": "submission/statements/mo-259173-ideal-degree.lean",
+      "statement_sha256": "04133bb751b1062ca1de3224dd0716002b1b7355788d9aefcaa777662d432154",
+      "warnings_as_errors_for_proof": true,
+      "expected_statement_placeholders": 1,
+      "script_sha256": "6ef81764ee4597c26804d73d8b7703c88045a450aad47483ba646cddfd5420e1",
+      "checked_declarations": [
+        "OMA.solution"
+      ]
+    }
+  ],
+  "transitive_axioms_each": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "lean_version": "4.33.1",
+  "lean_commit": "819816b2e0a3bf405af45ae5c7af2491d8f5bee6",
+  "formal_conjectures_commit": "9097e2f90e66d2f6244209cb1c07f7120d17ec53",
+  "mathlib_commit": "0df444a360eaa60ab8c11dca51a86af692955474",
+  "transcript": "portable-replay.log",
+  "transcript_sha256": "495608d14c9a19bd31bbf8091f163627abe3d130fb16c906094f6b657353bb02",
+  "catalogue_status": "Distinct all-functions target registration and independent project acceptance pending."
+}

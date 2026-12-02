@@ -1,0 +1,62 @@
+{
+  "result": "local_kernel_check_passed",
+  "timestamp_utc": "2026-12-02T02:04:36+00:00",
+  "source": "FullClassification.lean",
+  "source_sha256": "fe1ebb8205b867a0827f99a4dbfb9e40d6ffe8641c2eb8e135b930db06f7e5a9",
+  "source_bytes": 35334,
+  "source_compilation": "Exact source without appended commands. Compiled with warningAsError=true and no diagnostics.",
+  "toolchain": "leanprover/lean4:v4.33.1",
+  "compiler_version": "Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)",
+  "formal_conjectures_commit": "9097e2f90e66d2f6244209cb1c07f7120d17ec53",
+  "mathlib_commit": "0df444a360eaa60ab8c11dca51a86af692955474",
+  "artifact_olean_sha256": "8580082261b6f1c39aa8cdcba2dff4a692c3674e03d8ce96442cbf151be53511",
+  "axiom_check": "Separate Lean file importing only FullClassification and issuing #check and #print axioms for each named declaration.",
+  "allowed_axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "declarations": [
+    {
+      "name": "MO259173.Positive.boolean_system_bound",
+      "signature": "MO259173.Positive.boolean_system_bound {ι κ : Type} [Fintype ι] [Fintype κ] {p a : ℕ} (hp : Nat.Prime p) (f : κ → Finset ι → ZMod (p ^ a)) (d : κ → ℕ) (hd : ∀ (i : κ), MO259173.Positive.Represents (p ^ a) (d i) (f i)) (hz : ∀ (x : Finset ι), (∀ (i : κ), f i x = 0) ↔ x = ∅) : Fintype.card ι ≤ (p ^ a - 1) * ∑ i, d i",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "MO259173.Positive.admissible_prime_power",
+      "signature": "MO259173.Positive.admissible_prime_power (p a n : ℕ) (hp : Nat.Prime p) : ∃ d, MO259173.Registration.Admissible d",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "MO259173.Negative.prime_power_of_admissible",
+      "signature": "MO259173.Negative.prime_power_of_admissible {m : ℕ} (hm : 2 ≤ m) (hall : ∀ (n : ℕ), ∃ d, MO259173.Registration.Admissible d) : ∃ p a, Nat.Prime p ∧ m = p ^ (a + 1)",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "MO259173.Positive.full_classification",
+      "signature": "MO259173.Positive.full_classification : MO259173.Registration.Classification",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    }
+  ],
+  "formal_coverage": "Equivalence for all m >= 2. For every arity, all residue-valued functions admit a degree obeying the requested inequalities and singleton-zero condition if and only if m is a prime power.",
+  "manuscript": "classification.md",
+  "manuscript_sha256": "ffe3126622a2d477a9ca84e4c4f0a62223471d9fa4ddf5990521f8c9ea9e84eb",
+  "manuscript_coverage": "All m >= 2. This kernel run certifies both directions of the all-modulus classification.",
+  "platform_status": "Local verification only. This receipt does not record any project review, acceptance, or historical priority."
+}

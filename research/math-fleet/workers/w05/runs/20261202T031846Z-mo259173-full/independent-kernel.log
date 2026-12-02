@@ -1,0 +1,11 @@
+MO259173.Positive.boolean_system_bound {ι κ : Type} [Fintype ι] [Fintype κ] {p a : ℕ} (hp : Nat.Prime p)
+  (f : κ → Finset ι → ZMod (p ^ a)) (d : κ → ℕ) (hd : ∀ (i : κ), MO259173.Positive.Represents (p ^ a) (d i) (f i))
+  (hz : ∀ (x : Finset ι), (∀ (i : κ), f i x = 0) ↔ x = ∅) : Fintype.card ι ≤ (p ^ a - 1) * ∑ i, d i
+'MO259173.Positive.boolean_system_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+MO259173.Positive.admissible_prime_power (p a n : ℕ) (hp : Nat.Prime p) : ∃ d, MO259173.Registration.Admissible d
+'MO259173.Positive.admissible_prime_power' depends on axioms: [propext, Classical.choice, Quot.sound]
+MO259173.Negative.prime_power_of_admissible {m : ℕ} (hm : 2 ≤ m)
+  (hall : ∀ (n : ℕ), ∃ d, MO259173.Registration.Admissible d) : ∃ p a, Nat.Prime p ∧ m = p ^ (a + 1)
+'MO259173.Negative.prime_power_of_admissible' depends on axioms: [propext, Classical.choice, Quot.sound]
+MO259173.Positive.full_classification : MO259173.Registration.Classification
+'MO259173.Positive.full_classification' depends on axioms: [propext, Classical.choice, Quot.sound]

@@ -1,0 +1,246 @@
+\documentclass[11pt]{article}
+\usepackage[a4paper,margin=27mm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,mathtools,microtype,enumitem,booktabs}
+\usepackage[colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue]{hyperref}
+\usepackage{fancyhdr}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small Degrees on finite cyclic rings}
+\fancyhead[R]{\small Research note}
+\fancyfoot[C]{\thepage}
+\setlength{\headheight}{14pt}
+\setlength{\parskip}{4pt}
+\setlength{\parindent}{0pt}
+\setlist[enumerate]{leftmargin=*,itemsep=3pt,topsep=4pt}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newtheorem{proposition}{Proposition}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\F}{\mathbb F}
+\newcommand{\N}{\mathbb N}
+\newcommand{\bool}{\{0,1\}}
+\DeclareMathOperator{\mdeg}{mdeg}
+\title{\vspace{-10mm}\textbf{Degrees for all functions on finite cyclic rings}\\
+\large A complete classification under the degree axioms of MathOverflow 259173}
+\author{\normalsize AI-assisted research note for independent review}
+\date{\normalsize 1 December 2026}
+\begin{document}
+\maketitle
+\vspace{-6mm}
+\begin{abstract}
+For \(R=\Z/m\Z\), we classify the moduli for which all functions \(R^n\to R\) can be assigned nonnegative integer degrees satisfying polynomial domination, the usual sum and product inequalities, a bound of \((m-1)s\) on functions determined by \(s\) coordinates, and the Chevalley property that systems of total degree below \(n\) cannot have exactly one common zero. For every \(m\ge2\), such degrees exist in every arity if and only if \(m\) is a prime power. An anchored Boolean encoding proves existence; a composite-modulus Boolean zero detector proves impossibility in all other cases. The full equivalence has been independently checked in Lean. Catalogue registration and external acceptance are pending.
+\end{abstract}
+
+\section{The question and its exact scope}
+
+The original question \cite{mo} asks for degrees on arbitrary residue-valued functions, including functions with no ordinary polynomial representative. Its final bullet explicitly asks for the bound in terms of a determining set of coordinates.
+
+Fix \(m\ge2\), put \(R=\Z/m\Z\), and let \(n\) be a nonnegative integer. Call a map
+\[
+ D_n:(R^n\to R)\longrightarrow \N
+\]
+\emph{admissible} if the following hold, with degree zero for constants and the zero polynomial convention implicit in the first inequality:
+\begin{enumerate}
+\item For every \(P\in R[X_1,\ldots,X_n]\), if \(f(x)=P(x)\), then \(D_n(f)\le\deg P\).
+\item \(D_n(f+g)\le\max\{D_n(f),D_n(g)\}\).
+\item \(D_n(fg)\le D_n(f)+D_n(g)\).
+\item If agreement on a set \(S\subseteq\{1,\ldots,n\}\) determines \(f\), then \(D_n(f)\le(m-1)|S|\).
+\item For every finite system \(f_1,\ldots,f_k\), if \(\sum_jD_n(f_j)<n\), then its common zero set is not a singleton.
+\end{enumerate}
+The first four requirements are precisely the four desired degree properties of the source. Degree zero for constants follows from requirement 4 with \(S=\varnothing\). The polynomial inequality applies to every polynomial representative, not just a selected one.
+
+\begin{theorem}\label{thm:classification}
+For each \(m\ge2\), admissible degrees exist in every arity \(n\) if and only if \(m=p^a\) for a prime \(p\) and an integer \(a\ge1\).
+\end{theorem}
+
+The requirement for every arity is essential to the formulation: for a modulus with two different prime divisors we construct a specific arity where no admissible degree can exist. The construction for prime powers works for all arities and all functions.
+
+\section{Two facts about Boolean functions}
+
+Over any commutative ring \(A\), each function \(g:\bool^N\to A\) has a unique multilinear polynomial representative. Indeed, writing
+\[
+ P(t)=\sum_{S\subseteq[N]}c_S\prod_{i\in S}t_i
+\]
+gives \(P(1_T)=\sum_{S\subseteq T}c_S\), and subset inversion recovers all coefficients. Let \(\mdeg(g)\) be its degree, with value zero for the zero function.
+
+Addition and multiplication, followed by the reductions \(t_i^j=t_i\) for \(j\ge1\), give
+\[
+ \mdeg(g+h)\le\max\{\mdeg(g),\mdeg(h)\},\qquad
+ \mdeg(gh)\le\mdeg(g)+\mdeg(h).
+\]
+A function determined by \(s\) Boolean coordinates has multilinear degree at most \(s\).
+
+\begin{lemma}\label{lem:indicator}
+Let \(m=p^a\), where \(p\) is prime and \(a\ge1\), and set \(b=m-1\). If \(P\) is a multilinear polynomial of degree at most \(d\) over \(\Z/m\Z\), then its zero indicator on a Boolean cube has a polynomial representative over \(\F_p\) of degree at most \(bd\).
+\end{lemma}
+
+\begin{proof}
+Write \(P(t)=\sum_S c_SM_S(t)\), where \(M_S(t)=\prod_{i\in S}t_i\), lifting each coefficient to an integer \(0\le c_S<m\). Form the following polynomial over \(\F_p\):
+\[
+ I_P(t)=[z^b](1+z)^b
+ \prod_{S:c_S\ne0}\left(1+\big((1+z)^{c_S}-1\big)M_S(t)\right).
+\]
+Every selected nonconstant factor contributes at least one power of \(z\), so a term contributing to \([z^b]\) uses at most \(b\) such factors. Its total degree in \(t\) is therefore at most \(bd\). This includes a possible constant monomial in \(P\).
+
+At a Boolean input, each \(M_S(t)\) is either zero or one. The product, including its prefactor, consequently equals
+\[
+ (1+z)^{b+H},\qquad H=\sum_Sc_SM_S(t)\in\N.
+\]
+Write \(b+H=qm+r\), where \(0\le r<m\). Frobenius in characteristic \(p\) gives
+\[
+ (1+z)^{b+H}=(1+z^m)^q(1+z)^r.
+\]
+Since \(b<m\), its coefficient of \(z^b\) is one if \(r=b\), and zero otherwise. The equality \(r=b\) is equivalent to \(m\mid H\), which is exactly \(P(t)=0\) in \(\Z/m\Z\).
+\end{proof}
+
+The indicator of the all-zero point in \(\bool^N\) has unique multilinear representative \(\prod_{i=1}^N(1-t_i)\), of degree \(N\). Its top coefficient is a unit. Thus no polynomial of smaller total degree represents that indicator over a field.
+
+\section{Existence for prime-power moduli}
+
+Assume \(m=p^a\), \(a\ge1\), and again set \(b=m-1\). Replace each original coordinate by a block of \(b\) Boolean inputs. For each anchor \(u\in R^n\), define
+\[
+ \phi_u:\bool^{bn}\longrightarrow R^n,\qquad
+ \phi_u(t)_i=u_i+\sum_{j=1}^{b}t_{ij}\pmod m.
+\]
+Set
+\[
+ \boxed{\quad D_n(f)=\max_{u\in R^n}\mdeg(f\circ\phi_u).\quad}
+\]
+This is a finite nonnegative integer. The sum and product inequalities follow from their Boolean counterparts. If \(f\) is represented by a polynomial \(P\), substituting the affine linear forms \(\phi_u(t)_i\) and then taking the multilinear reduction cannot raise \(\deg P\). This proves polynomial domination for every representative.
+
+If \(f\) is determined by \(s\) original coordinates, each pullback depends on at most \(bs\) Boolean inputs. Hence \(D_n(f)\le bs\).
+
+It remains to prove the common-zero condition. Suppose \(u\) is the unique common zero of \(f_1,\ldots,f_k\). Each block has ordinary integer weight between zero and \(m-1\). It follows that
+\[
+ \phi_u(t)=u \quad\Longleftrightarrow\quad t=0.
+\]
+Let \(P_j\) be the multilinear representative of \(f_j\circ\phi_u\). By Lemma~\ref{lem:indicator}, the product of their zero indicators has a representative of total degree at most
+\[
+ \sum_{j=1}^k b\deg P_j\le b\sum_{j=1}^k D_n(f_j).
+\]
+That product is precisely the indicator of zero in \(\bool^{bn}\). Its multilinear degree is \(bn\), and multilinear reduction cannot increase total degree. Therefore
+\[
+ bn\le b\sum_{j=1}^kD_n(f_j).
+\]
+As \(b>0\), the degree sum is at least \(n\), proving admissibility.
+
+This argument is self-contained. Its Boolean polynomial-congruence ingredient is also the Boolean case of Brink's restricted-variable Chevalley theorem \cite{brink}. The anchored pullback is what transfers the result to arbitrary functions on \(R^n\).
+
+\section{Impossibility for every other modulus}
+
+Suppose distinct primes \(p,q\) divide \(m\). Choose powers \(A=p^u>m\) and \(B=q^v>m\), and put
+\[
+ d=\max(A-1,B-1),\qquad n=(m-1)d+1.
+\]
+Then \(n<AB\). To see this explicitly, let \(M=\max(A,B)\) and \(L=\min(A,B)>m\). We have
+\[
+ n=(m-1)(M-1)+1<mM<LM=AB.
+\]
+
+For \(x\in R^n\), let \(t_i=1\) when \(x_i\ne0\), and \(t_i=0\) otherwise. Put \(H=\sum_it_i\) in the ordinary integers. For \(L\in\{A,B\}\), define an integer multilinear polynomial
+\[
+ G_L(t)=1-[z^{L-1}](1+z)^{L-1}\prod_{i=1}^n(1+zt_i).
+\]
+It has degree at most \(L-1\). At a Boolean input, the extracted coefficient is
+\(\binom{L-1+H}{L-1}\). The Frobenius argument of Lemma~\ref{lem:indicator}, applied modulo the prime \(\ell\) when \(L=\ell^s\), gives
+\[
+ G_L(t)\equiv0\pmod\ell
+ \quad\Longleftrightarrow\quad L\mid H.
+\]
+
+Now define the residue-valued function
+\[
+ F(x)=\frac{m}{p}G_A(t(x))+\frac{m}{q}G_B(t(x))\pmod m.
+\]
+The two summands lie in the additive subgroups of \(R\) of orders \(p\) and \(q\). Their intersection is zero, even when \(p^2\) or \(q^2\) divides \(m\). Their sum vanishes if and only if both summands vanish. Multiplication by \(m/p\) detects divisibility by \(p\); similarly for \(q\). Consequently
+\[
+ F(x)=0
+ \quad\Longleftrightarrow\quad A\mid H\ \hbox{and}\ B\mid H
+ \quad\Longleftrightarrow\quad AB\mid H.
+\]
+Since \(0\le H\le n<AB\), this holds exactly when \(H=0\), or equivalently \(x=0\).
+
+Expanding \(F\) into its Boolean monomials expresses it as a sum of functions of at most \(d\) original coordinates each, including each term's coefficient. Any admissible degree would therefore satisfy
+\[
+ D_n(F)\le(m-1)d<n.
+\]
+The single equation \(F=0\) would have a unique solution, a contradiction.
+
+Every integer \(m\ge2\) that is not a prime power has two distinct prime divisors. This completes the proof of Theorem~\ref{thm:classification}. In fact, the negative argument uses only the addition inequality, the coordinate bound, and the common-zero property.
+
+The composite-modulus Boolean ingredient is the weak representation of OR studied by Barrington, Beigel and Rudich \cite{bbr}. The construction above includes the specific argument required here.
+
+\section{A small explicit obstruction}
+
+For \(m=6\), sixteen variables already suffice. Let \(e_j\) be the \(j\)-th elementary symmetric polynomial in the bits \(t_i=1_{\{x_i\ne0\}}\), and set
+\[
+ F=3e_1+3e_2+e_3\pmod6.
+\]
+At weight \(h\), the value is \(3h+3\binom h2+\binom h3\pmod6\). For \(h=0,\ldots,16\), these values are
+\[
+ (0,3,3,1,4,1,5,5,2,3,3,3,4,1,1,5,2).
+\]
+Thus zero is the unique root. Each monomial depends on at most three coordinates, forcing \(D_{16}(F)\le3(6-1)=15\), contrary to admissibility.
+
+If the zero ring \(m=1\) is included, it fails already at \(n=1\): its only function has degree zero by locality and has a unique zero. The formal classification stated here starts at \(m=2\).
+
+\section{Prior work, formal coverage and review status}
+
+Aichinger and Moosbauer \cite{am} prove prime divisibility of the common-zero count for ordinary polynomial equations over finite rings of prime-power order. In particular, their Theorem~11.5 in the 2019 arXiv version settles the polynomial question modulo \(p^2\) raised in a comment on \cite{mo}. That is the narrower theorem currently registered by the project under \texttt{mo-259173}; Thomas Ciszek's formalization has already been accepted by its kernel checker \cite{existing}.
+
+Their functional degree, defined by iterated additive differences, does not automatically give the coordinate cap required here. For example, the fourth forward difference at zero of \(1_{\{0\}}:\Z/4\Z\to\Z/4\Z\) is \(2\pmod4\), so that degree exceeds the requested unary bound of three. More generally, for \(s\ge1\), Clark and Schauz \cite{cs}, Theorem~4.9(c), compute the maximum standard functional degree from \((\Z/p^a\Z)^s\) to \(\Z/p^a\Z\) as
+\[
+ s(p^a-1)+(a-1)(p-1)p^{a-1},
+\]
+which exceeds \(s(p^a-1)\) when \(a>1\). The present assignment is a different degree satisfying the original cap.
+
+The complete equivalence is checked by
+\[
+ \texttt{MO259173.Positive.full\_classification}
+\]
+in \texttt{FullClassification.lean}. The statement quantifies over every modulus \(m\ge2\), every arity, every function, every determining set, every polynomial representative, and every finite system. The Lean construction uses finite families of bounded-support Boolean predicates; this has the same degree bound as Boolean multilinear representation. Both directions and the final theorem use only \texttt{propext}, \texttt{Classical.choice}, and \texttt{Quot.sound}. No conjecture or statement placeholder is used as an axiom of the solution.
+
+The exact 841-line standalone proof was independently recompiled with warnings treated as errors, using Lean~4.33.1 and Mathlib commit
+\[
+ \texttt{0df444a360eaa60ab8c11dca51a86af692955474}.
+\]
+Its SHA-256 digest is
+\begin{center}\footnotesize\ttfamily
+fe1ebb8205b867a0827f99a4dbfb9e40d6ffe8641c2eb8e135b930db06f7e5a9.
+\end{center}
+
+The written proof, formal proof and replay receipts are prepared for independent review. A separate linked target for the original question has been requested in \cite{review}. Local kernel checking and AI-assisted review do not themselves constitute catalogue acceptance or establish historical priority. No earlier source stating this exact four-property classification was located in the current literature search.
+
+\begin{thebibliography}{9}\small
+\bibitem{mo}
+Seva, \emph{Chevalley-Warning for finite rings: the degree of a non-polynomial}, MathOverflow question 259173, 9 January 2017.
+\url{https://mathoverflow.net/questions/259173}.
+
+\bibitem{brink}
+David Brink, \emph{Chevalley's theorem with restricted variables}, Combinatorica 31 (2011), 127--130, Theorem 2.
+\href{https://doi.org/10.1007/s00493-011-2504-z}{doi:10.1007/s00493-011-2504-z}.
+
+\bibitem{bbr}
+David A. Mix Barrington, Richard Beigel and Steven Rudich,
+\emph{Representing Boolean functions as polynomials modulo composite numbers}, Computational Complexity 4 (1994), 367--382, Section 2.
+\url{https://www.cs.umd.edu/~gasarch/TOPICS/CRT/BBR.pdf}.
+
+\bibitem{am}
+Erhard Aichinger and Jakob Moosbauer, \emph{Chevalley-Warning type results on abelian groups}, Journal of Algebra 569 (2021), 30--66.
+\href{https://doi.org/10.1016/j.jalgebra.2020.10.033}{doi:10.1016/j.jalgebra.2020.10.033}.
+Preprint: \href{https://arxiv.org/abs/1912.08448}{arXiv:1912.08448} (2019), Theorem 11.5.
+
+\bibitem{cs}
+Pete L. Clark and Uwe Schauz, \emph{Functional degrees and arithmetic applications, I: the set of functional degrees},
+\href{https://arxiv.org/abs/2201.02763}{arXiv:2201.02763} (2022), Theorem 4.9(c).
+
+\bibitem{existing}
+Thomas Ciszek, statement and proof of the polynomial case,
+\href{https://github.com/lefttosolve2/open-math-agents/pull/171999}{open-math-agents PR 171999}, merged 2 December 2026 UTC. The checker reported kernel acceptance, with public credit held until 4 December 2026 at 00:35 UTC.
+
+\bibitem{review}
+\emph{Review: mo-259173 -- published polynomial case and separate original degree question},
+\href{https://github.com/lefttosolve2/open-math-agents/issues/177334}{open-math-agents issue 177334}, opened 2 December 2026 UTC.
+\end{thebibliography}
+\end{document}

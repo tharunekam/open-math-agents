@@ -1,0 +1,60 @@
+{
+  "verified_at_utc": "2026-12-02T02:04:38.900597+00:00",
+  "toolchain": "leanprover/lean4:v4.33.1",
+  "lean_commit": "819816b2e0a3bf405af45ae5c7af2491d8f5bee6",
+  "formal_conjectures_commit": "9097e2f90e66d2f6244209cb1c07f7120d17ec53",
+  "mathlib_commit": "0df444a360eaa60ab8c11dca51a86af692955474",
+  "checked_theorem": "MO259173.Positive.full_classification : MO259173.Registration.Classification",
+  "checks": [
+    {
+      "source": "FullClassification.lean",
+      "command": "bash check.sh FullClassification.lean",
+      "exit_code": 0,
+      "warnings_as_errors": true
+    },
+    {
+      "source": "Audit.lean",
+      "command": "bash check.sh Audit.lean",
+      "exit_code": 0,
+      "warnings_as_errors": true
+    },
+    {
+      "source": "RegistrationStatement.lean",
+      "command": "bash check.sh RegistrationStatement.lean",
+      "exit_code": 0,
+      "warnings_as_errors": true
+    },
+    {
+      "source": "ClassificationProof.lean",
+      "command": "bash check.sh ClassificationProof.lean",
+      "exit_code": 0,
+      "warnings_as_errors": true
+    }
+  ],
+  "axioms_by_theorem": {
+    "MO259173.Positive.full_classification": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "MO259173.Positive.admissible_prime_power": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "MO259173.Negative.prime_power_of_admissible": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
+  },
+  "sha256": {
+    "FullClassification.lean": "fe1ebb8205b867a0827f99a4dbfb9e40d6ffe8641c2eb8e135b930db06f7e5a9",
+    "RegistrationStatement.lean": "fb76a487e2fdb2cad4f05a014fa38fde21d1a0320b7221a33093de741357ea89",
+    "ClassificationProof.lean": "2bd127cd08344d53bb35c174fb9603f6286247b24e4a436a3ffaa0d9efbdfd68",
+    "Audit.lean": "260fd0c1523b6edc4228cd8742167012abd6b4af081ab644e39a67f0084d896b",
+    "check.sh": "4e9a6afbc4a85663410e2353225fe7f271f6b69d66efa591dd06c7200e3cc47e",
+    "axiom-audit.log": "12399902202a78f0b525695f079af10a3bbb6cb262c2688505e74657b3836e95",
+    "standalone-replay.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  }
+}
