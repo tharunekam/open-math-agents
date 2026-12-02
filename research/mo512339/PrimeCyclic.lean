@@ -28,11 +28,13 @@ def cyclicConvolution (x : Fin 3 → ℝ) (y : Fin 7 → ℝ) (k : Fin 7) : ℝ 
 
 private theorem sum3 (f : Fin 3 → ℝ) :
     ∑ i, f i = f 0 + f 1 + f 2 := by
-  simp [Fin.sum_univ_succ] <;> ring
+  simp [Fin.sum_univ_succ]
+  ring
 
 private theorem sum7 (f : Fin 7 → ℝ) :
     ∑ i, f i = f 0 + f 1 + f 2 + f 3 + f 4 + f 5 + f 6 := by
-  simp [Fin.sum_univ_succ] <;> ring
+  simp [Fin.sum_univ_succ]
+  ring
 
 private theorem root_exists :
     ∃ t : ℝ, 1 < t ∧ t < 2 ∧ t ^ 3 - t ^ 2 - 2 * t + 1 = 0 := by
@@ -91,7 +93,12 @@ private theorem input_moment (t : ℝ) :
     F (inputVector t) =
       4 * (1 + t ^ 2 + (t ^ 2 - 1) ^ 2) * (56 - (1 + t ^ 2 + (t ^ 2 - 1) ^ 2)) := by
   simp only [F, sum7]
-  dsimp [inputVector]
+  let a : ℝ := t ^ 2 - 1
+  change
+    (4 + 5 + (4 - t) + (4 + a) + (4 - a) + (4 + t) + 3) *
+      (4 ^ 3 + 5 ^ 3 + (4 - t) ^ 3 + (4 + a) ^ 3 + (4 - a) ^ 3 + (4 + t) ^ 3 + 3 ^ 3) -
+      (4 ^ 2 + 5 ^ 2 + (4 - t) ^ 2 + (4 + a) ^ 2 + (4 - a) ^ 2 + (4 + t) ^ 2 + 3 ^ 2) ^ 2 =
+    4 * (1 + t ^ 2 + a ^ 2) * (56 - (1 + t ^ 2 + a ^ 2))
   ring
 
 /-- One pair of strictly positive vectors violates the cyclic inequality
