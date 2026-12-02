@@ -1,0 +1,62 @@
+{
+  "result": "local_kernel_check_passed",
+  "timestamp_utc": "2026-12-02T01:20:58+00:00",
+  "source": "Obstruction.lean",
+  "source_sha256": "0be1a7d2a62737d77b04029c89ceae192ff3ba2e2c7d7c1c21dfc8f42eac8239",
+  "source_bytes": 6604,
+  "source_compilation": "Exact source without appended commands. Compiled with warningAsError=true and no diagnostics.",
+  "toolchain": "leanprover/lean4:v4.33.1",
+  "compiler_version": "Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)",
+  "formal_conjectures_commit": "9097e2f90e66d2f6244209cb1c07f7120d17ec53",
+  "mathlib_commit": "0df444a360eaa60ab8c11dca51a86af692955474",
+  "artifact_olean_sha256": "8094fcf31a0d1aa863ba819f89bbdc063b820c5bae98bcf164d180585fbc67fc",
+  "axiom_check": "Separate Lean file importing only Obstruction and issuing #check and #print axioms for each named declaration.",
+  "allowed_axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "declarations": [
+    {
+      "name": "MO259173.witnessDegree",
+      "signature": "MO259173.witnessDegree (d : MO259173.RFun → ℕ) (hadd : ∀ (f g : MO259173.RFun), d (f + g) ≤ max (d f) (d g)) (hsupp : ∀ (f : MO259173.RFun) (s : Finset (Fin 16)), (∀ (x y : MO259173.Point), (∀ i ∈ s, x i = y i) → f x = f y) → d f ≤ 5 * s.card) : d MO259173.witness ≤ 15",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "MO259173.uniqueZero",
+      "signature": "MO259173.uniqueZero : ∃! x, MO259173.witness x = 0",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "MO259173.no_local_degree",
+      "signature": "MO259173.no_local_degree : ¬∃ d, (∀ (f g : MO259173.RFun), d (f + g) ≤ max (d f) (d g)) ∧ (∀ (f : MO259173.RFun) (s : Finset (Fin 16)), (∀ (x y : MO259173.Point), (∀ i ∈ s, x i = y i) → f x = f y) → d f ≤ 5 * s.card) ∧ ∀ (k : ℕ) (fs : Fin k → MO259173.RFun), ∑ i, d (fs i) < 16 → ¬∃! x, ∀ (i : Fin k), fs i x = 0",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "MO259173.no_ideal_degree",
+      "signature": "MO259173.no_ideal_degree : ¬∃ d, MO259173.IdealDegree d",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    }
+  ],
+  "formal_coverage": "Modulus 6, arity 16: unique zero, degree at most 15, impossibility for the local and full proposed degree axioms.",
+  "manuscript": "classification.md",
+  "manuscript_sha256": "ffe3126622a2d477a9ca84e4c4f0a62223471d9fa4ddf5990521f8c9ea9e84eb",
+  "manuscript_coverage": "All m >= 2, written proof. This kernel run certifies the explicit m=6 obstruction.",
+  "platform_status": "Local verification only. This receipt does not record any project review, acceptance, or historical priority."
+}
