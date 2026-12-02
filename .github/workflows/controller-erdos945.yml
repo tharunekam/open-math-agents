@@ -1,0 +1,106 @@
+name: independent-erdos945-roth-check
+run-name: "Erdos 945 Roth step verification ${{ github.sha }}"
+on:
+  push:
+    branches: [research/controller-checks/erdos945-roth-20261202]
+    paths:
+      - .github/workflows/controller-erdos945.yml
+      - research/controller-checks/erdos945-roth/**
+permissions:
+  contents: read
+concurrency:
+  group: math-fleet-verify
+  queue: max
+  cancel-in-progress: false
+jobs:
+  check:
+    if: github.repository == 'tharunekam/open-math-agents'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 75
+    env:
+      ELAN_HOME: ${{ github.workspace }}/.elan
+      OMA_FC: ${{ github.workspace }}/fc
+      LEAN_NUM_THREADS: '1'
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: ${{ github.sha }}
+          path: control
+          fetch-depth: 1
+          persist-credentials: false
+          sparse-checkout: |
+            research/controller-checks/erdos945-roth
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          repository: lefttosolve2/open-math-agents
+          ref: 2b7411538c6a3dbd67f8188530ad4a2ac153c0f5
+          path: checker
+          fetch-depth: 1
+          persist-credentials: false
+          sparse-checkout: |
+            tools
+            data
+            reductions
+            statements
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          repository: google-deepmind/formal-conjectures
+          ref: 9097e2f90e66d2f6244209cb1c07f7120d17ec53
+          path: fc
+          fetch-depth: 1
+          persist-credentials: false
+      - name: Bind the proof to the exact registered statement and unchanged checker
+        run: python3 -I control/research/controller-checks/erdos945-roth/verify.py prepare
+      - uses: actions/cache/restore@0057852bfaa89a56745cba8c7296529d2fc39830
+        id: cache
+        with:
+          path: |
+            ${{ github.workspace }}/.elan
+            ${{ github.workspace }}/fc/.lake
+          key: math-fleet-v1-${{ runner.os }}-${{ runner.arch }}-lean4.33.1-fc9097e2f90e66d2f6244209cb1c07f7120d17ec53-mathlib0df444a360eaa60ab8c11dca51a86af692955474-checkere191f84ed55c2358d609a1160837cbc1397e06bd
+      - name: Set up the pinned compiler and public Mathlib dependency
+        timeout-minutes: 20
+        env:
+          CACHE_HIT: ${{ steps.cache.outputs.cache-hit }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          echo "$ELAN_HOME/bin" >> "$GITHUB_PATH"
+          if [ "$CACHE_HIT" != true ]; then
+            curl -fsSL --retry 3 --retry-delay 5 --max-time 90 https://raw.githubusercontent.com/leanprover/elan/3cc76985a1becb3c03cd65c1c5007e6f186ae474/elan-init.sh -o erdos945-evidence/elan-init.sh
+            echo 'a620ff1641616222c8d37c54845492004bb84d6877cdbc944dd65c1aa685bf53  erdos945-evidence/elan-init.sh' | sha256sum --check
+            sh erdos945-evidence/elan-init.sh -y --no-modify-path --default-toolchain none
+            cd fc
+            for attempt in 1 2 3; do
+              if "$ELAN_HOME/bin/lake" exe cache get 2>&1 | tee -a "$GITHUB_WORKSPACE/erdos945-evidence/setup.log"; then
+                break
+              fi
+              [ "$attempt" -lt 3 ] || exit 1
+              sleep 15
+            done
+          fi
+      - name: Verify compiler and dependency revisions
+        run: python3 -I control/research/controller-checks/erdos945-roth/verify.py environment
+      - name: Run the unchanged official checker and axiom audit
+        timeout-minutes: 52
+        shell: bash
+        run: |
+          set -uo pipefail
+          cd checker
+          tools/check.sh proofs/Erdos945.erdos_945.variants.constant.R2.H2.R1.H2.lean "$GITHUB_WORKSPACE/erdos945-evidence/verdict.json" 2>&1 | tee "$GITHUB_WORKSPACE/erdos945-evidence/check.log"
+          check_rc=${PIPESTATUS[0]}
+          printf '%s\n' "$check_rc" > "$GITHUB_WORKSPACE/erdos945-evidence/check_exit_code.txt"
+          exit "$check_rc"
+      - name: Record the actual result, including failures
+        if: always()
+        run: python3 -I control/research/controller-checks/erdos945-roth/verify.py finalize
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: erdos945-roth-${{ github.sha }}-${{ github.run_attempt }}
+          path: erdos945-evidence/
+          if-no-files-found: error
+          retention-days: 30
+      - name: Require the exact official checker verdict
+        if: always()
+        run: python3 -I -c 'import json,sys; sys.exit(0 if json.load(open("erdos945-evidence/result.json")).get("status") == "official_checked" else 1)'

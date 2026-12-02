@@ -1,0 +1,11 @@
+Independent static review of the hosted verifier for Erdos945.erdos_945.variants.constant.R2.H2.R1.H2
+
+Reviewed file fingerprints (SHA-256)
+c0928859da20046a185e09cdf982627f5b47de399b7d361000c7ea9c0db233c6  controller-erdos945.yml
+4ade9e6a824f7e9b3b96346858ee2114f5fdeb7c982fb98498a804f40ce565c1  verify.py
+
+The workflow checks out canonical checker commit 2b7411538c6a3dbd67f8188530ad4a2ac153c0f5 and formal-conjectures commit 9097e2f90e66d2f6244209cb1c07f7120d17ec53. The canonical parent reduction has Git blob f303884eae86ca468af453fc29e0be78d931b647. It imports the ancestor R2 reduction and defines the target H2 as the positive-common-difference triple in an arbitrary interval of length 16k. The checkout includes both reduction files.
+
+The submitter workflow restores a read-only cache, checks Lean 4.33.1 and Mathlib commit 0df444a360eaa60ab8c11dca51a86af692955474, and invokes the unchanged upstream tools/check.sh. The verifier requires exit code zero, an accepted verdict for OMA.solution at the exact registered module and target, an unchanged checker, and a matching proof digest. The fork workflow queues on math-fleet-verify with cancellation disabled. Its result records upstream acceptance separately.
+
+This review covers the workflow and verifier at the fingerprints above. A successful proof check requires the hosted job's verdict and source binding. An upstream merge requires its own evidence.
