@@ -1,0 +1,93 @@
+{
+  "canonical_repository": "lefttosolve2/open-math-agents",
+  "canonical_commit": "93bea3b5313bc7f0cbd9bcf4f015e49684bc937f",
+  "inputs": [
+    {
+      "path": "tools/check.sh",
+      "git_blob_sha1": "9388ae4d306e65d3bd48e89a6a1e17bc8a8da916",
+      "bytes": 11481
+    },
+    {
+      "path": "tools/lint.py",
+      "git_blob_sha1": "e4c9765c06bf5de2caecb236364bc6a171671348",
+      "bytes": 35906
+    },
+    {
+      "path": "tools/proof_checkout.py",
+      "git_blob_sha1": "a13369755aaf056681e56e446673c55d7fbd145d",
+      "bytes": 2098
+    },
+    {
+      "path": "tools/oma_stage.lean",
+      "git_blob_sha1": "e0e6064c6c70e6e184a9186571a4a4131bfc128b",
+      "bytes": 3990
+    },
+    {
+      "path": "tools/oma_audit.lean",
+      "git_blob_sha1": "88d66374165cc645261df6e5549d4f2570cbef80",
+      "bytes": 1908
+    },
+    {
+      "path": "data/catalog.json",
+      "git_blob_sha1": "a9ce8999fa8f93813d0477e74a15f82f63133996",
+      "bytes": 3585709
+    },
+    {
+      "path": "data/extra.json",
+      "git_blob_sha1": "59b2553869490d189666e27e2829ef474745ade8",
+      "bytes": 444626
+    },
+    {
+      "path": "data/extra2.json",
+      "git_blob_sha1": "f1023327246b38c6ee483d1b18d4270071dc0b2d",
+      "bytes": 12262324
+    },
+    {
+      "path": "data/extra3.json.gz",
+      "git_blob_sha1": "7668ef6da2e272c866a4a99fba4a81da7de9c635",
+      "bytes": 14029524
+    },
+    {
+      "path": "data/placeholders.json",
+      "git_blob_sha1": "c7e3a90b0b2fa2534c58799709dbd2416c98ab3a",
+      "bytes": 16891
+    }
+  ],
+  "statement_source": "https://github.com/lefttosolve2/open-math-agents/blob/93bea3b5313bc7f0cbd9bcf4f015e49684bc937f/statements/mo-503885.lean",
+  "proof_sha256": "ff236abdeed6301c822a4e32f252d0c59bfa187d248f7504b77618faa41577a4",
+  "proof_git_blob": "6182ecee0a8841732843a756b59befad1ba12d0e",
+  "proof_bytes": 35343,
+  "statement_sha256": "42e50a7805d39863521f52d1b8581adfc6701ad1caa3d1488275ba639553c0ff",
+  "statement_git_blob": "766d846a1bee1d8243bebf7234a2685affe18723",
+  "started_at": "2026-12-02T04:51:45.746182+00:00",
+  "finished_at": "2026-12-02T04:52:16.048105+00:00",
+  "command": [
+    "bash",
+    "tools/check.sh",
+    "proofs/mo-503885.lean",
+    "verdict.json"
+  ],
+  "runtime_lock": "exclusive",
+  "checker_exit_status": 0,
+  "checker_verdict": {
+    "file": "proofs/mo-503885.lean",
+    "type": "proof",
+    "problem": "mo-503885",
+    "ok": true,
+    "kind": "open",
+    "polarity": "proof",
+    "theorem": "OMA.solution",
+    "imports": "OMAStatements.S_mo_503885",
+    "errors": [],
+    "target": "type_of% @OMA.S_mo_503885.main",
+    "decl": "OMA.S_mo_503885.main",
+    "prerequisite": "statements/mo-503885.lean",
+    "verdict": "accepted",
+    "reason": "kernel accepted; axioms within propext, Classical.choice, Quot.sound",
+    "log": "OMA_AUDIT_586bbd30ff0c2a167fad42cfd5270371\n'OMA.solution' depends on axioms: [propext, Classical.choice, Quot.sound]"
+  },
+  "checker_verdict_sha256": "a44503f1e122921481cd53cfe99a4826c3add714e95269c6a45fe2bb32f67d37",
+  "formal_conjectures_pin": "9097e2f90e66d2f6244209cb1c07f7120d17ec53",
+  "mathlib_pin": "0df444a360eaa60ab8c11dca51a86af692955474",
+  "lean": "4.33.1"
+}

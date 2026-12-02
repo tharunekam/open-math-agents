@@ -1,0 +1,35 @@
+{
+  "scope": "Binding of the locally checked source bytes to the subsequently created clean Git commit.",
+  "official_checker": {
+    "ran_on": "checked source file before clean commit creation",
+    "receipt": "official/receipt.json",
+    "receipt_sha256": "4d2ff01af8554c48d67db72ed5a1554fdce77466ec224472c8a0e0032bba4907",
+    "verdict": "official/verdict.json",
+    "verdict_sha256": "a44503f1e122921481cd53cfe99a4826c3add714e95269c6a45fe2bb32f67d37",
+    "finished_at_utc": "2026-12-02T04:52:16.048105+00:00",
+    "exit_status": 0,
+    "verdict_status": "accepted",
+    "checker_base_commit": "93bea3b5313bc7f0cbd9bcf4f015e49684bc937f"
+  },
+  "clean_commit": {
+    "repository": "tharunekam/open-math-agents",
+    "sha": "f403620bf1a20a99985b45b44eb518d46e63532a",
+    "parent": "93bea3b5313bc7f0cbd9bcf4f015e49684bc937f",
+    "committed_at_utc": "2026-12-02T04:53:18Z",
+    "url": "https://github.com/tharunekam/open-math-agents/commit/f403620bf1a20a99985b45b44eb518d46e63532a",
+    "changed_paths": [
+      "proofs/mo-503885.lean"
+    ],
+    "additions": 862,
+    "deletions": 0
+  },
+  "checked_payload": {
+    "path": "proofs/mo-503885.lean",
+    "bytes": 35343,
+    "lines": 862,
+    "sha256": "ff236abdeed6301c822a4e32f252d0c59bfa187d248f7504b77618faa41577a4",
+    "git_blob_sha1": "6182ecee0a8841732843a756b59befad1ba12d0e"
+  },
+  "verification": "The project coordinator verified the clean commit and its parent via GitHub. A separate readback of that commit showed a single newly added proof. Reconstructing all 862 added lines from the GitHub patch, including the terminal newline, reproduced the originally checked bytes exactly. The original official receipt is included verbatim.",
+  "hosting": "This binding records a local checker run of the exact source and a Git object readback. Hosted batch review and project credit are tracked separately."
+}
