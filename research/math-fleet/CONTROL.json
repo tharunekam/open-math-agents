@@ -17,14 +17,6 @@
   },
   "events": [
     {
-      "at": "2026-12-01T21:41:26Z",
-      "op": "heartbeat",
-      "revision": 741,
-      "run_id": "interactive-w05-20261201T2134Z-a114786",
-      "target": "oeis-a114786.R1.H1",
-      "worker": "w05"
-    },
-    {
       "at": "2026-12-01T21:41:38Z",
       "op": "heartbeat",
       "revision": 742,
@@ -815,9 +807,17 @@
       "run_id": "interactive-w02-20261202T072653Z-a329105",
       "target": "oeis-a329105",
       "worker": "w02"
+    },
+    {
+      "at": "2026-12-02T07:31:30.977647Z",
+      "op": "record",
+      "revision": 841,
+      "run_id": "interactive-w10-20261202T0633Z-a401119",
+      "target": "oeis-a401119",
+      "worker": "w10"
     }
   ],
-  "revision": 840,
+  "revision": 841,
   "schema_version": 1,
   "targets": {
     "Erdos1013.erdos_1013.parts.ii.R2.H1": {
@@ -5164,7 +5164,36 @@
         "worker_generation": 11
       },
       "publish_intent": null,
-      "record": null
+      "record": {
+        "evidence": {
+          "artifact": {
+            "head_sha": "1d8ea750fb5658e20424a89dd8138019d476184e",
+            "kind": "research",
+            "path": "research/math-fleet/workers/w10/runs/20261202T0633Z-a401119/README.md",
+            "proof_sha256": "066893d27cbd71047d29bda52fd5c087db08dc63ff6eea17b6477fe0f8f707ba",
+            "target_id": "oeis-a401119"
+          },
+          "canonical_accepted": false,
+          "full_kernel_checked": false,
+          "full_original_literal_solution": false,
+          "next_action": "Preserve the finite result with exact scope; do not submit as a proof of the all-dimensions conjecture. Continue a distinct clear original target.",
+          "official_checked": false,
+          "scope": "Exhaustive finite dimension24 classification: a(24)=1, the inverse Frobenius orbit only. The original all-even-dimensions conjecture remains open.",
+          "validation": {
+            "all_seven_artifacts_git_hash_verified": true,
+            "classes_after_frobenius_and_inverse": 361,
+            "independent_polynomial_arithmetic_replay": true,
+            "receipt": "next-math/scout/a401119-publication-receipt.json",
+            "rejected_by_six_point_certificates": 360,
+            "state_and_manifest_exact_readback": true,
+            "subfield_candidates": 17280,
+            "surviving_frobenius_orbits": 1
+          }
+        },
+        "owner": "w10",
+        "stage": "research",
+        "updated_at": "2026-12-02T07:31:30.977647Z"
+      }
     },
     "oeis-a401368.R1.H1": {
       "generation": 1,
@@ -5280,7 +5309,7 @@
       "record": null
     }
   },
-  "updated_at": "2026-12-02T07:28:38Z",
+  "updated_at": "2026-12-02T07:31:30.977647Z",
   "upstream_repository": "tharunekam/open-math-agents",
   "workers": {
     "w01": {
