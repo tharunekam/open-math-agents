@@ -17,14 +17,6 @@
   },
   "events": [
     {
-      "at": "2026-12-01T21:59:19Z",
-      "op": "heartbeat",
-      "revision": 754,
-      "run_id": "interactive-w05-20261201T2134Z-a114786",
-      "target": "oeis-a114786.R1.H1",
-      "worker": "w05"
-    },
-    {
       "at": "2026-12-01T21:59:31Z",
       "op": "heartbeat",
       "revision": 755,
@@ -815,9 +807,17 @@
       "run_id": "manual-w04-20261202-mo264127-followthrough",
       "target": "mo-264127.R1.H1",
       "worker": "w04"
+    },
+    {
+      "at": "2026-12-02T10:13:05.829868Z",
+      "op": "acquire",
+      "revision": 854,
+      "run_id": "interactive-w03-20261202-gaussian-fc",
+      "target": "gaussian-fermat-catalan-new-primitive-example",
+      "worker": "w03"
     }
   ],
-  "revision": 853,
+  "revision": 854,
   "schema_version": 1,
   "targets": {
     "Erdos1013.erdos_1013.parts.ii.R2.H1": {
@@ -1928,6 +1928,21 @@
         "stage": "kernel_checked",
         "updated_at": "2026-11-30T05:06:21.348827Z"
       }
+    },
+    "gaussian-fermat-catalan-new-primitive-example": {
+      "generation": 1,
+      "lease": {
+        "expires_at": "2026-12-02T11:43:05.829868Z",
+        "heartbeat_at": "2026-12-02T10:13:05.829868Z",
+        "run_id": "interactive-w03-20261202-gaussian-fc",
+        "started_at": "2026-12-02T10:13:05.829868Z",
+        "target": "gaussian-fermat-catalan-new-primitive-example",
+        "target_generation": 1,
+        "worker": "w03",
+        "worker_generation": 4
+      },
+      "publish_intent": null,
+      "record": null
     },
     "mo-107955": {
       "generation": 1,
@@ -5367,7 +5382,7 @@
       "record": null
     }
   },
-  "updated_at": "2026-12-02T08:58:57.444280Z",
+  "updated_at": "2026-12-02T10:13:05.829868Z",
   "upstream_repository": "tharunekam/open-math-agents",
   "workers": {
     "w01": {
@@ -5386,14 +5401,14 @@
       "lease": null
     },
     "w03": {
-      "generation": 3,
+      "generation": 4,
       "lease": {
-        "expires_at": "2026-12-01T22:28:41Z",
-        "heartbeat_at": "2026-12-01T20:58:41Z",
-        "run_id": "w03-structural-20261201T205700Z",
-        "started_at": "2026-12-01T20:58:41Z",
-        "target": null,
-        "worker_generation": 3
+        "expires_at": "2026-12-02T11:43:05.829868Z",
+        "heartbeat_at": "2026-12-02T10:13:05.829868Z",
+        "run_id": "interactive-w03-20261202-gaussian-fc",
+        "started_at": "2026-12-02T10:13:05.829868Z",
+        "target": "gaussian-fermat-catalan-new-primitive-example",
+        "worker_generation": 4
       }
     },
     "w04": {
