@@ -17,14 +17,6 @@
   },
   "events": [
     {
-      "at": "2026-12-01T21:49:29Z",
-      "op": "observe_acceptance",
-      "revision": 748,
-      "run_id": "interactive-w01-20261201T2130Z-8eeb505d",
-      "target": "mo-138313",
-      "worker": "w01"
-    },
-    {
       "at": "2026-12-01T21:50:21Z",
       "op": "release_target",
       "revision": 749,
@@ -815,9 +807,17 @@
       "run_id": "manual-w04-20261202-mo264127-followthrough",
       "target": "mo-264127.R1.H1",
       "worker": "w04"
+    },
+    {
+      "at": "2026-12-02T07:58:25.090536Z",
+      "op": "acquire",
+      "revision": 848,
+      "run_id": "interactive-w08-20261202T0755Z-a401609",
+      "target": "oeis-a401609",
+      "worker": "w08"
     }
   ],
-  "revision": 847,
+  "revision": 848,
   "schema_version": 1,
   "targets": {
     "Erdos1013.erdos_1013.parts.ii.R2.H1": {
@@ -5247,6 +5247,21 @@
         "updated_at": "2026-11-30T12:27:43.110758Z"
       }
     },
+    "oeis-a401609": {
+      "generation": 1,
+      "lease": {
+        "expires_at": "2026-12-02T09:28:25.090536Z",
+        "heartbeat_at": "2026-12-02T07:58:25.090536Z",
+        "run_id": "interactive-w08-20261202T0755Z-a401609",
+        "started_at": "2026-12-02T07:58:25.090536Z",
+        "target": "oeis-a401609",
+        "target_generation": 1,
+        "worker": "w08",
+        "worker_generation": 9
+      },
+      "publish_intent": null,
+      "record": null
+    },
     "opg-stable-set-meeting-all-longest-directed-paths.R2.H1": {
       "generation": 1,
       "lease": null,
@@ -5306,7 +5321,7 @@
       "record": null
     }
   },
-  "updated_at": "2026-12-02T07:55:30.877960Z",
+  "updated_at": "2026-12-02T07:58:25.090536Z",
   "upstream_repository": "tharunekam/open-math-agents",
   "workers": {
     "w01": {
@@ -5366,8 +5381,15 @@
       "lease": null
     },
     "w08": {
-      "generation": 8,
-      "lease": null
+      "generation": 9,
+      "lease": {
+        "expires_at": "2026-12-02T09:28:25.090536Z",
+        "heartbeat_at": "2026-12-02T07:58:25.090536Z",
+        "run_id": "interactive-w08-20261202T0755Z-a401609",
+        "started_at": "2026-12-02T07:58:25.090536Z",
+        "target": "oeis-a401609",
+        "worker_generation": 9
+      }
     },
     "w09": {
       "generation": 11,
