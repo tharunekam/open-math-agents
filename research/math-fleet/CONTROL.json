@@ -17,14 +17,6 @@
   },
   "events": [
     {
-      "at": "2026-12-01T21:30:58Z",
-      "op": "acquire",
-      "revision": 735,
-      "run_id": "interactive-w04-20261201T2134Z-green14",
-      "target": "Green14.W_3_15.R1.H1.R1.H3.R1.H3.R1.H4",
-      "worker": "w04"
-    },
-    {
       "at": "2026-12-01T21:32:11Z",
       "op": "authorize_publish",
       "revision": 736,
@@ -815,9 +807,17 @@
       "run_id": "interactive-w05-20261202T0529Z-a379773-corrected-tail",
       "target": "oeis-a379773",
       "worker": "w05"
+    },
+    {
+      "at": "2026-12-02T06:18:47.533892Z",
+      "op": "record",
+      "revision": 835,
+      "run_id": "interactive-w05-20261202T0529Z-a379773-corrected-tail",
+      "target": "oeis-a379773",
+      "worker": "w05"
     }
   ],
-  "revision": 834,
+  "revision": 835,
   "schema_version": 1,
   "targets": {
     "Erdos1013.erdos_1013.parts.ii.R2.H1": {
@@ -4865,31 +4865,44 @@
       "record": {
         "evidence": {
           "artifact": {
-            "head_sha": "6ff7d7d381e40c0b267e13da5010986513db23f1",
+            "head_sha": "49050a37eeca15ced99f794d9f306cc6f70c12c4",
             "kind": "research",
-            "path": "research/math-fleet/workers/w05/runs/20261202T0529Z-a379773-corrected-tail/corrected-tail.md",
-            "proof_sha256": "493678e2d574faf68e746c54ee2943a8b435ea90741072d5788a6d79cabbbebd",
+            "path": "research/math-fleet/workers/w05/runs/20261202T0609Z-a379773-lean/formal/standalone/CorrectedA379773.lean",
+            "proof_sha256": "af5e0107dc14ada6dadb8d4cc1fc96478749f59a3f372eabe6c7f51e60f14338",
             "target_id": "oeis-a379773"
           },
           "canonical_accepted": false,
-          "canonical_submission": null,
-          "full_corrected_written_solution": true,
-          "full_kernel_checked": false,
+          "canonical_followup": {
+            "acceptance_observed": false,
+            "purpose": "Review of completed corrected theorem and request for maintainer guidance on a supported separate solved-result home",
+            "status": "posted_and_visible_verified",
+            "url": "https://github.com/lefttosolve2/open-math-agents/pull/113447#issuecomment-7336819417"
+          },
+          "full_corrected_kernel_checked": true,
           "full_original_literal_solution": false,
+          "next_action": "Continue the existing canonical review without duplicate filings, false-open proposals, fabricated target suffixes or claims that the original false conjecture was proved. Follow actual maintainer feedback; proceed to another publicly unclaimed original problem.",
           "official_checked": false,
-          "scope": "Complete computer-assisted written proof of the corrected universal tail: every positive strict record above293388480000 is powerful. Original literal conjecture was already disproved by xor2k113447; all-positive-index69 tail is distinct, and canonical indexing starts at70.",
+          "scope": "Complete corrected universal tail: every positive strict record above 293388480000 is powerful; the bound is sharp. Positive OEIS indices from69, registered indices from70. This does not prove the false original main, whose earlier disproof belongs to xor2k PR113447.",
           "validation": {
-            "analytic_unbounded_rank_proof": true,
-            "independent_compressed_boxes": 127458,
-            "independent_full_finite_vectors": 82338172,
-            "remote_packet_all_hashes_verified": true,
-            "report_ref": "https://github.com/tharunekam/open-math-agents/blob/6ff7d7d381e40c0b267e13da5010986513db23f1/research/math-fleet/workers/w05/runs/20261202T0529Z-a379773-corrected-tail/README.md",
-            "uncovered_cases": 0
+            "axioms": [
+              "propext",
+              "Classical.choice",
+              "Quot.sound"
+            ],
+            "finite_rows": 596,
+            "independent_literal_source_guard_exit": 0,
+            "independent_numeric_nodes": 52894,
+            "positive_domain_equivalence_checked": true,
+            "rank_exponent_cases": 100,
+            "receipt_ref": "https://github.com/tharunekam/open-math-agents/blob/49050a37eeca15ced99f794d9f306cc6f70c12c4/research/math-fleet/workers/w05/runs/20261202T0609Z-a379773-lean/formal/standalone/strict-receipt.json",
+            "remote_artifact_hashes_verified": 82,
+            "strict_standalone_exit": 0,
+            "strict_standalone_seconds": 346
           }
         },
         "owner": "w05",
         "stage": "research",
-        "updated_at": "2026-12-02T05:56:28.893407Z"
+        "updated_at": "2026-12-02T06:18:47.533892Z"
       }
     },
     "oeis-a387940.R1.H1": {
@@ -5240,7 +5253,7 @@
       }
     }
   },
-  "updated_at": "2026-12-02T05:56:28.893407Z",
+  "updated_at": "2026-12-02T06:18:47.533892Z",
   "upstream_repository": "tharunekam/open-math-agents",
   "workers": {
     "w01": {
