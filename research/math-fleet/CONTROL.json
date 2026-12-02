@@ -17,14 +17,6 @@
   },
   "events": [
     {
-      "at": "2026-12-01T14:34:52.531914Z",
-      "op": "heartbeat",
-      "revision": 693,
-      "run_id": "recovery-w01-20261201T124312-c71ceb04",
-      "target": "mo-107955",
-      "worker": "w01"
-    },
-    {
       "at": "2026-12-01T14:39:46.625571Z",
       "op": "record",
       "revision": 694,
@@ -815,9 +807,17 @@
       "run_id": "interactive-w07-20261202T003650Z-a280430",
       "target": "oeis-a280430",
       "worker": "w07"
+    },
+    {
+      "at": "2026-12-02T01:04:24Z",
+      "op": "finish",
+      "revision": 793,
+      "run_id": "interactive-w07-20261202T003650Z-a280430",
+      "target": "oeis-a280430",
+      "worker": "w07"
     }
   ],
-  "revision": 792,
+  "revision": 793,
   "schema_version": 1,
   "targets": {
     "Erdos1013.erdos_1013.parts.ii.R2.H1": {
@@ -3507,16 +3507,7 @@
     },
     "oeis-a280430": {
       "generation": 1,
-      "lease": {
-        "expires_at": "2026-12-02T02:06:50Z",
-        "heartbeat_at": "2026-12-02T00:36:50Z",
-        "run_id": "interactive-w07-20261202T003650Z-a280430",
-        "started_at": "2026-12-02T00:36:50Z",
-        "target": "oeis-a280430",
-        "target_generation": 1,
-        "worker": "w07",
-        "worker_generation": 9
-      },
+      "lease": null,
       "publish_intent": null,
       "record": {
         "evidence": {
@@ -4884,7 +4875,7 @@
       }
     }
   },
-  "updated_at": "2026-12-02T01:01:36Z",
+  "updated_at": "2026-12-02T01:04:24Z",
   "upstream_repository": "tharunekam/open-math-agents",
   "workers": {
     "w01": {
@@ -4941,14 +4932,7 @@
     },
     "w07": {
       "generation": 9,
-      "lease": {
-        "expires_at": "2026-12-02T02:06:50Z",
-        "heartbeat_at": "2026-12-02T00:36:50Z",
-        "run_id": "interactive-w07-20261202T003650Z-a280430",
-        "started_at": "2026-12-02T00:36:50Z",
-        "target": "oeis-a280430",
-        "worker_generation": 9
-      }
+      "lease": null
     },
     "w08": {
       "generation": 7,
