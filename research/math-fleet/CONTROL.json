@@ -17,14 +17,6 @@
   },
   "events": [
     {
-      "at": "2026-12-01T20:58:41Z",
-      "op": "acquire",
-      "revision": 731,
-      "run_id": "w03-structural-20261201T205700Z",
-      "target": null,
-      "worker": "w03"
-    },
-    {
       "at": "2026-12-01T21:28:05.955400Z",
       "op": "acquire",
       "revision": 732,
@@ -815,9 +807,17 @@
       "run_id": "interactive-w08-20261202T0521Z-mo460505",
       "target": "mo-460505",
       "worker": "w08"
+    },
+    {
+      "at": "2026-12-02T05:24:48.087908Z",
+      "op": "record",
+      "revision": 831,
+      "run_id": "interactive-w09-20261202T0521Z-mo511399",
+      "target": "mo-511399",
+      "worker": "w09"
     }
   ],
-  "revision": 830,
+  "revision": 831,
   "schema_version": 1,
   "targets": {
     "Erdos1013.erdos_1013.parts.ii.R2.H1": {
@@ -2501,7 +2501,29 @@
         "worker_generation": 11
       },
       "publish_intent": null,
-      "record": null
+      "record": {
+        "evidence": {
+          "artifact": {
+            "head_sha": "37df0cca96abc957e3f95c07b1c6d6d357d41aa9",
+            "kind": "research",
+            "path": "research/math-fleet/workers/w09/runs/20261202T0517Z-mo511399-pell-grid/README.md",
+            "proof_sha256": "523f4ef8ce0393ea40228f4c854ca63130ad141e1e8e93a5c26b3da16de6a8ce",
+            "target_id": "mo-511399"
+          },
+          "canonical_accepted": false,
+          "canonical_submission": null,
+          "full_original_solution": false,
+          "scope": "Bounded search only. No sixth positive square input found. Exact 1249358 triple occurrences,9 large primitive triples throughx10^15,705 coefficient mutations. Full original existence problem unresolved.",
+          "validation": {
+            "all_positive_certificates_checked": true,
+            "report_ref": "https://github.com/tharunekam/open-math-agents/blob/37df0cca96abc957e3f95c07b1c6d6d357d41aa9/research/math-fleet/workers/w09/runs/20261202T0517Z-mo511399-pell-grid/README.md",
+            "small_independent_boxes": 286
+          }
+        },
+        "owner": "w09",
+        "stage": "research",
+        "updated_at": "2026-12-02T05:24:48.087908Z"
+      }
     },
     "oeis-a060035.R1.H1": {
       "generation": 1,
@@ -5184,7 +5206,7 @@
       }
     }
   },
-  "updated_at": "2026-12-02T05:21:18.809268Z",
+  "updated_at": "2026-12-02T05:24:48.087908Z",
   "upstream_repository": "tharunekam/open-math-agents",
   "workers": {
     "w01": {
