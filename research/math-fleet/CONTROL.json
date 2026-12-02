@@ -17,14 +17,6 @@
   },
   "events": [
     {
-      "at": "2026-12-01T21:59:19Z",
-      "op": "heartbeat",
-      "revision": 754,
-      "run_id": "interactive-w05-20261201T2134Z-a114786",
-      "target": "oeis-a114786.R1.H1",
-      "worker": "w05"
-    },
-    {
       "at": "2026-12-01T21:59:31Z",
       "op": "heartbeat",
       "revision": 755,
@@ -815,9 +807,17 @@
       "run_id": "manual-w04-20261202-mo264127-followthrough",
       "target": "mo-264127.R1.H1",
       "worker": "w04"
+    },
+    {
+      "at": "2026-12-02T10:07:48.065157Z",
+      "op": "acquire",
+      "revision": 854,
+      "run_id": "interactive-w10-20261202-shallit9",
+      "target": "shallit-2014-problem-9",
+      "worker": "w10"
     }
   ],
-  "revision": 853,
+  "revision": 854,
   "schema_version": 1,
   "targets": {
     "Erdos1013.erdos_1013.parts.ii.R2.H1": {
@@ -5365,9 +5365,24 @@
       },
       "publish_intent": null,
       "record": null
+    },
+    "shallit-2014-problem-9": {
+      "generation": 1,
+      "lease": {
+        "expires_at": "2026-12-02T11:37:48.065157Z",
+        "heartbeat_at": "2026-12-02T10:07:48.065157Z",
+        "run_id": "interactive-w10-20261202-shallit9",
+        "started_at": "2026-12-02T10:07:48.065157Z",
+        "target": "shallit-2014-problem-9",
+        "target_generation": 1,
+        "worker": "w10",
+        "worker_generation": 12
+      },
+      "publish_intent": null,
+      "record": null
     }
   },
-  "updated_at": "2026-12-02T08:58:57.444280Z",
+  "updated_at": "2026-12-02T10:07:48.065157Z",
   "upstream_repository": "tharunekam/open-math-agents",
   "workers": {
     "w01": {
@@ -5449,8 +5464,15 @@
       }
     },
     "w10": {
-      "generation": 11,
-      "lease": null
+      "generation": 12,
+      "lease": {
+        "expires_at": "2026-12-02T11:37:48.065157Z",
+        "heartbeat_at": "2026-12-02T10:07:48.065157Z",
+        "run_id": "interactive-w10-20261202-shallit9",
+        "started_at": "2026-12-02T10:07:48.065157Z",
+        "target": "shallit-2014-problem-9",
+        "worker_generation": 12
+      }
     }
   }
 }
