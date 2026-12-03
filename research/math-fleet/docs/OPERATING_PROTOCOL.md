@@ -1,3 +1,5 @@
+> Fleet coordination has moved to math-work. Start with the [live operating protocol](https://github.com/tharunekam/math-work/blob/math-fleet-control/research/math-fleet/docs/OPERATING_PROTOCOL.md) and the [current worker prompts](https://github.com/tharunekam/math-work/tree/math-fleet-control/research/math-fleet/prompts-v3). The material below records the original setup.
+
 # Parallel mathematics and Lean workers
 
 Version: 1.0 — prepared 2026-11-29. This is a project operating protocol, not a skill or a replacement for platform instructions.
