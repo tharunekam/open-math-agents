@@ -1,0 +1,55 @@
+name: Stage the verified W164 submission
+on:
+  push:
+    branches: [ci/w164-stage-clean-a323748]
+    paths: ['.github/workflows/w164-stage-clean-a323748.yml']
+permissions:
+  contents: write
+concurrency:
+  group: w164-stage-clean-a323748
+  cancel-in-progress: false
+jobs:
+  stage:
+    if: github.repository == 'tharunekam/open-math-agents' && github.ref == 'refs/heads/ci/w164-stage-clean-a323748'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - name: Verify and stage the original single-file bundle
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+          BUNDLE_URL: https://raw.githubusercontent.com/tharunekam/math-work/94a4308b803db358a5b8ab478964efb074c57040/research/math-fleet/workers/w164/publisher/clean-submission-bundle.json
+          EXPECTED_BASE: 3afccaadc63f660d7fec0d6b826f78f96c3624ce
+          EXPECTED_HEAD: 73ec3ed74f53b46622b61fbce1e88648e2105944
+          EXPECTED_TREE: aff44ad20d072251fd944fd4cf9698b183ffe76f
+          EXPECTED_BLOB: eb8bb214df2df38f37a5086da5557fab4a0679b6
+          SOURCE_SHA256: f3b837bf836d72a268698d9c4c9ad469ce7707de18966449afe7691777555a3b
+          BUNDLE_SHA256: 9d1464a4e34df7e56cf20a984a0e0454d5a85981addd3a4627e41394965c4c32
+          PROOF_REF: refs/heads/batch/w164-a323748-r1-h3
+          PROOF_PATH: proofs/oeis-a323748.R1.H3.lean
+        run: |
+          set -euo pipefail
+          cd "$RUNNER_TEMP"
+          curl --fail --location --retry 3 --output packet.json "$BUNDLE_URL"
+          jq -er .data packet.json | base64 --decode > proof.bundle
+          printf '%s  %s\n' "$BUNDLE_SHA256" proof.bundle | sha256sum --check --status
+          gh auth setup-git --hostname github.com
+          git init --bare --quiet staging.git
+          cd staging.git
+          git remote add upstream https://github.com/lefttosolve2/open-math-agents.git
+          git remote add fork https://github.com/tharunekam/open-math-agents.git
+          git fetch --no-tags --depth=1 --filter=blob:none upstream "$EXPECTED_BASE:refs/heads/prerequisite"
+          git bundle verify ../proof.bundle
+          git fetch --no-tags ../proof.bundle "$PROOF_REF:refs/heads/proof"
+          test "$(git rev-parse refs/heads/proof)" = "$EXPECTED_HEAD"
+          test "$(git rev-parse 'proof^{tree}')" = "$EXPECTED_TREE"
+          test "$(git rev-parse 'proof^')" = "$EXPECTED_BASE"
+          test "$(git rev-parse "proof:$PROOF_PATH")" = "$EXPECTED_BLOB"
+          test "$(git show "proof:$PROOF_PATH" | sha256sum | cut -d' ' -f1)" = "$SOURCE_SHA256"
+          test "$(git diff-tree --no-commit-id --no-renames --name-status -r "$EXPECTED_BASE" "$EXPECTED_HEAD")" = "$(printf 'A\t%s' "$PROOF_PATH")"
+          observed=$(git ls-remote --refs fork "$PROOF_REF" | cut -f1)
+          if test "$observed" != "$EXPECTED_HEAD"; then
+            if test -n "$observed"; then test "$observed" = "$EXPECTED_BASE"; fi
+            git push --force-with-lease="$PROOF_REF:$observed" fork "refs/heads/proof:$PROOF_REF"
+          fi
+          test "$(git ls-remote --refs fork "$PROOF_REF" | cut -f1)" = "$EXPECTED_HEAD"
